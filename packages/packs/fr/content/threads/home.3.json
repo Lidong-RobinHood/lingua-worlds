@@ -16,20 +16,18 @@
     "examples": [
      "je déménage bientôt",
      "je vais déménager",
-     "j'ai déménagé l'année dernière",
      "je cherche un nouvel appartement",
      "on déménage ce mois-ci",
      "je change d'appartement",
      "je prépare mon déménagement",
-     "j'ai trouvé une nouvelle maison",
      "je pars bientôt dans un nouvel appartement"
     ],
     "react": [
      [
-      "Ah, des cartons !",
-      "Ah, boxes!",
-      "Ah, Kartons!",
-      "啊，纸箱！"
+      "Oh, quelle aventure ! Bon courage pour les cartons.",
+      "Oh, what an adventure! Good luck with the boxes.",
+      "Oh, was für ein Abenteuer! Viel Kraft für die Kartons.",
+      "哦，真是一场冒险！打包箱子要加油啊。"
      ]
     ],
     "next": "s1",
@@ -74,18 +72,18 @@
      "id": "s1",
      "say": [
       [
-       "C’est dans quelle ville, ou quel quartier ?",
-       "In which town or district is it?",
-       "In welcher Stadt oder welchem Viertel ist es?",
-       "是在哪个城市或哪个街区？"
+       "Tu changes de ville, ou tu restes dans le coin ?",
+       "Are you changing towns, or staying in the area?",
+       "Ziehst du in eine andere Stadt oder bleibst du in der Gegend?",
+       "你是换城市，还是留在附近？"
       ]
      ],
      "again": [
       [
-       "Tu vas habiter où, ou tu habites où maintenant ?",
-       "Where will you live, or where do you live now?",
-       "Wo wirst du wohnen, oder wo wohnst du jetzt?",
-       "你要住在哪里，或者现在住哪里？"
+       "Ce sera où, ton nouveau chez-toi ?",
+       "Where will your new home be?",
+       "Wo wird dein neues Zuhause sein?",
+       "你的新家会在哪儿？"
       ]
      ],
      "expects": [
@@ -101,14 +99,16 @@
         "à dix minutes",
         "même ville",
         "tout près",
-        "en ville"
+        "en ville",
+        "je reste dans le coin",
+        "je reste ici"
        ],
        "react": [
         [
-         "Pas loin.",
-         "Not far.",
-         "Nicht weit.",
-         "不远。"
+         "Tant mieux, tu gardes ta boulangerie et tes habitudes !",
+         "Good, you keep your bakery and your habits!",
+         "Umso besser, du behältst deine Bäckerei und deine Gewohnheiten!",
+         "太好了，面包店和老习惯都能留着！"
         ]
        ],
        "next": "s2"
@@ -126,14 +126,16 @@
         "loin d'ici",
         "à Lyon",
         "à Madrid",
-        "au bord de la mer"
+        "au bord de la mer",
+        "je change de ville",
+        "une autre ville"
        ],
        "react": [
         [
-         "Une autre ville ! Ça fait un grand changement.",
-         "Another city! That is a big change.",
-         "Eine andere Stadt! Das ist eine große Veränderung.",
-         "换个城市！变化可大了。"
+         "Oh, un vrai nouveau départ, alors !",
+         "Oh, a real fresh start, then!",
+         "Oh, also ein richtiger Neuanfang!",
+         "哦，那是全新的开始！"
         ]
        ],
        "next": "s2"
@@ -144,30 +146,30 @@
      ],
      "back": [
       [
-       "Moi, j’ai déménagé il y a cinq ans, de l’autre côté du Rhône.",
-       "I moved five years ago, to the other side of the Rhône.",
-       "Ich bin vor fünf Jahren umgezogen, auf die andere Seite der Rhône.",
-       "我五年前搬过家，搬到罗讷河的另一边。"
+       "Moi, la dernière fois, j’ai juste traversé le Rhône !",
+       "Last time, I only crossed the Rhône!",
+       "Beim letzten Mal bin ich nur über die Rhône gezogen!",
+       "我上次搬家只是过了罗讷河！"
       ]
      ],
      "taken": [
       [
-       "Un nouveau quartier, il faut retrouver sa boulangerie.",
-       "A new area, you have to find your bakery again.",
-       "In einem neuen Viertel muss man seine Bäckerei neu finden.",
-       "新街区，得重新找面包店。"
+       "D’accord ! J’espère qu’il y aura une bonne boulangerie en bas.",
+       "Okay! I hope there is a good bakery downstairs.",
+       "Okay! Hoffentlich gibt es unten eine gute Bäckerei.",
+       "好的！希望楼下有家好面包店。"
       ],
       [
-       "Moi, j’ai déménagé il y a cinq ans, avec trois cartons de livres.",
-       "I moved five years ago with three boxes of books.",
-       "Ich bin vor fünf Jahren mit drei Kisten Bücher umgezogen.",
-       "五年前我搬家，带了三箱书。"
+       "Moi, il m’a fallu deux mois pour me sentir chez moi.",
+       "It took me two months to feel at home.",
+       "Ich habe zwei Monate gebraucht, um mich zu Hause zu fühlen.",
+       "我花了两个月才有家的感觉。"
       ],
       [
-       "Moi, j’ai atterri à la Croix-Rousse, ça monte partout.",
-       "I landed in the Croix-Rousse, it goes uphill everywhere.",
-       "Ich bin in der Croix-Rousse gelandet, da geht es überall bergauf.",
-       "我搬到了十字绣坡区，到处是上坡。"
+       "C’est excitant, et un peu fatigant aussi.",
+       "It is exciting, and a bit tiring too.",
+       "Das ist aufregend, und auch ein bisschen anstrengend.",
+       "很兴奋，也有点累人。"
       ]
      ]
     },
@@ -175,18 +177,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu as de l’aide pour les cartons ?",
-       "Do you have help with the boxes?",
-       "Hast du Hilfe bei den Kartons?",
-       "搬纸箱有人帮你吗？"
+       "Tu as des amis pour t’aider à tout porter ?",
+       "Do you have friends to help you carry everything?",
+       "Hast du Freunde, die dir beim Tragen helfen?",
+       "有朋友帮你搬东西吗？"
       ]
      ],
      "again": [
       [
-       "Quelqu’un t’aide à porter les cartons ?",
-       "Does someone help you carry the boxes?",
-       "Hilft dir jemand, die Kartons zu tragen?",
-       "有人帮你搬纸箱吗？"
+       "Quelqu’un va t’aider pour les cartons ?",
+       "Is somebody going to help you with the boxes?",
+       "Hilft dir jemand mit den Kartons?",
+       "有人帮你搬箱子吗？"
       ]
      ],
      "expects": [
@@ -207,10 +209,10 @@
        ],
        "react": [
         [
-         "Des amis qui portent des cartons, ça, c’est bien.",
-         "Friends carrying boxes, that is good.",
-         "Freunde, die Kartons tragen, das ist gut.",
-         "朋友帮着搬箱子，真好。"
+         "Ah, super ! Pense aux pizzas pour les remercier.",
+         "Ah, great! Remember the pizzas to thank them.",
+         "Ah, super! Denk an die Pizza als Dankeschön.",
+         "啊，太好了！记得请他们吃披萨。"
         ]
        ],
        "next": "@end",
@@ -226,20 +228,38 @@
         "non, personne",
         "je me débrouille",
         "non, seul",
-        "une entreprise de déménagement",
-        "des déménageurs",
-        "non, je paie des déménageurs"
+        "je n'ai pas d'aide"
        ],
        "react": [
         [
-         "Ah ouais, à ta façon.",
-         "Oh yeah, your way.",
-         "Ach ja, auf deine Art.",
-         "哦，按你的办法。"
+         "Aïe ! Fais des petits cartons, ton dos te dira merci.",
+         "Ouch! Pack small boxes, your back will thank you.",
+         "Autsch! Pack kleine Kartons, dein Rücken wird es dir danken.",
+         "哎呀！箱子装小一点，你的背会感谢你。"
         ]
        ],
        "next": "@end",
        "answer": "no"
+      },
+      {
+       "id": "firm",
+       "examples": [
+        "une entreprise de déménagement",
+        "des déménageurs",
+        "une entreprise",
+        "non, je paie des déménageurs",
+        "des professionnels",
+        "on a pris des déménageurs"
+       ],
+       "react": [
+        [
+         "Le luxe ! Avec mes livres, j’aurais dû faire pareil.",
+         "Such luxury! With all my books I should have done the same.",
+         "Luxus! Bei meinen vielen Büchern hätte ich das auch tun sollen.",
+         "真奢侈！我那么多书，早该这么办。"
+        ]
+       ],
+       "next": "@end"
       }
      ],
      "takes": [
@@ -248,30 +268,30 @@
      ],
      "back": [
       [
-       "Mes amis sont venus, et moi, j’ai commandé des pizzas.",
-       "My friends came, and I ordered pizzas.",
-       "Meine Freunde sind gekommen, und ich habe Pizzas bestellt.",
-       "朋友们来帮忙，我订了披萨。"
+       "Moi, mes amis sont venus, et j’ai commandé des pizzas pour tout le monde.",
+       "My friends came, and I ordered pizzas for everybody.",
+       "Meine Freunde sind gekommen, und ich habe für alle Pizza bestellt.",
+       "我朋友们都来了，我给大家点了披萨。"
       ]
      ],
      "taken": [
       [
-       "Moi, le premier carton, c’était les livres.",
-       "For me the first box was the books.",
-       "Bei mir war der erste Karton mit den Büchern.",
-       "我的第一个箱子装的是书。"
+       "Moi, j’avais trois cartons de livres. Mes amis m’en parlent encore !",
+       "I had three boxes of books. My friends still talk about it!",
+       "Ich hatte drei Kartons Bücher. Meine Freunde reden heute noch davon!",
+       "我有三箱书，朋友们到现在还念叨！"
       ],
       [
-       "Les cartons, chez moi, ça a pris deux week-ends.",
-       "At mine the boxes took two weekends.",
-       "Bei mir haben die Kartons zwei Wochenenden gedauert.",
-       "我的箱子收拾了两个周末。"
+       "Tout finit par trouver sa place, tu verras.",
+       "Everything finds its place in the end, you will see.",
+       "Am Ende findet alles seinen Platz, du wirst sehen.",
+       "最后什么都会有地方放的，放心。"
       ],
       [
-       "Un déménagement, ça se raconte longtemps après.",
-       "A move gets talked about long afterwards.",
-       "Von einem Umzug erzählt man noch lange danach.",
-       "搬家的故事，事后能讲很久。"
+       "Écris bien sur chaque carton, sinon c’est la catastrophe !",
+       "Label every box well, or it is a disaster!",
+       "Beschrifte jeden Karton gut, sonst wird es eine Katastrophe!",
+       "每个箱子都写清楚，不然就惨了！"
       ]
      ]
     }
@@ -300,10 +320,10 @@
     ],
     "react": [
      [
-      "Ah, raconte-moi cet objet.",
-      "Ah, tell me about that object.",
-      "Ah, erzähl mir von diesem Gegenstand.",
-      "啊，讲讲这件东西。"
+      "Oh, j’aime beaucoup les objets qui racontent quelque chose.",
+      "Oh, I really like objects that tell a story.",
+      "Oh, ich mag Dinge sehr, die etwas erzählen.",
+      "哦，我很喜欢有故事的东西。"
      ]
     ],
     "next": "s1",
@@ -346,126 +366,124 @@
      "id": "s1",
      "say": [
       [
-       "Il vient d’où, cet objet ?",
-       "Where does it come from, that object?",
-       "Woher kommt dieser Gegenstand?",
-       "这件东西是从哪儿来的？"
+       "Et qu’est-ce qu’il a de si spécial, pour toi ?",
+       "And what is so special about it for you?",
+       "Und was ist für dich so besonders daran?",
+       "它对你来说特别在哪儿？"
       ]
      ],
      "again": [
       [
-       "Tu l’as eu comment, cet objet ?",
-       "How did you get that object?",
-       "Wie bist du an diesen Gegenstand gekommen?",
-       "你是怎么得到这件东西的？"
+       "Pourquoi est-ce que tu y tiens autant ?",
+       "Why does it mean so much to you?",
+       "Warum hängst du so daran?",
+       "你为什么这么珍惜它？"
       ]
      ],
      "expects": [
       {
-       "id": "gift",
+       "id": "memory",
        "examples": [
+        "c'est un souvenir",
         "un cadeau",
-        "on me l'a offert",
-        "mon père me l'a offert",
-        "ma mère me l'a donné",
-        "un cadeau d'un ami",
-        "je l'ai reçu pour mon anniversaire",
-        "c'est un cadeau",
-        "offert par ma sœur",
-        "un ami me l'a offert"
+        "c'est un cadeau de ma mère",
+        "ça me rappelle ma grand-mère",
+        "il était à mon grand-père",
+        "c'est un souvenir de famille",
+        "un ami me l'a offert",
+        "ça me rappelle un voyage",
+        "ça me rappelle mon enfance",
+        "il vient de ma famille"
        ],
        "react": [
         [
-         "Un cadeau, donc avec une histoire.",
-         "A gift, so with a story.",
-         "Ein Geschenk, also mit Geschichte.",
-         "是礼物，那就有故事。"
+         "Ah, alors il est irremplaçable.",
+         "Ah, then it is irreplaceable.",
+         "Ah, dann ist er unersetzlich.",
+         "啊，那它是无可替代的。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "family",
+       "id": "beauty",
        "examples": [
-        "elle l'avait toujours",
-        "elle la portait toujours",
-        "ma grand-mère",
-        "de ma famille",
-        "je l'ai hérité",
-        "mon grand-père me l'a laissé",
-        "il appartenait à ma mère",
-        "ça vient de ma famille",
-        "de mes parents",
-        "de ma grand-mère",
-        "un héritage",
-        "il était à mon père"
+        "il est beau",
+        "elle est belle",
+        "j'aime la couleur",
+        "la couleur",
+        "il est très joli",
+        "elle est vieille et belle",
+        "la forme",
+        "je le trouve beau",
+        "c'est très beau",
+        "il est unique"
        ],
        "react": [
         [
-         "Un objet de famille.",
-         "A family object.",
-         "Ein Familienstück.",
-         "家里传下来的。"
+         "Oui, parfois on tombe juste amoureux d’une jolie chose.",
+         "Yes, sometimes you simply fall in love with a pretty thing.",
+         "Ja, manchmal verliebt man sich einfach in etwas Schönes.",
+         "是啊，有时候就是会爱上一件漂亮的东西。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "bought",
+       "id": "use",
        "examples": [
-        "je l'ai acheté",
-        "chiné",
-        "au marché aux puces",
-        "dans un magasin",
-        "en voyage",
-        "sur un marché",
-        "j'ai trouvé ça dans une brocante",
-        "chez un antiquaire",
-        "en vacances",
-        "acheté en voyage"
+        "il est pratique",
+        "il est confortable",
+        "c'est confortable",
+        "je l'utilise tous les jours",
+        "c'est utile",
+        "très pratique",
+        "je m'en sers beaucoup",
+        "il est solide",
+        "il me détend"
        ],
        "react": [
         [
-         "Une trouvaille !",
-         "A find!",
-         "Ein Fund!",
-         "淘到宝了！"
+         "Au moins, il ne prend pas la poussière !",
+         "At least it does not gather dust!",
+         "Wenigstens setzt es keinen Staub an!",
+         "至少它不会放着积灰！"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "person",
-      "place",
+      "reason",
+      "thing",
       "any"
      ],
      "back": [
       [
-       "Mon fauteuil vert, je l’ai trouvé aux puces de la Croix-Rousse.",
-       "I found my green armchair at the flea market of the Croix-Rousse.",
-       "Meinen grünen Sessel habe ich auf dem Flohmarkt der Croix-Rousse gefunden.",
-       "我的绿色扶手椅，是在十字红山坡的跳蚤市场淘到的。"
+       "Mon fauteuil vert, je l’ai trouvé aux puces et je l’ai porté jusqu’au troisième étage !",
+       "I found my green armchair at the flea market and carried it up to the third floor!",
+       "Meinen grünen Sessel habe ich auf dem Flohmarkt gefunden und in den dritten Stock getragen!",
+       "我的绿扶手椅是跳蚤市场淘来的，还一路扛上了三楼！"
       ]
      ],
      "taken": [
       [
-       "Mon fauteuil vert vient du marché aux puces de la Croix-Rousse.",
-       "My green armchair comes from the Croix-Rousse flea market.",
-       "Mein grüner Sessel stammt vom Flohmarkt der Croix-Rousse.",
-       "我的绿扶手椅来自十字绣坡的跳蚤市场。"
+       "C’est difficile à expliquer, mais je vois très bien.",
+       "It is hard to explain, but I know exactly what you mean.",
+       "Schwer zu erklären, aber ich weiß genau, was du meinst.",
+       "很难解释，但我完全明白。"
       ],
       [
-       "Je me demande comment il est arrivé chez toi.",
-       "I wonder how it ended up at your place.",
-       "Ich frage mich, wie er zu dir gekommen ist.",
-       "我在想它是怎么到你家的。"
+       "J’aime bien quand tu me racontes ça.",
+       "I like it when you tell me this.",
+       "Ich mag es, wenn du mir so etwas erzählst.",
+       "我喜欢听你讲这些。"
       ],
       [
-       "On s’attache à des choses qu’on ne saurait pas expliquer.",
-       "We get attached to things we cannot explain.",
-       "Man hängt an Dingen, die man nicht erklären kann.",
-       "人会对一些说不清的东西产生感情。"
+       "Ça lui donne une histoire, du coup.",
+       "That gives it a story, then.",
+       "Damit bekommt es eine Geschichte.",
+       "这样它就有故事了。"
       ]
      ]
     },
@@ -474,9 +492,9 @@
      "say": [
       [
        "Tu t’en sers tous les jours, ou tu le gardes précieusement ?",
-       "Do you use it every day, or keep it carefully?",
-       "Benutzt du ihn jeden Tag, oder bewahrst du ihn sorgfältig auf?",
-       "你每天都用它，还是好好收藏着？"
+       "Do you use it every day, or do you keep it safe?",
+       "Benutzt du es jeden Tag oder hütest du es wie einen Schatz?",
+       "你每天都用，还是小心收着？"
       ]
      ],
      "again": [
@@ -504,13 +522,13 @@
        ],
        "react": [
         [
-         "Il s’use, mais il sert, bien.",
-         "It wears, but it serves, good.",
-         "Er nutzt sich ab, aber er dient, gut.",
-         "会用旧，但派上用场，很好。"
+         "C’est bien, un objet doit vivre !",
+         "That is good, an object should be used!",
+         "Gut so, ein Gegenstand soll leben!",
+         "真好，东西就该用起来！"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "kept",
@@ -528,13 +546,13 @@
        ],
        "react": [
         [
-         "Ah, bien rangé alors, comme un trésor.",
-         "Ah, well stored, like a treasure.",
-         "Ah, gut aufbewahrt, wie ein Schatz.",
-         "啊，好好收着，像宝贝一样。"
+         "Je fais pareil avec le carnet de Jeanne, il ne sort presque jamais.",
+         "I do the same with Jeanne's notebook, it hardly ever comes out.",
+         "Mache ich mit Jeannes Heft genauso, es kommt fast nie raus.",
+         "珍妮的笔记本我也这样收着，几乎不拿出来。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -551,22 +569,123 @@
      ],
      "taken": [
       [
-       "Le carnet de Jeanne, chez moi, reste sur l’étagère.",
-       "Jeanne’s notebook stays on my shelf.",
-       "Jeannes Heft steht bei mir im Regal.",
-       "珍妮的小本子放在我书架上。"
+       "Je comprends. Certains objets, on les voit tous les jours sans les toucher.",
+       "I understand. Some objects you see every day without touching them.",
+       "Verstehe. Manche Dinge sieht man jeden Tag, ohne sie anzufassen.",
+       "我懂。有些东西天天看见，却不去碰。"
       ],
       [
-       "Je comprends mieux pourquoi tu y tiens.",
-       "I understand better why you care about it.",
-       "Ich verstehe besser, warum er dir wichtig ist.",
-       "我更明白你为什么这么在意它了。"
+       "Chez moi, le chat d’Odette s’est installé sur le mien.",
+       "At my place, Odette's cat has settled on mine.",
+       "Bei mir hat sich Odettes Katze auf meinem breitgemacht.",
+       "在我家，奥黛特的猫已经霸占了我的那件。"
       ],
       [
-       "Un objet bien placé, ça change une pièce.",
-       "A well-placed object changes a room.",
-       "Ein gut platzierter Gegenstand verändert einen Raum.",
-       "摆对了位置的东西，能让整个房间不同。"
+       "L’essentiel, c’est qu’il soit bien chez toi.",
+       "The main thing is that it is happy at your place.",
+       "Hauptsache, es hat es gut bei dir.",
+       "关键是它在你家待得好好的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et si tu déménageais, tu l’emporterais en premier ?",
+       "And if you moved, would you take it first?",
+       "Und wenn du umziehen würdest, würdest du es als Erstes mitnehmen?",
+       "如果搬家，你会先带走它吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu le prendrais avec toi, dans un nouvel appartement ?",
+       "Would you take it with you to a new flat?",
+       "Würdest du es in eine neue Wohnung mitnehmen?",
+       "换新公寓你会带上它吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "évidemment",
+        "oui, tout de suite",
+        "absolument",
+        "sans hésiter",
+        "je l'emporterais partout",
+        "oui, en premier"
+       ],
+       "react": [
+        [
+         "Je m’en doutais ! On ne laisse pas un ami derrière soi.",
+         "I thought so! You do not leave a friend behind.",
+         "Dachte ich mir! Einen Freund lässt man nicht zurück.",
+         "我就知道！哪能把朋友丢下。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "peut-être pas",
+        "non, pas en premier",
+        "il est trop lourd",
+        "pas forcément",
+        "je ne pense pas",
+        "non, il est trop grand",
+        "je ne sais pas",
+        "d'abord mon chat",
+        "d'abord mes livres"
+       ],
+       "react": [
+        [
+         "Haha, d’accord, il attendra le deuxième voyage !",
+         "Haha, all right, it can wait for the second trip!",
+         "Haha, okay, dann wartet es auf die zweite Fuhre!",
+         "哈哈，好吧，那它等第二趟！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui, même si mon fauteuil ne passe pas dans l’escalier !",
+       "I would, even if my armchair does not fit through the stairwell!",
+       "Ich schon, auch wenn mein Sessel nicht durchs Treppenhaus passt!",
+       "我会，哪怕扶手椅过不了楼梯！"
+      ]
+     ],
+     "taken": [
+      [
+       "On ne sait vraiment ce qu’on aime que le jour des cartons !",
+       "You only really know what you love on packing day!",
+       "Was man wirklich mag, merkt man erst beim Packen!",
+       "到打包那天才知道自己真正喜欢什么！"
+      ],
+      [
+       "Moi, je mettrais le carnet de Jeanne dans mon sac.",
+       "I would put Jeanne's notebook in my bag.",
+       "Ich würde Jeannes Heft in meine Tasche stecken.",
+       "我会把珍妮的笔记本放进包里。"
+      ],
+      [
+       "Il a de la chance d’être chez toi, cet objet.",
+       "That object is lucky to be with you.",
+       "Das Ding hat Glück, dass es bei dir ist.",
+       "这件东西跟着你真有福气。"
       ]
      ]
     }
@@ -595,19 +714,19 @@
     ],
     "react": [
      [
-      "Ah, la vue !",
-      "Ah, the view!",
-      "Ah, die Aussicht!",
-      "啊，景色！"
+      "Oh, la chance ! Une vue, ça change tout.",
+      "Oh, lucky you! A view changes everything.",
+      "Oh, du hast Glück! Eine Aussicht macht viel aus.",
+      "哦，真幸运！有风景就是不一样。"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Une vue qui ne dit rien, on finit par la remplir avec des plantes.",
-      "A view that says nothing, you end up filling with plants.",
-      "Eine nichtssagende Aussicht füllt man irgendwann mit Pflanzen.",
-      "没什么看头的景色，最后会用植物来填满。"
+      "Ah, dommage. Reste à mettre un joli rideau, alors.",
+      "Ah, pity. A pretty curtain will have to do, then.",
+      "Ah, schade. Dann bleibt nur ein hübscher Vorhang.",
+      "啊，可惜。那就挂个漂亮窗帘吧。"
      ]
     ],
     "keys": [
@@ -646,18 +765,18 @@
      "id": "s1",
      "say": [
       [
-       "Elle change selon les heures de la journée ?",
-       "Does it change with the hours of the day?",
-       "Verändert er sich mit den Tageszeiten?",
-       "它会随着一天里的时间而变化吗？"
+       "Et la lumière, elle change beaucoup dans la journée ?",
+       "And the light, does it change a lot during the day?",
+       "Und das Licht, ändert es sich am Tag sehr?",
+       "一天里光线变化大吗？"
       ]
      ],
      "again": [
       [
-       "La lumière est différente le matin et le soir ?",
-       "Is the light different in the morning and in the evening?",
-       "Ist das Licht morgens und abends anders?",
-       "早上和晚上的光线不一样吗？"
+       "C’est très différent entre le matin et le soir ?",
+       "Is it very different between morning and evening?",
+       "Ist es morgens und abends sehr unterschiedlich?",
+       "早上和晚上差别大吗？"
       ]
      ],
      "expects": [
@@ -677,10 +796,10 @@
        ],
        "react": [
         [
-         "Quelle lumière !",
-         "What light!",
-         "Was für ein Licht!",
-         "多好的光！"
+         "On ne s’en lasse pas, hein !",
+         "You never get tired of it, do you!",
+         "Da sieht man sich nicht satt, was!",
+         "怎么看都不腻吧！"
         ]
        ],
        "next": "s2",
@@ -694,18 +813,16 @@
         "non, toujours pareil",
         "pas beaucoup",
         "peu",
-        "non, c'est un mur",
         "non, pas du tout",
         "ça ne change pas",
-        "un mur",
         "un peu"
        ],
        "react": [
         [
-         "Toujours pareil, alors.",
-         "Always the same, then.",
-         "Immer gleich also.",
-         "那就一直不变。"
+         "Bon, au moins, pas de surprise !",
+         "Well, at least no surprises!",
+         "Na, wenigstens keine Überraschungen!",
+         "好吧，至少没有意外！"
         ]
        ],
        "next": "s2",
@@ -718,30 +835,30 @@
      ],
      "back": [
       [
-       "Chez moi, la lumière sur les toits change toute la journée.",
-       "At mine, the light on the roofs changes all day long.",
-       "Bei mir verändert sich das Licht auf den Dächern den ganzen Tag.",
-       "我这儿，屋顶上的光线一整天都在变。"
+       "Chez moi, les toits de Lyon deviennent presque roses en fin de journée.",
+       "At my place, the roofs of Lyon turn almost pink at the end of the day.",
+       "Bei mir werden die Dächer von Lyon am Abend fast rosa.",
+       "在我家，傍晚里昂的屋顶几乎变成粉红色。"
       ]
      ],
      "taken": [
       [
-       "Chez moi, la vue, ce sont des toits et un bout de colline.",
-       "At mine the view is rooftops and a bit of hill.",
-       "Bei mir sieht man Dächer und ein Stück Hügel.",
-       "我这儿的景色是屋顶和一小块山坡。"
+       "Il faudrait prendre une photo à chaque heure, pour voir.",
+       "You should take a photo every hour, just to see.",
+       "Man müsste jede Stunde ein Foto machen, zum Vergleich.",
+       "应该每小时拍一张照片看看。"
       ],
       [
-       "Moi, je laisse la fenêtre de la cuisine ouverte en cuisinant.",
-       "I leave the kitchen window open while cooking.",
-       "Beim Kochen lasse ich das Küchenfenster offen.",
-       "做饭时我开着厨房窗。"
+       "Moi, je n’avais jamais fait attention avant d’habiter ici.",
+       "I had never paid attention before living here.",
+       "Ich habe früher nie darauf geachtet, erst seit ich hier wohne.",
+       "住到这儿之前，我从没注意过。"
       ],
       [
-       "Moi, je compte les cheminées en buvant mon café.",
-       "I count the chimneys over my coffee.",
-       "Ich zähle beim Kaffee die Schornsteine.",
-       "我喝咖啡时数烟囱。"
+       "Tu regardes bien, je trouve.",
+       "You look closely, I think.",
+       "Du schaust genau hin, finde ich.",
+       "我觉得你观察得很仔细。"
       ]
      ]
     },
@@ -749,10 +866,10 @@
      "id": "s2",
      "say": [
       [
-       "Tu regardes plutôt le matin ou le soir ?",
-       "Do you look rather in the morning or in the evening?",
+       "Tu regardes plutôt dehors le matin ou le soir ?",
+       "Do you look outside more in the morning or in the evening?",
        "Schaust du eher morgens oder abends hinaus?",
-       "你更多是早上看还是晚上看？"
+       "你更常在早上还是晚上看窗外？"
       ]
      ],
      "again": [
@@ -780,13 +897,13 @@
        ],
        "react": [
         [
-         "Avec un café.",
-         "With a coffee.",
-         "Mit einem Kaffee.",
-         "配杯咖啡。"
+         "Moi aussi, je commence par là, avec une tasse à la main.",
+         "I start with that too, with a cup in my hand.",
+         "So fange ich auch an, mit einer Tasse in der Hand.",
+         "我也是这样开始一天，手里端着杯子。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "evening",
@@ -804,13 +921,13 @@
        ],
        "react": [
         [
-         "Ah oui, le soir.",
-         "Ah yes, the evening.",
-         "Ach ja, abends.",
-         "啊，晚上。"
+         "Ah, quand les lumières s’allument une par une, j’adore.",
+         "Ah, when the lights come on one by one, I love that.",
+         "Ah, wenn nacheinander die Lichter angehen, das liebe ich.",
+         "啊，灯一盏盏亮起来的时候，我好喜欢。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "any",
@@ -828,13 +945,13 @@
        ],
        "react": [
         [
-         "Pas d’heure précise, alors.",
-         "No set time, then.",
-         "Keine feste Zeit also.",
-         "那就没有固定时间。"
+         "Haha, tu dois connaître tout le quartier, à force !",
+         "Haha, by now you must know the whole neighbourhood!",
+         "Haha, da kennst du sicher schon die ganze Nachbarschaft!",
+         "哈哈，看久了你一定认识整个街区！"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -850,22 +967,165 @@
      ],
      "taken": [
       [
-       "Chez moi, le soir, la fenêtre fait un peu théâtre.",
-       "At mine in the evening, the window is a bit of theatre.",
-       "Bei mir wird das Fenster abends zum Theater.",
-       "晚上我家窗外像一场小戏。"
+       "Moi, je peux rester là dix minutes sans rien faire.",
+       "I can stay there for ten minutes doing nothing.",
+       "Ich kann da zehn Minuten stehen und nichts tun.",
+       "我能在那儿待十分钟什么都不干。"
       ],
       [
-       "Chez moi, la lumière sur les toits est rose vers sept heures.",
-       "At mine, the roofs go pink around seven.",
-       "Bei mir sind die Dächer gegen sieben rosa.",
-       "我这儿七点前后屋顶是粉色的。"
+       "C’est la meilleure des télés, une fenêtre !",
+       "A window is the best television!",
+       "Ein Fenster ist der beste Fernseher!",
+       "窗户就是最好的电视！"
       ],
       [
-       "Chez moi, la fenêtre me sert de petit cinéma.",
-       "At mine, the window is my little cinema.",
-       "Bei mir ist das Fenster mein kleines Kino.",
-       "我家的窗户就是我的小电影院。"
+       "D’accord. Ici, le soir, je compte les cheminées.",
+       "Okay. Here, in the evening, I count the chimneys.",
+       "Okay. Ich zähle hier abends die Schornsteine.",
+       "好的。我晚上在这儿数烟囱。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et si tu pouvais choisir, tu voudrais voir quoi de ta fenêtre ?",
+       "And if you could choose, what would you like to see from your window?",
+       "Und wenn du wählen könntest, was würdest du gern aus deinem Fenster sehen?",
+       "如果能选，你想从窗户看到什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce serait quoi, la vue de tes rêves ?",
+       "What would be the view of your dreams?",
+       "Was wäre deine Traumaussicht?",
+       "你梦想中的窗景是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sea",
+       "examples": [
+        "la mer",
+        "l'océan",
+        "une plage",
+        "le bord de mer",
+        "la mer, bien sûr",
+        "un lac",
+        "une rivière",
+        "de l'eau"
+       ],
+       "react": [
+        [
+         "Ah, on partagerait la même fenêtre, alors !",
+         "Ah, then we would share the same window!",
+         "Ah, dann könnten wir uns ein Fenster teilen!",
+         "啊，那我们可以共用一扇窗！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "la montagne",
+        "les montagnes",
+        "une forêt",
+        "des arbres",
+        "un jardin",
+        "la campagne",
+        "la nature",
+        "un parc",
+        "les étoiles"
+       ],
+       "react": [
+        [
+         "Oh oui, avec le chant des oiseaux en plus.",
+         "Oh yes, with birdsong as well.",
+         "Oh ja, und dazu noch Vogelgesang.",
+         "哦对，还有鸟叫声。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "la ville",
+        "une grande ville",
+        "Paris",
+        "la tour Eiffel",
+        "New York",
+        "les toits de Paris",
+        "une rue animée",
+        "une belle place",
+        "des lumières"
+       ],
+       "react": [
+        [
+         "Une ville la nuit, c’est un spectacle, c’est vrai !",
+         "A city at night is quite a show, true!",
+         "Eine Stadt bei Nacht ist ein Schauspiel, stimmt!",
+         "夜晚的城市确实是一场秀！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "rien",
+        "la même chose",
+        "je ne changerais rien",
+        "la mienne me plaît",
+        "la même vue",
+        "j'aime ma vue",
+        "rien d'autre",
+        "je garde la mienne"
+       ],
+       "react": [
+        [
+         "Alors tu as déjà tout ce qu’il te faut !",
+         "Then you already have everything you need!",
+         "Dann hast du schon alles, was du brauchst!",
+         "那你已经什么都不缺了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "La mer, sans hésiter ! Mais à Lyon, ça va être compliqué.",
+       "The sea, no question! But in Lyon that will be tricky.",
+       "Das Meer, ganz klar! Aber in Lyon wird das schwierig.",
+       "当然是大海！不过在里昂可不容易。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça, ce serait un réveil de rêve !",
+       "Now that would be a dream way to wake up!",
+       "Das wäre ein Traum beim Aufwachen!",
+       "那样醒来简直像做梦！"
+      ],
+      [
+       "Envoie-moi une carte postale de là-bas !",
+       "Send me a postcard from there!",
+       "Schick mir von dort eine Postkarte!",
+       "到时从那儿给我寄张明信片！"
+      ],
+      [
+       "On a le droit de rêver, après tout.",
+       "We are allowed to dream, after all.",
+       "Träumen darf man ja schließlich.",
+       "毕竟做梦是允许的。"
       ]
      ]
     }

@@ -27,19 +27,19 @@
     ],
     "react": [
      [
-      "Ah, ton chez-toi !",
-      "Ah, your place!",
-      "Ah, dein Zuhause!",
-      "啊，你的小窝！"
+      "Ah, je t’imagine déjà chez toi !",
+      "Ah, I can already picture you at home!",
+      "Ah, ich sehe dich schon zu Hause!",
+      "啊，我已经能想象你在家的样子了！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Chacun trouve son endroit, petit ou grand.",
-      "Everybody finds a place, small or big.",
-      "Jeder findet seinen Platz, klein oder groß.",
-      "每个人都能找到自己的地方，无论大小。"
+      "Ah, d’accord. On ne choisit pas toujours.",
+      "Ah, okay. We cannot always choose.",
+      "Ah, okay. Man kann es sich nicht immer aussuchen.",
+      "啊，好的。有时候没得选。"
      ]
     ],
     "keys": [
@@ -79,121 +79,102 @@
      "id": "s1",
      "say": [
       [
-       "Il y a combien de pièces ?",
-       "How many rooms are there?",
-       "Wie viele Zimmer gibt es?",
-       "有几个房间？"
+       "Et c’est bien, là-bas ?",
+       "And is it nice there?",
+       "Und ist es schön dort?",
+       "那儿好吗？"
       ]
      ],
      "again": [
       [
-       "Tu as combien de pièces ?",
-       "How many rooms do you have?",
-       "Wie viele Zimmer hast du?",
-       "你有几个房间？"
+       "Tu aimes habiter là ?",
+       "Do you like living there?",
+       "Wohnst du gern dort?",
+       "你喜欢住在那儿吗？"
       ]
      ],
      "expects": [
       {
-       "id": "few",
+       "id": "yes",
        "examples": [
-        "une",
-        "deux",
-        "un seul",
-        "une pièce",
-        "deux pièces",
-        "un studio",
-        "une pièce principale",
-        "juste une chambre",
-        "un peu",
-        "pas beaucoup"
+        "oui",
+        "oui, très bien",
+        "oui, beaucoup",
+        "oui, c'est calme",
+        "j'adore",
+        "oui, c'est joli",
+        "je suis bien",
+        "ça me plaît",
+        "oui, j'aime mon quartier",
+        "oui, ça va"
        ],
        "react": [
         [
-         "Petit, mais ça se range bien.",
-         "Small, but easy to keep tidy.",
-         "Klein, aber leicht aufzuräumen.",
-         "小，不过好收拾。"
+         "C’est le plus important !",
+         "That is what matters most!",
+         "Das ist das Wichtigste!",
+         "这才是最重要的！"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "some",
+       "id": "no",
        "examples": [
-        "trois",
-        "quatre",
-        "trois pièces",
-        "quatre pièces",
-        "un salon et deux chambres",
-        "une cuisine et deux chambres",
-        "un salon, une cuisine, une chambre",
-        "cinq",
-        "trois ou quatre"
+        "non",
+        "pas vraiment",
+        "pas trop",
+        "non, c'est trop petit",
+        "il y a du bruit",
+        "c'est trop loin",
+        "non, c'est cher",
+        "bof",
+        "c'est trop petit",
+        "non, je veux changer"
        ],
        "react": [
         [
-         "Ça fait de la place.",
-         "That makes some room.",
-         "Das gibt Platz.",
-         "有点空间。"
+         "Oh, mince. J’espère que tu trouveras mieux un jour.",
+         "Oh, too bad. I hope you find something better one day.",
+         "Oh, schade. Hoffentlich findest du mal etwas Besseres.",
+         "哦，真可惜。希望你以后能找到更好的。"
         ]
        ],
-       "next": "s2"
-      },
-      {
-       "id": "many",
-       "examples": [
-        "beaucoup",
-        "plusieurs",
-        "six",
-        "sept",
-        "huit",
-        "je ne sais pas, beaucoup",
-        "dix",
-        "une dizaine",
-        "plein"
-       ],
-       "react": [
-        [
-         "Ça fait beaucoup de portes !",
-         "That is a lot of doors!",
-         "Das sind viele Türen!",
-         "门可不少！"
-        ]
-       ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "amount"
+      "yesno",
+      "feeling"
      ],
      "back": [
       [
-       "Moi, j’ai trois pièces, au troisième étage, sans ascenseur.",
-       "I have three rooms, on the third floor, with no lift.",
-       "Ich habe drei Zimmer im dritten Stock, ohne Aufzug.",
-       "我有三个房间，在四楼，没有电梯。"
+       "Moi, j’adore mon appartement, mais trois étages sans ascenseur, ouf !",
+       "I love my flat, but three floors without a lift, phew!",
+       "Ich liebe meine Wohnung, aber drei Stockwerke ohne Aufzug, puh!",
+       "我很爱我的公寓，不过三楼没电梯，累！"
       ]
      ],
      "taken": [
       [
-       "Je me fais une idée de l’espace.",
-       "I get an idea of the space.",
-       "Ich bekomme eine Vorstellung vom Platz.",
-       "我对空间大小有数了。"
+       "D’accord ! Moi, j’ai mis un an à m’habituer.",
+       "Okay! It took me a year to get used to mine.",
+       "Okay! Ich habe ein Jahr gebraucht, um mich einzugewöhnen.",
+       "好的！我当时花了一年才习惯。"
       ],
       [
-       "Les pièces comptent moins que la lumière.",
-       "Rooms matter less than light.",
-       "Die Zahl der Zimmer zählt weniger als das Licht.",
-       "比起房间数，光线更重要。"
+       "Je vois. Un chez-soi, ça se construit petit à petit.",
+       "I see. A home takes shape little by little.",
+       "Verstehe. Ein Zuhause entsteht nach und nach.",
+       "明白了。家是一点一点布置出来的。"
       ],
       [
-       "Ça va, trois pièces, ça me suffit.",
-       "Fine, three rooms are enough for me.",
-       "Na ja, drei Zimmer reichen mir.",
-       "三间房，我觉得够了。"
+       "Ah oui, je vois ce que tu veux dire.",
+       "Ah yes, I see what you mean.",
+       "Ah ja, ich weiß, was du meinst.",
+       "啊，我懂你的意思。"
       ]
      ]
     },
@@ -201,18 +182,18 @@
      "id": "s2",
      "say": [
       [
-       "Quelle est ta pièce préférée ?",
-       "Which is your favourite room?",
-       "Was ist dein Lieblingszimmer?",
-       "你最喜欢哪个房间？"
+       "C’est quoi, ton coin préféré ?",
+       "What is your favourite spot?",
+       "Was ist dein Lieblingsplatz?",
+       "你最喜欢哪个角落？"
       ]
      ],
      "again": [
       [
-       "Tu préfères quelle pièce, chez toi ?",
-       "Which room do you prefer at home?",
-       "Welchen Raum magst du bei dir am liebsten?",
-       "你家里最喜欢哪一间？"
+       "Tu es bien où, chez toi ?",
+       "Where do you feel best at home?",
+       "Wo bist du zu Hause am liebsten?",
+       "在家里你最爱待在哪儿？"
       ]
      ],
      "expects": [
@@ -228,10 +209,10 @@
        ],
        "react": [
         [
-         "Moi aussi !",
-         "Me too!",
-         "Ich auch!",
-         "我也是！"
+         "Moi aussi ! On pourrait boire un thé là-bas.",
+         "Me too! We could have a tea there.",
+         "Ich auch! Da könnten wir einen Tee trinken.",
+         "我也是！我们可以在那儿喝杯茶。"
         ]
        ],
        "next": "@end"
@@ -241,7 +222,6 @@
        "examples": [
         "le salon",
         "le séjour",
-        "la salle à manger",
         "le canapé",
         "le salon, je crois",
         "ma salle de séjour",
@@ -249,10 +229,10 @@
        ],
        "react": [
         [
-         "Le salon, ouais.",
-         "The living room, yeah.",
-         "Das Wohnzimmer, ja.",
-         "客厅，对。"
+         "Un bon canapé, et la soirée est parfaite !",
+         "A good sofa and the evening is perfect!",
+         "Ein gutes Sofa, und der Abend ist perfekt!",
+         "有张好沙发，晚上就完美了！"
         ]
        ],
        "next": "@end"
@@ -262,17 +242,18 @@
        "examples": [
         "la chambre",
         "ma chambre",
-        "mon bureau",
         "la chambre bien sûr",
         "ma chambre est la meilleure",
-        "chambre"
+        "chambre",
+        "mon lit",
+        "dans mon lit"
        ],
        "react": [
         [
-         "Pour souffler.",
-         "To catch your breath.",
-         "Zum Durchatmen.",
-         "用来喘口气。"
+         "Je te comprends, on y est tranquille.",
+         "I understand you, it is quiet there.",
+         "Versteh ich, da hat man seine Ruhe.",
+         "我懂，那里很清静。"
         ]
        ],
        "next": "@end"
@@ -281,21 +262,41 @@
        "id": "other",
        "examples": [
         "le balcon",
-        "la salle de bain",
         "le jardin",
         "la terrasse",
-        "le bureau",
-        "l'entrée",
-        "le couloir",
-        "le garage",
-        "la salle de bains"
+        "mon jardin",
+        "dehors",
+        "sur le balcon",
+        "mon balcon",
+        "dans le jardin"
        ],
        "react": [
         [
-         "Tiens, original !",
-         "Oh, original!",
-         "Oh, originell!",
-         "咦，挺别致的！"
+         "Oh, quelle chance, un petit coin dehors !",
+         "Oh, lucky you, a little spot outside!",
+         "Oh, was für ein Glück, ein Plätzchen draußen!",
+         "哦，真幸福，外面有个小角落！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bath",
+       "examples": [
+        "la salle de bain",
+        "la salle de bains",
+        "la baignoire",
+        "la douche",
+        "l'entrée",
+        "le couloir",
+        "le garage"
+       ],
+       "react": [
+        [
+         "Haha, je ne m’attendais pas à ça !",
+         "Haha, I did not expect that!",
+         "Haha, damit habe ich nicht gerechnet!",
+         "哈哈，这我可没想到！"
         ]
        ],
        "next": "@end"
@@ -307,30 +308,30 @@
      ],
      "back": [
       [
-       "Moi, c’est ma cuisine, à cause de la grande table en bois.",
-       "Mine is my kitchen, because of the big wooden table.",
-       "Bei mir ist es die Küche, wegen des großen Holztisches.",
-       "我最喜欢厨房，因为那张大木桌。"
+       "Moi, c’est la cuisine. J’y mange, j’y lis, j’y danse !",
+       "For me it is the kitchen. I eat, read and dance there!",
+       "Bei mir ist es die Küche. Da esse, lese und tanze ich!",
+       "我最爱厨房。吃饭、看书、跳舞都在那儿！"
       ]
      ],
      "taken": [
       [
-       "Chez moi, le fauteuil vert est mon coin préféré.",
-       "At mine, the green armchair is my favourite spot.",
-       "Bei mir ist der grüne Sessel mein Lieblingsplatz.",
-       "我家的绿色扶手椅是我最爱的角落。"
+       "Oh, je m’y verrais bien avec un livre.",
+       "Oh, I can see myself there with a book.",
+       "Oh, da sehe ich mich schon mit einem Buch.",
+       "哦，我也想拿本书待在那儿。"
       ],
       [
-       "Moi, c’est la cuisine, avec le carrelage jaune.",
-       "Mine is the kitchen, with the yellow tiles.",
-       "Bei mir ist es die Küche mit den gelben Fliesen.",
-       "我的是厨房，有黄瓷砖那间。"
+       "Ça a l’air sympa, chez toi !",
+       "Your place sounds nice!",
+       "Bei dir klingt es nett!",
+       "你家听起来真不错！"
       ],
       [
-       "Je pourrais presque m’y asseoir avec toi.",
-       "I could almost sit there with you.",
-       "Ich könnte mich fast mit dir dorthin setzen.",
-       "我几乎能和你一起坐在那里。"
+       "Alors, garde bien ta place !",
+       "Then keep your spot!",
+       "Dann lass dir den Platz nicht wegnehmen!",
+       "那可要守好你的位置！"
       ]
      ]
     }
@@ -360,19 +361,19 @@
     ],
     "react": [
      [
-      "Ah, ta chambre !",
-      "Ah, your bedroom!",
-      "Ah, dein Zimmer!",
-      "啊，你的卧室！"
+      "Ah, la chambre, c’est important !",
+      "Ah, the bedroom is important!",
+      "Ah, das Schlafzimmer ist wichtig!",
+      "啊，卧室很重要！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Ça arrive, une chambre qui ne plaît pas tout de suite.",
-      "It happens, a bedroom you do not like at once.",
-      "Das kommt vor, ein Schlafzimmer, das einem nicht gleich gefällt.",
-      "有时一个卧室不会一下子就让人喜欢。"
+      "Oh, dommage. Elle a peut-être besoin d’un peu de couleur.",
+      "Oh, pity. Maybe it needs a bit of colour.",
+      "Oh, schade. Vielleicht braucht es etwas Farbe.",
+      "哦，可惜。也许需要加点颜色。"
      ]
     ],
     "keys": [
@@ -408,88 +409,111 @@
      "id": "s1",
      "say": [
       [
-       "Elle est de quelle couleur ?",
-       "What colour is it?",
-       "Welche Farbe hat es?",
-       "是什么颜色的？"
+       "Et tu y fais quoi, à part dormir ?",
+       "And what do you do there, besides sleeping?",
+       "Und was machst du da, außer schlafen?",
+       "除了睡觉，你还在那儿做什么？"
       ]
      ],
      "again": [
       [
-       "C’est quelle couleur, chez toi ?",
-       "What colour is it at your place?",
-       "Welche Farbe hat es bei dir?",
-       "你那里是什么颜色？"
+       "Tu y passes du temps, dans ta chambre ?",
+       "Do you spend time in your room?",
+       "Verbringst du viel Zeit in deinem Zimmer?",
+       "你常待在卧室里吗？"
       ]
      ],
      "expects": [
       {
-       "id": "light",
+       "id": "read",
        "examples": [
-        "blanche",
-        "blanc",
-        "jaune",
-        "rose",
-        "beige",
-        "claire",
-        "crème",
-        "clair",
-        "blanche et jaune",
-        "blanche, je crois"
+        "je lis",
+        "lire",
+        "je lis un peu",
+        "je lis des livres",
+        "des livres",
+        "je lis avant de dormir",
+        "je lis le soir",
+        "lire un livre"
        ],
        "react": [
         [
-         "Ça éclaire.",
-         "It brightens.",
-         "Das macht hell.",
-         "更亮堂。"
+         "Ah, comme moi ! Un livre et une tisane.",
+         "Ah, like me! A book and a herbal tea.",
+         "Ah, wie ich! Ein Buch und ein Kräutertee.",
+         "啊，跟我一样！一本书加一杯花草茶。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "cool",
+       "id": "fun",
        "examples": [
-        "bleue",
-        "verte",
-        "grise",
-        "violette",
-        "bleu",
-        "vert",
-        "gris",
-        "bleu clair",
-        "bleu et blanc",
-        "turquoise"
+        "je regarde des films",
+        "des séries",
+        "j'écoute de la musique",
+        "la musique",
+        "je regarde mon téléphone",
+        "je joue",
+        "je joue à des jeux",
+        "je regarde une série",
+        "je téléphone",
+        "je regarde la télé"
        ],
        "react": [
         [
-         "Ça apaise.",
-         "Soothing.",
-         "Beruhigend.",
-         "让人平静。"
+         "Haha, et après on dort trop tard !",
+         "Haha, and then we go to sleep too late!",
+         "Haha, und dann schläft man zu spät!",
+         "哈哈，然后就睡得太晚了！"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "strong",
+       "id": "work",
        "examples": [
-        "rouge",
-        "noire",
-        "orange",
-        "foncée",
-        "sombre",
-        "noir",
-        "marron",
-        "rouge foncé",
-        "violette foncée"
+        "je travaille",
+        "j'étudie",
+        "je fais mes devoirs",
+        "je travaille sur mon ordinateur",
+        "j'apprends le français",
+        "travailler",
+        "étudier",
+        "mon bureau est là",
+        "je fais du sport",
+        "je fais du yoga"
        ],
        "react": [
         [
-         "Ah, osé !",
-         "Ah, bold!",
-         "Ah, mutig!",
-         "啊，够大胆！"
+         "Oh là là, quel courage ! Moi, je m’endormirais.",
+         "Goodness, how brave! I would fall asleep.",
+         "Oje, wie tapfer! Ich würde einschlafen.",
+         "哇，真厉害！换我早就睡着了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "rien",
+        "je dors",
+        "rien, je dors",
+        "juste dormir",
+        "je me repose",
+        "dormir",
+        "je dors seulement",
+        "rien d'autre",
+        "je range",
+        "seulement dormir"
+       ],
+       "react": [
+        [
+         "C’est fait pour ça, après tout !",
+         "That is what it is for, after all!",
+         "Dafür ist es ja schließlich da!",
+         "毕竟卧室就是干这个的！"
         ]
        ],
        "next": "s2"
@@ -497,34 +521,34 @@
      ],
      "takes": [
       "thing",
-      "feeling"
+      "any"
      ],
      "back": [
       [
-       "Moi, ma chambre est blanche, avec un petit mur bleu.",
-       "Mine is white, with one little blue wall.",
-       "Meins ist weiß, mit einer kleinen blauen Wand.",
-       "我的卧室是白色的，有一面小小的蓝墙。"
+       "Moi, je lis au lit, surtout le dimanche matin.",
+       "I read in bed, mostly on Sunday mornings.",
+       "Ich lese im Bett, vor allem am Sonntagmorgen.",
+       "我在床上看书，尤其是星期天早上。"
       ]
      ],
      "taken": [
       [
-       "Je me demande si elle est lumineuse.",
-       "I wonder whether it is bright.",
-       "Ich frage mich, ob es hell ist.",
-       "我在想它是不是很明亮。"
+       "Chacun sa chambre, chacun ses habitudes !",
+       "Every bedroom has its own habits!",
+       "Jedes Zimmer hat seine Gewohnheiten!",
+       "每个人的卧室都有自己的习惯！"
       ],
       [
-       "Les couleurs, ça change l’ambiance d’un coup.",
-       "Colours change the mood at once.",
-       "Farben verändern die Stimmung sofort.",
-       "颜色一变，氛围立刻不同。"
+       "D’accord. La mienne est blanche, avec un mur bleu.",
+       "Okay. Mine is white, with one blue wall.",
+       "Okay. Meins ist weiß, mit einer blauen Wand.",
+       "好的。我的是白色的，有一面蓝墙。"
       ],
       [
-       "Ma chambre à moi, c’est blanc avec un plaid jaune.",
-       "My room is white with a yellow blanket.",
-       "Mein Zimmer ist weiß mit einer gelben Decke.",
-       "我的房间是白墙，配黄色毯子。"
+       "Ah, je vois. On est bien, dans sa chambre.",
+       "Ah, I see. It is cosy in your own room.",
+       "Ah, verstehe. Im eigenen Zimmer ist es gemütlich.",
+       "啊，明白。待在自己房间里真舒服。"
       ]
      ]
     },
@@ -532,18 +556,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu as des livres dans ta chambre ?",
-       "Do you have books in your room?",
-       "Hast du Bücher in deinem Zimmer?",
-       "你的房间里有书吗？"
+       "Tu as des livres à côté du lit ?",
+       "Do you have books next to your bed?",
+       "Hast du Bücher neben dem Bett?",
+       "你床边放书吗？"
       ]
      ],
      "again": [
       [
-       "Il y a des livres chez toi, dans ta chambre ?",
-       "Are there books in your room?",
-       "Gibt es Bücher in deinem Zimmer?",
-       "你卧室里有书吗？"
+       "Il y a un livre près de ton lit ?",
+       "Is there a book near your bed?",
+       "Liegt ein Buch neben deinem Bett?",
+       "你的床旁边有书吗？"
       ]
      ],
      "expects": [
@@ -556,16 +580,15 @@
         "oui, un peu",
         "oui, des livres",
         "j'ai beaucoup de livres",
-        "oui, partout",
         "quelques livres",
         "oui, sur ma table de nuit"
        ],
        "react": [
         [
-         "Moi aussi, j’en ai sous le lit.",
-         "Me too, I have some under the bed.",
-         "Ich auch, unter dem Bett.",
-         "我也是，床底下都有。"
+         "Bien ! Mais ta pile est sûrement plus petite que la mienne.",
+         "Good! But your pile is surely smaller than mine.",
+         "Gut! Aber dein Stapel ist sicher kleiner als meiner.",
+         "很好！不过你的书堆肯定比我的小。"
         ]
        ],
        "next": "@end",
@@ -586,10 +609,10 @@
        ],
        "react": [
         [
-         "Ah, plus léger.",
-         "Ah, lighter.",
-         "Ah, leichter.",
-         "啊，更轻松。"
+         "Pas grave, ça fait moins de poussière !",
+         "No problem, it means less dust!",
+         "Macht nichts, dann gibt es weniger Staub!",
+         "没关系，灰尘还少一点！"
         ]
        ],
        "next": "@end",
@@ -602,30 +625,30 @@
      ],
      "back": [
       [
-       "Moi, j’ai des livres partout, même sous le lit.",
-       "I have books everywhere, even under the bed.",
-       "Ich habe Bücher überall, sogar unter dem Bett.",
-       "我到处都是书，连床底下都有。"
+       "Moi, j’en ai partout, même sous le lit !",
+       "I have them everywhere, even under the bed!",
+       "Ich habe überall welche, sogar unter dem Bett!",
+       "我到处都是书，连床底下都有！"
       ]
      ],
      "taken": [
       [
-       "Chez moi, ça déborde de livres à côté du lit.",
-       "At mine, books spill over next to the bed.",
-       "Bei mir stapeln sich Bücher neben dem Bett.",
-       "我床边的书都堆出来了。"
+       "Moi, ma table de nuit est toujours pleine.",
+       "My bedside table is always full.",
+       "Mein Nachttisch ist immer voll.",
+       "我的床头柜总是满满的。"
       ],
       [
-       "Je note ça, ça dit un peu qui on est.",
-       "I will note that, it says a bit who you are.",
-       "Das merke ich mir, es sagt etwas darüber, wer man ist.",
-       "我记下了，这多少说明了你是个怎样的人。"
+       "Je te prêterais bien un des miens.",
+       "I would happily lend you one of mine.",
+       "Ich würde dir gern eins von mir leihen.",
+       "我很想借你一本我的。"
       ],
       [
-       "Ma chambre sent un peu le basilic du balcon.",
-       "My room smells a bit of the balcony basil.",
-       "Mein Zimmer riecht ein wenig nach dem Basilikum vom Balkon.",
-       "我房间有点阳台罗勒的味道。"
+       "Alors, bonne nuit… enfin, pas tout de suite !",
+       "Good night, then... well, not just yet!",
+       "Dann gute Nacht … na ja, noch nicht gleich!",
+       "那晚安……嗯，先别睡！"
       ]
      ]
     }
@@ -654,19 +677,19 @@
     ],
     "react": [
      [
-      "Ah, la cuisine !",
-      "Ah, the kitchen!",
-      "Ah, die Küche!",
-      "啊，厨房！"
+      "Oh, moi, je vis dans ma cuisine !",
+      "Oh, I live in my kitchen!",
+      "Oh, ich lebe in meiner Küche!",
+      "哦，我整天都泡在厨房里！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Une cuisine qu’on n’aime pas, on y passe moins de temps.",
-      "A kitchen you do not like, you spend less time in.",
-      "In einer Küche, die man nicht mag, verbringt man weniger Zeit.",
-      "不喜欢的厨房，待的时间就少些。"
+      "Oh, c’est dommage, ça.",
+      "Oh, that is a pity.",
+      "Oh, das ist schade.",
+      "哦，那真可惜。"
      ]
     ],
     "keys": [
@@ -701,10 +724,10 @@
      "id": "s1",
      "say": [
       [
-       "Tu y manges, ou tu manges ailleurs ?",
-       "Do you eat there, or elsewhere?",
-       "Isst du dort, oder anderswo?",
-       "你在那里吃饭，还是在别处吃？"
+       "Tu manges là, ou dans une autre pièce ?",
+       "Do you eat there, or in another room?",
+       "Isst du dort oder in einem anderen Zimmer?",
+       "你在那儿吃饭，还是在别的房间？"
       ]
      ],
      "again": [
@@ -712,7 +735,7 @@
        "Tu manges dans la cuisine ?",
        "Do you eat in the kitchen?",
        "Isst du in der Küche?",
-       "你在厨房里吃饭吗？"
+       "你在厨房吃饭吗？"
       ]
      ],
      "expects": [
@@ -727,14 +750,15 @@
         "oui, on mange dedans",
         "oui, au comptoir",
         "au comptoir",
-        "oui, souvent"
+        "oui, souvent",
+        "là"
        ],
        "react": [
         [
-         "Comme chez moi !",
-         "Like at mine!",
-         "Wie bei mir!",
-         "跟我家一样！"
+         "Comme moi ! C’est plus simple.",
+         "Like me! It is simpler.",
+         "Wie ich! Das ist einfacher.",
+         "跟我一样！这样更简单。"
         ]
        ],
        "next": "s2",
@@ -743,27 +767,47 @@
       {
        "id": "elsewhere",
        "examples": [
-        "non",
         "au salon",
         "dans le salon",
         "devant la télé",
         "sur le canapé",
-        "dehors",
-        "sur le balcon",
         "à la salle à manger",
         "non, au salon",
-        "dans ma chambre"
+        "dans ma chambre",
+        "dans une autre pièce",
+        "dans la salle à manger",
+        "non"
        ],
        "react": [
         [
-         "Ailleurs, alors.",
-         "Elsewhere, then.",
-         "Dann woanders.",
-         "那就是在别处。"
+         "Ah oui, on est mieux assis, là-bas !",
+         "Ah yes, the seats are better there!",
+         "Ah ja, da sitzt man bequemer!",
+         "啊，那边坐着更舒服！"
         ]
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "dehors",
+        "sur le balcon",
+        "au restaurant",
+        "dans le jardin",
+        "sur la terrasse",
+        "au travail"
+       ],
+       "react": [
+        [
+         "Manger dehors, j’adore ça !",
+         "Eating outside, I love it!",
+         "Draußen essen, das liebe ich!",
+         "在外面吃，我最喜欢了！"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -772,30 +816,30 @@
      ],
      "back": [
       [
-       "Moi, je mange toujours à la grande table de la cuisine.",
-       "I always eat at the big kitchen table.",
-       "Ich esse immer am großen Küchentisch.",
-       "我总是在厨房那张大桌子上吃饭。"
+       "Moi, je mange toujours à ma grande table en bois.",
+       "I always eat at my big wooden table.",
+       "Ich esse immer an meinem großen Holztisch.",
+       "我总在我的大木桌上吃饭。"
       ]
      ],
      "taken": [
       [
-       "Chez moi, le carrelage de la cuisine est jaune.",
-       "In mine, the kitchen tiles are yellow.",
-       "Bei mir sind die Küchenfliesen gelb.",
-       "我家厨房的瓷砖是黄色的。"
+       "D’accord ! L’important, c’est de bien manger.",
+       "Okay! The main thing is to eat well.",
+       "Okay! Hauptsache, man isst gut.",
+       "好的！吃得好最重要。"
       ],
       [
-       "Je m’y vois très bien.",
-       "I can see myself there.",
-       "Ich sehe mich dort gut.",
-       "我能很好地想象自己在那里。"
+       "Ah, ça dépend des jours, chez moi aussi.",
+       "Ah, it depends on the day for me too.",
+       "Ah, bei mir kommt es auch auf den Tag an.",
+       "啊，我也是看情况。"
       ],
       [
-       "Moi, je mange à la petite table, près de la fenêtre.",
-       "I eat at the small table by the window.",
-       "Ich esse am kleinen Tisch am Fenster.",
-       "我在窗边的小桌上吃饭。"
+       "Je vois ! Ma cuisine est petite, mais j’ai une grande table.",
+       "I see! My kitchen is small, but I have a big table.",
+       "Verstehe! Meine Küche ist klein, aber der Tisch ist groß.",
+       "明白！我的厨房小，桌子却很大。"
       ]
      ]
     },
@@ -803,100 +847,125 @@
      "id": "s2",
      "say": [
       [
-       "Elle est claire, ta cuisine ?",
-       "Is your kitchen bright?",
-       "Ist deine Küche hell?",
-       "你的厨房亮堂吗？"
+       "Et tu cuisines beaucoup ?",
+       "And do you cook a lot?",
+       "Und kochst du viel?",
+       "你常做饭吗？"
       ]
      ],
      "again": [
       [
-       "Il y a beaucoup de lumière, chez toi ?",
-       "Is there a lot of light at your place?",
-       "Gibt es viel Licht bei dir?",
-       "你家光线好吗？"
+       "Tu fais souvent la cuisine ?",
+       "Do you often cook?",
+       "Kochst du oft?",
+       "你经常下厨吗？"
       ]
      ],
      "expects": [
       {
-       "id": "bright",
+       "id": "yes",
        "examples": [
         "oui",
-        "oui, très claire",
-        "oui, beaucoup de lumière",
-        "oui, grande fenêtre",
-        "oui, lumineuse",
-        "claire",
-        "oui, le soleil entre",
-        "très lumineuse",
-        "oui, grandes fenêtres"
+        "oui, beaucoup",
+        "tous les jours",
+        "oui, tous les soirs",
+        "j'adore cuisiner",
+        "souvent",
+        "oui, souvent",
+        "oui, j'aime cuisiner",
+        "je cuisine tous les jours",
+        "presque tous les jours"
        ],
        "react": [
         [
-         "Le matin, ça doit être joli.",
-         "In the morning that must be pretty.",
-         "Morgens muss das schön sein.",
-         "早上一定很好看。"
+         "Miam ! Alors, je viens dîner chez toi.",
+         "Yum! Then I am coming to yours for dinner.",
+         "Mmh! Dann komme ich zu dir zum Abendessen.",
+         "好香！那我要去你家吃晚饭。"
         ]
        ],
        "next": "@end",
        "answer": "yes"
       },
       {
-       "id": "dark",
+       "id": "no",
        "examples": [
         "non",
-        "non, sombre",
-        "un peu sombre",
-        "petite fenêtre",
-        "pas vraiment",
-        "non, pas beaucoup de lumière",
-        "sombre",
-        "il y a peu de lumière",
-        "non, pas du tout"
+        "pas beaucoup",
+        "non, pas beaucoup",
+        "jamais",
+        "non, jamais",
+        "je ne sais pas cuisiner",
+        "rarement",
+        "pas souvent",
+        "non, je n'ai pas le temps",
+        "je déteste cuisiner",
+        "non, je commande"
        ],
        "react": [
         [
-         "On allume une lampe, c’est cosy.",
-         "You switch on a lamp, it is cosy.",
-         "Man macht eine Lampe an, das ist gemütlich.",
-         "开盏灯，反而温馨。"
+         "Haha, tu n’es pas tout seul ! Mon frigo est souvent vide.",
+         "Haha, you are not alone! My fridge is often empty.",
+         "Haha, du bist nicht allein! Mein Kühlschrank ist oft leer.",
+         "哈哈，不只你这样！我的冰箱也常是空的。"
         ]
        ],
        "next": "@end",
        "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "un peu",
+        "parfois",
+        "le week-end",
+        "ça dépend",
+        "de temps en temps",
+        "seulement le week-end",
+        "seulement des pâtes",
+        "des choses simples"
+       ],
+       "react": [
+        [
+         "C’est déjà bien ! Moi, je fais surtout des plats simples.",
+         "That is good already! I mostly make simple dishes.",
+         "Ist doch schon gut! Ich mache auch meist Einfaches.",
+         "已经很好了！我也多半做简单的菜。"
+        ]
+       ],
+       "next": "@end"
       }
      ],
      "takes": [
       "yesno",
-      "feeling"
+      "time"
      ],
      "back": [
       [
-       "Ma cuisine a des carreaux jaunes, elle est très claire.",
-       "My kitchen has yellow tiles, it is very bright.",
-       "Meine Küche hat gelbe Fliesen, sie ist sehr hell.",
-       "我的厨房铺着黄瓷砖，非常亮。"
+       "Oui, le soir. J’écoute la radio et je coupe des légumes.",
+       "Yes, in the evening. I listen to the radio and chop vegetables.",
+       "Ja, abends. Ich höre Radio und schneide Gemüse.",
+       "对，晚上做。我边听收音机边切菜。"
       ]
      ],
      "taken": [
       [
-       "La lumière change toute l’ambiance.",
-       "Light changes the whole mood.",
-       "Licht verändert die ganze Stimmung.",
-       "光线能改变整个氛围。"
+       "Ah, je comprends. Certains soirs, une tartine suffit !",
+       "Ah, I understand. Some evenings a slice of bread is enough!",
+       "Ah, versteh ich. An manchen Abenden reicht ein Brot!",
+       "啊，我懂。有些晚上一片面包就够了！"
       ],
       [
-       "Chez moi, la cuisine reçoit le soleil du matin.",
-       "At mine the kitchen gets the morning sun.",
-       "Bei mir bekommt die Küche die Morgensonne.",
-       "我家厨房早上有阳光。"
+       "On devrait échanger nos recettes, un jour.",
+       "We should swap recipes one day.",
+       "Wir sollten mal Rezepte tauschen.",
+       "哪天我们该交换一下菜谱。"
       ],
       [
-       "Le soir, chez moi, c’est la cuisine qui reste allumée.",
-       "In the evening at mine, the kitchen light stays on.",
-       "Abends bleibt bei mir das Küchenlicht an.",
-       "晚上我家厨房的灯一直亮着。"
+       "Tu me donnes faim, là !",
+       "You are making me hungry now!",
+       "Jetzt habe ich Hunger!",
+       "你说得我都饿了！"
       ]
      ]
     }
