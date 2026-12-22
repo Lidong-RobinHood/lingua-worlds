@@ -51,7 +51,7 @@ export const packChatSchema = z
         place: z.array(pattern).min(1),
       })
       .strict(),
-    about: z.object(Object.fromEntries(['real', 'breakfast', 'cook', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'].map((k) => [k, z.object({ ask: phrases, say: line }).strict()]))).strict(),
+    about: z.object(Object.fromEntries(['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'].map((k) => [k, z.object({ ask: phrases, say: line }).strict()]))).strict(),
     general: z
       .object({
         start: lines(2),

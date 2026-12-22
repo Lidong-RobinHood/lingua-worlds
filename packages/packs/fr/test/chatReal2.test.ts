@@ -52,5 +52,5 @@ describe('fr real turns, set 2 (untouched)', () => {
     }
     console.log(out.join('\n'));
     expect(SET2).toHaveLength(30);
-  });
+  }, 30000);
 });

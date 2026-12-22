@@ -163,8 +163,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (la && lb && Array.from(a).length >= 4 && Array.from(b).length >= 4) for (const x of la) if (lb.has(x)) return true;
     return Array.from(a).length >= minTypo && Array.from(b).length >= minTypo && slipDistance(a, b, 1) <= 1;
   }
-  private any(line: Prepared, list: readonly string[]): boolean {
-    return list.some((ph) => this.phrase(line, ph));
+  private any(line: Prepared, list: readonly string[], minTypo = 5): boolean {
+    return list.some((ph) => this.phrase(line, ph, true, minTypo));
   }
   /** at most three words (or eight characters without spaces): a greeting on its own */
   private shortLine(raw: string): boolean {
@@ -237,7 +237,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     hits.sort((a, b) => b.n - a.n || b.ex - a.ex || a.pos - b.pos);
     const negLine = this.any(line, c.neg ?? []) && !this.any(line, c.negOk ?? []);
-    let mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan) ? 'plan' : this.any(line, c.past) ? 'past' : 'mention';
+    let mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan, 8) ? 'plan' : this.any(line, c.past, 8) ? 'past' : 'mention';
     if (negLine && mood === 'like') mood = 'dislike';
     const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false, 99)) && !(k === 'name' && name) && !(k === 'from' && place));
     const question = /[?？]/.test(raw) || (!name && !place && c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph]))));

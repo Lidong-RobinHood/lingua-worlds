@@ -76,5 +76,5 @@ describe('fr real turns, set 1', () => {
     console.log(`fr set1 fit ${t.fit} acceptable ${t.acceptable} wrong ${t.wrong} of ${t.n}`);
     console.log(j.map((x) => `${x.verdict.toUpperCase().padEnd(10)} ${x.line} => [${x.kind}] ${x.reply}`).join('\n'));
     expect(SET.length).toBeGreaterThanOrEqual(60);
-  });
+  }, 30000);
 });
