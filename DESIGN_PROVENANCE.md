@@ -102,3 +102,17 @@
   crescent moon and six star dots, chosen by day/night mode) with the existing rail train (`TrainArt`) rolling in; the
   destination cards and the ticket reuse `TrainArt` in each pack's own train colours. Generic shapes; no railway
   company's, game's or app's art was used or traced. Licence CC BY 4.0.
+
+## 2026-12-22 — the call portraits (ADR-0104, owner decision)
+- **Guide pictures** `packages/packs/es/portrait/` (`a-ba30d40d43.webp`, `m1-27f18cda07.webp`, `m2-2ef85ac52b.webp`, `ey-192b351727.webp`, `d-84e5b95d96.webp`),
+  `packages/packs/fr/portrait/` (`a-c15e7a85bf.webp`, `d-58d9d43144.webp`, `m1-4ee38c62ee.webp`, `m2-95da52120e.webp`, `ey-ec850327f6.webp`) and `packages/packs/ja/portrait/` (`a-e1ee88aed0.webp`, `d-b657d0aa53.webp`, `m1-352d4076fe.webp`, `m2-7108014236.webp`, `ey-5bb199615d.webp`):
+  the story guides Carmen, Margaux and Haruko as head-and-shoulders illustrations in the app's 1960s travel-poster style, for the call screen.
+  Painted for the owner by Claude Code on 2026-12-22 with **FLUX.2 klein 4B** (Apache-2.0, an open image model run locally on the build machine,
+  text prompt plus the guide's own earlier picture as reference); the mouth ("slightly open", "open") and blink layers are further frames of
+  the same painted face. All three are **fictional persons**; no real person, photograph or other artist's work was used as a reference.
+  The depth maps `d-*.webp` are grey images computed from our own pictures by a monocular depth network run once on the build machine
+  (Depth Anything V2 Small, Apache-2.0; ledger row `portrait-depth-network`). The pictures are built into WebP files by
+  `tools/content-pipeline/py/portrait_kit.py` (colour-matched, feathered layers) and hosted outside the app bundle. Licence CC BY 4.0 for the
+  pictures as our own output; the model licences are in the ledger. Each new file gets its name added here.
+- **Call screen art** `apps/web/src/features/call/live.ts`, `Portrait.tsx`, `call.css`: own code (the shader is the approved prototype's, written by
+  Claude Code for the owner); no third-party art.

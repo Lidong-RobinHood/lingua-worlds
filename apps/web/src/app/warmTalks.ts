@@ -13,6 +13,6 @@ export function warmTalks(entries: readonly PackEntry[], uiLang: string): Promis
     import('@lw/core/tutor'),
     loadTutorCatalog(uiLang),
     ...entries.map((e) => e.pack.dialogues?.load()),
-    ...(FREE_TALK ? [import('../features/partner/Chat'), ...entries.map((e) => e.pack.chat?.load())] : []),
+    ...(FREE_TALK ? [import('../features/call/Call'), ...entries.flatMap((e) => [e.pack.chat?.load(), e.pack.portrait?.load()])] : []),
   ]);
 }

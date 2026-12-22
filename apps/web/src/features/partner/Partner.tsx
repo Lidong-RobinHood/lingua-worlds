@@ -55,7 +55,7 @@ export function Partner({ dialogueId, lang }: { dialogueId: string; lang: string
       live = false;
     };
   }, [entry, dialogueId]);
-  const back = { label: tp('partner.title'), onClick: () => nav.go('/partner') };
+  const back = { label: tp('partner.title'), onClick: () => nav.go('/partner/situations') };
   if (!entry || dialogue === null) {
     return (
       <Screen title={tp('partner.title')} back={back}>
@@ -258,7 +258,7 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
   const gloss = (x: TutorText | undefined) => x?.gloss[sl] ?? x?.gloss[fb] ?? '';
 
   return (
-    <Screen title={tp('partner.title')} back={{ label: tp('partner.title'), onClick: () => nav.go('/partner') }}>
+    <Screen title={tp('partner.title')} back={{ label: tp('partner.title'), onClick: () => nav.go('/partner/situations') }}>
       <div className="partner-stage" ref={stage} onPointerMove={turn} onPointerLeave={() => stage.current?.style.setProperty('--turn', '0')}>
         <PartnerAvatar look={look} speaking={speaking} label={tp('partner.avatar')} />
         <p className="tl" lang={tl}>
@@ -407,7 +407,7 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
             </section>
           )}
 
-          {report && <Report key={round} report={report} dialogue={dialogue} sl={sl} fb={fb} tp={tp} onAgain={restart} onDone={() => nav.go('/partner')} />}
+          {report && <Report key={round} report={report} dialogue={dialogue} sl={sl} fb={fb} tp={tp} onAgain={restart} onDone={() => nav.go('/partner/situations')} />}
         </>
       )}
     </Screen>

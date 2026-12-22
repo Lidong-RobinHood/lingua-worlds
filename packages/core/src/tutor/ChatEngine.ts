@@ -93,6 +93,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   get turn(): PartnerTurn {
     return this.last;
   }
+  /** Ids of the topics the chat touched so far, in order (the end of a call says what it was about). */
+  topicsSeen(): string[] {
+    return [...new Set([...this.opened, ...(this.current ? [this.current] : [])])];
+  }
   /** What the chat has learnt about the learner so far (for a model prompt). */
   memory(): { name?: string; place?: string } {
     return { ...(this.name ? { name: this.name } : {}), ...(this.place ? { place: this.place } : {}) };
@@ -126,7 +130,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const sub = (x: string) => x.replace(/\{(name|place|word)\}/g, (_m, k: 'name' | 'place' | 'word') => safe[k]);
     const gloss: Record<string, string> = {};
     for (const [k, v] of Object.entries(l.gloss)) gloss[k] = sub(v);
-    return { text: sub(l.text), gloss, ...(l.audio && !/\{(name|place|word)\}/.test(l.text) ? { audio: l.audio } : {}) };
+    // the line's id stays on the copy (the call's end screen tells stock lines from content by it); a plain TutorText for everyone else
+    return { id: l.id, text: sub(l.text), gloss, ...(l.audio && !/\{(name|place|word)\}/.test(l.text) ? { audio: l.audio } : {}) } as TutorText;
   }
   private plainN = 0;
   /** A plain acknowledgement that cheers at nothing (the neutral default, ADR-0105); reused when all are used. */

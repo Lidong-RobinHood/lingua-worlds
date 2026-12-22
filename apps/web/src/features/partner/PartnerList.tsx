@@ -28,25 +28,10 @@ export function PartnerList() {
       live = false;
     };
   }, [entry]);
-  const [persona, setPersona] = useState<string | undefined>();
-  useEffect(() => {
-    if (!FREE_TALK) return;
-    let live = true;
-    void entry?.pack.chat?.load().then((c) => live && setPersona(c.persona.name), () => undefined);
-    return () => {
-      live = false;
-    };
-  }, [entry]);
   const tl = entry?.pack.input?.inputAttrs.lang ?? entry?.pack.manifest.bcp47;
   const sl = entry ? supportLangFor(entry.pack, uiLang) : uiLang;
   return (
-    <Screen title={tp('partner.open')} back={{ label: tp('partner.title'), onClick: () => nav.go('/talk') }} info={<p>{tp('partner.openSub')}</p>}>
-      {persona && (
-        <button type="button" className="card stack" data-testid="partner-card-chat" style={{ textAlign: 'left', width: '100%', font: 'inherit', color: 'inherit', cursor: 'pointer', minHeight: 44 }} onClick={() => nav.go(`/partner/chat?lang=${encodeURIComponent(entry!.pack.manifest.lang)}`)}>
-          <strong style={{ display: 'block' }}>{tp('partner.chat.open')}</strong>
-          <span className="small muted" style={{ display: 'block' }}>{tp('partner.chat.openSub', { name: persona })}</span>
-        </button>
-      )}
+    <Screen title={tp('partner.open')} back={{ label: tp('partner.title'), onClick: () => nav.go(FREE_TALK ? '/partner' : '/talk') }} info={<p>{tp('partner.openSub')}</p>}>
       {list === undefined && <p role="status">{tp('partner.loading')}</p>}
       {list?.length === 0 && <p>{tp('partner.none')}</p>}
       {list?.map((d) => (

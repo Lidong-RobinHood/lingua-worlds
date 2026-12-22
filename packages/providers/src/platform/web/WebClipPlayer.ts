@@ -1,6 +1,7 @@
 // ClipPlayer over one reused HTMLAudioElement (iOS: media plays only from a tap, and a single element keeps
 // the audio session; CLAUDE.md known traps). Clips are served at `<base><lang>/<clipHash>.m4a` with a per-pack
 // `<lang>/index.json` list, loaded with the pack's content, so no clip table sits in the start-up bundle (UI_SPEC §10).
+import { CALL } from '@lw/core';
 import type { BlobLike, ClipPlayer, PlayOpts } from '@lw/core';
 import { sharedAudio } from './sharedAudio';
 
@@ -32,6 +33,20 @@ async function defaultFetchJson(url: string): Promise<unknown> {
 /** A fixed lang → clipHash → url table (tests, tools). */
 export function mapClipSource(urls: Record<string, Record<string, string>>): ClipSource {
   return { url: (lang, h) => urls[lang]?.[h] ?? '', list: async (lang) => Object.keys(urls[lang] ?? {}) };
+}
+
+/** Loudness per frame (RMS), scaled so the loudest frame is about 1.35 (the mouth opens fully on the strong syllables). Pure. */
+export function envelopeOf(samples: ArrayLike<number>, sampleRate: number, fps: number): number[] {
+  const n = Math.max(1, Math.floor(sampleRate / fps));
+  const out: number[] = [];
+  for (let i = 0; i < samples.length; i += n) {
+    let sum = 0;
+    const end = Math.min(samples.length, i + n);
+    for (let k = i; k < end; k++) sum += samples[k]! * samples[k]!;
+    out.push(Math.sqrt(sum / (end - i)));
+  }
+  const max = Math.max(1e-6, ...out);
+  return out.map((v) => Math.min(1, (v / max) * 1.35));
 }
 
 export class WebClipPlayer implements ClipPlayer {
@@ -105,6 +120,33 @@ export class WebClipPlayer implements ClipPlayer {
       if (onError) el.removeEventListener('error', onError);
       failed.catch(() => undefined);
     }
+  }
+  /** ADR-0104: loudness of a clip over time for the call's moving mouth, read from the recording (a same-origin read of the app's own
+   *  file, like the clips themselves: not a third-party call). The decoding runs in an OfflineAudioContext, which attaches nothing to the
+   *  shared element. Cached for the last few clips; null when the file or its codec cannot be read. */
+  private readonly envelopes = new Map<string, readonly number[] | null>();
+  async envelope(lang: string, clipHash: string): Promise<readonly number[] | null> {
+    const key = `${lang}/${clipHash}`;
+    if (this.envelopes.has(key)) return this.envelopes.get(key)!;
+    const url = this.url(lang, clipHash);
+    let out: readonly number[] | null = null;
+    try {
+      const Ctx = (globalThis as { OfflineAudioContext?: typeof OfflineAudioContext; webkitOfflineAudioContext?: typeof OfflineAudioContext }).OfflineAudioContext ?? (globalThis as { webkitOfflineAudioContext?: typeof OfflineAudioContext }).webkitOfflineAudioContext;
+      if (url && Ctx) {
+        const bytes = await (await fetch(url)).arrayBuffer();
+        const buf = await new Ctx(1, 1, 22050).decodeAudioData(bytes);
+        out = envelopeOf(buf.getChannelData(0), buf.sampleRate, CALL.envelopeFps);
+      }
+    } catch {
+      out = null;
+    }
+    if (this.envelopes.size >= 24) this.envelopes.delete(this.envelopes.keys().next().value!);
+    this.envelopes.set(key, out);
+    return out;
+  }
+  position(): number | undefined {
+    const el = this.el;
+    return el && !el.paused && !el.ended ? el.currentTime : undefined;
   }
   stop(): void {
     if (!this.el) return;

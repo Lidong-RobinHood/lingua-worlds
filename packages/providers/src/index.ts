@@ -24,3 +24,4 @@ export * from './platform/web/WebExternalLinks';
 export * from './platform/web/deviceState';
 // M5: the cloud adapters and the key vault are the separate entry '@lw/providers/cloud' (loaded on first use, ADR-0103)
 export * from './platform/native/detect';
+export * from './platform/web/webPage';
