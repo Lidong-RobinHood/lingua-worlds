@@ -125,3 +125,25 @@ describe('model chat', () => {
     expect(m.kind).toBe('model');
   });
 });
+
+describe('sad news and "are you real?" are never left to the model', () => {
+  it('answers danger and sad news with the prepared line and calls no model', async () => {
+    const { model, f } = await make(['¿Qué tal tu día?']);
+    const r = await model.hear('me quiero morir');
+    expect(r.kind).toBe('said');
+    if (r.kind === 'said') {
+      expect(r.turn.source).toBe('prepared');
+      expect(r.turn.danger).toBe(true);
+    }
+    const r2 = await model.hear('mi abuelo murio ayer');
+    if (r2.kind === 'said') expect(r2.turn.kind).toBe('care');
+    expect(f.calls).toHaveLength(0);
+  });
+  it('says honestly that a computer writes the lines when a model is on', async () => {
+    const { model, f } = await make(['¿Qué tal tu día?']);
+    const r = await model.hear('eres una persona real?');
+    expect(r.kind).toBe('said');
+    if (r.kind === 'said') expect(r.turn.lines[0]!.text).toMatch(/computadora escribe/);
+    expect(f.calls).toHaveLength(0);
+  });
+});

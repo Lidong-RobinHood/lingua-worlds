@@ -97,7 +97,7 @@ export class ChatModel implements PartnerRunner<ChatReply, ChatHelp, ChatReport>
   }
 
   private builtIn(text: string, why: ModelFallback): ChatReply {
-    const r = this.engine.hear(text);
+    const r = this.engine.hear(text, this.usedModel);
     if (r.kind === 'said') r.turn.fallback = why;
     return r;
   }
@@ -110,6 +110,8 @@ export class ChatModel implements PartnerRunner<ChatReply, ChatHelp, ChatReport>
     if (this.deps.allow && !(await this.deps.allow())) return this.builtIn(text, 'offline');
 
     const reading = this.engine.read(text);
+    // sad or dangerous news and "are you real?" are never left to a model: the prepared, checked answers come first
+    if (reading.care || reading.asks.includes('real')) return this.engine.hear(text, true);
     const memory = { ...(reading.name ? { name: reading.name } : {}), ...(reading.place ? { place: reading.place } : {}) };
     const system = freeChat.system({ names: this.deps.names, ctx: this.deps.ctx, guide: this.guide, memory: { ...this.engine.memory(), ...memory } });
     const call = runChat(chain, { purpose: freeChat.purpose, system, messages: this.history(text), maxTokens: CHAT.modelMaxTokens, temperature: freeChat.temperature }, { ...(this.deps.signal ? { signal: this.deps.signal } : {}), ...(this.deps.throttle ? { throttle: this.deps.throttle } : {}) });

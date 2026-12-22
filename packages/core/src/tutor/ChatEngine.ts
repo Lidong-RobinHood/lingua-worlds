@@ -11,7 +11,7 @@ import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
 import { NO_SPACE_SCRIPT, prepare, slipDistance, type Prepared } from './textTools';
-import type { AboutKey, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
+import type { AboutKey, ChatCare, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
 import { ABOUT_KEYS } from './chatTypes';
 import type { TutorPackText, TutorText } from './types';
 
@@ -46,6 +46,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   private helped = 0;
   private said = 0;
   private finished = false;
+  private lastUnclear: string | undefined;
+  private stems: string[] = [];
+  private viaModel = false;
+  private readonly rewriteRes: [RegExp, string][] = [];
 
   constructor(
     readonly data: PackChat,
@@ -54,6 +58,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   ) {
     this.matcher = new IntentMatcher(pack);
     for (const t of data.topics) this.topics.set(t.id, t);
+    for (const [from, to] of data.rewrites ?? []) {
+      const esc = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      this.rewriteRes.push([new RegExp(/^[\p{Script=Latin}'’ ]+$/u.test(from) ? `(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])` : esc, 'giu'), to]);
+    }
     this.last = this.begin();
   }
 
@@ -114,25 +122,49 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
 
   // ------------------------------------------------------------------ reading a line
   private phrase(line: Prepared, ph: string, lemmas = true, minTypo = 5): boolean {
+    return this.phraseAt(line, ph, lemmas, minTypo) >= 0;
+  }
+  /** Where the phrase is in the line (token index, or character index without spaces), -1 if it is not. */
+  private phraseAt(line: Prepared, ph: string, lemmas = true, minTypo = 5): number {
     const p = this.prep(ph);
-    if (!p.dense) return false;
-    if (NO_SPACE_SCRIPT.test(ph) || p.chars || line.chars) return line.dense.includes(p.dense);
+    if (!p.dense) return -1;
+    if (NO_SPACE_SCRIPT.test(ph) || p.chars || line.chars) return line.dense.indexOf(p.dense);
     const n = p.tokens.length;
-    if (!n) return false;
+    if (!n) return -1;
     outer: for (let i = 0; i + n <= line.tokens.length; i++) {
       for (let j = 0; j < n; j++) if (!this.tokEq(line.tokens[i + j]!, p.tokens[j]!, lemmas ? line.lemmas[i + j] : undefined, lemmas ? p.lemmas[j] : undefined, minTypo)) continue outer;
-      return true;
+      return i;
+    }
+    return -1;
+  }
+  /** A negation right at the phrase (a few words before it, or just around it): "no tengo miedo", "死にたくない". Far-away negations do not count. */
+  private negNear(line: Prepared, ph: string): boolean {
+    const at = this.phraseAt(line, ph, false, 6);
+    if (at < 0) return false;
+    const p = this.prep(ph);
+    const chars = NO_SPACE_SCRIPT.test(ph) || p.chars || line.chars;
+    const lo = chars ? at - 3 : at - 3;
+    const hi = chars ? at + p.dense.length + 2 : at + p.tokens.length;
+    for (const ng of this.data.cues.neg ?? []) {
+      const q = this.prep(ng);
+      if (!q.dense) continue;
+      if (chars) {
+        for (let k = line.dense.indexOf(q.dense); k >= 0; k = line.dense.indexOf(q.dense, k + 1)) if (k >= lo && k <= hi) return true;
+      } else {
+        const k = this.phraseAt(line, ng, false, 99);
+        if (k >= lo && k < hi) return true;
+      }
     }
     return false;
   }
   /** Same token, a shared lemma, or a one-letter slip in a long enough word (`minTypo`: short words never match by slip). */
   private tokEq(a: string, b: string, la: ReadonlySet<string> | undefined, lb: ReadonlySet<string> | undefined, minTypo: number): boolean {
     if (a === b) return true;
-    if (la && lb && Array.from(a).length >= 4 && Array.from(b).length >= 4) for (const x of la) if (lb.has(x)) return true;
+    if (la && lb && Array.from(a).length >= 5 && Array.from(b).length >= 5) for (const x of la) if (lb.has(x)) return true;
     return Array.from(a).length >= minTypo && Array.from(b).length >= minTypo && slipDistance(a, b, 1) <= 1;
   }
-  private any(line: Prepared, list: readonly string[]): boolean {
-    return list.some((ph) => this.phrase(line, ph));
+  private any(line: Prepared, list: readonly string[], minTypo = 5): boolean {
+    return list.some((ph) => this.phrase(line, ph, true, minTypo));
   }
   /** at most three words (or eight characters without spaces): a greeting on its own */
   private shortLine(raw: string): boolean {
@@ -170,9 +202,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
+  /** Everyday spellings read as the form the data knows ("q" → "qué", "finde" → "fin de semana"). */
+  private rewrite(text: string): string {
+    let out = text;
+    for (const [re, to] of this.rewriteRes) out = out.replace(re, () => to);
+    return out;
+  }
+
   /** What the line says. Pure with respect to the chat state (it reads nothing of the history). */
   read(text: string): ChatReading {
-    const raw = text.slice(0, CHAT.maxLineChars);
+    const raw = this.rewrite(text.slice(0, CHAT.maxLineChars));
     const line = this.prep(raw);
     const c = this.data.cues;
     const name = this.capture(raw, c.name);
@@ -186,7 +225,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       let ex = 0;
       for (const w of t.words)
         if (this.phrase(line, w, true, 7)) {
-          n += 1;
+          n += Math.max(1, line.chars ? Math.floor(Array.from(this.prep(w).dense).length / 3) : this.prep(w).tokens.length);
           word ||= w;
           const at = low.indexOf(w.toLowerCase());
           if (at >= 0) {
@@ -197,14 +236,19 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       if (n) hits.push({ id: t.id, word, n, pos, ex });
     }
     hits.sort((a, b) => b.n - a.n || b.ex - a.ex || a.pos - b.pos);
-    const mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan) ? 'plan' : this.any(line, c.past) ? 'past' : 'mention';
+    const negLine = this.any(line, c.neg ?? []) && !this.any(line, c.negOk ?? []);
+    let mood: ChatMood = this.any(line, c.dislike) ? 'dislike' : this.any(line, c.like) ? 'like' : this.any(line, c.plan, 8) ? 'plan' : this.any(line, c.past, 8) ? 'past' : 'mention';
+    if (negLine && mood === 'like') mood = 'dislike';
     const asks = ABOUT_KEYS.filter((k) => this.data.about[k].ask.some((ph) => this.phrase(line, ph, false, 99)) && !(k === 'name' && name) && !(k === 'from' && place));
     const question = /[?？]/.test(raw) || (!name && !place && c.ask.some((ph) => (NO_SPACE_SCRIPT.test(ph) || this.prep(ph).tokens.length > 1 ? this.phrase(line, ph) : this.startsWith(line, [ph]))));
     const short = this.short(line);
-    const yes = short && this.startsWith(line, c.yes);
+    const yes = short && !negLine && this.startsWith(line, c.yes);
     const no = short && !yes && this.startsWith(line, c.no);
     const meaning = this.meaningOf(raw);
-    const feel = this.any(line, c.feelBad) ? ('bad' as const) : this.any(line, c.feelGood) ? ('good' as const) : undefined;
+    const dunno = this.any(line, c.dunno);
+    const neg = !dunno && negLine;
+    const care = this.careOf(line, neg);
+    const feel = this.any(line, c.feelBad) || (neg && this.any(line, c.feelGood)) ? ('bad' as const) : this.any(line, c.feelGood) ? ('good' as const) : undefined;
     return {
       topics: hits.map(({ id, word }) => ({ id, word })),
       mood,
@@ -219,9 +263,22 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       yes,
       no,
       ...(feel ? { feel } : {}),
-      dunno: this.any(line, c.dunno),
+      dunno,
+      neg,
+      ...(care ? { care } : {}),
       ...(meaning ? { meaning } : {}),
     };
+  }
+
+  /** The first kind of sad or dangerous news the line carries (`danger` is listed first). A negated cue ("no tengo miedo") is no news. */
+  private careOf(line: Prepared, neg: boolean): ChatCare['id'] | undefined {
+    for (const k of this.data.care ?? []) {
+      const hits = k.cues.filter((ph) => this.phrase(line, ph, false, 6));
+      if (!hits.length) continue;
+      if (k.id !== 'danger' && neg && hits.every((ph) => this.negNear(line, ph) && !this.any(this.prep(ph), this.data.cues.neg ?? []))) continue;
+      return k.id;
+    }
+    return undefined;
   }
 
   private meaningIntents?: DialogueIntent[];
@@ -260,16 +317,77 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const t = pool[Math.min(pool.length - 1, Math.floor(this.rng.next() * pool.length))]!;
     return this.openTopic(t);
   }
-  private followUp(topic: string | undefined): TutorText | undefined {
+  /** "Otra cosa: …": a change of topic is announced, in one line with the new topic's opening question. */
+  private announce(open: TutorText | undefined): TutorText | undefined {
+    if (!open) return open;
+    const lead = this.pick(this.data.general.switch);
+    if (!lead) return open;
+    const gloss: Record<string, string> = {};
+    for (const [k, v] of Object.entries(open.gloss)) gloss[k] = `${lead.gloss[k] ?? ''} ${v}`.trim();
+    return { text: `${lead.text} ${open.text}`, gloss };
+  }
+  /** Stems of what the learner just said (topic words, long words): a question that repeats one of them asks what was answered. */
+  private stemsOf(raw: string, r: ChatReading): string[] {
+    const out = new Set<string>();
+    for (const t of r.topics) {
+      const d = this.prep(t.word).dense;
+      if (d.length >= 2) out.add(d.length > 5 ? d.slice(0, 5) : d.length > 4 ? d.slice(0, 4) : d);
+    }
+    const line = this.prep(raw);
+    if (!line.chars) for (const tok of line.tokens) if (Array.from(tok).length >= 5) out.add(tok.slice(0, 5));
+    return [...out];
+  }
+  private repeats(l: ChatLine): boolean {
+    const d = this.prep(l.text).dense;
+    return this.stems.some((st) => d.includes(st));
+  }
+  private followUp(topic: string | undefined, r?: ChatReading): TutorText | undefined {
     const t = topic ? this.topics.get(topic) : undefined;
     if (!t || (this.asked.get(t.id) ?? 0) >= CHAT.topicAsks) return undefined;
-    const l = this.pick(t.ask);
+    let l: TutorText | undefined;
+    const said = r ? this.prep(this.lastRaw) : undefined;
+    // 1. a follow-up that fits a sub-subject the learner just named
+    if (said) {
+      const fit = (r?.neg ? [] : t.about ?? []).filter((a) => !this.used.has(a.line.id) && !this.repeats(a.line) && a.words.some((w) => this.phrase(said, w, false, 99)));
+      if (fit.length) l = this.pick(fit.map((a) => a.line));
+    }
+    // 2. a detail question that fits what kind of statement it was (the past, a plan, a like)
+    if (!l && r && !r.neg && r.topics[0]?.id === t.id) {
+      const key = r.mood === 'past' ? 'detailPast' : r.mood === 'plan' ? 'detailPlan' : r.mood === 'like' ? 'detailLike' : undefined;
+      if (key) l = this.general(key);
+    }
+    // 3. the topic's own questions, never one that repeats what was just said
+    if (!l) l = this.pick(t.ask.filter((x) => !this.repeats(x)));
     if (l) this.asked.set(t.id, (this.asked.get(t.id) ?? 0) + 1);
     return l;
   }
+  /** "Not understood", in a different way each time: say it back, ask about one word, offer two short choices, or ask for another sentence. */
+  private notUnderstood(raw: string, slots: { name?: string; place?: string }): TutorText | undefined {
+    const tiny = clean(raw, 20);
+    const short = Array.from(tiny).length <= 14 && !/\s.*\s.*\s/.test(tiny);
+    const line = this.prep(raw);
+    const run = line.chars || NO_SPACE_SCRIPT.test(line.dense) ? /[\p{Script=Katakana}ー]{2,}|\p{Script=Han}{2,}/u.exec(raw)?.[0] : undefined;
+    const long = run ?? (!line.chars ? [...line.tokens].sort((x, y) => Array.from(y).length - Array.from(x).length)[0] : undefined);
+    const forms: ('echo' | 'wordAsk' | 'choice' | 'unclear')[] = [];
+    if (short) forms.push('echo');
+    if (this.misses >= 1 && long && (run || (Array.from(long).length >= 5 && line.tokens.length > 1))) forms.push('wordAsk');
+    forms.push('choice', 'unclear');
+    const start = forms.indexOf(this.lastUnclear as never);
+    const order = start < 0 ? forms : [...forms.slice(start + 1), ...forms.slice(0, start + 1)];
+    for (const f of order) {
+      const word = f === 'echo' ? tiny : f === 'wordAsk' ? clean(run ?? raw.split(/\s+/).find((w) => this.prep(w).dense === long) ?? long ?? '', 20) : undefined;
+      const out = this.general(f, { ...slots, ...(word ? { word } : {}) });
+      if (out) {
+        this.lastUnclear = f;
+        return out;
+      }
+    }
+    return undefined;
+  }
 
-  hear(text: string): ChatReply {
+  hear(text: string, viaModel = false): ChatReply {
     if (this.finished || !text.trim()) return { kind: 'empty' };
+    this.viaModel = viaModel;
     return this.apply(text, this.read(text));
   }
 
@@ -303,6 +421,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return turn;
   }
 
+  private lastRaw = '';
   private apply(text: string, reading: ChatReading): ChatReply {
     if (this.finished) return { kind: 'empty' };
     const helped = this.rung >= 3;
@@ -312,7 +431,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     this.transcript.push({ speaker: 'learner', line: { text: text.trim().slice(0, CHAT.maxLineChars), gloss: {} }, ...(helped ? { helped: true } : {}) });
     this.rung = 0;
     this.lastTry = undefined;
-    const turn = this.respond(reading, text);
+    this.lastRaw = this.rewrite(text.slice(0, CHAT.maxLineChars));
+    const turn = this.respond(reading, this.lastRaw);
     this.last = turn;
     if (turn.ended) this.finished = true;
     this.transcript.push(...turn.lines.map((l) => ({ speaker: 'partner' as const, line: l, source: 'prepared' as const })));
@@ -330,6 +450,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (r.name) this.name = r.name;
     if (r.place) this.place = r.place;
 
+    // 0a. sad or dangerous news comes before everything: one warm, short line, no topic jump, no small talk
+    if (r.care) {
+      const k = (this.data.care ?? []).find((x) => x.id === r.care)!;
+      const fresh = k.lines.filter((l) => !this.used.has(l.id));
+      const l = (fresh.length ? fresh : k.lines)[fresh.length ? Math.min(fresh.length - 1, Math.floor(this.rng.next() * fresh.length)) : 0]!;
+      this.used.add(l.id);
+      this.misses = 0;
+      const danger = k.id === 'danger';
+      return done(danger ? 'danger' : 'care', [this.fill(l, slots())], danger ? { danger: true } : {});
+    }
     // 0. the learner ends the chat, or it has gone on long enough
     if (r.bye) {
       return done('bye', [this.general('bye', slots()) ?? this.general('close', slots())], { ended: true });
@@ -344,15 +474,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     let skipFollow = false;
     let second: TutorText | undefined;
 
+    this.stems = this.stemsOf(raw, r);
     if (topic && r.mood === 'dislike') this.disliked.add(topic.id);
     if (topic && r.mood === 'like') if (!this.liked.has(topic.id)) this.liked.set(topic.id, false);
 
     if (r.asks.length) {
       // a question about the partner: its fact sheet
-      const key = r.asks.find((k) => !this.aboutAnswered.has(k));
+      const key = r.asks.find((k) => k === 'real' || k === 'cook' || !this.aboutAnswered.has(k));
       if (key) {
         this.aboutAnswered.add(key);
-        const l = this.data.about[key].say;
+        const l = key === 'real' && this.viaModel ? (this.data.general.realModel[0] ?? this.data.about.real.say) : this.data.about[key].say;
         this.used.add(l.id);
         first = this.fill(l, slots());
         kind = 'answer';
@@ -379,9 +510,21 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.greet && r.mood === 'mention' && !r.feel && this.learnerTurns <= 2 && this.shortLine(raw)) {
       first = this.general('greet', slots());
       kind = 'greet';
-    } else if (r.feel && r.mood === 'mention') {
+    } else if (r.feel && (r.mood === 'mention' || (r.mood === 'past' && this.short(this.prep(raw))))) {
       first = this.general(r.feel === 'good' ? 'feelGood' : 'feelBad', slots());
       kind = 'feel';
+    } else if (r.meaning && this.meaningLine(r.meaning, slots()) && this.short(this.prep(raw))) {
+      first = this.meaningLine(r.meaning, slots(), true);
+      kind = 'meaning';
+    } else if (topic && r.neg && r.mood !== 'dislike') {
+      // a negative statement about a topic: understood, never cheered, and the next question is not about what was just said
+      first = this.general('negAck', slots());
+      kind = 'react';
+      this.current = topic.id;
+      if (!this.opened.has(topic.id)) {
+        this.opened.add(topic.id);
+        this.asked.set(topic.id, 0);
+      }
     } else if (topic) {
       const pool = topic.react[r.mood];
       first = this.pick(pool, slots()) ?? this.pick(topic.react.mention, slots()) ?? this.general('ack', slots());
@@ -403,6 +546,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.meaning && this.meaningLine(r.meaning, slots())) {
       first = this.meaningLine(r.meaning, slots(), true);
       kind = 'meaning';
+    } else if (!r.question && !r.dunno && (r.mood === 'past' || r.mood === 'plan' || r.mood === 'like' || r.mood === 'dislike')) {
+      // a statement with a time or a feeling in it, but no topic of ours: understood in general, then one question about it
+      first = this.general(({ past: 'pastAny', plan: 'planAny', like: 'likeAny', dislike: 'dislikeAny' } as const)[r.mood], slots());
+      kind = 'react';
     } else if (r.dunno) {
       first = this.general('dunno', slots());
       kind = 'deflect';
@@ -410,15 +557,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.yes || r.no) {
       first = this.general(r.yes ? 'yes' : 'no', slots());
       kind = 'yesno';
+    } else if (r.neg && !r.question) {
+      first = this.general('negAck', slots());
+      kind = 'react';
     } else if (r.question) {
       first = this.general('deflect', slots());
       kind = 'deflect';
       unclear = true;
     } else {
       // not understood: say so in simple words (quoting a very short line), never pretend
-      const tiny = clean(raw, 20);
-      const quoted = Array.from(tiny).length <= 14 && !/\s.*\s.*\s/.test(tiny) ? this.general('echo', { ...slots(), word: tiny }) : undefined;
-      first = quoted ?? this.general('unclear', slots());
+      first = this.notUnderstood(raw, slots());
       kind = 'unclear';
       unclear = true;
     }
@@ -439,20 +587,20 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       else lines.splice(0, lines.length, first);
     } else if (!unclear && !skipFollow && !endsWithQuestion(first)) {
       const recall = this.recallTurn(topic?.id);
-      second = recall ?? this.followUp(this.current) ?? this.newTopic();
+      second = recall ?? this.followUp(this.current, r) ?? this.announce(this.newTopic());
       if (!second && !recall) {
         // out of fresh material: end kindly
         return done('close', [first, this.general('close', slots())], { ended: true });
       }
       lines.push(second);
     } else if (!unclear && skipFollow && !second && !endsWithQuestion(first)) {
-      lines.push(this.followUp(this.current) ?? this.newTopic());
+      lines.push(this.followUp(this.current, r) ?? this.announce(this.newTopic()));
     } else if (unclear && !endsWithQuestion(first)) {
       lines.push(this.newTopic());
     }
     const real = lines.filter((l): l is TutorText => !!l);
     if (!real.length || (!endsWithQuestion(real[real.length - 1]))) {
-      const last = this.newTopic() ?? this.followUp(this.current);
+      const last = this.announce(this.newTopic()) ?? this.followUp(this.current, r);
       if (last) real.push(last);
       else return done('close', [...real.slice(0, 1), this.general('close', slots())], { ended: true });
     }
