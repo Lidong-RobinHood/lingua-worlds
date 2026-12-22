@@ -275,7 +275,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const no = short && !yes && this.startsWith(line, c.no);
     const meaning = this.meaningOf(raw);
     const lost = !!c.lost && this.any(line, c.lost, 8);
-    const dunno = lost || this.any(line, c.dunno);
+    // an accent that makes the word ("no sé" / "no se puede"): without it the cue only counts when it is about all the learner said
+    const marked = (ph: string) => !line.chars && !NO_SPACE_SCRIPT.test(ph) && ph.normalize('NFD') !== ph && !raw.normalize('NFC').toLowerCase().includes(ph) && line.tokens.length > this.prep(ph).tokens.length + 1;
+    const dunno = lost || this.any(line, c.dunno.filter((ph) => !marked(ph)));
     const neg = !dunno && negLine;
     const care = this.careOf(line, neg);
     const feel = this.any(line, c.feelBad) || (neg && this.any(line, c.feelGood)) ? ('bad' as const) : this.any(line, c.feelGood) ? ('good' as const) : undefined;
@@ -949,22 +951,22 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     // two threads fit equally well: either one is a good answer (the validator still sees the tie)
     return m.best ? { id: m.best.id, confidence: m.best.confidence, verdict: m.tie && !opts.all ? 'match' : m.verdict } : undefined;
   }
-  private readonly dunnoGroups = new WeakMap<Expect, boolean>();
-  /** An expected meaning whose examples are ways to say "I don't know". */
-  private dunnoGroup(e: Expect): boolean {
-    let v = this.dunnoGroups.get(e);
+  private readonly dunnoShare = new WeakMap<Expect, number>();
+  /** An expected meaning whose examples are ways to say "I don't know" (`some`: at least one of them is; the writer meant it to land here). */
+  private dunnoGroup(e: Expect, some = false): boolean {
+    let v = this.dunnoShare.get(e);
     if (v === undefined) {
       const n = e.examples.filter((x) => this.any(this.prep(this.rewrite(x)), this.data.cues.dunno)).length;
-      this.dunnoGroups.set(e, (v = e.examples.length > 0 && n * 2 > e.examples.length));
+      this.dunnoShare.set(e, (v = e.examples.length ? n / e.examples.length : 0));
     }
-    return v;
+    return some ? v > 0 : v > 0.5;
   }
   /** The expected meaning of a step a line says (null: none). Used by the engine and the validator. */
   stepMatch(step: Step, raw: string, r: ChatReading): { expect: Expect; how: 'example' | 'yesno' | 'near'; confidence: number } | undefined {
     const line = this.prep(raw);
     // a bare "no" (or "yes") is never "I don't know", and "I don't know" is never "no": such groups only take lines of their own kind
     const bare = (r.no || r.yes) && !r.dunno && (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 5 : line.tokens.length <= 2);
-    const withEx = step.expects.filter((e) => e.examples.length && !(bare && this.dunnoGroup(e)) && !(r.dunno && !this.dunnoGroup(e) && e.answer));
+    const withEx = step.expects.filter((e) => e.examples.length && !(bare && this.dunnoGroup(e)) && !(r.dunno && e.answer && !this.dunnoGroup(e, true)));
     const m = withEx.length ? this.matcher.match(raw, withEx.map((e) => ({ id: e.id, accepts: e.examples.map((x) => this.rewrite(x)), required: e.keys }))) : undefined;
     const byId = (id: string) => step.expects.find((e) => e.id === id)!;
     if (m?.verdict === 'match' && m.best) return { expect: byId(m.best.id), how: 'example', confidence: m.best.confidence };
