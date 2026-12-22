@@ -1,10 +1,12 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
 import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, RateLimiter, withAccepted } from '@lw/core';
-import type { ContentContextRow, ExternalLinks, PackAccept } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { ContentContextRow, PackAccept } from '@lw/core';
+import type { ClipPlayer, FloorContent, LanguagePack } from '@lw/core';
 import { WebExternalLinks } from '@lw/providers';
-import type { DexieRepos } from '@lw/providers';
 import { lazyAiFacade } from './aiLazy';
+import type { PlatformDeps } from './platformDeps';
+
+export type { PlatformDeps } from './platformDeps';
 import { lazyService } from './lazyService';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
@@ -48,37 +50,6 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
       return { scenes: keep(scenes as FloorContent['scenes']), natural: keep(natural as FloorContent['natural']), culture: keep(culture as FloorContent['culture']) };
     },
   };
-}
-
-export interface PlatformDeps {
-  repos: DexieRepos;
-  clock: Clock;
-  rng: Rng;
-  sha: Sha256Hex;
-  files: FilePort;
-  clips: ClipPlayer;
-  episodePlayer: EpisodePlayer;
-  persistence: StoragePersistence;
-  deviceUiLangs: string[];
-  deviceRegion(): string | undefined;
-  deleteAll(): Promise<void>;
-  reload(): void;
-  savePref(key: string, value: string): void;
-  updateReady: Services['updateReady'];
-  /** The only network path (FetchHttp with the request log, PRIVACY P7). */
-  http: Http;
-  /** Push-to-talk microphone (MediaRecorder); absent where the platform has none. */
-  recorder?: Recorder;
-  /** Root theming attributes and world transitions (UI_SPEC §4). */
-  appearance: AppearancePort;
-  /** Reward sounds (ADR-0048; WebAudio, off by default). */
-  sfx: Sfx;
-  /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
-  tts?: Pick<TTS, 'listVoices' | 'speak'>;
-  /** Connectivity for the offline badge. */
-  online?: Services['online'];
-  /** ADR-0058: external links of the Library corner (default: the browser adapter). */
-  links?: ExternalLinks;
 }
 
 export function compose(p: PlatformDeps): Services {

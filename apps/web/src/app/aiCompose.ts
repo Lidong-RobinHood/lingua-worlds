@@ -6,7 +6,7 @@ import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from
 import type { AdapterDeps } from '@lw/providers/cloud';
 import { createAiFacade } from './aiFacade';
 import type { AiFacade, TestableLlm } from './aiFacade';
-import type { PlatformDeps } from './compose';
+import type { PlatformDeps } from './platformDeps';
 
 /** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
 export function composeAi(p: PlatformDeps, throttle: CallThrottle): AiFacade {

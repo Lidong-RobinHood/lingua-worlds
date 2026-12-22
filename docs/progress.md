@@ -848,3 +848,8 @@ sentences). Also fixed: the switch labels no longer contain their state, they ha
 your text" note appears once per provider you turn on instead of seven times. How to try it: Settings → AI → open the
 row (nothing is requested until you confirm the sheet). Not checked on real phones; see the open items in ADR-0095 and
 the pitfalls entry of the same date.
+
+## 2026-12-22 — Lighter start
+**What changed.** The app now loads less when it opens, to leave room for the call screen and new screens. The AI parts (the helper that talks to Mistral, Groq, OpenRouter and Gemini, the key vault, the model list) and the texts of the AI screens and of the Reader are fetched only when you first open something that uses them. Start-up JavaScript went from 150.9 KB to 137.6 KB (zipped) and the first install download from 2871 KB to 2711 KB. Lessons, Journal, Trip, Practice, Library and Me work offline as before, and no text changed. What you lose offline until you have opened it once online: Settings → AI, the model list, cloud or on-device AI answers, and the on-device speech recogniser (the writing and talk screens themselves still open). The word sheet shows its first words in English for an instant before German or Chinese text appears. `pnpm check:initial` (also in CI) now fails if AI code or those texts creep back into the start-up chunk or the install list; `docs/decisions/ADR-0097-lighter-start.md` has the details.
+**How to try it.** `pnpm build && pnpm check:bundle && pnpm check:initial`. In the app, open Settings → AI once online, go offline and open it again: it works from the cache.
+
