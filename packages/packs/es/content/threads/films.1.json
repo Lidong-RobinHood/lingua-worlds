@@ -28,10 +28,16 @@
     ],
     "react": [
      [
-      "Yo veo un capítulo cada noche, de una serie de misterio.",
-      "I watch one episode each night, of a mystery series.",
-      "Ich sehe jeden Abend eine Folge, von einer Mysteryserie.",
-      "我每晚看一集悬疑剧。"
+      "Yo digo «solo un capítulo» y veo tres.",
+      "I say \"just one episode\" and watch three.",
+      "Ich sage „nur eine Folge“ und schaue drei.",
+      "我说“只看一集”，结果看了三集。"
+     ],
+     [
+      "¡Ay, las series! La mía es de una detective muy lista.",
+      "Oh, series! Mine is about a very clever detective.",
+      "Ach, Serien! Meine handelt von einer sehr klugen Detektivin.",
+      "啊，连续剧！我看的那部讲一位很聪明的女侦探。"
      ]
     ],
     "next": "s1",
@@ -49,10 +55,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces prefieres otra cosa para la noche.",
-      "Then you prefer something else for the evening.",
-      "Dann bevorzugst du abends etwas anderes.",
-      "那你晚上更喜欢别的。"
+      "¡Mejor para ti! Yo por las series duermo muy poco.",
+      "Good for you! I sleep very little because of series.",
+      "Besser für dich! Ich schlafe wegen Serien sehr wenig.",
+      "对你更好！我为了追剧都睡得很少。"
      ]
     ]
    },
@@ -82,162 +88,142 @@
      "id": "s1",
      "say": [
       [
-       "¿De qué trata?",
-       "What is it about?",
-       "Wovon handelt sie?",
-       "讲什么的？"
+       "¿Qué te gusta más, la historia o los personajes?",
+       "What do you like more, the story or the characters?",
+       "Was magst du lieber, die Geschichte oder die Figuren?",
+       "你更喜欢故事还是人物？"
       ]
      ],
      "again": [
       [
-       "¿Qué cuenta la serie?",
-       "What does the series tell?",
-       "Was erzählt die Serie?",
-       "这部剧讲什么？"
+       "¿Qué es lo mejor de la serie?",
+       "What is the best thing about the series?",
+       "Was ist das Beste an der Serie?",
+       "这部剧最棒的是什么？"
       ]
      ],
      "expects": [
       {
-       "id": "crime",
+       "id": "story",
        "examples": [
-        "de misterio",
-        "de crímenes",
-        "de detectives",
-        "de policías",
-        "de asesinatos",
-        "de suspense",
-        "de intriga",
-        "de un crimen"
+        "la historia",
+        "las historias",
+        "el misterio",
+        "el final",
+        "la historia, claro",
+        "no saber el final",
+        "la acción",
+        "las aventuras"
        ],
        "react": [
         [
-         "Yo, con la lupa.",
-         "Me, with the magnifying glass.",
-         "Ich, mit der Lupe.",
-         "我拿着放大镜。"
+         "¡Claro! Y siempre termina en el mejor momento. ¡Qué rabia!",
+         "Of course! And it always stops at the best moment. So annoying!",
+         "Klar! Und sie hört immer im besten Moment auf. Wie ärgerlich!",
+         "当然！而且总在最精彩的时候结束。气人！"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "family",
+       "id": "people",
        "examples": [
-        "de una familia",
-        "de una familia normal",
-        "de amigos",
-        "de vecinos",
-        "de la vida diaria",
-        "de gente normal",
-        "de unos hermanos",
-        "de unos amigos"
+        "los personajes",
+        "el protagonista",
+        "la protagonista",
+        "los actores",
+        "la actriz",
+        "el detective",
+        "la familia",
+        "los personajes, claro"
        ],
        "react": [
         [
-         "Historias cercanas.",
-         "Close stories.",
-         "Nahe Geschichten.",
-         "贴近生活的故事。"
+         "¡Como yo! Para mí ya son de la familia.",
+         "Like me! For me they are family by now.",
+         "Wie ich! Für mich gehören sie schon zur Familie.",
+         "跟我一样！对我来说他们都是家人了。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "comedy",
+       "id": "fun",
        "examples": [
-        "es una comedia",
-        "de humor",
-        "es muy graciosa",
+        "el humor",
+        "los chistes",
         "es divertida",
-        "de risas",
-        "es cómica",
-        "me hace reír",
-        "de comedia"
+        "es muy graciosa",
+        "me río mucho",
+        "las risas",
+        "la música",
+        "los paisajes",
+        "aprender cosas"
        ],
        "react": [
         [
-         "¡Apúntame!",
-         "Count me in!",
-         "Ich bin dabei!",
-         "算我一个！"
+         "¡Eso es importante! Después del trabajo no quiero pensar.",
+         "That is important! After work I do not want to think.",
+         "Das ist wichtig! Nach der Arbeit will ich nicht denken.",
+         "这很重要！下班后我不想动脑子。"
         ]
        ],
        "next": "s2"
       },
       {
-       "id": "adventure",
+       "id": "both",
        "examples": [
-        "de aventuras",
-        "de viajes",
-        "de ciencia ficción",
-        "de fantasía",
-        "de espías",
-        "de acción",
-        "de dragones",
-        "del espacio"
+        "los dos",
+        "las dos cosas",
+        "todo",
+        "no sé",
+        "me gusta todo",
+        "depende",
+        "las dos",
+        "un poco de todo"
        ],
        "react": [
         [
-         "Nada de sofá.",
-         "No sofa for you.",
-         "Nichts mit Sofa.",
-         "坐不住沙发。"
-        ]
-       ],
-       "next": "s2"
-      },
-      {
-       "id": "docs",
-       "examples": [
-        "de animales",
-        "de naturaleza",
-        "de historia",
-        "de cocina",
-        "de ciencia",
-        "de viajes por el mundo",
-        "es un documental",
-        "de cocineros"
-       ],
-       "react": [
-        [
-         "Aprender mirando.",
-         "Learning by watching.",
-         "Beim Schauen lernen.",
-         "边看边学。"
+         "¡Ja, ja! A mí también me gusta todo, hasta la música.",
+         "Ha ha! I like all of it too, even the music.",
+         "Haha! Ich mag auch alles, sogar die Musik.",
+         "哈哈！我也全都喜欢，连音乐都喜欢。"
         ]
        ],
        "next": "s2"
       }
      ],
      "takes": [
-      "thing"
+      "thing",
+      "person"
      ],
      "back": [
       [
-       "La mía trata de una detective con un paraguas rojo.",
-       "Mine is about a detective with a red umbrella.",
-       "Meine handelt von einer Detektivin mit rotem Regenschirm.",
-       "我的讲一位拿红伞的女侦探。"
+       "Yo, la detective. Tiene un paraguas rojo y mucha paciencia.",
+       "The detective. She has a red umbrella and a lot of patience.",
+       "Ich die Detektivin. Sie hat einen roten Schirm und viel Geduld.",
+       "我喜欢女侦探。她有把红伞，还很有耐心。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ya veo.",
-       "I see.",
-       "Ich verstehe.",
-       "我明白了。"
+       "Mi madre habla con los actores. ¡Muy alto!",
+       "My mother talks to the actors. Very loudly!",
+       "Meine Mutter redet mit den Schauspielern. Sehr laut!",
+       "我妈妈跟演员说话。声音特别大！"
       ],
       [
-       "Yo no la dejaría hasta saber quién es el culpable.",
-       "I would not stop until I know who the culprit is.",
-       "Ich würde nicht aufhören, bis ich weiß, wer der Täter ist.",
-       "不知道凶手是谁我不会停。"
+       "Yo siempre digo un nombre, y nunca es el asesino.",
+       "I always say a name, and it is never the murderer.",
+       "Ich sage immer einen Namen, und es ist nie der Mörder.",
+       "我总猜一个名字，可从来不是凶手。"
       ],
       [
-       "Con una buena historia, uno se acuesta tarde sin querer.",
-       "With a good story one goes to bed late without meaning to.",
-       "Mit einer guten Geschichte geht man ungewollt spät ins Bett.",
-       "故事好，人就不知不觉睡晚了。"
+       "A mí me gusta también la manta. Y las galletas.",
+       "I also like the blanket. And the biscuits.",
+       "Ich mag auch die Decke. Und die Kekse.",
+       "我还喜欢那条毯子。还有饼干。"
       ]
      ]
     },
@@ -245,118 +231,98 @@
      "id": "s2",
      "say": [
       [
-       "¿Con quién la ves?",
-       "Who do you watch it with?",
-       "Mit wem siehst du sie?",
-       "你和谁一起看？"
+       "¿Te duermes delante de la tele?",
+       "Do you fall asleep in front of the TV?",
+       "Schläfst du vor dem Fernseher ein?",
+       "你会看着电视睡着吗？"
       ]
      ],
      "again": [
       [
-       "¿La ves solo o acompañado?",
-       "Do you watch it alone or accompanied?",
-       "Siehst du sie allein oder in Gesellschaft?",
-       "你是一个人看，还是有人陪？"
+       "¿Duermes a veces con la tele puesta?",
+       "Do you sometimes sleep with the TV on?",
+       "Schläfst du manchmal bei laufendem Fernseher?",
+       "你有时会开着电视睡觉吗？"
       ]
      ],
      "expects": [
       {
-       "id": "alone",
+       "id": "yes",
        "examples": [
-        "solo",
-        "sola",
-        "yo solo",
-        "yo sola",
-        "voy solo",
-        "la veo sola",
-        "la veo solo",
-        "sin nadie"
+        "sí",
+        "a veces",
+        "sí, siempre",
+        "sí, mucho",
+        "casi siempre",
+        "en el sofá",
+        "sí, a los diez minutos",
+        "muchas veces"
        ],
        "react": [
         [
-         "Sola, se disfruta.",
-         "Alone, it is enjoyed.",
-         "Allein genießt man es.",
-         "一个人才能享受。"
+         "¡Como mi padre! Él ve la tele con los ojos cerrados.",
+         "Like my father! He watches TV with his eyes closed.",
+         "Wie mein Vater! Er sieht mit geschlossenen Augen fern.",
+         "跟我爸爸一样！他闭着眼睛看电视。"
         ]
        ],
-       "next": "@end"
+       "next": "@end",
+       "answer": "yes"
       },
       {
-       "id": "family",
+       "id": "no",
        "examples": [
-        "con mi familia",
-        "con mi pareja",
-        "con mis hijos",
-        "con mi hermano",
-        "con mis padres",
-        "con mi hermana",
-        "con mi marido",
-        "con mi mujer"
+        "no",
+        "no, nunca",
+        "nunca",
+        "casi nunca",
+        "no, veo todo",
+        "no duermo",
+        "no, me gusta mucho",
+        "no puedo dormir"
        ],
        "react": [
         [
-         "Con su debate.",
-         "With its debate.",
-         "Mit der üblichen Debatte.",
-         "少不了争论。"
+         "¡Qué envidia! Yo nunca veo el final.",
+         "I am jealous! I never see the ending.",
+         "Da bin ich neidisch! Ich sehe nie das Ende.",
+         "真羡慕！我从来看不到结尾。"
         ]
        ],
-       "next": "@end"
-      },
-      {
-       "id": "friends",
-       "examples": [
-        "con amigos",
-        "con un amigo",
-        "con una amiga",
-        "con mis amigos",
-        "con mi compañero de piso",
-        "con mis compañeros",
-        "con unos amigos",
-        "con mi mejor amigo"
-       ],
-       "react": [
-        [
-         "Se discute el final.",
-         "The ending gets argued.",
-         "Das Ende wird diskutiert.",
-         "结局要争。"
-        ]
-       ],
-       "next": "@end"
+       "next": "@end",
+       "answer": "no"
       }
      ],
      "takes": [
-      "person"
+      "yesno"
      ],
      "back": [
       [
-       "Yo la veo sola, con una manta y un té.",
-       "I watch it alone, with a blanket and tea.",
-       "Ich sehe sie allein, mit Decke und Tee.",
-       "我一个人看，盖着毯子喝着茶。"
+       "Yo sí. Y al día siguiente empiezo el capítulo otra vez.",
+       "I do. And the next day I start the episode again.",
+       "Ich schon. Und am nächsten Tag fange ich die Folge noch mal an.",
+       "我会。第二天再从头看那一集。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Vale, vale.",
-       "Okay, okay.",
-       "Okay, okay.",
-       "好，好。"
+       "En mi sofá todos duermen. También el gato de Pilar.",
+       "On my sofa everyone sleeps. Pilar's cat too.",
+       "Auf meinem Sofa schlafen alle. Pilars Katze auch.",
+       "在我家沙发上谁都会睡着。皮拉尔的猫也是。"
       ],
       [
-       "Ver una serie sola es un plan muy mío.",
-       "Watching a series alone is a very me plan.",
-       "Eine Serie allein zu sehen ist ein sehr typischer Plan für mich.",
-       "一个人看剧是很符合我的安排。"
+       "Mi hermana me cuenta el final. ¡Siempre!",
+       "My sister tells me the ending. Always!",
+       "Meine Schwester verrät mir das Ende. Immer!",
+       "我姐姐总把结局告诉我。总是！"
       ],
       [
-       "Con compañía se comenta, y sin ella se piensa.",
-       "With company you comment, without it you think.",
-       "In Gesellschaft kommentiert man, allein denkt man nach.",
-       "有人陪就评论，没人陪就思考。"
+       "Yo necesito un té y mi manta para la tele.",
+       "I need a tea and my blanket for TV.",
+       "Zum Fernsehen brauche ich einen Tee und meine Decke.",
+       "看电视我得有杯茶和我的毯子。"
       ]
      ]
     }
@@ -387,10 +353,16 @@
     ],
     "react": [
      [
-      "Yo voy al cine y me siento en la fila del medio.",
-      "I go to the cinema and sit in the middle row.",
-      "Ich gehe ins Kino und sitze in der mittleren Reihe.",
-      "我去电影院，坐在中间那一排。"
+      "¡El cine! Yo voy por la película y por las palomitas.",
+      "The cinema! I go for the film and for the popcorn.",
+      "Kino! Ich gehe wegen des Films und wegen des Popcorns.",
+      "电影院！我去看电影，也去吃爆米花。"
+     ],
+     [
+      "A mí me gusta mucho el momento sin luz. ¡Y todos callados!",
+      "I love the moment when the lights go out. And everyone is quiet!",
+      "Ich liebe den Moment, wenn es dunkel wird. Und alle sind still!",
+      "我特别喜欢灯灭的那一刻。大家都安静了！"
      ]
     ],
     "next": "s1",
@@ -404,10 +376,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces te quedas con el sofá.",
-      "Then you stay with the sofa.",
-      "Dann bleibst du beim Sofa.",
-      "那你留在沙发上。"
+      "Te entiendo. En casa puedo hablar con la película.",
+      "I understand. At home I can talk to the film.",
+      "Verstehe ich. Zu Hause kann ich mit dem Film reden.",
+      "我懂。在家我可以跟电影说话。"
      ]
     ]
    },
@@ -437,18 +409,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Qué tomas mientras la ves?",
-       "What do you have while you watch?",
-       "Was nimmst du beim Schauen?",
-       "看的时候你吃什么？"
+       "¿Qué comes en el cine?",
+       "What do you eat at the cinema?",
+       "Was isst du im Kino?",
+       "你在电影院吃什么？"
       ]
      ],
      "again": [
       [
-       "¿Compras algo para comer?",
-       "Do you buy something to eat?",
-       "Kaufst du etwas zu essen?",
-       "你会买点吃的吗？"
+       "¿Compras algo de comer en el cine?",
+       "Do you buy something to eat at the cinema?",
+       "Kaufst du im Kino etwas zu essen?",
+       "你在电影院买吃的吗？"
       ]
      ],
      "expects": [
@@ -466,10 +438,10 @@
        ],
        "react": [
         [
-         "Imprescindibles.",
-         "Indispensable.",
-         "Unverzichtbar.",
-         "少不了。"
+         "¡Claro! Sin palomitas no es cine.",
+         "Of course! Without popcorn it is not the cinema.",
+         "Klar! Ohne Popcorn ist es kein Kino.",
+         "当然！没有爆米花就不算看电影。"
         ]
        ],
        "next": "s2"
@@ -488,10 +460,10 @@
        ],
        "react": [
         [
-         "Fresquito, y ya.",
-         "Cold, and that is it.",
-         "Schön kalt, fertig.",
-         "冰一冰就行。"
+         "¡Ay! Yo bebo mucho y me pierdo la mitad.",
+         "Oh! I drink a lot and miss half of it.",
+         "Oh! Ich trinke viel und verpasse die Hälfte.",
+         "哎！我喝太多，结果错过一半。"
         ]
        ],
        "next": "s2"
@@ -510,10 +482,10 @@
        ],
        "react": [
         [
-         "Para las escenas largas.",
-         "For the long scenes.",
-         "Für die langen Szenen.",
-         "长镜头专用。"
+         "¡Mmm! Me siento a tu lado, entonces.",
+         "Mmm! I will sit next to you, then.",
+         "Mmm! Dann setze ich mich neben dich.",
+         "嗯！那我坐你旁边。"
         ]
        ],
        "next": "s2"
@@ -532,10 +504,10 @@
        ],
        "react": [
         [
-         "A mirar, entonces.",
-         "To watching, then.",
-         "Dann einfach schauen.",
-         "那就专心看。"
+         "¡Muy serio! Mi hermana y yo comemos por tres.",
+         "Very serious! My sister and I eat for three.",
+         "Sehr ernst! Meine Schwester und ich essen für drei.",
+         "真认真！我和姐姐能吃三个人的份。"
         ]
        ],
        "next": "s2"
@@ -546,31 +518,31 @@
      ],
      "back": [
       [
-       "Yo siempre llevo palomitas saladas, nunca dulces.",
-       "I always bring salty popcorn, never sweet.",
-       "Ich nehme immer salziges Popcorn, nie süßes.",
-       "我总是买咸爆米花，从不买甜的。"
+       "Yo, palomitas con sal. No quedan cuando empieza la película.",
+       "Salty popcorn. None is left when the film starts.",
+       "Salziges Popcorn. Wenn der Film anfängt, ist keins mehr da.",
+       "我吃咸爆米花。电影一开始就没了。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ya..",
-       "Yes..",
-       "Ja..",
-       "嗯.."
+       "Mi madre lleva un bocadillo en el bolso. ¡De tortilla!",
+       "My mother has a sandwich in her bag. With omelette!",
+       "Meine Mutter hat ein Brot in der Tasche. Mit Tortilla!",
+       "我妈妈包里带着三明治。夹土豆饼的！"
       ],
       [
-       "Las palomitas saladas se acaban siempre antes de la película.",
-       "Salty popcorn always runs out before the film.",
-       "Salziges Popcorn ist immer vor dem Film aufgegessen.",
-       "咸爆米花总是在电影前就吃完了。"
+       "Clara come siempre de mis palomitas.",
+       "Clara always eats my popcorn.",
+       "Clara isst immer von meinem Popcorn.",
+       "克拉拉总吃我的爆米花。"
       ],
       [
-       "Yo no negocio mis palomitas: saladas, y punto.",
-       "I do not negotiate my popcorn: salty, full stop.",
-       "Über mein Popcorn verhandle ich nicht: salzig, Punkt.",
-       "爆米花我不讲价：咸的，就这样。"
+       "Yo hago mucho ruido con la bolsa. ¡Lo siento!",
+       "I make a lot of noise with the bag. Sorry!",
+       "Ich mache mit der Tüte viel Lärm. Tut mir leid!",
+       "我的袋子总是哗啦哗啦响。对不起！"
       ]
      ]
     },
@@ -578,18 +550,18 @@
      "id": "s2",
      "say": [
       [
-       "¿Dónde te sientas?",
-       "Where do you sit?",
-       "Wo sitzt du?",
-       "你坐在哪里？"
+       "¿Y dónde te sientas?",
+       "And where do you sit?",
+       "Und wo sitzt du?",
+       "你坐在哪儿？"
       ]
      ],
      "again": [
       [
-       "¿Delante, detrás o en medio?",
-       "In front, behind or in the middle?",
-       "Vorne, hinten oder in der Mitte?",
-       "前面、后面还是中间？"
+       "¿Te sientas delante, en medio o detrás?",
+       "Do you sit at the front, in the middle or at the back?",
+       "Sitzt du vorne, in der Mitte oder hinten?",
+       "你坐前面、中间还是后面？"
       ]
      ],
      "expects": [
@@ -607,10 +579,10 @@
        ],
        "react": [
         [
-         "Como yo.",
-         "Like me.",
-         "Wie ich.",
-         "跟我一样。"
+         "¡Ese es mi sitio! Tenemos que comprar juntos las entradas.",
+         "That is my seat! We must buy our tickets together.",
+         "Das ist mein Platz! Wir müssen die Karten zusammen kaufen.",
+         "那是我的位子！我们得一起买票。"
         ]
        ],
        "next": "@end"
@@ -629,10 +601,10 @@
        ],
        "react": [
         [
-         "Dentro de la peli.",
-         "Inside the film.",
-         "Mitten im Film.",
-         "像在电影里。"
+         "¡Uf! Yo delante solo veo narices muy grandes.",
+         "Oh! At the front I only see very big noses.",
+         "Uff! Vorne sehe ich nur riesige Nasen.",
+         "哎！坐前面我只看得见巨大的鼻子。"
         ]
        ],
        "next": "@end"
@@ -651,10 +623,10 @@
        ],
        "react": [
         [
-         "Todo a la vista.",
-         "All in view.",
-         "Alles im Blick.",
-         "一览无余。"
+         "¡Como Julia! Dice que así ve también a la gente.",
+         "Like Julia! She says that way she can watch the people too.",
+         "Wie Julia! Sie sagt, so sieht sie auch die Leute.",
+         "跟胡莉娅一样！她说这样还能看看别人。"
         ]
        ],
        "next": "@end"
@@ -673,10 +645,10 @@
        ],
        "react": [
         [
-         "Por si acaso.",
-         "Just in case.",
-         "Für alle Fälle.",
-         "以防万一。"
+         "¡Qué práctico! Yo siempre molesto a toda la fila.",
+         "So practical! I always disturb the whole row.",
+         "Wie praktisch! Ich störe immer die ganze Reihe.",
+         "真方便！我总要打扰一整排人。"
         ]
        ],
        "next": "@end"
@@ -687,31 +659,31 @@
      ],
      "back": [
       [
-       "Yo me siento en medio, ni cerca ni lejos.",
-       "I sit in the middle, neither near nor far.",
-       "Ich sitze in der Mitte, weder nah noch weit.",
-       "我坐中间，不近不远。"
+       "Yo, en medio. Para mí es el mejor sitio.",
+       "In the middle. For me it is the best seat.",
+       "Ich in der Mitte. Für mich ist das der beste Platz.",
+       "我坐中间。对我来说那是最好的位子。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Mm, vale.",
-       "Mm, okay.",
-       "Mm, okay.",
-       "嗯，好。"
+       "Delante de mí siempre hay una persona muy alta.",
+       "In front of me there is always a very tall person.",
+       "Vor mir sitzt immer jemand sehr Großes.",
+       "我前面总坐着个高个子。"
       ],
       [
-       "A mí sentarme delante me parece mucho cuello.",
-       "Sitting in front seems like a lot of neck to me.",
-       "Vorne zu sitzen kommt mir nach viel Nackenarbeit vor.",
-       "坐前面对脖子是个负担。"
+       "Clara llega tarde y busca su sitio sin luz.",
+       "Clara arrives late and looks for her seat in the dark.",
+       "Clara kommt zu spät und sucht ihren Platz im Dunkeln.",
+       "克拉拉总迟到，摸黑找位子。"
       ],
       [
-       "Todo el mundo cree que su fila es la mejor.",
-       "Everybody thinks their row is the best.",
-       "Jeder glaubt, seine Reihe sei die beste.",
-       "人人都觉得自己那一排最好。"
+       "¡Ay! Hoy yo también quiero ir al cine.",
+       "Oh! Today I want to go to the cinema too.",
+       "Ach! Heute will ich auch ins Kino.",
+       "哎！今天我也想去看电影。"
       ]
      ]
     }
@@ -742,10 +714,16 @@
     ],
     "react": [
      [
-      "Yo veo pelis en el sofá con mi hermana y una manta.",
-      "I watch films on the sofa with my sister and a blanket.",
-      "Ich sehe Filme auf dem Sofa mit meiner Schwester und einer Decke.",
-      "我和姐姐盖着毯子在沙发上看电影。"
+      "Yo veo películas con mi hermana. ¡Y ella habla todo el tiempo!",
+      "I watch films with my sister. And she talks all the time!",
+      "Ich schaue Filme mit meiner Schwester. Und sie redet die ganze Zeit!",
+      "我跟姐姐一起看电影。她一直说个不停！"
+     ],
+     [
+      "¡Buen plan! En mi sofá siempre hay sitio y una manta.",
+      "Good plan! On my sofa there is always room and a blanket.",
+      "Guter Plan! Auf meinem Sofa ist immer Platz und eine Decke.",
+      "好计划！我家沙发总有位子，还有毯子。"
      ]
     ],
     "next": "s1",
@@ -769,10 +747,10 @@
     ],
     "reactNeg": [
      [
-      "Entonces prefieres tu propio ritmo.",
-      "Then you prefer your own pace.",
-      "Dann bevorzugst du dein eigenes Tempo.",
-      "那你更喜欢自己的节奏。"
+      "Te entiendo. Mis amigas hablan mucho en las películas.",
+      "I understand. My friends talk a lot during films.",
+      "Verstehe ich. Meine Freundinnen reden bei Filmen viel.",
+      "我懂。我朋友们看电影时话很多。"
      ]
     ]
    },
@@ -802,18 +780,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Qué tipo de películas os gustan?",
-       "What kind of films do you like?",
-       "Welche Art von Filmen mögt ihr?",
-       "你们喜欢什么类型的电影？"
+       "¿Qué películas te gustan más?",
+       "What films do you like most?",
+       "Welche Filme magst du am liebsten?",
+       "你最喜欢什么电影？"
       ]
      ],
      "again": [
       [
-       "¿Qué géneros elegís?",
-       "Which genres do you choose?",
-       "Welche Genres wählt ihr?",
-       "你们选什么类型？"
+       "¿Qué tipo de películas te gusta?",
+       "What kind of films do you like?",
+       "Was für Filme magst du?",
+       "你喜欢哪类电影？"
       ]
      ],
      "expects": [
@@ -831,10 +809,10 @@
        ],
        "react": [
         [
-         "Noche salvada.",
-         "Evening saved.",
-         "Abend gerettet.",
-         "夜晚得救。"
+         "¡Sí! Yo me río antes del chiste.",
+         "Yes! I laugh before the joke.",
+         "Ja! Ich lache schon vor dem Witz.",
+         "对！笑话还没讲完我就笑了。"
         ]
        ],
        "next": "s2"
@@ -853,10 +831,10 @@
        ],
        "react": [
         [
-         "Sin pestañear.",
-         "Without blinking.",
-         "Ohne zu blinzeln.",
-         "不眨眼。"
+         "¡Mucho ruido! Pilar llama a mi puerta cuando veo una.",
+         "So loud! Pilar knocks on my door when I watch one.",
+         "So laut! Pilar klopft an meine Tür, wenn ich so was schaue.",
+         "声音真大！我一看这种，皮拉尔就来敲门。"
         ]
        ],
        "next": "s2"
@@ -875,10 +853,10 @@
        ],
        "react": [
         [
-         "Luces apagadas.",
-         "Lights off.",
-         "Licht aus.",
-         "关灯看。"
+         "¡Ay, no! Yo solo veo la manta.",
+         "Oh no! I only see the blanket.",
+         "Oh nein! Ich sehe dabei nur die Decke.",
+         "哎呀，不行！我只能看见毯子。"
         ]
        ],
        "next": "s2"
@@ -897,10 +875,10 @@
        ],
        "react": [
         [
-         "Y luego, a comentar.",
-         "And then, to discuss.",
-         "Und dann wird diskutiert.",
-         "看完再聊。"
+         "¡Ay! Con esas yo necesito muchos pañuelos.",
+         "Oh! With those I need a lot of tissues.",
+         "Oh! Bei denen brauche ich viele Taschentücher.",
+         "哎！看这种我得用好多纸巾。"
         ]
        ],
        "next": "s2"
@@ -919,10 +897,10 @@
        ],
        "react": [
         [
-         "Sin edad.",
-         "Ageless.",
-         "Ohne Alter.",
-         "没有年龄。"
+         "¡Me encantan! Mi padre también las ve.",
+         "I love them! My father watches them too.",
+         "Die liebe ich! Mein Vater schaut sie auch.",
+         "我太喜欢了！我爸爸也看。"
         ]
        ],
        "next": "s2"
@@ -933,31 +911,31 @@
      ],
      "back": [
       [
-       "A Marta y a mí nos gustan las de misterio.",
-       "Marta and I like mysteries.",
-       "Marta und ich mögen Krimis.",
-       "玛尔塔和我喜欢悬疑片。"
+       "A Marta y a mí, las de misterio. ¡Con lluvia!",
+       "Marta and I like mysteries. With rain!",
+       "Marta und ich mögen Krimis. Mit Regen!",
+       "我和玛尔塔喜欢悬疑片。要下雨的！"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Ya veo.",
-       "I see.",
-       "Ich verstehe.",
-       "我明白了。"
+       "Mis amigas y yo hablamos una hora y vemos diez minutos.",
+       "My friends and I talk for an hour and watch ten minutes.",
+       "Meine Freundinnen und ich reden eine Stunde und schauen zehn Minuten.",
+       "我和朋友们聊一小时，看十分钟。"
       ],
       [
-       "Con Marta siempre acierto la mitad, ella la otra mitad.",
-       "With Marta I always guess half, she the other half.",
-       "Mit Marta rate ich immer die Hälfte, sie die andere.",
-       "和玛尔塔一起，我猜对一半，她猜对另一半。"
+       "A mi hermana le gustan todas las películas muy largas.",
+       "My sister likes all the very long films.",
+       "Meine Schwester mag alle sehr langen Filme.",
+       "我姐姐喜欢所有特别长的电影。"
       ],
       [
-       "En grupo, casi siempre gana la película del medio.",
-       "In a group, the film in the middle almost always wins.",
-       "In der Gruppe gewinnt fast immer der Film in der Mitte.",
-       "一群人在一起，通常折中的那部片子赢。"
+       "Yo veo todo, si hay palomitas.",
+       "I watch anything if there is popcorn.",
+       "Ich schaue alles, wenn es Popcorn gibt.",
+       "有爆米花，我什么都看。"
       ]
      ]
     },
@@ -994,10 +972,10 @@
        ],
        "react": [
         [
-         "Gran responsabilidad.",
-         "Great responsibility.",
-         "Große Verantwortung.",
-         "责任重大。"
+         "¡Tú mandas! Yo elijo una y todos dicen «esa no».",
+         "You are the boss! I choose one and everyone says \"not that one\".",
+         "Du bestimmst! Ich wähle einen aus, und alle sagen „den nicht“.",
+         "你说了算！我一选，大家都说“不要这个”。"
         ]
        ],
        "next": "@end"
@@ -1016,10 +994,10 @@
        ],
        "react": [
         [
-         "Tú, tan tranquilo.",
-         "You, so relaxed.",
-         "Du, ganz entspannt.",
-         "你倒是悠闲。"
+         "¡Como mi hermana! Ella tiene siempre el mando.",
+         "Like my sister! She always has the remote.",
+         "Wie meine Schwester! Sie hat immer die Fernbedienung.",
+         "跟我姐姐一样！遥控器总在她手里。"
         ]
        ],
        "next": "@end"
@@ -1038,10 +1016,10 @@
        ],
        "react": [
         [
-         "Votar da guerra.",
-         "Voting stirs trouble.",
-         "Abstimmen gibt Ärger.",
-         "投票最麻烦。"
+         "¡Qué justo! Mi grupo vota y nadie está contento.",
+         "So fair! My group votes and nobody is happy.",
+         "Wie fair! Meine Gruppe stimmt ab, und keiner ist zufrieden.",
+         "真公平！我们那群人投票，结果谁都不满意。"
         ]
        ],
        "next": "@end"
@@ -1060,10 +1038,10 @@
        ],
        "react": [
         [
-         "Sin dramas.",
-         "No dramas.",
-         "Ohne Dramen.",
-         "别闹剧。"
+         "A veces así sale una película muy buena.",
+         "Sometimes you get a very good film that way.",
+         "Manchmal kommt so ein richtig guter Film raus.",
+         "有时候这样还能碰上好片子。"
         ]
        ],
        "next": "@end"
@@ -1074,31 +1052,31 @@
      ],
      "back": [
       [
-       "Yo elijo casi siempre, y luego nadie me deja.",
-       "I choose almost always, and then nobody lets me.",
-       "Ich wähle fast immer, und dann lässt mich keiner.",
-       "我几乎总是选的人，然后谁也不让我选。"
+       "Clara dice «me da igual», y después elige ella.",
+       "Clara says \"I don't mind\", and then she chooses.",
+       "Clara sagt „mir egal“, und dann sucht sie aus.",
+       "克拉拉说“我都行”，然后还是她来选。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "¡Ja!",
-       "Ha!",
-       "Ha!",
-       "哈！"
+       "Con mi hermana, elegir es más largo que la película.",
+       "With my sister, choosing takes longer than the film.",
+       "Mit meiner Schwester dauert das Aussuchen länger als der Film.",
+       "跟我姐姐一起，选电影比看电影还久。"
       ],
       [
-       "Elegir tarda más que ver la película, siempre.",
-       "Choosing takes longer than watching the film, always.",
-       "Das Auswählen dauert immer länger als der Film.",
-       "挑选总是比看片子花更久。"
+       "Yo solo digo una cosa: nada de fantasmas.",
+       "I only say one thing: no ghosts.",
+       "Ich sage nur eins: keine Geister.",
+       "我只有一个要求：不要鬼片。"
       ],
       [
-       "En mi grupo decide Clara, aunque diga que le da igual.",
-       "In my group Clara decides, even if she says she does not mind.",
-       "In meiner Gruppe entscheidet Clara, auch wenn sie sagt, es sei ihr egal.",
-       "我们这群人里是克拉拉做主，虽然她说都行。"
+       "Yo elijo las galletas. Eso también es importante.",
+       "I choose the biscuits. That is important too.",
+       "Ich suche die Kekse aus. Das ist auch wichtig.",
+       "我负责挑饼干。这也很重要。"
       ]
      ]
     }
