@@ -10,8 +10,8 @@ import type { Rng } from '../ports/platform';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
-import { NO_SPACE_SCRIPT, prepare, sameToken, type Prepared } from './textTools';
-import type { AboutKey, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn, Understander } from './chatTypes';
+import { NO_SPACE_SCRIPT, prepare, slipDistance, type Prepared } from './textTools';
+import type { AboutKey, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
 import { ABOUT_KEYS } from './chatTypes';
 import type { TutorPackText, TutorText } from './types';
 
@@ -51,8 +51,6 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     readonly data: PackChat,
     private readonly pack: TutorPackText,
     private readonly rng: Rng,
-    /** ADR-0099 seam: optional; rules decide first and this is asked only when they are unsure */
-    private readonly understander?: Understander,
   ) {
     this.matcher = new IntentMatcher(pack);
     for (const t of data.topics) this.topics.set(t.id, t);
@@ -110,17 +108,23 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
 
   // ------------------------------------------------------------------ reading a line
-  private phrase(line: Prepared, ph: string, lemmas = true): boolean {
+  private phrase(line: Prepared, ph: string, lemmas = true, minTypo = 5): boolean {
     const p = this.prep(ph);
     if (!p.dense) return false;
     if (NO_SPACE_SCRIPT.test(ph) || p.chars || line.chars) return line.dense.includes(p.dense);
     const n = p.tokens.length;
     if (!n) return false;
     outer: for (let i = 0; i + n <= line.tokens.length; i++) {
-      for (let j = 0; j < n; j++) if (!sameToken(line.tokens[i + j]!, p.tokens[j]!, lemmas ? line.lemmas[i + j] : undefined, lemmas ? p.lemmas[j] : undefined)) continue outer;
+      for (let j = 0; j < n; j++) if (!this.tokEq(line.tokens[i + j]!, p.tokens[j]!, lemmas ? line.lemmas[i + j] : undefined, lemmas ? p.lemmas[j] : undefined, minTypo)) continue outer;
       return true;
     }
     return false;
+  }
+  /** Same token, a shared lemma, or a one-letter slip in a long enough word (`minTypo`: short words never match by slip). */
+  private tokEq(a: string, b: string, la: ReadonlySet<string> | undefined, lb: ReadonlySet<string> | undefined, minTypo: number): boolean {
+    if (a === b) return true;
+    if (la && lb && Array.from(a).length >= 4 && Array.from(b).length >= 4) for (const x of la) if (lb.has(x)) return true;
+    return Array.from(a).length >= minTypo && Array.from(b).length >= minTypo && slipDistance(a, b, 1) <= 1;
   }
   private any(line: Prepared, list: readonly string[]): boolean {
     return list.some((ph) => this.phrase(line, ph));
@@ -141,7 +145,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       let re = this.regexes.get(pt.re);
       if (re === undefined) {
         try {
-          re = new RegExp(pt.re, 'iu');
+          re = new RegExp(pt.re, 'u');
         } catch {
           re = null;
         }
@@ -167,7 +171,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     for (const t of this.data.topics) {
       let n = 0;
       let word = '';
-      for (const w of t.words) if (this.phrase(line, w)) (n += 1), (word ||= w);
+      for (const w of t.words) if (this.phrase(line, w, true, 7)) (n += 1), (word ||= w);
       if (n) hits.push({ id: t.id, word, n });
     }
     hits.sort((a, b) => b.n - a.n);
@@ -205,11 +209,6 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (!this.meaningIntents.length) return undefined;
     const r = this.matcher.match(raw, this.meaningIntents);
     return r.verdict === 'match' && r.best ? r.best.id : undefined;
-  }
-
-  /** The rules found something to react to (so no model is asked). */
-  private sure(r: ChatReading): boolean {
-    return !!(r.topics.length || r.asks.length || r.name || r.place || r.greet || r.thanks || r.bye || r.feel || r.yes || r.no || r.dunno || r.back || r.meaning);
   }
 
   // ------------------------------------------------------------------ the partner's turns
@@ -252,27 +251,6 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return this.apply(text, this.read(text));
   }
 
-  /** Like `hear`, but when the rules are unsure and an `Understander` is ready it ranks the meanings' example lines
-   *  (nothing leaves the device unless the injected model does; core knows no network). Below the threshold: honest "unclear". */
-  async hearAsync(text: string): Promise<ChatReply> {
-    if (this.finished || !text.trim()) return { kind: 'empty' };
-    const reading = this.read(text);
-    if (this.sure(reading) || !this.understander?.ready()) return this.apply(text, reading);
-    const flat = this.data.meanings.flatMap((m) => m.examples.map((e) => ({ id: m.id, e })));
-    if (!flat.length) return this.apply(text, reading);
-    let scores: number[] = [];
-    try {
-      scores = await this.understander.rank(text.slice(0, CHAT.maxLineChars), flat.map((f) => f.e));
-    } catch {
-      return this.apply(text, reading);
-    }
-    let best = -1;
-    scores.forEach((v, i) => {
-      if (Number.isFinite(v) && i < flat.length && v >= CHAT.understanderMin && (best < 0 || v > scores[best]!)) best = i;
-    });
-    return this.apply(text, best >= 0 ? { ...reading, meaning: flat[best]!.id } : reading);
-  }
-
   private apply(text: string, reading: ChatReading): ChatReply {
     if (this.finished) return { kind: 'empty' };
     const helped = this.rung >= 3;
@@ -295,8 +273,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const out = lines.filter((l): l is TutorText => !!l).slice(0, CHAT.maxPartnerLines);
       return { lines: out, kind, ...(this.current ? { topic: this.current } : {}), ended: false, source: 'prepared', ...extra };
     };
-    const hadName = !!this.name;
-    const hadPlace = !!this.place;
+    const hadName = !r.name || r.name === this.name;
+    const hadPlace = !r.place || r.place === this.place;
     if (r.name) this.name = r.name;
     if (r.place) this.place = r.place;
 
@@ -335,14 +313,14 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       first = this.pick(t.mine) ?? this.general('ack', slots());
       kind = 'answer';
       if (!this.current || topic) this.current = t.id;
-    } else if (r.name && !hadName) {
+    } else if (!hadName) {
       first = this.general('nameKnown', slots());
       kind = 'name';
-      if (r.place && !hadPlace) {
+      if (!hadPlace) {
         second = this.general('placeKnown', slots());
         skipFollow = true;
       }
-    } else if (r.place && !hadPlace) {
+    } else if (!hadPlace) {
       first = this.general('placeKnown', slots());
       kind = 'place';
       skipFollow = true;

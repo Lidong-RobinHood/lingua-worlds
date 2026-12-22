@@ -73,8 +73,7 @@ export interface ChatPersona {
 }
 
 /** A general meaning a learner line can have whatever its topic ("good news", "bad news", "I agree", "tell me more", a plan,
- *  a compliment…): a few example learner lines in the language (the rules match them fuzzily; the optional `Understander`
- *  ranks them) and prepared reactions that fit any statement of that kind. More meanings beat more wordings. */
+ *  a compliment…): a few example learner lines in the language (matched fuzzily by the same matcher as the dialogues) and prepared reactions that fit any statement of that kind. More meanings beat more wordings. */
 export interface ChatMeaning {
   id: string;
   /** example learner lines (target language, no gloss needed) */
@@ -113,15 +112,8 @@ export interface ChatReading {
   no: boolean;
   feel?: 'good' | 'bad';
   dunno: boolean;
-  /** a general meaning the rules found in the examples (else none) */
+  /** a general meaning whose example lines the learner's line matches (else none) */
   meaning?: string;
-}
-
-/** ADR-0099 seam: an optional small model that ranks which candidate meaning fits a learner line (it never writes text).
- *  Rules decide first; it is asked only when they are unsure. Scores are 0..1, one per candidate, same order. */
-export interface Understander {
-  ready(): boolean;
-  rank(line: string, candidates: readonly string[]): Promise<number[]>;
 }
 
 export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo';
