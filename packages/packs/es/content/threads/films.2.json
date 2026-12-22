@@ -1,0 +1,1491 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "pelicula-vista",
+   "level": "A2",
+   "title": [
+    "Una película que viste",
+    "A film you saw",
+    "Ein Film, den du gesehen hast",
+    "你看过的电影"
+   ],
+   "opener": {
+    "examples": [
+     "ayer vi una película muy buena",
+     "vi una película el fin de semana",
+     "hace poco vi una película en el cine",
+     "anoche vi una película de misterio",
+     "la semana pasada vi una película española",
+     "ayer vi una película con mis amigos",
+     "no he visto ninguna película últimamente",
+     "vi una película que no me gustó",
+     "vi una película muy larga",
+     "vi una película que me hizo reír",
+     "hace tiempo que no veo películas"
+    ],
+    "react": [
+     [
+      "Yo vi hace poco una de detectives, con una gabardina enorme.",
+      "I saw one about detectives recently, with a huge trench coat.",
+      "Ich habe kürzlich einen über Detektive gesehen, mit einem riesigen Trenchcoat.",
+      "我最近看了一部侦探片，有件超大风衣。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "pelicula",
+      "peliculas",
+      "peli",
+      "pelis",
+      "vi",
+      "visto",
+      "cine"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces llevas tiempo sin película.",
+      "Then you have been a while without a film.",
+      "Dann bist du schon länger ohne Film.",
+      "那你有一阵子没看电影了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cómo se llamaba o de qué iba?",
+       "What was it called or what was it about?",
+       "Wie hieß er oder wovon handelte er?",
+       "叫什么名字，或者讲什么的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿De qué iba la última que viste?",
+       "What was the last one you saw about?",
+       "Wovon handelte der letzte, den du gesehen hast?",
+       "你上一部看的讲什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "mystery",
+       "examples": [
+        "de misterio",
+        "de detectives",
+        "de un crimen",
+        "de un secreto",
+        "de un asesino",
+        "de suspense",
+        "de intriga",
+        "de policías"
+       ],
+       "react": [
+        [
+         "Un misterio, ¡qué ganas de saber más!",
+         "A mystery, I want to know more!",
+         "Ein Rätsel, ich will mehr wissen!",
+         "悬疑，真想知道更多！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "de humor",
+        "una comedia",
+        "era muy graciosa",
+        "me hizo reír",
+        "de risa",
+        "de un chico muy gracioso",
+        "fue muy divertida",
+        "de unos amigos"
+       ],
+       "react": [
+        [
+         "Una que hace reír vale mucho.",
+         "One that makes you laugh is worth a lot.",
+         "Einer, der zum Lachen bringt, ist viel wert.",
+         "能让人笑的很值得。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "story",
+       "examples": [
+        "de una familia",
+        "de una historia real",
+        "de un viaje",
+        "de un hombre",
+        "de una mujer",
+        "de dos hermanos",
+        "de un pueblo",
+        "de una guerra"
+       ],
+       "react": [
+        [
+         "Una historia con gente de verdad.",
+         "A story with real people.",
+         "Eine Geschichte mit echten Menschen.",
+         "有真实人物的故事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fantasy",
+       "examples": [
+        "de aventuras",
+        "de fantasía",
+        "de ciencia ficción",
+        "de dragones",
+        "del espacio",
+        "de robots",
+        "de magia",
+        "de superhéroes"
+       ],
+       "react": [
+        [
+         "Muchas aventuras en una sola tarde.",
+         "A lot of adventure in a single afternoon.",
+         "Viel Abenteuer an einem Nachmittag.",
+         "一个下午里装满冒险。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "forgot",
+       "examples": [
+        "no me acuerdo",
+        "no recuerdo",
+        "no sé",
+        "no lo recuerdo",
+        "ya no me acuerdo",
+        "la verdad es que no sé",
+        "se me ha olvidado",
+        "no me acuerdo de nada"
+       ],
+       "react": [
+        [
+         "Esas se olvidan, pasa.",
+         "Those get forgotten, it happens.",
+         "Die vergisst man, das passiert.",
+         "那种会忘，很正常。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "La mía iba de un secreto escondido en una librería.",
+       "Mine was about a secret hidden in a bookshop.",
+       "Meiner handelte von einem Geheimnis in einer Buchhandlung.",
+       "我那部讲书店里藏着的一个秘密。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya veo.",
+       "I see.",
+       "Ich verstehe.",
+       "我明白了。"
+      ],
+      [
+       "A mí me cuesta recordar los títulos, pero las escenas no.",
+       "I forget titles, but not scenes.",
+       "Titel vergesse ich, Szenen nicht.",
+       "我记不住片名，但记得场景。"
+      ],
+      [
+       "Lo que cuenta una película y lo que recordamos de ella suelen ser dos cosas.",
+       "What a film tells and what we remember of it are usually two things.",
+       "Was ein Film erzählt und woran wir uns erinnern, sind meist zwei Dinge.",
+       "电影讲的和我们记住的，往往是两回事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Te gustó?",
+       "Did you like it?",
+       "Hat er dir gefallen?",
+       "你喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿La recomendarías?",
+       "Would you recommend it?",
+       "Würdest du ihn empfehlen?",
+       "你会推荐吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "mucho",
+        "sí, mucho",
+        "me encantó",
+        "sí, me gustó",
+        "me gustó mucho",
+        "sí, la recomiendo",
+        "muy buena"
+       ],
+       "react": [
+        [
+         "Entonces apúntala para ver otra vez.",
+         "Then note it down to watch again.",
+         "Dann merk sie dir zum nochmal Anschauen vor.",
+         "那就记下来，再看一遍。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "no me gustó",
+        "no, me aburrió",
+        "me aburrió",
+        "no, no la recomiendo",
+        "no, era muy larga",
+        "no, regular"
+       ],
+       "react": [
+        [
+         "Una mala película también enseña algo.",
+         "A bad film also teaches something.",
+         "Auch ein schlechter Film lehrt etwas.",
+         "一部烂片也能教点东西。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "más o menos",
+        "algunas partes sí",
+        "algunas partes sí y otras no",
+        "la mitad",
+        "no estuvo mal",
+        "regular",
+        "así así",
+        "normal"
+       ],
+       "react": [
+        [
+         "Mitad y mitad, eso pasa a menudo.",
+         "Half and half, that happens often.",
+         "Halb und halb, das kommt oft vor.",
+         "一半一半，常有的事。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me gustó, aunque el final me pareció un poco corto.",
+       "I liked it, although the ending seemed a bit short.",
+       "Mir hat er gefallen, auch wenn das Ende etwas kurz war.",
+       "我喜欢，只是结局有点仓促。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Mm, claro.",
+       "Mm, of course.",
+       "Mm, klar.",
+       "嗯，当然。"
+      ],
+      [
+       "Los finales son lo que más se discute siempre.",
+       "Endings are always what is argued about most.",
+       "Über die Enden wird immer am meisten diskutiert.",
+       "结局总是被讨论得最多。"
+      ],
+      [
+       "Una película que se comenta al salir ya ha hecho buena parte de su trabajo.",
+       "A film that is discussed on the way out has already done much of its job.",
+       "Ein Film, über den man beim Rausgehen spricht, hat schon viel erreicht.",
+       "出场时就被议论的电影，已经完成了大半任务。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Qué escena te quedó en la cabeza?",
+       "Which scene stayed in your head?",
+       "Welche Szene ist dir im Kopf geblieben?",
+       "哪个场景留在了你脑海里？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué momento recuerdas?",
+       "Which moment do you remember?",
+       "An welchen Moment erinnerst du dich?",
+       "你记得哪个片段？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "funny",
+       "examples": [
+        "una escena graciosa",
+        "un momento gracioso",
+        "cuando se cae",
+        "una escena de risa",
+        "un chiste",
+        "algo muy gracioso",
+        "cuando se ríen",
+        "una broma"
+       ],
+       "react": [
+        [
+         "Una escena así se cuenta mil veces.",
+         "A scene like that is told a thousand times.",
+         "So eine Szene erzählt man tausendmal.",
+         "这样的场景会被讲上一千遍。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "el final",
+        "la última escena",
+        "el final de la película",
+        "el último momento",
+        "cómo acaba",
+        "cuando se acaba",
+        "la escena final",
+        "el desenlace"
+       ],
+       "react": [
+        [
+         "Los finales dejan huella.",
+         "Endings leave a mark.",
+         "Enden hinterlassen Spuren.",
+         "结局会留下印记。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "place",
+       "examples": [
+        "un paisaje",
+        "un sitio",
+        "una calle",
+        "una playa",
+        "un castillo",
+        "un pueblo",
+        "una casa",
+        "una montaña"
+       ],
+       "react": [
+        [
+         "Un sitio así da ganas de viajar.",
+         "A place like that makes you want to travel.",
+         "So ein Ort macht Lust aufs Reisen.",
+         "这样的地方让人想去旅行。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguna",
+        "no me acuerdo",
+        "no recuerdo ninguna",
+        "no sé",
+        "nada",
+        "ninguna en particular",
+        "no recuerdo nada",
+        "ninguna en especial"
+       ],
+       "react": [
+        [
+         "Ya se irá quedando alguna.",
+         "Some will stay in time.",
+         "Irgendeine wird mit der Zeit hängenbleiben.",
+         "总有一个会慢慢留下来。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí se me quedó una escena con una lluvia enorme.",
+       "A scene with huge rain stayed with me.",
+       "Mir ist eine Szene mit riesigem Regen geblieben.",
+       "我记住了一个下大雨的场景。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Anda.",
+       "Well.",
+       "Na so was.",
+       "哎。"
+      ],
+      [
+       "Yo de las películas recuerdo antes el lugar que la historia.",
+       "From films I remember the place before the story.",
+       "Von Filmen erinnere ich mich eher an den Ort als an die Geschichte.",
+       "我记住电影里的地点比故事更早。"
+      ],
+      [
+       "Casi nadie recuerda una película entera, pero casi todos guardan una escena.",
+       "Almost nobody remembers a whole film, but almost everyone keeps a scene.",
+       "Fast niemand erinnert sich an einen ganzen Film, aber fast alle behalten eine Szene.",
+       "几乎没人记得整部电影，但几乎人人都留着一个场景。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libro-leyendo",
+   "level": "A2",
+   "title": [
+    "Un libro",
+    "A book",
+    "Ein Buch",
+    "一本书"
+   ],
+   "opener": {
+    "examples": [
+     "estoy leyendo un libro muy bueno",
+     "me gusta leer antes de dormir",
+     "leo una novela",
+     "no leo mucho",
+     "acabo de terminar un libro",
+     "leo un libro en español",
+     "leo un libro a la semana",
+     "me gusta leer",
+     "leo poco",
+     "estoy leyendo una novela de misterio",
+     "leo libros de historia"
+    ],
+    "react": [
+     [
+      "Yo ahora leo una novela de crímenes en un pueblo pequeño.",
+      "Right now I am reading a crime novel set in a small village.",
+      "Ich lese gerade einen Kriminalroman in einem kleinen Dorf.",
+      "我现在在读一本发生在小村庄的犯罪小说。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "libro",
+      "libros",
+      "leer",
+      "leo",
+      "leyendo",
+      "novela",
+      "novelas",
+      "lectura",
+      "lector",
+      "lectora"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces los libros esperan en el estante.",
+      "Then the books wait on the shelf.",
+      "Dann warten die Bücher im Regal.",
+      "那书就在书架上等着。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y de qué va el libro?",
+       "And what is the book about?",
+       "Und wovon handelt das Buch?",
+       "那这本书讲什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué historia cuenta?",
+       "What story does it tell?",
+       "Welche Geschichte erzählt es?",
+       "讲了什么故事？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "crime",
+       "examples": [
+        "de misterio",
+        "de un crimen",
+        "de detectives",
+        "de policías",
+        "de un asesino",
+        "de suspense",
+        "de intriga",
+        "de un secreto"
+       ],
+       "react": [
+        [
+         "Un misterio, quiero saber el final.",
+         "A mystery, I want to know the end.",
+         "Ein Rätsel, ich will das Ende wissen.",
+         "悬疑，我想知道结局。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "de una familia",
+        "de una mujer",
+        "de un hombre",
+        "de dos amigos",
+        "de un pueblo",
+        "de unos vecinos",
+        "de la vida de alguien",
+        "de una persona"
+       ],
+       "react": [
+        [
+         "Una vida contada con calma, buen plan.",
+         "A life told calmly, a good plan.",
+         "Ein Leben ruhig erzählt, guter Plan.",
+         "平静讲述的一生，好选择。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "history",
+       "examples": [
+        "de historia",
+        "de la guerra",
+        "de un rey",
+        "de una época",
+        "de otro siglo",
+        "de un país",
+        "de un imperio",
+        "de hace mucho tiempo"
+       ],
+       "react": [
+        [
+         "Libros de otra época, con su polvo.",
+         "Books of another era, with their dust.",
+         "Bücher einer anderen Zeit, mit ihrem Staub.",
+         "另一个时代的书，带着尘土。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fantasy",
+       "examples": [
+        "de fantasía",
+        "de ciencia ficción",
+        "de magia",
+        "de dragones",
+        "de viajes",
+        "de aventuras",
+        "del espacio",
+        "de robots"
+       ],
+       "react": [
+        [
+         "Un libro de aventuras es una maleta pequeña.",
+         "An adventure book is a small suitcase.",
+         "Ein Abenteuerbuch ist ein kleiner Koffer.",
+         "冒险书就是一只小行李箱。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "learn",
+       "examples": [
+        "de cocina",
+        "de plantas",
+        "de jardines",
+        "de ciencia",
+        "de arte",
+        "de música",
+        "de animales",
+        "de naturaleza"
+       ],
+       "react": [
+        [
+         "Aprender con un libro, qué calma.",
+         "Learning with a book, what calm.",
+         "Mit einem Buch zu lernen, was für eine Ruhe.",
+         "用书学东西，多么平静。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "En el mío, nadie sabe quién escribe las cartas anónimas.",
+       "In mine, nobody knows who writes the anonymous letters.",
+       "In meinem weiß niemand, wer die anonymen Briefe schreibt.",
+       "我那本里，没人知道是谁写的匿名信。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya..",
+       "Yes..",
+       "Ja..",
+       "嗯.."
+      ],
+      [
+       "Una buena trama me tiene con una oreja pegada a la página.",
+       "A good plot keeps one ear glued to the page.",
+       "Eine gute Handlung hält mir ein Ohr an der Seite.",
+       "好情节让我整个人贴在书页上。"
+      ],
+      [
+       "Un libro empieza a gustar cuando uno se pregunta qué pasará en la página siguiente.",
+       "A book starts to please when you wonder what happens on the next page.",
+       "Ein Buch beginnt zu gefallen, wenn man sich fragt, was auf der nächsten Seite passiert.",
+       "书让人喜欢，是从想知道下一页发生什么开始的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cuándo lees?",
+       "When do you read?",
+       "Wann liest du?",
+       "你什么时候看？"
+      ]
+     ],
+     "again": [
+      [
+       "¿En qué momento del día lees?",
+       "At what time of day do you read?",
+       "Zu welcher Tageszeit liest du?",
+       "你一天中什么时候读？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "night",
+       "examples": [
+        "por la noche",
+        "antes de dormir",
+        "en la cama",
+        "de noche",
+        "por las noches",
+        "antes de acostarme",
+        "al acostarme",
+        "cada noche"
+       ],
+       "react": [
+        [
+         "Un libro en la cama cierra bien el día.",
+         "A book in bed closes the day well.",
+         "Ein Buch im Bett schließt den Tag gut ab.",
+         "睡前一本书，好好收尾。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "morning",
+       "examples": [
+        "por la mañana",
+        "al despertar",
+        "con el café",
+        "al levantarme",
+        "en el desayuno",
+        "temprano",
+        "de mañana",
+        "por las mañanas"
+       ],
+       "react": [
+        [
+         "Un café y un libro, buen comienzo.",
+         "A coffee and a book, a good beginning.",
+         "Ein Kaffee und ein Buch, ein guter Anfang.",
+         "咖啡配书，好开端。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "travel",
+       "examples": [
+        "en el tren",
+        "en el autobús",
+        "en el metro",
+        "en el viaje",
+        "de camino al trabajo",
+        "en el transporte",
+        "en la sala de espera",
+        "viajando"
+       ],
+       "react": [
+        [
+         "El camino se hace corto con un libro.",
+         "The way gets short with a book.",
+         "Mit einem Buch wird der Weg kurz.",
+         "有书，路就变短。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "weekend",
+       "examples": [
+        "los fines de semana",
+        "en vacaciones",
+        "el domingo",
+        "el sábado",
+        "cuando tengo tiempo",
+        "en los ratos libres",
+        "en el sofá",
+        "cuando puedo"
+       ],
+       "react": [
+        [
+         "Un rato libre, un libro, listo.",
+         "A free moment, a book, ready.",
+         "Eine freie Weile, ein Buch, fertig.",
+         "有空闲，有本书，就够了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo leo por la noche, con la lámpara pequeña.",
+       "I read at night, with the small lamp.",
+       "Ich lese abends, bei der kleinen Lampe.",
+       "我晚上读，开着小灯。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Mm, claro.",
+       "Mm, of course.",
+       "Mm, klar.",
+       "嗯，当然。"
+      ],
+      [
+       "A mí por la noche me llegan más ganas de leer que por la mañana.",
+       "In the evening I feel more like reading than in the morning.",
+       "Abends habe ich mehr Lust zu lesen als morgens.",
+       "我晚上比早上更想看书。"
+      ],
+      [
+       "Cada lector tiene su hora, y la defiende.",
+       "Every reader has their hour, and defends it.",
+       "Jeder Leser hat seine Stunde, und er verteidigt sie.",
+       "每个读者都有自己的时段，并捍卫它。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Lees en papel o en pantalla?",
+       "Do you read on paper or on a screen?",
+       "Liest du auf Papier oder am Bildschirm?",
+       "你读纸质书还是屏幕？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Prefieres libros de papel?",
+       "Do you prefer paper books?",
+       "Bevorzugst du Papierbücher?",
+       "你更喜欢纸质书吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "paper",
+       "answer": "yes",
+       "examples": [
+        "en papel",
+        "papel",
+        "prefiero papel",
+        "en libros de papel",
+        "libros de papel",
+        "sí, en papel",
+        "siempre en papel",
+        "en un libro de verdad"
+       ],
+       "react": [
+        [
+         "Papel, con su olor y su peso.",
+         "Paper, with its smell and weight.",
+         "Papier, mit seinem Geruch und Gewicht.",
+         "纸质书，有气味有分量。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "screen",
+       "answer": "no",
+       "examples": [
+        "en pantalla",
+        "en el móvil",
+        "en el ordenador",
+        "en una tableta",
+        "en un lector electrónico",
+        "en digital",
+        "en el libro electrónico",
+        "en el e-reader"
+       ],
+       "react": [
+        [
+         "En pantalla, y cabe un montón.",
+         "On screen, and a ton fits in.",
+         "Auf dem Bildschirm, und es passt viel hinein.",
+         "在屏幕上，装得下很多。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "las dos",
+        "los dos",
+        "de las dos formas",
+        "depende",
+        "según el libro",
+        "según el momento",
+        "ambas",
+        "a veces papel y a veces pantalla"
+       ],
+       "react": [
+        [
+         "Las dos, ¡qué práctico!",
+         "Both, how practical!",
+         "Beides, wie praktisch!",
+         "两种都用，真实用！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo leo en papel, porque huele a libro.",
+       "I read on paper, because it smells of book.",
+       "Ich lese auf Papier, weil es nach Buch riecht.",
+       "我读纸质的，因为有书的味道。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues vale.",
+       "Well, okay.",
+       "Na gut.",
+       "好吧。"
+      ],
+      [
+       "Con el trabajo que tengo, el papel me gana siempre.",
+       "With my job, paper always wins.",
+       "Bei meinem Beruf gewinnt das Papier immer.",
+       "我这份工作，纸质书总是赢。"
+      ],
+      [
+       "Entre el papel y la pantalla casi todos acabamos usando las dos.",
+       "Between paper and screen almost all of us end up using both.",
+       "Zwischen Papier und Bildschirm nutzen wir fast alle beides.",
+       "纸质和屏幕之间，我们几乎都两样都用。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "personaje-favorito",
+   "level": "A2",
+   "title": [
+    "Un personaje favorito",
+    "A favourite character",
+    "Eine Lieblingsfigur",
+    "最喜欢的角色"
+   ],
+   "opener": {
+    "examples": [
+     "tengo un personaje favorito",
+     "mi personaje favorito es un detective",
+     "me gusta un personaje de una serie",
+     "mi personaje favorito es una mujer decidida",
+     "me gusta un personaje de una novela",
+     "mi personaje favorito es muy gracioso",
+     "mi personaje favorito es de una película antigua",
+     "me encantan los personajes de dibujos",
+     "mi personaje favorito es un animal",
+     "no tengo personaje favorito",
+     "mi personaje favorito es un villano"
+    ],
+    "react": [
+     [
+      "Yo tengo una detective con paraguas rojo que nunca se moja.",
+      "I have a detective with a red umbrella who never gets wet.",
+      "Ich habe eine Detektivin mit rotem Regenschirm, die nie nass wird.",
+      "我最爱一位拿红伞的女侦探，她从不淋雨。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "personaje",
+      "personajes",
+      "protagonista",
+      "heroe",
+      "heroina",
+      "villano",
+      "detective"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces los personajes te interesan menos que la historia.",
+      "Then characters interest you less than the story.",
+      "Dann interessieren dich die Figuren weniger als die Geschichte.",
+      "那你对角色的兴趣不如对故事。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que más te gusta de ese personaje?",
+       "What do you like most about that character?",
+       "Was gefällt dir an dieser Figur am meisten?",
+       "你最喜欢那个角色的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué lo hace especial para ti?",
+       "What makes it special for you?",
+       "Was macht ihn für dich besonders?",
+       "他对你来说特别在哪里？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "funny",
+       "examples": [
+        "es muy gracioso",
+        "es divertido",
+        "me hace reír",
+        "tiene mucho humor",
+        "dice cosas graciosas",
+        "es una persona muy graciosa",
+        "por su humor",
+        "es cómico"
+       ],
+       "react": [
+        [
+         "Un personaje así alegra la historia.",
+         "A character like that cheers up the story.",
+         "So eine Figur macht die Geschichte froher.",
+         "这样的角色让故事更欢乐。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "smart",
+       "examples": [
+        "es muy inteligente",
+        "es muy listo",
+        "es muy lista",
+        "piensa mucho",
+        "por su inteligencia",
+        "resuelve problemas",
+        "es astuto",
+        "es muy sabio"
+       ],
+       "react": [
+        [
+         "Lo listo se disfruta más en pantalla.",
+         "Cleverness is enjoyed more on screen.",
+         "Klugheit genießt man auf dem Bildschirm mehr.",
+         "聪明在屏幕上更好看。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "brave",
+       "examples": [
+        "es muy valiente",
+        "es valiente",
+        "es decidido",
+        "no se rinde",
+        "por su valentía",
+        "lucha por los demás",
+        "es leal",
+        "ayuda a los demás"
+       ],
+       "react": [
+        [
+         "Alguien que no se rinde, eso gusta.",
+         "Someone who does not give up, that is nice.",
+         "Jemand, der nicht aufgibt, das gefällt.",
+         "不放弃的人，很讨喜。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "like",
+       "examples": [
+        "se parece a mí",
+        "me recuerda a alguien",
+        "me identifico",
+        "es como yo",
+        "me siento reflejado",
+        "me siento reflejada",
+        "se parece a mi amigo",
+        "tiene mi carácter"
+       ],
+       "react": [
+        [
+         "Verse reflejado en un personaje, ¡qué cosa!",
+         "Seeing yourself in a character, what a thing!",
+         "Sich in einer Figur wiederzufinden, was für eine Sache!",
+         "在角色身上看到自己，真奇妙！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "por su aspecto",
+        "por su ropa",
+        "por su voz",
+        "por su manera de hablar",
+        "por cómo se ve",
+        "por su estilo",
+        "por su forma de moverse",
+        "es muy guapo"
+       ],
+       "react": [
+        [
+         "El estilo cuenta, y mucho.",
+         "Style counts, a lot.",
+         "Der Stil zählt, und zwar viel.",
+         "风格很重要。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason"
+     ],
+     "back": [
+      [
+       "A mí me gusta porque observa antes de hablar.",
+       "I like it because it observes before speaking.",
+       "Mir gefällt sie, weil sie beobachtet, bevor sie spricht.",
+       "我喜欢她是因为说话前先观察。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya veo.",
+       "I see.",
+       "Ich verstehe.",
+       "我明白了。"
+      ],
+      [
+       "Yo admiro a quien escucha antes de contestar.",
+       "I admire whoever listens before answering.",
+       "Ich bewundere jemanden, der zuhört, bevor er antwortet.",
+       "我佩服先听再回答的人。"
+      ],
+      [
+       "Un buen personaje tiene alguna manía que lo hace creíble.",
+       "A good character has some quirk that makes them believable.",
+       "Eine gute Figur hat eine Macke, die sie glaubwürdig macht.",
+       "好角色总有个怪癖让人信服。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué haría ese personaje en tu día a día?",
+       "What would that character do in your daily life?",
+       "Was würde diese Figur in deinem Alltag tun?",
+       "这个角色在你的日常里会做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo sería en tu vida?",
+       "What would it be like in your life?",
+       "Wie wäre sie in deinem Leben?",
+       "在你的生活里会是什么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "help",
+       "examples": [
+        "me ayudaría",
+        "me ayudaría en casa",
+        "me ayudaría con mis problemas",
+        "me daría un consejo",
+        "me daría consejos",
+        "sería mi amigo",
+        "sería mi amiga",
+        "me cuidaría"
+       ],
+       "react": [
+        [
+         "Un buen amigo, aunque sea de papel.",
+         "A good friend, even if made of paper.",
+         "Ein guter Freund, auch wenn er aus Papier ist.",
+         "一个好朋友，哪怕是纸做的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "me haría reír",
+        "contaría chistes",
+        "haría bromas",
+        "sería muy gracioso",
+        "sería muy divertido",
+        "haría un lío",
+        "me contaría historias",
+        "bailaría"
+       ],
+       "react": [
+        [
+         "Con un personaje así, no hay lunes.",
+         "With a character like that, there is no Monday.",
+         "Mit so einer Figur gibt es keinen Montag.",
+         "有这样的角色，就没有周一。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "trouble",
+       "examples": [
+        "me metería en líos",
+        "haría un desastre",
+        "rompería todo",
+        "lo rompería todo",
+        "sería un desastre",
+        "me daría problemas",
+        "haría ruido",
+        "llegaría tarde"
+       ],
+       "react": [
+        [
+         "Un desastre bonito, por lo menos.",
+         "A lovely disaster, at least.",
+         "Immerhin ein schönes Chaos.",
+         "至少是个可爱的灾难。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no sé",
+        "no haría nada",
+        "se quedaría en la tele",
+        "se quedaría en el libro",
+        "no vendría",
+        "no lo sé",
+        "no se puede"
+       ],
+       "react": [
+        [
+         "Mejor en la página, entonces.",
+         "Better on the page, then.",
+         "Dann lieber auf der Seite.",
+         "那还是留在书页里好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Mi detective iría a la librería y me diría qué libro leer.",
+       "My detective would go to the bookshop and tell me which book to read.",
+       "Meine Detektivin würde in die Buchhandlung gehen und mir sagen, welches Buch ich lesen soll.",
+       "我的侦探会来书店，告诉我该读哪本书。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "¡Ja!",
+       "Ha!",
+       "Ha!",
+       "哈！"
+      ],
+      [
+       "Yo la invitaría a un café y no le preguntaría nada.",
+       "I would invite her to a coffee and ask her nothing.",
+       "Ich würde sie auf einen Kaffee einladen und nichts fragen.",
+       "我会请她喝咖啡，什么都不问。"
+      ],
+      [
+       "Imaginar a un personaje en casa es un juego que nunca falla.",
+       "Imagining a character at home is a game that never fails.",
+       "Sich eine Figur zu Hause vorzustellen ist ein Spiel, das nie versagt.",
+       "想象角色在家里，是个从不失灵的游戏。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Te gustaría ser como él o como ella?",
+       "Would you like to be like him or her?",
+       "Wärst du gern wie er oder sie?",
+       "你想变成他或她那样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te gustaría parecerte a ese personaje?",
+       "Would you like to resemble that character?",
+       "Würdest du dieser Figur gern ähneln?",
+       "你想像那个角色吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "claro",
+        "sí, mucho",
+        "me encantaría",
+        "sí, un poco",
+        "sí, me gustaría",
+        "sí, en algunas cosas",
+        "sí, en todo"
+       ],
+       "react": [
+        [
+         "Se puede aprender de ellos.",
+         "One can learn from them.",
+         "Man kann von ihnen lernen.",
+         "可以向他们学习。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, prefiero ser yo",
+        "no, como yo",
+        "prefiero ser yo",
+        "no, gracias",
+        "no, yo soy yo",
+        "nunca",
+        "no, soy diferente"
+       ],
+       "react": [
+        [
+         "Ser uno mismo ya cansa bastante.",
+         "Being oneself is tiring enough.",
+         "Man selbst zu sein ist anstrengend genug.",
+         "做自己已经够累了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo me conformo con tener su paraguas.",
+       "I would settle for having her umbrella.",
+       "Mir würde ihr Regenschirm genügen.",
+       "我只想要她的雨伞就行。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Vale, vale.",
+       "Okay, okay.",
+       "Okay, okay.",
+       "好，好。"
+      ],
+      [
+       "A veces se admira a alguien sin querer ser como él.",
+       "Sometimes you admire someone without wanting to be like them.",
+       "Manchmal bewundert man jemanden, ohne wie er sein zu wollen.",
+       "有时佩服一个人，并不想成为他。"
+      ],
+      [
+       "Los personajes que más se quieren casi siempre tienen defectos.",
+       "The characters we love most almost always have flaws.",
+       "Die Figuren, die man am meisten liebt, haben fast immer Fehler.",
+       "最受喜爱的角色几乎总是有缺点。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
