@@ -895,3 +895,14 @@ thread when you ask for another subject. How to try: open Talk, "Chat freely", w
 
 ## 2026-12-22 — Chat: safer and more coherent
 The chat now catches talk of suicide, self-harm and hopelessness in layers (clear danger gets the care line, softer despair gets a warm line that also names help, and for two turns afterwards there are no questions about towns or food); a first-person strongly negative line that no rule understood gets a neutral caring line, and heavy words (death, killing, illness) never get a cheerful reply. Threads skip a question the learner already answered, treat a short fragment as an answer, no longer read "no, not too expensive" as a plain no, end a negated opening without the positive question, and bridge before the next thread; neutral replies are now very short and natural. How to try: `pnpm chat:try <lang> <file>`; details in ADR-0098 and ADR-0102 item 9. Unreviewed by a native reader.
+
+**22 Dec 2026 - Release step 1: the four screens, light storage, Revise, open models (ADR-0093 to 0103).** Trip and Me are small 3D worlds, Practice opens on a
+Revise card, the Library is a bookshelf, a city opens every 30 words, course sentences and voices stay on the web and the phone keeps the learner's own data plus
+the current and next lesson, and Settings lists open AI models to download by choice (none is needed). Free chat with the guide is built but switched off in this
+release (`VITE_FREE_TALK=off`) until its safety check has passed an independent test. Before the release a second reviewer (Fable) used the app as a new and as an
+existing learner in all three languages; its findings were fixed: a prepared talk opened without internet no longer blanks the app (the files are fetched quietly after
+start-up, and any page that cannot be loaded now shows a calm line under the tab bar), the stop list fits a 320 px phone, the update button shows only while online, and
+Revise says "Right" when an answer was right but not sure. **How to try it:** open the app, tap Trip, Me, Practice and Library; turn on flight mode and open Practice → Call.
+
+- Next 3 tasks: release step 2 (free chat with the guides, after the safety test); remaining city paintings; beginner words for the Japanese and French Library.
+- Open questions: does Revise stay outside mastery (it does now)? Dialogue lines have not been read by native speakers. Not tested on real phones yet.

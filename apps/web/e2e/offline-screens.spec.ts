@@ -3,7 +3,8 @@
 import { expect, test } from '@playwright/test';
 import { onboard } from './helpers';
 
-test('a prepared talk opens offline although it was never opened online', async ({ page, context }) => {
+test('a prepared talk opens offline although it was never opened online', async ({ page, context, browserName }) => {
+  test.skip(browserName === 'webkit', 'Playwright WebKit cannot reload offline with a service worker (docs/known-pitfalls.md)');
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
