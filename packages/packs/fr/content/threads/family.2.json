@@ -1,0 +1,984 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "grands-parents",
+   "level": "A2",
+   "title": [
+    "Les grands-parents",
+    "Grandparents",
+    "Großeltern",
+    "祖父母"
+   ],
+   "opener": {
+    "examples": [
+     "mes grands-parents habitent à la campagne",
+     "j'ai vu mes grands-parents ce week-end",
+     "j'adore mes grands-parents",
+     "ma grand-mère fait des gâteaux",
+     "mon grand-père aime pêcher",
+     "chez mes grands-parents il y a un jardin",
+     "je pense à mes grands-parents",
+     "j'ai appelé ma grand-mère",
+     "mamie et papi habitent près de la mer",
+     "j'aime aller chez mamie"
+    ],
+    "react": [
+     [
+      "Chez les grands-parents, le temps passe autrement.",
+      "At grandparents’ the time passes differently.",
+      "Bei den Großeltern vergeht die Zeit anders.",
+      "在祖父母家，时间好像过得不一样。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "grand-mère",
+      "grand-père",
+      "grands-parents",
+      "grand-mere",
+      "grand-pere",
+      "mamie",
+      "papi",
+      "mémé",
+      "pépé",
+      "grandmère",
+      "grandpère"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu as un petit souvenir de chez eux ?",
+       "Do you have a little memory of their place?",
+       "Hast du eine kleine Erinnerung an ihr Zuhause?",
+       "你有关于他们家的小回忆吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu te rappelles de chez eux ?",
+       "What do you remember about their place?",
+       "Woran erinnerst du dich bei ihnen?",
+       "你记得他们家什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "garden",
+       "examples": [
+        "le jardin",
+        "le potager",
+        "les fruits du jardin",
+        "les cerises",
+        "les fleurs",
+        "les arbres",
+        "les tomates",
+        "un grand jardin",
+        "jouer dehors",
+        "le verger",
+        "les poules"
+       ],
+       "react": [
+        [
+         "Un jardin, c’est un terrain de jeu pour tout l’été.",
+         "A garden is a playground for a whole summer.",
+         "Ein Garten ist ein Spielplatz für den ganzen Sommer.",
+         "花园就是一整个夏天的游乐场。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "les gâteaux",
+        "la cuisine",
+        "son gâteau",
+        "les crêpes",
+        "la soupe",
+        "le pain",
+        "la confiture",
+        "le poulet",
+        "les tartes",
+        "les repas",
+        "sa cuisine"
+       ],
+       "react": [
+        [
+         "Les cuisines de grands-mères restent dans la mémoire.",
+         "Grandmothers’ kitchens stay in the memory.",
+         "Omas Küchen bleiben im Gedächtnis.",
+         "奶奶的厨房总是让人念念不忘。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sea",
+       "examples": [
+        "la mer",
+        "la plage",
+        "la montagne",
+        "les vacances",
+        "l'été",
+        "les promenades",
+        "le village",
+        "la campagne",
+        "les balades",
+        "la rivière"
+       ],
+       "react": [
+        [
+         "Les vacances chez eux, ça compte longtemps.",
+         "Holidays at their place count for a long time.",
+         "Ferien bei ihnen bleiben lange in Erinnerung.",
+         "在他们家过的假期，能留在记忆里很久。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place",
+      "any"
+     ],
+     "back": [
+      [
+       "Chez ma grand-mère Jeanne, il y avait toujours une odeur de pain grillé.",
+       "At my grandmother Jeanne’s there was always a smell of toast.",
+       "Bei meiner Oma Jeanne roch es immer nach geröstetem Brot.",
+       "在我奶奶珍妮家，总有烤面包的香味。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un souvenir, c’est souvent une odeur ou un bruit.",
+       "A memory is often a smell or a sound.",
+       "Eine Erinnerung ist oft ein Geruch oder ein Geräusch.",
+       "记忆往往是一种气味或一个声音。"
+      ],
+      [
+       "On garde de ça une image très précise.",
+       "One keeps a very precise picture of that.",
+       "Davon bleibt ein sehr genaues Bild.",
+       "这种事会留下很清晰的画面。"
+      ],
+      [
+       "Les petits détails, ce sont eux qu’on retient.",
+       "The little details are the ones we keep.",
+       "Die kleinen Details sind es, die bleiben.",
+       "留下来的往往是小细节。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Il y avait un plat qu’ils faisaient toujours ?",
+       "Was there a dish they always made?",
+       "Gab es ein Gericht, das sie immer gekocht haben?",
+       "他们有没有总做的一道菜？"
+      ]
+     ],
+     "again": [
+      [
+       "Ils faisaient toujours le même plat ?",
+       "Did they always make the same dish?",
+       "Haben sie immer dasselbe Gericht gekocht?",
+       "他们总做同一道菜吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dish",
+       "examples": [
+        "un gâteau",
+        "une soupe",
+        "un poulet rôti",
+        "des pâtes",
+        "un gratin",
+        "des crêpes",
+        "une tarte",
+        "le rôti du dimanche",
+        "de la purée",
+        "un ragoût",
+        "une omelette",
+        "un plat de viande"
+       ],
+       "react": [
+        [
+         "Un plat qui revient, ça devient une signature.",
+         "A dish that returns becomes a signature.",
+         "Ein Gericht, das immer wiederkommt, wird zur Handschrift.",
+         "一道总会出现的菜，就成了招牌。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, pas vraiment",
+        "pas un plat en particulier",
+        "ça changeait",
+        "ils changeaient",
+        "chaque fois différent",
+        "je ne sais pas",
+        "je ne me souviens pas",
+        "ils variaient",
+        "non, ils faisaient de tout"
+       ],
+       "react": [
+        [
+         "Alors la surprise était au menu.",
+         "Then the surprise was on the menu.",
+         "Dann stand die Überraschung auf der Speisekarte.",
+         "那就是每次都有惊喜。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "toujours le même",
+        "oui, tout le temps",
+        "oui, un plat"
+       ],
+       "react": [
+        [
+         "Un plat qui revient, on finit par le connaître par cœur.",
+         "A dish that keeps coming back, you end up knowing by heart.",
+         "Ein Gericht, das immer wiederkommt, kennt man irgendwann auswendig.",
+         "总出现的菜，吃着吃着就记得滚瓜烂熟了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Ma grand-mère Jeanne faisait une soupe de poireaux, toujours.",
+       "My grandmother Jeanne always made a leek soup.",
+       "Meine Oma Jeanne hat immer eine Lauchsuppe gekocht.",
+       "我奶奶珍妮总是做韭葱汤。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque maison a sa cuisine, c’est vrai.",
+       "Every house has its own cooking, that is true.",
+       "Jedes Haus hat seine eigene Küche, das stimmt.",
+       "每个家都有自己的味道，没错。"
+      ],
+      [
+       "Ça me donne faim, un peu.",
+       "That makes me a little hungry.",
+       "Davon bekomme ich ein bisschen Hunger.",
+       "听得我有点饿了。"
+      ],
+      [
+       "Les repas de famille laissent des traces.",
+       "Family meals leave traces.",
+       "Familienessen hinterlassen Spuren.",
+       "家里的饭菜总会留下痕迹。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repas-en-famille",
+   "level": "A2",
+   "title": [
+    "Un repas en famille",
+    "A family meal",
+    "Ein Essen mit der Familie",
+    "一顿家庭聚餐"
+   ],
+   "opener": {
+    "examples": [
+     "le dimanche on mange en famille",
+     "on déjeune tous ensemble le dimanche",
+     "je mange avec ma famille",
+     "ce soir je dîne chez mes parents",
+     "on fait un grand repas en famille",
+     "j'ai mangé chez ma mère hier",
+     "on se retrouve autour de la table",
+     "demain on a un repas de famille",
+     "chez nous le repas de famille est sacré"
+    ],
+    "react": [
+     [
+      "Un repas en famille, c’est surtout la conversation.",
+      "A family meal is above all the conversation.",
+      "Ein Familienessen ist vor allem das Gespräch.",
+      "家庭聚餐，说到底就是聊天。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "repas",
+      "déjeuner",
+      "dejeuner",
+      "dîner",
+      "diner",
+      "table",
+      "mange",
+      "manger",
+      "mangeons"
+     ],
+     [
+      "famille",
+      "parents",
+      "mère",
+      "mere",
+      "tous ensemble",
+      "ensemble"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "On est combien à table chez toi, en général ?",
+       "How many are at the table at your place, usually?",
+       "Wie viele sitzen bei dir normalerweise am Tisch?",
+       "你家里一般有几个人围着桌子吃饭？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a combien de personnes à table ?",
+       "How many people are at the table?",
+       "Wie viele Personen sitzen am Tisch?",
+       "桌边有几个人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "deux",
+        "trois",
+        "quatre",
+        "on est quatre",
+        "juste nous deux",
+        "seulement moi et ma mère",
+        "on est trois",
+        "quelques personnes",
+        "peu",
+        "petit nombre",
+        "moi et mon frère"
+       ],
+       "react": [
+        [
+         "Une petite table, c’est bien pour parler.",
+         "A small table is good for talking.",
+         "An einem kleinen Tisch lässt es sich gut reden.",
+         "小桌子，聊起天来反而方便。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "dix",
+        "beaucoup",
+        "douze",
+        "on est dix",
+        "une dizaine",
+        "une vingtaine",
+        "tout le monde",
+        "plus de dix",
+        "quinze",
+        "on est nombreux",
+        "trop"
+       ],
+       "react": [
+        [
+         "Alors il faut rapprocher quelques tables.",
+         "Then you have to push a few tables together.",
+         "Dann muss man ein paar Tische zusammenstellen.",
+         "那得把几张桌子拼在一起了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "cinq",
+        "six",
+        "sept",
+        "huit",
+        "on est six",
+        "on est sept",
+        "environ six",
+        "à peu près huit",
+        "cinq ou six"
+       ],
+       "react": [
+        [
+         "Juste ce qu’il faut pour un bon repas.",
+         "Just right for a good meal.",
+         "Genau richtig für ein gutes Essen.",
+         "人数刚好，吃一顿饭正合适。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "back": [
+      [
+       "Chez mes parents, on est souvent une dizaine.",
+       "At my parents’ we are often about ten.",
+       "Bei meinen Eltern sind wir oft etwa zehn.",
+       "在我父母家，我们常常有十来个人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le nombre de chaises dit déjà beaucoup.",
+       "The number of chairs already says a lot.",
+       "Die Zahl der Stühle sagt schon viel.",
+       "光看椅子的数量就能说明不少。"
+      ],
+      [
+       "Je vois la scène d’ici.",
+       "I can see the scene from here.",
+       "Ich sehe die Szene schon vor mir.",
+       "我已经能想象那个场面。"
+      ],
+      [
+       "Chaque table a sa place pour les retardataires.",
+       "Every table has a place for latecomers.",
+       "Jeder Tisch hat einen Platz für die Nachzügler.",
+       "每张桌子都给迟到的人留了位置。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et c’est qui, qui prépare le repas ?",
+       "And who prepares the meal?",
+       "Und wer bereitet das Essen zu?",
+       "那谁来准备这顿饭呢？"
+      ]
+     ],
+     "again": [
+      [
+       "Qui est-ce qui cuisine, chez toi ?",
+       "Who cooks at your place?",
+       "Wer kocht bei dir?",
+       "你家谁做饭？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "mother",
+       "examples": [
+        "ma mère",
+        "maman",
+        "ma mère cuisine",
+        "ma grand-mère",
+        "mamie",
+        "ma tante",
+        "c'est maman",
+        "les femmes de la famille",
+        "ma belle-mère",
+        "c'est ma mère"
+       ],
+       "react": [
+        [
+         "On se souvient toujours de la cuisine de sa mère.",
+         "One always remembers one’s mother’s cooking.",
+         "An die Küche der Mutter erinnert man sich immer.",
+         "总是会记得妈妈做的饭。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "father",
+       "examples": [
+        "mon père",
+        "papa",
+        "mon grand-père",
+        "c'est papa",
+        "mon oncle",
+        "les hommes",
+        "mon frère",
+        "c'est mon père",
+        "mon mari"
+       ],
+       "react": [
+        [
+         "Un père aux fourneaux, ça donne des repas généreux.",
+         "A father at the stove makes generous meals.",
+         "Ein Vater am Herd sorgt für großzügige Mahlzeiten.",
+         "爸爸掌勺，通常菜都很实在。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "tout le monde",
+        "chacun",
+        "on partage",
+        "on fait ensemble",
+        "tous",
+        "chacun apporte quelque chose",
+        "on se partage",
+        "nous tous",
+        "on cuisine tous ensemble"
+       ],
+       "react": [
+        [
+         "À plusieurs, c’est déjà une partie de la fête.",
+         "Cooking together is already part of the party.",
+         "Gemeinsam zu kochen gehört schon zum Fest.",
+         "大家一起动手，本身就是聚会的一部分。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Chez nous, c’est ma mère, mais mon oncle s’occupe du feu.",
+       "At ours it is my mother, but my uncle looks after the fire.",
+       "Bei uns ist es meine Mutter, aber mein Onkel kümmert sich ums Feuer.",
+       "我们家是我妈妈做，不过我叔叔负责生火。"
+      ]
+     ],
+     "taken": [
+      [
+       "Quelqu’un tient toujours la cuillère en bois.",
+       "Someone always holds the wooden spoon.",
+       "Immer hält jemand den Holzlöffel.",
+       "总有人握着那把木勺。"
+      ],
+      [
+       "Chaque famille a son chef, officiel ou pas.",
+       "Every family has its chef, official or not.",
+       "Jede Familie hat ihren Koch, offiziell oder nicht.",
+       "每个家庭都有自己的主厨，不管有没有名分。"
+      ],
+      [
+       "Ça sent déjà bon rien que d’en parler.",
+       "It already smells good just talking about it.",
+       "Beim bloßen Erzählen duftet es schon.",
+       "光是说说，好像就闻到香味了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-photo-de-famille",
+   "level": "A2",
+   "title": [
+    "Une photo de famille",
+    "A family photo",
+    "Ein Familienfoto",
+    "一张全家福"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai une photo de ma famille",
+     "sur mon téléphone j'ai une photo de famille",
+     "on a pris une photo de famille hier",
+     "j'adore cette photo de ma famille",
+     "il y a une photo de famille sur mon mur",
+     "on va faire une photo de famille",
+     "regarde ma photo de famille",
+     "j'ai une vieille photo de famille",
+     "j'ai pris une photo de ma famille"
+    ],
+    "react": [
+     [
+      "Une photo de famille, il y a toujours quelqu’un qui cligne des yeux.",
+      "In a family photo someone always blinks.",
+      "Auf einem Familienfoto blinzelt immer jemand.",
+      "全家福里，总有人在眨眼睛。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "photo",
+      "photos"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Elle a été prise où ?",
+       "Where was it taken?",
+       "Wo wurde es aufgenommen?",
+       "这张是在哪儿拍的？"
+      ]
+     ],
+     "again": [
+      [
+       "C’était où, cette photo ?",
+       "Where was that photo?",
+       "Wo war dieses Foto?",
+       "这张照片是在哪里拍的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "à la maison",
+        "chez nous",
+        "chez mes parents",
+        "dans le salon",
+        "dans le jardin",
+        "devant la maison",
+        "à la cuisine",
+        "chez ma grand-mère",
+        "dans la cour",
+        "à la table"
+       ],
+       "react": [
+        [
+         "À la maison, on est chez soi, ça se voit.",
+         "At home you are yourself, you can tell.",
+         "Zu Hause ist man ganz man selbst, das sieht man.",
+         "在家里拍，人看起来特别自在。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "outside",
+       "examples": [
+        "à la plage",
+        "à la montagne",
+        "au parc",
+        "en vacances",
+        "au bord de la mer",
+        "à la campagne",
+        "sur la place",
+        "dans la rue",
+        "au restaurant",
+        "à la mer",
+        "dans les montagnes"
+       ],
+       "react": [
+        [
+         "On pose mieux quand on est en vacances.",
+         "One poses better on holiday.",
+         "Im Urlaub posiert man besser.",
+         "度假的时候，人更愿意摆姿势。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "event",
+       "examples": [
+        "à un mariage",
+        "à une fête",
+        "pour un anniversaire",
+        "à Noël",
+        "pour un mariage",
+        "pendant une fête",
+        "à un baptême",
+        "pour la fête",
+        "à la fête de famille",
+        "le jour de l'anniversaire"
+       ],
+       "react": [
+        [
+         "Les jours de fête, tout le monde est bien habillé.",
+         "On festive days everybody dresses up.",
+         "An Festtagen ist jeder schön angezogen.",
+         "节日那天，大家都穿得很体面。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "J’en ai une prise à la plage, avec toute la famille.",
+       "I have one taken at the beach with the whole family.",
+       "Ich habe eins vom Strand, mit der ganzen Familie.",
+       "我有一张在海滩上拍的，全家人都在。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je me promène dans le décor de la photo.",
+       "I walk around in the scenery of the photo.",
+       "Ich spaziere durch die Kulisse des Fotos.",
+       "我像是走进了照片里的场景。"
+      ],
+      [
+       "Les lieux restent dans la mémoire de la photo.",
+       "Places stay in the memory of a photo.",
+       "Orte bleiben im Gedächtnis eines Fotos.",
+       "地方会留在照片的记忆里。"
+      ],
+      [
+       "Un bon fond de photo en dit long.",
+       "A good background says a lot.",
+       "Ein guter Hintergrund sagt viel.",
+       "好的背景能说明很多。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qui rit le plus, sur cette photo ?",
+       "Who laughs the most in that photo?",
+       "Wer lacht auf diesem Foto am meisten?",
+       "这张照片里谁笑得最厉害？"
+      ]
+     ],
+     "again": [
+      [
+       "Qui est-ce qui fait rire tout le monde ?",
+       "Who makes everybody laugh?",
+       "Wer bringt alle zum Lachen?",
+       "谁最能逗大家笑？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "kid",
+       "examples": [
+        "le petit",
+        "les enfants",
+        "mon neveu",
+        "ma nièce",
+        "le bébé",
+        "mon fils",
+        "ma fille",
+        "les petits",
+        "mon petit frère",
+        "ma petite soeur"
+       ],
+       "react": [
+        [
+         "Les enfants font les meilleures grimaces.",
+         "Children make the best faces.",
+         "Kinder schneiden die besten Grimassen.",
+         "孩子们的鬼脸最好玩。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "elder",
+       "examples": [
+        "mon père",
+        "mon grand-père",
+        "ma grand-mère",
+        "mon oncle",
+        "ma mère",
+        "papa",
+        "maman",
+        "mon frère",
+        "ma tante",
+        "mamie",
+        "papi"
+       ],
+       "react": [
+        [
+         "Il y en a toujours un qui fait le clown.",
+         "There is always one who plays the clown.",
+         "Es gibt immer einen, der den Clown spielt.",
+         "总会有一位来当开心果。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "moi",
+        "c'est moi",
+        "je ris",
+        "moi bien sûr",
+        "je crois que c'est moi",
+        "toujours moi",
+        "moi je ris tout le temps"
+       ],
+       "react": [
+        [
+         "Tu ris facilement, c’est une qualité.",
+         "You laugh easily, that is a talent.",
+         "Du lachst leicht, das ist eine Gabe.",
+         "你爱笑，这是个本事。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "personne",
+        "personne ne rit",
+        "tout le monde",
+        "on est sérieux",
+        "on ne rit pas",
+        "personne ne rit sur cette photo",
+        "tout le monde est sérieux"
+       ],
+       "react": [
+        [
+         "Les photos sérieuses font les meilleurs souvenirs aussi.",
+         "Serious photos make good memories too.",
+         "Auch ernste Fotos werden zu schönen Erinnerungen.",
+         "严肃的照片也能成为好回忆。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "any"
+     ],
+     "back": [
+      [
+       "Sur ma photo, c’est mon oncle, il fait toujours la grimace.",
+       "In mine it is my uncle, he always pulls a face.",
+       "Auf meinem Foto ist es mein Onkel, er schneidet immer Grimassen.",
+       "在我那张里是我叔叔，他总是做鬼脸。"
+      ]
+     ],
+     "taken": [
+      [
+       "Sur une photo, tout dépend de qui tient l’appareil.",
+       "In a photo, everything depends on who holds the camera.",
+       "Auf einem Foto kommt es darauf an, wer die Kamera hält.",
+       "拍照时，一切取决于谁拿着相机。"
+      ],
+      [
+       "Il y a toujours quelqu’un qui a les yeux fermés.",
+       "There is always someone with closed eyes.",
+       "Immer hat jemand die Augen zu.",
+       "总有人闭着眼睛。"
+      ],
+      [
+       "Je regarde la photo avec toi, dans ma tête.",
+       "I look at the photo with you, in my head.",
+       "Ich betrachte das Foto mit dir, in Gedanken.",
+       "我在脑海里和你一起看这张照片。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

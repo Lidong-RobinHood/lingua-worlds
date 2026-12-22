@@ -1,0 +1,903 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "frere-soeur",
+   "level": "A1",
+   "title": [
+    "Un frère ou une sœur",
+    "A brother or a sister",
+    "Ein Bruder oder eine Schwester",
+    "兄弟或姐妹"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai une sœur",
+     "j'ai un frère",
+     "j'ai deux frères",
+     "j'ai une grande soeur",
+     "ma sœur s'appelle Anna",
+     "mon frère est plus petit",
+     "j'ai un petit frère",
+     "j'ai une soeur et un frère",
+     "ma soeur habite à Paris",
+     "j'ai une petite sœur"
+    ],
+    "react": [
+     [
+      "Une sœur, un frère : quelqu’un qui te connaît depuis toujours.",
+      "A sister, a brother: someone who has known you forever.",
+      "Eine Schwester, ein Bruder: jemand, der dich schon immer kennt.",
+      "姐妹或兄弟：一个从小就认识你的人。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "frère",
+      "frere",
+      "frères",
+      "freres",
+      "sœur",
+      "soeur",
+      "sœurs",
+      "soeurs"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu habites près de lui, ou d’elle ?",
+       "Do you live near him, or her?",
+       "Wohnst du in seiner oder ihrer Nähe?",
+       "你住得离他或她近吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est près de chez toi, chez lui ou chez elle ?",
+       "Is it near your place, his or her home?",
+       "Ist es nah bei dir, bei ihm oder ihr?",
+       "他或她家离你家近吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "oui",
+        "oui, très près",
+        "dans la même ville",
+        "dans le même immeuble",
+        "à côté",
+        "dans la même rue",
+        "on habite ensemble",
+        "pas loin",
+        "oui on habite pas loin",
+        "même quartier"
+       ],
+       "react": [
+        [
+         "Pratique, on peut se voir sans prévenir.",
+         "Handy, you can see each other without warning.",
+         "Praktisch, man kann sich ohne Ankündigung sehen.",
+         "挺方便，不用提前说就能见面。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "non",
+        "non, loin",
+        "dans une autre ville",
+        "à l'étranger",
+        "à Paris",
+        "dans un autre pays",
+        "trois heures de train",
+        "pas du tout",
+        "non pas près",
+        "très loin"
+       ],
+       "react": [
+        [
+         "Alors on s’écrit, on s’appelle.",
+         "Then you write and call each other.",
+         "Dann schreibt und telefoniert man eben.",
+         "那就靠写信、打电话了。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Ma sœur Léa habite à Grenoble, entre les montagnes.",
+       "My sister Léa lives in Grenoble, among the mountains.",
+       "Meine Schwester Léa wohnt in Grenoble, zwischen den Bergen.",
+       "我妹妹蕾雅住在格勒诺布尔，在群山之间。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque famille s’organise à sa façon.",
+       "Every family organises itself in its own way.",
+       "Jede Familie richtet sich auf ihre Art ein.",
+       "每个家庭都有自己的安排方式。"
+      ],
+      [
+       "Je me fais une petite image de vos maisons.",
+       "I am forming a little picture of your homes.",
+       "Ich mache mir ein kleines Bild von euren Häusern.",
+       "我在脑海里想象你们各自的家。"
+      ],
+      [
+       "Une fratrie, c’est toujours une longue histoire.",
+       "Siblings are always a long story.",
+       "Geschwister, das ist immer eine lange Geschichte.",
+       "兄弟姐妹之间总有说不完的故事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu le vois souvent, ou tu l’appelles surtout ?",
+       "Do you see him often, or mostly call?",
+       "Siehst du ihn oft, oder rufst du eher an?",
+       "你常见到他，还是主要打电话？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu passes souvent du temps avec lui ou elle ?",
+       "Do you often spend time with him or her?",
+       "Verbringst du oft Zeit mit ihm oder ihr?",
+       "你常和他或她一起度过时间吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "souvent",
+        "très souvent",
+        "tous les week-ends",
+        "chaque semaine",
+        "tous les jours",
+        "on se voit beaucoup",
+        "oui souvent",
+        "oui, tout le temps",
+        "presque tous les jours"
+       ],
+       "react": [
+        [
+         "Alors tu as toujours des nouvelles à raconter.",
+         "Then you always have news to tell.",
+         "Dann hast du immer Neuigkeiten zu erzählen.",
+         "那你总有新鲜事可说。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "pas souvent",
+        "rarement",
+        "une fois par an",
+        "deux fois par an",
+        "à Noël",
+        "pendant les vacances",
+        "de temps en temps",
+        "parfois",
+        "peu",
+        "non, pas assez"
+       ],
+       "react": [
+        [
+         "Ça rend les retrouvailles plus belles.",
+         "It makes the reunions nicer.",
+         "Dadurch werden die Wiedersehen schöner.",
+         "这样重逢就更让人高兴了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "call",
+       "examples": [
+        "on s'appelle",
+        "par téléphone",
+        "on s'écrit",
+        "par message",
+        "en vidéo",
+        "on se parle tous les jours",
+        "on s'écrit tous les jours",
+        "sur WhatsApp",
+        "au téléphone"
+       ],
+       "react": [
+        [
+         "Un message suffit parfois pour se sentir proche.",
+         "Sometimes one message is enough to feel close.",
+         "Manchmal reicht eine Nachricht, um sich nah zu fühlen.",
+         "有时一条消息就足以觉得很近。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je vois Léa une fois par mois, à peu près.",
+       "I see Léa about once a month.",
+       "Ich sehe Léa ungefähr einmal im Monat.",
+       "我大概一个月见蕾雅一次。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun trouve son rythme, c’est bien.",
+       "Everyone finds their rhythm, that is good.",
+       "Jeder findet seinen Rhythmus, das ist gut.",
+       "每个人都找到自己的节奏，这样很好。"
+      ],
+      [
+       "Je note ça pour tout à l’heure.",
+       "I will keep that in mind for later.",
+       "Das merke ich mir für später.",
+       "我先记下来，待会儿用。"
+      ],
+      [
+       "On a tous notre façon de rester proches.",
+       "We all have our way of staying close.",
+       "Jeder hat seine Art, sich nah zu bleiben.",
+       "每个人都有自己保持亲近的方式。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-visite",
+   "level": "A1",
+   "title": [
+    "Une visite",
+    "A visit",
+    "Ein Besuch",
+    "一次拜访"
+   ],
+   "opener": {
+    "examples": [
+     "ma famille vient demain",
+     "ma mère vient demain",
+     "mon père vient demain",
+     "mes parents viennent demain",
+     "ma mère vient me voir demain",
+     "mes parents viennent ce week-end",
+     "ce week-end je rends visite à ma famille",
+     "ce week-end je vais chez ma mère",
+     "je vais voir mes parents",
+     "ma sœur arrive ce soir",
+     "mes grands-parents vont venir demain",
+     "ma famille arrive bientôt"
+    ],
+    "react": [
+     [
+      "Une visite, ça change tout le week-end.",
+      "A visit changes the whole weekend.",
+      "Ein Besuch verändert das ganze Wochenende.",
+      "有人来访，整个周末都不一样了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "famille",
+      "mère",
+      "mere",
+      "parents",
+      "sœur",
+      "soeur",
+      "frère",
+      "frere",
+      "grands-parents",
+      "mamie",
+      "papi"
+     ]
+    ]
+   },
+   "when": "plan",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’est loin pour y aller ?",
+       "Is it far to get there?",
+       "Ist es weit dorthin?",
+       "过去远吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Il faut beaucoup de temps pour y aller ?",
+       "Does it take a long time to get there?",
+       "Braucht man lange dorthin?",
+       "过去要很长时间吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "far",
+       "examples": [
+        "oui",
+        "oui, c'est loin",
+        "assez loin",
+        "trois heures",
+        "très loin",
+        "il faut prendre le train",
+        "en avion",
+        "plus de deux heures",
+        "je prends l'avion",
+        "oui un peu"
+       ],
+       "react": [
+        [
+         "Alors on emporte un livre pour la route.",
+         "Then you take a book for the journey.",
+         "Dann nimmt man ein Buch für unterwegs mit.",
+         "那就带本书在路上看。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "near",
+       "examples": [
+        "non",
+        "non, c'est près",
+        "pas loin",
+        "dix minutes",
+        "à côté",
+        "dans la même ville",
+        "c'est tout près",
+        "non, pas du tout",
+        "une heure à pied"
+       ],
+       "react": [
+        [
+         "Alors tu peux rentrer quand tu veux.",
+         "Then you can go home whenever you like.",
+         "Dann kannst du gehen, wann du willst.",
+         "那你想什么时候回去都行。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Chez mes parents, c’est un village, deux heures de route.",
+       "My parents live in a village, two hours by road.",
+       "Meine Eltern wohnen in einem Dorf, zwei Stunden mit dem Auto.",
+       "我父母住在一个村子里，开车两小时。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je me représente le chemin.",
+       "I can picture the way there.",
+       "Ich stelle mir den Weg vor.",
+       "我能想象那段路。"
+      ],
+      [
+       "Chaque trajet a son petit rituel.",
+       "Every journey has its little ritual.",
+       "Jede Fahrt hat ihr kleines Ritual.",
+       "每次出行都有自己的小习惯。"
+      ],
+      [
+       "On s’habitue vite à son propre chemin.",
+       "One quickly gets used to one’s own route.",
+       "An den eigenen Weg gewöhnt man sich schnell.",
+       "自己的那条路很快就走熟了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu apportes quelque chose ?",
+       "Are you bringing something?",
+       "Bringst du etwas mit?",
+       "你会带点东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu prends un petit cadeau avec toi ?",
+       "Are you taking a little gift with you?",
+       "Nimmst du ein kleines Geschenk mit?",
+       "你会带个小礼物吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "gift",
+       "examples": [
+        "un gâteau",
+        "des fleurs",
+        "du vin",
+        "du chocolat",
+        "un cadeau",
+        "des bonbons",
+        "une tarte",
+        "du pain",
+        "un livre",
+        "des fleurs et du chocolat"
+       ],
+       "react": [
+        [
+         "Ça fait toujours plaisir, un petit quelque chose.",
+         "A little something always makes people happy.",
+         "Eine Kleinigkeit freut immer.",
+         "一点小心意总是让人高兴。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rien",
+        "non, rien",
+        "pas cette fois",
+        "j'ai oublié",
+        "je ne sais pas encore",
+        "pas de cadeau",
+        "non, juste moi",
+        "je viens les mains vides"
+       ],
+       "react": [
+        [
+         "Tu viens, ça suffit déjà.",
+         "You coming is enough.",
+         "Dass du kommst, reicht schon.",
+         "你人来了就已经够了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, j’apporte souvent des pralines roses de Lyon.",
+       "I often bring pink pralines from Lyon.",
+       "Ich bringe oft rosa Pralinen aus Lyon mit.",
+       "我常常带里昂的玫瑰色杏仁糖。"
+      ]
+     ],
+     "taken": [
+      [
+       "On trouve toujours quelque chose en route.",
+       "One always finds something on the way.",
+       "Unterwegs findet man immer etwas.",
+       "路上总能找到点什么。"
+      ],
+      [
+       "Bonne idée de réfléchir à ça avant de partir.",
+       "Good idea to think about it before leaving.",
+       "Gute Idee, vorher darüber nachzudenken.",
+       "出发前想想这个挺好。"
+      ],
+      [
+       "Chaque maison a ses habitudes d’accueil.",
+       "Every home has its ways of welcoming.",
+       "Jedes Haus hat seine Art, Gäste zu empfangen.",
+       "每个家都有自己待客的习惯。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neveu-enfant",
+   "level": "A1",
+   "title": [
+    "Un enfant dans la famille",
+    "A child in the family",
+    "Ein Kind in der Familie",
+    "家里的孩子"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un fils",
+     "j'ai une fille",
+     "j'ai deux enfants",
+     "j'ai un neveu",
+     "j'ai une nièce",
+     "mon fils a cinq ans",
+     "ma fille est petite",
+     "j'ai un bébé",
+     "j'ai des neveux",
+     "j'ai trois enfants"
+    ],
+    "react": [
+     [
+      "Un enfant à la maison, c’est de la joie et du bruit.",
+      "A child at home is joy and noise.",
+      "Ein Kind im Haus ist Freude und Lärm.",
+      "家里有孩子，就是欢乐加吵闹。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "fils",
+      "fille",
+      "enfant",
+      "enfants",
+      "neveu",
+      "nièce",
+      "niece",
+      "bébé",
+      "bebe",
+      "neveux"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Il ou elle a quel âge ?",
+       "How old is he or she?",
+       "Wie alt ist er oder sie?",
+       "他或她多大了？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est quel âge, au juste ?",
+       "What age is that, exactly?",
+       "Wie alt ist das Kind denn genau?",
+       "到底多大了呢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "small",
+       "examples": [
+        "deux ans",
+        "trois ans",
+        "un an",
+        "quatre ans",
+        "il est petit",
+        "elle est petite",
+        "un bébé",
+        "quelques mois",
+        "cinq ans",
+        "elle a deux ans",
+        "il a trois ans"
+       ],
+       "react": [
+        [
+         "À cet âge, chaque jour apporte un mot nouveau.",
+         "At that age every day brings a new word.",
+         "In dem Alter bringt jeder Tag ein neues Wort.",
+         "那个年纪，每天都会冒出新词。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "school",
+       "examples": [
+        "six ans",
+        "sept ans",
+        "huit ans",
+        "dix ans",
+        "neuf ans",
+        "il va à l'école",
+        "elle va à l'école",
+        "onze ans",
+        "douze ans",
+        "il a huit ans"
+       ],
+       "react": [
+        [
+         "Il est déjà à l'école, il a des choses à raconter.",
+         "He is already at school, he must have things to tell.",
+         "Er geht schon zur Schule, er hat bestimmt viel zu erzählen.",
+         "已经上学了，肯定有不少事情可讲。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "big",
+       "examples": [
+        "quinze ans",
+        "seize ans",
+        "vingt ans",
+        "il est grand",
+        "elle est grande",
+        "un ado",
+        "adolescent",
+        "quatorze ans",
+        "plus de vingt ans",
+        "dix-huit ans"
+       ],
+       "react": [
+        [
+         "Presque grand, alors, et plein d’idées.",
+         "Almost grown up, then, and full of ideas.",
+         "Dann ist er schon fast groß und voller Ideen.",
+         "那已经快长大了，脑子里满是想法。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "amount"
+     ],
+     "back": [
+      [
+       "Mon neveu Hugo, le fils de Léa, a six ans.",
+       "My nephew Hugo, Léa’s son, is six.",
+       "Mein Neffe Hugo, Léas Sohn, ist sechs.",
+       "我外甥雨果，蕾雅的儿子，六岁。"
+      ]
+     ],
+     "taken": [
+      [
+       "Merci, je me fais une idée.",
+       "Thanks, I am getting an idea.",
+       "Danke, ich mache mir ein Bild.",
+       "谢谢，我大概有数了。"
+      ],
+      [
+       "L’âge, c’est déjà un bon début.",
+       "The age is already a good start.",
+       "Das Alter ist schon ein guter Anfang.",
+       "知道年纪，已经是个好的开头。"
+      ],
+      [
+       "Les enfants changent vite, on dirait.",
+       "Children change fast, it seems.",
+       "Kinder verändern sich schnell, scheint es.",
+       "孩子变化好像很快。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qu’est-ce qu’il aime faire ?",
+       "What does he like to do?",
+       "Was macht er gern?",
+       "他喜欢做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Il ou elle joue à quoi, d’habitude ?",
+       "What does he or she usually play?",
+       "Was spielt er oder sie normalerweise?",
+       "他或她通常玩什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "play",
+       "examples": [
+        "jouer",
+        "il joue au ballon",
+        "elle joue à la poupée",
+        "les voitures",
+        "les jeux",
+        "le football",
+        "les legos",
+        "dessiner",
+        "les puzzles",
+        "elle aime jouer",
+        "il joue dehors"
+       ],
+       "react": [
+        [
+         "Jouer, c’est la meilleure façon d’apprendre.",
+         "Playing is the best way to learn.",
+         "Spielen ist die beste Art zu lernen.",
+         "玩耍是最好的学习方式。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "story",
+       "examples": [
+        "les histoires",
+        "lire",
+        "les livres",
+        "les dessins animés",
+        "la télé",
+        "écouter des histoires",
+        "les contes",
+        "chanter",
+        "la musique",
+        "il aime chanter",
+        "elle chante tout le temps"
+       ],
+       "react": [
+        [
+         "Les histoires, ça ouvre des portes.",
+         "Stories open doors.",
+         "Geschichten öffnen Türen.",
+         "故事能打开许多扇门。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "manger",
+        "les gâteaux",
+        "les bonbons",
+        "les pâtes",
+        "dormir",
+        "il mange tout",
+        "elle adore manger",
+        "les crêpes",
+        "le chocolat",
+        "les frites"
+       ],
+       "react": [
+        [
+         "Un bon appétit, c’est déjà beaucoup.",
+         "A good appetite is already something.",
+         "Ein guter Appetit ist schon viel.",
+         "胃口好，就已经很不错了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Hugo adore les camions et les histoires avant de dormir.",
+       "Hugo loves trucks and bedtime stories.",
+       "Hugo liebt Lastwagen und Geschichten vor dem Schlafen.",
+       "雨果喜欢卡车，还有睡前故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque enfant a son petit univers.",
+       "Every child has a little world of his own.",
+       "Jedes Kind hat seine kleine Welt.",
+       "每个孩子都有自己的小世界。"
+      ],
+      [
+       "On sent que tu en parles avec plaisir.",
+       "One can tell you enjoy talking about it.",
+       "Man merkt, dass du gern davon erzählst.",
+       "听得出你说起来很开心。"
+      ],
+      [
+       "Les enfants changent vite, on dirait.",
+       "Children change fast, it seems.",
+       "Kinder verändern sich schnell, scheint es.",
+       "孩子变化好像很快。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
