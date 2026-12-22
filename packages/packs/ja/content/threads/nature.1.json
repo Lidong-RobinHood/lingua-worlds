@@ -1,0 +1,1695 @@
+{
+ "version": 1,
+ "topic": "nature",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kouen-de-sugosu",
+   "level": "A1",
+   "title": [
+    "公園で過ごす",
+    "Time in a park",
+    "Zeit im Park",
+    "在公园度过"
+   ],
+   "opener": {
+    "examples": [
+     "公園に行きます",
+     "公園が好きです",
+     "公園で休みます",
+     "近くに公園があります",
+     "公園を散歩します",
+     "こうえんにいきます",
+     "公園でお弁当を食べます",
+     "週末は公園に行きます"
+    ],
+    "react": [
+     [
+      "公園ですね。緑がありますね。",
+      "A park, with greenery.",
+      "Ein Park, mit viel Grün.",
+      "是公园呢，有绿意。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "公園",
+      "こうえん",
+      "公園で",
+      "公園に"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "公園に着いたら、まず何をしますか？",
+       "What do you do first on reaching the park?",
+       "Was tust du zuerst, wenn du im Park ankommst?",
+       "到了公园先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "公園では、どんなことをして楽しみますか？",
+       "What do you do for enjoyment in the park?",
+       "Was machst du im Park zum Vergnügen?",
+       "你在公园怎样消遣？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "散歩します",
+        "歩きます",
+        "走ります",
+        "ジョギングをします",
+        "自転車に乗ります",
+        "さんぽです",
+        "ぐるっと一周します",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "公園を歩くと、気持ちがほぐれますね。",
+         "Walking in a park loosens the mind.",
+         "Ein Spaziergang im Park löst die Anspannung.",
+         "在公园走走，心情就放松了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "ベンチで休みます",
+        "座ります",
+        "本を読みます",
+        "ぼんやりします",
+        "お茶を飲みます",
+        "やすみます",
+        "昼寝をします"
+       ],
+       "react": [
+        [
+         "公園のベンチは、特等席ですね。",
+         "A park bench is the best seat.",
+         "Eine Parkbank ist der beste Platz.",
+         "公园的长椅，是特等座。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "子どもと遊びます",
+        "犬と遊びます",
+        "ボールで遊びます",
+        "友だちと遊びます",
+        "遊びます",
+        "あそびます",
+        "スポーツをします"
+       ],
+       "react": [
+        [
+         "体を動かす公園は、元気になりますね。",
+         "A park for moving gives energy.",
+         "Ein Park zum Bewegen macht munter.",
+         "能活动身体的公园，让人有精神。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、公園で、木の下に座って、お茶を飲みます。",
+       "In the park I sit under a tree and drink tea.",
+       "Im Park sitze ich unter einem Baum und trinke Tee.",
+       "我在公园，坐在树下喝茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "水筒のお茶が、外では特別においしいです。",
+       "Tea from a flask tastes special outside.",
+       "Tee aus der Thermosflasche schmeckt draußen besonders gut.",
+       "水壶里的茶，在外面特别好喝。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "大きい公園ですか？",
+       "Is it a big park?",
+       "Ist es ein großer Park?",
+       "是大公园吗？"
+      ]
+     ],
+     "again": [
+      [
+       "公園は、大きいですか、小さいですか？",
+       "Is the park big or small?",
+       "Ist der Park groß oder klein?",
+       "公园是大还是小？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "大きいです",
+        "広いです",
+        "とても広いです",
+        "大きな公園です",
+        "池があります",
+        "おおきいです",
+        "歩くと時間がかかります",
+        "大きい",
+        "とても広い",
+        "大きな公園",
+        "おおきい"
+       ],
+       "react": [
+        [
+         "広い公園は、歩く楽しみがありますね。",
+         "A wide park has the joy of walking.",
+         "Ein weiter Park bietet Spazierfreude.",
+         "宽广的公园，有走路的乐趣。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "小さいです",
+        "小さな公園です",
+        "ちいさいです",
+        "狭いです",
+        "ベンチだけです",
+        "こぢんまりしています",
+        "滑り台だけです",
+        "小さい",
+        "小さな公園",
+        "ちいさい",
+        "ベンチだけ",
+        "滑り台だけ"
+       ],
+       "react": [
+        [
+         "小さい公園は、ちょっと休むのに、ぴったりですね。",
+         "A small park suits a quick rest.",
+         "Ein kleiner Park ist ideal für eine kurze Pause.",
+         "小公园，最适合稍微歇歇。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ふつうです",
+        "中くらいです",
+        "まあまあです",
+        "ちょうどいいです",
+        "一周十分です",
+        "ふつうの公園です",
+        "ふつう",
+        "中くらい",
+        "まあまあ",
+        "ちょうどいい",
+        "一周十分",
+        "ふつうの公園"
+       ],
+       "react": [
+        [
+         "ちょうどいい大きさが、いちばん通いやすいですね。",
+         "The right size is the easiest to visit.",
+         "Die passende Größe lässt sich am leichtesten besuchen.",
+         "大小正好，最容易常去。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私の近所の公園は、小さくて、桜の木が一本あります。",
+       "My neighbourhood park is small, with one cherry tree.",
+       "Der Park in meiner Nachbarschaft ist klein und hat einen Kirschbaum.",
+       "我附近的公园很小，有一棵樱花树。"
+      ]
+     ],
+     "taken": [
+      [
+       "春は、その木の下が、いちばん人気です。",
+       "In spring, under that tree is the most popular spot.",
+       "Im Frühling ist der Platz unter dem Baum am beliebtesten.",
+       "春天，那棵树下最受欢迎。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "季節で、変わりますか？",
+       "Does it change with seasons?",
+       "Verändert es sich mit den Jahreszeiten?",
+       "随季节变化吗？"
+      ]
+     ],
+     "again": [
+      [
+       "公園は、季節で、様子が変わりますか？",
+       "Does the park change with the seasons?",
+       "Verändert sich der Park mit den Jahreszeiten?",
+       "公园的样子会随季节变吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、変わります",
+        "はい",
+        "変わります",
+        "とても変わります",
+        "色が変わります",
+        "花が咲きます",
+        "葉が落ちます"
+       ],
+       "react": [
+        [
+         "季節で変わる景色は、通うたびに発見がありますね。",
+         "Changing scenery brings discoveries each visit.",
+         "Wechselnde Landschaft schenkt bei jedem Besuch Neues.",
+         "随季节变的景色，每次去都有发现。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり変わりません",
+        "同じです",
+        "いつも同じです",
+        "ほとんど変わりません",
+        "かわりません",
+        "緑だけです",
+        "いつも同じ",
+        "緑だけ"
+       ],
+       "react": [
+        [
+         "いつも同じ公園は、安心できますね。",
+         "A park always the same is reassuring.",
+         "Ein Park, der gleich bleibt, gibt Sicherheit.",
+         "总是不变的公园，让人安心。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、秋に、公園の落ち葉の音を、聞くのが好きです。",
+       "In autumn I like the sound of fallen leaves in the park.",
+       "Im Herbst höre ich gern das Rascheln der Blätter im Park.",
+       "我秋天喜欢听公园里落叶的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "踏むと、かさかさと、鳴ります。",
+       "Stepping on them, they rustle.",
+       "Beim Daraufstehen rascheln sie.",
+       "踩上去，会沙沙地响。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kawa",
+   "level": "A1",
+   "title": [
+    "川",
+    "The river",
+    "Der Fluss",
+    "河"
+   ],
+   "opener": {
+    "examples": [
+     "川が好きです",
+     "川のそばに住んでいます",
+     "川を見に行きます",
+     "川の近くを散歩します",
+     "川で遊びました",
+     "かわがすきです",
+     "川のそばを歩きます",
+     "近くに川があります"
+    ],
+    "react": [
+     [
+      "川ですね。いいですね。",
+      "A river, lovely.",
+      "Ein Fluss, schön.",
+      "是河呢，真好。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "川",
+      "かわ",
+      "川のそば",
+      "川の近く",
+      "川沿い"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "川のそばで、どう過ごしますか？",
+       "How do you spend time beside the river?",
+       "Wie verbringst du Zeit am Fluss?",
+       "在河边怎么度过？"
+      ]
+     ],
+     "again": [
+      [
+       "川辺では、どんなことをしますか？",
+       "What do you do at the river?",
+       "Was tust du am Fluss?",
+       "在河边做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "散歩します",
+        "歩きます",
+        "走ります",
+        "自転車に乗ります",
+        "川沿いを歩きます",
+        "さんぽです",
+        "ジョギングをします",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "川沿いの道は、気持ちがいいですね。",
+         "A riverside path feels good.",
+         "Ein Weg am Fluss ist angenehm.",
+         "河边的路，很舒服。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "見ます",
+        "水を見ます",
+        "ぼんやりします",
+        "座ります",
+        "景色を見ます",
+        "みます",
+        "鳥を見ます"
+       ],
+       "react": [
+        [
+         "水の流れを見ていると、時間を忘れますよね。",
+         "Watching flowing water, you forget time.",
+         "Beim Betrachten des fließenden Wassers vergisst man die Zeit.",
+         "看着水流，会忘了时间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "遊びます",
+        "魚を釣ります",
+        "釣りをします",
+        "泳ぎます",
+        "石を投げます",
+        "あそびます",
+        "水に入ります"
+       ],
+       "react": [
+        [
+         "川遊びは、夏の楽しみですね。",
+         "River play is a summer joy.",
+         "Spielen am Fluss ist eine Sommerfreude.",
+         "在河边玩，是夏天的乐趣。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、鴨川の、石の上に座って、水を見ます。",
+       "I sit on a stone by the Kamo and watch the water.",
+       "Ich sitze auf einem Stein am Kamo und schaue aufs Wasser.",
+       "我坐在鸭川的石头上，看水。"
+      ]
+     ],
+     "taken": [
+      [
+       "鳥が、水を飲みに来ます。",
+       "Birds come to drink.",
+       "Vögel kommen zum Trinken.",
+       "鸟会来喝水。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "きれいな川ですか？",
+       "Is it a clean river?",
+       "Ist es ein sauberer Fluss?",
+       "是干净的河吗？"
+      ]
+     ],
+     "again": [
+      [
+       "川の水は、きれいですか？",
+       "Is the river water clean?",
+       "Ist das Flusswasser sauber?",
+       "河水干净吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、きれいです",
+        "はい",
+        "きれいです",
+        "透き通っています",
+        "魚が見えます",
+        "とてもきれいです",
+        "澄んでいます",
+        "きれい",
+        "とてもきれい"
+       ],
+       "react": [
+        [
+         "きれいな川は、町の自慢ですね。",
+         "A clean river is the town's pride.",
+         "Ein sauberer Fluss ist der Stolz einer Stadt.",
+         "干净的河，是城市的骄傲。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまりきれいではありません",
+        "濁っています",
+        "茶色いです",
+        "汚れています",
+        "きれいではありません",
+        "少し濁っています",
+        "茶色い"
+       ],
+       "react": [
+        [
+         "それでも、流れを見ると、落ち着きますよね。",
+         "Still, watching the flow calms.",
+         "Trotzdem beruhigt der Blick auf die Strömung.",
+         "即使如此，看着水流也会平静。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の見る川の水は、天気で色が違います。",
+       "The colour of the river I see differs with the weather.",
+       "Die Farbe des Flusses, den ich sehe, wechselt mit dem Wetter.",
+       "我看的那条河，水色随天气不同。"
+      ]
+     ],
+     "taken": [
+      [
+       "雨のあとは、少し茶色になります。",
+       "After rain it turns a bit brown.",
+       "Nach Regen wird es etwas bräunlich.",
+       "下雨后，会变得有点发褐。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "夜も、行きますか？",
+       "Do you go at night too?",
+       "Gehst du auch nachts hin?",
+       "晚上也去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "川を見るなら、いつの時間帯が好きですか？",
+       "When do you like to see the river?",
+       "Zu welcher Tageszeit siehst du den Fluss gern?",
+       "看河的话，喜欢什么时间？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "day",
+       "examples": [
+        "昼です",
+        "昼のほうです",
+        "明るいときです",
+        "朝です",
+        "朝がいいです",
+        "ひるです",
+        "朝の川です",
+        "昼のほう",
+        "明るいとき",
+        "朝がいい",
+        "朝の川"
+       ],
+       "react": [
+        [
+         "明るい川は、水の動きがよく見えますね。",
+         "A bright river shows the water's motion.",
+         "Ein heller Fluss zeigt die Wasserbewegung gut.",
+         "明亮的河，水的动作看得清。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "night",
+       "examples": [
+        "夜です",
+        "夜のほうです",
+        "暗いときです",
+        "夕方です",
+        "夕方がいいです",
+        "よるです",
+        "夜の川です",
+        "夜のほう",
+        "暗いとき",
+        "夕方がいい",
+        "夜の川"
+       ],
+       "react": [
+        [
+         "夜の川は、静かでいいですね。",
+         "A night river is quiet and nice.",
+         "Ein Fluss in der Nacht ist still und schön.",
+         "夜里的河，安静又好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "どちらも好きです",
+        "両方です",
+        "いつでもです",
+        "どっちもです",
+        "どちらもです",
+        "時間によって違います",
+        "季節によります",
+        "どちらも好き",
+        "いつでも",
+        "どっちも",
+        "どちらも"
+       ],
+       "react": [
+        [
+         "いつ見ても、川は表情が違いますね。",
+         "Whenever you see it, the river's look differs.",
+         "Zu jeder Zeit zeigt der Fluss ein anderes Gesicht.",
+         "无论何时看，河都有不同的表情。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、夕方の、橋の上から見る川が、好きです。",
+       "I like the river seen from a bridge at dusk.",
+       "Ich mag den Fluss in der Abenddämmerung von einer Brücke aus.",
+       "我喜欢傍晚从桥上看的河。"
+      ]
+     ],
+     "taken": [
+      [
+       "空の色が、水に映ります。",
+       "The colour of the sky mirrors in the water.",
+       "Die Farbe des Himmels spiegelt sich im Wasser.",
+       "天空的颜色，映在水里。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "umi",
+   "level": "A1",
+   "title": [
+    "海",
+    "The sea",
+    "Das Meer",
+    "大海"
+   ],
+   "opener": {
+    "examples": [
+     "海が好きです",
+     "海に行きました",
+     "海を見に行きます",
+     "海の近くに住んでいます",
+     "夏に海に行きます",
+     "うみがすきです",
+     "海で泳ぎます",
+     "海の音が好きです"
+    ],
+    "react": [
+     [
+      "海ですね。広いですね。",
+      "The sea, wide.",
+      "Das Meer, weit.",
+      "是大海呢，辽阔。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "海",
+      "うみ",
+      "海に行",
+      "海の近く",
+      "海を見",
+      "海辺"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "海に行ったら、何が楽しいですか？",
+       "What is fun when you go to the sea?",
+       "Was macht am Meer Spaß?",
+       "去了海边，什么最有趣？"
+      ]
+     ],
+     "again": [
+      [
+       "海辺では、どんな楽しみ方をしますか？",
+       "How do you enjoy the seaside?",
+       "Wie genießt du das Meeresufer?",
+       "在海边怎么享受？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "swim",
+       "examples": [
+        "泳ぎます",
+        "水に入ります",
+        "遊びます",
+        "サーフィンをします",
+        "ボートに乗ります",
+        "およぎます",
+        "魚を見ます"
+       ],
+       "react": [
+        [
+         "海で泳ぐと、気持ちがいいですよね。",
+         "Swimming in the sea feels great.",
+         "Im Meer zu schwimmen fühlt sich herrlich an.",
+         "在海里游，很舒服。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "歩きます",
+        "砂浜を歩きます",
+        "散歩します",
+        "貝を拾います",
+        "波を見ます",
+        "あるきます",
+        "写真を撮ります"
+       ],
+       "react": [
+        [
+         "砂浜を歩くのは、足の裏がうれしいですね。",
+         "Beach walking pleases the soles.",
+         "Am Strand zu gehen tut den Fußsohlen gut.",
+         "走沙滩，脚底很开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sit",
+       "examples": [
+        "座ります",
+        "見ます",
+        "ぼんやりします",
+        "本を読みます",
+        "昼寝します",
+        "すわります",
+        "ただ見ています"
+       ],
+       "react": [
+        [
+         "海を見るだけで、心が広くなりますね。",
+         "Just seeing the sea widens the heart.",
+         "Allein der Anblick des Meeres weitet das Herz.",
+         "光看着海，心就宽了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、海には、あまり行きませんが、行くと、貝を拾います。",
+       "I seldom go to the sea, but pick up shells when I do.",
+       "Ich gehe selten ans Meer, sammle dort aber Muscheln.",
+       "我不常去海边，去了会捡贝壳。"
+      ]
+     ],
+     "taken": [
+      [
+       "小さな貝を、瓶に入れています。",
+       "I keep small shells in a jar.",
+       "Kleine Muscheln bewahre ich in einem Glas auf.",
+       "小贝壳，我放在瓶子里。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どんな海ですか？",
+       "What kind of sea?",
+       "Was für ein Meer?",
+       "是什么样的海？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな海が、好きですか？",
+       "What kind of sea do you like?",
+       "Welches Meer magst du?",
+       "喜欢什么样的海？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "静かな海です",
+        "穏やかな海です",
+        "波の少ない海です",
+        "のんびりした海です",
+        "しずかです",
+        "ゆっくりした海です",
+        "波がやさしい海です",
+        "静かな海",
+        "穏やかな海",
+        "波の少ない海",
+        "のんびりした海",
+        "しずか",
+        "ゆっくりした海",
+        "波がやさしい海"
+       ],
+       "react": [
+        [
+         "静かな海は、心が落ち着きますね。",
+         "A calm sea settles the mind.",
+         "Ein stilles Meer beruhigt das Gemüt.",
+         "平静的海，让心安定。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "wave",
+       "examples": [
+        "波の高い海です",
+        "大きい波です",
+        "荒い海です",
+        "強い海です",
+        "力のある海です",
+        "なみです",
+        "波が大きい海です",
+        "波の高い海",
+        "大きい波",
+        "荒い海",
+        "強い海",
+        "力のある海",
+        "波が大きい海"
+       ],
+       "react": [
+        [
+         "大きな波は、見ていて迫力がありますね。",
+         "Big waves are impressive to watch.",
+         "Große Wellen sind eindrucksvoll anzusehen.",
+         "大浪，看着有气势。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "colour",
+       "examples": [
+        "青い海です",
+        "きれいな海です",
+        "透き通った海です",
+        "南の海です",
+        "夕日の海です",
+        "あおいうみです",
+        "朝の海です",
+        "青い海",
+        "きれいな海",
+        "透き通った海",
+        "南の海",
+        "夕日の海",
+        "あおいうみ",
+        "朝の海"
+       ],
+       "react": [
+        [
+         "きれいな色の海は、写真に残したくなりますね。",
+         "A sea of lovely colour begs for a photo.",
+         "Ein Meer in schönen Farben möchte man fotografieren.",
+         "颜色漂亮的海，让人想拍照。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、冬の、灰色の海も、好きです。",
+       "I like the grey winter sea too.",
+       "Auch das graue Meer im Winter mag ich.",
+       "冬天灰色的海，我也喜欢。"
+      ]
+     ],
+     "taken": [
+      [
+       "静かで、少し、さびしい感じです。",
+       "It feels quiet and a little lonesome.",
+       "Es wirkt still und ein wenig einsam.",
+       "安静，有点寂寥。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "海辺での食事は、何が多いですか？",
+       "What do you often eat by the sea?",
+       "Was isst du am Meer meistens?",
+       "在海边多吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "海の近くでは、何を食べますか？",
+       "What do you eat near the sea?",
+       "Was isst du am Meer?",
+       "在海边吃什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "fish",
+       "examples": [
+        "魚です",
+        "お刺身です",
+        "焼き魚です",
+        "海の幸です",
+        "新しい魚です",
+        "さかなです",
+        "寿司です",
+        "お刺身",
+        "焼き魚",
+        "海の幸",
+        "新しい魚",
+        "さかな"
+       ],
+       "react": [
+        [
+         "海の近くの魚は、新鮮でおいしいですよね。",
+         "Fish near the sea is fresh and tasty.",
+         "Fisch am Meer ist frisch und lecker.",
+         "海边的鱼，新鲜好吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "snack",
+       "examples": [
+        "アイスです",
+        "かき氷です",
+        "飲み物です",
+        "お弁当です",
+        "おやつです",
+        "あいすです",
+        "おにぎりです",
+        "アイス",
+        "かき氷",
+        "飲み物",
+        "お弁当",
+        "おやつ",
+        "あいす",
+        "おにぎり"
+       ],
+       "react": [
+        [
+         "海のそばで食べると、何でもおいしいですね。",
+         "By the sea, anything tastes good.",
+         "Am Meer schmeckt alles gut.",
+         "在海边吃，什么都好吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "食べません",
+        "何も食べません",
+        "持って行きません",
+        "見るだけです",
+        "魚は苦手です",
+        "たべません",
+        "食べ物は持って行きます",
+        "見るだけ",
+        "魚は苦手"
+       ],
+       "react": [
+        [
+         "海は、見るだけでも、十分ごちそうですね。",
+         "The sea itself is feast enough.",
+         "Das Meer anzusehen ist schon ein Festmahl.",
+         "光看海，就已经是大餐。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、海のそばでは、おにぎりと、お茶です。",
+       "By the sea I have rice balls and tea.",
+       "Am Meer gibt es bei mir Onigiri und Tee.",
+       "我在海边，吃饭团和茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "潮の香りと、お茶の香りが、合います。",
+       "The scent of tide and tea go together.",
+       "Der Duft der Gezeiten und der Teeduft passen zusammen.",
+       "海潮的气味和茶香，很相配。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mori",
+   "level": "A2",
+   "title": [
+    "森",
+    "A forest",
+    "Ein Wald",
+    "森林"
+   ],
+   "opener": {
+    "examples": [
+     "森が好きです",
+     "森を歩きました",
+     "森に行きたいです",
+     "森の中は静かです",
+     "木が好きです",
+     "もりがすきです",
+     "森に行くと落ち着きます",
+     "近くに森があります"
+    ],
+    "react": [
+     [
+      "森ですね。空気が違いそうですね。",
+      "A forest, the air must differ.",
+      "Ein Wald, die Luft ist bestimmt anders.",
+      "是森林呢，空气应该不一样。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "森",
+      "もり",
+      "林",
+      "木の下",
+      "森の中",
+      "山の中"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "森では、何が目に入りますか？",
+       "What catches your eye in a forest?",
+       "Was fällt dir im Wald ins Auge?",
+       "在森林里，什么会映入眼帘？"
+      ]
+     ],
+     "again": [
+      [
+       "森に入ると、どう感じますか？",
+       "How do you feel on entering a forest?",
+       "Was empfindest du, wenn du in den Wald gehst?",
+       "走进森林，是什么感受？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "静かです",
+        "音が少ないです",
+        "落ち着きます",
+        "ひんやりします",
+        "涼しいです",
+        "しずかです",
+        "空気がいいです",
+        "音が少ない",
+        "涼しい",
+        "しずか",
+        "空気がいい"
+       ],
+       "react": [
+        [
+         "森の空気は、深く吸いたくなりますね。",
+         "Forest air makes you want to breathe deep.",
+         "Waldluft lädt zum tiefen Einatmen ein.",
+         "森林的空气，让人想深吸一口。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "green",
+       "examples": [
+        "緑です",
+        "木がたくさんあります",
+        "葉の音がします",
+        "光が差します",
+        "木漏れ日です",
+        "みどりです",
+        "道が細いです",
+        "木漏れ日",
+        "みどり",
+        "道が細い"
+       ],
+       "react": [
+        [
+         "木漏れ日は、いつ見てもきれいですね。",
+         "Komorebi is lovely every time.",
+         "Das Licht zwischen den Blättern ist jedes Mal schön.",
+         "树影间漏下的光，什么时候看都美。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "life",
+       "examples": [
+        "鳥がいます",
+        "虫がいます",
+        "動物がいます",
+        "花があります",
+        "きのこがあります",
+        "とりです",
+        "小さな生き物がいます"
+       ],
+       "react": [
+        [
+         "森には、いろいろな命がありますね。",
+         "Forests hold many kinds of life.",
+         "Wälder beherbergen viele Lebewesen.",
+         "森林里，有各种各样的生命。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな森の、細い道を、歩いたことがあります。",
+       "I once walked a narrow path in a small forest.",
+       "Ich bin einmal auf einem schmalen Weg durch einen kleinen Wald gegangen.",
+       "我曾走过一片小森林里的窄路。"
+      ]
+     ],
+     "taken": [
+      [
+       "足もとの苔が、やわらかかったです。",
+       "The moss underfoot was soft.",
+       "Das Moos unter den Füßen war weich.",
+       "脚下的青苔很柔软。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "ひとりで行きますか？",
+       "Do you go alone?",
+       "Gehst du allein?",
+       "一个人去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "森へは、ひとりで行きますか？",
+       "Do you go to the forest alone?",
+       "Gehst du allein in den Wald?",
+       "你一个人去森林吗？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で行きます",
+        "ひとりが好きです",
+        "だれとも行きません",
+        "自分だけです",
+        "ひとりでぶらぶらします",
+        "ひとりで歩きます",
+        "ひとり",
+        "ひとりが好き",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "ひとりの森は、静けさを独り占めできますね。",
+         "A forest alone gives you the quiet to yourself.",
+         "Allein im Wald hat man die Stille für sich.",
+         "一个人的森林，能独占安静。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "子どもです",
+        "友だちです",
+        "みんなです",
+        "仲間です",
+        "かぞくです",
+        "犬と行きます",
+        "子ども",
+        "友だち",
+        "みんな",
+        "かぞく"
+       ],
+       "react": [
+        [
+         "いっしょに歩くと、話もはずみますね。",
+         "Walking together brings talk.",
+         "Beim gemeinsamen Gehen kommt man ins Gespräch.",
+         "一起走，话也多。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "あまり行きません",
+        "めったに行きません",
+        "行ったことがありません",
+        "近くにありません",
+        "遠いです",
+        "行ったことはありません",
+        "まだ行ったことがありません"
+       ],
+       "react": [
+        [
+         "いつか、行ってみたくなりますね。",
+         "You will want to go someday.",
+         "Irgendwann möchte man hingehen.",
+         "总有一天，会想去看看。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、森では、急がずに、ゆっくり歩きます。",
+       "In a forest I walk slowly, without hurry.",
+       "Im Wald gehe ich ohne Eile langsam.",
+       "我在森林里，不赶时间，慢慢走。"
+      ]
+     ],
+     "taken": [
+      [
+       "ときどき止まって、耳をすまします。",
+       "Now and then I stop and listen.",
+       "Ab und zu bleibe ich stehen und lausche.",
+       "有时停下来，侧耳倾听。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "何を持って行きますか？",
+       "What do you bring?",
+       "Was nimmst du mit?",
+       "带什么去？"
+      ]
+     ],
+     "again": [
+      [
+       "森に行くとき、何を持って行きますか？",
+       "What do you take to the forest?",
+       "Was nimmst du mit in den Wald?",
+       "去森林时带什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "water",
+       "examples": [
+        "水です",
+        "飲み物です",
+        "お茶です",
+        "食べ物です",
+        "お弁当です",
+        "みずです",
+        "お菓子です",
+        "飲み物",
+        "食べ物",
+        "お弁当",
+        "お菓子"
+       ],
+       "react": [
+        [
+         "飲み物は、必ず、必要ですよね。",
+         "Drinks are always needed.",
+         "Getränke braucht man immer.",
+         "饮料，一定需要。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "gear",
+       "examples": [
+        "帽子です",
+        "靴です",
+        "地図です",
+        "雨具です",
+        "虫よけです",
+        "ぼうしです",
+        "懐中電灯です",
+        "虫よけ",
+        "ぼうし",
+        "懐中電灯"
+       ],
+       "react": [
+        [
+         "歩きやすい準備があると、安心ですね。",
+         "Being ready to walk gives peace of mind.",
+         "Eine gute Ausrüstung gibt Sicherheit.",
+         "做好走路的准备，就安心。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "何も持ちません",
+        "かばんだけです",
+        "カメラだけです",
+        "スマホだけです",
+        "軽く行きます",
+        "なにもです",
+        "少しだけです",
+        "かばんだけ",
+        "カメラだけ",
+        "スマホだけ",
+        "なにも",
+        "少しだけ"
+       ],
+       "react": [
+        [
+         "軽く行くのも、気持ちがいいですね。",
+         "Going light feels good too.",
+         "Leicht unterwegs zu sein fühlt sich gut an.",
+         "轻装去，也舒服。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、水筒と、小さなタオルを持って行きます。",
+       "I take a flask and a small towel.",
+       "Ich nehme eine Thermosflasche und ein kleines Handtuch mit.",
+       "我带水壶和一条小毛巾。"
+      ]
+     ],
+     "taken": [
+      [
+       "森のそばで、飲むお茶は、特別です。",
+       "Tea drunk by the forest is special.",
+       "Tee am Waldrand ist etwas Besonderes.",
+       "在森林边喝的茶，很特别。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
