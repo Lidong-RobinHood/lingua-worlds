@@ -13,6 +13,8 @@ export interface ShardIndex {
   /** Counted at build time (About: share of unreviewed sentences). */
   contexts: number;
   unreviewed: number;
+  /** The reader's list of example sentences (practice sentences by id), in pages of `size`; `first` = the first id of each page. */
+  reader?: { pages: number; size: number; total: number; first: string[] };
 }
 
 /** Search file of one pack and app language: parallel columns of every practice sentence ("How do I say…?"). */
@@ -27,6 +29,8 @@ export interface ContentRemote {
   shard(lang: string, ver: string, n: number): Promise<ContentContextRow[]>;
   /** undefined: the pack has no gloss in that language. */
   search(lang: string, ver: string, glossLang: string): Promise<SearchColumns | undefined>;
+  /** One page of the reader's example sentences (practice sentences in id order). */
+  reader?(lang: string, ver: string, k: number): Promise<ContentContextRow[]>;
 }
 
 /** A hosted piece could not be fetched (offline, or the site moved on to a newer version). Screens say so calmly. */

@@ -23,7 +23,9 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
   // ADR-0048 addendum 2: the texts of THE current language (an address with `?lang=` of a study language switches the app)
   const { langs, currentLang } = useProfile();
   const lang = useReaderLang(query.lang ?? currentLang);
-  const { entry, texts } = useReaderTexts(lang);
+  const [more, setMore] = useState(CONTEXT_PAGE);
+  // ADR-0097: the example sentences are hosted; the first `more` (and the remembered one) are fetched, the rest is a count
+  const { entry, texts, total } = useReaderTexts(lang, undefined, { upTo: more, ...(lang && memory.get(lang)?.at?.includes('#') ? { through: memory.get(lang)!.at! } : {}) });
   const listRef = useRef<HTMLDivElement>(null);
   const levels = entry?.pack.manifest.levels ?? [];
   const learner = levelIndex(langs.find((l) => l.lang === lang)?.selfRatedLevel, levels);
@@ -43,7 +45,6 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
     el?.scrollIntoView({ block: 'center' });
     el?.focus({ preventScroll: true });
   }, [texts, lang]);
-  const [more, setMore] = useState(CONTEXT_PAGE);
   const pack = entry?.pack;
   const tl = pack?.manifest.bcp47;
   const item = (x: ReaderText) => (
@@ -102,9 +103,9 @@ export function ReaderList({ query }: { query: Record<string, string> }) {
           <ul className="plain stack">{passages.map(item)}</ul>
           <h2>{t('reader.contexts')}</h2>
           <ul className="plain stack">{contexts.slice(0, limit).map(item)}</ul>
-          {contexts.length > limit && (
+          {(total ?? contexts.length) > limit && (
             <button type="button" className="btn btn-wide" data-testid="reader-more" onClick={() => setMore(limit + CONTEXT_PAGE)}>
-              {t('reader.more', { n: contexts.length - limit })}
+              {t('reader.more', { n: (total ?? contexts.length) - limit })}
             </button>
           )}
         </div>

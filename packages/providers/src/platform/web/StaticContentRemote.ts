@@ -18,6 +18,7 @@ export function staticContentRemote(base: string, fetchJson: (url: string) => Pr
   return {
     index: async (lang, ver) => (await get<ShardIndex>(`${base}${lang}/${ver}/index.json`, 'index'))!,
     shard: async (lang, ver, n) => (await get<ContentContextRow[]>(`${base}${lang}/${ver}/s${n}.json`, `piece ${n}`))!,
+    reader: async (lang, ver, k) => (await get<ContentContextRow[]>(`${base}${lang}/${ver}/r${k}.json`, `reader ${k}`))!,
     search: (lang, ver, g) => get<SearchColumns>(`${base}${lang}/${ver}/find-${g}.json`, 'search', true),
   };
 }

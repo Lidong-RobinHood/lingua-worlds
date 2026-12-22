@@ -13,7 +13,6 @@ export const LIGHT = {
   /** The next lesson is prepared quietly: the planner's frontier asked for this many units (plus the reviews due soon). */
   prefetchFrontier: 30,
   /** Mock exam: at most this many met units fetch their sentences on top of what the device already holds. */
-  mockFetchUnits: 24,
   /** Build time: a hosted sentence piece holds whole units up to about this many bytes of JSON. */
   shardTargetBytes: 150_000,
 } as const;

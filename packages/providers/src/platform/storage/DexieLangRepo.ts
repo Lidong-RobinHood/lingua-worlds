@@ -95,6 +95,18 @@ export class DexieLangRepo implements LangRepo {
   async pruneContexts(keep: ReadonlySet<string>): Promise<number> {
     return this.remote ? (await this.hosted()).prune(keep) : 0;
   }
+  async readerContexts(opts: { upTo: number; through?: string }): Promise<{ rows: ContentContextRow[]; total: number }> {
+    if (this.remote) {
+      try {
+        const got = await (await this.hosted()).readerPages(opts);
+        if (got) return got;
+      } catch {
+        /* offline: the sentences on the device */
+      }
+    }
+    const rows = (await this.contextsLocal()).filter((c) => !c.heldOut);
+    return { rows, total: rows.length };
+  }
   async searchColumns(glossLang: string): Promise<SearchColumns | undefined> {
     return this.remote ? (await this.hosted()).search(glossLang) : undefined;
   }

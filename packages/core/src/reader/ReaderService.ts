@@ -57,18 +57,31 @@ export class ReaderService {
   ) {}
 
   private async contexts(lang: string): Promise<ContentContextRow[]> {
-    // ADR-0097: the reader offers the course sentences on the device (the lessons around now); the rest stays hosted
+    // sentences already on the device (lookups by id; the reader's list comes from readerContexts)
     return (await this.repos.lang(lang)).contextsLocal();
   }
 
-  async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }, want?: string): Promise<ReaderText[]> {
-    const local = await this.contexts(lang);
+  /**
+   * The reader's texts. ADR-0097: the course sentences are hosted; the list shows the first `upTo` example sentences (the
+   * same ones, in the same order, as with every sentence on the device; `through` makes sure a remembered one is inside),
+   * and `total` says how many there are. Only `want` (one opened sentence) is fetched when `upTo` is 0.
+   */
+  async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }, opts: { want?: string; upTo?: number; through?: string } = {}): Promise<ReaderText[]> {
+    const repo = await this.repos.lang(lang);
+    const { rows } = opts.upTo ? await repo.readerContexts({ upTo: opts.upTo, ...(opts.through ? { through: opts.through } : {}) }) : { rows: [] as ContentContextRow[] };
     let extra: ContentContextRow[] = [];
-    if (want && want.includes('#') && !local.some((c) => c.id === want)) {
+    const want = opts.want;
+    if (want && want.includes('#') && !rows.some((c) => c.id === want)) {
+      const local = (await this.contexts(lang)).find((c) => c.id === want);
       // a deep link to one course sentence that is not on the device: fetch just its piece; offline it is simply not there
-      extra = await (await this.repos.lang(lang)).contextsByIds([want]).catch(() => []);
+      extra = local ? [local] : await repo.contextsByIds([want]).catch(() => []);
     }
-    return readerTexts(floor, [...local, ...extra], pd);
+    return readerTexts(floor, [...rows, ...extra], pd);
+  }
+
+  /** How many example sentences the reader lists in all (hosted index; else the ones on the device). */
+  async contextTotal(lang: string): Promise<number> {
+    return (await (await this.repos.lang(lang)).readerContexts({ upTo: 0 })).total;
   }
 
   async lexicon(pack: LanguagePack): Promise<Lexicon> {

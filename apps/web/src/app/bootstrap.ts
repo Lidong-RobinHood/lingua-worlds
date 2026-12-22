@@ -55,6 +55,7 @@ async function main() {
   const content: ContentRemote = {
     index: async (l, v) => (await light()).staticContentRemote(hostedBase).index(l, v),
     shard: async (l, v, n) => (await light()).staticContentRemote(hostedBase).shard(l, v, n),
+    reader: async (l, v, k) => (await light()).staticContentRemote(hostedBase).reader!(l, v, k),
     search: async (l, v, g) => (await light()).staticContentRemote(hostedBase).search(l, v, g),
   };
   const repos = await DexieRepos.open(undefined, content);

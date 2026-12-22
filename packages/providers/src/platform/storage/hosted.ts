@@ -62,6 +62,21 @@ export class HostedSentences {
     if (!drop.length) return 0;
     return t.where('unitIds').anyOf(drop).filter((r) => !r.unitIds.some((u) => keep.has(u))).delete();
   }
+  /** The first `upTo` practice sentences (whole pages, also through `through`) from the hosted reader pages; undefined when the index has none. */
+  async readerPages(opts: { upTo: number; through?: string }): Promise<{ rows: ContentContextRow[]; total: number } | undefined> {
+    const idx = await this.index();
+    const r = idx?.reader;
+    if (!idx || !r || !this.remote?.reader) return undefined;
+    let pages = Math.ceil(opts.upTo / r.size);
+    if (opts.through) {
+      let k = -1;
+      for (let i = 0; i < r.first.length; i++) if (r.first[i]! <= opts.through) k = i;
+      pages = Math.max(pages, k + 1);
+    }
+    pages = Math.min(pages, r.pages);
+    const got = await Promise.all(Array.from({ length: pages }, (_, k) => this.remote!.reader!(this.lang, idx.ver, k)));
+    return { rows: got.flat(), total: r.total };
+  }
   async search(glossLang: string): Promise<SearchColumns | undefined> {
     const idx = await this.index();
     return idx && this.remote ? this.remote.search(this.lang, idx.ver, glossLang) : undefined;

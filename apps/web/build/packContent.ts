@@ -47,13 +47,24 @@ export function hostedVersions(packsDir: string): Record<string, string> {
 function filesOf(b: Built): Record<string, string> {
   const out: Record<string, string> = { 'index.json': JSON.stringify(b.built.index) };
   b.built.shards.forEach((rows, n) => (out[`s${n}.json`] = JSON.stringify(rows)));
+  b.built.reader.forEach((rows, k) => (out[`r${k}.json`] = JSON.stringify(rows)));
   for (const [g, cols] of Object.entries(b.built.search)) out[`find-${g}.json`] = JSON.stringify(cols);
   return out;
 }
 
 export function packContentPlugin(packsDir: string): Plugin {
+  let production = false;
   return {
     name: 'lw-pack-content',
+    configResolved(c) {
+      production = c.command === 'build';
+    },
+    // The built app reads sentences from the hosted pieces and never from the whole file (this plugin writes the pieces from
+    // it directly), so the whole file is not bundled: no 20 MB chunk nobody loads. Dev and tests keep the real import.
+    load(id) {
+      if (production && /\/packages\/packs\/[^/]+\/content\/seed\/contexts\.json$/.test(id.replace(/\\/g, '/'))) return 'export default [];';
+      return null;
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const m = /\/content\/([^/]+)\/([0-9a-f]+)\/([^/?]+)/.exec(req.url ?? '');

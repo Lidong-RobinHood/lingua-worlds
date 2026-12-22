@@ -15,10 +15,11 @@ export function useReaderLang(query?: string): string | undefined {
 }
 
 /** `want`: an opened text's id; a course sentence that is not on the device is fetched for it (ADR-0097). */
-export function useReaderTexts(lang: string | undefined, want?: string): { entry?: PackEntry; texts?: ReaderText[] } {
+export function useReaderTexts(lang: string | undefined, want?: string, list?: { upTo: number; through?: string }): { entry?: PackEntry; texts?: ReaderText[]; total?: number } {
   const s = useServices();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const [texts, setTexts] = useState<ReaderText[] | undefined>();
+  const [total, setTotal] = useState<number | undefined>();
   useEffect(() => {
     if (!entry || !lang) return;
     let live = true;
@@ -32,15 +33,16 @@ export function useReaderTexts(lang: string | undefined, want?: string): { entry
         lang,
         floor,
         pd && pdTexts ? { sentenceSeparator: pd.sentenceSeparator, texts: pdTexts.map((r) => ({ ...r, sentences: r.sentences.map(({ audio, ...x }) => (audio && known(audio.clipHash) ? { ...x, audio } : x)) })) } : undefined,
-        want,
+        { ...(want ? { want } : {}), upTo: list?.upTo ?? 0, ...(list?.through ? { through: list.through } : {}) },
       );
-      if (live) setTexts(t);
+      const n = list ? await s.reader.contextTotal(lang) : undefined;
+      if (live) (setTexts(t), setTotal(n));
     })();
     return () => {
       live = false;
     };
-  }, [s, entry, lang, want]);
-  return { ...(entry ? { entry } : {}), ...(texts ? { texts } : {}) };
+  }, [s, entry, lang, want, list?.upTo, list?.through]);
+  return { ...(entry ? { entry } : {}), ...(texts ? { texts } : {}), ...(total !== undefined ? { total } : {}) };
 }
 
 export function useCoverage(entry: PackEntry | undefined, texts: readonly ReaderText[] | undefined): Record<string, Coverage> {

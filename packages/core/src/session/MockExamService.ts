@@ -1,6 +1,5 @@
 // UI_SPEC §3.15 Mock-Exam room service (M6): builds the practice mock over the units the learner has met and records
 // each answer as an append-only 'mock' event with NO card writes (FSRS and mastery untouched, ADR-0005).
-import { LIGHT } from '../config/lightCache';
 import { buildPracticeMock, mockEvent, type MockItem } from '../engine/MockExam';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
@@ -19,19 +18,15 @@ export class MockExamService {
     const repo = await this.repos.lang(args.lang);
     const [units, cards] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
     const met = new Set(cards.map((c) => c.unitId));
-    // ADR-0097: distractors come from the sentences on the device; met units that are not there yet are fetched (a bounded
-    // number, quietly: offline the exam is built from what the device holds)
-    const all = new Map((await repo.contextsLocal()).map((c) => [c.id, c]));
-    const local = await repo.localUnitIds();
-    const missing = [...met].filter((id) => !local.has(id)).slice(0, LIGHT.mockFetchUnits);
-    if (missing.length) {
-      try {
-        await repo.warmUnits(missing);
-        for (const c of await repo.contextsLocal()) all.set(c.id, c);
-      } catch {
-        /* offline: the exam uses what is here */
-      }
+    // ADR-0097: the questions come from the sentences of the met units (all of them, so the same questions as with every
+    // sentence on the device): their pieces are fetched in one batch, quietly; the wrong options come from the sentences on
+    // the device. Offline the exam is built from what the device holds.
+    try {
+      await repo.warmUnits([...met]);
+    } catch {
+      /* offline */
     }
+    const all = new Map((await repo.contextsLocal()).map((c) => [c.id, c]));
     const items = buildPracticeMock({ units, contexts: [...all.values()], metUnitIds: met, rng: this.rng.fork('mock'), ...(args.n ? { n: args.n } : {}) });
     return { sessionId: uuidv7(this.clock, this.rng), items };
   }

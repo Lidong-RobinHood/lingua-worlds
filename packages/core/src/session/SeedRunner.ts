@@ -347,6 +347,12 @@ export class SeedRunner {
    * `keepRecentDays`, and the units the next lesson may take: the planner's own selection (the beginner on-ramp's scan, or
    * `frontierPick` asked for `prefetchFrontier` units) so what is prepared is what the lesson reads.
    */
+  /** ADR-0097: other services name units whose sentences the next screen opens with (the next Revise round). */
+  private readonly keepSources: ((a: { profileId: string; lang: string }) => Promise<string[]>)[] = [];
+  addKeepSource(fn: (a: { profileId: string; lang: string }) => Promise<string[]>): void {
+    this.keepSources.push(fn);
+  }
+
   async keepSet(args: { profileId: string; lang: string; manifest?: PackManifestLite }): Promise<{ keep: Set<string>; soon: string[] }> {
     const repo = await this.repos.lang(args.lang);
     const now = this.clock.now();
@@ -369,7 +375,8 @@ export class SeedRunner {
     } else {
       for (const u of [...units].sort((a, b) => (a.difficulty ?? 0) - (b.difficulty ?? 0) || a.id.localeCompare(b.id)).filter((u) => !introduced.has(u.id)).slice(0, LIGHT.prefetchFrontier)) next.add(u.id);
     }
-    return { keep: new Set([...soon, ...next]), soon: [...soon] };
+    const extra = (await Promise.all(this.keepSources.map((f) => f(args).catch(() => [] as string[])))).flat();
+    return { keep: new Set([...soon, ...next, ...extra]), soon: [...soon] };
   }
 
   /**

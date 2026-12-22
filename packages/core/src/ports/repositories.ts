@@ -106,6 +106,12 @@ export interface LangRepo {
   warmUnits(unitIds: readonly string[]): Promise<void>;
   /** Drops the sentences of every unit not in `keep` (content only, refetchable); no-op without a hosted index. Returns the rows dropped. */
   pruneContexts(keep: ReadonlySet<string>): Promise<number>;
+  /**
+   * ADR-0097 the reader's example sentences (practice sentences in id order), the first `upTo` (and through `through` when
+   * given) and how many there are in all. A hosted course answers from the hosted pages (online: the same list as with every
+   * sentence on the device); offline, or with a bundled pack, from the sentences on the device.
+   */
+  readerContexts(opts: { upTo: number; through?: string }): Promise<{ rows: ContentContextRow[]; total: number }>;
   /** The hosted search file of an app language ("How do I say…?"); in memory of the caller only, never stored. */
   searchColumns(glossLang: string): Promise<SearchColumns | undefined>;
 
