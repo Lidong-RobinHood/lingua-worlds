@@ -157,7 +157,6 @@ for (const lang of ['ja', 'fr'] as const) {
     const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string; gloss: { en: string } }; line?: number }[] };
     const laterPlaces = journey.places.filter((p, i) => i > 0 && p.line === undefined);
     const later = laterPlaces.map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
-    const laterEn = laterPlaces.map((p) => p.city.gloss.en); // the map's spoken label stays in the reader's language
     await page.setViewportSize({ width: 412, height: 839 });
     await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
     await tab(page, 'Trip');

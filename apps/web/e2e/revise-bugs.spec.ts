@@ -65,7 +65,7 @@ test('B3 the kana practice input is a styled field (full width, 44 px, a border)
 test('B4 in the write list the prompt and its gloss are on separate lines', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.goto('./#/write');
-  const card = page.locator('button.card').first();
+  const card = page.locator('section button.card').first(); // a writing task (the "find a phrase" card comes before them)
   await expect(card).toBeVisible();
   const spans = card.locator('span');
   const a = (await spans.nth(0).boundingBox())!;

@@ -2,13 +2,14 @@
 // the page) writes the replies and the prepared small talk takes over when its reply fails the checks; no request leaves before consent.
 // axe at 320 px. Screenshots at 360x740 when CHAT_SHOTS is set.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, tab } from './helpers';
+import { onboard, tab, openPracticeMore } from './helpers';
 import { axe, completion, hideBuiltInAi, mockProviders, setupKey } from './aiHelpers';
 
 const SHOTS = process.env.CHAT_SHOTS;
 
 async function toPartnerList(page: Page) {
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await page.getByRole('button', { name: 'Conversation practice' }).click();
   await page.getByTestId('partner-open').click();

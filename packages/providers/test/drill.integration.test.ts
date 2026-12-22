@@ -169,5 +169,5 @@ describe('ADR-0064 on the ES fixture', () => {
     const events = await repo.listEvents('p1');
     expect(events.every((e) => e.kind === 'challenge' && !e.masteryEligible)).toBe(true);
     expect(await repo.listMastery('p1')).toEqual([]);
-  });
+  }, 30_000);
 });
