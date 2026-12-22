@@ -1,0 +1,919 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "soiree-samedi",
+   "level": "A2",
+   "title": [
+    "La soirée du samedi",
+    "Saturday evening",
+    "Der Samstagabend",
+    "周六晚上"
+   ],
+   "opener": {
+    "examples": [
+     "samedi soir je sors",
+     "ce soir je reste à la maison",
+     "ce soir je regarde un film",
+     "samedi soir j'ai une soirée",
+     "le samedi soir je sors avec mes amis",
+     "ce soir je ne fais rien",
+     "ce soir je me couche tôt",
+     "samedi soir on dîne chez des amis",
+     "le samedi soir je reste chez moi"
+    ],
+    "react": [
+     [
+      "Le samedi soir, chacun écrit son propre petit programme.",
+      "On Saturday evening everyone writes their own little programme.",
+      "Am Samstagabend schreibt jeder sein eigenes kleines Programm.",
+      "周六晚上，每个人都有自己的小安排。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "samedi soir",
+      "ce soir",
+      "soirée",
+      "soiree",
+      "le soir"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu te couches tard, le samedi ?",
+       "Do you go to bed late on Saturdays?",
+       "Gehst du samstags spät ins Bett?",
+       "周六你睡得晚吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le samedi, tu veilles longtemps ?",
+       "On Saturday do you stay up long?",
+       "Bleibst du samstags lange auf?",
+       "周六你会熬到很晚吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "late",
+       "examples": [
+        "oui",
+        "très tard",
+        "oui, très tard",
+        "jusqu'à deux heures",
+        "jusqu'à trois heures",
+        "toujours tard",
+        "oui, souvent",
+        "après minuit",
+        "jusqu'à minuit",
+        "oui, assez tard",
+        "vers deux heures du matin"
+       ],
+       "react": [
+        [
+         "Un samedi qui s’étire, c’est le plaisir du week-end.",
+         "A Saturday that stretches is the pleasure of the weekend.",
+         "Ein Samstag, der sich dehnt, ist das Vergnügen des Wochenendes.",
+         "周六熬到很晚，就是周末的乐趣。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "early",
+       "examples": [
+        "non",
+        "tôt",
+        "pas tard",
+        "je me couche tôt",
+        "vers dix heures",
+        "avant minuit",
+        "non, assez tôt",
+        "plutôt tôt",
+        "pas très tard",
+        "non, je suis fatigué",
+        "à dix heures"
+       ],
+       "react": [
+        [
+         "Se coucher tôt, c’est se garantir un beau dimanche.",
+         "Going to bed early guarantees a nice Sunday.",
+         "Früh ins Bett zu gehen sichert einen schönen Sonntag.",
+         "早点睡，是给周日打个好底子。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, vers minuit, pas plus tard.",
+       "Me, around midnight, no later.",
+       "Ich gegen Mitternacht, nicht später.",
+       "我大概午夜，不会更晚。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun a son heure pour éteindre la lumière.",
+       "Everyone has their hour for switching off the light.",
+       "Jeder hat seine Stunde, um das Licht auszumachen.",
+       "每个人都有自己关灯的时间。"
+      ],
+      [
+       "Je note, les nuits du week-end ont leur rythme.",
+       "I note that, weekend nights have their rhythm.",
+       "Das merke ich mir, die Wochenendnächte haben ihren Rhythmus.",
+       "我记下了，周末的夜晚有自己的节奏。"
+      ],
+      [
+       "Le soir, tout se décide un peu au dernier moment.",
+       "In the evening everything is decided a bit at the last moment.",
+       "Abends entscheidet sich vieles erst im letzten Moment.",
+       "晚上的事，常常到最后一刻才定。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu invites quelqu’un, ou ça se passe ailleurs ?",
+       "Do you invite someone, or does it happen elsewhere?",
+       "Lädst du jemanden ein, oder passiert es woanders?",
+       "你会请人来，还是在别的地方？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a quelqu’un avec toi, ce soir-là ?",
+       "Is there someone with you that evening?",
+       "Ist an diesem Abend jemand bei dir?",
+       "那天晚上有人和你在一起吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "invite",
+       "examples": [
+        "j'invite",
+        "j'invite des amis",
+        "j'invite mes amis",
+        "oui, des amis",
+        "je reçois",
+        "je reçois des amis",
+        "des amis viennent chez moi",
+        "mes amis viennent",
+        "ma famille vient",
+        "j'invite ma sœur",
+        "j'invite un ami"
+       ],
+       "react": [
+        [
+         "Recevoir chez soi, c’est une belle façon de finir la semaine.",
+         "Hosting at home is a nice way to end the week.",
+         "Gäste zu Hause zu empfangen ist ein schöner Wochenabschluss.",
+         "请人来家里，是结束一周的好方式。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "je sors",
+        "on sort",
+        "chez des amis",
+        "au restaurant",
+        "au cinéma",
+        "chez des copains",
+        "en ville",
+        "dans un bar",
+        "je vais chez un ami",
+        "on va au restaurant",
+        "je vais au théâtre",
+        "je vais à une fête"
+       ],
+       "react": [
+        [
+         "Sortir le samedi soir, il y a toujours quelque chose à voir.",
+         "Going out on Saturday evening, there is always something to see.",
+         "Wenn man samstagabends ausgeht, gibt es immer etwas zu sehen.",
+         "周六晚上出门，总有点东西可看。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "je reste seul",
+        "je reste seule",
+        "personne",
+        "je reste chez moi",
+        "je reste tranquille",
+        "seul",
+        "tranquille",
+        "un film",
+        "je regarde un film",
+        "un film tout seul",
+        "un film tranquille"
+       ],
+       "react": [
+        [
+         "Une soirée à soi, ça repose.",
+         "An evening of one’s own rests you.",
+         "Ein Abend für sich erholt.",
+         "一个晚上留给自己，很治愈。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "place"
+     ],
+     "back": [
+      [
+       "J’invite parfois Inès pour regarder un film.",
+       "I sometimes invite Inès to watch a film.",
+       "Ich lade manchmal Inès ein, um einen Film zu sehen.",
+       "我有时叫伊内丝来一起看电影。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une soirée réussie, c’est un mélange de hasard et d’envie.",
+       "A good evening is a mix of chance and desire.",
+       "Ein gelungener Abend ist eine Mischung aus Zufall und Lust.",
+       "一个愉快的夜晚，是偶然加上兴致。"
+      ],
+      [
+       "Je vois, le samedi soir a son petit rituel.",
+       "I see, Saturday evening has its little ritual.",
+       "Ich verstehe, der Samstagabend hat sein kleines Ritual.",
+       "明白，周六晚上有自己的小习惯。"
+      ],
+      [
+       "J’aime bien imaginer ces soirées-là.",
+       "I like imagining evenings like that.",
+       "Ich stelle mir solche Abende gern vor.",
+       "我喜欢想象这样的夜晚。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lundi-arrive",
+   "level": "B1",
+   "title": [
+    "Quand lundi approche",
+    "When Monday approaches",
+    "Wenn der Montag naht",
+    "星期一快到的时候"
+   ],
+   "opener": {
+    "examples": [
+     "demain c'est lundi",
+     "déjà dimanche soir",
+     "le week-end passe vite",
+     "je n'aime pas le lundi",
+     "lundi je reprends le travail",
+     "dimanche soir je suis un peu pressé",
+     "je pense déjà à lundi",
+     "ça y est, le week-end est fini",
+     "je reprends le travail demain"
+    ],
+    "react": [
+     [
+      "Quand lundi approche, on se rend compte que le week-end était court.",
+      "When Monday approaches you realise the weekend was short.",
+      "Wenn der Montag naht, merkt man, dass das Wochenende kurz war.",
+      "星期一快到时，才发现周末真短。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un lundi qu’on n’aime pas, ça se prépare avec un petit plaisir.",
+      "A Monday you do not like can be prepared with a little pleasure.",
+      "Auf einen Montag, den man nicht mag, bereitet man sich mit einer kleinen Freude vor.",
+      "不喜欢的星期一，可以用一点小乐趣来缓冲。"
+     ]
+    ],
+    "keys": [
+     [
+      "lundi",
+      "dimanche soir",
+      "week-end est fini",
+      "week-end passe",
+      "reprends",
+      "reprendre"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu te sens comment, quand le lundi approche ?",
+       "How do you feel when Monday approaches?",
+       "Wie fühlst du dich, wenn der Montag naht?",
+       "星期一快到时你有什么感觉？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans ta tête, ça donne quoi, un dimanche soir ?",
+       "What is it like in your head on a Sunday evening?",
+       "Wie ist es in deinem Kopf an einem Sonntagabend?",
+       "周日晚上，你脑子里是什么感觉？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fine",
+       "examples": [
+        "ça va",
+        "bien",
+        "tranquille",
+        "je suis calme",
+        "je suis serein",
+        "pas de problème",
+        "sans problème",
+        "ça va bien",
+        "je suis content de reprendre",
+        "j'ai hâte de retrouver mes collègues",
+        "normal",
+        "pas mal"
+       ],
+       "react": [
+        [
+         "Quelqu’un qui reprend sans souci, c’est plutôt rare.",
+         "Somebody who resumes without trouble is fairly rare.",
+         "Jemand, der ohne Sorgen wieder anfängt, ist ziemlich selten.",
+         "能轻松迎接新一周的人，其实不多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "pas très bien",
+        "je n'aime pas",
+        "un peu stressé",
+        "un peu stressée",
+        "pas top",
+        "je suis fatigué",
+        "je suis fatiguée",
+        "je déteste ça",
+        "pas envie",
+        "j'ai pas envie"
+       ],
+       "react": [
+        [
+         "Un petit coup de mou du dimanche soir, c’est très répandu.",
+         "A little Sunday evening slump is very common.",
+         "Ein kleines Sonntagabend-Tief ist weit verbreitet.",
+         "周日晚上有点提不起劲，其实很常见。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "ça dépend",
+        "un peu des deux",
+        "parfois bien parfois mal",
+        "mélangé",
+        "ça dépend des semaines",
+        "partagé",
+        "un peu stressé mais content",
+        "un peu stressée mais contente",
+        "comme d'habitude",
+        "j'hésite"
+       ],
+       "react": [
+        [
+         "Les deux à la fois, c’est souvent ça, un lundi.",
+         "Both at once, that is often what a Monday is.",
+         "Beides zugleich, so ist ein Montag oft.",
+         "两种心情同时存在，往往就是星期一。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, ça va, parce que je retrouve Inès et le thé du matin.",
+       "Me, I am fine, because I meet Inès again and the morning tea.",
+       "Mir geht es gut, weil ich Inès und den Morgentee wiedersehe.",
+       "我还好，因为能再见到伊内丝，再喝到早上的茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le lundi n’a pas toujours la même couleur.",
+       "Monday does not always have the same colour.",
+       "Der Montag hat nicht immer dieselbe Farbe.",
+       "星期一的颜色并不总是一样。"
+      ],
+      [
+       "Je comprends, les dimanches soir ont leur humeur.",
+       "I understand, Sunday evenings have their mood.",
+       "Ich verstehe, Sonntagabende haben ihre Stimmung.",
+       "明白，周日晚上有自己的情绪。"
+      ],
+      [
+       "On se prépare chacun à sa manière.",
+       "Everyone prepares in their own way.",
+       "Jeder bereitet sich auf seine Weise vor.",
+       "每个人用自己的方式做准备。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as une petite habitude pour bien commencer la semaine ?",
+       "Do you have a little habit for starting the week well?",
+       "Hast du eine kleine Gewohnheit, um gut in die Woche zu starten?",
+       "你有没有一个让一周好好开始的小习惯？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as un petit rituel du dimanche soir ?",
+       "Do you have a little Sunday evening ritual?",
+       "Hast du ein kleines Sonntagabend-Ritual?",
+       "你有周日晚上的小仪式吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un petit rituel",
+        "je prépare mes vêtements",
+        "je prépare mon sac",
+        "je prépare mon repas",
+        "je range",
+        "je fais une liste",
+        "je prépare ma semaine",
+        "un thé",
+        "je prends un bain",
+        "je regarde un film",
+        "j'écris ma liste"
+       ],
+       "react": [
+        [
+         "Un petit rituel, et le lundi paraît moins grand.",
+         "A little ritual, and Monday looks smaller.",
+         "Ein kleines Ritual, und der Montag wirkt kleiner.",
+         "有个小仪式，星期一就显得没那么大了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "rien de spécial",
+        "aucun",
+        "je n'ai pas d'habitude",
+        "pas d'habitude",
+        "non, je ne prépare rien",
+        "non, rien",
+        "je me couche tôt",
+        "je laisse faire"
+       ],
+       "react": [
+        [
+         "Laisser venir le lundi, c’est aussi une méthode.",
+         "Letting Monday come is also a method.",
+         "Den Montag kommen zu lassen ist auch eine Methode.",
+         "顺其自然地迎接星期一，也是种办法。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, je prépare mes vêtements le dimanche soir.",
+       "Yes, I lay out my clothes on Sunday evening.",
+       "Ja, ich lege meine Kleidung am Sonntagabend zurecht.",
+       "有，周日晚上我会把衣服准备好。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une habitude du soir aide à passer la porte du lundi.",
+       "An evening habit helps you through Monday’s door.",
+       "Eine Abendgewohnheit hilft, durch die Montagstür zu gehen.",
+       "晚上的一个习惯，能帮你迈进星期一的门。"
+      ],
+      [
+       "Je note, c’est une façon de se préparer.",
+       "I note that, it is a way of preparing oneself.",
+       "Das merke ich mir, es ist eine Art, sich vorzubereiten.",
+       "我记下了，这是一种做准备的办法。"
+      ],
+      [
+       "Ça rejoint ce que beaucoup de gens font.",
+       "That matches what many people do.",
+       "Das deckt sich mit dem, was viele Leute tun.",
+       "这和很多人的做法一样。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-end-dernier",
+   "level": "B1",
+   "title": [
+    "Le week-end dernier",
+    "Last weekend",
+    "Letztes Wochenende",
+    "上个周末"
+   ],
+   "opener": {
+    "examples": [
+     "samedi dernier j'ai fait un tour avec des amis",
+     "hier j'ai fait une promenade",
+     "c'était un très bon week-end",
+     "samedi dernier j'ai visité une ville",
+     "hier j'ai fait un gâteau pour ma famille",
+     "samedi dernier j'ai fait du vélo",
+     "hier j'ai fait du rangement",
+     "c'était un week-end chez mes parents",
+     "hier j'ai fait un barbecue"
+    ],
+    "react": [
+     [
+      "Un week-end qui laisse un souvenir, c’est un week-end réussi.",
+      "A weekend that leaves a memory is a successful weekend.",
+      "Ein Wochenende, das eine Erinnerung hinterlässt, ist ein gelungenes Wochenende.",
+      "一个留下回忆的周末，就是成功的周末。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Un week-end sans grand projet, ça arrive aussi.",
+      "A weekend without a big plan happens too.",
+      "Ein Wochenende ohne großen Plan gibt es auch.",
+      "没什么大计划的周末，也是有的。"
+     ]
+    ],
+    "keys": [
+     [
+      "dernier",
+      "hier",
+      "samedi",
+      "dimanche",
+      "week-end",
+      "weekend"
+     ]
+    ]
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’était comment ?",
+       "How was it?",
+       "Wie war es?",
+       "怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "Et alors, ça s’est passé comment ?",
+       "So, how did it go?",
+       "Und, wie war es?",
+       "那么，过得怎么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "great",
+       "examples": [
+        "super",
+        "très bien",
+        "génial",
+        "magnifique",
+        "c'était très bien",
+        "c'était super",
+        "c'était génial",
+        "c'était beau",
+        "c'était superbe",
+        "excellent",
+        "c'était formidable",
+        "passionnant"
+       ],
+       "react": [
+        [
+         "Un week-end qui se raconte bien, c’est bon signe.",
+         "A weekend that tells well is a good sign.",
+         "Ein Wochenende, das sich gut erzählen lässt, ist ein gutes Zeichen.",
+         "能讲得出精彩的周末，是个好兆头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "tranquille",
+        "calme",
+        "reposant",
+        "paisible",
+        "simple",
+        "c'était calme",
+        "c'était tranquille",
+        "relax",
+        "on s'est reposés",
+        "je me suis reposé",
+        "je me suis reposée",
+        "pas mal",
+        "c'était reposant"
+       ],
+       "react": [
+        [
+         "Un week-end tranquille, c’est ce qu’il faut parfois.",
+         "A quiet weekend is sometimes just what you need.",
+         "Ein ruhiges Wochenende ist manchmal genau das Richtige.",
+         "安静的周末，有时正是需要的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tiring",
+       "examples": [
+        "fatigant",
+        "chargé",
+        "un peu long",
+        "un peu fatigant",
+        "pas terrible",
+        "bof",
+        "décevant",
+        "un peu décevant",
+        "compliqué",
+        "il a plu",
+        "il y avait trop de monde",
+        "il pleuvait"
+       ],
+       "react": [
+        [
+         "Même un week-end moyen laisse un bon détail.",
+         "Even an average weekend leaves a good detail.",
+         "Auch ein mittelmäßiges Wochenende hinterlässt ein gutes Detail.",
+         "即便是平平的周末，也会留下一个好细节。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, j’ai suivi le carnet de ma grand-mère jusqu’à une vieille passerelle : c’était beau.",
+       "I followed my grandmother’s notebook to an old footbridge: it was beautiful.",
+       "Ich bin dem Notizbuch meiner Oma bis zu einer alten Fußgängerbrücke gefolgt: Es war schön.",
+       "我顺着奶奶的笔记本，找到一座旧人行桥：真美。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un week-end se raconte souvent mieux plus tard.",
+       "A weekend is often better told later.",
+       "Ein Wochenende erzählt sich oft besser später.",
+       "周末的事，往往过后讲起来更有味道。"
+      ],
+      [
+       "Je vois, il y a de quoi faire un petit récit.",
+       "I see, there is enough for a little story.",
+       "Ich verstehe, daraus lässt sich eine kleine Geschichte machen.",
+       "明白，这够讲成一个小故事了。"
+      ],
+      [
+       "Les petits détails font les bons souvenirs.",
+       "Little details make good memories.",
+       "Kleine Details machen gute Erinnerungen.",
+       "小细节造就好回忆。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu referais la même chose le week-end prochain ?",
+       "Would you do the same next weekend?",
+       "Würdest du nächstes Wochenende dasselbe tun?",
+       "下个周末你还会做同样的事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu recommencerais ce genre de week-end ?",
+       "Would you do that kind of weekend again?",
+       "Würdest du so ein Wochenende wiederholen?",
+       "你会再来这样的周末吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, volontiers",
+        "bien sûr",
+        "avec plaisir",
+        "oui, certainement",
+        "oui, sans hésiter",
+        "sûrement",
+        "oui, pourquoi pas",
+        "oui, j'adorerais",
+        "oui, encore",
+        "je referais ça"
+       ],
+       "react": [
+        [
+         "Une chose qu’on recommence, c’est qu’elle a plu.",
+         "A thing you repeat is one that pleased.",
+         "Was man wiederholt, hat gefallen.",
+         "会想再来一次，说明真的喜欢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "plutôt non",
+        "pas la même chose",
+        "je ne crois pas",
+        "non, autre chose",
+        "je ferai autre chose",
+        "non, je veux changer",
+        "pas sûr",
+        "pas forcément",
+        "je changerai"
+       ],
+       "react": [
+        [
+         "Changer de programme, c’est un autre plaisir.",
+         "Changing the programme is another pleasure.",
+         "Das Programm zu ändern ist eine andere Freude.",
+         "换个安排，是另一种乐趣。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, j’ai encore trois pages du carnet à suivre.",
+       "Yes, I still have three pages of the notebook to follow.",
+       "Ja, ich habe noch drei Seiten des Notizbuchs zu verfolgen.",
+       "会，我还有三页笔记本的内容没跟完。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque week-end appelle le suivant.",
+       "Every weekend calls for the next.",
+       "Jedes Wochenende ruft das nächste.",
+       "每个周末都在召唤下一个周末。"
+      ],
+      [
+       "Je note, tu as déjà peut-être une idée en tête.",
+       "I note it, you may already have an idea in mind.",
+       "Ich merke es mir, vielleicht hast du schon eine Idee im Kopf.",
+       "我记下了，你心里也许已经有主意了。"
+      ],
+      [
+       "Entre répéter et changer, tout dépend de l’envie.",
+       "Between repeating and changing, it all depends on desire.",
+       "Zwischen Wiederholen und Ändern kommt es auf die Lust an.",
+       "是重来还是换新，全看心情。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -16,3 +16,9 @@ Déjà dans chat.json : Croix-Rousse, petite boutique, vit seule, voisine avec u
 - Margaux travaille dans une petite boutique de la Croix-Rousse, à dix minutes à pied en descendant la colline ; elle y est avec une collègue, Inès (on rit dès le matin) ; la patronne s’appelle Nadine (elle la laisse choisir les vitrines ; on parle en buvant un thé le matin). Projet en cours : une nouvelle vitrine d’hiver, avec Inès, Nadine regarde de loin.
 - Arrivée : elle ouvre le rideau et prépare un thé ; le soir, un peu fatiguée mais contente. Trajet : musique ou regarder les gens. Midi : sur un banc quand il fait beau, trente minutes, sans téléphone.
 - Télétravail occasionnel sur la grande table de cuisine (le café reste chaud). Jour de congé : flâner au marché, lire au soleil, se lever un peu plus tard avec un grand café.
+## weekend
+- Samedi : marché, seule, elle flâne, puis une terrasse avec un livre. Dimanche matin : lit au lit avec un café ; vers cinq heures un peu de pensée pour lundi, elle prépare vite son sac.
+- Promenade : le long de la Saône, côté Vieux Lyon, souvent seule, parfois avec Inès.
+- Amis : retrouvés dans un bar de la Croix-Rousse ; on discute, on joue aux cartes. Corvée détestée : le repassage, en regardant une série, gardé pour la fin.
+- Sorties à la journée : train, un sandwich et des fruits. Samedi soir : couchée vers minuit ; invite parfois Inès pour un film. Dimanche soir : prépare ses vêtements.
+- Week-end dernier : a suivi le carnet de sa grand-mère jusqu’à une vieille passerelle ; il lui reste trois pages du carnet à suivre.
