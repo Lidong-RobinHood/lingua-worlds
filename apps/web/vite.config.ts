@@ -14,7 +14,11 @@ const base = process.env.VITE_BASE ?? './';
 const packsDir = fileURLToPath(new URL('../../packages/packs', import.meta.url));
 
 // ADR-0097: filled by packChunksPlugin while the bundle is generated, read when the service worker is written
+// ADR-0103: chunk names that are cached on first use, not precached (AI, speech models, local models)
+const AI_CHUNKS = 'aiCompose|aiRuntime|speechFacade|speechAdapters|AiSettings|LocalModels|models|models\\.de|models\\.zh|localllm|worker';
+const AI_CHUNKS_GLOB = `**/assets/{${AI_CHUNKS.replace(/\\/g, '').replace(/\|/g, ',')}}-*.{js,css}`;
 const packChunkIgnores: string[] = [
+  AI_CHUNKS_GLOB,
   'content/**',
   'clips/*/index.json',
   // ADR-0095: the language-model worker is loaded only when a downloaded model is used; ADR-0093/0098: the partner's chunks
@@ -26,9 +30,9 @@ const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRev
   // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
   { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
   { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+  { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
-
 export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version), __HOSTED_CONTENT__: JSON.stringify(hostedVersions(packsDir)) }, // ADR-0097
@@ -79,5 +83,11 @@ export default defineConfig({
   // manifest: lets tools/scripts/check-bundle.mjs tell initial, route and pack chunks apart (UI_SPEC §10)
   // ADR-0055: the on-device recogniser runs in a module worker (its own chunk, loaded on first use)
   worker: { format: 'es' },
-  build: { target: 'es2020', sourcemap: false, manifest: true },
+  build: {
+    target: 'es2020',
+    sourcemap: false,
+    manifest: true,
+    // the speech adapters get their own name so that their chunk is told apart from the speaking strings (`speech-*`)
+    rollupOptions: { output: { chunkFileNames: (c) => (c.name === 'speech' && /providers\/src\/speech/.test(c.facadeModuleId ?? '') ? 'assets/speechAdapters-[hash].js' : 'assets/[name]-[hash].js') } },
+  },
 });

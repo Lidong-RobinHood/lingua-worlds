@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { levelIndex, nearLevel } from '@lw/core';
 import type { ReaderText } from '@lw/core';
 import { Pills, Screen, Skeleton } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTReader } from './useTReader';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { CoverageBadge, sourceKey, textHref, useCoverage, useReaderLang, useReaderTexts } from './shared';
@@ -18,7 +18,7 @@ const CONTEXT_PAGE = 30;
 const memory = new Map<string, { filter?: LevelFilter; at?: string }>();
 
 export function ReaderList({ query }: { query: Record<string, string> }) {
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   // ADR-0048 addendum 2: the texts of THE current language (an address with `?lang=` of a study language switches the app)
   const { langs, currentLang } = useProfile();

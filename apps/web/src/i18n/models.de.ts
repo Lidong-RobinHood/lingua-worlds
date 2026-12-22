@@ -9,7 +9,7 @@ export const modelsDe: Record<ModelsKey, string> = {
   'models.free': 'Jetzt frei: {mb} MB',
   'models.freeUnknown': 'Freier Speicher: vom Browser nicht gemeldet',
   'models.langs': 'Getestet in: {langs}',
-  'models.summary.best': 'Die besten Antworten der drei und das größte Modell. Plaudert natürlich; lässt die meisten Fehler stehen.',
+  'models.summary.best': 'Die besten Antworten der drei und das größte Modell. Trotzdem oft seltsam oder falsch, vor allem auf Japanisch; deine Fehler korrigiert es nicht.',
   'models.summary.balanced': 'Ausgewogen. Plaudert gut, manchmal etwas steif; lässt einige Fehler stehen.',
   'models.summary.smallest': 'Das kleinste, nur einfaches Plaudern. Antwortet schwach und übersieht Fehler.',
   'models.state.missing': 'Nicht heruntergeladen',

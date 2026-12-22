@@ -3,7 +3,7 @@
 // "Cloud AI": usable once a key is saved (then on by default); "Get a free AI key (2 min)" opens the guided step.
 import { useCallback, useEffect, useState } from 'react';
 import type { AiSwitches, OnDeviceModelState } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { useTAi } from './useTAi';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { FreeKeyGuide } from './FreeKeyGuide';
@@ -20,7 +20,7 @@ const OD_LINE: Record<OnDeviceModelState, 'ai.od.ready' | 'ai.od.needsDownload' 
 /** `stamp`: any value that changes when keys change elsewhere on the screen (re-reads the state). */
 export function AiHelpers({ onChange, stamp }: { onChange?(): void; stamp?: unknown }) {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const { profile } = useProfile();
   const pid = profile?.id ?? '';
   const [od, setOd] = useState<OnDeviceModelState | null>(null);

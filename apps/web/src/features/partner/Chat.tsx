@@ -4,7 +4,7 @@
 // prepared small talk whenever the model is missing, slow, offline or fails its output checks. Sound first, subtitles behind a
 // switch, meaning and tap-a-word on demand, help in steps only when stuck (nothing is suggested up front), text or speech in.
 // No grade, no score, no review evidence, no mastery; the chat is kept in memory only and is gone when the screen closes.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChatEngine, ChatHelp, ChatModel, ChatReply, ChatReport, PackChat, PartnerTurn, TutorText, askHelp, helpStep, missHelp, shownHelp, startHelp, touchHelp } from '@lw/core/tutor';
 import type { HelpState, HelpStep } from '@lw/core/tutor';
 import type { LLM } from '@lw/core';
@@ -18,7 +18,8 @@ import { OnDeviceGet } from '../ai/OnDeviceGet';
 import { learnerContext, promptNames, supportLangFor } from '../ai/context';
 import { TapText } from '../session/TapText';
 import { SpeakBox } from '../speech/lazy';
-import { PartnerAvatar, lookFor } from './PartnerAvatar';
+import type { GuidePortrait as PortraitParts } from '@lw/core';
+import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { useTPartner, type TPartner } from './useTPartner';
 import './partner.css';
 
@@ -30,6 +31,8 @@ interface Entry {
   line: TutorText;
   helped?: boolean;
   ai?: boolean;
+  /** a danger line: its meaning in the app language is always shown */
+  danger?: boolean;
 }
 interface HelpView {
   step: HelpStep;
@@ -83,7 +86,18 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
   const sl = supportLangFor(pack, uiLang);
   const fb = pack.manifest.supportLanguages[0] ?? sl;
   const persona = data.persona;
-  const look = useMemo(() => lookFor(persona.id), [persona.id]);
+  // the guide's own portrait from the journey cards (the same drawing everywhere), for every guide
+  const [portrait, setPortrait] = useState<PortraitParts | undefined>();
+  useEffect(() => {
+    let live = true;
+    void pack.journey?.load().then(
+      (j) => live && setPortrait(j.guide.portrait),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [pack]);
   const role = persona.role[sl] ?? persona.role[fb] ?? '';
 
   const [engine, setEngine] = useState<Engine | undefined>();
@@ -242,7 +256,7 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
     const turn = r.turn;
     setDraft('');
     const helped = (help?.step ?? 0) >= 3;
-    setLog((l) => [...l, { speaker: 'learner', line: { text: text.trim(), gloss: {} }, helped }, ...turn.lines.map((line) => ({ speaker: 'partner' as const, line, ai: turn.source === 'model' }))]);
+    setLog((l) => [...l, { speaker: 'learner', line: { text: text.trim(), gloss: {} }, helped }, ...turn.lines.map((line) => ({ speaker: 'partner' as const, line, ai: turn.source === 'model', ...(turn.danger ? { danger: true } : {}) }))]);
     if (turn.ended) {
       setCurrent(turn);
       setHelp(undefined);
@@ -316,7 +330,7 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
   return (
     <Screen title={tp('partner.chat.title')} back={{ label: tp('partner.title'), onClick: () => nav.go('/partner') }}>
       <div className="partner-stage" ref={stage} data-guide={persona.id} onPointerMove={turnHead} onPointerLeave={() => stage.current?.style.setProperty('--turn', '0')}>
-        <PartnerAvatar look={look} speaking={speaking} label={tp('partner.avatar')} />
+        <span className={speaking ? 'chat-portrait speaking' : 'chat-portrait'} data-testid="chat-portrait">{portrait && <GuidePortrait parts={portrait} size={96} />}</span>
         <p className="tl" lang={tl}>
           <strong data-testid="chat-persona">{persona.name}</strong>
         </p>
@@ -364,6 +378,11 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
                   <>
                     <TapText entry={entry} id={`chat.${k}`} text={e.line.text} gloss={e.line.gloss} />
                     {e.ai && <span className="badge small">{tp('partner.chat.ai')}</span>}
+                    {e.danger && (
+                      <p lang={sl} data-testid="chat-danger-gloss">
+                        {gloss(e.line)}
+                      </p>
+                    )}
                   </>
                 ) : (
                   <p className="tl" lang={tl}>
@@ -385,6 +404,12 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
                     {tp('partner.listening')}
                   </p>
                 )}
+                {current.danger &&
+                  lines.map((l, k) => (
+                    <p key={`d${k}`} lang={sl} data-testid="chat-danger-gloss">
+                      {gloss(l)}
+                    </p>
+                  ))}
                 {current.source === 'model' && (
                   <p className="small">
                     <span className="badge" data-testid="chat-ai-label">

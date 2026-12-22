@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PROVIDER_IDS, STT_CHECK_SETTINGS_KEY, consentSheet, sttCheckPassed } from '@lw/core';
 import type { ConsentRecord, ProviderConfig, ProviderConfigRow, ProviderKind, SttCheckSetting } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
-import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -27,7 +27,7 @@ interface VaultState {
 export function AiSettings() {
   const s = useServices();
   const { ai } = s;
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const pid = profile?.id ?? '';
@@ -220,7 +220,7 @@ export function AiSettings() {
 }
 
 function ModelField({ p, value, onSave }: { p: ProviderConfig; value: string; onSave(m: string): void }) {
-  const { t } = useI18n();
+  const t = useTAi();
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
   const required = !p.defaultModel;
@@ -238,7 +238,7 @@ function ModelField({ p, value, onSave }: { p: ProviderConfig; value: string; on
 function KeyField({ p, has, vault, onChange }: { p: ProviderConfig; has: boolean; vault: VaultState; onChange(): void }) {
   const { ai } = useServices();
   const { profile } = useProfile();
-  const { t } = useI18n();
+  const t = useTAi();
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const pid = profile?.id ?? '';

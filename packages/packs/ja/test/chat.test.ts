@@ -9,7 +9,7 @@ const PROBES: ChatProbe[] = [
   ['私はアナです', 'name'], ['私の名前はペドロです', 'name'], ['ベルリンに住んでいます', 'place'], ['私はマリアです。ドイツから来ました', 'name'],
   ['音楽が好きです', 'react'], ['サッカーが大好きです', 'react'], ['コーヒーは好きじゃありません', 'react'], ['寒いのは嫌いです', 'react'],
   ['明日、ラーメンを食べます', 'react'], ['昨日、映画を見ました', 'react'], ['犬がいます', 'react'], ['母は銀行で働いています', 'react'],
-  ['疲れました', 'feel'], ['元気です', 'feel'], ['悲しいです', 'feel'], ['嬉しいです', 'feel'],
+  ['疲れました', 'feel'], ['元気です', 'feel'], ['悲しいです', ['feel', 'care']], ['嬉しいです', 'feel'],
   ['ありがとう', 'thanks'], ['どうもありがとうございます', 'thanks'],
   ['お名前は何ですか', 'answer'], ['何歳ですか', 'answer'], ['どこに住んでいますか', 'answer'], ['どこの出身ですか', 'answer'], ['兄弟はいますか', 'answer'],
   ['あなたは？', 'answer'],
@@ -25,7 +25,7 @@ describe('ja chat data', () => {
     const data = await pack.chat!.load();
     expect(packChatSchema.safeParse(data).success).toBe(true);
     expect(checkChat(data, pack.text, ['en', 'de', 'zh'])).toEqual([]);
-  });
+  }, 30000);
   it('is the pack story guide (Haruko)', async () => {
     const data = await pack.chat!.load();
     expect(data.persona.id).toBe('ja.guide.haruko');

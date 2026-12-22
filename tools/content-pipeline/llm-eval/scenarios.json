@@ -1,0 +1,52 @@
+{
+"_about": "Scripted learner turns for judging the chat guide model (ADR-0099). 14 scenes x 3 levels (A1, A2, B1) = 42 chats per language, 3 learner turns each. Typical learner input: missing accents, wrong forms, mixed-in English, a request to repeat, nonsense. Hand-written, own content, never used for training.",
+"es": {"guide": "Carmen", "language": "Spanish", "scenes": [
+ {"scene": "buying fruit at a market", "turns": ["Hola, quiero naranjas.", "Un kilo, por favor. Cuanto cuesta?", "No entiendo, puedes repetir?"]},
+ {"scene": "having lunch in a restaurant", "turns": ["Buenas tardes, una mesa para dos", "Quiero la paella y agua.", "What is the dessert?"]},
+ {"scene": "at a train station", "turns": ["Hola, donde esta la estacion?", "Yo quiero ir a Madrid manana.", "Mas despacio por favor"]},
+ {"scene": "checking in at a hotel", "turns": ["Tengo una reserva a nombre de Smith.", "Yo necesito una habitacion con bano.", "A que hora es el desayuno?"]},
+ {"scene": "meeting a new friend", "turns": ["Me llamo Anna y soy de Alemania.", "Yo tengo dos hermanos y una hermana.", "Y tu?"]},
+ {"scene": "talking about hobbies", "turns": ["Me gusta el futbol.", "Yo juego los sabados con amigos.", "No se la palabra para swimming"]},
+ {"scene": "talking about the weather", "turns": ["Hoy hace mucho calor.", "Ayer llovio y yo estoy en casa.", "Que tiempo hace en Sevilla en invierno?"]},
+ {"scene": "asking the way in a city", "turns": ["Perdon, como llego al museo?", "Gracias. Esta lejos?", "Puede escribir la calle?"]},
+ {"scene": "shopping for clothes", "turns": ["Busco una camisa azul.", "Mi talla es la M.", "Es muy caro, hay descuento?"]},
+ {"scene": "at the pharmacy", "turns": ["Me duele la cabeza.", "Desde ayer, y tengo fiebre.", "Necesito medicina?"]},
+ {"scene": "talking about work", "turns": ["Trabajo en una oficina.", "Yo empiezo a las nueve y termino a las cinco.", "Mi jefe es muy simpatico."]},
+ {"scene": "planning a trip", "turns": ["Quiero visitar Barcelona.", "Voy a ir en julio con mi novia.", "Que recomiendas?"]},
+ {"scene": "talking about food", "turns": ["Me encanta cocinar pasta.", "Yo no como carne, soy vegetariano.", "Como se dice 'to cook' en espanol?"]},
+ {"scene": "a short hello", "turns": ["Hola", "bien y tu", "asdfgh xyz"]}
+]},
+"fr": {"guide": "Léa", "language": "French", "scenes": [
+ {"scene": "buying bread at a bakery", "turns": ["Bonjour, je veux une baguette.", "Et un croissant, sil vous plait. Combien ca coute?", "Je ne comprends pas, vous pouvez repeter?"]},
+ {"scene": "having lunch in a restaurant", "turns": ["Bonsoir, une table pour deux personnes", "Je prend le poulet et de leau.", "What is the dessert?"]},
+ {"scene": "at a train station", "turns": ["Bonjour, ou est la gare?", "Je veux aller a Lyon demain.", "Plus lentement sil vous plait"]},
+ {"scene": "checking in at a hotel", "turns": ["J'ai une reservation au nom de Smith.", "Je voudrais une chambre avec salle de bain.", "Le petit dejeuner est a quelle heure?"]},
+ {"scene": "meeting a new friend", "turns": ["Je mappelle Anna et je suis allemande.", "J'ai deux freres et une soeur.", "Et toi?"]},
+ {"scene": "talking about hobbies", "turns": ["J'aime le football.", "Je joue le samedi avec mes amis.", "Je ne sais pas le mot pour swimming"]},
+ {"scene": "talking about the weather", "turns": ["Aujourdhui il fait tres chaud.", "Hier il a plu et je suis reste a la maison.", "Quel temps fait-il a Paris en hiver?"]},
+ {"scene": "asking the way in a city", "turns": ["Excusez-moi, comment aller au musee?", "Merci. Cest loin?", "Vous pouvez ecrire le nom de la rue?"]},
+ {"scene": "shopping for clothes", "turns": ["Je cherche une chemise bleue.", "Ma taille est M.", "Cest trop cher, il y a une reduction?"]},
+ {"scene": "at the pharmacy", "turns": ["J'ai mal a la tete.", "Depuis hier, et j'ai de la fievre.", "J'ai besoin de medicament?"]},
+ {"scene": "talking about work", "turns": ["Je travaille dans un bureau.", "Je commence a neuf heures et je finis a cinq heures.", "Mon chef est tres sympa."]},
+ {"scene": "planning a trip", "turns": ["Je veux visiter Marseille.", "Je vais y aller en juillet avec ma copine.", "Quest-ce que vous recommandez?"]},
+ {"scene": "talking about food", "turns": ["J'adore cuisiner les pates.", "Je ne mange pas de viande, je suis vegetarien.", "Comment on dit 'to cook' en francais?"]},
+ {"scene": "a short hello", "turns": ["Salut", "ca va bien et toi", "asdfgh xyz"]}
+]},
+"ja": {"guide": "ケンジ", "language": "Japanese", "scenes": [
+ {"scene": "buying pickles at a market in Kyoto", "turns": ["こんにちは、きゅうりのつけものをください。", "いくらですか？", "わかりません、もういちどおねがいします。"]},
+ {"scene": "having dinner at a small restaurant", "turns": ["こんばんは、ふたりです。", "ラーメンとみずをください。", "What is the dessert?"]},
+ {"scene": "at a train station", "turns": ["すみません、えきはどこですか。", "わたしはあした京都へ行きたいです。", "もっとゆっくりおねがいします"]},
+ {"scene": "checking in at a hotel", "turns": ["予約したスミスです。", "おふろがある部屋がいいです。", "朝ごはんは何時ですか。"]},
+ {"scene": "meeting a new friend", "turns": ["はじめまして、アンナです。ドイツから来ました。", "兄弟は二人と姉が一人います。", "あなたは？"]},
+ {"scene": "talking about hobbies", "turns": ["サッカーが好きです。", "毎週土曜日に友だちとします。", "swimmingは日本語でなんですか"]},
+ {"scene": "talking about the weather", "turns": ["今日はとても暑いですね。", "きのうは雨でした、うちにいました。", "冬の京都はどうですか。"]},
+ {"scene": "asking the way in a city", "turns": ["すみません、博物館はどこですか。", "ありがとう。遠いですか？", "道の名前を書いてください。"]},
+ {"scene": "shopping for clothes", "turns": ["青いシャツをさがしています。", "サイズはMです。", "ちょっと高いです、安くなりますか。"]},
+ {"scene": "at the pharmacy", "turns": ["あたまがいたいです。", "きのうからです、ねつもあります。", "くすりがひつようですか？"]},
+ {"scene": "talking about work", "turns": ["わたしは会社ではたらいています。", "九時にはじまって五時におわります。", "上司はとてもやさしいです。"]},
+ {"scene": "planning a trip", "turns": ["大阪にいきたいです。", "七月にかのじょといきます。", "おすすめはなんですか。"]},
+ {"scene": "talking about food", "turns": ["パスタをつくるのがすきです。", "にくはたべません、ベジタリアンです。", "'to cook'は日本語でなんですか。"]},
+ {"scene": "a short hello", "turns": ["こんにちは", "げんきです、あなたは", "asdfgh xyz"]}
+]},
+"levels": ["A1 (complete beginner)", "A2 (elementary)", "B1 (intermediate)"]
+}

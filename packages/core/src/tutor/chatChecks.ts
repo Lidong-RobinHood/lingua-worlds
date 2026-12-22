@@ -27,6 +27,8 @@ export function checkChat(data: PackChat, pack: TutorPackText, support: readonly
     for (const [m, ls] of Object.entries(t.react)) add(`react.${m}`, ls);
   }
   for (const m of data.meanings) add('meaning', m.react);
+  for (const c of data.care) add(`care.${c.id}`, c.lines);
+  for (const t of data.topics) add('about.sub', (t.about ?? []).map((a) => a.line));
 
   // glosses, slots
   for (const l of lines) {
@@ -53,10 +55,14 @@ export function checkChat(data: PackChat, pack: TutorPackText, support: readonly
   }
 
   // a partner turn must never end without a question (dead end): pools that can end a turn
-  for (const pool of ['open', 'ask', 'recall', 'general.unclear', 'general.echo', 'general.deflect', 'general.dunno', 'general.placeKnown'])
+  for (const pool of ['open', 'ask', 'recall', 'general.unclear', 'general.echo', 'general.deflect', 'general.dunno', 'general.placeKnown', 'general.choice', 'general.wordAsk', 'general.detailPast', 'general.detailPlan', 'general.detailLike', 'about.sub'])
     for (const l of pools[pool] ?? []) if (!QUESTION.test(l.text)) bad.push(`${l.id}: ends a turn but is not a question`);
   for (const l of pools['general.bridge'] ?? []) if (/\{/.test(l.text)) bad.push(`${l.id}: bridge must not use slots`);
 
+  // care: danger first, every kind has cues that give it
+  if (data.care[0]?.id !== 'danger') bad.push('care: danger must be the first entry');
+  for (const l of pools['care.danger'] ?? []) for (const s of support) if (!l.gloss[s]) bad.push(`${l.id}: danger line needs every gloss`);
+  for (const l of pools['general.switch'] ?? []) if (/\{/.test(l.text) || QUESTION.test(l.text)) bad.push(`${l.id}: switch is a plain lead-in`);
   // fact sheet and topics exist
   if (!data.topics.some((t) => t.id === data.firstTopic)) bad.push('firstTopic is not a topic');
   for (const k of ABOUT_KEYS) if (!data.about[k]?.ask.length) bad.push(`about.${k}: no ask phrases`);
@@ -82,6 +88,7 @@ export function checkChat(data: PackChat, pack: TutorPackText, support: readonly
       if (r.meaning !== m.id && !r.topics.length && !r.feel && !r.greet && !r.thanks && !r.bye && !r.asks.length) bad.push(`meaning ${m.id}: example "${ex}" is not understood`);
     }
   }
+  for (const cr of data.care) for (const ph of cr.cues) if (e.read(ph).care !== cr.id && !(cr.id !== 'danger' && e.read(ph).care === 'danger')) bad.push(`care ${cr.id}: cue "${ph}" is not recognised as ${cr.id}`);
   // cue lists give their meaning
   for (const [cue, key] of [['like', 'mood'], ['dislike', 'mood'], ['greet', 'greet'], ['thanks', 'thanks'], ['bye', 'bye'], ['yes', 'yes'], ['no', 'no'], ['dunno', 'dunno']] as const) {
     for (const ph of data.cues[cue]) {

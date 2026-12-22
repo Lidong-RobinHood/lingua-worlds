@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { helpLangs, introOf } from '@lw/core';
 import type { UnitIntro } from '@lw/core';
 import { Icon } from '../../ui/components/Icon';
+import { useTReader } from './useTReader';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
@@ -16,7 +17,8 @@ type Tab = 'word' | 'grammar';
 
 export function WordCard({ word, entry, grammarIds, onMore, onClose }: { word: OpenWord; entry: PackEntry; grammarIds?: readonly string[]; onMore(): void; onClose(): void }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTReader();
   const { profile } = useProfile();
   const pack = entry.pack;
   const tl = pack.manifest.bcp47;

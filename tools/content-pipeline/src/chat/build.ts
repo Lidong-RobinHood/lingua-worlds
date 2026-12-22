@@ -6,6 +6,9 @@
 //   @general <key>: target // en // de // zh
 //   @meaning <id> example: a | b | c     @meaning <id> react: target // en // de // zh      (a general meaning, any topic)
 //   @topic <id> title: target // en // de // zh      @topic <id> words: a | b       @topic <id> <open|ask|mine|recall|try>: …
+//   @care <id> cue: a | b            @care <id> line: target // en // de // zh      (sad or dangerous news: loss, illness, accident, breakup, fear, danger)
+//   @rewrite a => b | c => d         (everyday spellings read as another form before matching)
+//   @topic <id> about: w1 | w2 :: target // en // de // zh      (a follow-up that fits a sub-subject, asked first when the learner used one of the words)
 //   @topic <id> react.<like|dislike|mention|plan|past>: …
 // Lines keep the `audio` of an earlier build when their text is unchanged (assemble.ts attaches clips after `pnpm audio:render`).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -47,10 +50,15 @@ const list = (s: string) => s.split('|').map((x) => x.trim()).filter(Boolean);
 
 // biome-ignore lint: loose builder
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const doc: any = { version: 1, persona: { id: '', name: '', role: {} }, firstTopic: '', cues: { name: [], place: [] }, about: {}, general: {}, topics: [], meanings: [], review: 'unreviewed', provenance: { stage: 'chat@1', generator: 'claude-code', generatedOn: '2026-12-22' } };
+const doc: any = { version: 1, persona: { id: '', name: '', role: {} }, firstTopic: '', cues: { name: [], place: [] }, about: {}, general: {}, topics: [], meanings: [], care: [], rewrites: [], review: 'unreviewed', provenance: { stage: 'chat@1', generator: 'claude-code', generatedOn: '2026-12-22' } };
 const topic = (id: string) => {
   let t = doc.topics.find((x: { id: string }) => x.id === id);
   if (!t) doc.topics.push((t = { id, title: {}, words: [], open: [], ask: [], react: { like: [], dislike: [], mention: [], plan: [], past: [] }, mine: [], recall: [], tries: [] }));
+  return t;
+};
+const care = (id: string) => {
+  let t = doc.care.find((x: { id: string }) => x.id === id);
+  if (!t) doc.care.push((t = { id, cues: [], lines: [] }));
   return t;
 };
 const meaning = (id: string) => {
@@ -72,6 +80,9 @@ readFileSync(src, 'utf8')
       const p = m[1]!.split(' // ').map((s) => s.trim());
       SUPPORT.forEach((s, k) => (doc.persona.role[s] = p[k]));
     } else if ((m = l.match(/^@first\s+(\S+)$/))) doc.firstTopic = m[1];
+    else if ((m = l.match(/^@care\s+(\w+)\s+cue:\s*(.+)$/))) care(m[1]!).cues.push(...list(m[2]!));
+    else if ((m = l.match(/^@care\s+(\w+)\s+line:\s*(.+)$/))) care(m[1]!).lines.push(line(`care.${m[1]}`, 'line', m[2]!, ln));
+    else if ((m = l.match(/^@rewrite\s+(.+)$/))) for (const pair of list(m[1]!)) doc.rewrites.push(pair.split('=>').map((x) => x.trim()));
     else if ((m = l.match(/^@cue\s+(name|place):\s*(.+)$/))) doc.cues[m[1]!].push({ re: m[2]!.trim() });
     else if ((m = l.match(/^@cue\s+(\w+):\s*(.+)$/))) doc.cues[m[1]!] = [...(doc.cues[m[1]!] ?? []), ...list(m[2]!)];
     else if ((m = l.match(/^@about\s+(\w+)\s+ask:\s*(.+)$/))) (doc.about[m[1]!] ??= { ask: [] }).ask.push(...list(m[2]!));
@@ -81,6 +92,7 @@ readFileSync(src, 'utf8')
     else if ((m = l.match(/^@meaning\s+([\w-]+)\s+react:\s*(.+)$/))) meaning(m[1]!).react.push(line(`meaning.${m[1]}`, 'react', m[2]!, ln));
     else if ((m = l.match(/^@topic\s+([\w-]+)\s+title:\s*(.+)$/))) topic(m[1]!).title = line(m[1]!, 'title', m[2]!, ln).gloss;
     else if ((m = l.match(/^@topic\s+([\w-]+)\s+words:\s*(.+)$/))) topic(m[1]!).words.push(...list(m[2]!));
+    else if ((m = l.match(/^@topic\s+([\w-]+)\s+about:\s*(.+?)\s*::\s*(.+)$/))) (topic(m[1]!).about ??= []).push({ words: list(m[2]!), line: line(m[1]!, 'about', m[3]!, ln) });
     else if ((m = l.match(/^@topic\s+([\w-]+)\s+react\.(\w+):\s*(.+)$/))) topic(m[1]!).react[m[2]!].push(line(m[1]!, `react.${m[2]}`, m[3]!, ln));
     else if ((m = l.match(/^@topic\s+([\w-]+)\s+(open|ask|mine|recall|try):\s*(.+)$/))) topic(m[1]!)[m[2] === 'try' ? 'tries' : m[2]!].push(line(m[1]!, m[2]!, m[3]!, ln));
     else throw new Error(`${pack}.chat.txt:${ln}: cannot read "${l.slice(0, 50)}"`);

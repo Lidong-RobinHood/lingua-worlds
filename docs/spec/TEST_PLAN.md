@@ -117,6 +117,9 @@ For random event sequences:
 - PackStore: install shard from a local fixture server; checksum mismatch rejected.
 - Pack data (from M1): `check:packs ja|fr|es --tier seed` — seed-slice lexemes come only from the curriculum `seedList` (never selected by `frequencyBand`); every seed lexeme is `active`; the floor starter set has the sizes of LANGUAGE_PACK_SPEC §9.1 (ja/fr ≈ 20 scenes / 30 natural-speed / 30 culture, es-fixture 5 / 8 / 8), every natural-speed item meets `NATURAL_MOMENT_MIN` and has `coverageAt`, and the owner's hand-check file `content/floor/CHECKED.md` exists.
 
+### 6a. Judging a self-writing chat model (ADR-0099, manual, not in CI)
+`tools/content-pipeline/llm-eval/`: 42 scripted three-turn chats per language (`scenarios.json`), `chat-eval.mjs` writes every raw reply, `analyze.py` counts rule failures; a native reader must read the replies. Bar: at most about 1 wrong reply in 20 before a model may be switched on by default. Result 22 Dec 2026: Qwen3.5 0.8B (pruned and untouched) and 2B did not pass; nothing shipped.
+
 ## 7. E2E (Playwright; WebKit iPhone + Chromium Pixel profiles; offline mode via service worker)
 
 | # | Scenario | Assertions |

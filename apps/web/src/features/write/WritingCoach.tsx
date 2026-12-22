@@ -10,6 +10,7 @@ import type { MessageKey } from '../../i18n';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
+import { useTAi } from '../ai/useTAi';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
@@ -20,7 +21,7 @@ type Phase = 'write' | 'feedback' | 'self' | 'done';
 
 export function WritingCoach({ taskId, lang }: { taskId: string; lang: string }) {
   const s = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const task = entry?.pack.ai?.writingTasks.find((w) => w.id === taskId);
@@ -36,7 +37,8 @@ export function WritingCoach({ taskId, lang }: { taskId: string; lang: string })
 
 function Coach({ pack, task }: { pack: LanguagePack; task: WritingTaskDef }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTAi();
   const nav = useNav();
   const { profile, langs } = useProfile();
   const gate = useAiGate();
@@ -264,7 +266,7 @@ const SCALE: RegisterFit['target'][] = ['formal', 'neutral', 'casual', 'slang'];
 
 /** UI_SPEC §5 RegisterSlider: "formal ⟵ you ⟶ casual". */
 function RegisterLine({ fit }: { fit: RegisterFit }) {
-  const { t } = useI18n();
+  const t = useTAi();
   const label = (r: string) => t(`register.${r}` as MessageKey);
   return (
     <div className="stack small" data-testid="register">
