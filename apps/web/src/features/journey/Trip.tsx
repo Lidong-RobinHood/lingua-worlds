@@ -182,17 +182,24 @@ export default function Trip() {
   const upcoming = (x: TripStop<unknown, UpcomingStop>, list?: readonly ChapterProgress[]) =>
     x.state === 'unwritten' && (
       <li key={x.place.id} className="jt-stop" data-state="unwritten" data-testid="trip-upcoming" data-place={x.place.id}>
-        <span className="jt-name">
-          {bigName(x.place.city)}
-          {x.place.station && (
-            <span className="j-tl j-quiet" lang={tl}>
-              {x.place.station.text}
+        <details className="jt-more">
+          <summary>
+            <span className="jt-name">
+              <b lang={tl}>{x.place.city.text}</b>
             </span>
-          )}
-          {x.place.line && <span className="j-quiet">{g(x.place.line)}</span>}
-          {chapterTag(chapterOf(x.place.id, list))}
-        </span>
-        <span className="j-label">{tj('journey.trip.unwritten')}</span>
+            <span className="j-label">{tj('journey.trip.unwritten')}</span>
+          </summary>
+          <div className="jt-body">
+            {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
+            {x.place.station && (
+              <span className="j-tl j-quiet" lang={tl}>
+                {x.place.station.text}
+              </span>
+            )}
+            {x.place.line && <span className="j-quiet">{g(x.place.line)}</span>}
+            {chapterTag(chapterOf(x.place.id, list))}
+          </div>
+        </details>
       </li>
     );
 
@@ -204,14 +211,22 @@ export default function Trip() {
     ) : x.state === 'opens' ? (
       // ADR-0094: shown with the words and patterns still to meet — calm, not a button, nothing counted
       <li key={x.place.id} className="jt-stop" data-state="opens" data-testid="trip-opens" data-place={x.place.id}>
-        <span className="jt-name">
-          {bigName(x.place.city)}
-          <span className="j-tl j-quiet" lang={tl}>
-            {x.place.name.text}
-          </span>
-          {chapterTag(chapterOf(x.place.id, list))}
-        </span>
-        <span className="j-label">{stateLabel(x)}</span>
+        <details className="jt-more">
+          <summary>
+            <span className="jt-name">
+              <b lang={tl}>{x.place.city.text}</b>
+            </span>
+            <span className="j-label">{tj('journey.stage.in', { n: x.left ?? 1 })}</span>
+          </summary>
+          <div className="jt-body">
+            {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
+            <span className="j-tl j-quiet" lang={tl}>
+              {x.place.name.text}
+            </span>
+            <span className="j-quiet">{stateLabel(x)}</span>
+            {chapterTag(chapterOf(x.place.id, list))}
+          </div>
+        </details>
       </li>
     ) : (
       <li key={x.place.id} className="jt-stop" data-state={x.state}>

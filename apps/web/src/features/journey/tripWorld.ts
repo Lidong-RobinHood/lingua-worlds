@@ -5,25 +5,64 @@ import type { PackScene } from '@lw/core';
 import { Mesh, type RGB, type V3 } from '../../ui/stage/mesh';
 import type { Pal } from '../../ui/stage/palette';
 import type { StageWorld } from '../../ui/stage/Stage';
-import { LAND, addIsland } from '../../ui/stage/scene3d';
+import { LAND, SURF, WATER, addIsland } from '../../ui/stage/scene3d';
 
 export const A: readonly [number, number] = [0, 0];
-export const B: readonly [number, number] = [14, -7.5];
-const DECK = LAND + 0.1;
-/** the bridge: from the near corner of the first island to the near corner of the next one */
-const P0: V3 = [3.2, DECK, 3.1];
-const P1: V3 = [11, DECK, 4.6];
-const P2: V3 = [10.9, DECK, -3.5];
+export const B: readonly [number, number] = [13.4, -6.6];
+const DECK = LAND + SURF + 0.1;
 
-export const at = (t: number): V3 => {
+/** The line the train runs: from in front of the first place's station, out to its shore, over the water, in to the next place's station. */
+export interface Route {
+  at(t: number): V3;
+  angle(t: number): number;
+  /** where the water begins and ends (route fractions), for the piers */
+  wet: [number, number];
+}
+
+const cubic = (p: readonly V3[], t: number): V3 => {
   const u = 1 - t;
-  return [u * u * P0[0] + 2 * t * u * P1[0] + t * t * P2[0], DECK, u * u * P0[2] + 2 * t * u * P1[2] + t * t * P2[2]];
+  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return [0, 1, 2].map((k) => w[0]! * p[0]![k]! + w[1]! * p[1]![k]! + w[2]! * p[2]![k]!  + w[3]! * p[3]![k]!) as unknown as V3;
 };
-/** The train's turn on the bridge (the shader's rotation about the up axis; the train is built along +x). */
-export const angle = (t: number): number => {
-  const [a, b] = t > 0.98 ? [at(0.97), at(1)] : [at(t), at(Math.min(1, t + 0.02))];
-  return Math.atan2(-(b[2] - a[2]), b[0] - a[0]);
-};
+
+/** In front of the place's station (or, with none, a little off its middle) on the way to `dir` (+1 east shore, -1 west shore). */
+function stationAnchor(scene: PackScene, c: readonly [number, number], dir: 1 | -1): { stop: V3; shore: V3 } {
+  const cols = scene.ground[0]?.length ?? 8;
+  const rows = scene.ground.length;
+  const st = scene.parts.find((p) => p.kind === 'station');
+  const [ox, oz] = [c[0] - cols / 2, c[1] - rows / 2];
+  const [sx, sz] = st && st.kind === 'station' ? [ox + st.x + st.w / 2, oz + st.y + st.d + 0.5] : [c[0] + dir * 0.5, c[1] + 1.2];
+  const half = Math.max(cols, rows) / 2;
+  const rs = half * 1.12;
+  // the shore at that row: where the rounded outline (exponent 4) is crossed
+  const dz = (sz - c[1]) / rs;
+  const dx = rs * Math.max(0.2, 1 - dz ** 4) ** 0.25;
+  return { stop: [sx, DECK, sz], shore: [c[0] + dir * dx, DECK, sz] };
+}
+
+export function routeOf(from: PackScene, to: PackScene): Route {
+  const a = stationAnchor(from, A, 1);
+  const b = stationAnchor(to, B, -1);
+  const reach = Math.max(3, (b.shore[0] - a.shore[0]) * 0.45);
+  const ctrl: V3[] = [a.shore, [a.shore[0] + reach, DECK, a.shore[2]], [b.shore[0] - reach, DECK, b.shore[2]], b.shore];
+  const pts: V3[] = [a.stop];
+  for (let i = 0; i <= 120; i++) pts.push(cubic(ctrl, i / 120));
+  pts.push(b.stop);
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![2] - pts[i - 1]![2]));
+  const total = cum[cum.length - 1]!;
+  const where = (t: number): [V3, number] => {
+    const d = Math.min(1, Math.max(0, t)) * total;
+    let i = 1;
+    while (i < cum.length - 1 && cum[i]! < d) i++;
+    const k = (d - cum[i - 1]!) / Math.max(1e-6, cum[i]! - cum[i - 1]!);
+    const [p, q] = [pts[i - 1]!, pts[i]!];
+    return [[p[0] + (q[0] - p[0]) * k, DECK, p[2] + (q[2] - p[2]) * k], Math.atan2(-(q[2] - p[2]), q[0] - p[0])];
+  };
+  const wetFrom = cum[1]! / total;
+  const wetTo = cum[cum.length - 2]! / total;
+  return { at: (t) => where(t)[0], angle: (t) => where(Math.min(1, Math.max(0, t)))[1], wet: [wetFrom, wetTo] };
+}
 
 /** A box lying along `dir` (a ribbon piece of the bridge): centre, direction, length, width, height, base y. */
 function slab(m: Mesh, c: V3, dir: readonly [number, number], len: number, wid: number, h: number, y: number, col: RGB, rim: number): void {
@@ -34,23 +73,25 @@ function slab(m: Mesh, c: V3, dir: readonly [number, number], len: number, wid: 
   m.solid(v, [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 6, 7]], col, rim);
 }
 
-function bridge(m: Mesh, pal: Pal, total: number, learned: number): void {
-  const N = 44;
+function bridge(m: Mesh, pal: Pal, route: Route, total: number, learned: number): void {
+  const N = 90;
   for (let i = 0; i < N; i++) {
-    const [p, q] = [at(i / N), at((i + 1) / N)];
+    const [p, q] = [route.at(i / N), route.at((i + 1) / N)];
     const len = Math.hypot(q[0] - p[0], q[2] - p[2]);
+    if (len < 1e-5) continue;
     const dir: [number, number] = [(q[0] - p[0]) / len, (q[2] - p[2]) / len];
     const mid: V3 = [(p[0] + q[0]) / 2, 0, (p[2] + q[2]) / 2];
-    slab(m, mid, dir, len + 0.02, 0.9, 0.14, DECK - 0.16, pal.stone, 0);
+    const wet = i / N > route.wet[0] && i / N < route.wet[1];
+    if (wet) slab(m, mid, dir, len + 0.02, 0.9, 0.14, DECK - 0.16, pal.stone, 0);
     for (const o of [-0.22, 0.22]) slab(m, [mid[0] - dir[1] * o, 0, mid[2] + dir[0] * o], dir, len + 0.02, 0.07, 0.05, DECK - 0.02, pal.track, 0);
-    if (i % 5 === 2) m.box(mid[0], -0.5, mid[2], 0.36, DECK - 0.1 + 0.5, 0.36, pal.stone, 0.04);
+    if (wet && i % 6 === 3) m.box(mid[0], WATER, mid[2], 0.36, DECK - 0.1 - WATER, 0.36, pal.stone, 0.04);
   }
   // one sleeper for each word or pattern the leg asks for; the ones met are the accent colour
   for (let i = 0; i < total; i++) {
     const t = (i + 0.5) / total;
-    const [p, q] = [at(Math.max(0, t - 0.01)), at(Math.min(1, t + 0.01))];
+    const [p, q] = [route.at(Math.max(0, t - 0.01)), route.at(Math.min(1, t + 0.01))];
     const len = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
-    slab(m, at(t), [(q[0] - p[0]) / len, (q[2] - p[2]) / len], 0.17, 0.72, 0.06, DECK - 0.03, i < learned ? pal.accent : pal.wood, 0.015);
+    slab(m, route.at(t), [(q[0] - p[0]) / len, (q[2] - p[2]) / len], 0.17, 0.72, 0.06, DECK - 0.03, i < learned ? pal.accent : pal.wood, 0.015);
   }
 }
 
@@ -63,13 +104,16 @@ export function trainMesh(pal: Pal): Mesh {
     m.box(x, 0.02, 0, 0.76, 0.34, 0.44, pal.trainBody, 0.03);
     m.box(x, 0.12, 0, 0.78, 0.07, 0.46, pal.trainStripe, 0);
     m.box(x, 0.36, 0, 0.7, 0.05, 0.4, pal.trainStripe, 0.02);
-    for (const z of [0.226, -0.226]) m.poly([[x - 0.3, 0.2, z], [x + 0.3, 0.2, z], [x + 0.3, 0.3, z], [x - 0.3, 0.3, z]], pal.glass, [0, 0, z]);
+    for (const z of [0.226, -0.226]) m.poly([[x - 0.3, 0.2, z], [x + 0.3, 0.2, z], [x + 0.3, 0.3, z], [x - 0.3, 0.3, z]], pal.night ? pal.glow : pal.glass, [0, 0, z]);
   });
   m.box(0.5, 0.02, 0, 0.22, 0.28, 0.38, pal.trainBody, 0.03);
   return m;
 }
 
 export interface TripWorld extends StageWorld {
+  /** the highest point of each island: the names float above it */
+  tops: { from: number; to?: number };
+  route?: Route;
   centres: { from: V3; to?: V3 };
 }
 
@@ -78,21 +122,25 @@ export function tripWorld(pal: Pal, from: PackScene, to: PackScene | undefined, 
   const m = new Mesh();
   m.night = pal.night;
   const sea = (y: number): V3[] => [[-70, y, 70], [70, y, 70], [70, y, -70], [-70, y, -70]];
-  m.poly(sea(-0.5), pal.sea);
-  addIsland(m, from, pal, A[0], A[1]);
-  if (to) {
-    addIsland(m, to, pal, B[0], B[1]);
-    bridge(m, pal, total, learned);
+  m.poly(sea(WATER), pal.sea);
+  const iA = addIsland(m, from, pal, A[0], A[1]);
+  let topB = 0;
+  const route = to ? routeOf(from, to) : undefined;
+  if (to && route) {
+    topB = addIsland(m, to, pal, B[0], B[1]).top;
+    bridge(m, pal, route, total, learned);
   }
   const train = trainMesh(pal);
-  const sky = pal.night ? pal.skyTop : pal.skyLow;
+  const sky = pal.air;
   return {
-    cam: to ? { yaw: 0.38, pit: 0.6, dist: 31, fov: 0.62, cen: [7, 0.6, -3.9] } : { yaw: 0.38, pit: 0.6, dist: 21, fov: 0.62, cen: [0, 0.6, 0] },
+    cam: to ? { yaw: 0.38, pit: 0.6, dist: 33, fov: 0.62, cen: [6.7, 0.2, -3.3] } : { yaw: 0.38, pit: 0.6, dist: 22, fov: 0.62, cen: [0, 0.2, 0] },
     sky,
-    parts: { land: { mesh: m.pack() }, ...(to ? { train: { mesh: train.pack(), offset: at(t), yaw: angle(t) } } : {}) },
+    parts: { land: { mesh: m.pack() }, ...(to && route ? { train: { mesh: train.pack(), offset: route.at(t), yaw: route.angle(t) } } : {}) },
+    ...(route ? { route } : {}),
     ground: LAND,
-    fit: to ? 1.35 : 1.1,
+    fit: 1,
     inkColour: pal.ink,
+    tops: { from: iA.top, ...(to ? { to: topB } : {}) },
     centres: { from: [A[0], 0.6, A[1]], ...(to ? { to: [B[0], 0.6, B[1]] as V3 } : {}) },
   };
 }

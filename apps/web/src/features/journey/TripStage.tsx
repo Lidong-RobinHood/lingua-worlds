@@ -13,7 +13,7 @@ import { useStageEnv } from '../../ui/stage/useStageEnv';
 import { SceneArt } from '../../ui/components/journey/Scene';
 import type { TJ } from './context';
 import { changeSince, seenOf, trainT, type Change, type Leg, type Seen } from './tripLeg';
-import { angle, at, tripWorld } from './tripWorld';
+import { tripWorld, type Route } from './tripWorld';
 
 const ease = (k: number) => k * k * (3 - 2 * k);
 const seenKey = (lang: string) => `trip:seen:${lang}`;
@@ -35,8 +35,11 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
   const [banner, setBanner] = useState<string | undefined>();
   const stop = useRef<(() => void) | undefined>(undefined);
   const key = `${leg.from.id}|${leg.to?.id ?? ''}|${leg.learned}`;
+  const route = useRef<Route | undefined>(undefined);
   const place = useCallback((t: number) => {
-    handle.current?.place('train', at(t), angle(t));
+    const r = route.current;
+    if (!r) return;
+    handle.current?.place('train', r.at(t), r.angle(t));
     handle.current?.draw();
   }, []);
 
@@ -99,6 +102,7 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
 
   const pal = useMemo(() => paletteOf(data.scenePalettes[env.night ? 'night' : 'day'], env.night), [data, env.night]);
   const world = useMemo(() => (view ? tripWorld(pal, view.from.scene, view.to?.scene, view.total, view.learned, view.t) : undefined), [view, pal]);
+  route.current = world?.route;
   const [centres, setCentres] = useState<{ id: string; at: readonly [number, number, number] }[]>([]);
   useEffect(() => {
     if (!world || !view) return;
@@ -121,10 +125,10 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
       );
     };
     return [
-      { id: 'from', at: [0, 4.3, 0], node: name(view.from), onClick: () => onVisit(view.from.id) },
-      ...(view.to ? [{ id: 'to', at: [14, 3.6, -7.5] as const, tone: 'next' as const, node: <>{name(view.to)}<small>{tj('journey.stage.in', { n: Math.max(1, view.total - view.learned) })}</small></>, onClick: () => onVisit(view.to!.id) }] : []),
+      { id: 'from', at: [0, (world?.tops.from ?? 6) + 0.7, 0], node: name(view.from), onClick: () => onVisit(view.from.id) },
+      ...(view.to ? [{ id: 'to', at: [13.4, (world?.tops.to ?? 6) + 0.7, -6.6] as const, tone: 'next' as const, node: <>{name(view.to)}<small>{tj('journey.stage.in', { n: Math.max(1, view.total - view.learned) })}</small></>, onClick: () => onVisit(view.to!.id) }] : []),
     ];
-  }, [view, g, tl, tj, onVisit]);
+  }, [view, world, g, tl, tj, onVisit]);
 
   if (!view) return <div className="stage trip-stage" aria-busy="true" />;
   const alt = view.to ? tj('journey.stage.alt', { from: g(view.from.city), to: g(view.to.city), n: view.learned, total: view.total }) : tj('journey.stage.alt.one', { city: g(view.from.city) });
