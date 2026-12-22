@@ -3,6 +3,7 @@
 // in every language: `{name}` (a name), `{place}` (a place name) and `{word}` (the learner's own word, quoted). The engine
 // never writes target-language text of its own.
 import type { TutorText } from './types';
+import type { DangerParts } from './chatDanger';
 
 export interface ChatLine extends TutorText {
   /** `<lang>.chat.<scope>.<field>.<n>`: used for "never repeat a line" and in reports */
@@ -106,6 +107,8 @@ export interface PackChat {
   meanings: ChatMeaning[];
   /** sad or dangerous news, recognised before any topic reaction (death, illness, accident, break-up, fear, danger); `danger` first */
   care: ChatCare[];
+  /** safety: danger recognised from word parts and rules, not only from whole phrases (`chatDanger.ts`) */
+  danger?: DangerParts;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */
   rewrites: [string, string][];
   review: 'unreviewed' | 'approved';
@@ -135,7 +138,7 @@ export interface ChatReading {
   meaning?: string;
 }
 
-export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo' | 'care' | 'danger';
+export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo' | 'care' | 'danger' | 'thread';
 
 /** One partner turn: one or two complete lines. */
 export interface PartnerTurn {
@@ -150,6 +153,8 @@ export interface PartnerTurn {
   /** the partner did not understand the learner (honest line) */
   unclear?: boolean;
   source: 'prepared' | 'model';
+  /** the thread (and step) this turn belongs to, while one is running (ADR-0102) */
+  thread?: { id: string; step: string };
   /** a model chat only: why the built-in small talk answered this turn instead of the model */
   fallback?: ModelFallback;
 }

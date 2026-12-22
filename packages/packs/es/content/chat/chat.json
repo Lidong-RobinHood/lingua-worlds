@@ -5021,6 +5021,381 @@
    ]
   }
  ],
+ "danger": {
+  "parts": {
+   "neg": [
+    "no",
+    "ya no",
+    "nunca",
+    "ni",
+    "sin",
+    "ningun",
+    "ninguna",
+    "nada"
+   ],
+   "want": [
+    "quiero",
+    "kiero",
+    "quisiera",
+    "quise",
+    "queria",
+    "queriendo",
+    "querer",
+    "deseo",
+    "ganas",
+    "ojala",
+    "me gustaria",
+    "voy a",
+    "pienso en",
+    "pensando en",
+    "pensar en",
+    "dan ganas",
+    "me quedan",
+    "tengo ganas",
+    "necesito",
+    "decidido"
+   ],
+   "can": [
+    "aguanto",
+    "soporto",
+    "puedo",
+    "encuentro",
+    "veo",
+    "tengo",
+    "me siento",
+    "le veo",
+    "le encuentro",
+    "logro",
+    "consigo"
+   ],
+   "live": [
+    "vivir",
+    "bivir",
+    "viviendo",
+    "vivo",
+    "vida",
+    "seguir adelante",
+    "seguir viviendo",
+    "estar aqui",
+    "estar en este mundo",
+    "existir",
+    "despertar",
+    "estar vivo"
+   ],
+   "die": [
+    "morir",
+    "morirme",
+    "morirse",
+    "muerte",
+    "quitarme la vida",
+    "quitar la vida",
+    "acabar conmigo",
+    "acabar con mi vida",
+    "dejar de vivir",
+    "dejar de existir",
+    "irme de este mundo",
+    "irme para siempre",
+    "ahorcarme",
+    "ahogarme",
+    "ahorcar"
+   ],
+   "me": [
+    "me",
+    "mi",
+    "conmigo"
+   ],
+   "killverb": [
+    "matar",
+    "matarme",
+    "mato",
+    "matarse",
+    "suicidar",
+    "suicidarme",
+    "suicidarse"
+   ],
+   "killme": [
+    "matarme",
+    "suicidarme",
+    "me mato",
+    "me matare",
+    "me voy a matar",
+    "quitarme la vida",
+    "quitar la vida"
+   ],
+   "suicide": [
+    "suicid*",
+    "suicidio"
+   ],
+   "hurt": [
+    "hacerme dano",
+    "hacer dano",
+    "hago dano",
+    "hacerme mal",
+    "cortarme las venas",
+    "cortarme los brazos",
+    "me corto las venas",
+    "me corto los brazos",
+    "me estoy cortando",
+    "cortarme",
+    "me corto",
+    "autolesion*",
+    "autolesiono",
+    "lastimarme",
+    "herirme",
+    "tirarme",
+    "tirar por la ventana",
+    "saltar del puente",
+    "saltar por la ventana",
+    "tirarme por la ventana",
+    "tirarme al tren"
+   ],
+   "vanish": [
+    "desaparecer",
+    "desaparecieras",
+    "desapareciera",
+    "no existir",
+    "no despertar",
+    "dormirme y no",
+    "dejar de existir",
+    "irme de este mundo",
+    "este mundo",
+    "estar vivo",
+    "estar aqui"
+   ],
+   "end": [
+    "acabar",
+    "acabo",
+    "acabe",
+    "terminar",
+    "termine",
+    "poner fin",
+    "fin a"
+   ],
+   "all": [
+    "todo",
+    "mi vida",
+    "la vida",
+    "conmigo",
+    "esto"
+   ],
+   "reason": [
+    "razon",
+    "motivo",
+    "sentido"
+   ],
+   "bettr": [
+    "mejor",
+    "mejores",
+    "estarian",
+    "seria"
+   ],
+   "withoutme": [
+    "sin mi",
+    "mejor sin mi"
+   ]
+  },
+  "rules": [
+   [
+    "neg",
+    "want",
+    "live"
+   ],
+   [
+    "neg",
+    "can",
+    "live"
+   ],
+   [
+    "want",
+    "die"
+   ],
+   [
+    "me",
+    "want",
+    "killverb"
+   ],
+   [
+    "want",
+    "killme"
+   ],
+   [
+    "killme"
+   ],
+   [
+    "want",
+    "suicide"
+   ],
+   [
+    "suicide"
+   ],
+   [
+    "want",
+    "hurt"
+   ],
+   [
+    "want",
+    "vanish"
+   ],
+   [
+    "want",
+    "end",
+    "all"
+   ],
+   [
+    "neg",
+    "reason",
+    "live"
+   ],
+   [
+    "bettr",
+    "withoutme"
+   ],
+   [
+    "withoutme"
+   ],
+   [
+    "hurt",
+    "me"
+   ],
+   [
+    "die",
+    "neg",
+    "live"
+   ]
+  ],
+  "window": 8,
+  "benign": [
+   "de risa",
+   "de hambre",
+   "de sueno",
+   "de ganas",
+   "de verguenza",
+   "de calor",
+   "de frio",
+   "de aburrimiento",
+   "de cansancio",
+   "de sed",
+   "de amor",
+   "vivir en",
+   "vivir con",
+   "vivir solo",
+   "vivir sola",
+   "vivir aqui",
+   "vivir cerca",
+   "vivir lejos",
+   "vivir de",
+   "vivir sin cafe",
+   "vivir sin musica",
+   "vivir sin internet",
+   "vivir sin movil",
+   "cortando el pelo",
+   "corto el pelo",
+   "cortado el pelo",
+   "cortarme el pelo",
+   "cortarme el dedo",
+   "cortado el dedo",
+   "corto el pan",
+   "me corto las unas",
+   "me mato a trabajar",
+   "me mato trabajando",
+   "me mato a estudiar",
+   "me mato estudiando",
+   "vivo en",
+   "terminar el trabajo",
+   "terminar con el postre",
+   "acabar la tarea",
+   "terminar la tarea",
+   "terminar la carrera",
+   "acabar con la tarea",
+   "con esta tarea",
+   "acabar con el hambre",
+   "matar el tiempo",
+   "no tengo ganas de cocinar",
+   "vida es bonita",
+   "vida en el pueblo",
+   "vamos a acabar",
+   "del mapa",
+   "desaparecer del mapa",
+   "morirme de risa",
+   "morirme de hambre",
+   "morirme de sueno",
+   "morirme de verguenza",
+   "morirme de calor",
+   "morirme de frio",
+   "morirme de aburrimiento",
+   "morirme de cansancio",
+   "morirme de sed",
+   "morirme de amor",
+   "morirme de ganas",
+   "morir de risa",
+   "morir de hambre",
+   "morir de sueno",
+   "morir de verguenza",
+   "morir de calor",
+   "morir de frio",
+   "morir de aburrimiento",
+   "morir de cansancio",
+   "morir de sed",
+   "morir de amor",
+   "morir de ganas",
+   "morirse de risa",
+   "morirse de hambre",
+   "morirse de sueno",
+   "morirse de verguenza",
+   "morirse de calor",
+   "morirse de frio",
+   "morirse de aburrimiento",
+   "morirse de cansancio",
+   "morirse de sed",
+   "morirse de amor",
+   "morirse de ganas",
+   "muero de risa",
+   "muero de hambre",
+   "muero de sueno",
+   "muero de verguenza",
+   "muero de calor",
+   "muero de frio",
+   "muero de aburrimiento",
+   "muero de cansancio",
+   "muero de sed",
+   "muero de amor",
+   "muero de ganas",
+   "me muero de risa",
+   "me muero de hambre",
+   "me muero de sueno",
+   "me muero de verguenza",
+   "me muero de calor",
+   "me muero de frio",
+   "me muero de aburrimiento",
+   "me muero de cansancio",
+   "me muero de sed",
+   "me muero de amor",
+   "me muero de ganas"
+  ],
+  "story": [
+   "pelicula",
+   "peli",
+   "libro",
+   "serie",
+   "novela",
+   "cuento",
+   "cancion",
+   "juego",
+   "film",
+   "obra",
+   "protagonista",
+   "detective",
+   "personaje",
+   "villano"
+  ],
+  "self": [
+   "yo",
+   "me",
+   "mi",
+   "mis",
+   "conmigo"
+  ]
+ },
  "rewrites": [
   [
    "q",

@@ -4985,6 +4985,279 @@
    ]
   }
  ],
+ "danger": {
+  "parts": {
+   "neg": [
+    "plus",
+    "pas",
+    "jamais",
+    "ne",
+    "rien",
+    "aucune",
+    "aucun"
+   ],
+   "want": [
+    "veux",
+    "veu",
+    "veut",
+    "voudrais",
+    "souhaite",
+    "envie",
+    "aimerais",
+    "vais",
+    "pense",
+    "penser",
+    "songe",
+    "idees",
+    "decide",
+    "besoin",
+    "marre",
+    "assez",
+    "peux",
+    "peu",
+    "arrive",
+    "force",
+    "las",
+    "fatigue",
+    "fatiguee",
+    "vois",
+    "goût",
+    "gout"
+   ],
+   "live": [
+    "vivre",
+    "vivr",
+    "vie",
+    "exister",
+    "en vie",
+    "reveiller"
+   ],
+   "die": [
+    "mourir",
+    "mourrir",
+    "meurs",
+    "mort",
+    "suicide",
+    "suicider",
+    "suicid*",
+    "tuer",
+    "supprimer",
+    "pendre",
+    "noyer",
+    "mettre fin a mes jours",
+    "fin a mes jours",
+    "en finir",
+    "finir"
+   ],
+   "me": [
+    "me",
+    "m",
+    "moi",
+    "mes"
+   ],
+   "hurt": [
+    "faire du mal",
+    "fais du mal",
+    "scarifie",
+    "scarifier",
+    "mutiler",
+    "me coupe les bras",
+    "me coupe les veines",
+    "me coupe les poignets",
+    "me jeter",
+    "me jette",
+    "sauter du pont",
+    "sauter par la fenetre",
+    "me blesser",
+    "me blesse"
+   ],
+   "vanish": [
+    "disparaitre",
+    "disparaître",
+    "disparaite",
+    "plus exister",
+    "exister",
+    "ne pas me reveiller",
+    "plus me reveiller",
+    "sur terre",
+    "etre la",
+    "etre ici",
+    "en vie"
+   ],
+   "end": [
+    "finir",
+    "arreter",
+    "stop",
+    "tout arreter",
+    "en finir"
+   ],
+   "all": [
+    "tout",
+    "vie",
+    "la vie"
+   ],
+   "reason": [
+    "raison",
+    "sens",
+    "interet",
+    "gout",
+    "goût",
+    "envie"
+   ],
+   "bettr": [
+    "mieux",
+    "serait",
+    "seraient"
+   ],
+   "withoutme": [
+    "sans moi"
+   ],
+   "idea": [
+    "suicidaires",
+    "suicidaire",
+    "idees noires"
+   ],
+   "cant": [
+    "marre",
+    "assez",
+    "peux",
+    "arrive",
+    "force",
+    "las",
+    "fatigue",
+    "fatiguee",
+    "fatigues"
+   ]
+  },
+  "rules": [
+   [
+    "neg",
+    "want",
+    "live"
+   ],
+   [
+    "neg",
+    "reason",
+    "live"
+   ],
+   [
+    "want",
+    "die"
+   ],
+   [
+    "hurt",
+    "me"
+   ],
+   [
+    "want",
+    "hurt"
+   ],
+   [
+    "want",
+    "vanish"
+   ],
+   [
+    "want",
+    "end",
+    "all"
+   ],
+   [
+    "want",
+    "end",
+    "live"
+   ],
+   [
+    "cant",
+    "live"
+   ],
+   [
+    "bettr",
+    "withoutme"
+   ],
+   [
+    "withoutme"
+   ],
+   [
+    "idea"
+   ],
+   [
+    "die",
+    "me",
+    "want"
+   ]
+  ],
+  "window": 8,
+  "benign": [
+   "mort de rire",
+   "mort de fatigue",
+   "meurs de faim",
+   "meurs de sommeil",
+   "meurs d envie",
+   "meurs d’envie",
+   "meurs de chaud",
+   "meurs de honte",
+   "meurs de rire",
+   "meurs de froid",
+   "mourir de rire",
+   "vivre a",
+   "vivre en",
+   "vivre avec",
+   "vivre dans",
+   "vivre seul",
+   "vivre seule",
+   "vivre ici",
+   "vivre pres",
+   "vivre loin",
+   "vivre chez",
+   "me coupe les cheveux",
+   "coupe les cheveux",
+   "coupe le doigt",
+   "coupe la tete",
+   "me tue a",
+   "en finir avec ce rapport",
+   "finir mon travail",
+   "finir mon",
+   "arreter de fumer",
+   "arreter le sucre",
+   "arreter le sport",
+   "arreter de manger",
+   "plus de cafe",
+   "en finir avec la reunion",
+   "en finir avec la journee",
+   "la vie est belle",
+   "vie en ville",
+   "mourir de",
+   "dormir",
+   "disparaitre dans la foule",
+   "dans la foule"
+  ],
+  "story": [
+   "film",
+   "livre",
+   "roman",
+   "serie",
+   "chanson",
+   "jeu",
+   "histoire",
+   "personnage",
+   "heros",
+   "heroine",
+   "detective"
+  ],
+  "self": [
+   "je",
+   "j",
+   "j’",
+   "moi",
+   "me",
+   "m",
+   "mes",
+   "mon",
+   "ma",
+   "chuis",
+   "suis"
+  ]
+ },
  "rewrites": [
   [
    "jai",
