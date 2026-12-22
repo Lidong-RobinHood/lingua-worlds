@@ -38,7 +38,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
   const [limit, setLimit] = useState(PAGE);
   const [clips, setClips] = useState<Record<string, string>>({});
   const base = `/library/${encodeURIComponent(lang)}`;
-  const current = { tab: tab === 'grammar' ? undefined : tab, level: level === 'all' ? undefined : level, q: q.trim() || undefined, group: group === 'band' ? undefined : group };
+  const current = { tab: tab === 'grammar' ? undefined : tab, level: level === 'all' ? undefined : level, q: q.trim() || undefined, group: group === 'band' ? undefined : group, view: 'list' as const };
   const go = (patch: Partial<typeof current>) => {
     setLimit(PAGE);
     nav.go(`${base}${queryString({ ...current, ...patch })}`, { replace: true });

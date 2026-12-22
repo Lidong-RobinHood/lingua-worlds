@@ -14,7 +14,7 @@ import { schedulerVersion } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
 import { foldMastery } from '../engine/MasteryService';
 import { orderCells, planPlacement, resolveCell, type PlacementPlan, type PlannedCell } from '../engine/ProbeService';
-import { buildChallenge, challengeOutcome, scopeKey, type ChallengeAnswer, type ChallengeItem, type ChallengeOutcome, type ChallengeScope, type ChallengeUnit } from '../engine/ChallengeService';
+import { buildChallenge, challengeOutcome, contextsAboveBand, scopeKey, type ChallengeAnswer, type ChallengeItem, type ChallengeOutcome, type ChallengeScope, type ChallengeUnit } from '../engine/ChallengeService';
 import type { CardSeed } from '../engine/KnowledgeEffects';
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
 import { rulerTicks } from '../engine/ProgressSummary';
@@ -154,12 +154,24 @@ export class PlacementService {
     if (set.status === 'later') return set;
     const byId = new Map(rows.map((r) => [r.id, seedUnitOf(r)]));
     const items: ChallengeTask[] = [];
+    const top = args.scope.band?.[1];
+    const later: ChallengeItem[] = [];
     for (const item of set.items) {
       const unit = byId.get(item.unitId);
       if (!unit || (item.facet !== 'W' && item.facet !== 'R')) continue;
-      const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet, supportLangs: args.supportLangs, preferUnseen: true });
+      // a level test asks in sentences of its own level (ADR-0101); an item with none is kept for a fallback round
+      const avoid = top === undefined ? [] : contextsAboveBand(await repo.contextsForUnit(unit.id), (id) => byId.get(id)?.difficulty, top);
+      const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet, supportLangs: args.supportLangs, preferUnseen: true, ...(avoid.length ? { avoid } : {}) });
       if (task) items.push({ item, task });
+      else if (avoid.length) later.push(item);
     }
+    // too few items of the level's own sentences: the rest are asked as before rather than ending in an empty test
+    if (items.length < 5)
+      for (const item of later) {
+        const unit = byId.get(item.unitId)!;
+        const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet as 'W' | 'R', supportLangs: args.supportLangs, preferUnseen: true });
+        if (task) items.push({ item, task });
+      }
     return items.length ? { status: 'ready', scopeKey: set.scopeKey, items } : { status: 'empty' };
   }
 

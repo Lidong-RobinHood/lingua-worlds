@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, tab } from './helpers';
+import { correctAnswer, dump, onboard, tab, openPracticeMore } from './helpers';
 
 const PACKS = [
   { lang: 'es', level: 'beginner', name: 'español' },
@@ -101,6 +101,7 @@ for (const height of [839, 500])
       await page.setViewportSize({ width: 412, height });
       await onboard(page, { packs: [{ id: p.lang, role: 'study', level: p.level }] });
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-mistakes').click();
       await expect(page.getByTestId('mistakes-empty')).toBeVisible();
       await axe(page);
@@ -172,6 +173,7 @@ for (const height of [839, 500])
 
       // Practice → Practise by level reaches the same actions for every level
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-levels').click();
       await expect(page.getByTestId('level-actions')).toHaveCount(levels.length);
       await axe(page);

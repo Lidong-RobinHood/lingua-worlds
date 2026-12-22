@@ -82,6 +82,8 @@ export interface PackLibrary {
   /** set when a grammar entry's `form` is a name in this language (fr/es curriculum), not the target-language pattern */
   formLang?: string;
   bands: { id: string; rankFrom: number; rankTo: number }[];
+  /** ADR-0101: topic (word domain) names in the app languages, keyed by the domain label in `notesLang`; absent = the label itself. */
+  domainGloss?: Record<string, Record<string, string>>;
   grammar: LibraryGrammar[];
   words: LibraryWord[];
   canDos: LibraryCanDo[];

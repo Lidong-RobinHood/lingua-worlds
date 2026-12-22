@@ -1,3 +1,7 @@
-/* ADR-0096: the one Revise entry at the top of Practice */
-.rv-slab { display: grid; gap: 2px; text-align: left; justify-items: start; min-height: 64px; }
-.rv-slab small { font-weight: var(--fw-normal, 400); opacity: 0.9; }
+/* ADR-0101 Practice tab: the deck on top (revise.css), two quiet buttons, one More row, the unfolded list. Poster look: ui/worlds/poster.css. */
+.pr-page { padding-top: var(--s-2); }
+.pr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.pr-btn { width: 100%; min-height: 56px; padding: 0 var(--s-3); background: var(--c-surface-2); border: var(--poster-bw) solid var(--poster-ink); box-shadow: 0 3px 0 var(--poster-ink); white-space: normal; line-height: 1.15; overflow-wrap: anywhere; text-align: center; }
+.pr-more { border-top: 1px solid var(--c-line); }
+.pr-list { display: grid; gap: var(--s-2); }
+.pr-h { font-size: var(--t-sm); font-weight: var(--fw-black); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: var(--s-3) 0 0; }

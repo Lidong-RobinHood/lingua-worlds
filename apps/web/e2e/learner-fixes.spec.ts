@@ -3,7 +3,7 @@
 // self-rated level; Practice offers "Write & talk"; Settings Back returns to where it was opened from. ES runs too
 // (golden rule 2).
 import { expect, test } from '@playwright/test';
-import { endLesson, onboard, pickPlace, switchLang, tab } from './helpers';
+import { endLesson, onboard, pickPlace, switchLang, tab, openPracticeMore } from './helpers';
 import { board, walkUntil } from './walk';
 import { axe } from './aiHelpers';
 
@@ -13,6 +13,7 @@ test('reader list: opens on the active language, level filter near my level, Bac
   // Today's language is Japanese → the reader opens on Japanese, not on the first language
   await switchLang(page, 'ja');
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Read & listen' }).click();
   await page.getByRole('heading', { name: 'Well-known stories' }).waitFor();
   // the list is the current language's; it has no language pills of its own (ADR-0048 addendum 2)
@@ -40,7 +41,8 @@ test('reader list: opens on the active language, level filter near my level, Bac
 test('ES: Practice lists Write & talk; Settings Back returns to Me when opened from Me', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Practice');
-  await page.getByRole('heading', { name: 'Practice', level: 1 }).waitFor();
+  await openPracticeMore(page);
+  await page.getByRole('heading', { name: 'Revise', level: 1 }).waitFor();
   await expect(page.getByRole('button', { name: 'Write & talk' })).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: 'Write & talk' }).click();
@@ -81,36 +83,26 @@ for (const lang of ['ja', 'es'] as const) {
   });
 }
 
-// Learner check S3 (7 Dec 2026): on Practice a language name such as 日本語 is never split over two lines and a last tile
-// on its own fills its row (no lone empty cell); the "Guess first" badge is neutral, never the pack's crimson accent (fr).
-test('Practice tiles: no mid-word break in 日本語, no lone empty cell', async ({ page }) => {
+// Learner check S3 (7 Dec 2026), after the poster look of Practice (ADR-0101): the two buttons under the deck and every row of
+// "More" fit their boxes: no cut or mid-word text, no sideways scroll, and each is at least 44 px high.
+test('Practice: the two buttons and the More rows fit their boxes (ja, 412 px)', async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 412, height: 839 });
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
   await tab(page, 'Practice');
-  const tiles = page.locator('.tiles');
-  await tiles.first().waitFor();
-  const report = await tiles.evaluateAll((boxes) =>
-    boxes.flatMap((box) => {
-      const out: string[] = [];
-      const b = box.getBoundingClientRect();
-      const kids = Array.from(box.children) as HTMLElement[];
-      const last = kids[kids.length - 1]!.getBoundingClientRect();
-      if (Math.abs(last.right - b.right) > 1) out.push(`row ends with an empty cell after "${kids[kids.length - 1]!.textContent}"`);
-      for (const k of kids) {
-        const label = k.lastElementChild!;
-        const text = label.textContent ?? '';
-        const at = text.indexOf('日本語');
-        if (at < 0) continue;
-        const r = label.ownerDocument.createRange();
-        r.setStart(label.firstChild!, at);
-        r.setEnd(label.firstChild!, at + 3);
-        const tops = new Set(Array.from(r.getClientRects()).map((x) => Math.round(x.top)));
-        if (tops.size > 1) out.push(`"${text}" splits 日本語`);
-      }
-      return out;
-    }),
-  );
+  await openPracticeMore(page);
+  await page.getByTestId('practice-more-list').waitFor();
+  const report = await page.evaluate(() => {
+    const out: string[] = [];
+    const vw = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > vw) out.push('sideways scroll');
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('.pr-btn, .poster-row'))) {
+      const r = el.getBoundingClientRect();
+      if (r.height < 44) out.push(`"${el.textContent}" is ${Math.round(r.height)} px high`);
+      if (el.scrollWidth > el.clientWidth + 1 || r.right > vw) out.push(`"${el.textContent}" is cut`);
+    }
+    return out;
+  });
   expect(report).toEqual([]);
 });
 

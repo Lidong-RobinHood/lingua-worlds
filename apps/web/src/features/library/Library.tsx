@@ -12,6 +12,8 @@ import { Icon } from '../../ui/components/Icon';
 import { usePack, useServices } from '../../state/services';
 import { GrammarDetail, WordDetail } from './Detail';
 import { LibraryIndex } from './LibraryIndex';
+import { Shelf } from './Shelf';
+import { useTShelf } from '../shelf/useTShelf';
 import { HowWeTrack, Skeleton } from './parts';
 import { LibI18nContext, queryString, useLibrary, useTLib } from './useLibrary';
 
@@ -25,6 +27,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   const { profile } = useProfile();
   const entry = usePack(lang);
   const state = useLibrary(s, entry, profile?.id, uiLang);
+  const ts = useTShelf();
   const top = useRef<HTMLDivElement>(null);
   const [kind, rawId] = rest;
   const id = rawId ? decodeURIComponent(rawId) : undefined;
@@ -50,11 +53,22 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   }
   const name = entry?.pack.manifest.displayName.native ?? lang;
   const title = t('library.link', { lang: name });
-  const { tab, level, q, group } = query;
-  const queryPart = queryString({ tab, level, q, group });
+  const { tab, level, q, group, view } = query;
+  const queryPart = queryString({ tab, level, q, group, view });
+  // ADR-0101: the Library opens on the shelf; the old list (levels, quiz, tests, can-do) is its row "Levels, quiz and tests"
+  const listView = !!(tab || level || q || group || view);
   const listPath = `/library/${encodeURIComponent(lang)}${queryPart}`;
   const order = [uiLang, ...helpLangs(profile), ...(state.lib ? [state.lib.notesLang] : [])];
   const tLib = state.tLib;
+
+  if (!detail && !listView && entry && state.status === 'ready' && state.lib)
+    return (
+      <div ref={top} className="lib-root">
+        <LibI18nContext.Provider value={tLib}>
+          <Shelf entry={entry} lib={state.lib} statuses={state.statuses} order={order} />
+        </LibI18nContext.Provider>
+      </div>
+    );
 
   let body;
   const cornerLink = entry?.pack.corner || entry?.pack.scriptCourse ? (
@@ -91,7 +105,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
       </>
     );
 
-  const sectionTitle = detail ? tLib(detail === 'grammar' ? 'library.tab.grammar' : 'library.tab.words') : title;
+  const sectionTitle = detail ? tLib(detail === 'grammar' ? 'library.tab.grammar' : 'library.tab.words') : listView ? title : ts('shelf.title');
   return (
     <div ref={top} className="lib-root">
       <LibI18nContext.Provider value={tLib}>

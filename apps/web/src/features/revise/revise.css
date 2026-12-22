@@ -29,3 +29,37 @@
 @keyframes rv-fill { 0% { transform: scale(0.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1.15); } }
 .rv-stage[data-phase='turn'] { display: grid; align-content: start; }
 .rv-stage[data-phase='turn'] > * { grid-area: 1 / 1; min-width: 0; }
+
+/* ADR-0101 the deck inside the Practice tab: a stack of cards (two under-cards peek out), the card on top turns over, the next one
+   comes up from the stack, a small drag tilts it. Poster look from ui/worlds/poster.css. */
+.rv-embed .rv-top { display: flex; justify-content: center; min-height: 20px; }
+.rv-embed .rv-dots { flex: 0 1 auto; gap: 7px; }
+.rv-embed .rv-dot { width: 26px; height: 8px; border-radius: 9px; border: 0; background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); }
+.rv-embed .rv-dot[data-fill='ok'] { background: var(--c-ok); transform: none; }
+.rv-embed .rv-dot[data-fill='soon'] { background: var(--c-cta); transform: none; }
+.rv-wait { min-height: 320px; }
+.rv-deck { position: relative; isolation: isolate; margin-bottom: 22px; animation: none; --rx: 0deg; --ry: 0deg; touch-action: pan-y; }
+.rv-deck::before, .rv-deck::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-card); background: var(--c-surface-2); border: var(--poster-bw) solid var(--poster-ink); }
+.rv-deck::before { transform: translateY(10px) scale(0.95); }
+.rv-deck::after { transform: translateY(20px) scale(0.9); z-index: -2; }
+.rv-deck > .ask-card, .rv-deck > .rv-back { background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); padding: var(--s-3) var(--s-4) var(--s-4); box-shadow: 0 3px 0 var(--poster-ink); }
+.rv-deck > .ask-card { margin: 0; }
+.rv-deck > .rv-back { margin-top: 0; background: var(--c-ok-soft); }
+.rv-deck > .rv-back[data-ok='0'] { background: var(--c-retry-soft); }
+.rv-deck .ask-card .prompt-card { position: static; background: none; max-height: none; }
+.rv-deck .answer-dock { position: static; margin: 0; padding: 0; background: none; }
+.rv-dock--embed { position: static; padding: 0; background: none; }
+.rv-embed .rv-end { min-height: 0; padding: var(--s-5) var(--s-4); background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); box-shadow: 0 3px 0 var(--poster-ink); }
+.rv-embed .rv-end .poster-gold { max-width: 360px; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .rv-deck { transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 160ms ease-out; }
+  :root:not([data-motion='reduced']) .rv-deck[data-phase='ask'] > .ask-card { animation: rv-up 320ms var(--ease-world) both; }
+}
+@keyframes rv-up { from { transform: translateY(16px) scale(0.94); opacity: 0.55; } to { transform: none; opacity: 1; } }
+.rv-embed [data-testid='revise-nothing'] .rv-score { font-size: var(--t-lg); }
+.rv-deck .ask-card .prompt-card { padding: var(--s-2) 0; }
+.rv-deck .ask-card .prompt-card .tl, .rv-deck .rv-sentence .tl { font-size: var(--t-lg); line-height: 1.4; }
+.rv-deck .keys-tip { display: none; }
+.rv-deck .ask-card { gap: var(--s-2); }
+.rv-embed .rv-top { min-height: 12px; }
+.rv-deck .card-head > .infobtn { flex: none; min-width: 44px; }

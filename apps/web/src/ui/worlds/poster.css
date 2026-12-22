@@ -2,8 +2,9 @@
    in plain CSS: fine ink outlines, flat planes, one faint paper grain, the one gold button. Semantic tokens only, so
    every world, day and night and every language restyles it. Shared by Practice, Library, Trip and Me (class names
    fixed by the screens brief); no image file. Text never sits on the grain with less than AA (it is ~4 % alpha). */
-:root { --poster-ink: color-mix(in srgb, var(--c-text) 82%, var(--c-bg)); --poster-bw: 2px; --poster-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.poster-page { display: grid; gap: var(--s-3); align-content: start; background-image: var(--poster-grain); background-size: 90px 90px; }
+:root { --poster-ink: color-mix(in srgb, var(--c-text) 82%, var(--c-bg)); --poster-bw: 2px; --poster-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body:has(.poster-page) { background-image: var(--poster-grain); background-size: 90px 90px; }
+.poster-page { display: grid; gap: var(--s-3); align-content: start; }
 .poster-page > * { min-width: 0; margin-top: 0; }
 .poster-card { background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); padding: var(--s-4); box-shadow: 0 3px 0 var(--poster-ink); }
 .poster-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-2) 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--c-text); font: inherit; font-weight: var(--fw-bold); text-align: left; cursor: pointer; }

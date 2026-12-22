@@ -1,26 +1,31 @@
-// ADR-0048 Practice hub (UI_SPEC §2 `#/practice`): plain shelves — Look again (ADR-0064) · Listen · Read · Speak & write · Play — over the
-// existing screens. Entries a study pack has no content for are hidden (no empty rooms). Generic: everything comes
-// from the packs (story, AI profile, exam) and the existing routes.
+// ADR-0101 Practice tab (UI_SPEC §2 `#/practice`, poster look, owner 22 Dec 2026): the tab opens on the first Revise card,
+// ready to answer (ADR-0096: the same round, answers and rules, drawn inside the tab). Under the deck two buttons, "Call
+// <guide>" and "Listen", and one row "More" that unfolds every other way to practise (nothing was removed: each old tile
+// is a row of the list, two taps from the tab). Everything a pack has no content for stays hidden (no empty rooms).
 import { useEffect, useState, type ReactNode } from 'react';
 import { Screen } from '../../ui/components/Screen';
-import { Icon, type IconName } from '../../ui/components/Icon';
 import { InfoButton } from '../../ui/components/InfoButton';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { Revise } from '../revise/Revise';
 import { useTRevise } from '../revise/useTRevise';
+import { useTShelf } from '../shelf/useTShelf';
+import '../../ui/worlds/poster.css';
 import './practice.css';
 
-/** Owner decision 11 Dec 2026 (declutter): icon + one or two words on the tile; the full name (with the language) stays
- * in the button's accessible name, after the visible word. */
-function Tile({ icon, tone, label, full, onClick, testId }: { icon: IconName; tone?: 'accent' | 'ornament' | 'ok'; label: ReactNode; full?: string; onClick(): void; testId?: string }) {
+/** Where "Call <guide>" goes until the call screen exists: the built-in partner's talk list (ADR-0093). One constant. */
+export const CALL_ROUTE = '/partner';
+
+const enc = encodeURIComponent;
+
+/** The visible name is short; the full name (with the language) stays the button's accessible name, after the visible word. */
+function Row({ label, full, onClick, testId }: { label: string; full?: string; onClick(): void; testId?: string }) {
   return (
-    <button type="button" className="tile" {...(full ? { 'aria-label': `${String(label)} · ${full}` } : {})} {...(tone ? { 'data-tone': tone } : {})} {...(testId ? { 'data-testid': testId } : {})} onClick={onClick}>
-      <span className="tile-ico" aria-hidden="true">
-        <Icon name={icon} />
-      </span>
-      <span>{label}</span>
+    <button type="button" className="poster-row" {...(full ? { 'aria-label': `${label} · ${full}` } : {})} onClick={onClick} {...(testId ? { 'data-testid': testId } : {})}>
+      {label}
+      <span aria-hidden="true">›</span>
     </button>
   );
 }
@@ -28,56 +33,62 @@ function Tile({ icon, tone, label, full, onClick, testId }: { icon: IconName; to
 export function PracticeHub() {
   const s = useServices();
   const { t } = useI18n();
-  const nav = useNav();
-  // ADR-0048 addendum 2: the shelves of THE current language only (switch in the top bar)
-  const { currentLang, profile } = useProfile();
+  const ts = useTShelf();
   const tr = useTRevise();
-  // ADR-0096: the Revise entry shows once something is met (an active card); a new learner sees none
-  const [met, setMet] = useState(0);
+  const nav = useNav();
+  const { currentLang } = useProfile();
+  const [open, setOpen] = useState(false);
+  const [guide, setGuide] = useState<string>();
+  const entry = s.packs.find((p) => p.pack.manifest.lang === currentLang);
+  const pack = entry?.pack;
+  // the guide's name comes from the pack's journey data (loaded once the tab is up; the button reads "Call your guide" until then)
   useEffect(() => {
     let live = true;
-    if (profile && currentLang) void s.drill.metCount({ profileId: profile.id, lang: currentLang }).then((n) => live && setMet(n), () => live && setMet(0));
+    setGuide(undefined);
+    void pack?.journey?.load().then((j) => live && setGuide(j.guide.name.text), () => undefined);
     return () => {
       live = false;
     };
-  }, [s, profile?.id, currentLang]);
-  const study = s.packs.filter((p) => p.pack.manifest.lang === currentLang).map((p) => p.pack);
-  const enc = encodeURIComponent;
-  const name = (p: (typeof study)[number]) => p.manifest.displayName.native ?? p.manifest.lang;
-  const hasWrite = study.some((p) => (p.ai?.writingTasks?.length ?? 0) + (p.ai?.scenarios?.length ?? 0) > 0);
-  const listen = study.flatMap((p) => [
-    <Tile key={`ep-${p.manifest.lang}`} icon="headphones" tone="ornament" label={t('tile.episode')} full={t('practice.episode', { lang: name(p) })} onClick={() => nav.go(`/commute?lang=${enc(p.manifest.lang)}&minutes=10&context=walk`)} />,
-    ...(p.story ? [<Tile key={`st-${p.manifest.lang}`} icon="play" tone="ornament" label={t('tile.story')} full={t('story.link', { lang: name(p) })} onClick={() => nav.go(`/story/${enc(p.manifest.lang)}`)} />] : []),
-  ]);
-  // ADR-0064: look again at recent mistakes, and practise or test one level (the Library's levels)
-  const again = study.flatMap((p) => [
-    <Tile key={`mis-${p.manifest.lang}`} icon="undo" tone="accent" label={t('tile.mistakes')} full={t('practice.mistakes', { lang: name(p) })} testId="practice-mistakes" onClick={() => nav.go(`/mistakes/${enc(p.manifest.lang)}`)} />,
-    ...(p.library ? [<Tile key={`lv-${p.manifest.lang}`} icon="stairs" tone="accent" label={t('tile.levels')} full={t('practice.levels', { lang: name(p) })} testId="practice-levels" onClick={() => nav.go(`/levels/${enc(p.manifest.lang)}`)} />] : []),
-  ]);
-  const shelves: { title: string; tiles: ReactNode[] }[] = [
-    { title: t('practice.again'), tiles: again },
-    { title: t('practice.listen'), tiles: listen },
-    {
-      title: t('practice.read'),
-      tiles: [
-        <Tile key="read" icon="book" label={t('home.readListen')} onClick={() => nav.go('/read')} />,
-        <Tile key="inbox" icon="inbox" label={t('tile.inbox')} full={t('home.capture')} onClick={() => nav.go('/capture')} />,
-        ...study.filter((p) => p.calendar).map((p) => <Tile key={`cal-${p.manifest.lang}`} icon="calendar" label={t('tile.calendar')} full={t('calendar.link', { lang: name(p) })} onClick={() => nav.go(`/calendar/${enc(p.manifest.lang)}`)} />),
-      ],
-    },
-    { title: t('practice.speakWrite'), tiles: hasWrite ? [<Tile key="write" icon="chat" tone="accent" label={t('tile.write')} full={t('home.writeTalk')} onClick={() => nav.go('/write')} />] : [] },
-    {
-      title: t('practice.play'),
-      tiles: [
-        <Tile key="quests" icon="flag" tone="ok" label={t('tile.quests')} full={t('quest.board')} onClick={() => nav.go('/quests')} />,
-        ...study.filter((p) => p.quiz).map((p) => <Tile key={`quiz-${p.manifest.lang}`} icon="quiz" tone="ok" label={t('tile.quiz')} full={t('quiz.link', { lang: name(p) })} testId="practice-quiz" onClick={() => nav.go(`/quiz/${enc(p.manifest.lang)}`)} />),
-        ...study.map((p) => <Tile key={`exam-${p.manifest.lang}`} icon="trophy" tone="ok" label={t('tile.exam')} full={t('exam.link', { lang: name(p) })} onClick={() => nav.go(`/exam/${enc(p.manifest.lang)}`)} />),
-      ],
-    },
-  ];
+  }, [pack]);
+  const lang = pack?.manifest.lang;
+  const name = pack?.manifest.displayName.native ?? lang ?? '';
+  const hasWrite = (pack?.ai?.writingTasks?.length ?? 0) + (pack?.ai?.scenarios?.length ?? 0) > 0;
+  const go = (path: string) => () => nav.go(path);
+  const groups: { id: string; title: string; rows: ReactNode[] }[] = lang
+    ? [
+        {
+          id: 'read',
+          title: ts('shelf.g.read'),
+          rows: [
+            <Row key="read" label={t('home.readListen')} onClick={go('/read')} />,
+            ...(pack?.story ? [<Row key="story" label={t('tile.story')} full={t('story.link', { lang: name })} onClick={go(`/story/${enc(lang)}`)} />] : []),
+            <Row key="inbox" label={t('tile.inbox')} full={t('home.capture')} onClick={go('/capture')} />,
+            <Row key="culture" label={ts('shelf.culture')} onClick={go(`/culture/${enc(lang)}`)} />,
+            ...(pack?.calendar ? [<Row key="cal" label={t('tile.calendar')} full={t('calendar.link', { lang: name })} onClick={go(`/calendar/${enc(lang)}`)} />] : []),
+          ],
+        },
+        {
+          id: 'speak',
+          title: ts('shelf.g.speak'),
+          rows: [<Row key="talks" label={ts('shelf.talks')} onClick={go(CALL_ROUTE)} />, <Row key="how" label={ts('shelf.how')} onClick={go('/phrase')} />, ...(hasWrite ? [<Row key="write" label={t('tile.write')} full={t('home.writeTalk')} onClick={go('/write')} />] : [])],
+        },
+        {
+          id: 'again',
+          title: ts('shelf.g.again'),
+          rows: [
+            <Row key="mis" label={t('tile.mistakes')} full={t('practice.mistakes', { lang: name })} testId="practice-mistakes" onClick={go(`/mistakes/${enc(lang)}`)} />,
+            ...(pack?.library ? [<Row key="lv" label={t('tile.levels')} full={t('practice.levels', { lang: name })} testId="practice-levels" onClick={go(`/levels/${enc(lang)}`)} />] : []),
+            ...(pack?.quiz ? [<Row key="quiz" label={t('tile.quiz')} full={t('quiz.link', { lang: name })} testId="practice-quiz" onClick={go(`/quiz/${enc(lang)}`)} />] : []),
+            ...(pack?.scriptCourse ? [<Row key="script" label={ts('shelf.script')} testId="practice-script" onClick={go(`/script/${enc(lang)}`)} />] : []),
+            <Row key="exam" label={t('tile.exam')} full={t('exam.link', { lang: name })} onClick={go(`/exam/${enc(lang)}`)} />,
+          ],
+        },
+        { id: 'play', title: ts('shelf.g.play'), rows: [<Row key="quests" label={t('tile.quests')} onClick={go('/quests')} />] },
+      ]
+    : [];
   return (
     <Screen
-      title={t('practice.title')}
+      title={tr('revise.title')}
       skin="practice"
       hub
       actions={
@@ -86,20 +97,33 @@ export function PracticeHub() {
         </InfoButton>
       }
     >
-      {met > 0 && currentLang && (
-        <button type="button" className="btn btn-primary btn-wide rv-slab" onClick={() => nav.go(`/revise/${enc(currentLang)}?from=${enc('/practice')}`)} data-testid="practice-revise">
-          <strong>{tr('revise.tile')}</strong>
-          <small>{tr('revise.slabSub')}</small>
+      <div className="poster-page pr-page">
+        {lang && <Revise key={lang} lang={lang} embedded />}
+        <div className="pr-pair">
+          <button type="button" className="btn pr-btn" data-testid="practice-call" onClick={go(CALL_ROUTE)}>
+            {guide ? ts('shelf.call', { name: guide }) : ts('shelf.callGuide')}
+          </button>
+          {lang && (
+            <button type="button" className="btn pr-btn" data-testid="practice-listen" onClick={go(`/commute?lang=${enc(lang)}&minutes=10&context=walk`)}>
+              {ts('shelf.listen')}
+            </button>
+          )}
+        </div>
+        <button type="button" className="poster-row pr-more" aria-expanded={open} aria-controls="practice-more-list" data-testid="practice-more" onClick={() => setOpen((o) => !o)}>
+          {ts('shelf.more')}
+          <span>{ts('shelf.moreSub')}</span>
         </button>
-      )}
-      {shelves
-        .filter((sh) => sh.tiles.length > 0)
-        .map((sh) => (
-          <section key={sh.title} aria-label={sh.title}>
-            <h2 className="section-title">{sh.title}</h2>
-            <div className="tiles tiles-compact">{sh.tiles}</div>
-          </section>
-        ))}
+        {open && (
+          <div id="practice-more-list" className="pr-list" data-testid="practice-more-list">
+            {groups.map((g) => (
+              <section key={g.id} aria-label={g.title}>
+                <h2 className="pr-h">{g.title}</h2>
+                {g.rows}
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
     </Screen>
   );
 }
