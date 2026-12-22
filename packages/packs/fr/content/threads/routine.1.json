@@ -1,0 +1,906 @@
+{
+ "version": 1,
+ "topic": "routine",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-reveil",
+   "level": "A1",
+   "title": [
+    "Le réveil",
+    "Waking up",
+    "Das Aufwachen",
+    "起床"
+   ],
+   "opener": {
+    "examples": [
+     "je me réveille à sept heures",
+     "je me lève tôt",
+     "je me lève tard",
+     "mon réveil sonne à six heures",
+     "je me réveille avant le réveil",
+     "je me lève à huit heures",
+     "le matin je me lève vite",
+     "j'ai du mal à me lever",
+     "je me réveille toujours à la même heure"
+    ],
+    "react": [
+     [
+      "Le réveil, c’est le seul bruit qu’on n’aime jamais entendre.",
+      "The alarm is the one sound you never like to hear.",
+      "Der Wecker ist das einzige Geräusch, das man nie gern hört.",
+      "闹钟，是唯一一个怎么也不想听见的声音。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "réveille",
+      "reveille",
+      "réveil",
+      "reveil",
+      "lève",
+      "leve",
+      "lever"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu te lèves facilement ?",
+       "Do you get up easily?",
+       "Stehst du leicht auf?",
+       "你起床容易吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est facile, pour toi, de te lever ?",
+       "Is it easy for you to get up?",
+       "Fällt es dir leicht, aufzustehen?",
+       "起床对你来说容易吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "easy",
+       "examples": [
+        "oui",
+        "oui, facilement",
+        "très facilement",
+        "sans problème",
+        "oui, tout de suite",
+        "oui, c'est facile",
+        "je me lève d'un coup",
+        "oui, très facile",
+        "oui, d'un bond",
+        "oui, je me lève vite"
+       ],
+       "react": [
+        [
+         "Se lever d’un bond, quelle énergie.",
+         "Jumping out of bed, what energy.",
+         "Mit einem Satz aus dem Bett, was für eine Energie.",
+         "一下子就跳起来，真有精神。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "non",
+        "pas facilement",
+        "difficilement",
+        "j'ai du mal",
+        "c'est dur",
+        "non, c'est difficile",
+        "non, je suis lent",
+        "c'est compliqué",
+        "pas du tout",
+        "lentement"
+       ],
+       "react": [
+        [
+         "Se lever, c’est parfois la plus grande étape de la journée.",
+         "Getting up is sometimes the biggest step of the day.",
+         "Aufzustehen ist manchmal der größte Schritt des Tages.",
+         "起床有时是一天里最难的一步。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui, mais seulement après un thé chaud.",
+       "Me, yes, but only after a hot tea.",
+       "Bei mir ja, aber erst nach einem heißen Tee.",
+       "我可以，不过要先喝杯热茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque matin a sa petite lutte.",
+       "Every morning has its little struggle.",
+       "Jeder Morgen hat seinen kleinen Kampf.",
+       "每个早晨都有自己的小小挣扎。"
+      ],
+      [
+       "Je note, ça dépend aussi du temps qu’il fait.",
+       "I note it, it also depends on the weather.",
+       "Das merke ich mir, es hängt auch vom Wetter ab.",
+       "我记下了，这还取决于天气。"
+      ],
+      [
+       "Le matin, tout le monde a son rythme.",
+       "In the morning everybody has their rhythm.",
+       "Am Morgen hat jeder seinen Rhythmus.",
+       "早上，每个人都有自己的节奏。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Quel est ton tout premier geste ?",
+       "What is your very first gesture?",
+       "Was ist deine allererste Handlung?",
+       "你最先做的动作是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Au réveil, tu commences par quoi ?",
+       "On waking, what do you start with?",
+       "Womit fängst du beim Aufwachen an?",
+       "醒来后你先从什么开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "drink",
+       "examples": [
+        "je bois un café",
+        "un café",
+        "un thé",
+        "je bois de l'eau",
+        "un verre d'eau",
+        "je prends un café",
+        "mon café",
+        "je bois un thé",
+        "mon thé",
+        "du jus d'orange",
+        "un chocolat chaud"
+       ],
+       "react": [
+        [
+         "Une boisson chaude, et la journée peut commencer.",
+         "A hot drink, and the day can begin.",
+         "Ein heißes Getränk, und der Tag kann beginnen.",
+         "一杯热饮，这一天就能开始了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "wash",
+       "examples": [
+        "je prends une douche",
+        "la douche",
+        "je me lave",
+        "je me brosse les dents",
+        "je me douche",
+        "je vais à la salle de bain",
+        "la salle de bain",
+        "je me lave les dents",
+        "je me lave le visage",
+        "je me prépare"
+       ],
+       "react": [
+        [
+         "Une douche, et on se sent déjà plus vivant.",
+         "A shower and you already feel more alive.",
+         "Eine Dusche, und man fühlt sich schon lebendiger.",
+         "冲个澡，人就精神多了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "je regarde mon téléphone",
+        "mon téléphone",
+        "mes messages",
+        "je regarde mes messages",
+        "mes mails",
+        "le téléphone",
+        "j'éteins le réveil",
+        "je regarde l'heure",
+        "je regarde les nouvelles",
+        "les réseaux"
+       ],
+       "react": [
+        [
+         "Le téléphone au réveil, c’est un petit piège.",
+         "The phone on waking is a small trap.",
+         "Das Handy beim Aufwachen ist eine kleine Falle.",
+         "一醒来就看手机，是个小陷阱。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, d’abord, j’ouvre la fenêtre pour sentir l’air.",
+       "First I open the window to feel the air.",
+       "Zuerst öffne ich das Fenster, um die Luft zu spüren.",
+       "我先开窗，感受一下空气。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le premier geste donne le ton du reste.",
+       "The first gesture sets the tone for the rest.",
+       "Die erste Handlung gibt den Ton für den Rest an.",
+       "第一个动作，定下接下来的基调。"
+      ],
+      [
+       "On dirait un petit rituel.",
+       "It sounds like a little ritual.",
+       "Es klingt wie ein kleines Ritual.",
+       "听起来像个小仪式。"
+      ],
+      [
+       "Chacun commence sa journée à sa façon.",
+       "Everyone starts their day their own way.",
+       "Jeder beginnt seinen Tag auf seine Weise.",
+       "每个人用自己的方式开始新的一天。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-premiere-heure",
+   "level": "A2",
+   "title": [
+    "La première heure",
+    "The first hour",
+    "Die erste Stunde",
+    "起床后的第一个小时"
+   ],
+   "opener": {
+    "examples": [
+     "le matin je prends une douche",
+     "je prépare le petit déjeuner",
+     "le matin je me prépare vite",
+     "le matin je prends mon temps",
+     "je m'habille tout de suite",
+     "je me prépare en vingt minutes",
+     "je commence ma journée doucement",
+     "le matin j'ai très peu de temps",
+     "chaque matin je fais la même chose"
+    ],
+    "react": [
+     [
+      "La première heure, c’est un peu la répétition générale de la journée.",
+      "The first hour is a bit the dress rehearsal for the day.",
+      "Die erste Stunde ist ein bisschen die Generalprobe für den Tag.",
+      "起床后的第一个小时，像是一天的彩排。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "matin",
+      "matinée"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu te prépares vite, ou tu prends ton temps ?",
+       "Do you get ready quickly, or take your time?",
+       "Machst du dich schnell fertig, oder lässt du dir Zeit?",
+       "你准备得很快，还是慢慢来？"
+      ]
+     ],
+     "again": [
+      [
+       "Le matin, tu es rapide ou lent ?",
+       "In the morning, are you fast or slow?",
+       "Bist du morgens schnell oder langsam?",
+       "早上你动作快还是慢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "vite",
+        "très vite",
+        "rapide",
+        "je suis rapide",
+        "en dix minutes",
+        "je me prépare vite",
+        "je me dépêche",
+        "en quinze minutes",
+        "je cours",
+        "vite fait",
+        "je suis toujours pressé",
+        "je suis toujours pressée"
+       ],
+       "react": [
+        [
+         "Vite fait, bien fait, quand on sait où sont ses affaires.",
+         "Quick and done, when you know where your things are.",
+         "Schnell erledigt, wenn man weiß, wo seine Sachen sind.",
+         "知道东西在哪儿，就能又快又好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "je prends mon temps",
+        "lentement",
+        "lent",
+        "doucement",
+        "je suis lent",
+        "je suis lente",
+        "tranquillement",
+        "en une heure",
+        "une heure",
+        "sans me presser",
+        "je traîne",
+        "je prends une heure"
+       ],
+       "react": [
+        [
+         "Prendre son temps, ça évite de commencer la journée en courant.",
+         "Taking your time avoids starting the day running.",
+         "Sich Zeit zu nehmen vermeidet, den Tag rennend zu beginnen.",
+         "慢慢来，一天就不用从跑步开始。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "ça dépend",
+        "un peu des deux",
+        "ça dépend des jours",
+        "parfois vite parfois lentement",
+        "tantôt vite tantôt lentement",
+        "ça dépend du jour",
+        "selon l'humeur",
+        "selon l'heure"
+       ],
+       "react": [
+        [
+         "Ça dépend des jours, comme pour tout le monde.",
+         "It depends on the day, like for everybody.",
+         "Es hängt vom Tag ab, wie bei allen.",
+         "看每天的情况，大家都一样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "any",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je prends mon temps : trente minutes pour le thé et le journal.",
+       "I take my time: thirty minutes for tea and the newspaper.",
+       "Ich lasse mir Zeit: dreißig Minuten für Tee und Zeitung.",
+       "我慢慢来：喝茶看报，花三十分钟。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun a son tempo du matin.",
+       "Everyone has their morning tempo.",
+       "Jeder hat sein Morgentempo.",
+       "每个人早上都有自己的节奏。"
+      ],
+      [
+       "Je comprends mieux ta matinée maintenant.",
+       "I understand your morning better now.",
+       "Ich verstehe deinen Morgen jetzt besser.",
+       "我现在更能理解你的早晨了。"
+      ],
+      [
+       "Un petit rituel du matin fait déjà une journée.",
+       "A little morning ritual already makes a day.",
+       "Ein kleines Morgenritual macht schon einen Tag.",
+       "一个早晨的小仪式，就是一天的开头。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu regardes ton téléphone dès le réveil ?",
+       "Do you look at your phone as soon as you wake up?",
+       "Schaust du gleich beim Aufwachen auf dein Handy?",
+       "你一醒来就看手机吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le téléphone, c’est avant ou après le petit déjeuner ?",
+       "The phone, is it before or after breakfast?",
+       "Das Handy, kommt es vor oder nach dem Frühstück?",
+       "手机是在早饭前还是早饭后看？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "toujours",
+        "oui, tout de suite",
+        "oui, dès le réveil",
+        "oui, avant tout",
+        "oui, en premier",
+        "avant le petit déjeuner",
+        "oui, avant le café",
+        "oui, je regarde mes messages",
+        "oui, malheureusement",
+        "dès que j'ouvre les yeux"
+       ],
+       "react": [
+        [
+         "Dès le réveil, le monde entier arrive dans la chambre.",
+         "From waking, the whole world arrives in the bedroom.",
+         "Schon beim Aufwachen kommt die ganze Welt ins Schlafzimmer.",
+         "一醒来，整个世界就涌进了卧室。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas tout de suite",
+        "après le petit déjeuner",
+        "plus tard",
+        "jamais le matin",
+        "pas avant le café",
+        "seulement après",
+        "non, après",
+        "non, jamais",
+        "pas avant d'être habillé",
+        "pas avant d'être habillée"
+       ],
+       "react": [
+        [
+         "Un matin sans écran, c’est un petit cadeau.",
+         "A morning without a screen is a little gift.",
+         "Ein Morgen ohne Bildschirm ist ein kleines Geschenk.",
+         "没有屏幕的早晨，是个小礼物。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, jamais avant le thé : le téléphone attend.",
+       "Me, never before the tea: the phone waits.",
+       "Ich nie vor dem Tee: das Handy wartet.",
+       "我从来不在喝茶前看：手机可以等。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le téléphone prend sa place peu à peu, chacun la sienne.",
+       "The phone takes its place little by little, each its own.",
+       "Das Handy nimmt nach und nach seinen Platz ein, bei jedem seinen.",
+       "手机一点点占据位置，每个人的位置不同。"
+      ],
+      [
+       "Je note, c’est une habitude à soi.",
+       "I note it, it is a personal habit.",
+       "Das merke ich mir, es ist eine persönliche Gewohnheit.",
+       "我记下了，这是个人的习惯。"
+      ],
+      [
+       "Ça en dit long sur le rythme du matin.",
+       "It says a lot about the morning rhythm.",
+       "Es sagt viel über den Morgenrhythmus.",
+       "这能说明很多关于早晨节奏的事。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-soir-calme",
+   "level": "A1",
+   "title": [
+    "Le soir",
+    "The evening",
+    "Der Abend",
+    "晚上"
+   ],
+   "opener": {
+    "examples": [
+     "le soir je reste chez moi",
+     "le soir je regarde la télé",
+     "le soir je lis",
+     "le soir je cuisine",
+     "le soir je me repose",
+     "le soir je ne sors pas",
+     "en général le soir je suis à la maison",
+     "le soir j'écoute de la musique",
+     "après le travail je rentre chez moi"
+    ],
+    "react": [
+     [
+      "Le soir, la maison redevient la maison.",
+      "In the evening the house becomes home again.",
+      "Am Abend wird das Haus wieder zum Zuhause.",
+      "到了晚上，房子又变回了家。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "soir",
+      "soirée"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu dînes à quelle heure ?",
+       "At what time do you have dinner?",
+       "Um wie viel Uhr isst du zu Abend?",
+       "你几点吃晚饭？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu manges le soir vers quelle heure ?",
+       "Around what time do you eat in the evening?",
+       "Gegen wie viel Uhr isst du abends?",
+       "你晚上大概几点吃饭？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "six heures",
+        "sept heures",
+        "vers sept heures",
+        "de bonne heure",
+        "tôt",
+        "à sept heures",
+        "à six heures",
+        "sept heures et demie",
+        "vers six heures",
+        "assez tôt",
+        "dès que je rentre"
+       ],
+       "react": [
+        [
+         "Dîner tôt, c’est une longue soirée devant soi.",
+         "Dining early leaves a long evening ahead.",
+         "Früh zu essen bedeutet einen langen Abend.",
+         "晚饭吃得早，晚上的时间就长。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "huit heures",
+        "vers huit heures",
+        "à huit heures",
+        "huit heures et demie",
+        "à huit heures et demie",
+        "vers neuf heures moins le quart",
+        "à huit heures pile",
+        "vers huit heures et demie"
+       ],
+       "react": [
+        [
+         "Vers huit heures, c’est l’heure où la ville se met à table.",
+         "Around eight is when the town sits down to eat.",
+         "Gegen acht setzt sich die Stadt zu Tisch.",
+         "八点前后，是整座城市坐下吃饭的时候。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "late",
+       "examples": [
+        "neuf heures",
+        "vers neuf heures",
+        "tard",
+        "dix heures",
+        "vers dix heures",
+        "à neuf heures",
+        "à dix heures",
+        "assez tard",
+        "après neuf heures",
+        "neuf heures et demie",
+        "vers onze heures"
+       ],
+       "react": [
+        [
+         "Dîner tard, c’est une vraie habitude du sud.",
+         "Dining late is a real habit of the south.",
+         "Spät zu essen ist eine echte Gewohnheit des Südens.",
+         "吃得晚，是很南方的习惯。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, vers huit heures, pas plus tard.",
+       "Me, around eight, no later.",
+       "Ich gegen acht Uhr, nicht später.",
+       "我大概八点，不会更晚。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque maison a son heure de table.",
+       "Every house has its dinner time.",
+       "Jedes Haus hat seine Tischzeit.",
+       "每个家都有自己的开饭时间。"
+      ],
+      [
+       "Je note l’heure, ça aide à imaginer la soirée.",
+       "I note the time, it helps picture the evening.",
+       "Ich merke mir die Uhrzeit, das hilft, sich den Abend vorzustellen.",
+       "我记下时间，这样好想象你的晚上。"
+      ],
+      [
+       "On s’organise toujours autour du dîner.",
+       "One always organises around dinner.",
+       "Man richtet sich immer nach dem Abendessen.",
+       "人总是围绕晚饭来安排。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Après le dîner, tu fais quoi ?",
+       "After dinner, what do you do?",
+       "Was machst du nach dem Abendessen?",
+       "晚饭后你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Et quand le repas est fini, tu fais quoi ?",
+       "And when the meal is over, what do you do?",
+       "Und wenn das Essen vorbei ist, was machst du?",
+       "吃完饭以后你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "screen",
+       "examples": [
+        "je regarde la télé",
+        "la télé",
+        "un film",
+        "une série",
+        "je regarde un film",
+        "je regarde une série",
+        "la télévision",
+        "des vidéos",
+        "j'écoute la radio",
+        "je regarde des vidéos",
+        "je joue sur mon ordinateur"
+       ],
+       "react": [
+        [
+         "Une série le soir, c’est un classique.",
+         "A series in the evening is a classic.",
+         "Eine Serie am Abend ist ein Klassiker.",
+         "晚上看一部剧，是经典安排。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "je lis",
+        "un livre",
+        "je lis un livre",
+        "je lis au lit",
+        "je lis un peu",
+        "mon livre",
+        "un roman",
+        "je lis le journal",
+        "je lis un magazine",
+        "je lis avant de dormir"
+       ],
+       "react": [
+        [
+         "Un livre, c’est un voyage avant de dormir.",
+         "A book is a trip before sleep.",
+         "Ein Buch ist eine Reise vor dem Schlafen.",
+         "书，是入睡前的一次旅行。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "je me repose",
+        "je me détends",
+        "rien",
+        "je range",
+        "je fais la vaisselle",
+        "j'appelle un ami",
+        "j'appelle ma famille",
+        "je me promène",
+        "un peu de ménage",
+        "je parle au téléphone",
+        "j'écoute de la musique",
+        "une promenade"
+       ],
+       "react": [
+        [
+         "Un soir tranquille, c’est le meilleur des remèdes.",
+         "A quiet evening is the best of remedies.",
+         "Ein ruhiger Abend ist das beste Heilmittel.",
+         "安静的晚上，是最好的良药。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je lis un chapitre, puis j’éteins la lumière.",
+       "I read a chapter, then turn off the light.",
+       "Ich lese ein Kapitel, dann mache ich das Licht aus.",
+       "我看一章书，然后关灯。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque soir a son petit programme.",
+       "Every evening has its little programme.",
+       "Jeder Abend hat sein kleines Programm.",
+       "每个晚上都有自己的小节目。"
+      ],
+      [
+       "On finit toujours par avoir son rituel du soir.",
+       "One always ends up with an evening ritual.",
+       "Am Ende hat man immer sein Abendritual.",
+       "人最后总会有自己的晚间仪式。"
+      ],
+      [
+       "Je vois une lampe allumée et du calme.",
+       "I see a lit lamp and calm.",
+       "Ich sehe eine brennende Lampe und Ruhe.",
+       "我看见一盏亮着的灯和一片安宁。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

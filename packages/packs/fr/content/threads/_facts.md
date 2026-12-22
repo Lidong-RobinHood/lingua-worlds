@@ -22,3 +22,8 @@ Déjà dans chat.json : Croix-Rousse, petite boutique, vit seule, voisine avec u
 - Amis : retrouvés dans un bar de la Croix-Rousse ; on discute, on joue aux cartes. Corvée détestée : le repassage, en regardant une série, gardé pour la fin.
 - Sorties à la journée : train, un sandwich et des fruits. Samedi soir : couchée vers minuit ; invite parfois Inès pour un film. Dimanche soir : prépare ses vêtements.
 - Week-end dernier : a suivi le carnet de sa grand-mère jusqu’à une vieille passerelle ; il lui reste trois pages du carnet à suivre.
+## routine
+- Réveil : se lève facilement après un thé chaud ; ouvre d’abord la fenêtre ; ne regarde jamais son téléphone avant le thé ; prend son temps (trente minutes pour le thé et le journal). Du matin depuis toujours, comme sa grand-mère ; pense mieux le matin avec un thé.
+- Soir : dîne vers huit heures ; lit un chapitre puis éteint ; se couche vers onze heures avec un dernier chapitre ; met un réveil, même le dimanche.
+- Journée pleine : les petites choses (appel, colis, message) ; cinq minutes avec un thé sur le balcon. Journée calme : sans réveil ni écran ; une soupe qui mijote en lisant.
+- Routine : aime savoir où sont ses clés ; changerait son heure de lever sans le faire. Jour préféré : vendredi (un verre avec Inès).
