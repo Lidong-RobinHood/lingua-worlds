@@ -39,7 +39,7 @@ export function PartnerList() {
             {d.title.text}
           </span>
           <span className="small muted">
-            {d.level} · {d.title.gloss[sl] ?? d.title.gloss['en']}
+            {d.level} · {d.title.gloss[sl] ?? d.title.gloss[entry?.pack.manifest.supportLanguages[0] ?? sl]}
           </span>
         </button>
       ))}

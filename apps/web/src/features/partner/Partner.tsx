@@ -6,7 +6,7 @@
 // helped. No grade, no score, no review evidence and no mastery: this is practice (golden rule 6). All text is a course or
 // authored line; the engine invents none. The step function is core's `HelpSteps`, reusable by the coming spoken call.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Dialogue, DialogueReport, DialogueRunner, LineDiff, Reply, TutorText } from '@lw/core/tutor';
+import type { Dialogue, DialogueReport, DialogueRunner, IntentMatcher, LineDiff, Reply, TutorText, askHelp, helpStep, missHelp, shownHelp, startHelp, touchHelp } from '@lw/core/tutor';
 import type { HelpState, HelpStep } from '@lw/core/tutor';
 import { AccentBar } from '../../ui/components/AccentBar';
 import { Screen } from '../../ui/components/Screen';
@@ -20,7 +20,8 @@ import { PartnerAvatar, lookFor } from './PartnerAvatar';
 import { useTPartner, type TPartner } from './useTPartner';
 import './partner.css';
 
-type Engine = typeof import('@lw/core/tutor');
+// the engine module, loaded on the first talk (a type only: nothing of it is in the screen chunk)
+type Engine = { DialogueRunner: typeof DialogueRunner; IntentMatcher: typeof IntentMatcher; startHelp: typeof startHelp; helpStep: typeof helpStep; shownHelp: typeof shownHelp; askHelp: typeof askHelp; touchHelp: typeof touchHelp; missHelp: typeof missHelp };
 
 interface HelpView {
   step: HelpStep;
@@ -80,6 +81,7 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
   const lang = pack.manifest.lang;
   const tl = pack.input?.inputAttrs.lang ?? pack.manifest.bcp47;
   const sl = supportLangFor(pack, uiLang);
+  const fb = pack.manifest.supportLanguages[0] ?? sl;
   const look = useMemo(() => lookFor(dialogue.id), [dialogue.id]);
 
   const [engine, setEngine] = useState<Engine | undefined>();
@@ -253,7 +255,7 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
   const title = dialogue.title.text;
   const sound = playable(current);
   const showText = !sound || subs;
-  const gloss = (x: TutorText | undefined) => x?.gloss[sl] ?? x?.gloss['en'] ?? '';
+  const gloss = (x: TutorText | undefined) => x?.gloss[sl] ?? x?.gloss[fb] ?? '';
 
   return (
     <Screen title={tp('partner.title')} back={{ label: tp('partner.title'), onClick: () => nav.go('/partner') }}>
@@ -266,9 +268,9 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
 
       {!started ? (
         <section className="card stack" data-testid="partner-intro" aria-label={title}>
-          <p>{dialogue.situation[sl] ?? dialogue.situation['en']}</p>
-          <p className="small">{tp('partner.goal', { goal: dialogue.goal[sl] ?? dialogue.goal['en'] ?? '' })}</p>
-          {dialogue.side && <p className="small muted">{tp('partner.side', { goal: dialogue.side[sl] ?? dialogue.side['en'] ?? '' })}</p>}
+          <p>{dialogue.situation[sl] ?? dialogue.situation[fb]}</p>
+          <p className="small">{tp('partner.goal', { goal: dialogue.goal[sl] ?? dialogue.goal[fb] ?? '' })}</p>
+          {dialogue.side && <p className="small muted">{tp('partner.side', { goal: dialogue.side[sl] ?? dialogue.side[fb] ?? '' })}</p>}
           <p className="muted small">{dialogue.level} · {t('common.unreviewed')}</p>
           <button type="button" className="btn btn-primary btn-study" data-testid="partner-start" disabled={!engine} onClick={start}>
             {engine ? tp('partner.start') : tp('partner.loading')}
@@ -405,17 +407,17 @@ function Talk({ entry, dialogue, tp }: { entry: PackEntry; dialogue: Dialogue; t
             </section>
           )}
 
-          {report && <Report key={round} report={report} dialogue={dialogue} sl={sl} tp={tp} onAgain={restart} onDone={() => nav.go('/partner')} />}
+          {report && <Report key={round} report={report} dialogue={dialogue} sl={sl} fb={fb} tp={tp} onAgain={restart} onDone={() => nav.go('/partner')} />}
         </>
       )}
     </Screen>
   );
 }
 
-function Report({ report, dialogue, sl, tp, onAgain, onDone }: { report: DialogueReport; dialogue: Dialogue; sl: string; tp: TPartner; onAgain(): void; onDone(): void }) {
+function Report({ report, dialogue, sl, fb, tp, onAgain, onDone }: { report: DialogueReport; dialogue: Dialogue; sl: string; fb: string; tp: TPartner; onAgain(): void; onDone(): void }) {
   const { t } = useI18n();
-  const goal = dialogue.goal[sl] ?? dialogue.goal['en'] ?? '';
-  const side = dialogue.side?.[sl] ?? dialogue.side?.['en'];
+  const goal = dialogue.goal[sl] ?? dialogue.goal[fb] ?? '';
+  const side = dialogue.side?.[sl] ?? dialogue.side?.[fb];
   return (
     <section className="stack card" data-testid="partner-report" aria-live="polite">
       <h2>{tp('partner.end.title')}</h2>

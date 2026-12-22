@@ -48,6 +48,6 @@ describe('es PhraseFinder on the full pack', () => {
     if (process.env.BENCH) console.log(`BENCH es: ${idx.size} rows, ${ms.toFixed(0)} ms total, ${yields} yields, longest slice ${longest.toFixed(1)} ms, heap +${mb.toFixed(1)} MB, 2 queries ${qms.toFixed(1)} ms`, '\n', bill.map((h) => `${h.row.text} | ${h.row.gloss.en}`), '\n', hotel.map((h) => `${h.row.text} | ${h.row.gloss.en}`));
     expect(idx.size).toBe(rows.length);
     expect(bill.length).toBeGreaterThan(0);
-    expect(bill[0]!.row.gloss.en.toLowerCase()).toContain('bill');
+    expect(bill[0]!.row.gloss['en']!.toLowerCase()).toContain('bill');
   }, 60000);
 });
