@@ -28,10 +28,16 @@
     ],
     "react": [
      [
-      "Yo no puedo, vendo libros, pero a veces hago pedidos desde casa.",
-      "I cannot, I sell books, but sometimes I do orders from home.",
-      "Ich kann nicht, ich verkaufe Bücher, aber manchmal erledige ich Bestellungen von zu Hause.",
-      "我不行，我卖书，不过有时在家处理订单。"
+      "¡En casa! Yo solo hago pedidos con el portátil, y a veces en pijama.",
+      "At home! I only do orders on my laptop, and sometimes in pyjamas.",
+      "Zu Hause! Ich mache nur Bestellungen am Laptop, manchmal im Schlafanzug.",
+      "在家！我只在笔记本电脑上下订单，有时还穿着睡衣。"
+     ],
+     [
+      "Me das un poco de envidia. Los libros no se venden solos desde mi sofá.",
+      "I am a little jealous. Books do not sell themselves from my sofa.",
+      "Ich bin ein bisschen neidisch. Bücher verkaufen sich nicht von meinem Sofa aus.",
+      "有点羡慕你。坐在沙发上可卖不了书。"
      ]
     ],
     "next": "s1",
@@ -52,10 +58,10 @@
     ],
     "reactNeg": [
      [
-      "Hay trabajos que piden estar en el sitio, el mío también.",
-      "Some jobs need you on site, mine too.",
-      "Manche Berufe erfordern Anwesenheit vor Ort, meiner auch.",
-      "有些工作需要人在现场，我的也是。"
+      "Yo tampoco, los libros no se venden desde el sofá.",
+      "Me neither, you cannot sell books from the sofa.",
+      "Ich auch nicht, vom Sofa aus verkauft man keine Bücher.",
+      "我也不行，坐在沙发上卖不了书。"
      ]
     ]
    },
@@ -85,118 +91,100 @@
      "id": "s1",
      "say": [
       [
-       "¿Dónde te sientas a trabajar en casa?",
-       "Where do you sit to work at home?",
-       "Wo setzt du dich zu Hause zum Arbeiten hin?",
-       "你在家坐在哪里工作？"
+       "Dime la verdad, ¿trabajas en pijama?",
+       "Tell me the truth, do you work in pyjamas?",
+       "Sag mal ehrlich, arbeitest du im Schlafanzug?",
+       "说实话，你穿着睡衣工作吗？"
       ]
      ],
      "again": [
       [
-       "¿Tienes un rincón para trabajar?",
-       "Do you have a corner to work in?",
-       "Hast du eine Ecke zum Arbeiten?",
-       "你有工作的角落吗？"
+       "¿Te vistes para trabajar en casa?",
+       "Do you get dressed to work at home?",
+       "Ziehst du dich fürs Homeoffice an?",
+       "在家工作你会换衣服吗？"
       ]
      ],
      "expects": [
       {
-       "id": "desk",
+       "id": "yes",
        "examples": [
-        "en mi escritorio",
-        "en una mesa",
-        "en mi mesa de trabajo",
-        "en mi despacho",
-        "en mi cuarto",
-        "en mi habitación",
-        "en un escritorio",
-        "en una mesa pequeña"
+        "sí",
+        "a veces",
+        "sí, siempre",
+        "en pijama",
+        "casi siempre",
+        "con camisa y pijama",
+        "en chándal",
+        "ropa cómoda",
+        "sí, por la mañana"
        ],
        "react": [
         [
-         "Un escritorio propio marca la frontera.",
-         "A desk of your own marks the border.",
-         "Ein eigener Schreibtisch markiert die Grenze.",
-         "专属书桌划出界线。"
+         "¡Ja, ja! Mientras la cámara no baje, no hay problema.",
+         "Ha ha! As long as the camera does not point down, no problem.",
+         "Haha! Solange die Kamera nicht nach unten zeigt, kein Problem.",
+         "哈哈！只要摄像头别往下拍就没事。"
         ]
        ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "yes"
       },
       {
-       "id": "sofa",
+       "id": "no",
        "examples": [
-        "en el sofá",
-        "en el salón",
-        "en la cama",
-        "en la cocina",
-        "en la mesa de la cocina",
-        "en el comedor",
-        "en la terraza",
-        "donde puedo"
+        "no",
+        "no, nunca",
+        "me visto siempre",
+        "con ropa normal",
+        "me ducho y me visto",
+        "no, qué va",
+        "en vaqueros",
+        "casi nunca"
        ],
        "react": [
         [
-         "Cómodo, hasta que duele la espalda.",
-         "Comfortable, until your back hurts.",
-         "Bequem, bis der Rücken schmerzt.",
-         "舒服，直到腰疼。"
+         "¡Qué disciplina! A mí el pijama me dura hasta mediodía.",
+         "What discipline! My pyjamas last until noon.",
+         "Was für eine Disziplin! Mein Schlafanzug hält bis mittags.",
+         "真自律！我的睡衣能穿到中午。"
         ]
        ],
-       "next": "s2"
-      },
-      {
-       "id": "out",
-       "examples": [
-        "en una cafetería",
-        "en un café",
-        "en la biblioteca",
-        "en la oficina",
-        "fuera de casa",
-        "en un coworking",
-        "en el parque",
-        "en la calle"
-       ],
-       "react": [
-        [
-         "Salir cambia el humor.",
-         "Going out changes the mood.",
-         "Rauszugehen verändert die Stimmung.",
-         "出门能换心情。"
-        ]
-       ],
-       "next": "s2"
+       "next": "s2",
+       "answer": "no"
       }
      ],
      "takes": [
-      "place"
+      "yesno",
+      "thing"
      ],
      "back": [
       [
-       "Cuando trabajo en casa, uso la mesa del salón.",
-       "When I work at home, I use the living-room table.",
-       "Wenn ich zu Hause arbeite, benutze ich den Wohnzimmertisch.",
-       "在家工作时，我用客厅的桌子。"
+       "Yo sí. Mis pedidos de libros siempre salen en zapatillas.",
+       "I do. My book orders are always made in slippers.",
+       "Ich schon. Meine Buchbestellungen mache ich immer in Hausschuhen.",
+       "我会。我的图书订单都是穿着拖鞋下的。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Mira por dónde.",
-       "Look at that.",
-       "Sieh mal an.",
-       "看看这个。"
+       "Yo me pongo una camisa bonita y debajo, el pijama.",
+       "I put on a nice shirt and, underneath, pyjamas.",
+       "Ich ziehe eine schöne Bluse an, und unten den Schlafanzug.",
+       "我上面穿件漂亮衬衫，下面还是睡衣。"
       ],
       [
-       "Mi mesa del salón se convierte en oficina a las diez y en cena a las nueve.",
-       "My living-room table becomes an office at ten and a dinner table at nine.",
-       "Mein Wohnzimmertisch wird um zehn zum Büro und abends um neun zum Esstisch.",
-       "我的客厅桌子十点是办公桌，晚上九点是饭桌。"
+       "A mí el gato de Pilar se me sienta en el teclado, vista lo que vista.",
+       "Pilar's cat sits on my keyboard whatever I wear.",
+       "Pilars Katze setzt sich auf meine Tastatur, egal, was ich anhabe.",
+       "不管我穿什么，皮拉尔的猫都会坐到我的键盘上。"
       ],
       [
-       "Un sitio fijo separa el trabajo del descanso.",
-       "A fixed place separates work from rest.",
-       "Ein fester Platz trennt Arbeit und Ruhe.",
-       "固定位置能把工作和休息分开。"
+       "¡Ja, ja! Tu secreto está a salvo conmigo.",
+       "Ha ha! Your secret is safe with me.",
+       "Haha! Dein Geheimnis ist bei mir sicher.",
+       "哈哈！你的秘密在我这儿很安全。"
       ]
      ]
     },
@@ -204,10 +192,10 @@
      "id": "s2",
      "say": [
       [
-       "¿Qué echas de menos de la oficina?",
-       "What do you miss about the office?",
-       "Was vermisst du am Büro?",
-       "你想念办公室的什么？"
+       "¿Y qué echas de menos de la oficina?",
+       "And what do you miss about the office?",
+       "Und was fehlt dir vom Büro?",
+       "那你想念办公室的什么？"
       ]
      ],
      "again": [
@@ -233,10 +221,10 @@
        ],
        "react": [
         [
-         "Sin gente, los días se alargan.",
-         "Without people, the days stretch.",
-         "Ohne Leute werden die Tage lang.",
-         "身边没人，日子变长。"
+         "Claro, en casa no hay con quién comentar nada. Bueno, sí: las plantas.",
+         "Of course, at home there is nobody to chat to. Well, the plants.",
+         "Klar, zu Hause kann man mit keinem reden. Doch: mit den Pflanzen.",
+         "是啊，在家没人可以聊。哦，有：植物。"
         ]
        ],
        "next": "s3"
@@ -247,18 +235,16 @@
         "nada",
         "no echo nada de menos",
         "nada, estoy mejor en casa",
-        "la tranquilidad",
         "me gusta más en casa",
-        "el café",
-        "la rutina",
-        "ir en metro"
+        "nada, la verdad",
+        "nada de nada"
        ],
        "react": [
         [
-         "Ya, normal.",
-         "Yes, normal.",
-         "Ja, normal.",
-         "嗯，正常。"
+         "¡Ja, ja! Eso no se lo digas a tu jefe.",
+         "Ha ha! Do not tell your boss that.",
+         "Haha! Sag das bloß nicht deinem Chef.",
+         "哈哈！这话可别告诉你老板。"
         ]
        ],
        "next": "s3"
@@ -277,10 +263,31 @@
        ],
        "react": [
         [
-         "Un buen equipo se echa de menos pronto.",
-         "Good equipment is missed quickly.",
-         "Gute Ausrüstung vermisst man schnell.",
-         "好设备很快就会让人想念。"
+         "Ya. Yo en casa trabajo con una silla de la cocina, y mi espalda lo sabe.",
+         "Right. At home I work on a kitchen chair, and my back knows it.",
+         "Ja. Ich arbeite zu Hause auf einem Küchenstuhl, und mein Rücken merkt es.",
+         "嗯。我在家用厨房的椅子工作，背可清楚了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "habit",
+       "examples": [
+        "el café",
+        "la rutina",
+        "ir en metro",
+        "el café de la máquina",
+        "salir de casa",
+        "el camino",
+        "la tranquilidad"
+       ],
+       "react": [
+        [
+         "¡Claro! Al final se echan de menos las cosas más tontas.",
+         "Of course! In the end you miss the silliest things.",
+         "Klar! Am Ende fehlen einem die kleinsten Dinge.",
+         "当然！到头来想念的都是些小事。"
         ]
        ],
        "next": "s3"
@@ -291,31 +298,31 @@
      ],
      "back": [
       [
-       "Yo echo de menos hablar con mi compañera mientras trabajamos.",
-       "I miss chatting with my colleague while we work.",
-       "Ich vermisse es, mit meiner Kollegin zu reden, während wir arbeiten.",
-       "我想念工作时和同事聊天。"
+       "Yo, en casa, echo de menos a Julia. Y sus galletas.",
+       "At home, I miss Julia. And her biscuits.",
+       "Zu Hause fehlt mir Julia. Und ihre Kekse.",
+       "在家我会想胡莉娅。还有她的饼干。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Eso sí.",
-       "That is true.",
-       "Das stimmt.",
-       "这倒是。"
+       "Yo echo de menos hasta la campanilla de la puerta.",
+       "I even miss the little bell on the door.",
+       "Mir fehlt sogar das Türglöckchen.",
+       "我连店门的小铃铛都想念。"
       ],
       [
-       "Yo echaría de menos el ruido de la puerta de la tienda al abrirse.",
-       "I would miss the noise of the shop door opening.",
-       "Ich würde das Geräusch der sich öffnenden Ladentür vermissen.",
-       "我会想念店门打开的声响。"
+       "Bueno, y a cambio tienes tu propia cocina.",
+       "Well, in exchange you have your own kitchen.",
+       "Na ja, dafür hast du deine eigene Küche.",
+       "好在有自己的厨房作补偿。"
       ],
       [
-       "Con el tiempo una se da cuenta de lo que faltaba.",
-       "In time you notice what was missing.",
-       "Mit der Zeit merkt man, was fehlte.",
-       "时间久了才发现缺了什么。"
+       "Pues fíjate, a mí me pasa los domingos con la librería.",
+       "You know, I feel that about the bookshop on Sundays.",
+       "Weißt du, mir geht es sonntags so mit der Buchhandlung.",
+       "你看，我星期天对书店也有这种感觉。"
       ]
      ]
     },
@@ -325,7 +332,7 @@
       [
        "¿Con quién hablas durante el día?",
        "Who do you talk to during the day?",
-       "Mit wem sprichst du tagsüber?",
+       "Mit wem redest du tagsüber?",
        "白天你跟谁说话？"
       ]
      ],
@@ -352,10 +359,10 @@
        ],
        "react": [
         [
-         "Mensajes y llamadas mantienen al equipo.",
-         "Messages and calls keep the team going.",
-         "Nachrichten und Anrufe halten das Team zusammen.",
-         "消息和电话维系着团队。"
+         "Y siempre hay uno con el micrófono apagado, seguro.",
+         "And there is always one with the microphone off, I bet.",
+         "Und immer hat einer das Mikro aus, bestimmt.",
+         "肯定总有一个人忘了开麦克风。"
         ]
        ],
        "next": "@end"
@@ -374,10 +381,10 @@
        ],
        "react": [
         [
-         "Con compañía en casa se lleva mejor.",
-         "With company at home it is easier.",
-         "Mit Gesellschaft zu Hause geht es leichter.",
-         "家里有人陪就轻松些。"
+         "¡Qué buena compañía! Así el día se hace corto.",
+         "Such good company! It makes the day short.",
+         "So gute Gesellschaft! Da vergeht der Tag schnell.",
+         "有这样的陪伴真好！一天过得很快。"
         ]
        ],
        "next": "@end"
@@ -396,10 +403,10 @@
        ],
        "react": [
         [
-         "Un día en silencio también rinde.",
-         "A silent day can be productive too.",
-         "Ein stiller Tag kann auch produktiv sein.",
-         "安静的一天也很高效。"
+         "Pues hoy has hablado conmigo, eso ya cuenta.",
+         "Well, today you have talked to me, that counts.",
+         "Na, heute hast du mit mir geredet, das zählt schon.",
+         "那今天你跟我说话了，也算数。"
         ]
        ],
        "next": "@end"
@@ -410,31 +417,31 @@
      ],
      "back": [
       [
-       "Yo hablo con mis clientes y con Julia, por teléfono.",
-       "I talk to my customers and with Julia, on the phone.",
-       "Ich spreche mit meinen Kunden und mit Julia, am Telefon.",
-       "我和顾客，还有胡莉娅通电话。"
+       "Yo llamo a Julia con cualquier excusa.",
+       "I call Julia with any excuse.",
+       "Ich rufe Julia unter jedem Vorwand an.",
+       "我随便找个借口就给胡莉娅打电话。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Ah, bien.",
-       "Ah, good.",
-       "Ach, gut.",
-       "啊，不错。"
+       "Yo acabo hablando con los geranios, así que no digo nada.",
+       "I end up talking to the geraniums, so I cannot say anything.",
+       "Ich rede am Ende mit den Geranien, also sage ich nichts.",
+       "我最后是跟天竺葵说话，所以我没资格说什么。"
       ],
       [
-       "Cuando trabajo en casa, la voz de Julia al teléfono es mi radio.",
-       "When I work at home, Julia's voice on the phone is my radio.",
-       "Wenn ich zu Hause arbeite, ist Julias Stimme am Telefon mein Radio.",
-       "在家工作时，胡莉娅在电话里的声音就是我的收音机。"
+       "Una llamada a media mañana lo arregla todo.",
+       "A call mid-morning fixes everything.",
+       "Ein Anruf am Vormittag, und alles ist gut.",
+       "上午打个电话，什么都好了。"
       ],
       [
-       "Hablar un rato corta el día en dos.",
-       "Talking a while cuts the day in two.",
-       "Ein Gespräch zwischendurch teilt den Tag in zwei.",
-       "聊一会儿能把一天分成两半。"
+       "Vale. A mí Pilar me toca el timbre cada dos horas.",
+       "Okay. Pilar rings my bell every two hours.",
+       "Okay. Bei mir klingelt Pilar alle zwei Stunden.",
+       "好。皮拉尔每两小时来按一次我的门铃。"
       ]
      ]
     }
@@ -464,10 +471,16 @@
     ],
     "react": [
      [
-      "Yo estoy preparando un rincón de libros de viajes en la tienda.",
-      "I am preparing a corner of travel books in the shop.",
-      "Ich bereite in der Buchhandlung eine Ecke mit Reisebüchern vor.",
-      "我正在店里布置一个旅行书角。"
+      "¡Uy, un proyecto! Yo estoy montando un rincón de libros de viajes.",
+      "Oh, a project! I am setting up a corner of travel books.",
+      "Oh, ein Projekt! Ich richte gerade eine Ecke mit Reisebüchern ein.",
+      "哦，项目！我正在布置一个旅行书角。"
+     ],
+     [
+      "¡Cuenta, cuenta! Yo ando con un rincón de viajes y sueño ya con las estanterías.",
+      "Tell me more! I am busy with a travel corner and already dreaming of shelves.",
+      "Erzähl, erzähl! Ich plane eine Reiseecke und träume schon von den Regalen.",
+      "快说说！我正忙着弄旅行角，连做梦都是书架。"
      ]
     ],
     "next": "s1",
@@ -479,10 +492,10 @@
     ],
     "reactNeg": [
      [
-      "Sin proyectos, el trabajo va más tranquilo.",
-      "Without projects, work goes more calmly.",
-      "Ohne Projekte läuft die Arbeit ruhiger.",
-      "没有项目，工作更平静。"
+      "Pues disfruta de la calma. Yo tengo la tienda llena de cajas por el mío.",
+      "Then enjoy the calm. My shop is full of boxes because of mine.",
+      "Dann genieß die Ruhe. Wegen meinem steht der Laden voller Kisten.",
+      "那就享受清闲吧。因为我那个项目，店里堆满了箱子。"
      ]
     ]
    },
@@ -512,10 +525,10 @@
      "id": "s1",
      "say": [
       [
-       "¿Y de qué trata, exactamente?",
-       "And what is it about, exactly?",
-       "Und worum geht es dabei genau?",
-       "具体是关于什么的？"
+       "¿De qué va tu proyecto?",
+       "What is your project about?",
+       "Worum geht es bei deinem Projekt?",
+       "你的项目是关于什么的？"
       ]
      ],
      "again": [
@@ -541,10 +554,10 @@
        ],
        "react": [
         [
-         "Con la tecnología hay que probar mucho.",
-         "With technology there is a lot to test.",
-         "Bei Technik muss man viel testen.",
-         "做技术要多试。"
+         "¡Madre mía! Yo me peleo con la impresora, así que te admiro.",
+         "Goodness! I fight with the printer, so I admire you.",
+         "Meine Güte! Ich streite schon mit dem Drucker, also bewundere ich dich.",
+         "我的天！我连打印机都搞不定，所以很佩服你。"
         ]
        ],
        "next": "s2"
@@ -563,10 +576,10 @@
        ],
        "react": [
         [
-         "Con personas, nunca en línea recta.",
-         "With people, never in a straight line.",
-         "Mit Menschen nie geradlinig.",
-         "涉及人的事，从不是直线。"
+         "Con gente de por medio, aburrido no va a ser.",
+         "With people involved, it will not be boring.",
+         "Mit Menschen dabei wird es bestimmt nicht langweilig.",
+         "跟人打交道，肯定不会无聊。"
         ]
        ],
        "next": "s2"
@@ -585,10 +598,10 @@
        ],
        "react": [
         [
-         "Ver el resultado al acabar, qué satisfacción.",
-         "Seeing the result at the end, what satisfaction.",
-         "Das Ergebnis am Ende zu sehen, was für eine Genugtuung.",
-         "完成时看到成果，真有成就感。"
+         "¡Qué ilusión ver crecer algo así! Yo con una estantería ya estoy orgullosa.",
+         "How exciting to watch something like that grow! I am proud of a single shelf.",
+         "Wie schön, so etwas wachsen zu sehen! Ich bin schon auf ein Regal stolz.",
+         "看着这样的东西一点点成形，真棒！我装个书架就很得意了。"
         ]
        ],
        "next": "s2"
@@ -599,31 +612,31 @@
      ],
      "back": [
       [
-       "Mi rincón es para gente que sueña con viajar.",
-       "My corner is for people who dream of travelling.",
-       "Meine Ecke ist für Leute, die vom Reisen träumen.",
-       "我的书角是给梦想旅行的人的。"
+       "Lo mío es un rincón con mapas, libros de viajes y una silla cómoda.",
+       "Mine is a corner with maps, travel books and a comfortable chair.",
+       "Bei mir ist es eine Ecke mit Karten, Reisebüchern und einem bequemen Stuhl.",
+       "我的是一个角落，有地图、旅行书和一把舒服的椅子。"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Anda, qué interesante idea.",
-       "Well, what an idea.",
-       "Na, was für eine Idee.",
-       "哟，这个主意挺有意思。"
+       "El mío, de momento, son tres cajas y muchas ideas.",
+       "Mine, for now, is three boxes and lots of ideas.",
+       "Meins besteht im Moment aus drei Kisten und vielen Ideen.",
+       "我的目前只有三个箱子和一堆想法。"
       ],
       [
-       "Mi rincón de viajes aún no tiene ni estantería, solo ideas en un cuaderno.",
-       "My travel corner does not even have a shelf yet, only ideas in a notebook.",
-       "Meine Reiseecke hat noch nicht einmal ein Regal, nur Ideen in einem Heft.",
-       "我的旅行角还没有书架，只有笔记本里的想法。"
+       "Eso me lo tienes que explicar un día con un café delante.",
+       "You have to explain that to me one day over a coffee.",
+       "Das musst du mir mal bei einem Kaffee erklären.",
+       "哪天你得边喝咖啡边给我讲讲。"
       ],
       [
-       "Un proyecto suena mejor cuando lo cuenta quien lo hace.",
-       "A project sounds better told by the one who does it.",
-       "Ein Projekt klingt besser, wenn es der erzählt, der es macht.",
-       "由做的人讲出来，项目听起来更好。"
+       "¡Mira tú! Y yo aquí peleándome con una estantería.",
+       "Well, well! And here I am fighting with a shelf.",
+       "Sieh an! Und ich kämpfe hier mit einem Regal.",
+       "瞧！而我还在这儿跟书架较劲。"
       ]
      ]
     },
@@ -660,10 +673,10 @@
        ],
        "react": [
         [
-         "Solo, con libertad y mucha tarea.",
-         "Alone, with freedom and lots of tasks.",
-         "Allein, mit Freiheit und viel zu tun.",
-         "一个人，自由也活多。"
+         "Uf, todo para ti. Lo bueno es que nadie te discute nada.",
+         "Oh, all on you. The good thing is that nobody argues with you.",
+         "Uff, alles an dir. Das Gute ist, dass dir keiner widerspricht.",
+         "哎，全靠你了。好处是没人跟你争。"
         ]
        ],
        "next": "s3"
@@ -682,10 +695,10 @@
        ],
        "react": [
         [
-         "En equipo lo difícil es ponerse de acuerdo.",
-         "In a team the hard part is agreeing.",
-         "Im Team ist das Schwierige, sich zu einigen.",
-         "团队里最难的是达成一致。"
+         "¡Mejor así! Alguien para ayudar y alguien para echarle la culpa.",
+         "Better that way! Someone to help and someone to blame.",
+         "Besser so! Jemand, der hilft, und jemand, der schuld ist.",
+         "这样更好！有人帮忙，也有人背锅。"
         ]
        ],
        "next": "s3"
@@ -704,10 +717,10 @@
        ],
        "react": [
         [
-         "Dos ya son un equipo pequeño y eficaz.",
-         "Two are already a small and effective team.",
-         "Zwei sind schon ein kleines, wirksames Team.",
-         "两个人就是小而高效的团队。"
+         "Con una persona que te entienda, basta. Julia y yo casi ni hablamos ya.",
+         "One person who gets you is enough. Julia and I hardly need to talk any more.",
+         "Eine Person, die dich versteht, reicht. Julia und ich müssen kaum noch reden.",
+         "有一个懂你的人就够了。我和胡莉娅几乎都不用说话了。"
         ]
        ],
        "next": "s3"
@@ -719,31 +732,31 @@
      ],
      "back": [
       [
-       "Yo trabajo con Julia, y mi jefe da su opinión.",
-       "I work with Julia, and my boss gives his opinion.",
-       "Ich arbeite mit Julia, und mein Chef gibt seine Meinung ab.",
-       "我和胡莉娅一起做，老板提意见。"
+       "Yo lo hago con Julia. Mi jefe pasa, mira y dice «mmm».",
+       "I do it with Julia. My boss walks by, looks and says \"mmm\".",
+       "Ich mache es mit Julia. Mein Chef kommt vorbei, schaut und sagt „mmm“.",
+       "我和胡莉娅一起做。老板路过看看，说声“嗯”。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Ya, vale.",
-       "Yes, okay.",
-       "Ja, okay.",
-       "嗯，好。"
+       "Vale. Yo elijo los libros, Julia pinta los carteles y nadie barre.",
+       "Okay. I choose the books, Julia paints the signs and nobody sweeps.",
+       "Okay. Ich suche die Bücher aus, Julia malt die Schilder, und keiner fegt.",
+       "好。我选书，胡莉娅画海报，没人扫地。"
       ],
       [
-       "Julia dibuja los carteles y yo escojo los libros.",
-       "Julia draws the posters and I choose the books.",
-       "Julia zeichnet die Plakate, und ich suche die Bücher aus.",
-       "胡莉娅画海报，我选书。"
+       "Lo difícil siempre es ponerse de acuerdo, hasta con uno mismo.",
+       "The hard part is always agreeing, even with yourself.",
+       "Schwer ist immer, sich einig zu werden, sogar mit sich selbst.",
+       "难的总是达成一致，哪怕是跟自己。"
       ],
       [
-       "Con otra persona el proyecto toma otro camino.",
-       "With another person the project takes another path.",
-       "Mit einer anderen Person nimmt das Projekt einen anderen Weg.",
-       "有别人加入，项目会走另一条路。"
+       "Pues que no falte el café, que es quien más trabaja.",
+       "Make sure there is coffee, it does most of the work.",
+       "Hauptsache, es gibt Kaffee, der arbeitet am meisten.",
+       "咖啡可不能少，它才是最卖力的。"
       ]
      ]
     },
@@ -751,118 +764,158 @@
      "id": "s3",
      "say": [
       [
-       "¿Para cuándo tiene que estar terminado?",
-       "By when does it have to be finished?",
-       "Bis wann muss es fertig sein?",
-       "什么时候必须完成？"
+       "¿Qué parte del proyecto se te hace más cuesta arriba?",
+       "Which part of the project is the hardest for you?",
+       "Welcher Teil des Projekts fällt dir am schwersten?",
+       "项目里哪部分最让你头疼？"
       ]
      ],
      "again": [
       [
-       "¿Cuándo piensas acabarlo?",
-       "When do you plan to finish it?",
-       "Wann willst du fertig werden?",
-       "你打算什么时候完成？"
+       "¿Qué te da más trabajo?",
+       "What gives you the most work?",
+       "Was macht dir am meisten Arbeit?",
+       "最费劲的是哪部分？"
       ]
      ],
      "expects": [
       {
-       "id": "soon",
+       "id": "time",
        "examples": [
-        "pronto",
-        "la semana que viene",
-        "este mes",
-        "en unos días",
-        "para mañana",
-        "para el viernes",
-        "en poco tiempo",
-        "dentro de poco"
+        "el tiempo",
+        "no hay tiempo",
+        "la fecha",
+        "terminar a tiempo",
+        "los plazos",
+        "las prisas",
+        "falta tiempo",
+        "acabarlo",
+        "terminarlo"
        ],
        "react": [
         [
-         "¡Ánimo!",
-         "Keep going!",
-         "Nur Mut!",
-         "加油！"
+         "Ya, siempre faltan dos días. Da igual cuántos te den.",
+         "Yes, you are always two days short. No matter how many they give you.",
+         "Ja, es fehlen immer zwei Tage. Egal, wie viele man dir gibt.",
+         "是啊，总是差两天。给多少天都一样。"
         ]
        ],
        "next": "@end"
       },
       {
-       "id": "later",
+       "id": "people",
        "examples": [
-        "dentro de unos meses",
-        "para el año que viene",
-        "el año que viene",
-        "para el verano",
-        "en primavera",
-        "a final de año",
-        "en unos meses",
-        "para otoño"
+        "la gente",
+        "el equipo",
+        "ponernos de acuerdo",
+        "las reuniones",
+        "el jefe",
+        "los clientes",
+        "hablar con todos",
+        "coordinar a la gente"
        ],
        "react": [
         [
-         "Con tiempo, sale bien.",
-         "With time, it turns out well.",
-         "Mit Zeit wird es gut.",
-         "时间充裕就能做好。"
+         "¡Ay, sí! Las cosas no protestan, la gente un poco más.",
+         "Oh yes! Things do not complain, people do a bit more.",
+         "Oh ja! Dinge meckern nicht, Menschen schon eher.",
+         "哎，对！东西不会抱怨，人可就不一定了。"
         ]
        ],
        "next": "@end"
       },
       {
-       "id": "open",
+       "id": "start",
        "examples": [
-        "no sé",
-        "no hay fecha",
-        "no hay plazo",
-        "cuando esté listo",
-        "cuando acabe",
-        "sin fecha",
-        "no tiene fecha",
-        "depende"
+        "empezar",
+        "las ideas",
+        "tener ideas",
+        "el principio",
+        "saber por dónde empezar",
+        "organizarlo todo",
+        "la organización",
+        "los detalles"
        ],
        "react": [
         [
-         "Sin fecha, la calidad suele ganar.",
-         "Without a date, quality usually wins.",
-         "Ohne Termin gewinnt meist die Qualität.",
-         "没有期限，质量通常更占上风。"
+         "Te entiendo. Yo ordeno la mesa tres veces antes de empezar algo.",
+         "I understand. I tidy my desk three times before I start anything.",
+         "Verstehe ich. Ich räume dreimal den Tisch auf, bevor ich etwas anfange.",
+         "我懂。我开始做事之前，桌子得收拾三遍。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "nada",
+        "no es difícil",
+        "es fácil",
+        "nada en especial",
+        "no sé"
+       ],
+       "react": [
+        [
+         "¡Pues dame un poco de esa calma!",
+         "Then give me some of that calm!",
+         "Dann gib mir was von dieser Ruhe ab!",
+         "那也分我一点这份从容吧！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "todo",
+        "todo es difícil",
+        "un poco de todo",
+        "casi todo",
+        "todo, la verdad"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Entonces hoy te invito yo al café.",
+         "Ha ha! Then the coffee is on me today.",
+         "Haha! Dann lade ich dich heute zum Kaffee ein.",
+         "哈哈！那今天的咖啡我请。"
         ]
        ],
        "next": "@end"
       }
      ],
      "takes": [
-      "time"
+      "thing",
+      "person"
      ],
      "back": [
       [
-       "Quiero tenerlo listo para la primavera, con las flores.",
-       "I want to have it ready by spring, with the flowers.",
-       "Ich möchte es bis zum Frühling fertig haben, mit den Blumen.",
-       "我想在春天前做好，赶上花开。"
+       "Para mí, decidir qué libros se quedan fuera. Los quiero todos.",
+       "For me, deciding which books to leave out. I want them all.",
+       "Für mich: zu entscheiden, welche Bücher draußen bleiben. Ich will sie alle.",
+       "对我来说，是决定哪些书放不进去。每本我都想要。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Anda, mira.",
-       "Well, look.",
-       "Na sieh mal.",
-       "来，看看。"
+       "Julia y yo discutimos una semana por el color de un cartel.",
+       "Julia and I argued for a week about the colour of a sign.",
+       "Julia und ich haben eine Woche über die Farbe eines Schilds gestritten.",
+       "我和胡莉娅为一张海报的颜色争了一个星期。"
       ],
       [
-       "Mi fecha buena es cuando florezcan los naranjos, aunque sea inventada.",
-       "My good date is when the orange trees bloom, even if invented.",
-       "Mein gutes Datum ist, wenn die Orangenbäume blühen, auch wenn es erfunden ist.",
-       "我的好日子是橙树开花的时候，虽然是自己编的。"
+       "Bueno, cuando acabe todo, habrá que celebrarlo.",
+       "Well, when it is all over, we will have to celebrate.",
+       "Na ja, wenn alles fertig ist, müssen wir feiern.",
+       "等全部完成了，得庆祝一下。"
       ],
       [
-       "Con una fecha en la cabeza, se trabaja distinto.",
-       "With a date in your head, you work differently.",
-       "Mit einem Datum im Kopf arbeitet man anders.",
-       "心里有个日期，干活就不一样。"
+       "Yo lo difícil lo hago siempre con galletas al lado.",
+       "I always do the hard parts with biscuits next to me.",
+       "Das Schwierige mache ich immer mit Keksen neben mir.",
+       "难的部分我总要放一盘饼干在旁边才干。"
       ]
      ]
     }
@@ -893,10 +946,16 @@
     ],
     "react": [
      [
-      "A veces hace falta cambiar de aire para ver las cosas distintas.",
-      "Sometimes you need a change of air to see things differently.",
-      "Manchmal braucht man einen Tapetenwechsel, um die Dinge anders zu sehen.",
-      "有时需要换换环境，才能看到事物的不同。"
+      "Ya, a veces apetece algo nuevo. Yo sueño con vender flores.",
+      "Yes, sometimes you feel like something new. I dream of selling flowers.",
+      "Ja, manchmal hat man Lust auf was Neues. Ich träume davon, Blumen zu verkaufen.",
+      "是啊，有时候就想来点新的。我梦想着卖花。"
+     ],
+     [
+      "¡Uy, cambios! Yo estoy bien entre libros, pero también tengo mi plan secreto.",
+      "Oh, changes! I am happy among books, but I have my secret plan too.",
+      "Oh, Veränderungen! Mir geht es gut zwischen Büchern, aber ich habe auch meinen Geheimplan.",
+      "哦，要变动！我在书堆里挺好，不过也有个秘密计划。"
      ]
     ],
     "next": "s1",
@@ -920,10 +979,10 @@
     ],
     "reactNeg": [
      [
-      "Estar a gusto donde uno está ya es mucho.",
-      "Being content where you are is already a lot.",
-      "Sich dort wohlzufühlen, wo man ist, ist schon viel.",
-      "在原地过得自在，已经很不错了。"
+      "¡Pues qué bien estar a gusto! Aunque todos soñamos con algo, yo con flores.",
+      "How good to be happy where you are! Though we all dream of something; for me it is flowers.",
+      "Schön, wenn man sich wohlfühlt! Aber alle träumen von etwas, ich von Blumen.",
+      "做得开心真好！不过人人都有个梦，我的是花。"
      ]
     ]
    },
@@ -953,18 +1012,18 @@
      "id": "s1",
      "say": [
       [
-       "¿Qué te gustaría hacer en su lugar?",
-       "What would you like to do instead?",
-       "Was würdest du stattdessen gern machen?",
-       "你想换成做什么？"
+       "¿A qué te gustaría dedicarte, si pudieras elegir?",
+       "What would you like to do, if you could choose?",
+       "Was würdest du gern machen, wenn du es dir aussuchen könntest?",
+       "要是能选，你想做什么工作？"
       ]
      ],
      "again": [
       [
-       "¿Y a qué te gustaría dedicarte?",
-       "And what would you like to do for a living?",
-       "Und womit würdest du dich gern beschäftigen?",
-       "你想从事什么？"
+       "¿Cuál sería tu trabajo ideal?",
+       "What would your ideal job be?",
+       "Was wäre dein Traumberuf?",
+       "你理想的工作是什么？"
       ]
      ],
      "expects": [
@@ -982,10 +1041,10 @@
        ],
        "react": [
         [
-         "Con las manos, los resultados se tocan.",
-         "With the hands, results can be touched.",
-         "Mit den Händen kann man die Ergebnisse anfassen.",
-         "动手做的成果摸得着。"
+         "¡Qué bonito! Por la tarde miras la mesa y ahí está lo que has hecho.",
+         "How lovely! In the evening you look at the table and there is what you have made.",
+         "Wie schön! Abends schaust du auf den Tisch, und da liegt, was du gemacht hast.",
+         "真好！傍晚看看桌上，就是你亲手做的东西。"
         ]
        ],
        "next": "s2"
@@ -1004,10 +1063,10 @@
        ],
        "react": [
         [
-         "Cansa, pero se aprende mucho.",
-         "It tires, but you learn a lot.",
-         "Es ermüdet, aber man lernt viel.",
-         "累，但学到很多。"
+         "Eso cansa, pero vuelves a casa con mil historias.",
+         "That is tiring, but you come home with a thousand stories.",
+         "Das ist anstrengend, aber du kommst mit tausend Geschichten nach Hause.",
+         "会累，不过回家时能带回一千个故事。"
         ]
        ],
        "next": "s2"
@@ -1026,10 +1085,10 @@
        ],
        "react": [
         [
-         "Crear algo propio, buen motivo para madrugar.",
-         "Creating something of your own, a good reason to get up early.",
-         "Etwas Eigenes zu schaffen, ein guter Grund, früh aufzustehen.",
-         "创造自己的东西，是早起的好理由。"
+         "¡Me encanta! Y si un día sale un libro, lo pongo en el escaparate.",
+         "I love it! And if one day there is a book, I will put it in the window.",
+         "Toll! Und wenn mal ein Buch daraus wird, kommt es ins Schaufenster.",
+         "太棒了！哪天要是出了书，我就摆进橱窗。"
         ]
        ],
        "next": "s2"
@@ -1048,10 +1107,10 @@
        ],
        "react": [
         [
-         "No saberlo aún es buen punto de partida.",
-         "Not knowing yet is a good starting point.",
-         "Es noch nicht zu wissen, ist ein guter Ausgangspunkt.",
-         "还不知道，是个好起点。"
+         "Normal. Yo tardé años en saber lo de las flores.",
+         "That is normal. It took me years to know about the flowers.",
+         "Normal. Bei mir hat es Jahre gedauert, bis ich das mit den Blumen wusste.",
+         "正常。我也是过了好多年才知道自己想卖花。"
         ]
        ],
        "next": "s2"
@@ -1062,31 +1121,31 @@
      ],
      "back": [
       [
-       "A mí me gustaría tener un jardín de flores y venderlas.",
-       "I would like to have a flower garden and sell the flowers.",
-       "Ich hätte gern einen Blumengarten und würde die Blumen verkaufen.",
-       "我想有个花园，卖花。"
+       "Yo tendría un jardín y vendería flores en el mercado. Con lo mal que se me dan los geranios...",
+       "I would have a garden and sell flowers at the market. And I am so bad with geraniums...",
+       "Ich hätte einen Garten und würde Blumen auf dem Markt verkaufen. Dabei kann ich nicht mal Geranien ...",
+       "我想有个花园，在市场上卖花。可我连天竺葵都养不好……"
       ]
      ],
      "then": "s2",
      "taken": [
       [
-       "Mm.",
-       "Mm.",
-       "Mm.",
-       "嗯。"
+       "¡Anda, no me lo esperaba!",
+       "Oh, I did not expect that!",
+       "Ach, damit habe ich nicht gerechnet!",
+       "哎，没想到！"
       ],
       [
-       "Yo, con mis geranios, ya sueño con un huerto entero.",
-       "With my geraniums I already dream of a whole orchard.",
-       "Mit meinen Geranien träume ich schon von einem ganzen Garten.",
-       "有了我的天竺葵，我已经在梦想一整片菜园了。"
+       "Mi jefe, por ejemplo, quería ser marinero. Y vende libros.",
+       "My boss, for example, wanted to be a sailor. And he sells books.",
+       "Mein Chef zum Beispiel wollte Seemann werden. Und verkauft Bücher.",
+       "比如我老板，当年想当水手。现在卖书。"
       ],
       [
-       "Con ese plan en la cabeza, el lunes se ve distinto.",
-       "With that plan in your head, Monday looks different.",
-       "Mit diesem Plan im Kopf sieht der Montag anders aus.",
-       "心里有这个计划，周一也看着不一样。"
+       "Mira, si un día lo consigues, yo quiero verlo.",
+       "Look, if you manage it one day, I want to see it.",
+       "Also, wenn du das mal schaffst, will ich es sehen.",
+       "哪天你要是做到了，我一定要看看。"
       ]
      ]
     },
@@ -1094,18 +1153,18 @@
      "id": "s2",
      "say": [
       [
-       "¿Qué es lo que te lo impide ahora?",
-       "What is stopping you now?",
-       "Was hält dich im Moment davon ab?",
-       "现在是什么阻止了你？"
+       "¿Y qué es lo que te frena?",
+       "And what is holding you back?",
+       "Und was hält dich davon ab?",
+       "那是什么让你迟迟没动？"
       ]
      ],
      "again": [
       [
-       "¿Qué te frena para hacerlo?",
-       "What holds you back from doing it?",
-       "Was hält dich davon ab?",
-       "是什么让你没去做？"
+       "¿Por qué no lo has hecho todavía?",
+       "Why have you not done it yet?",
+       "Warum hast du es noch nicht gemacht?",
+       "你为什么还没这么做？"
       ]
      ],
      "expects": [
@@ -1123,10 +1182,10 @@
        ],
        "react": [
         [
-         "Siempre falta tiempo cuando se busca un cambio.",
-         "Time is always short when you look for a change.",
-         "Zeit fehlt immer, wenn man einen Wechsel sucht.",
-         "想换的时候总觉得时间不够。"
+         "Ay, el tiempo. Yo digo «este verano» desde hace cinco veranos.",
+         "Oh, time. I have been saying \"this summer\" for five summers.",
+         "Ach, die Zeit. Ich sage seit fünf Sommern „diesen Sommer“.",
+         "哎，时间。我说“今年夏天”已经说了五个夏天了。"
         ]
        ],
        "next": "s3"
@@ -1145,10 +1204,10 @@
        ],
        "react": [
         [
-         "Casi todos los cambios empiezan con una duda.",
-         "Almost all changes begin with a doubt.",
-         "Fast jede Veränderung beginnt mit einem Zweifel.",
-         "几乎所有改变都从疑虑开始。"
+         "Te entiendo, a mí también me da vértigo.",
+         "I get it, it makes me dizzy too.",
+         "Verstehe ich, mir wird dabei auch schwindlig.",
+         "我懂，我想想也发怵。"
         ]
        ],
        "next": "s3"
@@ -1167,10 +1226,10 @@
        ],
        "react": [
         [
-         "Para casi todo hay un curso.",
-         "For almost everything there is a course.",
-         "Für fast alles gibt es einen Kurs.",
-         "几乎什么都有课程。"
+         "Bueno, aprender es la parte divertida. Los exámenes, menos.",
+         "Well, learning is the fun part. Exams, less so.",
+         "Na ja, Lernen ist der lustige Teil. Prüfungen weniger.",
+         "学习是有意思的部分。考试就没那么有意思了。"
         ]
        ],
        "next": "s3"
@@ -1182,31 +1241,31 @@
      ],
      "back": [
       [
-       "A mí me frena la duda de si saldría bien.",
-       "What holds me back is the doubt whether it would work out.",
-       "Mich hält der Zweifel zurück, ob es gut ausgehen würde.",
-       "阻止我的是怀疑它是否会成功。"
+       "A mí me frenan los geranios: si se me mueren tres, imagínate trescientos.",
+       "The geraniums hold me back: if three die on me, imagine three hundred.",
+       "Mich halten die Geranien ab: Wenn mir drei eingehen, stell dir dreihundert vor.",
+       "让我犹豫的是天竺葵：三盆都养不活，何况三百盆。"
       ]
      ],
      "then": "s3",
      "taken": [
       [
-       "Hmm.",
-       "Hmm.",
-       "Hmm.",
-       "嗯。"
+       "Siempre hay algo, y a mí me sobran las excusas.",
+       "There is always something, and I have plenty of excuses.",
+       "Irgendwas ist immer, und ich habe Ausreden genug.",
+       "总会有点什么，我的借口也多得是。"
       ],
       [
-       "A mí me frena sobre todo no saber por dónde empezar.",
-       "What holds me back most is not knowing where to start.",
-       "Mich hält vor allem zurück, nicht zu wissen, wo ich anfangen soll.",
-       "最让我犹豫的是不知道从哪儿开始。"
+       "Es normal, no es como cambiar de zapatos.",
+       "That is normal, it is not like changing shoes.",
+       "Das ist normal, das ist ja kein Schuhwechsel.",
+       "很正常，这又不是换双鞋。"
       ],
       [
-       "Casi siempre hay algo, y casi siempre se puede mover.",
-       "There is almost always something, and it can almost always be moved.",
-       "Meistens ist da etwas, und meistens lässt es sich bewegen.",
-       "总会有点阻碍，大多数也能挪开。"
+       "Pues lo de las flores yo tampoco lo he hecho todavía.",
+       "Well, I have not done the flower thing yet either.",
+       "Na ja, das mit den Blumen habe ich auch noch nicht gemacht.",
+       "卖花的事我也还没做呢。"
       ]
      ]
     },
@@ -1214,18 +1273,18 @@
      "id": "s3",
      "say": [
       [
-       "¿Qué harías primero para empezar?",
-       "What would you do first to begin?",
-       "Was würdest du zuerst tun, um anzufangen?",
-       "你会先做什么来开始？"
-      ]
-     ],
-     "again": [
-      [
        "¿Cuál sería el primer paso?",
        "What would the first step be?",
        "Was wäre der erste Schritt?",
        "第一步会是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Por dónde empezarías?",
+       "Where would you start?",
+       "Womit würdest du anfangen?",
+       "你会从哪儿开始？"
       ]
      ],
      "expects": [
@@ -1243,10 +1302,10 @@
        ],
        "react": [
         [
-         "Informarse es sencillo.",
-         "Finding out is easy.",
-         "Sich zu informieren ist einfach.",
-         "了解信息很简单。"
+         "¡Eso! La gente cuenta mucho si la invitas a un café.",
+         "Yes! People tell you a lot if you buy them a coffee.",
+         "Genau! Die Leute erzählen viel, wenn du sie auf einen Kaffee einlädst.",
+         "对！请人喝杯咖啡，能问出好多东西。"
         ]
        ],
        "next": "@end"
@@ -1265,10 +1324,10 @@
        ],
        "react": [
         [
-         "Buena idea.",
-         "Good idea.",
-         "Gute Idee.",
-         "好主意。"
+         "¡Me gusta! Yo sería la primera en la fila, con los lápices nuevos.",
+         "I like it! I would be first in line, with my new pencils.",
+         "Gefällt mir! Ich stünde als Erste in der Reihe, mit neuen Stiften.",
+         "喜欢！换我肯定第一个排队，带着新铅笔。"
         ]
        ],
        "next": "@end"
@@ -1287,10 +1346,10 @@
        ],
        "react": [
         [
-         "Con un plan tranquilo, sin sustos.",
-         "With a calm plan, no scares.",
-         "Mit einem ruhigen Plan keine Schrecken.",
-         "有个从容的计划，就不会吓一跳。"
+         "¡Qué cabeza! Yo empezaría la casa por el tejado.",
+         "So sensible! I would do everything the wrong way round.",
+         "Wie vernünftig! Ich würde das Pferd von hinten aufzäumen.",
+         "真有头脑！换我准会本末倒置。"
         ]
        ],
        "next": "@end"
@@ -1301,31 +1360,31 @@
      ],
      "back": [
       [
-       "Yo empezaría yendo a ver un vivero un sábado.",
-       "I would start by visiting a plant nursery on a Saturday.",
-       "Ich würde damit beginnen, an einem Samstag eine Gärtnerei zu besuchen.",
-       "我会从某个周六去花圃看看开始。"
+       "Yo iría un sábado a un vivero, solo a mirar. Y volvería con diez plantas.",
+       "I would go to a plant nursery one Saturday, just to look. And come back with ten plants.",
+       "Ich würde samstags in eine Gärtnerei gehen, nur zum Schauen. Und mit zehn Pflanzen zurückkommen.",
+       "我会挑个星期六去苗圃，只看看。然后带十盆植物回来。"
       ]
      ],
      "then": "@end",
      "taken": [
       [
-       "Pues vaya.",
-       "Well, well.",
-       "Na dann.",
-       "好吧。"
+       "Ya me contarás cómo va.",
+       "You will have to tell me how it goes.",
+       "Erzähl mir dann, wie es läuft.",
+       "到时候告诉我进展。"
       ],
       [
-       "Yo anotaría en un cuaderno lo que más me ilusiona.",
-       "I would write down in a notebook what excites me most.",
-       "Ich würde in ein Heft schreiben, was mich am meisten begeistert.",
-       "我会在笔记本里写下最让我兴奋的事。"
+       "Yo te guardo un ramo de flores para celebrarlo.",
+       "I will keep a bunch of flowers for you to celebrate.",
+       "Ich hebe dir einen Blumenstrauß zum Feiern auf.",
+       "我给你留一束花庆祝。"
       ],
       [
-       "Una lista pequeña ya es una puerta abierta.",
-       "A small list is already an open door.",
-       "Eine kleine Liste ist schon eine offene Tür.",
-       "一张小清单就是一扇开着的门。"
+       "Si tú empiezas, a lo mejor me animo yo con las flores.",
+       "If you start, maybe I will dare with the flowers.",
+       "Wenn du anfängst, traue ich mich vielleicht an die Blumen.",
+       "你要是开始了，说不定我也敢去卖花了。"
       ]
      ]
     }
