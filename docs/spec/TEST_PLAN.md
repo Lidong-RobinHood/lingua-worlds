@@ -131,7 +131,7 @@ For random event sequences:
 | E8 | Reader with tap-lookup, coverage badge, inline culture note (word blending in paste mode is [P]) | lookup sheet; culture note counts as culture touch; captured word creates a user unit labelled "learning" until it has 3 contexts |
 | E9 | Writing coach with mocked LLM provider | consent sheet first time; ladder steps; errors into error bank; request log entry |
 | E10 | Backup export → delete all data → import | data identical after replay; keys not exported by default |
-| E11 | Offline: airplane mode after install | sessions, reader, commute work; AI actions show "offline" |
+| E11 | Offline: airplane mode after a finished lesson (ADR-0097) | app opens, private data present, the next (prepared) lesson works; How do I say…? and unprepared content say "needs internet" in one calm line (`light-offline.spec.ts`); reader and commute work from the sentences on the device; AI actions show "offline" |
 | E12 | Accessibility sweep of all routes in every default world (light/dark, reduced motion, high contrast) | axe: zero serious/critical; focus visible |
 | E13 | World switch ja → fr → es | `data-world` changes, `aria-live` announcement, only active world CSS loaded |
 | E14 **[P]** | Pack upgrade with idMap (fixture packs v1 → v2) | cards remapped; orphans kept; history intact |

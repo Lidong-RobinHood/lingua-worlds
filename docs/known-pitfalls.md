@@ -119,3 +119,9 @@ entry animation on an element inside it starts but is never advanced: its `finis
 axe helper waits for all finite animations, so a page with such a folded "More" hung axe until the test timed out
 (romaji-jmdict, word-details on the JA opener). Fix: `.card-more:not([open])` switches animations off for its content
 (`features/session/tasks.css`). Any new disclosure that hides animated content should do the same.
+
+## Hosted content, the preview server and the service worker (22 Dec 2026, ADR-0097)
+- `vite preview` takes `base` from the environment too: start it with `VITE_BASE=/lingua-worlds/` like the build, otherwise every `/lingua-worlds/…` file answers with the HTML fallback and the page crashes before it renders (looks like "Target crashed" in Playwright).
+- Workbox `globPatterns` include `.json`: the hosted sentence pieces (`content/**`) and the recordings lists must be in `globIgnores`, or the install downloads the whole course. `cleanupOutdatedCaches` does not remove a runtime cache that was renamed: `trimLightCaches` deletes `lingua-worlds-pack-content` on start.
+- A page the service worker does not control yet (the very first visit) fills no runtime cache: measure and test a returning visit (`serviceWorker.ready`, then reload).
+- The leave guard of a running lesson answers in-app hash changes only; a test that must leave a lesson navigates through `about:blank`.

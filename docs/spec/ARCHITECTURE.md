@@ -10,7 +10,7 @@ Keywords: MUST / MUST NOT / SHOULD / MAY as in RFC 2119.
 
 ## 1. Product in one paragraph
 
-A static, offline-first language-learning PWA for anyone (first user: native-level Chinese, German and English; Japanese N2 to maintain and grow; French early B1 to grow; Spanish as a pilot pack for colleagues, enabled for the owner at most as a `trial` pack that never enters the owner's plan). It is hosted on GitHub Pages, keeps all user data on the device, costs €0 to run, and has paid AI providers as optional drop-in adapters. A Capacitor wrapper comes later. The learning engine schedules units × facets with FSRS-6, enforces "honest mastery", builds sessions from a time × context picker, and guarantees an immersion floor in every session. Each language is a pack (data + small code hooks + a visual world).
+A static, web-hosted language-learning PWA for anyone (ADR-0097: course content stays on the web and is fetched in small pieces; only the learner's own data and what the current and next lesson need stay on the device; the first design was offline-first) (first user: native-level Chinese, German and English; Japanese N2 to maintain and grow; French early B1 to grow; Spanish as a pilot pack for colleagues, enabled for the owner at most as a `trial` pack that never enters the owner's plan). It is hosted on GitHub Pages, keeps all user data on the device, costs €0 to run, and has paid AI providers as optional drop-in adapters. A Capacitor wrapper comes later. The learning engine schedules units × facets with FSRS-6, enforces "honest mastery", builds sessions from a time × context picker, and guarantees an immersion floor in every session. Each language is a pack (data + small code hooks + a visual world).
 
 ## 2. Architectural principles (each one is testable)
 
@@ -342,7 +342,7 @@ Commute: `EpisodePlanner.plan` → `EpisodeRenderer` (providers/audio) stitches 
 
 1. Every browser/OS API sits behind a port (A2). Capacitor adds native adapters (`NativeSttAdapter`, `NativeAudioEpisodePlayer`, `KeychainKeyVault`, `LocalNotifications`, `SqliteLangRepo`, `MLKitHandwriting`) without touching core or UI.
 2. Relative asset URLs; `base` from env; no absolute `/` paths in code.
-3. Core functionality MUST NOT depend on the service worker (Capacitor serves from `capacitor://localhost` / `https://localhost`). Packs are read through `PackStore`, which has a SW-cache implementation (web) and a filesystem implementation (native, later).
+3. (ADR-0097) Course sentences are hosted as static pieces on the same origin and read through the `ContentRemote` port; the service worker never caches them. Core functionality MUST NOT depend on the service worker (Capacitor serves from `capacitor://localhost` / `https://localhost`). Packs are read through `PackStore`, which has a SW-cache implementation (web) and a filesystem implementation (native, later).
 4. Storage only through `CoreRepo`/`LangRepo`; the Dexie schema is designed to map 1:1 to SQLite tables (flat rows, explicit primary keys, no nested arrays queried by index except multi-entry tag indexes, which map to join tables).
 5. All network calls through `Http` (web: fetch; native later: CapacitorHttp).
 6. Vite output stays a plain `dist/` with no server rewrites; `npx cap add ios android` + `cap sync` must work.

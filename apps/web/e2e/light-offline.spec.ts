@@ -43,8 +43,8 @@ test('ES: after a lesson the phone keeps own data and the next lesson; offline t
   await expect(page.getByTestId('needs-internet')).toHaveCount(0);
   // back online: the finder works again
   await context.setOffline(false);
-  await page.evaluate(() => (location.hash = '#/phrase'));
-  await page.reload();
+  await page.goto('about:blank'); // leaves the running lesson (its leave guard only asks on in-app navigation)
+  await page.goto('./#/phrase');
   await page.getByTestId('find-input').fill('where is the station');
   await expect(page.getByTestId('find-go')).toBeEnabled({ timeout: 60_000 });
 });
