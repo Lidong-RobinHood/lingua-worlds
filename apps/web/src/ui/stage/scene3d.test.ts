@@ -3,10 +3,11 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SCENE_PART_KINDS, type PackJourney, type PackScene } from '@lw/core';
+import { LANDMARK_SHAPES, SCENE_PART_KINDS, type PackJourney, type PackScene } from '@lw/core';
 import { Mesh, cross, dot, hex, norm, sub, type V3 } from './mesh';
 import { paletteOf } from './palette';
 import { addIsland } from './scene3d';
+import { addLandmark } from './landmarks3d';
 import { viewProj, projectTo } from './camera';
 
 const ROOT = join(__dirname, '../../../../..');
@@ -70,14 +71,30 @@ describe.each(PACKS)('islands from the %s pack', (id) => {
         for (let i = 0; i < pk.total; i++) {
           expect(Math.abs(pk.data[i * 4]! - isl.cx), p.id).toBeLessThanOrEqual(r);
           expect(Math.abs(pk.data[i * 4 + 2]! - isl.cz), p.id).toBeLessThanOrEqual(r);
-          expect(pk.data[i * 4 + 1]!).toBeGreaterThan(-1.2);
-          expect(pk.data[i * 4 + 1]!).toBeLessThan(5);
+          expect(pk.data[i * 4 + 1]!).toBeGreaterThan(-1.6);
+          expect(pk.data[i * 4 + 1]!).toBeLessThan(7);
         }
         // the colours came from the pack palette: no pure black fill
         expect(new Set(new Uint32Array(pk.data.buffer).filter((_, i) => i % 4 === 3)).size).toBeGreaterThan(5);
       }
     });
   }
+  it('every place has a landmark of a known shape, on dry ground, and each shape builds in day and night', () => {
+    for (const p of j.places) {
+      const lms = p.scene.landmarks ?? [];
+      expect(lms.length, p.id).toBeGreaterThan(0);
+      for (const l of lms) {
+        expect(LANDMARK_SHAPES).toContain(l.shape);
+        if (l.shape !== 'ship' && l.shape !== 'sailboats') expect(['w', 't']).not.toContain(p.scene.ground[Math.floor(l.y)]![Math.floor(l.x)]);
+        if (l.over !== undefined) expect(p.scene.parts[l.over]?.kind, p.id).toBe('house');
+        for (const night of [false, true]) {
+          const m = new Mesh();
+          addLandmark(m, l, paletteOf(j.scenePalettes[night ? 'night' : 'day'], night), 0, 0, 0);
+          expect(m.tris, `${p.id} ${l.shape}`).toBeGreaterThan(20);
+        }
+      }
+    }
+  });
   it('handles every kind of part the pack uses (and the kit knows only the twelve)', () => {
     for (const p of j.places) for (const part of p.scene.parts) expect(SCENE_PART_KINDS).toContain(part.kind);
   });
@@ -87,7 +104,7 @@ describe('the kit adds nothing to a place', () => {
   it('a scene without people has fewer triangles than with, and an empty ground is only ground', () => {
     const j = journey(PACKS[0]!);
     const pal = paletteOf(j.scenePalettes.day, false);
-    const scene = j.places[0]!.scene;
+    const scene = { ...j.places[0]!.scene, landmarks: [] };
     const a = new Mesh();
     addIsland(a, scene, pal, 0, 0);
     const b = new Mesh();

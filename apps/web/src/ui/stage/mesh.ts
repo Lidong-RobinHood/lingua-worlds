@@ -23,6 +23,12 @@ export const norm = (a: V3): V3 => {
 
 /** The light of the poster: from upper left, three flat tones (light plane, half shade, shadow plane). */
 export const LIGHT: V3 = norm([-0.62, 0.8, -0.1]);
+/** The shade plane is a warmer, darker version of the colour (never grey): its blue falls away faster than its red. */
+export function lit(base: RGB, k: number, night: boolean): RGB {
+  if (k >= 1) return scale(base, k);
+  const t = 1 - k;
+  return night ? [base[0] * k * (1 - t * 0.1), base[1] * k * (1 - t * 0.2), base[2] * k * (1 + t * 0.15)] : [base[0] * k * (1 + t * 0.12), base[1] * k * (1 - t * 0.12), base[2] * k * (1 - t * 0.28)];
+}
 export function tone(n: V3, night: boolean): number {
   const d = dot(n, LIGHT);
   const k = d > 0.5 ? 1.05 : d > 0.05 ? 0.86 : 0.68;
@@ -49,8 +55,19 @@ export class Mesh {
   private ip: number[] = [];
   private ic: number[] = [];
   night = false;
+  /** true: the solids added next give light themselves (a lit window, a lamp): no light plane, no shade */
+  glow = false;
   /** 255 = the "rise once" flag for the vertices added next (the town's new objects) */
   flag = 0;
+  /** a mark in the fill buffer, and the highest point added since (for placing a name above an island) */
+  mark(): number {
+    return this.fp.length;
+  }
+  maxYSince(mark: number): number {
+    let t = -Infinity;
+    for (let i = mark + 1; i < this.fp.length; i += 3) if (this.fp[i]! > t) t = this.fp[i]!;
+    return t;
+  }
   /** triangles in the fill pass */
   get tris(): number {
     return this.fc.length / 3;
@@ -102,7 +119,7 @@ export class Mesh {
       }
       oriented.push(g);
       normals.push(n);
-      const col = scale(base, tone(n, this.night));
+      const col = this.glow ? base : lit(base, tone(n, this.night), this.night);
       for (let i = 1; i < g.length - 1; i++) this.tri(verts[g[0]!]!, verts[g[i]!]!, verts[g[i + 1]!]!, col);
     }
     if (rim <= 0) return;
@@ -158,6 +175,32 @@ export class Mesh {
   taper(x0: number, z0: number, x1: number, z1: number, y1: number, y0: number, inset: number, base: RGB, rim: number): void {
     const v: V3[] = [[x0 + inset, y0, z0 + inset], [x1 - inset, y0, z0 + inset], [x1 - inset, y0, z1 - inset], [x0 + inset, y0, z1 - inset], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
     this.solid(v, [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [0, 1, 2, 3]], base, rim);
+  }
+
+  /** A rounded-square prism (superellipse of exponent `pw`; 2 = circle): top ring radius `r` at y1, the bottom ring `r * narrow` at y0. */
+  prism(cx: number, cz: number, r: number, y0: number, y1: number, narrow: number, base: RGB, rim: number, pw = 4, k = 36): void {
+    const ring = (rad: number, y: number): V3[] =>
+      Array.from({ length: k }, (_, i) => {
+        const a = (i / k) * Math.PI * 2;
+        const [c, s] = [Math.cos(a), Math.sin(a)];
+        const q = rad / (Math.abs(c) ** pw + Math.abs(s) ** pw) ** (1 / pw);
+        return [cx + c * q, y, cz + s * q];
+      });
+    const v = [...ring(r * narrow, y0), ...ring(r, y1)];
+    const f: number[][] = [];
+    for (let i = 0; i < k; i++) f.push([i, (i + 1) % k, k + ((i + 1) % k), k + i]);
+    f.push(Array.from({ length: k }, (_, i) => k + i));
+    this.solid(v, f, base, rim);
+  }
+  /** A flat rounded-square plate seen from above (same shape as the prism's top). */
+  plate(cx: number, cz: number, r: number, y: number, col: RGB, pw = 4, k = 36): void {
+    const pts: V3[] = Array.from({ length: k }, (_, i) => {
+      const a = (i / k) * Math.PI * 2;
+      const [c, s] = [Math.cos(a), Math.sin(a)];
+      const q = r / (Math.abs(c) ** pw + Math.abs(s) ** pw) ** (1 / pw);
+      return [cx + c * q, y, cz + s * q];
+    });
+    this.poly(pts, col);
   }
 
   pack(): Packed {

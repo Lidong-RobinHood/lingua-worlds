@@ -3,16 +3,23 @@
 // with nothing added for any place: no language, no city is named here, and a place that is quiet in the data stays quiet.
 // Grid x → world x, grid y → world z, one tile = one unit; heights are the drawing's units / 20.
 import type { PackScene, ScenePart, SceneTone } from '@lw/core';
-import type { Mesh} from './mesh';
-import { scale, type RGB } from './mesh';
+import type { Mesh } from './mesh';
+import { mix, scale, type RGB, type V3 } from './mesh';
+import { addLandmark } from './landmarks3d';
 import type { Pal } from './palette';
 
 const U = 1 / 20;
 /** Height of the land above the island's water level, and of the deck of the slab below. */
-export const LAND = 0.14;
-export const SLAB = 0.9;
+export const LAND = 0.5;
+export const SLAB = 1.5;
+/** the water level: the island's body stands in it, so its side shows (ADR-0100) */
+export const WATER = -0.9;
+/** What stands on the island stands this much above the land's rim (the lawn and the roads lie in between). */
+export const SURF = 0.04;
 
 export interface Island {
+  /** the highest point of the island: a name floats above it */
+  top: number;
   cx: number;
   cz: number;
   /** half the side of the ground */
@@ -21,45 +28,61 @@ export interface Island {
 
 const toneOf = (pal: Pal, t: SceneTone | undefined, fallback: SceneTone = 'wall'): RGB => pal[t ?? fallback];
 const dark = (c: RGB, k = 0.6): RGB => scale(c, k);
+const win = (pal: Pal): RGB => (pal.night ? pal.glow : pal.glass);
 
 /** Ground and parts of one place, centred on (cx, cz). `people: false` leaves the figures out (a small town). */
 export function addIsland(m: Mesh, scene: PackScene, pal: Pal, cx: number, cz: number, opts: { people?: boolean } = {}): Island {
   m.night = pal.night;
+  const mk = m.mark();
   const rows = scene.ground.length;
   const cols = scene.ground[0]?.length ?? 0;
   const [ox, oz] = [cx - cols / 2, cz - rows / 2];
   const at = (x: number, y: number): [number, number] => [ox + x, oz + y];
   const kind = (x: number, y: number): string => scene.ground[y]?.[x] ?? '·';
-  m.taper(ox, oz, ox + cols, oz + rows, 0, -SLAB, 0.45, pal.slab, 0.09);
-  const land = (ch: string, x: number, y: number): RGB => (ch === 'r' ? pal.road : ch === 'p' ? pal.paved : ch === 't' ? pal.road : (x + y) % 2 ? pal.land2 : pal.land);
+  // a rounded island: a sand rim with a lawn on it, roads and ponds laid on the lawn; the body narrows downward
+  const half = Math.max(cols, rows) / 2;
+  const [rs, rg] = [half * 1.2, half * 1.06];
+  m.prism(cx, cz, rs, -SLAB, LAND - 0.3, 0.8, pal.earth, 0.09);
+  m.prism(cx, cz, rs, LAND - 0.3, LAND, 1, pal.sandSide, 0.09);
+  m.plate(cx, cz, rs * 0.995, LAND + 0.01, pal.sand);
+  m.plate(cx, cz, rg, LAND + 0.02, pal.grass);
+  const inside = (px: number, pz: number): boolean => ((px - cx) / rg) ** 4 + ((pz - cz) / rg) ** 4 <= 1.0;
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < cols; x++) {
       const ch = kind(x, y);
+      if (ch === 'g' || ch === '·') continue;
       const [px, pz] = at(x, y);
-      if (ch === 'w') {
-        m.floor(px, pz, px + 1, pz + 1, -0.12, pal.water);
-        continue;
-      }
-      m.floor(px, pz, px + 1, pz + 1, LAND, land(ch, x, y));
-      if (ch === 't') for (const o of [0.3, 0.7]) m.floor(px, pz + o - 0.03, px + 1, pz + o + 0.03, LAND + 0.004, pal.track);
-      // the bank beside water, and the rim of the island (the slab's colour)
-      const edge = (dx: number, dz: number, x0: number, z0: number, x1: number, z1: number, col: RGB) => {
-        const n = kind(x + dx, y + dz);
-        if (n === 'w') m.poly([[x0, LAND, z0], [x1, LAND, z1], [x1, -0.12, z1], [x0, -0.12, z0]], dark(col, 0.8), [dx, 0, dz]);
-        else if (n === '·') m.poly([[x0, LAND, z0], [x1, LAND, z1], [x1, 0, z1], [x0, 0, z0]], dark(pal.slab, 0.9), [dx, 0, dz]);
-      };
-      edge(0, 1, px, pz + 1, px + 1, pz + 1, pal.land);
-      edge(0, -1, px + 1, pz, px, pz, pal.land);
-      edge(1, 0, px + 1, pz + 1, px + 1, pz, pal.land);
-      edge(-1, 0, px, pz, px, pz + 1, pal.land);
+      if (!inside(px + 0.5, pz + 0.5)) continue;
+      const col = ch === 'w' ? pal.water : ch === 'p' ? pal.paved : pal.road;
+      m.floor(px, pz, px + 1, pz + 1, LAND + 0.03, col);
+      if (ch === 't') for (const o of [0.3, 0.7]) m.floor(px, pz + o - 0.03, px + 1, pz + o + 0.03, LAND + 0.036, pal.track);
     }
-  for (const p of scene.parts) if (opts.people !== false || p.kind !== 'person') part(m, p, pal, ox, oz);
-  return { cx, cz, r: Math.max(cols, rows) / 2 };
+  const lms = scene.landmarks ?? [];
+  const hidden = new Set(lms.flatMap((l) => (l.over === undefined ? [] : [l.over])));
+  // one landmark is the biggest shape and stands free: with a landmark the island keeps only a few houses, trees and
+  // lamps away from it, and no figures, tables, signs or standing train (the Trip draws its own train)
+  const left: Record<string, number> = { house: 5, shop: 2, tree: 4, lantern: 2, stall: 2 };
+  const drop = new Set(['person', 'table', 'sign', 'train', 'gate']);
+  scene.parts.forEach((p, i) => {
+    if (hidden.has(i) || (opts.people === false && p.kind === 'person')) return;
+    if (lms.length) {
+      if (drop.has(p.kind)) return;
+      if (p.kind in left) {
+        if (lms.some((l) => Math.hypot(p.x - l.x, p.y - l.y) < (l.shape.startsWith('keep') ? 3.3 : 1.9) * (l.s ?? 1))) return;
+        if (left[p.kind]! <= 0) return;
+        left[p.kind]!--;
+      }
+    }
+    part(m, p, pal, ox, oz);
+  });
+  for (const l of lms) addLandmark(m, { ...l, s: (l.s ?? 1) * 1.35 }, pal, ox + l.x, oz + l.y, LAND + SURF);
+  return { top: m.maxYSince(mk), cx, cz, r: rs };
+
 }
 
 function part(m: Mesh, p: ScenePart, pal: Pal, ox: number, oz: number): void {
   const [x, z] = [ox + p.x, oz + p.y];
-  const Y = LAND;
+  const Y = LAND + SURF;
   switch (p.kind) {
     case 'house':
     case 'shop': {
@@ -74,11 +97,20 @@ function part(m: Mesh, p: ScenePart, pal: Pal, ox: number, oz: number): void {
       const v0 = door ? 0.5 : 0.25;
       for (let i = 0; i < rows; i++)
         for (let j = 0; j < cols; j++) {
-          const [a, b] = [x + (w * (j + 0.25)) / cols, x + (w * (j + 0.75)) / cols];
-          const lo = Y + h * (v0 + ((1 - v0) * (i + 0.2)) / rows);
-          const hi = Y + h * (v0 + ((1 - v0) * (i + 0.75)) / rows);
-          m.poly([[a, lo, z + d + 0.006], [b, lo, z + d + 0.006], [b, hi, z + d + 0.006], [a, hi, z + d + 0.006]], pal.glass, [0, 0, 1]);
+          const [a, b] = [x + (w * (j + 0.18)) / cols, x + (w * (j + 0.82)) / cols];
+          const lo = Y + h * (v0 + ((1 - v0) * (i + 0.15)) / rows);
+          const hi = Y + h * (v0 + ((1 - v0) * (i + 0.82)) / rows);
+          m.poly([[a, lo, z + d + 0.006], [b, lo, z + d + 0.006], [b, hi, z + d + 0.006], [a, hi, z + d + 0.006]], win(pal), [0, 0, 1]);
         }
+      if (pal.night) m.plate(mx, z + d + 0.5, 0.55, Y + 0.012, mix(pal.grass, pal.glow, 0.4), 2, 14);
+      for (const sx of [x - 0.006, x + w + 0.006]) {
+        const f: V3 = [sx < mx ? -1 : 1, 0, 0];
+        for (let i = 0; i < rows; i++) {
+          const lo = Y + h * (0.25 + (0.75 * (i + 0.15)) / rows);
+          const hi = Y + h * (0.25 + (0.75 * (i + 0.8)) / rows);
+          m.poly([[sx, lo, mz - d * 0.2], [sx, lo, mz + d * 0.2], [sx, hi, mz + d * 0.2], [sx, hi, mz - d * 0.2]], win(pal), f);
+        }
+      }
       if (door) m.poly([[mx - w * 0.12, Y, z + d + 0.007], [mx + w * 0.12, Y, z + d + 0.007], [mx + w * 0.12, Y + h * 0.42, z + d + 0.007], [mx - w * 0.12, Y + h * 0.42, z + d + 0.007]], dark(pal.trunk, 0.7), [0, 0, 1]);
       if (p.kind === 'shop') {
         if (p.front === 'awning') m.box(mx, Y + h * 0.44, z + d + 0.25, w - 0.2, 0.1, 0.5, pal.accent, 0.03);
@@ -103,7 +135,7 @@ function part(m: Mesh, p: ScenePart, pal: Pal, ox: number, oz: number): void {
       const [mx, mz] = [x + w / 2, z + d / 2];
       m.shadow(mx, mz, w, d, h, Y + 0.005, pal.shade);
       m.box(mx, Y, mz, w, h, d, pal.wall, 0.06);
-      for (const [a, b] of [[0.08, 0.3], [0.7, 0.92]] as const) m.poly([[x + w * a, Y + h * 0.3, z + d + 0.006], [x + w * b, Y + h * 0.3, z + d + 0.006], [x + w * b, Y + h * 0.72, z + d + 0.006], [x + w * a, Y + h * 0.72, z + d + 0.006]], pal.glass, [0, 0, 1]);
+      for (const [a, b] of [[0.08, 0.3], [0.7, 0.92]] as const) m.poly([[x + w * a, Y + h * 0.3, z + d + 0.006], [x + w * b, Y + h * 0.3, z + d + 0.006], [x + w * b, Y + h * 0.72, z + d + 0.006], [x + w * a, Y + h * 0.72, z + d + 0.006]], win(pal), [0, 0, 1]);
       m.poly([[x + w * 0.38, Y, z + d + 0.007], [x + w * 0.62, Y, z + d + 0.007], [x + w * 0.62, Y + h * 0.62, z + d + 0.007], [x + w * 0.38, Y + h * 0.62, z + d + 0.007]], dark(pal.trunk, 0.7), [0, 0, 1]);
       m.box(mx, Y + h, mz, w + 0.2, 3 * U, d + 0.2, pal.roof, 0.05);
       for (const px of [x + 0.13, x + w - 0.13]) m.box(px, Y, z + d + 0.58, 0.08, h * 0.62, 0.08, pal.trunk, 0.02);
@@ -139,7 +171,12 @@ function part(m: Mesh, p: ScenePart, pal: Pal, ox: number, oz: number): void {
     case 'lantern': {
       m.cyl(x, Y, z, 0.05, 0.04, p.style === 'paper' ? 1 : 1.5, pal.trunk, 5, 0.025);
       if (p.style === 'paper') m.box(x, Y + 0.85, z, 0.26, 0.4, 0.26, pal.accent, 0.03);
-      else m.box(x, Y + 1.5, z, 0.22, 0.26, 0.22, pal.night ? pal.glass : pal.goods, 0.03);
+      else {
+        m.glow = true;
+        m.box(x, Y + 1.5, z, 0.22, 0.26, 0.22, pal.night ? pal.glow : pal.goods, 0.03);
+        m.glow = false;
+      }
+      if (pal.night) m.plate(x, z, 0.6, Y + 0.012, mix(pal.grass, pal.glow, 0.5), 2, 14);
       return;
     }
     case 'bridge': {

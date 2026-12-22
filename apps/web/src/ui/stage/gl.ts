@@ -156,6 +156,11 @@ export class StageGL {
     for (const id of [...this.slots.keys()]) if (!ids.has(id)) this.set(id, null);
   }
 
+  /** waits for the graphics card to finish what was drawn (for measuring only) */
+  finish(): void {
+    this.gl.finish();
+  }
+
   /** The browser took the context away: nothing is drawn until the caller makes a new one. */
   markLost(lost: boolean): void {
     this.lost = lost;

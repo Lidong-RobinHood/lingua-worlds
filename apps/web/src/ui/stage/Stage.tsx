@@ -35,6 +35,8 @@ export interface StageHandle {
   /** the first drawn frame's triangle count (for measuring) and the screen position of a world point */
   triangles(): number;
   project(p: V3): [number, number] | undefined;
+  /** average milliseconds of a full draw including the card finishing it (for measuring; draws `n` times) */
+  measure(n?: number): number;
   /** the view as drawn now (the turn included) */
   cam(): Cam;
   turn(yaw: number): void;
@@ -90,9 +92,20 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     if (!raf.current) raf.current = requestAnimationFrame(paint);
   }, [paint]);
 
-  const handle = useRef<StageHandle>({ draw, place: () => undefined, triangles: () => 0, project: () => undefined, cam, turn: () => undefined });
+  const handle = useRef<StageHandle>({ draw, place: () => undefined, triangles: () => 0, measure: () => 0, project: () => undefined, cam, turn: () => undefined });
   handle.current.place = (id, o, r = 0) => gl.current?.place(id, o, r);
   handle.current.triangles = () => gl.current?.drawn ?? 0;
+  handle.current.measure = (n = 5) => {
+    const g = gl.current;
+    const w = worldRef.current;
+    if (!g || !w) return 0;
+    const t0 = performance.now();
+    for (let i = 0; i < n; i++) {
+      g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }) });
+      g.finish();
+    }
+    return (performance.now() - t0) / n;
+  };
   handle.current.project = (p) => (gl.current ? projectTo(gl.current.matrix, p, gl.current.width, gl.current.height) : undefined);
   handle.current.turn = (y) => {
     yaw.current = y;
