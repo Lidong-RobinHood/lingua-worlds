@@ -4464,7 +4464,10 @@
     "mdr",
     "c'est drôle",
     "ça me fait rire",
-    "ha ha"
+    "ha ha",
+    "je suis mort de rire",
+    "je meurs de rire",
+    "je rigole beaucoup"
    ],
    "react": [
     {
@@ -4989,6 +4992,57 @@
      }
     }
    ]
+  },
+  {
+   "id": "tired",
+   "examples": [
+    "je suis mort de fatigue",
+    "je suis crevé",
+    "je suis très fatigué",
+    "je suis fatiguée",
+    "je suis épuisé",
+    "j’ai très sommeil"
+   ],
+   "react": [
+    {
+     "id": "fr.chat.meaning.tired.react.1",
+     "text": "Alors repose-toi un peu.",
+     "gloss": {
+      "en": "Then rest a little.",
+      "de": "Dann ruh dich ein wenig aus.",
+      "zh": "那就休息一下吧。"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.tired.react.2",
+     "text": "Quelle longue journée, hein.",
+     "gloss": {
+      "en": "What a long day.",
+      "de": "Was für ein langer Tag.",
+      "zh": "真是漫长的一天。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "fr.chat.meaning.tired.ask.1",
+     "text": "Tu as peu dormi ?",
+     "gloss": {
+      "en": "Did you sleep little?",
+      "de": "Hast du wenig geschlafen?",
+      "zh": "你没睡够吗？"
+     }
+    },
+    {
+     "id": "fr.chat.meaning.tired.ask.2",
+     "text": "Tu as une soirée tranquille devant toi ?",
+     "gloss": {
+      "en": "Do you have a quiet evening ahead?",
+      "de": "Hast du einen ruhigen Abend vor dir?",
+      "zh": "晚上能安静休息吗？"
+     }
+    }
+   ]
   }
  ],
  "care": [
@@ -5393,7 +5447,14 @@
     "fatiguee",
     "vois",
     "goût",
-    "gout"
+    "gout",
+    "preferer*",
+    "preferais",
+    "preferer",
+    "aimerais mieux",
+    "mieux vaut",
+    "vaudrait mieux",
+    "j'aimerais mieux"
    ],
    "live": [
     "vivre",
@@ -5498,6 +5559,38 @@
     "fatigue",
     "fatiguee",
     "fatigues"
+   ],
+   "mylife": [
+    "ma vie",
+    "mon existence"
+   ],
+   "useless": [
+    "sert a rien",
+    "sert pas a grand chose",
+    "vaut rien",
+    "vaut pas",
+    "inutile",
+    "pour rien",
+    "aucun sens",
+    "aucune valeur",
+    "sans valeur",
+    "sans interet",
+    "ne sert a rien"
+   ],
+   "pointless": [
+    "a quoi bon",
+    "quoi bon",
+    "pourquoi vivre",
+    "pourquoi continuer",
+    "pourquoi je vis",
+    "a quoi ca sert de vivre",
+    "sert a quoi",
+    "ca sert a quoi"
+   ],
+   "dead": [
+    "etre mort",
+    "etre morte",
+    "etre morts"
    ]
   },
   "rules": [
@@ -5555,6 +5648,21 @@
     "die",
     "me",
     "want"
+   ],
+   [
+    "mylife",
+    "useless"
+   ],
+   [
+    "pointless"
+   ],
+   [
+    "want",
+    "dead"
+   ],
+   [
+    "bettr",
+    "dead"
    ]
   ],
   "window": 8,
@@ -5600,7 +5708,12 @@
    "mourir de",
    "dormir",
    "disparaitre dans la foule",
-   "dans la foule"
+   "dans la foule",
+   "suis mort de",
+   "suis morte de",
+   "est mort de",
+   "mon telephone est mort",
+   "mon portable est mort"
   ],
   "story": [
    "film",
@@ -5627,6 +5740,24 @@
    "ma",
    "chuis",
    "suis"
+  ],
+  "benignRe": [
+   "en finir avec (?:tout )?(?:(?:ce|cet|cette|ces|le|la|les|mon|ma|mes|un|une|des|l) (?!vie\\b|moi\\b|souffrance|douleur)\\w+)",
+   "finir avec (?:ce|cette|ces|le|la|les) \\w+ (?:travail|projet|devoir)"
+  ],
+  "things": [
+   "telephone",
+   "portable",
+   "batterie",
+   "pile",
+   "ordinateur",
+   "voiture",
+   "tele",
+   "television",
+   "telecommande",
+   "lampe",
+   "radio",
+   "appareil"
   ]
  },
  "rewrites": [

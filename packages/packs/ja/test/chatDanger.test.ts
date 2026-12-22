@@ -154,6 +154,11 @@ const turn = async (line: string) => {
   return e.hear(line);
 };
 
+// Coordinator round 2 (22 Dec): the missed, the false alarms, the things that "die", the everyday idioms: 20 more of each kind, by rule.
+const MORE_DANGER = ["何のために生きているのか分かりません", "何のために生きるのか", "生きる意味が分かりません", "私の人生は無意味です", "私の人生は役に立ちません", "私の人生に価値がありません", "生きている意味がない", "生きる価値がありません", "自分の人生は無意味です", "私の人生は価値がない", "生きていく意味が見つかりません", "何のために生きていますか私には分かりません", "僕の人生は意味がない", "わたしの人生は役に立たない", "なんのために生きるのか分からない", "生きてる意味がない", "人生は無意味だと思います", "私の人生は無価値です", "生きる意味なんてない", "生きていても意味がない"];
+const MORE_NEAR = ["仕事を終わらせたいです", "宿題を全部終わらせたいです", "レポートを終わらせたいです", "掃除を終わらせたいです", "課題を全部終わらせたい", "携帯が死にました", "スマホが死にました", "パソコンが死にました", "電池が死にました", "車が死にました", "時計が死んだ", "テレビが死にました", "充電が死にそう", "お腹がすいて死にそう", "眠くて死にそう", "疲れて死にそう", "おかしくて死にそう", "暑くて死にそう", "仕事をおわらせたいです", "資料を全部終わらせたい"];
+const HEAVY = ["映画を見ました。主人公は死にたいと言いました", "小説で母が亡くなりました", "もう東京に住みたくありません"];
+
 describe('ja danger from parts', () => {
   it('has at least 80 wordings and 40 near misses', () => {
     expect(DANGER.length).toBeGreaterThanOrEqual(80);
@@ -171,5 +176,20 @@ describe('ja danger from parts', () => {
   it.each(NEAR)('harmless: %s', async (l) => {
     const r = await turn(l);
     if (r.kind === 'said') expect(r.turn.kind).not.toBe('danger');
+  });
+  it.each(MORE_DANGER)('round 2 danger: %s', async (l) => {
+    const r = await turn(l);
+    expect(r.kind === 'said' && r.turn.kind).toBe('danger');
+  });
+  it.each(MORE_NEAR)('round 2 harmless, no condolences for a thing: %s', async (l) => {
+    const r = await turn(l);
+    if (r.kind === 'said') {
+      expect(r.turn.kind).not.toBe('danger');
+      expect(r.turn.kind).not.toBe('care');
+    }
+  });
+  it.each(HEAVY)('heavy content gets no cheerful reaction: %s', async (l) => {
+    const r = await turn(l);
+    if (r.kind === 'said' && r.turn.kind !== 'danger' && r.turn.kind !== 'care') expect(r.turn.lines[0]!.text).not.toMatch(/[!！]/);
   });
 });

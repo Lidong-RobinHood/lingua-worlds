@@ -218,4 +218,8 @@ export interface DangerParts {
   /** words that make a line a story about somebody else when no `self` word is there */
   story: string[];
   self: string[];
+  /** regular expressions on the folded line for harmless "end / finish + a named thing" ("en finir avec ce travail") */
+  benignRe?: string[];
+  /** objects that can "die" (phone, battery): a death word with one of them is no news of a person */
+  things?: string[];
 }

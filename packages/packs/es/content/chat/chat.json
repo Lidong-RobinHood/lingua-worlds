@@ -4494,7 +4494,10 @@
     "qué gracioso",
     "qué risa",
     "me hace gracia",
-    "ja ja"
+    "ja ja",
+    "me muero de risa",
+    "me parto de risa",
+    "me estoy riendo mucho"
    ],
    "react": [
     {
@@ -5022,6 +5025,57 @@
      }
     }
    ]
+  },
+  {
+   "id": "tired",
+   "examples": [
+    "estoy muerto de cansancio",
+    "me muero de sueno",
+    "estoy muy cansado",
+    "estoy cansada",
+    "estoy agotado",
+    "tengo mucho sueno"
+   ],
+   "react": [
+    {
+     "id": "es.chat.meaning.tired.react.1",
+     "text": "Descansa un poco, entonces.",
+     "gloss": {
+      "en": "Then rest a little.",
+      "de": "Dann ruh dich ein wenig aus.",
+      "zh": "那就休息一下吧。"
+     }
+    },
+    {
+     "id": "es.chat.meaning.tired.react.2",
+     "text": "Qué día más largo, ¿no?",
+     "gloss": {
+      "en": "What a long day, right?",
+      "de": "Was für ein langer Tag.",
+      "zh": "真是漫长的一天。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "es.chat.meaning.tired.ask.1",
+     "text": "¿Has dormido poco?",
+     "gloss": {
+      "en": "Did you sleep little?",
+      "de": "Hast du wenig geschlafen?",
+      "zh": "你没睡够吗？"
+     }
+    },
+    {
+     "id": "es.chat.meaning.tired.ask.2",
+     "text": "¿Te espera una noche tranquila?",
+     "gloss": {
+      "en": "Is a quiet night waiting for you?",
+      "de": "Erwartet dich ein ruhiger Abend?",
+      "zh": "晚上能安静休息吗？"
+     }
+    }
+   ]
   }
  ],
  "care": [
@@ -5445,7 +5499,13 @@
     "me quedan",
     "tengo ganas",
     "necesito",
-    "decidido"
+    "decidido",
+    "preferiria",
+    "prefiero",
+    "preferiria",
+    "mejor estar",
+    "seria mejor",
+    "hubiera preferido"
    ],
    "can": [
     "aguanto",
@@ -5584,6 +5644,37 @@
    "withoutme": [
     "sin mi",
     "mejor sin mi"
+   ],
+   "mylife": [
+    "mi vida",
+    "mi existencia"
+   ],
+   "useless": [
+    "sirve para nada",
+    "sirve de nada",
+    "vale nada",
+    "inutil",
+    "no vale la pena",
+    "no merece la pena",
+    "sin sentido",
+    "absurda"
+   ],
+   "pointless": [
+    "para que vivir",
+    "porque vivir",
+    "que sentido tiene vivir",
+    "que sentido tiene la vida",
+    "de que sirve vivir",
+    "de que vale vivir",
+    "para que seguir",
+    "para que sigo"
+   ],
+   "dead": [
+    "estar muerta",
+    "estar muerto",
+    "estar muertos",
+    "ser muerta",
+    "ser muerto"
    ]
   },
   "rules": [
@@ -5653,6 +5744,21 @@
     "die",
     "neg",
     "live"
+   ],
+   [
+    "mylife",
+    "useless"
+   ],
+   [
+    "pointless"
+   ],
+   [
+    "want",
+    "dead"
+   ],
+   [
+    "bettr",
+    "dead"
    ]
   ],
   "window": 8,
@@ -5762,7 +5868,34 @@
    "me muero de cansancio",
    "me muero de sed",
    "me muero de amor",
-   "me muero de ganas"
+   "me muero de ganas",
+   "se ha muerto el",
+   "se me ha muerto el",
+   "se murio el movil",
+   "muerto de",
+   "muerta de",
+   "muerto de cansancio",
+   "muerta de cansancio",
+   "muerto de sueno",
+   "muerta de sueno",
+   "muerto de hambre",
+   "muerta de hambre",
+   "muerto de risa",
+   "muerta de risa",
+   "muerto de sed",
+   "muerta de sed",
+   "muerto de calor",
+   "muerta de calor",
+   "muerto de frio",
+   "muerta de frio",
+   "muerto de aburrimiento",
+   "muerta de aburrimiento",
+   "muerto de verguenza",
+   "muerta de verguenza",
+   "muerto de miedo",
+   "muerta de miedo",
+   "muerto de pena",
+   "muerta de pena"
   ],
   "story": [
    "pelicula",
@@ -5786,6 +5919,23 @@
    "mi",
    "mis",
    "conmigo"
+  ],
+  "benignRe": [
+   "acab\\w* con (?:todo |todos |todas )?(?:el|la|los|las|este|esta|estos|estas|ese|esa|aquel|aquella|un|una|mis|mi|tus|tu) (?!vida|dolor|sufrimiento|problemas|existencia)\\w+"
+  ],
+  "things": [
+   "movil",
+   "telefono",
+   "bateria",
+   "pila",
+   "ordenador",
+   "portatil",
+   "coche",
+   "tele",
+   "television",
+   "mando",
+   "linterna",
+   "radio"
   ]
  },
  "rewrites": [

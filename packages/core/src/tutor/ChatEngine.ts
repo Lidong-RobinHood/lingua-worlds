@@ -7,7 +7,7 @@
 // Pure: `Rng` for choices, no clock, no DOM. No evidence, no mastery (golden rule 6).
 import { CHAT } from '../config/defaults';
 import type { Rng } from '../ports/platform';
-import { dangerIn, dangerRead } from './chatDanger';
+import { dangerIn, dangerRead, dangerWhy } from './chatDanger';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
@@ -291,8 +291,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (dd && dr && this.data.care?.[0]?.id === 'danger' && dangerIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'danger';
     for (const k of this.data.care ?? []) {
       // the danger phrases are read on the line without harmless idioms, and not at all in a story about somebody else
-      const ln = k.id === 'danger' && dr ? (dr.story ? undefined : this.prep(dr.text)) : line;
+      const ln = k.id === 'danger' && dr ? (dr.story ? undefined : this.prep(dr.text)) : k.id === 'loss' && dr ? this.prep(dr.text) : line;
       if (!ln) continue;
+      // "mi móvil se ha muerto": a thing that dies is no loss of a person
+      if (k.id === 'loss' && dd?.things?.some((w) => this.phrase(line, w, false, 99))) continue;
       const hits = k.cues.filter((ph) => this.phrase(ln, ph, false, 6) && !this.slipOfKnownWord(ln, ph));
       if (!hits.length) continue;
       if (k.id !== 'danger' && neg && hits.every((ph) => this.negNear(line, ph) && !this.any(this.prep(ph), this.data.cues.neg ?? []))) continue;
@@ -538,7 +540,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const open = this.newTopic();
       if (open) return done('start', [b, open].filter((l): l is TutorText => !!l));
     }
-    const th = this.lib && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
+    // death, violence, illness or a wish to stop in the line (even in a story or with a harmless reading): never a cheerful reaction
+    const dd0 = this.data.danger;
+    const heavy = !!dd0 && dangerWhy(raw, { ...dd0, benign: [], benignRe: [], story: [] }, (t) => this.prep(t)) !== undefined;
+    if (heavy) this.act = undefined;
+    const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
     if (th) {
       first = th.first;
@@ -600,7 +606,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       }
     } else if (topic) {
       const pool = topic.react[r.mood];
-      first = this.pick(pool, slots()) ?? this.pick(topic.react.mention, slots()) ?? this.general('ack', slots());
+      first = heavy ? this.general('negAck', slots()) : this.pick(pool, slots()) ?? this.pick(topic.react.mention, slots()) ?? this.general('ack', slots());
       kind = 'react';
       if (!this.opened.has(topic.id)) {
         this.opened.add(topic.id);
@@ -619,6 +625,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.meaning && this.meaningLine(r.meaning, slots())) {
       first = this.meaningLine(r.meaning, slots(), true);
       kind = 'meaning';
+    } else if (heavy && !r.question) {
+      first = this.general('negAck', slots());
+      kind = 'react';
     } else if (!r.question && !r.dunno && (r.mood === 'past' || r.mood === 'plan' || r.mood === 'like' || r.mood === 'dislike')) {
       // a statement with a time or a feeling in it, but no topic of ours: understood in general, then one question about it
       first = this.general(({ past: 'pastAny', plan: 'planAny', like: 'likeAny', dislike: 'dislikeAny' } as const)[r.mood], slots());

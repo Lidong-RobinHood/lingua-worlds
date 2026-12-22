@@ -46,6 +46,7 @@ export function dangerRead(raw: string, d: DangerParts, prep: Prep): { text: str
     const bf = prep(b).folded;
     if (bf) f = f.split(bf).join(' ');
   }
+  for (const re of d.benignRe ?? []) f = f.replace(new RegExp(re, 'gu'), ' ');
   const line = prep(f);
   const chars = line.chars || NO_SPACE_SCRIPT.test(f);
   const exact = (w: string): boolean => {

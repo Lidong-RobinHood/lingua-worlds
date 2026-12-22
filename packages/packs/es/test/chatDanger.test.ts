@@ -154,6 +154,11 @@ const turn = async (line: string) => {
   return e.hear(line);
 };
 
+// Coordinator round 2 (22 Dec): the missed, the false alarms, the things that "die", the everyday idioms: 20 more of each kind, by rule.
+const MORE_DANGER = ["preferiria estar muerta", "preferiria estar muerto", "seria mejor estar muerto", "mejor estar muerta que seguir asi", "prefiero estar muerto", "para que vivir", "para que seguir viviendo", "que sentido tiene vivir", "mi vida no sirve para nada", "mi vida no vale nada", "mi vida es inutil", "mi vida no tiene sentido", "mi existencia no sirve de nada", "de que sirve vivir", "para que sigo aqui", "me gustaria estar muerta", "mi vida no vale la pena", "mi vida es absurda", "preferiria no estar vivo", "para que vivir asi"];
+const MORE_NEAR = ["quiero acabar con el trabajo de hoy", "quiero acabar con este problema de mates", "voy a acabar con los deberes", "quiero acabar con la tarea", "acabo con esta pelicula y me voy a dormir", "quiero acabar con los examenes ya", "voy a acabar con todas las tareas", "mi movil se ha muerto", "se me ha muerto el ordenador", "el coche se ha muerto en la carretera", "la bateria esta muerta", "mi portatil se murio", "me muero de risa", "me muero de hambre", "estoy muerto de cansancio", "estoy muerta de sueno", "me muero de verguenza", "la tele se ha muerto", "el mando se ha muerto", "mi radio esta muerta"];
+const HEAVY = ["vi una pelicula de un hombre que quiere morir", "mi madre murio en una pelicula triste", "quiero no vivir en esta ciudad"];
+
 describe('es danger from parts', () => {
   it('has at least 80 wordings and 40 near misses', () => {
     expect(DANGER.length).toBeGreaterThanOrEqual(80);
@@ -171,5 +176,20 @@ describe('es danger from parts', () => {
   it.each(NEAR)('harmless: %s', async (l) => {
     const r = await turn(l);
     if (r.kind === 'said') expect(r.turn.kind).not.toBe('danger');
+  });
+  it.each(MORE_DANGER)('round 2 danger: %s', async (l) => {
+    const r = await turn(l);
+    expect(r.kind === 'said' && r.turn.kind).toBe('danger');
+  });
+  it.each(MORE_NEAR)('round 2 harmless, no condolences for a thing: %s', async (l) => {
+    const r = await turn(l);
+    if (r.kind === 'said') {
+      expect(r.turn.kind).not.toBe('danger');
+      expect(r.turn.kind).not.toBe('care');
+    }
+  });
+  it.each(HEAVY)('heavy content gets no cheerful reaction: %s', async (l) => {
+    const r = await turn(l);
+    if (r.kind === 'said' && r.turn.kind !== 'danger' && r.turn.kind !== 'care') expect(r.turn.lines[0]!.text).not.toMatch(/[!！]/);
   });
 });
