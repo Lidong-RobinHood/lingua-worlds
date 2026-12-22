@@ -22,6 +22,7 @@ export function addLandmark(m: Mesh, lm: SceneLandmark, pal: Pal, x: number, z: 
       sh(2.4, 1.9, 2);
       m.box(x, Y, z, 2.3 * k, 0.95 * k, 1.8 * k, wall, 0.06);
       m.box(x, Y + 0.95 * k, z, 2.42 * k, 0.1 * k, 1.92 * k, roof, 0.04);
+      for (const o of [-0.7, 0, 0.7]) m.poly([[x + (o - 0.2) * k, Y + 0.3 * k, z + 0.906 * k], [x + (o + 0.2) * k, Y + 0.3 * k, z + 0.906 * k], [x + (o + 0.2) * k, Y + 0.75 * k, z + 0.906 * k], [x + (o - 0.2) * k, Y + 0.75 * k, z + 0.906 * k]], pal.night ? pal.glow : pal.glass, [0, 0, 1]);
       m.cyl(x, Y + 1.05 * k, z, 0.8 * k, 0.8 * k, 0.4 * k, wall, 12, 0.05);
       m.cyl(x, Y + 1.45 * k, z, 0.86 * k, 0.62 * k, 0.28 * k, blue, 12, 0.05);
       m.cyl(x, Y + 1.73 * k, z, 0.62 * k, 0.3 * k, 0.26 * k, blue, 12, 0.05);

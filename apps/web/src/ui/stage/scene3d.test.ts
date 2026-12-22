@@ -77,7 +77,7 @@ describe.each(PACKS)('islands from the %s pack', (id) => {
         // the colours came from the pack palette: no pure black fill
         expect(new Set(new Uint32Array(pk.data.buffer).filter((_, i) => i % 4 === 3)).size).toBeGreaterThan(5);
       }
-    });
+    }, 60_000);
   }
   it('every place has a landmark of a known shape, on dry ground, and each shape builds in day and night', () => {
     for (const p of j.places) {

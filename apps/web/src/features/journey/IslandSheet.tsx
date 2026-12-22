@@ -50,7 +50,7 @@ export function IslandSheet({ town, set }: { town?: number; set?: string }) {
     });
     const cx = ((COLS - 1) * GAP) / 2;
     const cz = ((rows - 1) * GAP) / 2;
-    return { cam: { yaw: 0.25, pit: 0.6, dist: set ? 62 : 128, fov: 0.45, cen: [cx, 0, cz] as [number, number, number] }, sky: pal0.air, parts: { all: { mesh: m.pack() } }, ground: 0.14, fit: 1, inkColour: pal0.ink, inkPx: 1.2 };
+    return { cam: { yaw: 0.25, pit: 0.6, dist: set ? 84 : 128, fov: 0.45, cen: [cx, 0, cz] as [number, number, number] }, sky: pal0.air, parts: { all: { mesh: m.pack() } }, ground: 0.14, fit: 1, inkColour: pal0.ink, inkPx: 1.2 };
   }, [all, env.night, rows, town]);
   // measuring mode (`#/islands?town=4000`): milliseconds per full draw and the triangle count, written on the page
   useEffect(() => {

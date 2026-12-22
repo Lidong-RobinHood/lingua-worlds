@@ -152,6 +152,12 @@ function part(m: Mesh, p: ScenePart, pal: Pal, ox: number, oz: number): void {
       if (p.goods) for (let i = 0; i < 5; i++) m.cyl(x + 0.2 + i * 0.25, Y + 10 * U, z + 0.5, 0.11, 0.08, 0.14, pal.goods, 6, 0.02);
       for (const px of [x + 0.03, x + 1.37]) m.box(px, Y, z + 0.78, 0.07, 26 * U, 0.07, pal.trunk, 0.02);
       m.box(x + 0.7, Y + 26 * U, z + 0.4, 1.6, 3 * U, 1, pal.accent, 0.04);
+      if (pal.night) {
+        m.glow = true;
+        m.box(x + 0.7, Y + 23 * U, z + 0.78, 1.2, 0.05, 0.05, pal.glow, 0);
+        m.glow = false;
+        m.plate(x + 0.7, z + 1.0, 0.7, Y + 0.012, mix(pal.grass, pal.glow, 0.45), 2, 14);
+      }
       return;
     }
     case 'tree': {
