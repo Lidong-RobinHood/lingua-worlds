@@ -8,7 +8,7 @@
 import { UpdateBanner, WhatsNew } from '../home/UpdateBanner';
 import { ScriptOffer } from '../script/ScriptOffer';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { EPISODE_MINUTES, deepBudgetOf, helpLangs, nextStopOf, parseExplain, plotProgress, railGate, railView, rewardSoundAllowed } from '@lw/core';
+import { EPISODE_MINUTES, OPENING_AT_START, deepBudgetOf, helpLangs, nextStopOf, parseExplain, plotProgress, railView, rewardSoundAllowed } from '@lw/core';
 import type { ChestEarn, JournalPage, JourneyText, PassportPlace, PickerContext, StampRow } from '@lw/core';
 import { RESUME_KEY, resumeFor, type ResumePoint } from '../session/resume';
 import { planSession, ticketOf } from '../session/planSession';
@@ -31,7 +31,6 @@ import { dateLabel, useJourney } from './context';
 import { ChapterCard } from './ChapterCard';
 import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, longestWordEms, pageGroups, placeHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
 import { TowardLine } from './TowardLine';
-import { useGateCount } from './useGate';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
 import { nextReady } from './restLine';
@@ -119,7 +118,7 @@ function JournalHome() {
 
   // Fable check (ADR-0076): the ticket plans with the next stop like the lesson does (its food card is the culture touch);
   // ADR-0083: the next stop is the story chapter's place while it has visits to make, else today's place
-  const todayId = journey ? nextStopOf(journey, plot, book?.stamps ?? [], s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.level : 0) : undefined;
+  const todayId = journey ? nextStopOf(journey, plot, book?.stamps ?? [], s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.opening : OPENING_AT_START) : undefined;
   useEffect(() => {
     if (!profile || !lang || !entry || !langs.some((l) => l.lang === lang)) return;
     let live = true;
@@ -142,12 +141,11 @@ function JournalHome() {
   const catalog = useMemo(() => chestCatalog(entry, journey), [entry, journey]);
   const chest = useChest(lang, catalog, chestSignalsOf(goal, week, dayKey));
 
-  // ADR-0091: the story's next city opens at a level — the words and patterns learned on the way there move the train
-  const gate = journey && book && lvl.ready ? railGate(journey, plot, book.stamps, dayKey, lvl.level) : undefined;
-  const gateCount = useGateCount(lang, gate);
+  // ADR-0094: the next city opens after a fixed count — the words and patterns met move the train (nothing here reads a
+  // level estimate, so the token cannot slide back when the estimate dips)
   const railMemo = useMemo(
-    () => (journey && book && lvl.ready && gateCount.ready ? railView(journey, plot, book.stamps, dayKey, lvl.level, gateCount.count) : undefined),
-    [journey, plot, book, dayKey, lvl.ready, lvl.level, gateCount.ready, gateCount.count],
+    () => (journey && book && lvl.ready ? railView(journey, plot, book.stamps, dayKey, lvl.opening) : undefined),
+    [journey, plot, book, dayKey, lvl.ready, lvl.opening],
   );
 
   if (!profile || !lang || !entry) return null;
@@ -158,7 +156,7 @@ function JournalHome() {
   // loads: only the places open at the start)
   const rail = railMemo;
   // ADR-0062: the story so far, from the stamps and the level (shown once both are read, so a returning learner never sees chapter 1 flash)
-  const story = journey && plot && book && lvl.ready ? plotProgress(plot, journey.places, book.stamps, dayKey, lvl.level) : undefined;
+  const story = journey && plot && book && lvl.ready ? plotProgress(plot, journey.places, book.stamps, dayKey, lvl.opening) : undefined;
   const place = journey?.places.find((p) => p.id === todayId);
   const guide = journey?.guide;
   const greeting = guide && place ? (guide.greetings.find((x) => x.placeId === place.id) ?? guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0]) : undefined;
@@ -302,8 +300,8 @@ function JournalHome() {
                   )}
                 </p>
               )}
-              {/* ADR-0091: on the way to a city that opens at a level — "Tarragona · 12 of 30 words" with a small bar */}
-              {rail?.toward && journey && <TowardLine toward={rail.toward} unit={gateCount.count?.unit ?? 'mixed'} city={journey.places.find((p) => p.id === rail.toward!.placeId)?.city} tlLang={tl} gloss={g} />}
+              {/* ADR-0094: on the way to the next city — "Tarragona · 12 of 30 words & patterns" with a small bar */}
+              {rail?.toward && journey && <TowardLine toward={rail.toward} unit={lvl.opening?.unit ?? 'mixed'} city={journey.places.find((p) => p.id === rail.toward!.placeId)?.city} tlLang={tl} gloss={g} />}
             </div>
             <div className="j-ticket-ring">
               {goal ? (
@@ -406,7 +404,7 @@ function JournalHome() {
         </Suspense>
         {/* ADR-0077: below the start, so Board stays on the first screen */}
         {entry?.pack.scriptCourse && <ScriptOffer entry={entry} />}
-        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} levelLabel={lvl.label} {...(rail?.toward ? { toward: { ...rail.toward, unit: gateCount.count?.unit ?? 'mixed' } } : {})} onRead={() => setSheet('story')} onGo={visitPlace} />}
+        {story && settled && <ChapterCard progress={story} todayPlaceId={place?.id} leftLabel={lvl.leftLabel} {...(rail?.toward ? { toward: { ...rail.toward, unit: lvl.opening?.unit ?? 'mixed' } } : {})} onRead={() => setSheet('story')} onGo={visitPlace} />}
         {settled && (
           <Suspense fallback={null}>
             <CornerKiosk lang={lang} className="j-kiosk" />
@@ -556,7 +554,7 @@ function JournalHome() {
       )}
       {sheet === 'story' && story && (
         <Suspense fallback={null}>
-          <PlotSheet lang={lang} progress={story} levelLabel={lvl.label} onClose={() => setSheet(undefined)} />
+          <PlotSheet lang={lang} progress={story} leftLabel={lvl.leftLabel} onClose={() => setSheet(undefined)} />
         </Suspense>
       )}
       {sheet === 'goal' && goal && (

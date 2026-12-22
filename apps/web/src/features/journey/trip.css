@@ -32,7 +32,7 @@
 .jt-stop[data-state='unwritten'] b { color: var(--c-text-muted); }
 .jt-stop[data-state='unwritten'] { padding-block: var(--s-1); }
 .jt-line .iso { max-height: 22dvh; }
-/* level + visits (owner decision 9 Dec 2026): a place that opens at a level — quiet, no button, never red or locked-looking */
+/* level + visits (owner decision 9 Dec 2026): a place that is not open yet (ADR-0094) — quiet, no button, never red or locked-looking */
 .j-pin[data-state='opens'] { color: var(--c-text-muted); font-weight: 500; }
 .jt-stop[data-state='opens'] b { color: var(--c-text-muted); }
 .jt-stop[data-state='opens'] { padding-block: var(--s-1); }

@@ -3,7 +3,7 @@
 // without a story names the place the next lesson goes to (todayPlace on the next local day). An invitation, never a
 // deadline, a count of anything missed or a lock (golden rule 11).
 import { helpLangs, plotProgress, todayPlace } from '@lw/core';
-import type { JourneyText, StampRow } from '@lw/core';
+import type { JourneyText, PlaceOpening, StampRow } from '@lw/core';
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../state/i18n';
 import { usePack, useServices } from '../../state/services';
@@ -14,14 +14,14 @@ import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
 import { stopCity } from './plotText';
 
-export function NextTeaser({ stamps, nextDayKey, level, levelLabel }: { /** the stamps after this lesson */ stamps: readonly StampRow[]; /** the next local day (where a pack without a story goes next) */ nextDayKey: string; level?: number; levelLabel(d: number): string }) {
+export function NextTeaser({ stamps, nextDayKey, opening, leftLabel }: { /** the stamps after this lesson */ stamps: readonly StampRow[]; /** the next local day (where a pack without a story goes next) */ nextDayKey: string; opening?: PlaceOpening; leftLabel(n: number): string }) {
   const { lang: uiLang } = useI18n();
   const { tj, journey, plot, lang } = useJourney();
   const { profile } = useProfile();
   const tl = usePack(lang ?? '')?.pack.manifest.bcp47 ?? '';
   if (!journey?.places.length) return null;
   const g = (x: JourneyText | undefined) => (x ? glossOf(x, profile ? helpLangs(profile) : [uiLang]) : '');
-  const progress = plot ? plotProgress(plot, journey.places, stamps, nextDayKey, level) : undefined;
+  const progress = plot ? plotProgress(plot, journey.places, stamps, nextDayKey, opening) : undefined;
   let placeId: string;
   let line: string;
   let goal = '';
@@ -36,8 +36,8 @@ export function NextTeaser({ stamps, nextDayKey, level, levelLabel }: { /** the 
         ? tj('journey.plot.next.start', { guide: g(journey.guide.name) })
         : step.kind === 'visit'
           ? tj('journey.plot.next.visit', { n: step.visit, need: step.need })
-          : step.kind === 'level'
-            ? tj('journey.plot.next.level', { city, level: levelLabel(step.opensAt) })
+          : step.kind === 'count'
+            ? tj('journey.plot.next.count', { city, left: leftLabel(step.left) })
             : tj('journey.plot.next.wait', { n: cur.n, city });
   } else {
     const next = todayPlace(journey.places, [...stamps], nextDayKey);
@@ -84,5 +84,5 @@ export function NextTeaserFor({ lang, refresh }: { lang: string; refresh?: unkno
   }, [s, profileId, lang, journey, refresh]);
   if (!stamps || !lvl.ready) return null;
   const nextDayKey = s.clock.localDayKey(new Date(s.clock.now().getTime() + 86_400_000));
-  return <NextTeaser stamps={stamps} nextDayKey={nextDayKey} {...(lvl.level !== undefined ? { level: lvl.level } : {})} levelLabel={lvl.label} />;
+  return <NextTeaser stamps={stamps} nextDayKey={nextDayKey} {...(lvl.opening ? { opening: lvl.opening } : {})} leftLabel={lvl.leftLabel} />;
 }

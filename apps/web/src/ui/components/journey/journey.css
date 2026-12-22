@@ -369,7 +369,7 @@
 /* item 20: "Stop 1 of 6 · Visit 4" in plain words (not the uppercase label style) */
 .j-where { gap: 0 var(--s-1); color: var(--c-text-muted); }
 .j-where .j-visit { display: inline; }
-/* item 4: on the way to a city that opens at a level — "Tarragona · 12 of 30 words" and a small bar */
+/* item 4 / ADR-0094: on the way to the next city — "Tarragona · 12 of 30 words & patterns" and a small bar */
 .j-toward { display: grid; gap: 4px; }
 .j-toward-line { margin: 0; font-size: var(--t-sm); line-height: 1.3; }
 .j-toward-bar { display: block; height: 6px; border-radius: 3px; background: var(--c-line); overflow: hidden; }

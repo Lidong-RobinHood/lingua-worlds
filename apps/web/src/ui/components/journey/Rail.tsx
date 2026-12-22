@@ -1,5 +1,5 @@
 // ADR-0083 "path that moves on" (design A, owner 17 Dec 2026): the trip drawn as a rail with stops — visited stops
-// gold, the next stop ringed, later ones hollow, a stop that opens at a level dashed, a city still being written faint.
+// gold, the next stop ringed, later ones hollow, a stop that is not open yet dashed, a city still being written faint.
 // The token is a small night train (ADR-0083 addendum "train drives the rail"): it stands where core's railView puts
 // it, facing along the line; on the stamp moment it drives the drawn line from where it stood before the visit (CSS
 // offset-path along the same curves, ease-in-out, the line filling behind it), lets off a puff of steam on arrival and

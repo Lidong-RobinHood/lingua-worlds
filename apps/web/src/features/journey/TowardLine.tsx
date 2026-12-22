@@ -1,6 +1,6 @@
-// ADR-0091 (owner 18 Dec 2026, "progress bar to the next city"): on the ticket, while the story's next city opens at a
-// level, one line names it with the honest count of what was learned on the way — "Tarragona · 12 of 30 words" — and a
-// small bar of the same share the train stands at on the rail. No lock, no "keep practising", nothing missed.
+// ADR-0091 / ADR-0094 (owner 18 and 22 Dec 2026): on the ticket, while the next city is not open yet, one line names it with
+// the honest count of what was met on the way — "Tarragona · 12 of 30 words & patterns" — and a small bar of the same
+// share the train stands at on the rail. The city opens exactly at 30. No lock, no "keep practising", nothing missed.
 import type { GateUnit, JourneyText, RailToward } from '@lw/core';
 import { useJourney } from './context';
 

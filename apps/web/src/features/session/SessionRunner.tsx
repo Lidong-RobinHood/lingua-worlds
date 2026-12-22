@@ -35,7 +35,7 @@ import { RESUME_KEY, resumeFor, resumePoint, type ResumePoint } from './resume';
 import { SayIt } from '../speech/lazy';
 import { useMicrophone } from '../speech/useMicrophone';
 import { useJourney } from '../journey/context';
-import { levelGated, placeLevelOf } from '../journey/usePlaceLevel';
+import { levelGated, placeOpeningOf } from '../journey/usePlaceLevel';
 import { TrainStrip, WindowView } from '../../ui/components/journey/Scene';
 import { glossOf } from '../../ui/components/journey/vars';
 import { syncChests } from '../rewards/chestSync';
@@ -172,9 +172,9 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   useEffect(() => {
     if (!needPlace || !profileId0) return;
     let live = true;
-    // level + visits (owner 9 Dec 2026): today's place is always an open one
-    const level = levelGated(jny.journey) ? placeLevelOf(s, profileId0, lang).catch(() => undefined) : Promise.resolve(undefined);
-    void Promise.all([s.journey.stamps(profileId0, lang), level]).then(([x, lv]) => {
+    // ADR-0094 (cities open after a fixed count): today's place is always an open one
+    const opening = levelGated(jny.journey) ? placeOpeningOf(s, profileId0, lang).catch(() => undefined) : Promise.resolve(undefined);
+    void Promise.all([s.journey.stamps(profileId0, lang), opening]).then(([x, lv]) => {
       const today = todayPlace(openPlaces(jny.journey?.places ?? [], lv, x.stamps), x.stamps, s.clock.localDayKey(s.clock.now()));
       if (!live || !today) return;
       const rest = Object.entries(query).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
