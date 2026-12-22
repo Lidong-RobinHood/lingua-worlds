@@ -914,3 +914,11 @@ Revise says "Right" when an answer was right but not sure. **How to try it:** op
 
 ## 2026-12-22 — Chat safety: a second layer, gentle mood, neutral default (ADR-0105)
 Next to the phrase rules the chat now has a small statistical classifier per language (about 45 KB, loaded with the chat, nothing sent or stored). Danger = rules or classifier; a softer verdict means a gentle line without cheerfulness. After a danger or despair line the mood stays gentle until the learner clearly changes the subject, and a goodbye in that moment gets the calm help line instead of "see you soon". Cheerful prepared lines are only used for content understood as pleasant; everything else gets calm acknowledgements. The chat's details area always shows one quiet sentence that the guide cannot help in an emergency and where to turn. Honest result on ideas the model never saw (share of serious lines reaching the help line, rules only / classifier only / both): es 36 / 59 / 60 %, fr 34 / 74 / 71 %, ja 40 / 55 / 64 %, with 5–7 % false alarms on hard near misses; the 97 % target is not met, the limits and the way forward (more ideas) are in ADR-0105. How to try: `pnpm safety:eval es` (add `--write` to retrain); open the chat and write the sentences from `packages/packs/*/test/safetyNeutral.json`.
+
+## 2026-12-22 — Release step 2 prepared: the big chat for all languages, the call, painted cities (ADR-0102, 0104, 0106)
+**What changed.** Carmen, Margaux and Haruko each have prepared conversations on the same 18 topics (154, 155 and 148 talks), rewritten line by line so they react to what you
+said instead of speaking in mottos. "I don't know" no longer ends a talk: she answers the question herself and goes on; "I don't understand" brings the question back in other words, once.
+Short lines ("j'aime la mer") start a topic. All 27 cities have a painted poster: in the window of the place and the lesson, and at the end of a lesson your stamp lands on the postcard.
+The guides' small round heads are the painted faces. Everything stays on the web; without a connection the drawn scene is shown. **How to try it:** Practice, Call; Trip, tap a city; finish a lesson.
+
+- Not done: no native speaker has read the lines; chat lines without a recording use the phone's own voice; not tested on real phones.
