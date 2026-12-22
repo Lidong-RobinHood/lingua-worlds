@@ -5,6 +5,7 @@ import { en, type MessageKey } from './en';
 import type { JourneyKey } from './journey';
 import type { LibraryKey } from './library';
 import type { RewardsKey } from './rewards';
+import type { ReviseKey } from './revise';
 import type { SpeechKey } from './speech';
 import type { TutorKey } from './tutor';
 
@@ -61,12 +62,19 @@ export async function loadRewardsCatalog(lang: string): Promise<Record<RewardsKe
   return (await import('./rewards')).rewardsEn;
 }
 
+/** ADR-0096: the Revise round's own strings, loaded with it and with the Practice entry. */
+export async function loadReviseCatalog(lang: string): Promise<Record<ReviseKey, string>> {
+  if (lang === 'de') return (await import('./revise.de')).reviseDe;
+  if (lang === 'zh') return (await import('./revise.zh')).reviseZh;
+  return (await import('./revise')).reviseEn;
+}
+
 /**
  * Learner check S2-2: every catalog part of a UI language (the main catalog and the lazily loaded journey, Library,
  * speaking and reward strings), so a switch applies everywhere at once instead of half now and half after a reload.
  * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
  */
 export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
-  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined)]);
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined)]);
   return main;
 }

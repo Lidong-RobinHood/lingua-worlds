@@ -7,6 +7,7 @@ import type { ChallengeAnswer, ChallengeTask, ContentUnitRow } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
+import { safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { RecallCard } from '../session/RecallCard';
@@ -19,7 +20,7 @@ type State =
   | { kind: 'done'; passed: boolean; seeded: number; missed: string[] };
 
 /** `scope` from the route: "<from>-<to>" on the pack's 0–100 scale. */
-export function Challenge({ lang, scope }: { lang: string; scope: string }) {
+export function Challenge({ lang, scope, cameFrom }: { lang: string; scope: string; /** the page that started the test: "End session" and the last button return there (default: Progress) */ cameFrom?: string }) {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
@@ -46,7 +47,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
   const name = pack.manifest.displayName.native ?? lang;
-  const close = { label: t('session.close'), onClick: () => nav.go('/progress') };
+  const close = { label: t('session.close'), onClick: () => nav.go(safeFrom(cameFrom, '/progress')) };
 
   async function answer(response: string | null, confidence?: 'sure' | 'unsure') {
     if (state.kind !== 'ask' || !profile) return;
@@ -107,7 +108,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
           )}
           <p className="muted small">{t('challenge.note')}</p>
         </div>
-        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => nav.go('/progress')}>
+        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => nav.go(safeFrom(cameFrom, '/progress'))}>
           {t('common.done')}
         </button>
       </Screen>

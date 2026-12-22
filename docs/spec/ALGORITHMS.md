@@ -147,6 +147,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `WEEKLY_GOAL_DAYS` | `{min: 2, max: 7, default: 4}` ("practise N days a week": local days with ≥ 1 finished study-language session in the local week from Monday, `DAY_START_HOUR`; resets quietly, past weeks never shown) | UI_SPEC §3.2, §3.16 |
 | *Added for moment rewards (`ENGINE_PARAMS_VERSION` 19, ADR-0080)* | | |
 | `REWARDS` | `{comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08}`: presentation only — the combo is shown at 3 right answers in a row, then at 5, 10, 15 …; the finish screen counts an item as "now in long-term memory" when its FSRS stability crossed 21 days in the session; 8 praise words rotate; the lesson bar starts 8 % filled (endowed progress, visual only — the count and aria values stay honest); never read by ratings, FSRS or mastery | UI_SPEC §3.3, §8 |
+| *Added for Revise (`ENGINE_PARAMS_VERSION` 23, ADR-0096)* | | |
+| `REVISE` | `{items: 5, mistakes: 2, strongAt: 0.95}` (units per Revise round; at most this many open mistakes mixed in; a unit with recall chance ≥ `strongAt` and no open mistake is not drilled; never mastery-eligible) | §13a, UI_SPEC §3.19a |
 | *Added for the beginner on-ramp (`ENGINE_PARAMS_VERSION` 20, ADR-0088)* | | |
 | `ONRAMP` | `{units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24}`: seed 0, no placement, fewer than 30 units met → new units easiest first, never above the top of the first level band (the second level's d0, else 35), units with a practice sentence of ≤ 8 tokens first; sentences shown cut to ≤ 8 tokens when the unit has one; pieces on every recall, one-word answers as whole-word pieces. `ENGINE_PARAMS_VERSION` 21 (ADR-0088 addendum, owner 18 Dec 2026): the pack's `firstUnits` lead; the echo line is the short opener scene, else the shortest short sentence the lesson showed, else the scene's first clause (a part between ; : or commas with ≥ 4 tokens); a listening item fits with a sentence of ≤ 8 tokens and options of ≤ 24 characters | §6.3b, §5 |
 | *Added for cities that open after a fixed count (`ENGINE_PARAMS_VERSION` 22, ADR-0094)* | | |
@@ -909,6 +911,30 @@ isMixedBlock(items) = distinct(clusterId ?? unitId) >= 2                        
 Unit tests: miss/fix rules (hint, pieces, override, other facet, quiz never fix; void removes); window and dedupe;
 round avoids every missed context; mixed-block rule; level rounds draw only that level's units. Property: the list is
 the same for any order of the events and for a JSON copy (replayable).
+
+**Revise (ADR-0096, `engine/Revise.ts`, `DrillService.reviseRound`).** One quick round over everything the learner has
+met, whatever the level, words and grammar together:
+```ts
+planRevise(cands: { unitId, facet, r, open, avoid }[], max = REVISE.items, mistakes = REVISE.mistakes, strongAt = REVISE.strongAt)
+  // candidates = units with an ACTIVE card on their entry facet (a unit never met is never a candidate); r = SchedulerService.retrievability(card, now)
+  // one per unit (its weakest); useful = open mistake || r < strongAt; take up to `mistakes` open ones, fill with the weakest useful; show weakest first
+fromMemory(answer) = correct && hintsUsed == 0 && format == 'typed' && confidence == 'sure'   // else "It comes back soon"
+reviseFact(results) = the from-memory result whose stability grew most (≥ 1 day): its recall chance before, the days it now holds
+```
+- Each unit is asked on a practice context that is not one it was missed in (§13a, as "Practise these"). `useful` counts
+  the units worth revising; at 0 the round is empty and the UI says so and offers the next lesson (no strong item is drilled).
+- Answers go through `SeedRunner.submit` exactly like the other drills (grading §3.3, FSRS, §26.4, §14; kind `review`;
+  the §8.2 gap and context rules apply). **Mastery:** the spec left Revise open (a round mixes clusters, so §13a would make
+  it eligible); ADR-0096 takes the strictest reading: `neverEligible` (an event with `masteryEligible = false`, FSRS still
+  moves). Word pieces (ADR-0047) use the existing rule (screen; reviews below `PIECES_MAX_STABILITY_DAYS`; a re-ask always):
+  a correct pieces answer is Hard at weight 0.5, never eligible. "I don't know" is an empty answer, as in lessons.
+- A missed item returns **once** later in the round (`DrillService.reviseRetry`: 3 items later, another sentence; none if the
+  unit has no other sentence). It is a normal re-ask: its events are written like any, and the first lapse / second lapse on a
+  later day rules of §8 are untouched (a same-day re-ask miss never revokes).
+- Nothing is stored beyond review events; the card cache replays from the log. No streak, no count of what is owed.
+Tests: unit (`revise.test.ts`), property (`revise.prop.test.ts`: once per unit, only met units, size, strong only with an
+open mistake, weakest first, order-independent), ES integration (`providers/test/revise.integration.test.ts`: only met
+units, mixed kinds, open mistakes in another sentence, never eligible, pieces Hard at 0.5, replay equals the card cache).
 
 ---
 

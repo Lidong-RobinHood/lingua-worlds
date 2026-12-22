@@ -69,6 +69,7 @@ export * from './engine/WhyProbeService';
 export * from './engine/CoverageEstimator';
 export * from './engine/ErrorBank';
 export * from './engine/Mistakes';
+export * from './engine/Revise';
 export * from './engine/NewItemBudget';
 export * from './session/Allocator';
 export * from './session/DeepSessionTemplate';

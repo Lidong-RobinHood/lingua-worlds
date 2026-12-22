@@ -2,7 +2,7 @@
 // from met units; each answer is stored as a 'mock' event (weight 0.3, no rating, never mastery) and never touches
 // cards. Optional timed mode: the deadline is checked per answer (no ticking clock on screen, no pressure copy).
 // The result is a small skill map. Not an official exam format (F-34); visibly unreviewed.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MOCK_ITEMS, MOCK_SEC_PER_ITEM, mockResult, type MockItem, type MockSection } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
@@ -25,6 +25,19 @@ export function MockExam({ lang }: { lang: string }) {
   const [run, setRun] = useState<Run | undefined>();
   const [empty, setEmpty] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  // an empty exam (nothing met yet) is said at once, not after the Start tap (review of 22 Dec 2026); the build only reads
+  useEffect(() => {
+    if (!profile || run) return;
+    let live = true;
+    void s.mockExam.build({ profileId: profile.id, lang }).then(
+      (b) => live && setEmpty(b.items.length === 0),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [s, profile?.id, lang, run]);
 
   if (!profile || !entry) return null;
   const pack = entry.pack;

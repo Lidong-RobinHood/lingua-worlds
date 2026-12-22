@@ -6,6 +6,7 @@ import { quizCorrect, type PackQuizItem, type QuizAnswer, type QuizGloss, type Q
 import { FALLBACK_UI_LANG } from '../../i18n';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
+import { safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { EmptyState } from '../../ui/components/EmptyState';
@@ -16,7 +17,7 @@ import '../session/pieces.css';
 type Run = { id: string; qs: QuizQuestion[]; join: string; i: number; right: number };
 
 /** `level` (ADR-0064): the round only uses that Library level's met grammar points. */
-export function GrammarQuiz({ lang, level }: { lang: string; level?: string }) {
+export function GrammarQuiz({ lang, level, from }: { lang: string; level?: string; /** the page that started the quiz: close returns there */ from?: string }) {
   const s = useServices();
   const { t, lang: ui } = useI18n();
   const nav = useNav();
@@ -38,7 +39,7 @@ export function GrammarQuiz({ lang, level }: { lang: string; level?: string }) {
   };
   useEffect(start, [pack, profile, lang, s, level]);
   if (!pack || !profile) return null;
-  const close = () => nav.go(level ? `/library/${encodeURIComponent(lang)}?level=${encodeURIComponent(level)}` : '/practice');
+  const close = () => nav.go(safeFrom(from, level ? `/library/${encodeURIComponent(lang)}?level=${encodeURIComponent(level)}` : '/practice'));
   if (!run)
     return (
       <Screen title={t('quiz.link', { lang: pack.manifest.displayName.native ?? lang })} back={{ label: t('common.back'), onClick: close }}>

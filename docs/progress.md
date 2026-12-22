@@ -812,3 +812,23 @@ All dialogue lines are voiced with the existing voices (Spanish Kokoro, French K
 are marked "unreviewed" until you approve them. **How to try it.** Español → Practice → Write & talk → Conversation
 practice → Talk with your partner → "Fruta en el mercado"; wait a few seconds, or tap "I'm stuck" three times to see the
 three steps; then try "How do I say…?" with "the bill, please".
+
+## 2026-12-22 — Revise what you know
+
+**Revise: a quick round over everything you have met (ADR-0096, UI_SPEC §3.19a).** Practice has a new gold button
+**Revise** at the top (it only shows once you have met at least one word or pattern). One tap opens a round of five
+questions straight away, no set-up: the words and patterns you are shakiest on first, from every level, with any
+open mistake mixed in; each is a sentence you type from memory, as in a lesson (with "Not sure", "I don't know" and
+the word pieces for shaky items). After each answer the card turns over, says the sentence aloud (if your device has a
+voice) and tells you **From memory** or **It comes back soon**; five dots fill, and a missed item comes back once later in
+another sentence. At the end you see "4 of 5 from memory", one real fact from your memory data (for example which word
+had about a 60 % chance of coming back and how long it should now hold), a gold **5 more** and a quiet **Stop here**: no
+streak, nothing lost, no pressure. When everything is holding well, it says so and offers the next lesson instead of
+drilling strong items. Answers are normal reviews, but a Revise round never counts towards "mastered" (the strictest
+reading; to be confirmed). Also fixed from the Practice review: a level round, quiz or level test now returns to the
+page you started it from (Practice stays in Practice), the kana practice field is a proper text field, the write list
+shows the prompt and its translation on separate lines, level rounds offer "I don't know", and the exam says "nothing met
+yet" on opening. **How to try it.** Do a lesson or two (or use any profile with some words met) → Practice → Revise.
+Open for the owner: mastery eligibility of Revise answers, a Journal slot, and whether the Library's four level
+buttons should become one "Revise" after the new Practice look is approved. `ENGINE_PARAMS_VERSION` is now 22 (another
+branch may bump it too: keep the higher number when merging).

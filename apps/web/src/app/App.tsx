@@ -47,6 +47,7 @@ const Trip = lazy(() => import('../features/journey/Trip'));
 // ADR-0064: the mistakes list, focused rounds and the levels page share one chunk
 const Mistakes = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Mistakes })));
 const Drill = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Drill })));
+const Revise = lazy(() => import('../features/revise/Revise').then((m) => ({ default: m.Revise })));
 const Levels = lazy(() => import('../features/drill/Drill').then((m) => ({ default: m.Levels })));
 const PracticeHub = lazy(() => import('../features/practice/PracticeHub').then((m) => ({ default: m.PracticeHub })));
 const MyLanguages = lazy(() => import('../features/settings/MyLanguages').then((m) => ({ default: m.MyLanguages })));
@@ -183,7 +184,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'place' && arg && segments[2]) screen = <Place key={`${arg}/${segments[2]}`} lang={arg} placeId={decodeURIComponent(segments[2])} query={query} />;
   else if (head === 'script' && arg) screen = <ScriptCourse key={`${arg}/${segments[2] ?? ''}`} lang={arg} {...(segments[2] ? { groupId: decodeURIComponent(segments[2]) } : {})} />;
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
-  else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} />;
+  else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} {...(query.from ? { cameFrom: query.from } : {})} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
   else if (head === 'progress') screen = <Progress {...(query.show ? { show: query.show } : {})} />;
   else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
@@ -205,8 +206,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'calendar' && arg) screen = <CalendarView key={arg} lang={arg} />;
   else if (head === 'culture' && arg) screen = <CultureShelf key={arg} lang={arg} />;
   else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
-  else if (head === 'quiz' && arg) screen = <GrammarQuiz key={`${arg}/${query.level ?? ''}`} lang={arg} {...(query.level ? { level: query.level } : {})} />;
+  else if (head === 'quiz' && arg) screen = <GrammarQuiz key={`${arg}/${query.level ?? ''}`} lang={arg} {...(query.level ? { level: query.level } : {})} {...(query.from ? { from: query.from } : {})} />;
   else if (head === 'mistakes' && arg) screen = <Mistakes key={arg} lang={arg} />;
+  else if (head === 'revise' && arg) screen = <Revise key={arg} lang={arg} {...(query.from ? { from: query.from } : {})} />;
   else if (head === 'levels' && arg) screen = <Levels key={arg} lang={arg} />;
   else if (head === 'drill' && arg && segments[2]) screen = <Drill key={`${arg}/${segments[2]}/${query.level ?? ''}/${query.part ?? ''}`} lang={arg} mode={segments[2]} query={query} />;
   else if (head === 'story' && arg) screen = <Story key={`${arg}/${segments[2] ?? ''}/${segments[3] ?? ''}`} lang={arg} {...(segments[2] ? { seasonId: decodeURIComponent(segments[2]) } : {})} {...(segments[3] ? { chapter: segments[3] } : {})} />;
@@ -252,7 +254,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
 }
 
 /** Routes whose first argument is a language. */
-const LANG_ARG_HEADS = new Set(['place', 'placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'quiz', 'story', 'mistakes', 'levels', 'drill']);
+const LANG_ARG_HEADS = new Set(['place', 'placement', 'challenge', 'speech-check', 'learn', 'library', 'calendar', 'culture', 'exam', 'quiz', 'story', 'mistakes', 'levels', 'drill', 'revise']);
 /** Tab-bar screens that are not a place inside a language (they are the same for every language). */
 const PLACELESS_HEADS = new Set(['settings', 'about', 'languages']);
 
