@@ -1,0 +1,901 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "sabado",
+   "level": "A1",
+   "title": [
+    "El sábado",
+    "Saturday",
+    "Der Samstag",
+    "星期六"
+   ],
+   "opener": {
+    "examples": [
+     "el sábado salgo con amigos",
+     "el sábado voy al cine",
+     "los sábados voy al mercado",
+     "este sábado voy a la playa",
+     "el sábado voy de compras",
+     "el sábado tengo una fiesta",
+     "hoy es sábado",
+     "el sábado hago deporte",
+     "el sábado como con mi familia",
+     "los sábados salgo a pasear",
+     "el sábado trabajo",
+     "no tengo planes para el sábado"
+    ],
+    "react": [
+     [
+      "Yo los sábados voy al mercado y luego paseo un rato.",
+      "On Saturdays I go to the market and then walk a while.",
+      "Samstags gehe ich auf den Markt und spaziere danach ein bisschen.",
+      "我周六去市场，然后散一会儿步。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "sabado",
+      "sabados"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Un sábado sin plan es un sábado libre.",
+      "A Saturday without a plan is a free Saturday.",
+      "Ein Samstag ohne Plan ist ein freier Samstag.",
+      "没有计划的周六就是自由的周六。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Te levantas temprano ese día?",
+       "Do you get up early that day?",
+       "Stehst du an dem Tag früh auf?",
+       "那天你起得早吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es un día de madrugar o de dormir?",
+       "Is it a day for getting up early or sleeping?",
+       "Ist es ein Tag zum Frühaufstehen oder zum Schlafen?",
+       "那天是早起的日子，还是睡懒觉的日子？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, temprano",
+        "me levanto pronto",
+        "siempre",
+        "a las siete",
+        "sí, como siempre",
+        "sí, no puedo dormir más",
+        "temprano"
+       ],
+       "react": [
+        [
+         "Un sábado largo da para mucho.",
+         "A long Saturday gives you a lot.",
+         "Ein langer Samstag gibt viel her.",
+         "周六长，能做很多事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "late",
+       "answer": "no",
+       "examples": [
+        "no",
+        "me levanto tarde",
+        "duermo mucho",
+        "no, tarde",
+        "no, duermo hasta tarde",
+        "me quedo en la cama",
+        "no, nunca",
+        "a las diez"
+       ],
+       "react": [
+        [
+         "Un sábado dormido es un sábado bien empezado.",
+         "A slept-in Saturday is a well-started Saturday.",
+         "Ein ausgeschlafener Samstag ist ein gut begonnener Samstag.",
+         "睡饱的周六是个好的开始。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo me levanto temprano, porque el mercado está tranquilo.",
+       "I get up early, because the market is quiet.",
+       "Ich stehe früh auf, weil der Markt ruhig ist.",
+       "我起得早，因为那时市场很安静。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Cada sábado se empieza a su manera.",
+       "Every Saturday starts in its own way.",
+       "Jeder Samstag beginnt auf seine Art.",
+       "每个周六都有自己的开场。"
+      ],
+      [
+       "Un buen comienzo cambia el día.",
+       "A good start changes the day.",
+       "Ein guter Anfang verändert den Tag.",
+       "好的开头能改变一天。"
+      ],
+      [
+       "Cada uno tiene su ritmo de fin de semana.",
+       "Everyone has their own weekend rhythm.",
+       "Jeder hat seinen eigenen Wochenendrhythmus.",
+       "每个人有自己的周末节奏。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué es lo que más te gusta de los sábados?",
+       "What do you like most about Saturdays?",
+       "Was gefällt dir an Samstagen am meisten?",
+       "你最喜欢周六的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te gusta hacer ese día?",
+       "What do you like doing that day?",
+       "Was machst du an dem Tag gern?",
+       "那天你喜欢做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "rest",
+       "examples": [
+        "descansar",
+        "no hacer nada",
+        "dormir",
+        "estar en casa",
+        "el descanso",
+        "la tranquilidad",
+        "quedarme en casa",
+        "relajarme"
+       ],
+       "react": [
+        [
+         "No hacer nada es un plan muy serio.",
+         "Doing nothing is a very serious plan.",
+         "Nichts zu tun ist ein sehr ernster Plan.",
+         "什么都不做是个很认真的计划。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "ver a mis amigos",
+        "salir con amigos",
+        "la fiesta",
+        "quedar con gente",
+        "los amigos",
+        "ver a gente",
+        "estar con amigos",
+        "la gente"
+       ],
+       "react": [
+        [
+         "Ver a los amigos es el mejor motivo para un sábado.",
+         "Seeing friends is the best reason for a Saturday.",
+         "Freunde zu sehen ist der beste Grund für einen Samstag.",
+         "见朋友是周六最好的理由。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "ir al cine",
+        "ir de compras",
+        "el paseo",
+        "salir",
+        "pasear",
+        "ir a la playa",
+        "el deporte",
+        "hacer deporte"
+       ],
+       "react": [
+        [
+         "Un plan fuera de casa le da color al sábado.",
+         "A plan out of the house gives Saturday colour.",
+         "Ein Plan außerhalb des Hauses gibt dem Samstag Farbe.",
+         "出门的活动给周六添色彩。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí me gusta el paseo de después del mercado.",
+       "I like the walk after the market.",
+       "Ich mag den Spaziergang nach dem Markt.",
+       "我喜欢逛完市场后的散步。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Cada uno elige su momento del sábado.",
+       "Everyone picks their moment of Saturday.",
+       "Jeder wählt seinen Moment des Samstags.",
+       "每个人选自己喜欢的周六时刻。"
+      ],
+      [
+       "Un sábado necesita un momento favorito.",
+       "A Saturday needs a favourite moment.",
+       "Ein Samstag braucht einen Lieblingsmoment.",
+       "周六需要一个最爱的时刻。"
+      ],
+      [
+       "Eso suena a buen plan para disfrutar.",
+       "That sounds like a good plan to enjoy.",
+       "Das klingt nach einem guten Plan zum Genießen.",
+       "这听起来是个享受的好计划。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domingo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "El domingo tranquilo",
+    "A quiet Sunday",
+    "Ein ruhiger Sonntag",
+    "悠闲的周日"
+   ],
+   "opener": {
+    "examples": [
+     "el domingo descanso en casa",
+     "los domingos no hago nada",
+     "el domingo como con mi familia",
+     "el domingo veo una película",
+     "el domingo duermo hasta tarde",
+     "el domingo estoy en casa",
+     "los domingos leo",
+     "el domingo me quedo en casa",
+     "el domingo paseo con mi familia",
+     "los domingos cocino",
+     "mi domingo es tranquilo"
+    ],
+    "react": [
+     [
+      "Mis domingos son de paella y de sofá.",
+      "My Sundays are paella and sofa.",
+      "Meine Sonntage bestehen aus Paella und Sofa.",
+      "我的周日就是海鲜饭和沙发。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "domingo",
+      "domingos"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué haces por la mañana?",
+       "What do you do in the morning?",
+       "Was machst du morgens?",
+       "你早上做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo empieza tu domingo?",
+       "How does your Sunday begin?",
+       "Wie beginnt dein Sonntag?",
+       "你的周日怎么开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "me quedo en casa",
+        "leo",
+        "desayuno con calma",
+        "veo la tele",
+        "ordeno la casa",
+        "cocino",
+        "hago cosas en casa",
+        "veo una serie"
+       ],
+       "react": [
+        [
+         "Una mañana en casa sin prisa es un lujo.",
+         "A morning at home without rush is a luxury.",
+         "Ein Morgen zu Hause ohne Eile ist ein Luxus.",
+         "在家无需匆忙的早晨很奢侈。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "salgo a pasear",
+        "salgo",
+        "voy al parque",
+        "doy un paseo",
+        "voy a correr",
+        "voy al mercado",
+        "hago deporte",
+        "voy a ver a mi familia"
+       ],
+       "react": [
+        [
+         "Salir temprano da más horas al domingo.",
+         "Going out early gives Sunday more hours.",
+         "Früh rauszugehen gibt dem Sonntag mehr Stunden.",
+         "早点出门，周日就多出几个小时。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "duermo",
+        "duermo mucho",
+        "duermo hasta tarde",
+        "me quedo en la cama",
+        "nada",
+        "no hago nada",
+        "descanso",
+        "me levanto tarde"
+       ],
+       "react": [
+        [
+         "El sueño del domingo es sagrado.",
+         "Sunday sleep is sacred.",
+         "Der Sonntagsschlaf ist heilig.",
+         "周日的觉是神圣的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo los domingos voy al pueblo de mis padres.",
+       "On Sundays I go to my parents' village.",
+       "Sonntags fahre ich ins Dorf meiner Eltern.",
+       "周日我去父母的村子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Una mañana tranquila da mucho de sí.",
+       "A quiet morning gives a lot.",
+       "Ein ruhiger Morgen gibt viel her.",
+       "安静的早晨能做很多事。"
+      ],
+      [
+       "Cada uno tiene su manera de empezar el domingo.",
+       "Everyone has their way of starting Sunday.",
+       "Jeder hat seine Art, den Sonntag zu beginnen.",
+       "每个人有自己开始周日的方式。"
+      ],
+      [
+       "Así empieza bien el día.",
+       "That is a good way to start the day.",
+       "So beginnt der Tag gut.",
+       "这样一天开头不错。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Prefieres estar en casa o salir?",
+       "Do you prefer being at home or going out?",
+       "Bist du lieber zu Hause oder gehst du aus?",
+       "你更喜欢待在家里，还是出门？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te gusta más quedarte en casa?",
+       "Do you like staying at home more?",
+       "Bleibst du lieber zu Hause?",
+       "你更喜欢待在家里吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "me quedo en casa",
+        "prefiero estar en casa",
+        "quedarme en casa",
+        "casa",
+        "en mi casa",
+        "prefiero casa",
+        "en el sofá"
+       ],
+       "react": [
+        [
+         "Una casa tranquila es el mejor plan.",
+         "A calm home is the best plan.",
+         "Ein ruhiges Zuhause ist der beste Plan.",
+         "安静的家是最好的计划。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "salir",
+        "fuera",
+        "prefiero salir",
+        "salgo",
+        "salir a pasear",
+        "en la calle",
+        "al aire libre",
+        "prefiero salir con amigos"
+       ],
+       "react": [
+        [
+         "Con aire fresco, el domingo se estira.",
+         "With fresh air, Sunday stretches out.",
+         "Mit frischer Luft dehnt sich der Sonntag.",
+         "有新鲜空气，周日显得更长。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "las dos cosas",
+        "depende",
+        "un poco de todo",
+        "de todo un poco",
+        "las dos",
+        "ambas",
+        "según el día",
+        "según el tiempo"
+       ],
+       "react": [
+        [
+         "Quien puede hacer las dos cosas, gana el domingo.",
+         "Whoever can do both wins Sunday.",
+         "Wer beides kann, gewinnt den Sonntag.",
+         "两样都行的人赢得周日。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo prefiero salir un rato y luego volver al sofá.",
+       "I prefer going out for a while and then back to the sofa.",
+       "Ich gehe lieber eine Weile raus und kehre dann aufs Sofa zurück.",
+       "我喜欢出去一会儿，然后回到沙发上。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Las dos cosas tienen su gracia.",
+       "Both things have their charm.",
+       "Beide Dinge haben ihren Reiz.",
+       "两种方式各有妙处。"
+      ],
+      [
+       "Depende del humor del día.",
+       "It depends on the mood of the day.",
+       "Es hängt von der Laune des Tages ab.",
+       "要看当天的心情。"
+      ],
+      [
+       "El domingo da para las dos cosas.",
+       "Sunday has room for both.",
+       "Der Sonntag lässt beides zu.",
+       "周日两样都能做。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manana-en-la-cama",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "Un rato más en la cama",
+    "A bit longer in bed",
+    "Noch ein bisschen im Bett",
+    "再赖会儿床"
+   ],
+   "opener": {
+    "examples": [
+     "los domingos me levanto tarde",
+     "hoy me he levantado tarde",
+     "me gusta dormir hasta tarde los sábados",
+     "los fines de semana duermo mucho",
+     "me levanto tarde los sábados",
+     "hoy duermo hasta las diez",
+     "los sábados me quedo en la cama",
+     "los domingos me quedo en la cama",
+     "hoy duermo hasta mediodía",
+     "los fines de semana no madrugo"
+    ],
+    "react": [
+     [
+      "Yo me quedo un rato en la cama con un libro.",
+      "I stay a while in bed with a book.",
+      "Ich bleibe eine Weile mit einem Buch im Bett.",
+      "我会带本书在床上多待一会儿。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "sabados",
+      "domingos",
+      "fines",
+      "semana",
+      "hoy",
+      "cama"
+     ],
+     [
+      "tarde",
+      "dormir",
+      "duermo",
+      "cama",
+      "levanto",
+      "levantarme",
+      "levantado",
+      "madrugo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Un fin de semana de madrugar también sirve.",
+      "A weekend of getting up early works too.",
+      "Ein Wochenende zum Frühaufstehen funktioniert auch.",
+      "早起的周末也行。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Hasta qué hora te quedas en la cama?",
+       "Until what time do you stay in bed?",
+       "Bis wann bleibst du im Bett?",
+       "你赖床到几点？"
+      ]
+     ],
+     "again": [
+      [
+       "¿A qué hora te levantas?",
+       "At what time do you get up?",
+       "Um wie viel Uhr stehst du auf?",
+       "你几点起床？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "hasta las siete",
+        "hasta las ocho",
+        "hasta las nueve",
+        "no mucho",
+        "poco",
+        "media hora más",
+        "no me quedo",
+        "me levanto temprano"
+       ],
+       "react": [
+        [
+         "Con la mañana por delante, se hacen muchas cosas.",
+         "With the morning ahead, a lot gets done.",
+         "Mit dem Morgen vor sich schafft man viel.",
+         "早晨还长，能做很多事。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "late",
+       "examples": [
+        "hasta las diez",
+        "hasta las once",
+        "hasta las doce",
+        "hasta mediodía",
+        "hasta muy tarde",
+        "hasta la una",
+        "hasta que me despierto",
+        "hasta tarde"
+       ],
+       "react": [
+        [
+         "Con una mañana así, casi no hay mañana.",
+         "With a morning like that, there is hardly a morning.",
+         "Bei so einem Morgen gibt es kaum einen Morgen.",
+         "这样的早晨几乎没有早晨可言。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo me quedo hasta las nueve, más o menos.",
+       "I stay until nine, more or less.",
+       "Ich bleibe bis ungefähr neun Uhr.",
+       "我大概赖到九点。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Cada cuerpo tiene su hora.",
+       "Every body has its hour.",
+       "Jeder Körper hat seine Uhrzeit.",
+       "每个人有自己的时间。"
+      ],
+      [
+       "Con esa hora, el día empieza a tu ritmo.",
+       "With that time, the day starts at your pace.",
+       "Mit dieser Zeit beginnt der Tag in deinem Tempo.",
+       "这个时间，一天就按你的节奏开始。"
+      ],
+      [
+       "Eso se llama descansar.",
+       "That is called resting.",
+       "Das nennt man ausruhen.",
+       "这就叫休息。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué es lo primero que haces al levantarte?",
+       "What is the first thing you do when you get up?",
+       "Was machst du als Erstes nach dem Aufstehen?",
+       "起床后你最先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué haces nada más salir de la cama?",
+       "What do you do right after getting out of bed?",
+       "Was machst du direkt nach dem Aufstehen?",
+       "一下床你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "el café",
+        "tomo café",
+        "hago café",
+        "tomo un café",
+        "desayuno",
+        "preparo el desayuno",
+        "un té",
+        "tomo un té"
+       ],
+       "react": [
+        [
+         "Un café a tiempo cambia el humor.",
+         "A well-timed coffee changes the mood.",
+         "Ein Kaffee zur rechten Zeit verändert die Laune.",
+         "适时的一杯咖啡能改变心情。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bath",
+       "examples": [
+        "me ducho",
+        "el baño",
+        "me lavo la cara",
+        "me ducho y me visto",
+        "una ducha",
+        "me visto",
+        "me cepillo los dientes",
+        "voy al baño"
+       ],
+       "react": [
+        [
+         "Una ducha caliente es un buen comienzo.",
+         "A hot shower is a good beginning.",
+         "Eine heiße Dusche ist ein guter Anfang.",
+         "热水澡是个好的开始。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "miro el móvil",
+        "el móvil",
+        "miro mensajes",
+        "miro el teléfono",
+        "leo mensajes",
+        "miro las redes",
+        "reviso el móvil",
+        "miro el celular"
+       ],
+       "react": [
+        [
+         "El móvil espera siempre en la mesilla.",
+         "The phone always waits on the bedside table.",
+         "Das Handy wartet immer auf dem Nachttisch.",
+         "手机总在床头柜上等着。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo preparo un café y abro la ventana.",
+       "I make a coffee and open the window.",
+       "Ich mache einen Kaffee und öffne das Fenster.",
+       "我煮杯咖啡，打开窗户。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Cada uno tiene su primera cosa.",
+       "Everyone has their first thing.",
+       "Jeder hat sein erstes Ding.",
+       "每个人都有第一件事。"
+      ],
+      [
+       "Una buena costumbre de la mañana.",
+       "A good morning habit.",
+       "Eine gute Morgengewohnheit.",
+       "一个不错的早晨习惯。"
+      ],
+      [
+       "Eso marca el tono del día.",
+       "That sets the tone of the day.",
+       "Das gibt den Ton des Tages an.",
+       "这决定了一天的基调。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

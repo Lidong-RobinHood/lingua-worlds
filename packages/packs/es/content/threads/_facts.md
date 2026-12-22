@@ -12,3 +12,4 @@
 - Plants dry out when she travels; she looks out of the window in the morning with coffee; sits on the balcony with a coffee.
 - The blue cup from Manises was a gift from grandmother Lola on a day trip to Manises; Carmen puts her books out first in a new home; she sleeps well, gets used to motorbikes; soft music and a little reading before sleep.
 - Work: Julia organises everything with a list; Carmen and Julia have morning coffee in the back room; boss talks about books daily, lets her choose window books; Carmen dreams of a flower garden and selling flowers (would first visit a plant nursery on a Saturday); she takes notes and draws flowers in meetings; walks ten minutes to work, listens to music or looks at shop windows.
+- Weekend: stays in bed until about nine with a book, then makes coffee and opens the window; Saturday market then walk; Sunday morning goes to her parents' village.
