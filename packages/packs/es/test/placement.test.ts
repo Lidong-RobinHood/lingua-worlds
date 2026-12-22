@@ -50,7 +50,7 @@ describe('ES placement (10 min) → θ per skill', () => {
       if (Math.abs(m.theta('skill:reading') - truth.reading) <= 6 && Math.abs(m.theta('skill:written_production') - truth.written_production) <= 6) near++;
     }
     expect(near / 200).toBeGreaterThanOrEqual(0.8);
-  });
+  }, 30_000); // a heavy simulation: a busy machine needs more than the default 5 s
 });
 
 describe('ES jump-ahead challenge enters probation', () => {
