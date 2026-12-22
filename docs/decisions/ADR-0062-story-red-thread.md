@@ -1,5 +1,7 @@
 # ADR-0062: The story red thread — "the guide's letter"
 
+> Status note (22 Dec 2026): §5 (when a city opens) is superseded by ADR-0094: a city opens after a fixed count of 30 words and patterns.
+
 - Status: **Accepted by the owner on 9 Dec 2026** for the plot, the four ways to show it and the "nothing locked" rule (§1). The detail choices marked **Proposed** (§3) wait for the owner's review.
 - Concerns: UI_SPEC §3.2 (Journal), §3.2a (place screen), §3.18 (Trip), new §3.2b (first-day tour); LANGUAGE_PACK_SPEC §3.17d (optional `plot`); ADR-0056 (journey shell, §2.2 "nothing is locked"); ALGORITHMS §17 untouched.
 

@@ -1,5 +1,7 @@
 # ADR-0091 — Next city progress, compact Journal
 
+> Status note (22 Dec 2026): §1 (when a city opens) is superseded by ADR-0094: a city opens after a fixed count of 30 words and patterns.
+
 - Status: Accepted (owner, 18 Dec 2026: "Progress bar to next city", after Fable's second beginner walk-through)
 - Context: UI_SPEC §3.2 (Journal, stamp moment), §3.18 (Trip), §4.4 (chest); ALGORITHMS §22a (journey rail, new);
   ADR-0062 §5 (level + visits), ADR-0083 (design A, rail, chest), ADR-0089 (one tap, one name); golden rules 6, 11
