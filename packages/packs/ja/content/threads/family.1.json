@@ -27,10 +27,10 @@
     ],
     "react": [
      [
-      "きょうだいがいると、にぎやかですね。",
-      "Having siblings makes things lively.",
-      "Mit Geschwistern ist es lebhaft.",
-      "有兄弟姐妹，一定很热闹。"
+      "きょうだいがいるんですね。",
+      "So there are siblings.",
+      "Du hast also Geschwister.",
+      "原来有兄弟姐妹呢。"
      ]
     ],
     "next": "s1",
@@ -53,10 +53,10 @@
     ],
     "reactNeg": [
      [
-      "一人っ子だと、家が静かでしょうね。",
-      "As an only child, the house must be quiet.",
-      "Als Einzelkind ist es zu Hause sicher still.",
-      "独生子女的话，家里一定很安静。"
+      "一人っ子なんですね。",
+      "An only child, then.",
+      "Dann bist du ein Einzelkind.",
+      "原来是独生子女呢。"
      ]
     ]
    },
@@ -111,21 +111,19 @@
         "三人です",
         "二人です",
         "四人です",
-        "みっつです",
         "三人家族です",
         "少ないです",
         "さんにんです",
-        "みっつ",
         "三人家族",
         "少ない",
         "さんにん"
        ],
        "react": [
         [
-         "小さな家族だと、顔がよく見えますね。",
-         "In a small family you see every face.",
-         "In einer kleinen Familie sieht man jedes Gesicht.",
-         "人少的家庭，每个人都看得见。"
+         "こぢんまりしているんですね。",
+         "Nice and compact.",
+         "Schön überschaubar.",
+         "小小的一家呢。"
         ]
        ],
        "next": "s2"
@@ -146,10 +144,10 @@
        ],
        "react": [
         [
-         "大家族だと、食事がにぎやかでしょうね。",
-         "A big family must have lively meals.",
-         "In einer großen Familie geht es beim Essen lebhaft zu.",
-         "大家庭吃饭一定很热闹。"
+         "にぎやかそうですね。",
+         "That sounds lively.",
+         "Das klingt lebhaft.",
+         "听起来很热闹。"
         ]
        ],
        "next": "s2"
@@ -187,22 +185,22 @@
      ],
      "taken": [
       [
-       "家族の形は、いろいろですね。",
-       "Families come in many shapes.",
-       "Familien sehen sehr verschieden aus.",
-       "每个家庭的样子都不一样呢。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ],
       [
-       "人数を聞くと、食卓が目に浮かびます。",
-       "Hearing the number, I can picture the table.",
-       "Bei der Zahl sehe ich den Tisch vor mir.",
-       "听到人数，就想到了饭桌。"
+       "うちの食卓は、五人だと少し狭かったです。",
+       "Our table was a bit tight with five.",
+       "An unserem Tisch war es zu fünft etwas eng.",
+       "我家的餐桌，五个人坐有点挤。"
       ],
       [
-       "数だけでは分からないこともありますね。",
-       "A number does not tell everything.",
-       "Die Zahl allein sagt nicht alles.",
-       "光看人数，有些事是看不出来的。"
+       "なるほど、覚えておきますね。",
+       "Got it, I will remember.",
+       "Alles klar, das merke ich mir.",
+       "好的，我记住了。"
       ]
      ]
     },
@@ -263,10 +261,10 @@
        ],
        "react": [
         [
-         "お母さんやお父さんとの話は、長くなりますね。",
-         "Talks with parents tend to get long.",
-         "Gespräche mit den Eltern werden oft lang.",
-         "和父母聊天，常常会聊很久。"
+         "親と話せるのは、いいですね！",
+         "Lucky you, talking with your parents.",
+         "Schön, dass du mit deinen Eltern reden kannst.",
+         "能和父母聊天，真好。"
         ]
        ],
        "next": "s3"
@@ -277,19 +275,62 @@
         "友だちです",
         "ともだちです",
         "友達",
-        "会社の人です",
-        "同僚です",
-        "犬です",
         "友だち",
-        "ともだち",
-        "会社の人"
+        "ともだち"
        ],
        "react": [
         [
-         "友だちのほうが、話しやすいこともありますね。",
-         "Sometimes friends are easier to talk to.",
-         "Mit Freunden redet es sich manchmal leichter.",
-         "有时候和朋友更容易聊。"
+         "友だちが相手なんですね。",
+         "So a friend is the one.",
+         "Also ein Freund oder eine Freundin.",
+         "原来是朋友呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "会社の人です",
+        "同僚です",
+        "職場の人です",
+        "近所の人です",
+        "かいしゃのひとです",
+        "隣の人です",
+        "会社の人",
+        "職場の人",
+        "近所の人",
+        "かいしゃのひと",
+        "隣の人"
+       ],
+       "react": [
+        [
+         "家の外の人なんですね。",
+         "Someone outside the family.",
+         "Jemand außerhalb der Familie.",
+         "是家以外的人呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "pet",
+       "examples": [
+        "犬です",
+        "猫です",
+        "ペットです",
+        "いぬです",
+        "ねこです",
+        "うさぎです",
+        "ペット",
+        "うさぎ"
+       ],
+       "react": [
+        [
+         "私も、隣の猫に話しかけてしまいます。",
+         "I also end up talking to the neighbour's cat.",
+         "Ich spreche auch mit der Katze von nebenan.",
+         "我也会不由自主地跟邻居的猫说话。"
         ]
        ],
        "next": "s3"
@@ -306,21 +347,21 @@
      "taken": [
       [
        "話しやすい人は、人それぞれですね。",
-       "Who is easy to talk to differs.",
-       "Wer leicht zum Reden ist, ist verschieden.",
-       "谁好聊，因人而异。"
+       "Who is easy to talk to differs from person to person.",
+       "Mit wem man leicht redet, ist verschieden.",
+       "和谁容易聊得来，因人而异。"
       ],
       [
-       "よく話す人は、毎日の力になりますね。",
-       "The person you talk to most gives daily strength.",
-       "Mit wem man am meisten redet, gibt Kraft für den Alltag.",
-       "常聊天的人，是每天的力量。"
+       "私は、返事が遅いほうです。",
+       "I am a slow replier.",
+       "Ich antworte eher langsam.",
+       "我回消息比较慢。"
       ],
       [
-       "話す相手は、時間とともに変わりますね。",
-       "Who you talk to changes over time.",
-       "Mit wem man redet, ändert sich mit der Zeit.",
-       "聊天的对象会随时间改变。"
+       "へえ、そうなんですね。",
+       "Oh, I see.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
       ]
      ]
     },
@@ -360,10 +401,10 @@
        ],
        "react": [
         [
-         "こまめに連絡すると、安心ですね。",
-         "Keeping in touch often brings peace of mind.",
-         "Wer sich oft meldet, fühlt sich sicher.",
-         "常联系的话，心里踏实。"
+         "こまめなんですね。",
+         "You keep in touch well.",
+         "Du hältst gut Kontakt.",
+         "很勤快联系呢。"
         ]
        ],
        "next": "@end",
@@ -384,10 +425,10 @@
        ],
        "react": [
         [
-         "たまに話すくらいが、ちょうどいいこともありますね。",
-         "Sometimes now and then is just right.",
-         "Manchmal ist ab und zu genau richtig.",
-         "有时候偶尔聊聊刚刚好。"
+         "ほどよい距離ですね。",
+         "A comfortable distance.",
+         "Ein angenehmer Abstand.",
+         "距离刚刚好。"
         ]
        ],
        "next": "@end",
@@ -404,22 +445,22 @@
      ],
      "taken": [
       [
-       "家族との距離は、人それぞれですね。",
-       "The distance to family differs for everyone.",
-       "Der Abstand zur Familie ist bei jedem anders.",
-       "和家人的距离，因人而异。"
+       "私は、電話よりメッセージが好きです。",
+       "I prefer messages to calls.",
+       "Ich schreibe lieber, als anzurufen.",
+       "比起电话，我更喜欢发消息。"
       ],
       [
-       "連絡の仕方も、人それぞれですね。",
-       "Ways of keeping in touch differ too.",
-       "Auch die Art, sich zu melden, ist verschieden.",
-       "联系的方式也因人而异。"
+       "スタンプだけ送る日もあります。",
+       "Some days I only send a sticker.",
+       "An manchen Tagen schicke ich nur einen Sticker.",
+       "有的日子我只发一个表情。"
       ],
       [
-       "連絡をしたあとは、少し元気が出ますよね。",
-       "After getting in touch you feel a bit better.",
-       "Nach einer Nachricht fühlt man sich etwas besser.",
-       "联系过之后，人会有点精神。"
+       "連絡の話、ちょっと反省します。",
+       "Talking about this, I feel a bit guilty.",
+       "Wenn ich das höre, habe ich ein schlechtes Gewissen.",
+       "说起联系，我有点反省。"
       ]
      ]
     }
@@ -446,10 +487,10 @@
     ],
     "react": [
      [
-      "家族でそろって食べるのは、楽しいですね。",
-      "Eating all together is fun.",
-      "Zusammen mit der Familie zu essen ist schön.",
-      "全家人一起吃饭，很开心。"
+      "家族のごはんですね。",
+      "A family meal.",
+      "Ein Familienessen.",
+      "是家人聚餐呢。"
      ]
     ],
     "next": "s1",
@@ -532,10 +573,10 @@
        ],
        "react": [
         [
-         "全員そろうと、うれしいですね。",
-         "It is nice when everyone is there.",
-         "Es ist schön, wenn alle da sind.",
-         "大家都到齐，真开心。"
+         "全員そろったんですね！",
+         "Everyone came!",
+         "Alle waren da!",
+         "大家都到齐了呀！"
         ]
        ],
        "next": "s2",
@@ -554,10 +595,10 @@
        ],
        "react": [
         [
-         "来られなくても、また次がありますね。",
-         "If someone could not come, there is next time.",
-         "Wer nicht kommen konnte, kommt das nächste Mal.",
-         "没来的人，下次还有机会。"
+         "来られない人もいたんですね。",
+         "Not everyone could come.",
+         "Nicht alle konnten kommen.",
+         "也有人没能来呢。"
         ]
        ],
        "next": "s2",
@@ -574,22 +615,22 @@
      ],
      "taken": [
       [
-       "集まる人数も、毎回ちがいますね。",
-       "The number of people differs every time.",
-       "Die Zahl der Leute ist jedes Mal anders.",
-       "每次到场的人数都不一样。"
+       "全員そろうのは、むずかしいですよね。",
+       "Getting everyone together is hard.",
+       "Alle zusammenzubekommen ist schwer.",
+       "要凑齐所有人，真不容易。"
       ],
       [
-       "集まるまでの準備も、楽しいですよね。",
-       "Getting ready to gather is fun too.",
-       "Auch die Vorbereitung aufs Treffen macht Freude.",
-       "聚在一起之前的准备也很有趣。"
+       "うちは、誰かが遅れるのが決まりでした。",
+       "At our place, someone was always late.",
+       "Bei uns kam immer jemand zu spät.",
+       "我家总有人会迟到。"
       ],
       [
-       "予定を合わせるのは、なかなか大変です。",
-       "Matching schedules is quite a job.",
-       "Termine abzustimmen ist gar nicht leicht.",
-       "凑时间真不容易。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ]
      ]
     },
@@ -629,10 +670,10 @@
        ],
        "react": [
         [
-         "にぎやかな食卓は、元気が出ますね。",
-         "A lively table gives you energy.",
-         "Ein lebhafter Tisch macht munter.",
-         "热闹的饭桌让人精神。"
+         "賑やかなのは、いいですね。",
+         "Lively is nice.",
+         "Lebhaft ist schön.",
+         "热闹，真好。"
         ]
        ],
        "next": "s3"
@@ -650,9 +691,9 @@
        "react": [
         [
          "静かな食事も、ほっとしますね。",
-         "A quiet meal feels calming too.",
-         "Auch ein stilles Essen tut gut.",
-         "安静的一餐也让人放松。"
+         "A quiet meal can be restful too.",
+         "Auch ein stilles Essen kann entspannen.",
+         "安静的饭，也让人安心。"
         ]
        ],
        "next": "s3"
@@ -668,22 +709,22 @@
      ],
      "taken": [
       [
-       "食卓の雰囲気は、家ごとに違いますね。",
-       "The mood at the table differs by family.",
-       "Die Stimmung am Tisch ist in jeder Familie anders.",
-       "各家饭桌上的气氛都不同。"
+       "うちは、箸の音だけの日もありました。",
+       "At home, some days there was only the sound of chopsticks.",
+       "Bei uns hörte man manchmal nur die Stäbchen.",
+       "我家有时只听得到筷子的声音。"
       ],
       [
-       "食卓の音が、聞こえてきそうです。",
-       "I can almost hear the table.",
-       "Ich höre den Tisch fast.",
-       "好像能听到饭桌上的声音。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ],
       [
-       "どちらの食事にも、いい思い出がありますね。",
-       "Both kinds of meals leave good memories.",
-       "Beide Arten von Essen hinterlassen schöne Erinnerungen.",
-       "两种饭桌都会留下美好的回忆。"
+       "食卓の様子、少し分かりました。",
+       "I get a little picture of the table.",
+       "Ich kann mir den Tisch ein wenig vorstellen.",
+       "饭桌的样子，我稍微明白了。"
       ]
      ]
     },
@@ -722,10 +763,10 @@
        ],
        "react": [
         [
-         "ゆっくり話す時間は、いいですね。",
-         "Time to chat slowly is nice.",
-         "Zeit zum Plaudern ist schön.",
-         "慢慢聊天的时间很好。"
+         "食後のおしゃべり、いいですね。",
+         "Chatting after the meal, nice.",
+         "Das Plaudern nach dem Essen, schön.",
+         "饭后聊天，真好。"
         ]
        ],
        "next": "@end"
@@ -742,8 +783,8 @@
        "react": [
         [
          "みんなで片づけると、早いですね。",
-         "Cleaning up together goes fast.",
-         "Gemeinsam aufräumen geht schnell.",
+         "Together, clearing up goes fast.",
+         "Zusammen ist das Aufräumen schnell erledigt.",
          "大家一起收拾，很快。"
         ]
        ],
@@ -760,10 +801,10 @@
        ],
        "react": [
         [
-         "食べたあとは、ほっとしますね。",
-         "After a meal you feel at ease.",
-         "Nach dem Essen ist man entspannt.",
-         "吃完饭，人就放松了。"
+         "さっと帰ったんですね。",
+         "You went straight home.",
+         "Du bist gleich nach Hause gegangen.",
+         "直接就回去了呢。"
         ]
        ],
        "next": "@end"
@@ -779,22 +820,22 @@
      ],
      "taken": [
       [
-       "食事のあとの時間も、いいものですね。",
-       "The time after a meal is nice too.",
-       "Auch die Zeit nach dem Essen ist schön.",
-       "饭后的时间也很不错。"
+       "食べたあとのお茶は、私の楽しみです。",
+       "Tea after the meal is my little pleasure.",
+       "Der Tee nach dem Essen ist meine kleine Freude.",
+       "饭后的茶，是我的小乐趣。"
       ],
       [
-       "食べたあとの時間は、ゆっくり流れますね。",
-       "The time after a meal flows slowly.",
-       "Die Zeit nach dem Essen vergeht langsam.",
-       "饭后的时间过得很慢。"
+       "うちは、食べたあと、すぐ眠くなりました。",
+       "At home we all got sleepy right after.",
+       "Bei uns wurden alle nach dem Essen gleich müde.",
+       "我家吃完饭，大家马上就困了。"
       ],
       [
-       "そういう一日の終わりも、いいものです。",
-       "That kind of end to the day is good too.",
-       "So ein Tagesende ist auch schön.",
-       "这样结束一天也不错。"
+       "ふむふむ。",
+       "Hm, hm.",
+       "Hm, hm.",
+       "嗯嗯。"
       ]
      ]
     }
@@ -822,10 +863,10 @@
     ],
     "react": [
      [
-      "ご両親の話を聞くのは、うれしいです。",
-      "I am glad to hear about your parents.",
-      "Ich höre gern von deinen Eltern.",
-      "听你说父母的事，我很高兴。"
+      "ご両親の話ですね。",
+      "A story about your parents.",
+      "Es geht um deine Eltern.",
+      "是说你父母的事呢。"
      ]
     ],
     "next": "s1",
@@ -904,10 +945,10 @@
        ],
        "react": [
         [
-         "やさしい人のそばは、落ち着きますね。",
-         "Being near a kind person is calming.",
-         "In der Nähe eines freundlichen Menschen wird man ruhig.",
-         "在温柔的人身边，心里很踏实。"
+         "やさしい人なんですね。",
+         "A gentle person.",
+         "Ein sanfter Mensch.",
+         "是个温柔的人呢。"
         ]
        ],
        "next": "s2"
@@ -931,7 +972,7 @@
          "よく笑う人がいると、家が明るいですね。",
          "A person who laughs often brightens the house.",
          "Wer oft lacht, macht das Haus hell.",
-         "爱笑的人让家里很明亮。"
+         "爱笑的人，让家里亮堂堂的。"
         ]
        ],
        "next": "s2"
@@ -953,10 +994,10 @@
        ],
        "react": [
         [
-         "きびしい人は、あとで感謝したくなりますね。",
-         "You often thank strict people later.",
-         "Strengen Menschen ist man später oft dankbar.",
-         "严格的人，后来往往让人感激。"
+         "きびしいんですね。",
+         "Strict, then.",
+         "Streng also.",
+         "很严格呢。"
         ]
        ],
        "next": "s2"
@@ -972,22 +1013,22 @@
      ],
      "taken": [
       [
-       "親の性格は、思い出すといろいろありますね。",
-       "Remembering parents, there is so much to say.",
-       "An die Eltern zu denken, bringt viel in Erinnerung.",
-       "说起父母的性格，真是各有特点。"
+       "私の母も、少し頑固です。",
+       "My mother is a bit stubborn too.",
+       "Meine Mutter ist auch ein bisschen stur.",
+       "我妈妈也有点固执。"
       ],
       [
-       "話を聞くと、人柄が見えてきます。",
-       "Hearing this, the person comes into view.",
-       "Beim Zuhören wird die Person sichtbar.",
-       "听了你的话，那个人的样子就浮现出来了。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ],
       [
-       "親のことは、話すと長くなりますね。",
-       "Talking about parents takes long.",
-       "Über Eltern zu reden, dauert lange.",
-       "聊起父母，总是说不完。"
+       "話を聞くと、会ってみたくなります。",
+       "Hearing this, I want to meet them.",
+       "Ich würde sie gern kennenlernen.",
+       "听你说，我想见见他们。"
       ]
      ]
     },
@@ -1027,9 +1068,9 @@
        "react": [
         [
          "近いと、すぐ会えますね。",
-         "When close, you can meet soon.",
-         "Wenn man nah wohnt, sieht man sich schnell.",
-         "离得近，随时能见。"
+         "When close, you can meet quickly.",
+         "Wenn es nah ist, sieht man sich schnell.",
+         "离得近，马上就能见面。"
         ]
        ],
        "next": "@end",
@@ -1049,10 +1090,10 @@
        ],
        "react": [
         [
-         "遠いと、会うのが特別になりますね。",
-         "When far away, meeting becomes special.",
-         "Aus der Ferne wird ein Treffen etwas Besonderes.",
-         "离得远，见面就变得特别。"
+         "会えると、うれしいでしょうね。",
+         "It must be a joy when you do meet.",
+         "Da freut man sich sicher, wenn man sich sieht.",
+         "见到的时候，一定很开心。"
         ]
        ],
        "next": "@end",
@@ -1069,22 +1110,22 @@
      ],
      "taken": [
       [
-       "会う回数は、家によって違いますね。",
-       "How often you meet differs from family to family.",
-       "Wie oft man sich sieht, ist von Familie zu Familie verschieden.",
-       "见面的次数，各家不同。"
+       "私は、母に会うと、すぐお茶を出されます。",
+       "When I see my mother, tea comes out right away.",
+       "Wenn ich meine Mutter besuche, gibt es gleich Tee.",
+       "我一见妈妈，她就先端茶出来。"
       ],
       [
-       "会うときの様子が、目に浮かびます。",
-       "I can picture how you meet.",
-       "Ich sehe vor mir, wie ihr euch trefft.",
-       "我能想象你们见面的样子。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ],
       [
-       "離れていても、思い出すことはありますよね。",
-       "Even far apart, you think of them.",
-       "Auch aus der Ferne denkt man an sie.",
-       "即使离得远，也会想起他们。"
+       "会うと、話が尽きませんよね。",
+       "There is always something to talk about.",
+       "Man hat sich immer etwas zu erzählen.",
+       "见了面，话总是说不完。"
       ]
      ]
     }

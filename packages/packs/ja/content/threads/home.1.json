@@ -26,10 +26,10 @@
     ],
     "react": [
      [
-      "どんな家か、聞いてみたいです。",
-      "I would like to hear about your home.",
-      "Ich möchte gern hören, wie dein Zuhause ist.",
-      "我想听听你家是什么样子。"
+      "お家の話ですね。",
+      "A story about your home.",
+      "Es geht um dein Zuhause.",
+      "是说你家的事呢。"
      ]
     ],
     "next": "s1",
@@ -96,20 +96,18 @@
         "ちいさいです",
         "せまいです",
         "小さな家です",
-        "ふつうです",
         "こじんまりしています",
         "小さい",
         "ちいさい",
         "せまい",
-        "小さな家",
-        "ふつう"
+        "小さな家"
        ],
        "react": [
         [
-         "小さな家は、手が届いて、気持ちがいいですね。",
-         "A small home is within reach and pleasant.",
-         "Ein kleines Zuhause ist überschaubar und angenehm.",
-         "小房子什么都够得着，很舒服。"
+         "小さな家なんですね。",
+         "A small house.",
+         "Ein kleines Haus.",
+         "是一栋小房子呢。"
         ]
        ],
        "next": "s2"
@@ -143,23 +141,45 @@
        "id": "old",
        "examples": [
         "古いです",
-        "新しいです",
         "古い家です",
-        "新しい家です",
         "ふるいです",
         "古いけど好きです",
-        "新しい",
         "古い家",
-        "新しい家",
         "ふるい",
         "古いけど好き"
        ],
        "react": [
         [
          "古い家には、時間の音がありますね。",
-         "An old home has the sound of time.",
+         "An old house has the sound of time.",
          "Ein altes Haus hat den Klang der Zeit.",
-         "老房子里有时间的声音。"
+         "老房子里，有时间的声音。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "新しいです",
+        "新しい家です",
+        "あたらしいです",
+        "ふつうです",
+        "ごく普通の家です",
+        "できたばかりです",
+        "新しい",
+        "新しい家",
+        "あたらしい",
+        "ふつう",
+        "ごく普通の家",
+        "できたばかり"
+       ],
+       "react": [
+        [
+         "新しい家は、気持ちがいいでしょうね。",
+         "A new house must feel good.",
+         "Ein neues Haus fühlt sich bestimmt gut an.",
+         "新房子，应该很舒服吧。"
         ]
        ],
        "next": "s2"
@@ -175,22 +195,22 @@
      ],
      "taken": [
       [
-       "家には、その人の暮らしが出ますね。",
-       "A home shows the life of its person.",
-       "Ein Zuhause zeigt das Leben seines Menschen.",
-       "家里能看出一个人的生活。"
+       "私の家は、冬になると少し寒いです。",
+       "My house is a little cold in winter.",
+       "Mein Haus ist im Winter etwas kühl.",
+       "我家冬天有点冷。"
       ],
       [
-       "聞くと、少し見えてきます。",
-       "Hearing it, I can begin to see it.",
-       "Beim Zuhören sehe ich es allmählich vor mir.",
-       "听着听着，慢慢能想象出来。"
+       "へえ、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
       ],
       [
-       "家の話は、いつ聞いても楽しいです。",
-       "Talk about homes is always fun.",
-       "Gespräche über das Zuhause sind immer schön.",
-       "聊家里的事，什么时候都有意思。"
+       "家の話は、聞くのが好きです。",
+       "I like hearing about homes.",
+       "Ich höre gern von Wohnungen und Häusern.",
+       "我喜欢听别人说家里的事。"
       ]
      ]
     },
@@ -233,9 +253,9 @@
        "react": [
         [
          "ひとり暮らしは、自由ですね。",
-         "Living alone means freedom.",
-         "Allein zu wohnen bedeutet Freiheit.",
-         "一个人住，很自由。"
+         "Living alone is free.",
+         "Allein zu wohnen ist frei.",
+         "一个人住，很自由呢。"
         ]
        ],
        "next": "s3",
@@ -268,8 +288,6 @@
        "examples": [
         "友だちです",
         "ルームメイトです",
-        "犬と住んでいます",
-        "猫です",
         "同僚です",
         "友だちと住んでいます",
         "友だち",
@@ -278,9 +296,31 @@
        "react": [
         [
          "友だちと住むのも、楽しそうですね。",
-         "Living with friends sounds fun.",
-         "Mit Freunden zu wohnen, klingt lustig.",
-         "和朋友住在一起，感觉很有趣。"
+         "Living with a friend sounds fun.",
+         "Mit Freunden zu wohnen klingt lustig.",
+         "和朋友一起住，好像很开心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "pet",
+       "examples": [
+        "犬と住んでいます",
+        "猫と住んでいます",
+        "猫です",
+        "犬です",
+        "いぬです",
+        "ねこです",
+        "ペットです",
+        "ペット"
+       ],
+       "react": [
+        [
+         "にぎやかな同居人ですね。",
+         "A lively housemate.",
+         "Ein munterer Mitbewohner.",
+         "是位热闹的同居者呢。"
         ]
        ],
        "next": "s3"
@@ -296,22 +336,22 @@
      ],
      "taken": [
       [
-       "住む人数で、家の音が変わりますね。",
-       "The sound of a home changes with who lives in it.",
-       "Je nach Zahl der Bewohner klingt ein Haus anders.",
-       "一起住的人不同，家里的声音也不同。"
-      ],
-      [
        "暮らし方は、人それぞれですね。",
-       "Ways of living differ.",
-       "Wohnformen sind verschieden.",
-       "生活方式因人而异。"
+       "How people live differs from person to person.",
+       "Wie man wohnt, ist verschieden.",
+       "生活方式，因人而异。"
       ],
       [
-       "だれと住むかは、大切なことですね。",
-       "Who you live with matters.",
-       "Mit wem man wohnt, ist wichtig.",
-       "和谁住，是件重要的事。"
+       "私の家には、隣の猫もよく来ます。",
+       "The neighbour's cat often visits me.",
+       "Die Katze von nebenan kommt oft zu Besuch.",
+       "邻居的猫也常常来我家。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ]
      ]
     },
@@ -421,22 +461,22 @@
      ],
      "taken": [
       [
-       "好きな場所は、毎日の居場所ですね。",
-       "A favourite spot is your daily place.",
-       "Ein Lieblingsplatz ist der tägliche Aufenthaltsort.",
-       "最喜欢的地方，就是每天待的地方。"
+       "朝の縁側は、特に好きです。",
+       "I especially like the veranda in the morning.",
+       "Die Veranda am Morgen mag ich besonders.",
+       "我特别喜欢早晨的檐廊。"
       ],
       [
-       "その場所で過ごす姿が、目に浮かびます。",
-       "I can picture you spending time there.",
-       "Ich sehe dich dort sitzen.",
-       "我能想象你在那里的样子。"
+       "へえ、いい場所ですね。",
+       "Oh, a nice spot.",
+       "Ach, ein schöner Platz.",
+       "哎，真是个好地方。"
       ],
       [
-       "どの家にも、そういう場所がありますよね。",
-       "Every home has such a place.",
-       "Jedes Zuhause hat so einen Platz.",
-       "每个家里都有这样一个地方。"
+       "私の家にも、特等席があります。",
+       "I have a favourite spot too.",
+       "Auch bei mir gibt es einen Lieblingsplatz.",
+       "我家也有专属的好位子。"
       ]
      ]
     }
@@ -467,10 +507,10 @@
     ],
     "react": [
      [
-      "自分の部屋は、いちばん落ち着く場所ですね。",
-      "Your own room is the most relaxing place.",
-      "Das eigene Zimmer ist der ruhigste Ort.",
-      "自己的房间，是最让人安心的地方。"
+      "部屋の話ですね。",
+      "A story about your room.",
+      "Es geht um dein Zimmer.",
+      "是说你房间的事呢。"
      ]
     ],
     "next": "s1",
@@ -609,22 +649,22 @@
      ],
      "taken": [
       [
-       "部屋の中は、その人らしさが出ますね。",
-       "A room shows its person.",
-       "Ein Zimmer zeigt die Persönlichkeit.",
-       "房间里能看出一个人的风格。"
+       "私の部屋は、畳のにおいがします。",
+       "My room smells of tatami.",
+       "Mein Zimmer riecht nach Tatami.",
+       "我的房间有榻榻米的味道。"
       ],
       [
-       "部屋の様子が、少し分かりました。",
-       "I get a little picture of the room.",
-       "Ich habe nun ein kleines Bild vom Zimmer.",
-       "我对你的房间有点了解了。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ],
       [
-       "置くものは、人によって全然違いますね。",
-       "What people put in a room differs completely.",
-       "Was man im Zimmer hat, ist ganz verschieden.",
-       "房间里放什么，各人完全不同。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ]
      ]
     },
@@ -710,22 +750,22 @@
      ],
      "taken": [
       [
-       "部屋の状態は、その日の気持ちに似ますね。",
-       "The state of a room matches the day's mood.",
-       "Der Zustand des Zimmers gleicht der Tagesstimmung.",
-       "房间的样子，就像当天的心情。"
+       "私も、本が増えると散らかります。",
+       "When my books pile up, mine gets messy too.",
+       "Wenn meine Bücher mehr werden, wird es bei mir auch unordentlich.",
+       "我的书一多，房间也会乱。"
       ],
       [
-       "きれいかどうかは、人それぞれですね。",
-       "Tidiness is a personal thing.",
-       "Wie ordentlich es ist, ist verschieden.",
-       "整不整洁，因人而异。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ],
       [
-       "それも、その人の暮らし方ですね。",
-       "That is a way of living too.",
-       "Auch das ist eine Art zu leben.",
-       "这也是那个人的生活方式。"
+       "部屋の様子が、少し分かりました。",
+       "I get a little idea of the room.",
+       "Ich habe eine kleine Vorstellung vom Zimmer.",
+       "我稍微了解了你的房间。"
       ]
      ]
     },
@@ -824,22 +864,22 @@
      ],
      "taken": [
       [
-       "部屋での時間は、一日の大切な一部ですね。",
-       "Time in your room is an important part of the day.",
-       "Die Zeit im Zimmer ist ein wichtiger Teil des Tages.",
-       "在房间里的时间，是一天的重要部分。"
+       "私は、部屋で日記を書くのが日課です。",
+       "Writing a diary in my room is my daily habit.",
+       "In meinem Zimmer Tagebuch zu schreiben, ist meine tägliche Gewohnheit.",
+       "在房间里写日记，是我的日课。"
       ],
       [
-       "部屋で過ごす姿が、想像できます。",
-       "I can imagine you in the room.",
-       "Ich kann mir dich im Zimmer vorstellen.",
-       "我能想象你在房间里的样子。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ],
       [
-       "同じ部屋でも、使い方はいろいろですね。",
-       "The same room can be used in many ways.",
-       "Dasselbe Zimmer kann man ganz verschieden nutzen.",
-       "同样的房间，用法也各种各样。"
+       "部屋で過ごす時間、ゆっくりですね。",
+       "Time spent in a room is slow.",
+       "Die Zeit im Zimmer vergeht ruhig.",
+       "在房间度过的时间，很悠闲。"
       ]
      ]
     }
@@ -868,10 +908,10 @@
     ],
     "react": [
      [
-      "台所は、家のいちばん温かい場所ですね。",
-      "The kitchen is the warmest place in the home.",
-      "Die Küche ist der wärmste Ort im Haus.",
-      "厨房是家里最温暖的地方。"
+      "台所の話ですね。",
+      "A story about your kitchen.",
+      "Es geht um deine Küche.",
+      "是说你厨房的事呢。"
      ]
     ],
     "next": "s1",
@@ -992,10 +1032,10 @@
        ],
        "react": [
         [
-         "飲み物の道具があると、台所がくつろぎの場所になりますね。",
-         "Drink tools make the kitchen a relaxing place.",
-         "Mit Getränkezubehör wird die Küche zum Wohlfühlort.",
-         "有饮品的用具，厨房就成了放松的地方。"
+         "お茶の道具があると、くつろげますね。",
+         "With tea things around, it feels cosy.",
+         "Mit Teezeug wird es gemütlich.",
+         "有茶具，就能放松下来。"
         ]
        ],
        "next": "s2"
@@ -1011,22 +1051,22 @@
      ],
      "taken": [
       [
-       "台所の道具は、その人の味を作りますね。",
-       "Kitchen tools make a person's taste.",
-       "Küchengeräte formen den Geschmack eines Menschen.",
-       "厨房的用具，造就一个人的味道。"
+       "私の台所の道具は、祖母のものが多いです。",
+       "Many of my kitchen tools were my grandmother's.",
+       "Viele meiner Küchengeräte stammen von meiner Großmutter.",
+       "我厨房里的很多东西是奶奶的。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
       ],
       [
        "聞いていると、おなかがすいてきます。",
        "Listening makes me hungry.",
        "Beim Zuhören bekomme ich Hunger.",
-       "听着听着，肚子都饿了。"
-      ],
-      [
-       "台所の様子が、少し見えてきました。",
-       "I begin to see your kitchen.",
-       "Ich sehe deine Küche allmählich vor mir.",
-       "你的厨房，我有点看到了。"
+       "听着听着，肚子饿了。"
       ]
      ]
     },
@@ -1109,22 +1149,22 @@
      ],
      "taken": [
       [
-       "台所の使い方は、生活のリズムに合いますね。",
-       "How you use the kitchen fits your rhythm of life.",
-       "Wie man die Küche nutzt, passt zum Lebensrhythmus.",
-       "厨房怎么用，和生活节奏有关。"
+       "私は、朝のお湯がわく音が好きです。",
+       "I like the sound of water boiling in the morning.",
+       "Ich mag das Geräusch von kochendem Wasser am Morgen.",
+       "我喜欢早晨水烧开的声音。"
       ],
       [
-       "毎日でも、たまにでも、台所は台所ですね。",
-       "Daily or rarely, a kitchen is a kitchen.",
-       "Ob täglich oder selten, eine Küche bleibt Küche.",
-       "不管天天用还是偶尔用，厨房就是厨房。"
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
       ],
       [
-       "よく使う道具は、自然に決まってきますよね。",
-       "Your often-used tools settle by themselves.",
-       "Die oft benutzten Geräte ergeben sich von selbst.",
-       "常用的工具，自然就固定下来了。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ]
      ]
     },
@@ -1217,10 +1257,10 @@
        ],
        "react": [
         [
-         "台所の雰囲気を好きなのは、すてきです。",
-         "Loving the kitchen's atmosphere is lovely.",
-         "Die Atmosphäre der Küche zu mögen, ist schön.",
-         "喜欢厨房的氛围，真好。"
+         "台所の雰囲気が好きなんですね。",
+         "You like the atmosphere of the kitchen.",
+         "Du magst die Stimmung in der Küche.",
+         "你喜欢厨房的氛围呢。"
         ]
        ],
        "next": "@end"
@@ -1236,22 +1276,22 @@
      ],
      "taken": [
       [
-       "お気に入りがあると、台所に立つのが楽しくなりますね。",
-       "A favourite makes standing in the kitchen a joy.",
-       "Mit einem Liebling macht es Freude, in der Küche zu stehen.",
-       "有了中意的东西，下厨就变得愉快。"
+       "私の小さな窓には、鉢が一つ置いてあります。",
+       "On my small window sits one plant pot.",
+       "Auf meinem kleinen Fenster steht ein Blumentopf.",
+       "我的小窗边放着一盆植物。"
       ],
       [
-       "小さなお気に入りが、毎日を明るくしますね。",
-       "Small favourites brighten the days.",
-       "Kleine Lieblinge machen die Tage heller.",
-       "小小的最爱，会让每天变明亮。"
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
       ],
       [
        "それを見ながら料理するのは、楽しそうです。",
-       "Cooking while looking at it sounds nice.",
+       "Cooking while looking at it sounds fun.",
        "Dabei zu kochen, klingt schön.",
-       "看着它做饭，一定很愉快。"
+       "看着它做饭，好像很愉快。"
       ]
      ]
     }
