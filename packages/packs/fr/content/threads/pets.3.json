@@ -16,19 +16,19 @@
     "examples": [
      "hier, je suis allé au zoo",
      "le week-end dernier, j'ai visité un zoo",
-     "l'année dernière, j'ai vu des girafes au zoo",
      "samedi dernier, j'ai emmené mes enfants au zoo",
      "j'ai fait le tour du zoo, c'était long",
-     "hier, j'ai vu des éléphants",
      "c'était ma première visite dans un zoo",
-     "l'été dernier, j'ai fait le tour du zoo"
+     "l'été dernier, j'ai fait le tour du zoo",
+     "l'année dernière, je suis allé au zoo avec ma famille",
+     "hier, on a visité le zoo"
     ],
     "react": [
      [
-      "Un zoo ! Ça fait longtemps que je n’y ai pas mis les pieds.",
-      "A zoo! It is a long time since I set foot in one.",
-      "Ein Zoo! Ich war schon lange nicht mehr in einem.",
-      "动物园！我好久没去过了。"
+      "Oh, ça fait des années ! J’adorais ça, quand j’étais petite.",
+      "Oh, it has been years! I loved it when I was little.",
+      "Oh, das ist bei mir Jahre her! Als Kind habe ich das geliebt.",
+      "哦，我好多年没去了！小时候可喜欢了。"
      ]
     ],
     "keys": [
@@ -72,10 +72,10 @@
      "id": "s1",
      "say": [
       [
-       "Quel animal t’a le plus plu ?",
-       "Which animal did you like most?",
+       "Quel animal tu as préféré ?",
+       "Which animal did you like best?",
        "Welches Tier hat dir am besten gefallen?",
-       "哪种动物你最喜欢？"
+       "你最喜欢哪种动物？"
       ]
      ],
      "again": [
@@ -101,10 +101,10 @@
        ],
        "react": [
         [
-         "Les grands animaux, ils ont une présence, on se sent tout petit.",
-         "Big animals have a presence, you feel tiny.",
-         "Große Tiere haben eine Ausstrahlung, man fühlt sich winzig.",
-         "大动物自带气场，让人觉得自己好渺小。"
+         "Oui, quand on est juste devant, on se sent vraiment minuscule.",
+         "Yes, when you stand right in front, you feel really tiny.",
+         "Ja, wenn man direkt davorsteht, fühlt man sich winzig.",
+         "是啊，站在它们面前，觉得自己好小。"
         ]
        ],
        "next": "s2"
@@ -123,10 +123,10 @@
        ],
        "react": [
         [
-         "Les singes ou les pingouins, ça fait rire tout le monde, même les enfants sérieux.",
-         "Monkeys and penguins make everybody laugh, even serious children.",
-         "Affen und Pinguine bringen alle zum Lachen, sogar ernste Kinder.",
-         "猴子、企鹅让所有人发笑，连严肃的孩子也一样。"
+         "Haha, moi, je pourrais rester une heure devant à rire toute seule !",
+         "Haha, I could stand there laughing to myself for an hour!",
+         "Haha, da könnte ich eine Stunde stehen und vor mich hin lachen!",
+         "哈哈，我能在那儿站一个小时，自己笑个不停！"
         ]
        ],
        "next": "s2"
@@ -139,16 +139,36 @@
         "les serpents",
         "le perroquet",
         "les papillons",
-        "tous",
-        "je ne sais pas",
         "les reptiles"
        ],
        "react": [
         [
-         "Moi aussi, j’ai un faible pour les animaux qu’on regarde longtemps.",
-         "I also have a weakness for animals you watch for a long time.",
-         "Ich habe auch eine Schwäche für Tiere, die man lange anschaut.",
-         "我也特别爱那种能看很久的动物。"
+         "Ah, bon choix, il faut de la patience pour bien les voir !",
+         "Ah, good choice, you need patience to see them properly!",
+         "Ah, gute Wahl, man braucht Geduld, um sie richtig zu sehen!",
+         "啊，好眼光，要有耐心才看得清楚！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "tous",
+        "je ne sais pas",
+        "tous les animaux",
+        "c'est difficile à dire",
+        "aucun en particulier",
+        "j'ai tout aimé",
+        "difficile de choisir",
+        "ils étaient tous beaux"
+       ],
+       "react": [
+        [
+         "Je te comprends, moi non plus, je ne saurais pas choisir.",
+         "I understand, I could not choose either.",
+         "Versteh ich, ich könnte mich auch nicht entscheiden.",
+         "我理解，我也选不出来。"
         ]
        ],
        "next": "s2"
@@ -167,22 +187,22 @@
      ],
      "taken": [
       [
-       "Moi, devant les animaux, j’oublie mon téléphone, c’est rare.",
+       "Devant les animaux, j’oublie mon téléphone, c’est rare.",
        "In front of animals I forget my phone, which is rare.",
        "Vor Tieren vergesse ich mein Handy, das ist selten.",
        "看动物的时候，我会忘了手机，这很少见。"
       ],
       [
-       "Hugo me raconte l’histoire de chaque animal, avec des détails inventés.",
-       "Hugo tells me the story of every animal, with invented details.",
-       "Hugo erzählt mir die Geschichte jedes Tiers, mit erfundenen Details.",
-       "雨果给我讲每种动物的故事，细节全是编的。"
+       "Hugo invente une histoire pour chaque animal, on n’avance pas.",
+       "Hugo invents a story for every animal, we never move on.",
+       "Hugo erfindet zu jedem Tier eine Geschichte, wir kommen nicht voran.",
+       "雨果给每只动物都编个故事，根本走不动。"
       ],
       [
-       "Au parc de la Tête d’Or, à Lyon, il y a aussi des girafes, j’y vais pour elles.",
-       "In the Parc de la Tête d’Or in Lyon there are giraffes too, I go for them.",
-       "Im Parc de la Tête d’Or in Lyon gibt es auch Giraffen, ich gehe ihretwegen hin.",
-       "里昂的金头公园也有长颈鹿，我是为它们去的。"
+       "À Lyon, au parc de la Tête d’Or, on peut voir des girafes en allant courir.",
+       "In Lyon, in the Tête d’Or park, you can see giraffes on your run.",
+       "In Lyon kann man im Parc de la Tête d’Or beim Joggen Giraffen sehen.",
+       "在里昂的金头公园，跑步时都能看到长颈鹿。"
       ]
      ]
     },
@@ -219,14 +239,14 @@
        ],
        "react": [
         [
-         "Les photos d’animaux, on les montre à tout le monde ensuite !",
-         "Animal photos, you show them to everyone afterwards!",
-         "Tierfotos zeigt man danach allen!",
-         "动物照片，事后肯定要给所有人看！"
+         "Et sur la moitié, on voit surtout un derrière, je connais.",
+         "And half of them mostly show a bottom, I know the feeling.",
+         "Und auf der Hälfte sieht man nur ein Hinterteil, das kenne ich.",
+         "一半照片里只拍到屁股，我懂。"
         ]
        ],
        "answer": "yes",
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "no",
@@ -242,14 +262,14 @@
        ],
        "react": [
         [
-         "Regarder, c’est le plus beau, on garde l’image dans la tête.",
-         "Looking is best, you keep the picture in your head.",
-         "Schauen ist das Schönste, man behält das Bild im Kopf.",
-         "好好看才是最好的，画面留在脑子里。"
+         "Tu as bien fait, on voit mieux sans téléphone devant les yeux.",
+         "Good for you, you see better without a phone in front of your eyes.",
+         "Gut so, ohne Handy vor den Augen sieht man mehr.",
+         "做得对，眼前没有手机才看得清楚。"
         ]
        ],
        "answer": "no",
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "few",
@@ -265,13 +285,13 @@
        ],
        "react": [
         [
-         "Quelques photos, ça suffit pour se rappeler le meilleur.",
-         "A few photos suffice to remember the best.",
-         "Ein paar Fotos genügen, um sich an das Beste zu erinnern.",
-         "几张照片，就够留住最精彩的部分。"
+         "Les meilleures, alors !",
+         "The best ones, then!",
+         "Also die besten!",
+         "那就是最好的几张！"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -288,22 +308,142 @@
      ],
      "taken": [
       [
-       "Mon téléphone est plein de girafes, d’escaliers et de pieds de table.",
-       "My phone is full of giraffes, staircases and table legs.",
-       "Mein Handy ist voller Giraffen, Treppen und Tischbeine.",
-       "我手机里全是长颈鹿、楼梯和桌子腿。"
+       "Les animaux bougent toujours au mauvais moment, ils le font exprès.",
+       "Animals always move at the wrong moment, they do it on purpose.",
+       "Tiere bewegen sich immer im falschen Moment, das machen sie mit Absicht.",
+       "动物总在不该动的时候动，肯定是故意的。"
       ],
       [
-       "Après le zoo, il y a toujours une glace, c’est la règle de Léa.",
-       "After the zoo there is always an ice cream, it is Léa’s rule.",
-       "Nach dem Zoo gibt es immer ein Eis, das ist Léas Regel.",
-       "逛完动物园总要吃冰淇淋，这是蕾雅定的规矩。"
+       "Avec Léa, la visite se termine toujours par une glace, c’est la règle.",
+       "With Léa the visit always ends with an ice cream, that is the rule.",
+       "Mit Léa endet der Besuch immer mit einem Eis, das ist Regel.",
+       "跟蕾雅去，最后一定要吃冰淇淋，这是规矩。"
       ],
       [
-       "Les animaux dorment la moitié du temps, et ce sont ceux qu’on voit le moins.",
-       "Animals sleep half the time, and those are the ones you see least.",
-       "Tiere schlafen die Hälfte der Zeit, und die sieht man am wenigsten.",
-       "动物一半时间在睡觉，所以最难看到它们。"
+       "Je regarde aussi les gens, ils font de drôles de têtes.",
+       "I watch the people too, they pull funny faces.",
+       "Ich schaue auch die Leute an, die machen lustige Gesichter.",
+       "我也看人，他们的表情可逗了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu étais avec qui, au fait ?",
+       "And who were you with, by the way?",
+       "Und mit wem warst du da eigentlich?",
+       "对了，你是跟谁去的？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un t’accompagnait, ce jour-là ?",
+       "Did somebody come with you that day?",
+       "Ist an dem Tag jemand mitgekommen?",
+       "那天有人陪你去吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "avec ma famille",
+        "avec mes enfants",
+        "avec mon fils",
+        "avec ma fille",
+        "avec mes parents",
+        "avec ma sœur",
+        "avec mon neveu",
+        "avec ma femme et mes enfants",
+        "en famille"
+       ],
+       "react": [
+        [
+         "En famille, on ne sait plus qui sont les singes, parfois.",
+         "With family you sometimes no longer know who the monkeys are.",
+         "Mit der Familie weiß man manchmal nicht mehr, wer die Affen sind.",
+         "一家人去，有时都分不清谁才是猴子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "avec des amis",
+        "avec un ami",
+        "avec mon copain",
+        "avec ma copine",
+        "avec mon mari",
+        "avec ma femme",
+        "avec une amie",
+        "à deux",
+        "avec un collègue"
+       ],
+       "react": [
+        [
+         "Oh, sans enfants, on peut rester aussi longtemps qu’on veut !",
+         "Oh, without children you can stay as long as you like!",
+         "Oh, ohne Kinder kann man so lange bleiben, wie man will!",
+         "哦，不带孩子，想待多久就待多久！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "tout seul",
+        "toute seule",
+        "avec personne",
+        "j'y suis allé seul",
+        "en solo",
+        "j'étais seul",
+        "seule, tranquillement"
+       ],
+       "react": [
+        [
+         "Au moins, tu as choisi ton chemin, sans discuter.",
+         "At least you chose your own way, no arguing.",
+         "Wenigstens konntest du den Weg allein aussuchen, ohne Diskussion.",
+         "至少路线你说了算，不用商量。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, la dernière fois, j’avais Hugo sur les épaules, et j’ai eu mal pendant trois jours !",
+       "Last time I had Hugo on my shoulders, and I ached for three days!",
+       "Beim letzten Mal hatte ich Hugo auf den Schultern, das hat drei Tage wehgetan!",
+       "我上次让雨果骑在肩上，疼了三天！"
+      ]
+     ],
+     "taken": [
+      [
+       "Il faut y retourner au printemps, il y a souvent des petits !",
+       "You should go back in spring, there are often babies!",
+       "Da muss man im Frühling noch mal hin, dann gibt es oft Junge!",
+       "春天要再去一次，常有小动物出生！"
+      ],
+      [
+       "Ça me donne envie d’y retourner, avec un bon goûter dans le sac.",
+       "It makes me want to go again, with a good snack in my bag.",
+       "Da bekomme ich Lust, wieder hinzugehen, mit etwas Leckerem in der Tasche.",
+       "说得我也想再去，包里带点好吃的。"
+      ],
+      [
+       "Je vois d’ici la fatigue du soir, et les pieds en compote !",
+       "I can picture how tired you were that evening, with aching feet!",
+       "Ich kann mir den müden Abend vorstellen, mit platten Füßen!",
+       "我能想象晚上有多累，脚都要断了！"
       ]
      ]
     }
@@ -331,10 +471,10 @@
     ],
     "react": [
      [
-      "Un voisin avec un animal, ça fait souvent un deuxième animal pour toi !",
-      "A neighbour with an animal often makes a second animal for you!",
-      "Ein Nachbar mit Tier ist oft ein zweites Tier für dich!",
-      "邻居有只动物，往往也算你多了一只动物！"
+      "Ah, le mien s’appelle Moustache, et il entre sans frapper !",
+      "Ah, mine is called Moustache, and he comes in without knocking!",
+      "Ah, meiner heißt Moustache, und er kommt rein, ohne zu klopfen!",
+      "啊，我这儿的叫小胡子，进门从不敲门！"
      ]
     ],
     "keys": [
@@ -406,10 +546,10 @@
        ],
        "react": [
         [
-         "Un petit visiteur, c’est une présence qui réchauffe.",
-         "A small visitor is a warming presence.",
-         "Ein kleiner Besucher ist eine wärmende Gegenwart.",
-         "一位小访客，是份暖心的陪伴。"
+         "Oh, tant mieux ! C’est comme avoir un animal, sans les croquettes à payer.",
+         "Oh, good! It is like having a pet without paying for the food.",
+         "Oh, umso besser! Wie ein eigenes Tier, nur ohne Futterkosten.",
+         "哦，那太好了！就像有只宠物，还不用买粮。"
         ]
        ],
        "next": "s2"
@@ -428,10 +568,10 @@
        ],
        "react": [
         [
-         "Quand c’est trop, on a le droit de le dire doucement au voisin.",
-         "When it is too much, you have the right to tell the neighbour gently.",
-         "Wenn es zu viel ist, darf man es dem Nachbarn sanft sagen.",
-         "太过分的话，可以轻声跟邻居说一说。"
+         "Je te comprends, surtout quand on veut dormir !",
+         "I understand, especially when you want to sleep!",
+         "Versteh ich, vor allem wenn man schlafen will!",
+         "我理解，尤其是想睡觉的时候！"
         ]
        ],
        "next": "s2"
@@ -450,10 +590,10 @@
        ],
        "react": [
         [
-         "Avec le temps, on s’habitue à tout, même aux aboiements du matin.",
-         "With time you get used to everything, even the morning barking.",
-         "Mit der Zeit gewöhnt man sich an alles, sogar an das Bellen am Morgen.",
-         "日子久了，什么都习惯，连早上的狗叫也是。"
+         "Oui, au bout d’un moment, il fait partie des meubles !",
+         "Yes, after a while he is part of the furniture!",
+         "Ja, nach einer Weile gehört er einfach dazu!",
+         "是啊，时间一长，它就成了日常的一部分！"
         ]
        ],
        "next": "s2"
@@ -474,22 +614,22 @@
      ],
      "taken": [
       [
-       "Une rue sans animaux, ce serait comme une boulangerie sans odeur.",
-       "A street without animals would be like a bakery without smell.",
-       "Eine Straße ohne Tiere wäre wie eine Bäckerei ohne Duft.",
-       "街上没有动物，就像面包店没有香味。"
+       "Dans mon immeuble, je connais mieux les chats que les voisins.",
+       "In my building I know the cats better than the neighbours.",
+       "In meinem Haus kenne ich die Katzen besser als die Nachbarn.",
+       "在我们楼里，我跟猫比跟邻居还熟。"
       ],
       [
-       "Moi, je connais le nom de tous les chats de l’immeuble, mais pas celui de tous les voisins.",
-       "I know the name of all the building’s cats, but not of all the neighbours.",
-       "Ich kenne die Namen aller Katzen im Haus, aber nicht die aller Nachbarn.",
-       "楼里的猫我都叫得出名字，邻居倒不是个个认得。"
+       "Au moins, ça donne un sujet de conversation dans l’escalier.",
+       "At least it gives you something to talk about on the stairs.",
+       "Wenigstens hat man im Treppenhaus ein Gesprächsthema.",
+       "至少在楼道里有话可聊。"
       ],
       [
-       "Odette a commencé à me parler grâce à une histoire de colis, mais le chat y est pour beaucoup.",
-       "Odette started talking to me over a parcel, but the cat has a lot to do with it.",
-       "Odette hat wegen eines Pakets angefangen, mit mir zu reden, aber die Katze hat viel damit zu tun.",
-       "奥黛特是因为一个包裹开始跟我说话的，不过猫功劳不小。"
+       "Grâce au chat, Odette et moi, on s’est mises à boire le thé ensemble.",
+       "Thanks to the cat, Odette and I started having tea together.",
+       "Dank des Katers trinken Odette und ich jetzt zusammen Tee.",
+       "多亏那只猫，奥黛特和我开始一起喝茶了。"
       ]
      ]
     },
@@ -526,14 +666,14 @@
        ],
        "react": [
         [
-         "Un animal à qui on parle, c’est déjà un ami.",
-         "An animal you talk to is already a friend.",
-         "Ein Tier, mit dem man spricht, ist schon ein Freund.",
-         "会跟你说话的动物，就已经是朋友了。"
+         "Moi aussi, tous les jours !",
+         "Me too, every day!",
+         "Ich auch, jeden Tag!",
+         "我也是，天天都聊！"
         ]
        ],
        "answer": "yes",
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "no",
@@ -549,14 +689,14 @@
        ],
        "react": [
         [
-         "Pas de paroles, mais un regard, ça suffit parfois.",
-         "No words, but a look, sometimes that is enough.",
-         "Keine Worte, aber ein Blick, das genügt manchmal.",
-         "不说话，只是对视，有时就够了。"
+         "Ah, chacun chez soi, c’est bien aussi !",
+         "Ah, each to his own, that is fine too!",
+         "Ah, jeder für sich, das ist auch in Ordnung!",
+         "啊，各过各的，也挺好！"
         ]
        ],
        "answer": "no",
-       "next": "@end"
+       "next": "s3"
       },
       {
        "id": "mid",
@@ -572,13 +712,13 @@
        ],
        "react": [
         [
-         "De temps en temps, une petite phrase, c’est déjà de la politesse.",
-         "Now and then a little sentence is already politeness.",
-         "Ab und zu ein kleiner Satz ist schon Höflichkeit.",
-         "偶尔说一句，就已经算礼貌了。"
+         "Un petit mot en passant, comme avec les voisins.",
+         "A quick word in passing, like with the neighbours.",
+         "Ein kurzes Wort im Vorbeigehen, wie mit den Nachbarn.",
+         "路过说句话，跟对邻居一样。"
         ]
        ],
-       "next": "@end"
+       "next": "s3"
       }
      ],
      "takes": [
@@ -595,22 +735,145 @@
      ],
      "taken": [
       [
-       "Les animaux comprennent le ton, pas les mots, c’est ce que je crois.",
-       "Animals understand tone, not words, that is what I think.",
-       "Tiere verstehen den Ton, nicht die Worte, glaube ich.",
-       "动物听得懂语气，听不懂字眼，我是这么想的。"
+       "Les animaux comprennent surtout la voix, je crois, pas les mots !",
+       "Animals mostly understand the voice, I think, not the words!",
+       "Tiere verstehen vor allem die Stimme, glaube ich, nicht die Worte!",
+       "我觉得动物主要听懂的是语气，不是词！"
       ],
       [
-       "Odette dit que Moustache me connaît, mais je pense qu’il connaît surtout mon balcon.",
-       "Odette says Moustache knows me, but I think he mostly knows my balcony.",
-       "Odette sagt, Moustache kenne mich, aber ich glaube, er kennt vor allem meinen Balkon.",
-       "奥黛特说“胡子”认识我，我想它主要认识我的阳台。"
+       "Odette parle à tout le monde, à son chat, à ses plantes et au facteur.",
+       "Odette talks to everybody, her cat, her plants and the postman.",
+       "Odette redet mit allen, mit ihrem Kater, ihren Pflanzen und dem Briefträger.",
+       "奥黛特跟谁都说话，她的猫、她的花草、邮递员。"
       ],
       [
-       "Dans le quartier, on a tous un animal préféré qui n’est pas le nôtre.",
-       "In the neighbourhood we all have a favourite animal that is not ours.",
-       "Im Viertel hat jeder ein Lieblingstier, das nicht das eigene ist.",
-       "在街区里，每个人都有个最爱的动物，却不是自己养的。"
+       "Moi, j’ai plus de conversation avec Moustache qu’avec le voisin du premier !",
+       "I talk more with Moustache than with the neighbour on the first floor!",
+       "Ich rede mehr mit Moustache als mit dem Nachbarn im ersten Stock!",
+       "我跟小胡子聊得比跟一楼的邻居还多！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et toi, tu voudrais un animal à toi ?",
+       "And you, would you like a pet of your own?",
+       "Und du, hättest du gern ein eigenes Tier?",
+       "你呢，想养一只自己的宠物吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as déjà un animal chez toi, ou ça te tente ?",
+       "Do you already have a pet, or are you tempted?",
+       "Hast du schon ein Tier, oder würde es dich reizen?",
+       "你家已经有宠物了，还是想养一只？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un chat",
+        "oui, un chien",
+        "oui, j'aimerais bien",
+        "un jour, oui",
+        "oui, mais plus tard",
+        "j'aimerais un chien",
+        "un petit chat",
+        "oui, si j'avais un jardin"
+       ],
+       "react": [
+        [
+         "Alors, commence à chercher un joli nom, c’est le plus important.",
+         "Then start looking for a nice name, that is the main thing.",
+         "Dann such schon mal einen schönen Namen, das ist das Wichtigste.",
+         "那先想个好听的名字吧，这最重要。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, merci",
+        "non, je voyage trop",
+        "non, c'est trop de travail",
+        "non, mon appartement est trop petit",
+        "je n'ai pas le temps",
+        "pas du tout",
+        "non, celui du voisin suffit",
+        "non, pas pour moi"
+       ],
+       "react": [
+        [
+         "Tu as raison, celui des voisins, on peut le rendre le soir.",
+         "You are right, the neighbours’ one you can give back in the evening.",
+         "Recht hast du, den der Nachbarn kann man abends zurückgeben.",
+         "说得对，邻居家的晚上还能还回去。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "have",
+       "examples": [
+        "j'en ai déjà un",
+        "j'ai un chat",
+        "j'ai un chien",
+        "j'ai déjà un chien",
+        "j'ai déjà un chat",
+        "j'ai des poissons",
+        "j'en ai deux",
+        "oui, j'en ai déjà un"
+       ],
+       "react": [
+        [
+         "Oh, et ils se connaissent, tous les deux, j’espère !",
+         "Oh, and the two of them know each other, I hope!",
+         "Oh, und die beiden kennen sich hoffentlich!",
+         "哦，希望它俩已经认识了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, un chat, mais Moustache ne me le pardonnerait jamais !",
+       "Yes, a cat, but Moustache would never forgive me!",
+       "Ja, eine Katze, aber das würde mir Moustache nie verzeihen!",
+       "想养只猫，可小胡子一辈子都不会原谅我！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, Léa me dit toujours : commence par une plante !",
+       "Léa always tells me: start with a plant!",
+       "Léa sagt mir immer: Fang mit einer Pflanze an!",
+       "蕾雅总跟我说：先从养盆花开始！"
+      ],
+      [
+       "Un animal, ça change toute la maison, il paraît.",
+       "They say a pet changes the whole house.",
+       "Ein Tier verändert das ganze Zuhause, heißt es.",
+       "听说有了宠物，整个家都不一样了。"
+      ],
+      [
+       "En attendant, tu peux toujours caresser celui des autres !",
+       "Meanwhile you can always stroke other people’s!",
+       "Bis dahin kannst du ja die von anderen streicheln!",
+       "在那之前，你总可以摸摸别人家的！"
       ]
      ]
     }
