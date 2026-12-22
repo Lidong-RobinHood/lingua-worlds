@@ -1,0 +1,1669 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "fuku-wo-kau",
+   "level": "A1",
+   "title": [
+    "服を買う",
+    "Buying clothes",
+    "Kleidung kaufen",
+    "买衣服"
+   ],
+   "opener": {
+    "examples": [
+     "服を買いました",
+     "服を買いたいです",
+     "新しい服が欲しいです",
+     "服を見に行きます",
+     "服を買うのが好きです",
+     "ふくをかいました",
+     "新しいシャツを買いました",
+     "服を選ぶのが楽しいです"
+    ],
+    "react": [
+     [
+      "服ですね。楽しい買い物ですね。",
+      "Clothes, a fun shopping.",
+      "Kleidung, ein schöner Einkauf.",
+      "是衣服呢，开心的购物。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "服を買",
+      "服を見",
+      "新しい服",
+      "ふくをか",
+      "シャツを買",
+      "服を選",
+      "服が欲し"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな服ですか？",
+       "What kind of clothes?",
+       "Was für Kleidung?",
+       "什么样的衣服？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな服を買いましたか？",
+       "What clothes did you buy?",
+       "Was für Kleidung hast du gekauft?",
+       "买了什么衣服？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "top",
+       "examples": [
+        "シャツです",
+        "Tシャツです",
+        "セーターです",
+        "ブラウスです",
+        "上着です",
+        "ジャケットです",
+        "シャツ",
+        "Tシャツ",
+        "セーター",
+        "ブラウス",
+        "ジャケット"
+       ],
+       "react": [
+        [
+         "上着やシャツは、毎日使えますね。",
+         "Tops and shirts are for every day.",
+         "Oberteile trägt man jeden Tag.",
+         "上衣和衬衫，天天能穿。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bottom",
+       "examples": [
+        "ズボンです",
+        "スカートです",
+        "ジーンズです",
+        "パンツです",
+        "ワンピースです",
+        "すかーとです",
+        "ズボン",
+        "スカート",
+        "ジーンズ",
+        "パンツ",
+        "ワンピース",
+        "すかーと"
+       ],
+       "react": [
+        [
+         "下に着るものは、意外と迷いますよね。",
+         "Bottoms are surprisingly hard to choose.",
+         "Bei Hosen und Röcken ist die Wahl überraschend schwer.",
+         "下装，意外地难选。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "コートです",
+        "靴です",
+        "帽子です",
+        "スカーフです",
+        "靴下です",
+        "マフラーです",
+        "下着です",
+        "コート",
+        "スカーフ",
+        "マフラー"
+       ],
+       "react": [
+        [
+         "小物は、気分を変えてくれますね。",
+         "Accessories change the mood.",
+         "Accessoires verändern die Stimmung.",
+         "小物件，能改变心情。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、淡い青のスカーフが、お気に入りです。",
+       "My favourite is a pale blue scarf.",
+       "Mein Lieblingsstück ist ein hellblauer Schal.",
+       "我最喜欢一条淡蓝色的围巾。"
+      ]
+     ],
+     "taken": [
+      [
+       "母からもらったので、大切に使っています。",
+       "It was from my mother, so I treasure it.",
+       "Ich habe ihn von meiner Mutter, deshalb halte ich ihn in Ehren.",
+       "是妈妈给的，所以我很珍惜。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "色を選ぶなら、何色にしますか？",
+       "If you choose the colour, which?",
+       "Welche Farbe würdest du wählen?",
+       "选颜色的话，选什么？"
+      ]
+     ],
+     "again": [
+      [
+       "服の色は、どんな色が多いですか？",
+       "What colours do you often pick for clothes?",
+       "Welche Farben wählst du bei Kleidung oft?",
+       "衣服多选什么颜色？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "dark",
+       "examples": [
+        "黒です",
+        "紺です",
+        "グレーです",
+        "暗い色です",
+        "茶色です",
+        "くろです",
+        "ネイビーです",
+        "グレー",
+        "暗い色",
+        "ネイビー"
+       ],
+       "react": [
+        [
+         "落ち着いた色は、何にでも合いますね。",
+         "Calm colours go with everything.",
+         "Gedeckte Farben passen zu allem.",
+         "沉稳的颜色，什么都配。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "白です",
+        "ベージュです",
+        "薄い色です",
+        "明るい色です",
+        "水色です",
+        "しろです",
+        "ピンクです",
+        "ベージュ",
+        "薄い色",
+        "明るい色",
+        "ピンク"
+       ],
+       "react": [
+        [
+         "明るい色は、気分が上がりますよね。",
+         "Light colours lift the mood.",
+         "Helle Farben heben die Stimmung.",
+         "明亮的颜色，让心情变好。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "bright",
+       "examples": [
+        "赤です",
+        "青です",
+        "緑です",
+        "黄色です",
+        "オレンジです",
+        "あかです",
+        "はでな色です",
+        "オレンジ",
+        "はでな色"
+       ],
+       "react": [
+        [
+         "はっきりした色は、目立っていいですね。",
+         "Strong colours stand out nicely.",
+         "Kräftige Farben fallen schön auf.",
+         "鲜明的颜色，很显眼，很好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、深い緑が好きで、よく選びます。",
+       "I like deep green and often choose it.",
+       "Ich mag tiefes Grün und wähle es oft.",
+       "我喜欢深绿色，常选它。"
+      ]
+     ],
+     "taken": [
+      [
+       "お茶の葉の色に、似ているからです。",
+       "Because it resembles the colour of tea leaves.",
+       "Weil es der Farbe von Teeblättern ähnelt.",
+       "因为它像茶叶的颜色。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "試着は、しますか？",
+       "Do you try things on?",
+       "Probierst du an?",
+       "会试穿吗？"
+      ]
+     ],
+     "again": [
+      [
+       "買う前に、試着しますか？",
+       "Do you try on before buying?",
+       "Probierst du vor dem Kauf an?",
+       "买之前会试穿吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、します",
+        "はい",
+        "します",
+        "必ずします",
+        "いつもします",
+        "試着します",
+        "しちゃくします"
+       ],
+       "react": [
+        [
+         "試着すると、失敗が減りますよね。",
+         "Trying on cuts down on mistakes.",
+         "Anprobieren verringert Fehlkäufe.",
+         "试穿，能减少买错。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "しません",
+        "しないです",
+        "あまりしません",
+        "見るだけです",
+        "そのまま買います",
+        "面倒です",
+        "しない",
+        "見るだけ"
+       ],
+       "react": [
+        [
+         "サイズが分かっていれば、問題ないですね。",
+         "If you know your size, no problem.",
+         "Wenn man seine Größe kennt, ist das kein Problem.",
+         "知道尺寸的话，就没问题。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、試着室の鏡で、自分の姿を、何回も見ます。",
+       "In the fitting room I look at myself many times.",
+       "In der Umkleide betrachte ich mich viele Male im Spiegel.",
+       "我在试衣间的镜子前，会看自己很多遍。"
+      ]
+     ],
+     "taken": [
+      [
+       "決まるまで、少し時間がかかります。",
+       "It takes me a while to decide.",
+       "Bis ich mich entschieden habe, dauert es etwas.",
+       "要决定，得花点时间。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supaa-no-risuto",
+   "level": "A1",
+   "title": [
+    "買い物リスト",
+    "A shopping list",
+    "Eine Einkaufsliste",
+    "购物清单"
+   ],
+   "opener": {
+    "examples": [
+     "買い物リストを書きます",
+     "リストを書くのが好きです",
+     "買い物の前に、リストを作ります",
+     "リストを持って行きます",
+     "リストがないと忘れます",
+     "かいものりすとをかきます",
+     "買い物のメモを書きます",
+     "今日はリストを書きました"
+    ],
+    "react": [
+     [
+      "お買い物ですね。",
+      "Shopping.",
+      "Einkaufen.",
+      "是购物呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "買い物リスト",
+      "買い物のメモ",
+      "リスト",
+      "メモ",
+      "かいものりすと"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "リストを書きますか？",
+       "Do you write a list?",
+       "Schreibst du eine Liste?",
+       "会写清单吗？"
+      ]
+     ],
+     "again": [
+      [
+       "買い物のとき、メモを書きますか？",
+       "Do you write notes when shopping?",
+       "Machst du dir beim Einkaufen Notizen?",
+       "购物时会写备忘吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、書きます",
+        "はい",
+        "書きます",
+        "いつも書きます",
+        "スマホに書きます",
+        "メモします",
+        "紙に書きます"
+       ],
+       "react": [
+        [
+         "リストがあると、忘れませんね。",
+         "With a list, you do not forget.",
+         "Mit Liste vergisst man nichts.",
+         "有清单，就不会忘。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "書きません",
+        "頭で覚えます",
+        "覚えています",
+        "行ってから考えます",
+        "あまり書きません",
+        "見て決めます"
+       ],
+       "react": [
+        [
+         "見て決めるのも、楽しいですよね。",
+         "Deciding as you look is fun too.",
+         "Beim Schauen zu entscheiden macht auch Spaß.",
+         "看着买，也有乐趣。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな紙に、三つだけ、書きます。",
+       "On a small paper I write only three things.",
+       "Auf einen kleinen Zettel schreibe ich nur drei Dinge.",
+       "我在小纸条上，只写三样东西。"
+      ]
+     ],
+     "taken": [
+      [
+       "それ以上は、いつも忘れてしまいます。",
+       "Beyond that I always forget.",
+       "Mehr vergesse ich immer.",
+       "再多的话，总会忘。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何をいちばん多く買いますか？",
+       "What do you buy most?",
+       "Was kaufst du am meisten?",
+       "买得最多的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "いつも買うものは、何ですか？",
+       "What do you always buy?",
+       "Was kaufst du immer?",
+       "总是买什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "果物です",
+        "魚です",
+        "肉です",
+        "卵です",
+        "やさいです",
+        "豆腐です",
+        "やさい"
+       ],
+       "react": [
+        [
+         "新しい食べ物は、体も喜びますね。",
+         "Fresh food pleases the body.",
+         "Frisches Essen freut auch den Körper.",
+         "新鲜的食物，身体也高兴。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "staple",
+       "examples": [
+        "パンです",
+        "ごはんです",
+        "牛乳です",
+        "水です",
+        "お米です",
+        "ぱんです",
+        "麺です",
+        "ごはん"
+       ],
+       "react": [
+        [
+         "毎日のものは、切らさないようにしたいですね。",
+         "Daily items should never run out.",
+         "Alltägliches sollte nie ausgehen.",
+         "每天要用的，不想断货。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "snack",
+       "examples": [
+        "お菓子です",
+        "飲み物です",
+        "お茶です",
+        "コーヒーです",
+        "おやつです",
+        "おかしです",
+        "チョコレートです",
+        "お菓子",
+        "飲み物",
+        "コーヒー",
+        "おやつ",
+        "おかし",
+        "チョコレート"
+       ],
+       "react": [
+        [
+         "ちょっとした楽しみも、大事ですね。",
+         "Small pleasures matter too.",
+         "Kleine Freuden sind auch wichtig.",
+         "小小的乐趣，也很重要。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私のリストには、いつも、ねぎと、梅干しがあります。",
+       "My list always has spring onion and pickled plum.",
+       "Auf meiner Liste stehen immer Frühlingszwiebeln und eingelegte Pflaumen.",
+       "我的清单上，总有葱和梅干。"
+      ]
+     ],
+     "taken": [
+      [
+       "お味噌汁には、欠かせません。",
+       "They are indispensable for miso soup.",
+       "Für Misosuppe sind sie unverzichtbar.",
+       "对味噌汤来说，必不可少。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "買い物は、好きですか？",
+       "Do you like shopping?",
+       "Gehst du gern einkaufen?",
+       "喜欢购物吗？"
+      ]
+     ],
+     "again": [
+      [
+       "スーパーでの買い物は、楽しいですか？",
+       "Is shopping at the supermarket fun?",
+       "Macht dir der Einkauf im Supermarkt Spaß?",
+       "在超市购物开心吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、楽しいです",
+        "はい",
+        "楽しいです",
+        "好きです",
+        "大好きです",
+        "見るのが好きです",
+        "わくわくします",
+        "楽しい",
+        "大好き",
+        "見るのが好き"
+       ],
+       "react": [
+        [
+         "お店の中を歩くだけで、元気が出ますよね。",
+         "Just walking through the shop lifts you.",
+         "Schon das Gehen durch den Laden belebt.",
+         "光在店里走走，就有精神。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "面倒です",
+        "疲れます",
+        "好きではありません",
+        "早く終わらせたいです",
+        "めんどうです",
+        "混んでいて苦手です",
+        "早く終わらせたい",
+        "めんどう",
+        "混んでいて苦手"
+       ],
+       "react": [
+        [
+         "早く済ませたいときは、リストが頼りですね。",
+         "When you want it quick, the list helps.",
+         "Wenn es schnell gehen soll, hilft die Liste.",
+         "想快点买完时，清单最可靠。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、お店の人に、おすすめを聞くのが好きです。",
+       "I like asking the shop people for recommendations.",
+       "Ich frage gern die Leute im Laden nach Empfehlungen.",
+       "我喜欢向店员问推荐。"
+      ]
+     ],
+     "taken": [
+      [
+       "知らなかった食べ物に、出会えます。",
+       "I meet foods I did not know.",
+       "So lerne ich Lebensmittel kennen, die ich nicht kannte.",
+       "能遇到不认识的食物。"
+      ],
+      [
+       "まあ。",
+       "Well.",
+       "Na so was.",
+       "哎呀。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hoshikatta-mono",
+   "level": "A2",
+   "title": [
+    "欲しかった物",
+    "Something I wanted",
+    "Etwas, das ich wollte",
+    "一直想要的东西"
+   ],
+   "opener": {
+    "examples": [
+     "欲しかった物を買いました",
+     "ずっと欲しかった物があります",
+     "欲しい物があります",
+     "やっと買えました",
+     "念願の物を買いました",
+     "ほしかったものをかいました",
+     "ついに買いました",
+     "欲しい物をリストにしています"
+    ],
+    "react": [
+     [
+      "欲しかった物、気になります。",
+      "The thing you wanted, I am curious.",
+      "Das Gewünschte macht mich neugierig.",
+      "想要的东西，让人好奇。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "欲しかった",
+      "ずっと欲し",
+      "欲しい物",
+      "やっと買",
+      "念願",
+      "ついに買",
+      "ほしかった"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは何ですか？",
+       "What is it?",
+       "Was ist es?",
+       "是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな物ですか？",
+       "What kind of thing is it?",
+       "Was für ein Ding ist es?",
+       "是什么样的东西？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "tool",
+       "examples": [
+        "道具です",
+        "パソコンです",
+        "カメラです",
+        "時計です",
+        "かばんです",
+        "どうぐです",
+        "楽器です",
+        "パソコン",
+        "カメラ",
+        "かばん",
+        "どうぐ"
+       ],
+       "react": [
+        [
+         "道具は、使うたびに、うれしくなりますね。",
+         "A tool pleases you with each use.",
+         "Ein Werkzeug freut einen bei jeder Benutzung.",
+         "工具，每次用都开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "家具です",
+        "椅子です",
+        "机です",
+        "食器です",
+        "カップです",
+        "ぐらすです",
+        "ランプです",
+        "カップ",
+        "ぐらす",
+        "ランプ"
+       ],
+       "react": [
+        [
+         "家の物は、毎日目に入りますね。",
+         "Home things meet your eye every day.",
+         "Dinge im Haus sieht man jeden Tag.",
+         "家里的东西，每天都看得到。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "本です",
+        "ゲームです",
+        "服です",
+        "靴です",
+        "おもちゃです",
+        "ほんです",
+        "趣味の物です",
+        "ゲーム",
+        "おもちゃ",
+        "趣味の物"
+       ],
+       "react": [
+        [
+         "好きなものを手に入れるのは、うれしいですね。",
+         "Getting what you like is a joy.",
+         "Etwas Gewünschtes zu bekommen ist eine Freude.",
+         "得到喜欢的东西，很开心。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな、青い湯のみを、探しています。",
+       "I am looking for a small blue teacup.",
+       "Ich suche eine kleine blaue Teetasse.",
+       "我在找一只小小的蓝色茶杯。"
+      ]
+     ],
+     "taken": [
+      [
+       "手に持ったときの、重さが大事です。",
+       "The weight in the hand matters.",
+       "Das Gewicht in der Hand ist wichtig.",
+       "握在手里的重量，很重要。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ],
+      [
+       "わあ。",
+       "Wow.",
+       "Oh.",
+       "哇。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どのくらい待ちましたか？",
+       "How long did you wait?",
+       "Wie lange hast du gewartet?",
+       "等了多久？"
+      ]
+     ],
+     "again": [
+      [
+       "それは、いつから欲しかったですか？",
+       "Since when did you want it?",
+       "Seit wann wolltest du es?",
+       "从什么时候想要的？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "ずっと前からです",
+        "何年も前からです",
+        "子どものころからです",
+        "昔からです",
+        "長い間です",
+        "ながいあいだです",
+        "数年前からです",
+        "ずっと前から",
+        "何年も前から",
+        "子どものころから",
+        "昔から",
+        "長い間",
+        "ながいあいだ",
+        "数年前から"
+       ],
+       "react": [
+        [
+         "長い間の願いが叶うと、特別ですね。",
+         "A long-held wish coming true is special.",
+         "Ein lang gehegter Wunsch, der sich erfüllt, ist besonders.",
+         "长久的愿望实现，很特别。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "最近です",
+        "先月からです",
+        "少し前からです",
+        "数か月前からです",
+        "この間からです",
+        "さいきんです",
+        "先週です",
+        "先月から",
+        "少し前から",
+        "数か月前から",
+        "この間から",
+        "さいきん"
+       ],
+       "react": [
+        [
+         "最近の気持ちは、勢いがありますね。",
+         "A recent wish has momentum.",
+         "Ein frischer Wunsch hat Schwung.",
+         "最近的心愿，有股劲儿。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "sudden",
+       "examples": [
+        "見た瞬間です",
+        "さっきです",
+        "ふと思いました",
+        "突然です",
+        "店で見たときです",
+        "きゅうにです",
+        "今日です",
+        "見た瞬間",
+        "さっき",
+        "店で見たとき",
+        "きゅうに"
+       ],
+       "react": [
+        [
+         "ひと目ぼれは、強いですよね。",
+         "Love at first sight is strong.",
+         "Liebe auf den ersten Blick ist stark.",
+         "一见钟情，很强烈。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、湯のみは、ひと目で、決めたいです。",
+       "I want to decide on the cup at a glance.",
+       "Bei der Teetasse möchte ich auf den ersten Blick entscheiden.",
+       "茶杯的话，我想一眼就决定。"
+      ]
+     ],
+     "taken": [
+      [
+       "でも、なかなか、出会えません。",
+       "But I seldom meet the right one.",
+       "Aber ich finde die richtige nur selten.",
+       "不过，很难遇到。"
+      ],
+      [
+       "うーん、そうなんですね。",
+       "Hm, I see.",
+       "Hm, ich verstehe.",
+       "嗯……这样啊。"
+      ],
+      [
+       "ああ、そうなんですね。",
+       "Ah, I see.",
+       "Ah, verstehe.",
+       "啊，原来如此。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "手に入れたら、どうしますか？",
+       "What will you do once you have it?",
+       "Was machst du, wenn du es hast?",
+       "得到之后怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "手に入れたら、まず何をしますか？",
+       "What do you do first after getting it?",
+       "Was machst du als Erstes, wenn du es hast?",
+       "拿到后，先做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "use",
+       "examples": [
+        "すぐ使います",
+        "使ってみます",
+        "さっそく使います",
+        "試します",
+        "開けます",
+        "つかいます",
+        "毎日使います"
+       ],
+       "react": [
+        [
+         "すぐ使うと、うれしさが続きますね。",
+         "Using it right away keeps the joy going.",
+         "Wer es gleich benutzt, behält die Freude.",
+         "马上用，快乐就能持续。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "show",
+       "examples": [
+        "友だちに見せます",
+        "写真を撮ります",
+        "みんなに話します",
+        "家族に見せます",
+        "見せびらかします",
+        "みせます",
+        "自慢します"
+       ],
+       "react": [
+        [
+         "見せたくなる気持ち、よく分かります。",
+         "I understand wanting to show it.",
+         "Ich kann gut verstehen, dass man es zeigen will.",
+         "想给人看的心情，我懂。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "keep",
+       "examples": [
+        "大切にします",
+        "しまっておきます",
+        "飾ります",
+        "ながめます",
+        "そっと置きます",
+        "たいせつにします",
+        "大事にします"
+       ],
+       "react": [
+        [
+         "大事にしまうのも、物への愛情ですね。",
+         "Storing it with care is also affection.",
+         "Es sorgsam aufzubewahren ist auch Zuneigung.",
+         "好好收起来，也是对东西的爱。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、湯のみに、最初のお茶を入れて、ゆっくり眺めます。",
+       "I pour the first tea into the cup and gaze slowly.",
+       "Ich gieße den ersten Tee in die Tasse und betrachte ihn lange.",
+       "我会把第一杯茶倒进杯子，慢慢端详。"
+      ]
+     ],
+     "taken": [
+      [
+       "口に触れる感じも、確かめます。",
+       "I also check how it feels on the lips.",
+       "Auch das Gefühl an den Lippen prüfe ich.",
+       "碰到嘴唇的感觉，也会确认一下。"
+      ],
+      [
+       "あはは、そうなんですね。",
+       "Haha, I see.",
+       "Haha, ach so.",
+       "哈哈，这样啊。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ]
+     ]
+    }
+   ],
+   "when": "any"
+  },
+  {
+   "id": "kutsu",
+   "level": "A2",
+   "title": [
+    "靴",
+    "Shoes",
+    "Schuhe",
+    "鞋子"
+   ],
+   "opener": {
+    "examples": [
+     "靴を買いました",
+     "新しい靴が欲しいです",
+     "靴が好きです",
+     "靴を探しています",
+     "歩きやすい靴が好きです",
+     "くつをかいました",
+     "靴を履き替えました",
+     "靴にこだわりがあります"
+    ],
+    "react": [
+     [
+      "靴ですね。歩く人には大事ですね。",
+      "Shoes, important for walkers.",
+      "Schuhe, wichtig für Fußgänger.",
+      "是鞋呢，对走路的人很重要。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "靴",
+      "くつ",
+      "スニーカー",
+      "ブーツ",
+      "サンダル",
+      "履きやすい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな靴ですか？",
+       "What kind of shoes?",
+       "Was für Schuhe?",
+       "什么样的鞋？"
+      ]
+     ],
+     "again": [
+      [
+       "よく履く靴は、どんな靴ですか？",
+       "What shoes do you wear most?",
+       "Welche Schuhe trägst du am meisten?",
+       "最常穿什么鞋？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "sneaker",
+       "examples": [
+        "スニーカーです",
+        "運動靴です",
+        "歩きやすい靴です",
+        "軽い靴です",
+        "白い靴です",
+        "すにーかーです",
+        "ランニングシューズです",
+        "スニーカー",
+        "運動靴",
+        "歩きやすい靴",
+        "軽い靴",
+        "白い靴",
+        "すにーかー",
+        "ランニングシューズ"
+       ],
+       "react": [
+        [
+         "歩きやすい靴は、毎日の相棒ですね。",
+         "Easy-walking shoes are daily partners.",
+         "Bequeme Schuhe sind tägliche Begleiter.",
+         "好走的鞋，是每天的伙伴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "leather",
+       "examples": [
+        "革靴です",
+        "きれいな靴です",
+        "仕事用の靴です",
+        "ブーツです",
+        "黒い靴です",
+        "かわぐつです",
+        "フォーマルな靴です",
+        "きれいな靴",
+        "仕事用の靴",
+        "ブーツ",
+        "黒い靴",
+        "かわぐつ",
+        "フォーマルな靴"
+       ],
+       "react": [
+        [
+         "革の靴は、手入れすると、味が出ますね。",
+         "Leather shoes gain character with care.",
+         "Lederschuhe bekommen mit Pflege Charakter.",
+         "皮鞋，保养后会有味道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "サンダルです",
+        "草履です",
+        "ぞうりです",
+        "楽な靴です",
+        "かかとのない靴です",
+        "ビーチサンダルです",
+        "スリッポンです",
+        "サンダル",
+        "ぞうり",
+        "楽な靴",
+        "かかとのない靴",
+        "ビーチサンダル",
+        "スリッポン"
+       ],
+       "react": [
+        [
+         "軽い履き物は、夏に気持ちいいですね。",
+         "Light footwear feels good in summer.",
+         "Leichtes Schuhwerk ist im Sommer angenehm.",
+         "轻便的鞋，夏天很舒服。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、玄関に、歩きやすい靴を、二足だけ置いています。",
+       "At the entrance I keep just two pairs of easy shoes.",
+       "An der Tür stehen bei mir nur zwei Paar bequeme Schuhe.",
+       "我玄关只放两双好走的鞋。"
+      ]
+     ],
+     "taken": [
+      [
+       "毎日、同じ靴で、同じ道を歩きます。",
+       "Every day the same shoes on the same road.",
+       "Jeden Tag gehe ich mit denselben Schuhen denselben Weg.",
+       "每天穿同样的鞋，走同样的路。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ],
+      [
+       "へえ、そうなんですね。",
+       "Oh, really.",
+       "Ach, so ist das.",
+       "哎，是这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで買いますか？",
+       "Where do you buy them?",
+       "Wo kaufst du sie?",
+       "在哪里买？"
+      ]
+     ],
+     "again": [
+      [
+       "靴は、どこで買いますか？",
+       "Where do you buy shoes?",
+       "Wo kaufst du Schuhe?",
+       "鞋在哪里买？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "shop",
+       "examples": [
+        "靴屋さんです",
+        "お店です",
+        "専門店です",
+        "デパートです",
+        "靴の店です",
+        "くつやです",
+        "いつものお店です",
+        "靴屋さん",
+        "専門店",
+        "デパート",
+        "靴の店",
+        "くつや",
+        "いつものお店"
+       ],
+       "react": [
+        [
+         "店で履くと、足にぴったりか分かりますね。",
+         "Trying them in the shop shows the fit.",
+         "Im Laden merkt man, ob sie passen.",
+         "在店里穿，能知道合不合脚。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "net",
+       "examples": [
+        "ネットです",
+        "インターネットです",
+        "通販です",
+        "オンラインです",
+        "ねっとです",
+        "ネットで買います",
+        "アプリです",
+        "ネット",
+        "インターネット",
+        "オンライン",
+        "ねっと",
+        "アプリ"
+       ],
+       "react": [
+        [
+         "ネットは、種類が多くて、便利ですね。",
+         "Online has many kinds and is handy.",
+         "Online gibt es viel Auswahl und es ist praktisch.",
+         "网上，种类多，方便。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "どこでもです",
+        "安いお店です",
+        "大きいお店です",
+        "旅行先です",
+        "市場です",
+        "いろいろです",
+        "見つけたところです",
+        "どこでも",
+        "安いお店",
+        "大きいお店",
+        "旅行先",
+        "いろいろ",
+        "見つけたところ"
+       ],
+       "react": [
+        [
+         "旅先で買った靴は、思い出も歩きますね。",
+         "Shoes bought on a trip carry memories.",
+         "Schuhe von einer Reise tragen Erinnerungen.",
+         "旅途买的鞋，连回忆也一起走。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、近所の、小さな靴屋さんで買います。",
+       "I buy at a small shoe shop nearby.",
+       "Ich kaufe bei einem kleinen Schuhladen in der Nähe.",
+       "我在附近的小鞋店买。"
+      ]
+     ],
+     "taken": [
+      [
+       "足を見て、合う靴を選んでくれます。",
+       "They look at my feet and choose fitting shoes.",
+       "Sie schauen auf meine Füße und wählen passende Schuhe aus.",
+       "店主看着脚，帮我选合脚的鞋。"
+      ],
+      [
+       "そうなんですね。",
+       "I see.",
+       "Ach so.",
+       "这样啊。"
+      ],
+      [
+       "ええ、そうなんですね。",
+       "Yes, I see.",
+       "Ja, ich verstehe.",
+       "嗯，这样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "長く履きますか？",
+       "Do you wear them long?",
+       "Trägst du sie lange?",
+       "穿很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "靴は、長く履くほうですか？",
+       "Do you wear shoes for a long time?",
+       "Trägst du Schuhe lange?",
+       "你的鞋穿得久吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、長く履きます",
+        "はい",
+        "長く履きます",
+        "大事に履きます",
+        "何年も履きます",
+        "ながくはきます",
+        "直して履きます"
+       ],
+       "react": [
+        [
+         "長く履くと、足になじんでいきますね。",
+         "Long wear makes them fit the feet.",
+         "Lang getragene Schuhe passen sich dem Fuß an.",
+         "穿得久，就越来越合脚。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "すぐ買い替えます",
+        "よく変えます",
+        "一年くらいです",
+        "傷んだら買います",
+        "あまり長く履きません",
+        "たくさん持っています",
+        "一年くらい"
+       ],
+       "react": [
+        [
+         "いろいろな靴を持っているのも、楽しいですね。",
+         "Owning many shoes is fun too.",
+         "Viele Schuhe zu besitzen macht auch Spaß.",
+         "有很多鞋，也是乐趣。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、靴を、直しながら、長く履くのが好きです。",
+       "I like wearing shoes long, repairing them.",
+       "Ich trage Schuhe gern lange und lasse sie reparieren.",
+       "我喜欢边修边长久地穿鞋。"
+      ]
+     ],
+     "taken": [
+      [
+       "傷が、思い出に見えます。",
+       "The scuffs look like memories.",
+       "Die Kratzer sehen aus wie Erinnerungen.",
+       "磨损的痕迹，看起来像回忆。"
+      ],
+      [
+       "あら、そうなんですね。",
+       "Oh, is that so.",
+       "Ach, wirklich.",
+       "哎呀，是这样啊。"
+      ],
+      [
+       "へえ。",
+       "Oh.",
+       "Ach.",
+       "哦。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
