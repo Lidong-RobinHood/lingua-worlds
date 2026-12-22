@@ -2,7 +2,7 @@
 // applies everywhere at once — tab bar, Settings, Trip, Practice, Me and a session card — without a reload, even
 // though the German catalog parts were never loaded before. Also S3: switching the study language on Me stays on Me.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, pickPlace, switchLang, tab } from './helpers';
+import { onboard, pickPlace, switchLang, tab, openMeRows } from './helpers';
 import { board, walkUntil } from './walk';
 
 /** In-app navigation only (no reload): the hash router follows. */
@@ -55,6 +55,7 @@ test('switching the study language while on Me stays on Me', async ({ page }) =>
   await switchLang(page, 'es');
   // …but switching to it on Me keeps Me
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.getByRole('heading', { name: 'Your progress' }).waitFor();
   await switchLang(page, 'fr');
   await expect(page).toHaveURL(/#\/progress$/);

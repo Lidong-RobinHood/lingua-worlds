@@ -5,7 +5,7 @@
 // Not part of the normal run:
 //   SHOTS=1 E2E_PORT=4191 pnpm exec playwright test screenshots --project=chromium
 import { devices, test } from '@playwright/test';
-import { closeStamp, onboard, pickMinutes, runSession, tab, toFirstRecall, typeAnswer } from './helpers';
+import { closeStamp, onboard, pickMinutes, runSession, tab, toFirstRecall, typeAnswer, openMeRows } from './helpers';
 
 const { viewport, userAgent } = devices['iPhone 14'];
 test.use({ viewport, userAgent, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
@@ -29,7 +29,7 @@ for (const w of WORLDS) {
     await page.waitForTimeout(300);
     await page.screenshot({ path: out(`${w.id}-journal`) });
     await tab(page, 'Trip');
-    await page.getByTestId('trip-map').waitFor();
+    await page.getByTestId('trip-stage').waitFor();
     await page.screenshot({ path: out(`${w.id}-trip`) });
     await tab(page, 'Library');
     await page.getByTestId('library').waitFor();
@@ -73,6 +73,7 @@ test('shared parts: the language sheet, Practice, Me, About', async ({ page }) =
   await page.waitForTimeout(300);
   await page.screenshot({ path: out('practice'), fullPage: true });
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.waitForTimeout(300);
   await page.screenshot({ path: out('me'), fullPage: true });
   await page.goto('./#/about');

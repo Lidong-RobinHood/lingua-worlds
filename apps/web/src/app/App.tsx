@@ -22,6 +22,7 @@ const Challenge = lazy(() => import('../features/challenge/Challenge').then((m) 
 const CommutePlayer = lazy(() => import('../features/commute/CommutePlayer').then((m) => ({ default: m.CommutePlayer })));
 const SessionRunner = lazy(() => import('../features/session/SessionRunner').then((m) => ({ default: m.SessionRunner })));
 const Placement = lazy(() => import('../features/placement/Placement').then((m) => ({ default: m.Placement })));
+const IslandSheet = lazy(() => import('../features/journey/IslandSheet').then((m) => ({ default: m.IslandSheet })));
 const Progress = lazy(() => import('../features/progress/Progress').then((m) => ({ default: m.Progress })));
 const QuestBoard = lazy(() => import('../features/quests/QuestBoard').then((m) => ({ default: m.QuestBoard })));
 const CalendarView = lazy(() => import('../features/culture/Calendar').then((m) => ({ default: m.CalendarView })));
@@ -219,6 +220,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'placement' && arg) screen = <Placement key={arg} lang={arg} query={query} />;
   else if (head === 'challenge' && arg && segments[2]) screen = <Challenge key={`${arg}/${segments[2]}`} lang={arg} scope={segments[2]} {...(query.from ? { cameFrom: query.from } : {})} />;
   else if (head === 'commute') screen = <CommutePlayer key={`${query.lang}-${query.minutes}-${query.context}`} query={query} />;
+  else if (head === 'islands') screen = <IslandSheet key={`${query.town ?? ''}-${query.set ?? ''}`} {...(query.town ? { town: Number(query.town) } : {})} {...(query.set ? { set: query.set } : {})} />;
   else if (head === 'progress') screen = <Progress {...(query.show ? { show: query.show } : {})} />;
   else if (head === 'learn' && current && routeArg !== current) screen = <Redirect to={`/learn/${encodeURIComponent(current)}`} />;
   else if (head === 'learn') screen = <Trip key={current ?? ''} />;

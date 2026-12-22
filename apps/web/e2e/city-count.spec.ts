@@ -4,7 +4,7 @@
 // is involved. Checked at 360 × 740 (the screenshots of the ticket) and for ES (golden rule 2).
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { dump, onboard, tab } from './helpers';
+import { dump, onboard, tab, openAllStops } from './helpers';
 
 const LANG_DB = 'lingua-worlds:lang-es';
 
@@ -68,6 +68,7 @@ test('ES: the ticket counts toward the next city, the city opens at exactly 30, 
 
   // the Trip: Tarragona says how many more, Barcelona counts from the start (cumulative), no buttons
   await tab(page, 'Trip');
+  await openAllStops(page);
   await expect(page.getByTestId('trip-opens').first()).toContainText('18 more words & patterns');
   await expect(page.getByTestId('trip-opens').nth(1)).toContainText('48 more words & patterns');
   await expect(page.locator('[data-testid="trip-opens"] button')).toHaveCount(0);
@@ -90,6 +91,7 @@ test('ES: the ticket counts toward the next city, the city opens at exactly 30, 
   await expect(rail).toHaveAttribute('data-at', '2');
   await shot(page, 'ticket-30-city-open');
   await tab(page, 'Trip');
+  await openAllStops(page);
   // Tarragona is a stop to visit now (and Cancún on the second line, which follows the same rule); four cities on each
   // line are still to come
   await expect(page.locator('[data-testid="trip-stop"][data-place*="tarragona"]')).toBeVisible();

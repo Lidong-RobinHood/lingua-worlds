@@ -3,7 +3,7 @@
 // Session, Progress and Settings in every world (light and dark), and the ES proof: Lola, an ES session end to end and
 // the mosaic on Progress. The ADR-0048 colour themes are gone (owner decision 9 Dec 2026): no theme stylesheet loads.
 import { expect, test, type Page } from '@playwright/test';
-import { endLesson, onboard, pickPlace, runSession, startSession, switchLang, trackForeignRequests } from './helpers';
+import { endLesson, onboard, pickPlace, runSession, startSession, switchLang, trackForeignRequests, openMeRows } from './helpers';
 import { axe } from './aiHelpers';
 
 /** Stylesheets of the removed ADR-0048 world themes (Vite named the CSS file after the theme). */
@@ -139,7 +139,7 @@ async function sweep(page: Page, w: (typeof WORLDS)[number], mode: string) {
   const routes: [string, () => Promise<void>][] = [
     ['#/', () => page.getByTestId('journal').waitFor()],
     [`#/session/new?lang=${w.lang}&minutes=2&context=home`, () => page.locator('main button').first().waitFor()],
-    ['#/progress', () => page.getByTestId(`progress-${w.lang}`).getByTestId('mastery').waitFor()],
+    ['#/progress', async () => { await openMeRows(page); await page.getByTestId(`progress-${w.lang}`).getByTestId('mastery').waitFor(); }],
     ['#/settings', () => page.getByTestId('appearance').waitFor()],
   ];
   for (const [r, ready] of routes) {
@@ -183,6 +183,7 @@ test('E12 per world: axe on Home, Session, Progress and Settings in every world,
   // high contrast (OS preference) in one pack world: AAA tokens from modes.css
   await page.emulateMedia({ colorScheme: 'dark', contrast: 'more' });
   await page.goto('./#/progress');
+  await openMeRows(page);
   await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
   await axe(page);
 });
@@ -206,6 +207,8 @@ test('ES proof: Lola, an ES session end to end, the mosaic on Progress', async (
   await axe(page);
 
   await page.goto('./#/progress');
+
+  await openMeRows(page);
   const album = page.getByTestId('progress-es').getByTestId('metaphor');
   await expect(album).toHaveAttribute('data-metaphor', 'mosaic');
   await expect(album.locator('.metaphor-slot svg')).toHaveCount(12);

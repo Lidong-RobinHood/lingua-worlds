@@ -2,7 +2,7 @@
 // runs (`checkPackJourney`). Imported by pack tests and tools only (`@lw/core/journey-schema`) — the app never loads
 // Zod for it.
 import { z } from 'zod';
-import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, SCENE_PART_KINDS, type JourneyText, type PackJourney, type PackJourneyPlot, type PlotChapter, type UpcomingStop } from './types';
+import { GROUND_TILES, JOURNEY_SCENE_COLOURS, JOURNEY_UI_COLOURS, LANDMARK_SHAPES, SCENE_PART_KINDS, type JourneyText, type PackJourney, type PackJourneyPlot, type PlotChapter, type UpcomingStop } from './types';
 import { lineStopIds, mainLineStopIds } from './Journey';
 
 /** A real-life tip is one short sentence (characters; generous enough for any script). */
@@ -49,6 +49,7 @@ const scene = z
   .object({
     ground: z.array(z.string().regex(tiles)).min(4).max(12),
     parts: z.array(part).min(4).max(40),
+    landmarks: z.array(z.object({ shape: z.enum(LANDMARK_SHAPES), x: pos, y: pos, s: z.number().min(0.5).max(2).optional(), over: z.number().int().min(0).max(39).optional() }).strict()).max(2).optional(),
     far: z.object({ kind: z.enum(['hills', 'skyline', 'coast']), profile: z.array(z.number().min(0).max(1)).min(4).max(24) }).strict(),
   })
   .strict();
@@ -156,6 +157,14 @@ export function checkPackJourney(j: PackJourney, ctx: { lang: string; supportLan
       const w = 'w' in part ? part.w : part.kind === 'bridge' && part.axis === 'x' ? part.len : 0;
       const d = 'd' in part ? part.d : part.kind === 'bridge' && part.axis === 'y' ? part.len : 0;
       if (part.x < -0.5 || part.y < -0.5 || part.x + w > cols + 0.5 || part.y + d > rows.length + 0.5) out.push(`${p.id}: a ${part.kind} at ${part.x},${part.y} stands off the ground`);
+    }
+    // ADR-0100: once a pack names landmarks, every place has one (it is what the 3D picture of the place is recognised by)
+    const lms = p.scene.landmarks ?? [];
+    if (j.places.some((q) => (q.scene.landmarks ?? []).length > 0) && lms.length === 0) out.push(`${p.id}: a place has a landmark when the pack names any`);
+    for (const lm of lms) {
+      if (lm.x < 0 || lm.y < 0 || lm.x > cols || lm.y > rows.length) out.push(`${p.id}: the ${lm.shape} landmark stands off the ground`);
+      if (lm.over !== undefined && !p.scene.parts[lm.over]) out.push(`${p.id}: the landmark stands in place of part ${lm.over}, which does not exist`);
+      if (lm.shape !== 'ship' && lm.shape !== 'sailboats' && rows[Math.min(rows.length - 1, Math.floor(lm.y))]?.[Math.min(cols - 1, Math.floor(lm.x))] === 'w') out.push(`${p.id}: the ${lm.shape} landmark stands in the water`);
     }
     const kinds = new Set(p.scene.parts.map((x) => x.kind));
     if (kinds.size < 4) out.push(`${p.id}: a scene shows at least four kinds of parts`);

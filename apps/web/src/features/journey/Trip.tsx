@@ -8,9 +8,17 @@
 // mastery fold (ALGORITHMS §8) — a group opens its units, a mixed session and "Test me out of this".
 // Every session is a normal MIXED session (§8.1 rule 6); the map is a view of the engine, never a second scheduler.
 // Trial packs have no trip (ADR-0029). Nothing here knows a language.
+// ADR-0100 (owner 22 Dec 2026, "yes build the four screens as shown in the preview"): the Trip tab is ONE picture and ONE
+// button — the city the train left and the next city as 3D islands built from the pack's own place data, the train on
+// the bridge between them at the true share of the count (ADR-0094), "To Tarragona · 12 of 30 words", a bar, the gold
+// Board (the Journal's start), and one row "All stops". Behind that row nothing is lost: every city with its state, the
+// second line, the story chapter and its goal in plain sight, the units of the course in order (honest states from the
+// mastery fold, ALGORITHMS §8; a group opens its units, Board and "Test me out of this") and the station bookshop.
+// Every session is a normal MIXED session (§8.1 rule 6); the picture is a view of the engine, never a second scheduler.
+// Trial packs have no trip (ADR-0029). Nothing here knows a language.
 import './trip.css';
-import { Suspense, lazy, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { OPENING_AT_START, helpLangs, introOf, nextStopOf, plotProgress, tripStops } from '@lw/core';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { OPENING_AT_START, helpLangs, introOf, nextStopOf, plotProgress, railView, tripStops } from '@lw/core';
 import type { ChapterProgress, ContentUnitRow, JourneyText, LibraryLevelBand, PackPlace, StampRow, TripStop, UnitMasteryState, UpcomingStop } from '@lw/core';
 import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -20,8 +28,6 @@ import { Icon } from '../../ui/components/Icon';
 import { Row, RowGroup } from '../../ui/components/Kit';
 import { HeadInfo, InfoButton } from '../../ui/components/InfoButton';
 import { Screen, Sheet, Skeleton } from '../../ui/components/Screen';
-import { drawScene } from '../../ui/components/journey/iso';
-import { pinsIn, tripScene } from '../../ui/components/journey/tripMap';
 import { glossOf } from '../../ui/components/journey/vars';
 import type { MessageKey } from '../../i18n';
 import { useJourney } from './context';
@@ -30,6 +36,8 @@ import { stopCity } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 import { courseParts, type CourseStep } from './tripUnits';
+import { legOf } from './tripLeg';
+import { TripStage } from './TripStage';
 
 // ADR-0062 §4: the last tip of the first-day tour, its own chunk
 const TourCard = lazy(() => import('./TourCard'));
@@ -101,7 +109,6 @@ export default function Trip() {
   const l = encodeURIComponent(lang ?? '');
   const nextStep = steps.find((x) => x.state !== 'mastered');
   const prefs = home ?? HOME_PREFS;
-  const startMixed = () => nav.go(`/session/new?lang=${l}&minutes=5&context=home`);
   // ADR-0089: "Board" here is the Journal's start — the lesson at the next stop, straight away
   const nextStop = data && stamps ? nextStopOf(data, plot, stamps, s.clock.localDayKey(s.clock.now()), lvl.ready ? lvl.opening : OPENING_AT_START) : undefined;
   const board = () => nav.go(boardHref(lang ?? '', nextStop, prefs));
@@ -110,7 +117,8 @@ export default function Trip() {
    *  ADR-0091 (Fable item 5): by their short glosses ("noun gender and plural"), never the syllabus line, two at most. */
   const shortName = (row: ContentUnitRow) => {
     const info = introOf(row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
-    const short = row.kind !== 'lexeme' && info.meaning && info.meaning.length < info.headline.length;
+    // a syllabus code ("N1はN2です") is not a name: the unit's own short gloss takes its place
+    const short = row.kind !== 'lexeme' && info.meaning && (info.notation || info.meaning.length < info.headline.length);
     return short ? { text: info.meaning, lang: info.meaningLang } : { text: info.headline, lang: info.headlineLang ?? tl };
   };
   const groupName = (st: Step, max = 2) => {
@@ -123,7 +131,6 @@ export default function Trip() {
             <span lang={x.lang}>{x.text}</span>
           </span>
         ))}
-        {st.units.length > names.length && ' …'}
       </>
     );
   };
@@ -152,24 +159,6 @@ export default function Trip() {
   );
   const line = data ? g(data.rail.line) : '';
   const stateLabel = (x: { state: string; left?: number }) => (x.state === 'opens' ? tj('journey.trip.opens', { left: lvl.leftLabel(x.left ?? 1) }) : tj(`journey.trip.${x.state === 'unwritten' || x.state === 'today' || x.state === 'visited' ? x.state : 'open'}`));
-  /** The map in the window frame: one line of stations, the train at `here`; from the first stop not written yet on, the picture fades. */
-  const mapBox = (name: string, pins: { city: JourneyText; state: string; left?: number }[], here: number, testId?: string) => {
-    const { scene, at } = tripScene(pins.length, here);
-    const d = drawScene(scene);
-    const pos = pinsIn(d, at);
-    const k = pins.findIndex((x) => x.state === 'unwritten');
-    const fade = k < 0 ? undefined : k === 0 ? 0 : (pos[k - 1]!.left + pos[k]!.left) / 2;
-    return (
-      <div className="j-map" role="img" aria-label={tj('journey.trip.map', { line: name, stops: pins.map((x) => (x.state === 'from' ? g(x.city) : `${g(x.city)} (${stateLabel(x)})`)).join(', ') })} data-testid={testId} {...(fade === undefined ? {} : { 'data-fade': '', style: { '--fade': `${fade}%` } as CSSProperties })}>
-        <svg className="iso" viewBox={d.box.join(' ')} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: d.body }} />
-        {pins.map((x, i) => (
-          <span key={i} className="j-pin" data-state={x.state} aria-hidden="true" style={{ left: `${pos[i]!.left}%`, top: `${pos[i]!.top}%` }}>
-            <span lang={tl}>{x.city.text}</span>
-          </span>
-        ))}
-      </div>
-    );
-  };
   const chapterOf = (stopId: string, list: readonly ChapterProgress[] | undefined = story?.chapters) => list?.find((c) => c.chapter.stop === stopId);
   const chapterTag = (c: ChapterProgress | undefined) =>
     c && (
@@ -193,17 +182,24 @@ export default function Trip() {
   const upcoming = (x: TripStop<unknown, UpcomingStop>, list?: readonly ChapterProgress[]) =>
     x.state === 'unwritten' && (
       <li key={x.place.id} className="jt-stop" data-state="unwritten" data-testid="trip-upcoming" data-place={x.place.id}>
-        <span className="jt-name">
-          {bigName(x.place.city)}
-          {x.place.station && (
-            <span className="j-tl j-quiet" lang={tl}>
-              {x.place.station.text}
+        <details className="jt-more">
+          <summary>
+            <span className="jt-name">
+              <b lang={tl}>{x.place.city.text}</b>
             </span>
-          )}
-          {x.place.line && <span className="j-quiet">{g(x.place.line)}</span>}
-          {chapterTag(chapterOf(x.place.id, list))}
-        </span>
-        <span className="j-label">{tj('journey.trip.unwritten')}</span>
+            <span className="j-label">{tj('journey.trip.unwritten')}</span>
+          </summary>
+          <div className="jt-body">
+            {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
+            {x.place.station && (
+              <span className="j-tl j-quiet" lang={tl}>
+                {x.place.station.text}
+              </span>
+            )}
+            {x.place.line && <span className="j-quiet">{g(x.place.line)}</span>}
+            {chapterTag(chapterOf(x.place.id, list))}
+          </div>
+        </details>
       </li>
     );
 
@@ -215,14 +211,22 @@ export default function Trip() {
     ) : x.state === 'opens' ? (
       // ADR-0094: shown with the words and patterns still to meet — calm, not a button, nothing counted
       <li key={x.place.id} className="jt-stop" data-state="opens" data-testid="trip-opens" data-place={x.place.id}>
-        <span className="jt-name">
-          {bigName(x.place.city)}
-          <span className="j-tl j-quiet" lang={tl}>
-            {x.place.name.text}
-          </span>
-          {chapterTag(chapterOf(x.place.id, list))}
-        </span>
-        <span className="j-label">{stateLabel(x)}</span>
+        <details className="jt-more">
+          <summary>
+            <span className="jt-name">
+              <b lang={tl}>{x.place.city.text}</b>
+            </span>
+            <span className="j-label">{tj('journey.stage.in', { n: x.left ?? 1 })}</span>
+          </summary>
+          <div className="jt-body">
+            {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
+            <span className="j-tl j-quiet" lang={tl}>
+              {x.place.name.text}
+            </span>
+            <span className="j-quiet">{stateLabel(x)}</span>
+            {chapterTag(chapterOf(x.place.id, list))}
+          </div>
+        </details>
       </li>
     ) : (
       <li key={x.place.id} className="jt-stop" data-state={x.state}>
@@ -241,6 +245,13 @@ export default function Trip() {
       </li>
     );
 
+  // ADR-0100: the leg the picture shows (the city the train left, the next city, the count) — see tripLeg.ts
+  const rail = data && stamps && lvl.ready ? railView(data, plot, stamps, s.clock.localDayKey(s.clock.now()), lvl.opening) : undefined;
+  const leg = data && rail ? legOf(data.places, rail) : undefined;
+  const unit = lvl.opening?.unit === 'patterns' ? 'patterns' : 'words';
+  const toName = leg?.to ? g(leg.to.city) : '';
+  const countLine = leg?.to && leg.total > 0 ? tj(`journey.stage.count.${unit}`, { n: leg.learned, total: leg.total }) : '';
+
   return (
     <Screen title={tj('journey.trip.title')} hub {...(lang ? { info: <p>{data ? tj('journey.trip.lead', { line }) : tj('journey.trip.courseHelp')}</p> } : { lead: <p>{t('path.none')}</p> })}>
       {tour.tip === 4 && (
@@ -248,92 +259,115 @@ export default function Trip() {
           <TourCard tip={4} text={tj('journey.tour.4')} next={{ label: tj('journey.tour.done'), onClick: () => tour.to(5) }} />
         </Suspense>
       )}
-      {data && (
-        <>
-          {mapBox(line, [{ city: data.rail.origin.city, state: 'from' }, ...stops.map((x) => ({ city: x.place.city, state: x.state, ...(x.state === 'opens' ? { left: x.left } : {}) }))], stops.findIndex((x) => x.state === 'today') + 1, 'trip-map')}
-          {story && cur && (
-            <div className="jt-chapter" data-testid="trip-chapter" data-chapter={cur.n} data-state={cur.state}>
-              <div className="title-row">
-                <p className="j-label">{tj('journey.plot.trip.at', { n: cur.n, total: story.chapters.length, goal: g(cur.chapter.goal) })}</p>
-                {chapterLine && (
-                  <InfoButton about={tj('journey.plot.trip.stop', { n: cur.n })} testId="trip-chapter-info">
-                    <p>{chapterLine}</p>
-                  </InfoButton>
+      {data && leg && lang && <TripStage data={data} leg={leg} lang={lang} tl={tl} g={g} tj={tj} onVisit={visit} />}
+      {lang && (
+        <section className="poster-card st-card" aria-label={tj('journey.trip.title')} data-testid="trip-card">
+          {leg && (
+            <>
+              <div className="st-head">
+                <h2 className="st-to" data-testid="trip-to">
+                  {leg.to ? tj('journey.stage.to', { city: toName }) : tj('journey.stage.allOpen')}
+                </h2>
+                {countLine && (
+                  <p className="st-count" data-testid="trip-count">
+                    {countLine}
+                    <InfoButton about={tj('journey.stage.count.about')} testId="trip-count-info">
+                      <p>{tj('journey.stage.count.info', { total: leg.total, city: toName })}</p>
+                    </InfoButton>
+                  </p>
                 )}
+                {!leg.to && <p className="st-count">{tj('journey.stage.allOpen.sub')}</p>}
               </div>
-            </div>
-          )}
-          <ol className="jt-stops" data-testid="trip-stops">
-            <li className="jt-stop" data-state="from">
-              <span className="jt-name">
-                {bigName(data.rail.origin.city)}
-                <span className="j-tl j-quiet" lang={tl}>
-                  {data.rail.origin.station.text}
-                </span>
-              </span>
-              <span className="j-label">{tj('journey.trip.from')}</span>
-            </li>
-            {stops.map((x) => stopRow(x))}
-          </ol>
-        </>
-      )}
-      {lang && (
-        <button type="button" className="j-cta j-go" onClick={board} data-testid="path-continue">
-          <span className="j-go-label">
-            <Icon name="play" size={22} />
-            {tj('journey.boardGo')}
-          </span>
-          <small className="sr-only">{tj('journey.boardSub')}</small>
-        </button>
-      )}
-      {lang && (
-        <RowGroup>
-          <Row icon="library" title={tj('journey.bookshop')} info={<p>{tj('journey.bookshop.sub')}</p>} testId="trip-bookshop" onClick={() => nav.go(`/library/${l}`)} />
-        </RowGroup>
-      )}
-      {lines.map((x, i) => (
-        <section key={i} className="jt-line" aria-labelledby={`jt-line-${i}`} data-testid="trip-line">
-          <HeadInfo title={g(x.line)} className="j-h2" id={`jt-line-${i}`} info={<p>{tj('journey.trip.elsewhere')}</p>} testId="trip-line-info" />
-          {story?.threads[i] && (
-            <p className="j-label" data-testid="trip-thread">
-              {tj('journey.plot.second')} · <span lang={tl}>{story.threads[i]!.thread.title.text}</span>
-            </p>
-          )}
-          {mapBox(g(x.line), x.stops.map((y) => ({ city: y.place.city, state: y.state, ...(y.state === 'opens' ? { left: y.left } : {}) })), x.stops.findIndex((y) => y.state === 'today'))}
-          <ol className="jt-stops">{x.stops.map((y) => stopRow(y, story?.threads[i]?.chapters))}</ol>
-        </section>
-      ))}
-      {lang && steps.length > 0 && (
-        <section aria-labelledby="j-course" data-testid="path">
-          <HeadInfo title={tj('journey.trip.course')} className="j-h2" id="j-course" info={data ? <p>{tj('journey.trip.courseHelp')}</p> : undefined} />
-          {parts[here] && (
-            <div className="j-chapter j-part-here" data-testid="path-part">
-              <p className="j-part-head">
-                <span className="j-label">{partTitle(parts[here])}</span>
-                <span className="j-quiet">{t('path.chapterCount', { done: parts[here].steps.filter((x) => x.state === 'mastered').length, n: parts[here].steps.length })}</span>
-              </p>
-              {stepList(parts[here].steps)}
-            </div>
-          )}
-          {parts.length > 1 && (
-            <details className="j-more j-all-units" data-testid="path-all">
-              <summary>
-                <Icon name="down" size={18} />
-                {tj('journey.trip.allUnits')}
-              </summary>
-              {parts.map((p, ci) =>
-                ci === here ? null : (
-                  <details key={ci} className="j-chapter">
-                    <summary>
-                      <span className="j-label">{partTitle(p)}</span>
-                      <span className="j-quiet">{t('path.chapterCount', { done: p.steps.filter((x) => x.state === 'mastered').length, n: p.steps.length })}</span>
-                    </summary>
-                    {stepList(p.steps)}
-                  </details>
-                ),
+              {leg.to && (
+                <div className="poster-meter st-meter" role="progressbar" aria-valuemin={0} aria-valuemax={leg.total} aria-valuenow={leg.learned} aria-label={countLine}>
+                  <i style={{ width: `${Math.round(leg.t * 100)}%` }} />
+                </div>
               )}
-            </details>
+            </>
           )}
+          <button type="button" className="j-cta j-go poster-gold st-gold" onClick={board} data-testid="path-continue">
+            <span className="j-go-label">
+              <Icon name="play" size={22} />
+              {tj('journey.boardGo')}
+            </span>
+            <small className="sr-only">{tj('journey.boardSub')}</small>
+          </button>
+          <details className="poster-row st-all" data-testid="trip-all">
+            <summary data-testid="trip-all-summary">
+              <span>{tj('journey.stage.allStops')}</span>
+              <span className="st-val">{tj('journey.stage.cities', { n: stops.filter((x) => x.state !== 'unwritten').length })}</span>
+              <Icon name="chevron" size={18} />
+            </summary>
+            <div className="st-all-body">
+              {data && story && cur && (
+                <div className="jt-chapter" data-testid="trip-chapter" data-chapter={cur.n} data-state={cur.state}>
+                  <p className="j-label">{tj('journey.plot.trip.at', { n: cur.n, total: story.chapters.length, goal: g(cur.chapter.goal) })}</p>
+                  {chapterLine && <p data-testid="trip-chapter-line">{chapterLine}</p>}
+                </div>
+              )}
+              {data && (
+                <ol className="jt-stops" data-testid="trip-stops">
+                  <li className="jt-stop" data-state="from">
+                    <span className="jt-name">
+                      {bigName(data.rail.origin.city)}
+                      <span className="j-tl j-quiet" lang={tl}>
+                        {data.rail.origin.station.text}
+                      </span>
+                    </span>
+                    <span className="j-label">{tj('journey.trip.from')}</span>
+                  </li>
+                  {stops.map((x) => stopRow(x))}
+                </ol>
+              )}
+              {lines.map((x, i) => (
+                <section key={i} className="jt-line" aria-labelledby={`jt-line-${i}`} data-testid="trip-line">
+                  <HeadInfo title={g(x.line)} className="j-h2" id={`jt-line-${i}`} info={<p>{tj('journey.trip.elsewhere')}</p>} testId="trip-line-info" />
+                  {story?.threads[i] && (
+                    <p className="j-label" data-testid="trip-thread">
+                      {tj('journey.plot.second')} · <span lang={tl}>{story.threads[i]!.thread.title.text}</span>
+                    </p>
+                  )}
+                  <ol className="jt-stops">{x.stops.map((y) => stopRow(y, story?.threads[i]?.chapters))}</ol>
+                </section>
+              ))}
+              {steps.length > 0 && (
+                <section aria-labelledby="j-course" data-testid="path">
+                  <HeadInfo title={tj('journey.trip.course')} className="j-h2" id="j-course" info={data ? <p>{tj('journey.trip.courseHelp')}</p> : undefined} />
+                  {parts[here] && (
+                    <div className="j-chapter j-part-here" data-testid="path-part">
+                      <p className="j-part-head">
+                        <span className="j-label">{partTitle(parts[here])}</span>
+                        <span className="j-quiet">{t('path.chapterCount', { done: parts[here].steps.filter((x) => x.state === 'mastered').length, n: parts[here].steps.length })}</span>
+                      </p>
+                      {stepList(parts[here].steps)}
+                    </div>
+                  )}
+                  {parts.length > 1 && (
+                    <details className="j-more j-all-units" data-testid="path-all">
+                      <summary>
+                        <Icon name="down" size={18} />
+                        {tj('journey.trip.allUnits')}
+                      </summary>
+                      {parts.map((p, ci) =>
+                        ci === here ? null : (
+                          <details key={ci} className="j-chapter">
+                            <summary>
+                              <span className="j-label">{partTitle(p)}</span>
+                              <span className="j-quiet">{t('path.chapterCount', { done: p.steps.filter((x) => x.state === 'mastered').length, n: p.steps.length })}</span>
+                            </summary>
+                            {stepList(p.steps)}
+                          </details>
+                        ),
+                      )}
+                    </details>
+                  )}
+                </section>
+              )}
+              <RowGroup>
+                <Row icon="library" title={tj('journey.bookshop')} info={<p>{tj('journey.bookshop.sub')}</p>} testId="trip-bookshop" onClick={() => nav.go(`/library/${l}`)} />
+              </RowGroup>
+            </div>
+          </details>
         </section>
       )}
       {open && entry && (
@@ -343,8 +377,8 @@ export default function Trip() {
           testId="path-sheet"
           actions={
             <>
-              <button type="button" className="btn btn-primary btn-wide" onClick={startMixed}>
-                <Icon name="play" /> {t('path.practise')}
+              <button type="button" className="btn btn-primary btn-wide" onClick={board}>
+                <Icon name="play" /> {tj('journey.boardGo')}
               </button>
               {open.state !== 'mastered' && (
                 <button type="button" className="btn btn-wide" onClick={() => nav.go(`/challenge/${l}/${open.band[0]}-${open.band[1]}`)}>

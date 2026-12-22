@@ -7,7 +7,7 @@
 // Screenshots: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test story --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, onboard, pickMinutes, runSession, skipTour, trackForeignRequests, dump } from './helpers';
+import { closeStamp, onboard, pickMinutes, runSession, skipTour, trackForeignRequests, dump, openAllStops } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 const shot = async (page: Page, name: string) => {
@@ -119,13 +119,12 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   await page.getByTestId('tour-trip').click();
 
   // 6. the Trip: the chapter it is in and what closes it; each stop names its chapter; the second journal; tip 4 ends the tour
+  await openAllStops(page);
   const trip = page.getByTestId('trip-chapter');
   await expect(trip).toHaveAttribute('data-chapter', '1');
   await expect(trip).toContainText('Chapter 1 of 6');
   // ADR-0087: what closes the chapter sits behind the chapter's ⓘ
-  await trip.getByTestId('trip-chapter-info').click();
-  await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
-  await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
+  await expect(trip.getByTestId('trip-chapter-line')).toContainText('2 more visits to Valencia close this chapter; then the clue points to Tarragona.');
   await expect(page.getByTestId('trip-stop').getByTestId('trip-stop-chapter')).toHaveText('Chapter 1 · Visits: 1 of 3');
   await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · \d+ more words & patterns$/);
   await expect(page.getByTestId('trip-thread')).toContainText('A second journal');
@@ -139,6 +138,7 @@ test('ES proof: first-day tour → first visit with the letter → chapter card 
   // the finished tour is written in the background: reload only once it is stored (a reload mid-write was the flake)
   await expect.poll(async () => ((await dump(page, 'lingua-worlds:core', 'settings')) as { key: string; value?: { step?: number } }[]).find((x) => x.key === 'journeyTour')?.value?.step).toBe(5);
   await page.reload();
+  await openAllStops(page);
   await page.getByTestId('trip-chapter').waitFor();
   await expect(page.getByTestId('tour')).toHaveCount(0);
 
@@ -203,10 +203,9 @@ for (const P of [
       await bothModes(page, height === 839 ? `${P.id}-story-place-letter` : undefined);
       await page.getByTestId('place').getByRole('button', { name: 'Back to the journal' }).click();
       await page.getByTestId('tabbar').getByRole('button', { name: 'Trip' }).click();
-      const trip = page.getByTestId('trip-chapter');
-      await trip.getByTestId('trip-chapter-info').click();
-      await expect(page.getByTestId('trip-chapter-info-sheet')).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
-      await page.getByTestId('trip-chapter-info-sheet').getByTestId('sheet-close').click();
+      await openAllStops(page);
+  const trip = page.getByTestId('trip-chapter');
+      await expect(trip.getByTestId('trip-chapter-line')).toContainText(`3 more visits to ${P.city} close this chapter; then the clue points to ${P.next}.`);
       await expect(page.getByTestId('trip-opens').first().getByTestId('trip-stop-chapter')).toHaveText(/^Chapter 2 · \d+ more words & patterns$/);
       await expect(page.getByTestId('trip-thread')).toHaveCount(0);
       await bothModes(page);

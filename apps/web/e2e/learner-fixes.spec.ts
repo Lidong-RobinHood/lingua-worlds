@@ -3,7 +3,7 @@
 // self-rated level; Practice offers "Write & talk"; Settings Back returns to where it was opened from. ES runs too
 // (golden rule 2).
 import { expect, test } from '@playwright/test';
-import { endLesson, onboard, pickPlace, switchLang, tab, openPracticeMore } from './helpers';
+import { endLesson, onboard, pickPlace, switchLang, tab, openMeRows, openPracticeMore } from './helpers';
 import { board, walkUntil } from './walk';
 import { axe } from './aiHelpers';
 
@@ -48,6 +48,7 @@ test('ES: Practice lists Write & talk; Settings Back returns to Me when opened f
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByTestId('appearance').waitFor();
   await page.getByRole('button', { name: 'Back', exact: true }).click();

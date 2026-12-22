@@ -3,7 +3,7 @@
 // search a word and open it, capture a word that is not in the course, axe clean in light and dark.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab, trackForeignRequests } from './helpers';
+import { dump, onboard, tab, trackForeignRequests, openMeRows } from './helpers';
 
 const LANG = 'es';
 
@@ -118,6 +118,7 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
 test('Library is reachable from Me through the tab bar', async ({ page }) => {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await page.goto('./#/progress');
+  await openMeRows(page);
   await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
 });

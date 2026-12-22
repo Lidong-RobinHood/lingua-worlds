@@ -335,7 +335,7 @@ Calendar events (`c_calendar`), capsules, pragmatics scenes, proverbs, poems (PD
 The seasonal calendar capability is `calendar?: { load(): Promise<PackCalendar> }`: it loads on demand, like the Library, glossary and hooks, so calendar data stays out of the start-up bundle (UI_SPEC §10). `PackCalendar.homeRegions: string[]` names the language's own region(s) (ISO 3166-1, e.g. `["JP"]`; several allowed); it is the calendar's default region until the learner picks one, and each must appear in some event's `regionScope` (ADR-0057, amending ADR-0010; the device region stays a manual choice).
 
 ### 3.16 World definition (from W7b §6)
-Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound kits, scenes and story-season frames are generic slots; a pack fills them.
+Journey places may carry optional `scene.landmarks` (ADR-0100: shape from a closed list, position, optional scale, optional `over`), drawn by the 3D Trip and Me; a pack that sets them for one place sets them for all. Worlds, mascots, progress metaphors (stamp book / carnet / mosaic …), sound kits, scenes and story-season frames are generic slots; a pack fills them.
 ```ts
 export interface WorldDefinition {
   id: string;                         // = pack id, used as data-world

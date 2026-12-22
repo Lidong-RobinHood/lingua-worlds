@@ -4,7 +4,7 @@
 // badges; Settings changes the weekly goal. Never "missed", "lost" or "behind"; axe on every new surface.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab } from './helpers';
+import { dump, onboard, tab, openMeRows } from './helpers';
 
 const LANG = 'es';
 const GUILT = /miss|lost|behind|overdue|streak/i;
@@ -116,6 +116,7 @@ test('weekly goal and milestones: offered once, celebrated once, badges on Progr
 
   // Progress (Me): the badge stays listed
   await tab(page, 'Me');
+  await openMeRows(page);
   const shelf = page.getByTestId('milestones');
   await expect(shelf.getByTestId('milestone-badge')).toHaveCount(1);
   await expect(shelf).toContainText('10 met');

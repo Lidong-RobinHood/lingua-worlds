@@ -522,3 +522,19 @@ export async function moreAboutWord(page: Page): Promise<void> {
   await page.getByTestId('word-card-more').click();
   await page.getByTestId('lookup').waitFor();
 }
+
+/** ADR-0100: the Trip keeps the city list, the course steps and the Mexican line folded under "All stops"; open it (once). */
+export async function openAllStops(page: Page): Promise<void> {
+  const all = page.getByTestId('trip-all');
+  await all.waitFor();
+  if ((await all.getAttribute('open')) === null) await page.getByTestId('trip-all-summary').click();
+}
+
+/** ADR-0100: Me keeps the collection and the level folded in rows; open them (the counts have loaded when they appear). */
+export async function openMeRows(page: Page): Promise<void> {
+  for (const id of ['me-collection', 'me-level']) {
+    const d = page.getByTestId(id).first();
+    await d.waitFor();
+    if ((await d.getAttribute('open')) === null) await d.locator('summary').first().click();
+  }
+}

@@ -2,7 +2,7 @@
 // items without any mastery; an ES jump-ahead challenge passes into probation and starts the 7-day cooldown.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, onboard, pickPlace, runSession, startSession, tab, answerListen } from './helpers';
+import { closeStamp, correctAnswer, dump, onboard, pickPlace, runSession, startSession, tab, answerListen, openMeRows } from './helpers';
 
 const LANG = 'es';
 type Ev = { kind: string; rating?: number; masteryEligible: boolean };
@@ -65,6 +65,7 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await tab(page, 'Me');
+  await openMeRows(page);
   const entry = page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry');
   await entry.waitFor();
   // ADR-0089: the one "Test me out" for the next level sits behind More
@@ -92,6 +93,7 @@ test('M4 ES jump-ahead challenge from Progress: a pass puts the items on probati
   expect(challenges.map((c) => c.passed)).toEqual([true]);
   // the same scope again → calm "later" note, no new set
   await page.getByRole('button', { name: 'Done' }).click();
+  await openMeRows(page);
   await page.getByTestId(`progress-${LANG}`).getByTestId('challenge-entry').locator('summary').click();
   await page.getByTestId(`progress-${LANG}`).getByRole('button', { name: label }).click();
   await expect(page.getByTestId('challenge-later')).toContainText('can be taken again from');
@@ -140,6 +142,7 @@ test('M4 ES Progress: practice trail (days practised, no loss copy), honest-mast
   await runSession(page, LANG); // every second answer is wrong-and-unsure, then "I was right"
   await closeStamp(page);
   await tab(page, 'Me');
+  await openMeRows(page);
   await expect(page.getByTestId('trail')).toContainText('days practised: 1');
   await expect(page.getByTestId('trail')).toContainText('1 of the last 7 days');
   await expect(page.getByTestId(`progress-${LANG}`).getByTestId('honest-rate')).toContainText('not enough yet for a rate (n = 0)');
