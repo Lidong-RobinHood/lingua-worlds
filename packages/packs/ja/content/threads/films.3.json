@@ -1,0 +1,868 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "eiga-hanashi",
+   "level": "B1",
+   "title": [
+    "映画を話し合う",
+    "Talking about a film",
+    "Über einen Film reden",
+    "聊电影"
+   ],
+   "opener": {
+    "examples": [
+     "友だちと映画を見に行きました",
+     "友だちと映画の話をしました",
+     "映画を見たあと、感想を話しました",
+     "いっしょに映画を見ました",
+     "映画の感想を話し合いました",
+     "ともだちとえいがをみました",
+     "友だちに映画をすすめられました"
+    ],
+    "react": [
+     [
+      "映画のあとの感想の話は、楽しいですね。",
+      "Chatting about a film afterwards is fun.",
+      "Das Gespräch nach dem Film macht Spaß.",
+      "看完电影之后聊感想，很有意思。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "映画",
+      "えいが"
+     ],
+     [
+      "友だち",
+      "ともだち",
+      "いっしょ",
+      "感想",
+      "話し",
+      "すすめ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "映画のあと、どこで話しましたか？",
+       "Where did you talk after the film?",
+       "Wo habt ihr nach dem Film geredet?",
+       "看完电影，在哪里聊的？"
+      ]
+     ],
+     "again": [
+      [
+       "映画のあと、どこかに寄りましたか？",
+       "Did you stop somewhere after the film?",
+       "Seid ihr nach dem Film irgendwo eingekehrt?",
+       "看完电影，去了哪里吗？"
+      ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "cafe",
+       "examples": [
+        "カフェです",
+        "喫茶店です",
+        "レストランです",
+        "ごはんを食べました",
+        "お茶を飲みました",
+        "店に入りました",
+        "はい、カフェに寄りました",
+        "カフェ",
+        "喫茶店",
+        "レストラン"
+       ],
+       "react": [
+        [
+         "ごはんを食べながら感想を話すのは、いいですね。",
+         "Talking over a meal is nice.",
+         "Beim Essen über den Film zu reden, ist schön.",
+         "边吃饭边聊感想，很不错。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "歩きながら話しました",
+        "帰り道で話しました",
+        "駅まで歩きました",
+        "外を歩きました",
+        "歩きました",
+        "電車の中です",
+        "あるきながらです",
+        "電車の中",
+        "あるきながら"
+       ],
+       "react": [
+        [
+         "歩きながらだと、考えがまとまりますね。",
+         "Walking helps thoughts gather.",
+         "Beim Gehen ordnen sich die Gedanken.",
+         "边走边聊，想法也会整理起来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "いいえ",
+        "すぐ帰りました",
+        "どこにも寄りませんでした",
+        "寄りませんでした",
+        "そのまま帰りました",
+        "家に帰りました",
+        "かえりました"
+       ],
+       "react": [
+        [
+         "すぐ帰って、ひとりで余韻に浸るのもいいですね。",
+         "Going straight home to savour the afterglow is good too.",
+         "Direkt nach Hause zu gehen und nachzuklingen, ist auch schön.",
+         "直接回家，一个人回味，也不错。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、映画のあとは、静かなお茶屋さんに寄りたいです。",
+       "After a film I like to stop at a quiet tea shop.",
+       "Nach einem Film kehre ich gern in ein ruhiges Teehaus ein.",
+       "看完电影，我想去安静的茶馆坐坐。"
+      ]
+     ],
+     "taken": [
+      [
+       "映画のあとの過ごし方は、人それぞれですね。",
+       "How you spend the time after a film differs.",
+       "Wie man die Zeit nach dem Film verbringt, ist verschieden.",
+       "看完电影后怎么度过，因人而异。"
+      ],
+      [
+       "映画の余韻は、その時間にしか味わえませんね。",
+       "The afterglow can only be savoured then.",
+       "Das Nachklingen genießt man nur in diesem Moment.",
+       "电影的余韵，只能在那段时间里品味。"
+      ],
+      [
+       "その時間が、目に浮かびます。",
+       "I can picture that time.",
+       "Ich sehe diese Zeit vor mir.",
+       "我能想象那段时间。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "感想は、同じでしたか？",
+       "Were your impressions the same?",
+       "Wart ihr euch einig?",
+       "感想一样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "友だちも、同じ感想でしたか？",
+       "Did your friend feel the same?",
+       "Hatte dein Freund denselben Eindruck?",
+       "朋友的感想也一样吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "same",
+       "examples": [
+        "はい、同じでした",
+        "はい",
+        "同じでした",
+        "だいたい同じです",
+        "同じ意見でした",
+        "おなじでした",
+        "意見が合いました",
+        "だいたい同じ"
+       ],
+       "react": [
+        [
+         "同じ感想だと、うれしくなりますね。",
+         "Sharing impressions is pleasant.",
+         "Gleiche Eindrücke zu haben, freut einen.",
+         "感想相同，会让人开心。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "diff",
+       "examples": [
+        "いいえ",
+        "ちがいました",
+        "違う意見でした",
+        "意見が分かれました",
+        "全然違いました",
+        "半分ちがいました",
+        "ちがう感想でした"
+       ],
+       "react": [
+        [
+         "感想が違うと、話がもっとおもしろくなりますね。",
+         "Different views make the talk more interesting.",
+         "Verschiedene Meinungen machen das Gespräch interessanter.",
+         "感想不同，话题反而更有趣。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、友だちの感想を聞いて、新しい発見がありました。",
+       "Hearing a friend's impression, I made new discoveries.",
+       "Aus den Eindrücken eines Freundes habe ich Neues entdeckt.",
+       "听了朋友的感想，我有了新的发现。"
+      ]
+     ],
+     "taken": [
+      [
+       "同じ映画でも、感じ方は違いますね。",
+       "The same film is felt differently.",
+       "Derselbe Film wird unterschiedlich empfunden.",
+       "同一部电影，感受也不同。"
+      ],
+      [
+       "感想を話し合うと、映画が二倍楽しめますね。",
+       "Discussing it doubles the film's enjoyment.",
+       "Beim Besprechen genießt man den Film doppelt.",
+       "互相聊感想，电影的乐趣翻倍。"
+      ],
+      [
+       "話し合える相手がいるのは、いいですね。",
+       "Having someone to discuss with is good.",
+       "Es ist schön, jemanden zum Besprechen zu haben.",
+       "有可以一起聊的人，真好。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばん印象に残った場面は、どこですか？",
+       "Which scene stayed with you most?",
+       "Welche Szene ist dir am stärksten im Gedächtnis geblieben?",
+       "印象最深的场景是哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "忘れられない場面は、ありますか？",
+       "Is there a scene you cannot forget?",
+       "Gibt es eine Szene, die du nicht vergisst?",
+       "有没有忘不了的场景？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "end",
+       "examples": [
+        "最後の場面です",
+        "ラストです",
+        "終わりの場面です",
+        "最後です",
+        "エンディングです",
+        "最後のシーンです",
+        "さいごです",
+        "最後の場面",
+        "ラスト",
+        "終わりの場面",
+        "エンディング",
+        "最後のシーン",
+        "さいご"
+       ],
+       "react": [
+        [
+         "最後の場面は、映画の印象を決めますね。",
+         "The last scene decides the film's impression.",
+         "Die letzte Szene prägt den Eindruck des Films.",
+         "最后的场景，决定了对电影的印象。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "start",
+       "examples": [
+        "最初の場面です",
+        "始まりです",
+        "はじまりです",
+        "最初のシーンです",
+        "冒頭です",
+        "音楽の場面です",
+        "風景の場面です",
+        "最初の場面",
+        "始まり",
+        "はじまり",
+        "最初のシーン",
+        "音楽の場面",
+        "風景の場面"
+       ],
+       "react": [
+        [
+         "最初の場面で心をつかまれる映画も、ありますね。",
+         "Some films grab you in the first scene.",
+         "Manche Filme packen einen schon in der ersten Szene.",
+         "有些电影，第一幕就抓住了人心。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ありません",
+        "特にありません",
+        "いいえ",
+        "覚えていません",
+        "全体です",
+        "ないです",
+        "ぜんぶです",
+        "ぜんぶ"
+       ],
+       "react": [
+        [
+         "全体の雰囲気が残る映画も、いい映画ですね。",
+         "A film whose whole mood stays is good too.",
+         "Auch ein Film, dessen Gesamtstimmung bleibt, ist gut.",
+         "整体氛围留下来的电影，也是好电影。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、主人公が一人で海を見る場面が、忘れられません。",
+       "I cannot forget the scene where the lead watches the sea alone.",
+       "Die Szene, in der die Hauptfigur allein aufs Meer schaut, vergesse ich nicht.",
+       "我忘不了主人公一个人看海的那一幕。"
+      ]
+     ],
+     "taken": [
+      [
+       "印象に残る場面は、見る人によって違いますね。",
+       "Memorable scenes differ by viewer.",
+       "Einprägsame Szenen sind von Zuschauer zu Zuschauer verschieden.",
+       "印象深刻的场景，因人而异。"
+      ],
+      [
+       "その場面を、もう一度見たくなりますね。",
+       "You may want to watch that scene again.",
+       "Man möchte die Szene noch einmal sehen.",
+       "真想再看一遍那个场景。"
+      ],
+      [
+       "場面の話を聞くと、映画の様子が少し見えてきます。",
+       "Hearing about the scene, I begin to see the film.",
+       "Beim Hören der Szene sehe ich den Film allmählich.",
+       "听了场景的描述，电影的样子也浮现了一点。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "kokoro-ni-nokotta",
+   "level": "B1",
+   "title": [
+    "心に残った物語",
+    "A story that stayed with me",
+    "Eine Geschichte, die mir geblieben ist",
+    "留在心里的故事"
+   ],
+   "opener": {
+    "examples": [
+     "心に残っている映画があります",
+     "心に残った本があります",
+     "忘れられない物語があります",
+     "何度も見た映画があります",
+     "何度も読んだ本があります",
+     "好きな物語を紹介したいです",
+     "こころにのこっているはなしがあります",
+     "もう一度見たい映画があります"
+    ],
+    "react": [
+     [
+      "心に残る物語は、その人の一部になりますね。",
+      "A story that stays becomes part of you.",
+      "Eine Geschichte, die bleibt, wird Teil von einem.",
+      "留在心里的故事，会成为这个人的一部分。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "心に残",
+      "こころにのこ",
+      "忘れられない",
+      "何度も",
+      "もう一度",
+      "物語",
+      "映画",
+      "本"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは、どんな物語ですか？",
+       "What kind of story is it?",
+       "Was für eine Geschichte ist es?",
+       "那是什么样的故事？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなお話か、教えてもらえますか？",
+       "Could you tell me about it?",
+       "Kannst du mir davon erzählen?",
+       "能告诉我是什么故事吗？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "journey",
+       "examples": [
+        "旅の話です",
+        "冒険の話です",
+        "長い旅の話です",
+        "一人の人の旅です",
+        "遠くへ行く話です",
+        "たびのはなしです",
+        "道を歩く話です",
+        "旅の話",
+        "冒険の話",
+        "長い旅の話",
+        "一人の人の旅",
+        "遠くへ行く話",
+        "たびのはなし",
+        "道を歩く話"
+       ],
+       "react": [
+        [
+         "旅の物語は、読んだあと自分も歩きたくなりますね。",
+         "Travel stories make you want to walk yourself.",
+         "Reisegeschichten machen Lust, selbst aufzubrechen.",
+         "旅行的故事，读完后自己也想出发。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "家族の話です",
+        "友情の話です",
+        "ふたりの話です",
+        "町の人々の話です",
+        "普通の人の話です",
+        "人と人の話です",
+        "ゆうじょうのはなしです",
+        "家族の話",
+        "友情の話",
+        "ふたりの話",
+        "町の人々の話",
+        "普通の人の話",
+        "人と人の話",
+        "ゆうじょうのはなし"
+       ],
+       "react": [
+        [
+         "人と人の物語は、胸にゆっくり広がりますね。",
+         "Stories between people spread slowly in the chest.",
+         "Geschichten zwischen Menschen breiten sich langsam im Herzen aus.",
+         "人与人的故事，会在心里慢慢扩散。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fantasy",
+       "examples": [
+        "不思議な話です",
+        "ファンタジーです",
+        "動物の話です",
+        "魔法の話です",
+        "夢のような話です",
+        "昔話です",
+        "SFです",
+        "不思議な話",
+        "ファンタジー",
+        "動物の話",
+        "魔法の話",
+        "夢のような話"
+       ],
+       "react": [
+        [
+         "不思議な話は、現実を少し違う目で見せてくれますね。",
+         "Strange tales show reality in a different light.",
+         "Wundersame Geschichten zeigen die Wirklichkeit in anderem Licht.",
+         "奇妙的故事，会让人用不同的眼光看现实。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな茶屋の話が好きです。静かな毎日の話です。",
+       "I like a story about a small tea house, about quiet days.",
+       "Ich mag eine Geschichte über ein kleines Teehaus und stille Tage.",
+       "我喜欢一个小茶馆的故事，讲的是安静的日常。"
+      ]
+     ],
+     "taken": [
+      [
+       "物語のあらすじを聞くだけで、想像が広がります。",
+       "Just hearing the outline spreads imagination.",
+       "Schon beim Hören der Handlung weitet sich die Fantasie.",
+       "光听故事梗概，想象就铺开了。"
+      ],
+      [
+       "どんな物語か、少し分かりました。",
+       "I understand a little what kind of story.",
+       "Ich verstehe jetzt ungefähr, was für eine Geschichte es ist.",
+       "我大概知道是什么故事了。"
+      ],
+      [
+       "話を聞いて、読みたくなりました。",
+       "Hearing it, I want to read it.",
+       "Beim Zuhören habe ich Lust bekommen, es zu lesen.",
+       "听了之后，我也想读一读。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どうして、心に残ったのだと思いますか？",
+       "Why do you think it stayed with you?",
+       "Warum ist sie dir wohl im Gedächtnis geblieben?",
+       "你觉得它为什么留在了心里？"
+      ]
+     ],
+     "again": [
+      [
+       "心に残った理由は、何でしょう？",
+       "What might the reason be?",
+       "Was könnte der Grund sein?",
+       "留在心里的理由是什么呢？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "self",
+       "examples": [
+        "自分に似ているからです",
+        "自分と重なるからです",
+        "気持ちが分かるからです",
+        "自分の経験に近いからです",
+        "共感したからです",
+        "似た経験があるからです",
+        "じぶんににているからです",
+        "自分に似ているから",
+        "自分と重なるから",
+        "気持ちが分かるから",
+        "自分の経験に近いから",
+        "共感したから",
+        "似た経験があるから",
+        "じぶんににているから"
+       ],
+       "react": [
+        [
+         "自分と重なる物語は、心に深く入りますね。",
+         "A story overlapping with you goes deep.",
+         "Eine Geschichte, die sich mit einem selbst deckt, geht tief.",
+         "与自己重叠的故事，会深深地进入内心。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "新しい考え方を知ったからです",
+        "驚いたからです",
+        "初めて見る世界だったからです",
+        "発見があったからです",
+        "考えが変わったからです",
+        "新鮮だったからです",
+        "おどろいたからです",
+        "新しい考え方を知ったから",
+        "驚いたから",
+        "初めて見る世界だったから",
+        "発見があったから",
+        "考えが変わったから",
+        "新鮮だったから",
+        "おどろいたから"
+       ],
+       "react": [
+        [
+         "考え方が変わる物語は、忘れられませんね。",
+         "A story that changes your view is unforgettable.",
+         "Eine Geschichte, die die Sichtweise verändert, vergisst man nicht.",
+         "改变想法的故事，是忘不了的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "beauty",
+       "examples": [
+        "きれいだったからです",
+        "景色が美しかったからです",
+        "音楽がよかったからです",
+        "言葉が美しかったからです",
+        "雰囲気が好きだからです",
+        "絵がきれいだったからです",
+        "うつくしかったからです",
+        "きれいだったから",
+        "景色が美しかったから",
+        "音楽がよかったから",
+        "言葉が美しかったから",
+        "雰囲気が好きだから",
+        "絵がきれいだったから",
+        "うつくしかったから"
+       ],
+       "react": [
+        [
+         "美しさに触れた記憶は、ずっと残りますね。",
+         "The memory of touching beauty stays long.",
+         "Die Erinnerung an Schönheit bleibt lange.",
+         "接触过美的记忆，会长久留存。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、静かな毎日の大切さを、その物語で知ったからだと思います。",
+       "I think I learned the value of quiet days from it.",
+       "Ich glaube, ich habe dort den Wert stiller Tage erkannt.",
+       "我觉得是因为通过那个故事，我明白了安静日子的珍贵。"
+      ]
+     ],
+     "taken": [
+      [
+       "心に残る理由は、人それぞれですね。",
+       "Reasons a story stays differ.",
+       "Die Gründe, warum etwas bleibt, sind verschieden.",
+       "留在心里的理由，因人而异。"
+      ],
+      [
+       "理由が分かると、その物語がもっと身近になりますね。",
+       "Knowing the reason brings the story closer.",
+       "Wer den Grund kennt, dem kommt die Geschichte näher.",
+       "知道了理由，那个故事就更亲近了。"
+      ],
+      [
+       "自分で理由を考えるのは、おもしろいですね。",
+       "Thinking out your own reason is interesting.",
+       "Über den eigenen Grund nachzudenken, ist spannend.",
+       "自己思考理由，很有意思。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "だれかに、すすめたいですか？",
+       "Would you recommend it to someone?",
+       "Würdest du es jemandem empfehlen?",
+       "想推荐给谁吗？"
+      ]
+     ],
+     "again": [
+      [
+       "人にすすめたいと思いますか？",
+       "Do you want to recommend it?",
+       "Möchtest du es weiterempfehlen?",
+       "你想推荐给别人吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、すすめたいです",
+        "はい",
+        "すすめたいです",
+        "友だちにすすめたいです",
+        "みんなに読んでほしいです",
+        "家族にすすめたいです",
+        "みんなに見てほしいです",
+        "すすめたい",
+        "友だちにすすめたい",
+        "みんなに読んでほしい",
+        "家族にすすめたい",
+        "みんなに見てほしい"
+       ],
+       "react": [
+        [
+         "すすめたくなるほど好きな物語なんですね。",
+         "You love it enough to recommend it.",
+         "Du magst sie so sehr, dass du sie empfehlen willst.",
+         "喜欢到想推荐给别人，很棒。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "すすめません",
+        "自分だけのものにしたいです",
+        "人にはすすめません",
+        "ひとりで楽しみたいです",
+        "好みが分かれると思います",
+        "ひみつにしたいです",
+        "自分だけのものにしたい",
+        "ひとりで楽しみたい",
+        "ひみつにしたい"
+       ],
+       "react": [
+        [
+         "自分だけの宝物にしておくのも、いいですね。",
+         "Keeping it as your own treasure is fine too.",
+         "Sie als eigenen Schatz zu behalten, ist auch schön.",
+         "当作自己一个人的宝物，也很好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、近所の人に、貸したいと思います。",
+       "I would like to lend it to a neighbour.",
+       "Ich würde sie gern einem Nachbarn leihen.",
+       "我想借给邻居看。"
+      ]
+     ],
+     "taken": [
+      [
+       "人にすすめるかどうかは、物語との関係によりますね。",
+       "Whether to recommend depends on your bond with the story.",
+       "Ob man etwas empfiehlt, hängt von der Beziehung dazu ab.",
+       "推不推荐，要看和那个故事的关系。"
+      ],
+      [
+       "物語が人から人へ渡っていくのは、すてきですね。",
+       "A story passing from person to person is lovely.",
+       "Dass eine Geschichte von Mensch zu Mensch wandert, ist schön.",
+       "故事在人与人之间传递，很美好。"
+      ],
+      [
+       "お話を聞けて、よかったです。",
+       "I am glad to have heard it.",
+       "Ich bin froh, dass ich es gehört habe.",
+       "能听你讲这些，太好了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

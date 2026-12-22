@@ -1,0 +1,1287 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "eiga-mita",
+   "level": "A1",
+   "title": [
+    "見た映画",
+    "A film I saw",
+    "Ein Film, den ich gesehen habe",
+    "看过的电影"
+   ],
+   "opener": {
+    "examples": [
+     "昨日、映画を見ました",
+     "先週、映画を見ました",
+     "映画を見に行きました",
+     "映画館で映画を見ました",
+     "えいがをみました",
+     "家で映画を見ました",
+     "新しい映画を見ました",
+     "この前、映画を見ました"
+    ],
+    "react": [
+     [
+      "映画の話は、いつでも楽しいですね。",
+      "Talk of films is always fun.",
+      "Gespräche über Filme machen immer Freude.",
+      "聊电影，什么时候都开心。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "映画",
+      "えいが",
+      "シネマ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな映画でしたか？",
+       "What kind of film was it?",
+       "Was für ein Film war es?",
+       "是什么样的电影？"
+      ]
+     ],
+     "again": [
+      [
+       "映画は、どんな話でしたか？",
+       "What was the film about?",
+       "Worum ging es in dem Film?",
+       "电影讲了什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "fun",
+       "examples": [
+        "おもしろい映画でした",
+        "コメディーです",
+        "笑える映画です",
+        "楽しい映画です",
+        "アニメです",
+        "明るい映画です",
+        "こめでぃーです",
+        "コメディー",
+        "笑える映画",
+        "楽しい映画",
+        "アニメ",
+        "明るい映画",
+        "こめでぃー"
+       ],
+       "react": [
+        [
+         "笑える映画は、見たあと元気になりますね。",
+         "A funny film cheers you up afterwards.",
+         "Ein lustiger Film macht danach munter.",
+         "搞笑的电影，看完让人有精神。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "action",
+       "examples": [
+        "アクションです",
+        "冒険の映画です",
+        "スリルがありました",
+        "どきどきしました",
+        "戦いの映画です",
+        "SFです",
+        "あくしょんです",
+        "アクション",
+        "冒険の映画",
+        "戦いの映画",
+        "あくしょん"
+       ],
+       "react": [
+        [
+         "どきどきする映画は、時間を忘れますね。",
+         "A thrilling film makes you forget the time.",
+         "Ein spannender Film lässt die Zeit vergessen.",
+         "紧张刺激的电影，会让人忘了时间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drama",
+       "examples": [
+        "人の話です",
+        "ドラマです",
+        "家族の話です",
+        "実話です",
+        "静かな映画です",
+        "古い映画です",
+        "旅の映画です",
+        "人の話",
+        "ドラマ",
+        "家族の話",
+        "静かな映画",
+        "古い映画",
+        "旅の映画"
+       ],
+       "react": [
+        [
+         "人の話の映画は、あとでじわっと残りますね。",
+         "Films about people linger quietly afterwards.",
+         "Filme über Menschen wirken leise nach.",
+         "讲人的电影，看完后会慢慢地留在心里。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、古い白黒の映画を見ました。",
+       "I watched an old black-and-white film.",
+       "Ich habe einen alten Schwarz-Weiß-Film gesehen.",
+       "我看了一部老的黑白电影。"
+      ]
+     ],
+     "taken": [
+      [
+       "映画の種類は、いろいろありますね。",
+       "There are so many kinds of films.",
+       "Es gibt so viele Arten von Filmen.",
+       "电影有各种各样的类型。"
+      ],
+      [
+       "聞くと、見てみたくなります。",
+       "Hearing that, I want to see it.",
+       "Beim Zuhören möchte ich ihn sehen.",
+       "听着听着，就想看看了。"
+      ],
+      [
+       "どんな映画か、少し分かりました。",
+       "I get a little idea of the film.",
+       "Ich habe eine kleine Vorstellung vom Film.",
+       "我大概知道是什么电影了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれと見ましたか？",
+       "Who did you watch it with?",
+       "Mit wem hast du ihn gesehen?",
+       "和谁一起看的？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで見ましたか？",
+       "Did you watch alone?",
+       "Hast du allein geschaut?",
+       "是一个人看的吗？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で見ました",
+        "ひとりで見ました",
+        "自分だけです",
+        "はい、ひとりです",
+        "はい",
+        "ひとりでした",
+        "ひとり",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "ひとりで見ると、映画に入りこめますね。",
+         "Alone, you can sink into the film.",
+         "Allein kann man ganz in den Film eintauchen.",
+         "一个人看，能完全沉浸在电影里。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "with",
+       "examples": [
+        "友だちです",
+        "友だちと見ました",
+        "家族です",
+        "家族と見ました",
+        "みんなで見ました",
+        "いいえ",
+        "いっしょに見ました",
+        "友だち"
+       ],
+       "react": [
+        [
+         "いっしょに見ると、あとで話せていいですね。",
+         "Watching together, you can talk afterwards.",
+         "Gemeinsam geschaut, kann man danach darüber reden.",
+         "一起看，之后可以聊，很不错。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、家でひとりで見ました。",
+       "I watched it alone at home.",
+       "Ich habe ihn allein zu Hause gesehen.",
+       "我在家里一个人看的。"
+      ]
+     ],
+     "taken": [
+      [
+       "だれと見るかで、映画の感じ方も変わりますね。",
+       "Who you watch with changes how you feel the film.",
+       "Mit wem man schaut, verändert das Filmerlebnis.",
+       "和谁看，对电影的感受也不同。"
+      ],
+      [
+       "見る人数も、映画の一部ですね。",
+       "Who is there is part of the film experience.",
+       "Wer dabei ist, gehört zum Filmerlebnis.",
+       "一起看的人，也是电影体验的一部分。"
+      ],
+      [
+       "その様子が、目に浮かびます。",
+       "I can picture it.",
+       "Ich kann es mir vorstellen.",
+       "我能想象那个情景。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "おもしろかったですか？",
+       "Was it good?",
+       "War er gut?",
+       "好看吗？"
+      ]
+     ],
+     "again": [
+      [
+       "映画は、よかったですか？",
+       "Was the film good?",
+       "Hat dir der Film gefallen?",
+       "电影好看吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "はい、おもしろかったです",
+        "はい",
+        "とてもよかったです",
+        "おもしろかったです",
+        "最高でした",
+        "感動しました",
+        "よかったです",
+        "とてもよかった",
+        "おもしろかった",
+        "よかった"
+       ],
+       "react": [
+        [
+         "いい映画に出会えたんですね。",
+         "You met a good film.",
+         "Du bist einem guten Film begegnet.",
+         "遇到了一部好电影呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "soso",
+       "examples": [
+        "まあまあでした",
+        "ふつうでした",
+        "普通です",
+        "いまひとつでした",
+        "少し長かったです",
+        "まあまあです",
+        "どちらでもありません",
+        "少し長かった",
+        "まあまあ"
+       ],
+       "react": [
+        [
+         "まあまあだった映画も、あとで思い出すことがありますよね。",
+         "Even so-so films are sometimes recalled later.",
+         "Auch mittelmäßige Filme fallen einem später manchmal wieder ein.",
+         "一般般的电影，以后也可能会想起来。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "いいえ",
+        "つまらなかったです",
+        "よくなかったです",
+        "おもしろくなかったです",
+        "わかりませんでした",
+        "眠くなりました",
+        "ねむかったです",
+        "つまらなかった",
+        "よくなかった",
+        "おもしろくなかった",
+        "ねむかった"
+       ],
+       "react": [
+        [
+         "合わない映画も、ありますよね。",
+         "Some films just do not suit you.",
+         "Manche Filme passen einfach nicht.",
+         "有些电影就是不合口味。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、とても静かで、よかったです。",
+       "It was very quiet, and I liked it.",
+       "Er war sehr still, und er hat mir gefallen.",
+       "电影很安静，我很喜欢。"
+      ]
+     ],
+     "taken": [
+      [
+       "映画の感想は、人によって違いますね。",
+       "Impressions of films differ.",
+       "Eindrücke von Filmen sind verschieden.",
+       "对电影的感想，因人而异。"
+      ],
+      [
+       "感想を聞けて、うれしいです。",
+       "I am glad to hear your impression.",
+       "Ich freue mich, deinen Eindruck zu hören.",
+       "能听到你的感想，我很高兴。"
+      ],
+      [
+       "同じ映画でも、見る人で違う映画になりますね。",
+       "The same film becomes a different film for each viewer.",
+       "Derselbe Film wird für jeden Zuschauer ein anderer.",
+       "同一部电影，不同的人看，就成了不同的电影。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "hon-yomu",
+   "level": "A1",
+   "title": [
+    "読んでいる本",
+    "A book I am reading",
+    "Ein Buch, das ich lese",
+    "正在读的书"
+   ],
+   "opener": {
+    "examples": [
+     "今、本を読んでいます",
+     "小説を読んでいます",
+     "本を読むのが好きです",
+     "毎日少し本を読みます",
+     "新しい本を買いました",
+     "本を読み始めました",
+     "ほんをよんでいます",
+     "この本はおもしろいです",
+     "読書が好きです"
+    ],
+    "react": [
+     [
+      "本を読む時間は、静かでいいですね。",
+      "Reading time is quiet and nice.",
+      "Die Lesezeit ist still und schön.",
+      "读书的时间，安静又美好。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "本",
+      "小説",
+      "ほん",
+      "しょうせつ",
+      "読書",
+      "読んで",
+      "読み",
+      "よんで"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな本ですか？",
+       "What kind of book is it?",
+       "Was für ein Buch ist es?",
+       "是什么样的书？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな種類の本ですか？",
+       "What kind of book?",
+       "Welche Art von Buch?",
+       "是哪一类的书？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "novel",
+       "examples": [
+        "小説です",
+        "物語です",
+        "小説",
+        "ミステリーです",
+        "歴史の小説です",
+        "旅の小説です",
+        "しょうせつです",
+        "ミステリー",
+        "歴史の小説",
+        "旅の小説",
+        "しょうせつ"
+       ],
+       "react": [
+        [
+         "小説は、別の世界に連れていってくれますね。",
+         "A novel takes you to another world.",
+         "Ein Roman nimmt einen in eine andere Welt mit.",
+         "小说，会把人带到另一个世界。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "manga",
+       "examples": [
+        "マンガです",
+        "まんがです",
+        "絵のある本です",
+        "絵本です",
+        "アニメの本です",
+        "画集です",
+        "写真の本です",
+        "マンガ",
+        "まんが",
+        "絵のある本",
+        "アニメの本",
+        "写真の本"
+       ],
+       "react": [
+        [
+         "絵のある本は、見るだけでも楽しいですね。",
+         "A book with pictures is fun even to look at.",
+         "Ein Buch mit Bildern macht schon beim Anschauen Freude.",
+         "有图的书，光看看也很开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "info",
+       "examples": [
+        "勉強の本です",
+        "仕事の本です",
+        "歴史の本です",
+        "料理の本です",
+        "実用書です",
+        "説明の本です",
+        "べんきょうのほんです",
+        "勉強の本",
+        "仕事の本",
+        "歴史の本",
+        "料理の本",
+        "実用書",
+        "説明の本",
+        "べんきょうのほん"
+       ],
+       "react": [
+        [
+         "知りたいことを調べる本も、読みごたえがありますね。",
+         "Books for finding things out are satisfying too.",
+         "Auch Sachbücher sind lohnend zu lesen.",
+         "查资料的书，读起来也很有分量。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、旅の小説を読んでいます。",
+       "I am reading a travel novel.",
+       "Ich lese gerade einen Reiseroman.",
+       "我在读一本旅行小说。"
+      ]
+     ],
+     "taken": [
+      [
+       "本の種類には、その人の好みが出ますね。",
+       "The kind of book shows your taste.",
+       "Die Art des Buches zeigt den Geschmack.",
+       "书的种类，体现读者的喜好。"
+      ],
+      [
+       "聞いていると、本屋に行きたくなります。",
+       "Listening, I want to go to a bookshop.",
+       "Beim Zuhören möchte ich in die Buchhandlung.",
+       "听着听着，就想去书店了。"
+      ],
+      [
+       "どんな本か、少し想像できます。",
+       "I can imagine a little what kind of book.",
+       "Ich kann mir das Buch ein wenig vorstellen.",
+       "我能想象出是什么样的书。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで読みますか？",
+       "Where do you read?",
+       "Wo liest du?",
+       "在哪里读？"
+      ]
+     ],
+     "again": [
+      [
+       "本は、どこで読むのが好きですか？",
+       "Where do you like to read?",
+       "Wo liest du am liebsten?",
+       "最喜欢在哪里读书？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "部屋です",
+        "ベッドです",
+        "ソファです",
+        "寝る前です",
+        "うちです",
+        "いえです",
+        "ベッド",
+        "ソファ",
+        "寝る前"
+       ],
+       "react": [
+        [
+         "家で読むと、好きな姿勢で読めますね。",
+         "At home you can read in any position you like.",
+         "Zu Hause kann man in jeder Lieblingshaltung lesen.",
+         "在家读，可以用喜欢的姿势。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "move",
+       "examples": [
+        "電車の中です",
+        "バスの中です",
+        "通勤のときです",
+        "移動中です",
+        "駅です",
+        "でんしゃです",
+        "電車です",
+        "電車の中",
+        "バスの中",
+        "通勤のとき",
+        "移動中",
+        "でんしゃ"
+       ],
+       "react": [
+        [
+         "電車の中で読むと、時間があっという間ですね。",
+         "Reading on a train, time flies.",
+         "Im Zug vergeht die Zeit beim Lesen wie im Flug.",
+         "在电车里读书，时间一下子就过去了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "カフェです",
+        "公園です",
+        "図書館です",
+        "喫茶店です",
+        "外です",
+        "庭です",
+        "かふぇです",
+        "カフェ",
+        "図書館",
+        "喫茶店",
+        "かふぇ"
+       ],
+       "react": [
+        [
+         "外で読む本は、いつもと違う気分になりますね。",
+         "A book read outside gives a different mood.",
+         "Ein draußen gelesenes Buch weckt eine andere Stimmung.",
+         "在外面读的书，心情和平时不同。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、寝る前に、小さな明かりで読みます。",
+       "I read before bed by a small light.",
+       "Ich lese vor dem Schlafen bei einem kleinen Licht.",
+       "我睡前借着一盏小灯读。"
+      ]
+     ],
+     "taken": [
+      [
+       "読む場所は、人それぞれですね。",
+       "Where people read differs.",
+       "Wo man liest, ist verschieden.",
+       "读书的地方，因人而异。"
+      ],
+      [
+       "いい場所があると、読書がもっと楽しくなりますね。",
+       "A good spot makes reading more fun.",
+       "Ein guter Platz macht das Lesen noch schöner.",
+       "有个好地方，读书就更愉快。"
+      ],
+      [
+       "その場所が、目に浮かびます。",
+       "I can picture the place.",
+       "Ich sehe den Ort vor mir.",
+       "我能想象那个地方。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "毎日、読みますか？",
+       "Do you read every day?",
+       "Liest du jeden Tag?",
+       "每天都读吗？"
+      ]
+     ],
+     "again": [
+      [
+       "読む時間は、毎日ありますか？",
+       "Do you have reading time every day?",
+       "Hast du jeden Tag Lesezeit?",
+       "每天都有读书的时间吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "はい、毎日です",
+        "はい",
+        "毎日読みます",
+        "ほとんど毎日です",
+        "毎日少しです",
+        "毎晩読みます",
+        "まいにちです",
+        "ほとんど毎日",
+        "毎日少し",
+        "まいにち"
+       ],
+       "react": [
+        [
+         "毎日読むと、本が生活の一部になりますね。",
+         "Reading daily makes the book part of life.",
+         "Wer täglich liest, macht das Buch zum Teil des Lebens.",
+         "每天读，书就成了生活的一部分。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "いいえ",
+        "ときどきです",
+        "週末だけです",
+        "たまにです",
+        "あまり読みません",
+        "時間があるときです",
+        "しゅうまつだけです",
+        "ときどき",
+        "週末だけ",
+        "たまに",
+        "時間があるとき",
+        "しゅうまつだけ"
+       ],
+       "react": [
+        [
+         "時間があるときに読む本も、いいものですね。",
+         "A book read when time allows is good too.",
+         "Auch ein Buch, das man bei Gelegenheit liest, ist schön.",
+         "有空时才读的书，也不错。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、毎日少しずつ読みます。",
+       "I read a little every day.",
+       "Ich lese jeden Tag ein bisschen.",
+       "我每天读一点点。"
+      ]
+     ],
+     "taken": [
+      [
+       "読む量は、人によって違いますね。",
+       "The amount people read differs.",
+       "Wie viel man liest, ist verschieden.",
+       "读书的量，因人而异。"
+      ],
+      [
+       "本との付き合い方は、人それぞれですね。",
+       "Everyone relates to books in their own way.",
+       "Jeder hat seine Art, mit Büchern umzugehen.",
+       "与书相处的方式，各人不同。"
+      ],
+      [
+       "少しずつでも、続けるのが大事ですね。",
+       "Even a little at a time, continuing matters.",
+       "Auch Stück für Stück, Hauptsache man bleibt dabei.",
+       "哪怕一点一点，坚持最重要。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dorama",
+   "level": "A1",
+   "title": [
+    "ドラマ",
+    "A series",
+    "Eine Serie",
+    "电视剧"
+   ],
+   "opener": {
+    "examples": [
+     "ドラマを見ています",
+     "ドラマが好きです",
+     "毎週ドラマを見ます",
+     "新しいシリーズを見ています",
+     "動画サイトでドラマを見ます",
+     "どらまをみています",
+     "アニメを見ています",
+     "連続ドラマを見ています",
+     "ドラマにはまっています"
+    ],
+    "react": [
+     [
+      "ドラマは、続きが気になりますね。",
+      "With a series, you wonder what comes next.",
+      "Bei einer Serie ist man gespannt, wie es weitergeht.",
+      "电视剧，总让人想知道后续。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ドラマ",
+      "シリーズ",
+      "アニメ",
+      "連続",
+      "どらま",
+      "連ドラ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな話ですか？",
+       "What is the story about?",
+       "Worum geht es?",
+       "是什么样的故事？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなドラマですか？",
+       "What kind of series is it?",
+       "Was für eine Serie ist es?",
+       "是什么样的剧？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "家族の話です",
+        "町の話です",
+        "日常の話です",
+        "ホームドラマです",
+        "友だちの話です",
+        "仕事の話です",
+        "かぞくのはなしです",
+        "家族の話",
+        "町の話",
+        "日常の話",
+        "ホームドラマ",
+        "友だちの話",
+        "仕事の話",
+        "かぞくのはなし"
+       ],
+       "react": [
+        [
+         "普通の暮らしの話は、親しみがわきますね。",
+         "Stories of ordinary life feel familiar.",
+         "Geschichten vom normalen Leben wirken vertraut.",
+         "讲普通生活的故事，让人有亲切感。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mystery",
+       "examples": [
+        "ミステリーです",
+        "事件の話です",
+        "推理です",
+        "サスペンスです",
+        "謎があります",
+        "どきどきする話です",
+        "みすてりーです",
+        "ミステリー",
+        "事件の話",
+        "サスペンス",
+        "どきどきする話",
+        "みすてりー"
+       ],
+       "react": [
+        [
+         "謎のある話は、続きが気になりますね。",
+         "A story with a puzzle makes you want to continue.",
+         "Bei einem Rätsel will man unbedingt weiterschauen.",
+         "有谜团的故事，让人想一直看下去。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "コメディーです",
+        "笑える話です",
+        "おもしろい話です",
+        "歴史の話です",
+        "学校の話です",
+        "アニメです",
+        "わらえます",
+        "コメディー",
+        "笑える話",
+        "おもしろい話",
+        "歴史の話",
+        "学校の話",
+        "アニメ"
+       ],
+       "react": [
+        [
+         "笑えるドラマは、一日の終わりにぴったりですね。",
+         "A funny series is perfect for the end of the day.",
+         "Eine lustige Serie passt zum Ende des Tages.",
+         "搞笑的剧，最适合一天结束的时候。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、小さな町の話が好きです。",
+       "I like stories about small towns.",
+       "Ich mag Geschichten über kleine Städte.",
+       "我喜欢小城故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "ドラマの話は、聞いていると見たくなりますね。",
+       "Hearing about a series makes you want to watch.",
+       "Beim Hören bekommt man Lust, die Serie zu schauen.",
+       "听着听着，就想看那部剧了。"
+      ],
+      [
+       "いろいろなドラマがあって、楽しいですね。",
+       "There are so many series, which is fun.",
+       "Es gibt so viele Serien, das ist schön.",
+       "电视剧有各种各样，很有趣。"
+      ],
+      [
+       "どんな話か、想像できます。",
+       "I can imagine the story.",
+       "Ich kann mir die Geschichte vorstellen.",
+       "我能想象是什么故事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "毎週、見ますか？",
+       "Do you watch every week?",
+       "Schaust du jede Woche?",
+       "每周都看吗？"
+      ]
+     ],
+     "again": [
+      [
+       "見る日は、決まっていますか？",
+       "Do you have a set day to watch?",
+       "Hast du einen festen Tag zum Schauen?",
+       "有固定的观看日吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "weekly",
+       "examples": [
+        "はい、毎週です",
+        "はい",
+        "毎週見ます",
+        "決まっています",
+        "毎晩見ます",
+        "毎日少しです",
+        "まいしゅうです",
+        "毎日少し",
+        "まいしゅう"
+       ],
+       "react": [
+        [
+         "毎週の楽しみがあると、一週間が楽しくなりますね。",
+         "A weekly pleasure brightens the week.",
+         "Eine wöchentliche Freude macht die Woche schöner.",
+         "有每周的期待，一周都变得愉快。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "binge",
+       "examples": [
+        "まとめて見ます",
+        "いっぺんに見ます",
+        "週末にまとめて見ます",
+        "時間があるときです",
+        "いいえ",
+        "一気に見ます",
+        "一日で見ます",
+        "時間があるとき"
+       ],
+       "react": [
+        [
+         "まとめて見ると、物語にどっぷりつかれますね。",
+         "Watching in one go, you sink right into the story.",
+         "Wer am Stück schaut, taucht ganz in die Geschichte ein.",
+         "一口气看，就能完全沉浸在故事里。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、雨の日に、まとめて見ます。",
+       "I watch in one go on rainy days.",
+       "An Regentagen schaue ich mehrere Folgen am Stück.",
+       "我在下雨天一口气看完。"
+      ]
+     ],
+     "taken": [
+      [
+       "見る頻度は、生活によって違いますね。",
+       "How often you watch depends on life.",
+       "Wie oft man schaut, hängt vom Alltag ab.",
+       "观看的频率，随生活而异。"
+      ],
+      [
+       "自分の見方があるのは、いいですね。",
+       "Having your own way of watching is nice.",
+       "Eine eigene Art zu schauen zu haben, ist schön.",
+       "有自己的观看方式，很好。"
+      ],
+      [
+       "見る時間を作るのは、ちょっとした贅沢ですね。",
+       "Making time to watch is a small luxury.",
+       "Sich Zeit zum Schauen zu nehmen, ist ein kleiner Luxus.",
+       "留出看剧的时间，是一点小奢侈。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どこで見ますか？",
+       "Where do you watch?",
+       "Wo schaust du?",
+       "在哪里看？"
+      ]
+     ],
+     "again": [
+      [
+       "何で見ますか？",
+       "On what do you watch?",
+       "Worauf schaust du?",
+       "用什么看？"
+      ]
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "tv",
+       "examples": [
+        "テレビです",
+        "居間です",
+        "リビングです",
+        "家のテレビです",
+        "大きな画面です",
+        "てれびです",
+        "部屋のテレビです",
+        "テレビ",
+        "リビング",
+        "家のテレビ",
+        "大きな画面",
+        "てれび",
+        "部屋のテレビ"
+       ],
+       "react": [
+        [
+         "大きな画面で見ると、迫力がありますね。",
+         "On a big screen, it has presence.",
+         "Auf großem Bildschirm wirkt es kraftvoll.",
+         "在大屏幕上看，很有气势。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "スマホです",
+        "携帯です",
+        "タブレットです",
+        "電車の中です",
+        "寝る前です",
+        "パソコンです",
+        "すまほです",
+        "スマホ",
+        "タブレット",
+        "電車の中",
+        "寝る前",
+        "パソコン",
+        "すまほ"
+       ],
+       "react": [
+        [
+         "スマホなら、どこでも見られますね。",
+         "On a phone, you can watch anywhere.",
+         "Mit dem Handy kann man überall schauen.",
+         "用手机的话，哪里都能看。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "カフェです",
+        "外です",
+        "友だちの家です",
+        "学校です",
+        "会社です",
+        "ベッドです",
+        "ベッドの中です",
+        "カフェ",
+        "友だちの家",
+        "ベッド",
+        "ベッドの中"
+       ],
+       "react": [
+        [
+         "いつもと違う場所で見るのも、楽しそうですね。",
+         "Watching somewhere different sounds fun.",
+         "An einem anderen Ort zu schauen, klingt unterhaltsam.",
+         "在不一样的地方看，也很有意思。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、居間の小さなテレビで見ます。",
+       "I watch on the small TV in the living room.",
+       "Ich schaue auf dem kleinen Fernseher im Wohnzimmer.",
+       "我在客厅的小电视上看。"
+      ]
+     ],
+     "taken": [
+      [
+       "見る場所は、人それぞれですね。",
+       "Where people watch differs.",
+       "Wo man schaut, ist verschieden.",
+       "看的地方，因人而异。"
+      ],
+      [
+       "見る場所で、気分も変わりますよね。",
+       "The place changes the mood.",
+       "Der Ort verändert die Stimmung.",
+       "看的地方不同，心情也不同。"
+      ],
+      [
+       "その様子が、目に浮かびます。",
+       "I can picture it.",
+       "Ich kann mir das vorstellen.",
+       "我能想象那个样子。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

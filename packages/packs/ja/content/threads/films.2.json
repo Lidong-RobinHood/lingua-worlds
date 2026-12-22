@@ -1,0 +1,1350 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "eigakan",
+   "level": "A2",
+   "title": [
+    "映画館",
+    "The cinema",
+    "Das Kino",
+    "电影院"
+   ],
+   "opener": {
+    "examples": [
+     "映画館に行きます",
+     "映画館が好きです",
+     "映画館で見るのが好きです",
+     "映画館に行きました",
+     "映画館は暗くて好きです",
+     "えいがかんにいく",
+     "映画館のポップコーンが好きです",
+     "映画館によく行きます"
+    ],
+    "react": [
+     [
+      "映画館の暗さは、映画のためのものですね。",
+      "The dark of a cinema is made for the film.",
+      "Die Dunkelheit im Kino gehört zum Film.",
+      "电影院的黑暗，是为电影准备的。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "映画館",
+      "えいがかん",
+      "シネマ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どの席に座りますか？",
+       "Which seat do you take?",
+       "Welchen Platz nimmst du?",
+       "坐哪个位置？"
+      ]
+     ],
+     "again": [
+      [
+       "席は、どこがいいですか？",
+       "Where do you like to sit?",
+       "Wo sitzt du am liebsten?",
+       "喜欢坐哪里？"
+      ]
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "front",
+       "examples": [
+        "前のほうです",
+        "前です",
+        "いちばん前です",
+        "スクリーンの近くです",
+        "前の席です",
+        "まえです",
+        "前のほうが好きです",
+        "前のほう",
+        "いちばん前",
+        "スクリーンの近く",
+        "前の席",
+        "前のほうが好き"
+       ],
+       "react": [
+        [
+         "前の席は、映画に包まれる感じですね。",
+         "A front seat feels like being wrapped in the film.",
+         "Ein vorderer Platz fühlt sich an, als sei man vom Film umgeben.",
+         "前排座位，有被电影包围的感觉。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "真ん中です",
+        "まんなかです",
+        "中くらいです",
+        "ちょうど真ん中です",
+        "真ん中あたりです",
+        "中ほどです",
+        "後ろより少し前です",
+        "真ん中",
+        "まんなか",
+        "中くらい",
+        "ちょうど真ん中",
+        "真ん中あたり",
+        "中ほど",
+        "後ろより少し前"
+       ],
+       "react": [
+        [
+         "真ん中は、画面も音もちょうどいいですね。",
+         "The middle is just right for picture and sound.",
+         "In der Mitte stimmen Bild und Ton genau.",
+         "正中间，画面和声音都刚刚好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "back",
+       "examples": [
+        "後ろです",
+        "うしろです",
+        "後ろのほうです",
+        "いちばん後ろです",
+        "通路の近くです",
+        "端です",
+        "出口の近くです",
+        "うしろ",
+        "後ろのほう",
+        "いちばん後ろ",
+        "通路の近く",
+        "出口の近く"
+       ],
+       "react": [
+        [
+         "後ろの席は、全体がよく見えますね。",
+         "A rear seat shows the whole.",
+         "Auf einem hinteren Platz überblickt man alles.",
+         "后排座位，整体看得清楚。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、真ん中より少し後ろに座ります。",
+       "I sit a little behind the middle.",
+       "Ich sitze etwas hinter der Mitte.",
+       "我坐在比正中稍微靠后的位置。"
+      ]
+     ],
+     "taken": [
+      [
+       "席の好みは、人によって違いますね。",
+       "Seat preferences differ.",
+       "Die Platzvorlieben sind verschieden.",
+       "对座位的喜好，因人而异。"
+      ],
+      [
+       "いつも座る席があると、安心しますよね。",
+       "Having your usual seat is reassuring.",
+       "Einen Stammplatz zu haben, beruhigt.",
+       "有固定坐的位置，会很安心。"
+      ],
+      [
+       "席の話を聞くと、映画館に行きたくなります。",
+       "Talking about seats makes me want to go to the cinema.",
+       "Beim Gespräch über Plätze bekomme ich Lust aufs Kino.",
+       "聊起座位，就想去电影院了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "映画館で、何か食べますか？",
+       "Do you eat something at the cinema?",
+       "Isst du etwas im Kino?",
+       "在电影院会吃东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "映画の間に、食べたり飲んだりしますか？",
+       "Do you eat or drink during the film?",
+       "Isst oder trinkst du während des Films?",
+       "看电影时会吃点喝点吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "pop",
+       "examples": [
+        "ポップコーンです",
+        "ポップコーンを食べます",
+        "お菓子です",
+        "ぽっぷこーんです",
+        "チョコレートです",
+        "スナックです",
+        "食べます",
+        "ポップコーン",
+        "お菓子",
+        "ぽっぷこーん",
+        "チョコレート",
+        "スナック"
+       ],
+       "react": [
+        [
+         "映画とポップコーンは、定番の組み合わせですね。",
+         "Film and popcorn is a classic pair.",
+         "Film und Popcorn sind ein Klassiker.",
+         "电影配爆米花，是经典组合。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "飲み物だけです",
+        "ジュースです",
+        "お茶です",
+        "コーヒーです",
+        "水です",
+        "飲み物です",
+        "のみものです",
+        "飲み物だけ",
+        "ジュース",
+        "コーヒー",
+        "飲み物",
+        "のみもの"
+       ],
+       "react": [
+        [
+         "飲み物があれば、長い映画も安心ですね。",
+         "With a drink, a long film is fine too.",
+         "Mit einem Getränk ist auch ein langer Film angenehm.",
+         "有饮料，长电影也不怕。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "何も食べません",
+        "食べません",
+        "いいえ",
+        "何もいりません",
+        "音が気になります",
+        "食べないです",
+        "なにもたべません",
+        "食べない"
+       ],
+       "react": [
+        [
+         "食べないで集中するのも、いいですね。",
+         "Concentrating without eating is good too.",
+         "Ohne Essen konzentriert zu schauen, ist auch gut.",
+         "不吃东西，专心看，也不错。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、何も食べません。音が気になるからです。",
+       "I do not eat anything. The noise bothers me.",
+       "Ich esse nichts. Die Geräusche stören mich.",
+       "我什么都不吃，因为会在意声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "映画館での過ごし方は、人それぞれですね。",
+       "Ways of spending time at the cinema differ.",
+       "Wie man im Kino die Zeit verbringt, ist verschieden.",
+       "在电影院怎么度过，因人而异。"
+      ],
+      [
+       "食べるかどうかは、映画によっても変わりますね。",
+       "Whether to eat depends on the film too.",
+       "Ob man isst, hängt auch vom Film ab.",
+       "吃不吃东西，也要看是什么电影。"
+      ],
+      [
+       "自分のルールがあるのは、いいですね。",
+       "Having your own rule is nice.",
+       "Eine eigene Regel zu haben, ist schön.",
+       "有自己的规矩，不错。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "家で見るのと、どちらが好きですか？",
+       "Cinema or home, which do you prefer?",
+       "Kino oder zu Hause, was gefällt dir besser?",
+       "和在家看相比，更喜欢哪个？"
+      ]
+     ],
+     "again": [
+      [
+       "映画館と家、どちらがいいですか？",
+       "Cinema or home, which is better?",
+       "Kino oder zu Hause, was ist besser?",
+       "电影院和家里，哪个好？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "cinema",
+       "examples": [
+        "映画館です",
+        "映画館のほうです",
+        "映画館が好きです",
+        "映画館がいいです",
+        "大きい画面です",
+        "えいがかんです",
+        "音がいいからです",
+        "映画館",
+        "映画館のほう",
+        "映画館が好き",
+        "映画館がいい",
+        "大きい画面",
+        "えいがかん",
+        "音がいいから"
+       ],
+       "react": [
+        [
+         "大きなスクリーンと音は、映画館ならではですね。",
+         "The big screen and sound are what cinemas offer.",
+         "Große Leinwand und Ton, das bietet nur das Kino.",
+         "大银幕和音响，是电影院独有的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "家のほうです",
+        "家が好きです",
+        "家がいいです",
+        "ゆっくり見られるからです",
+        "うちです",
+        "いえです",
+        "家のほう",
+        "家が好き",
+        "家がいい",
+        "ゆっくり見られるから"
+       ],
+       "react": [
+        [
+         "家なら、止めたり戻したりできて気楽ですね。",
+         "At home you can pause and rewind, which is easy.",
+         "Zu Hause kann man pausieren und zurückspulen, das ist bequem.",
+         "在家的话，可以暂停、回放，很自在。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "どちらも好きです",
+        "両方です",
+        "どっちもです",
+        "どちらもです",
+        "見る映画によります",
+        "映画によります",
+        "どちらでもいいです",
+        "どちらも好き",
+        "どっちも",
+        "どちらも",
+        "どちらでもいい"
+       ],
+       "react": [
+        [
+         "映画によって使い分けるのも、いいですね。",
+         "Choosing by film is a good way.",
+         "Je nach Film zu wählen, ist auch schön.",
+         "根据电影来区分，也很好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、映画館のほうが好きです。暗いと集中できます。",
+       "I prefer the cinema. In the dark I can concentrate.",
+       "Ich mag das Kino lieber. Im Dunkeln kann ich mich konzentrieren.",
+       "我更喜欢电影院，黑暗里能专心。"
+      ]
+     ],
+     "taken": [
+      [
+       "どちらにも、いいところがありますね。",
+       "Each has its good points.",
+       "Beides hat seine Vorzüge.",
+       "两种都有各自的好处。"
+      ],
+      [
+       "映画の見方は、人それぞれですね。",
+       "Ways of watching films differ.",
+       "Wie man Filme schaut, ist verschieden.",
+       "看电影的方式，因人而异。"
+      ],
+      [
+       "話を聞いて、映画を見たくなりました。",
+       "Listening, I want to watch a film.",
+       "Beim Zuhören habe ich Lust auf einen Film bekommen.",
+       "听你一说，我也想看电影了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suki-na-jinbutsu",
+   "level": "A2",
+   "title": [
+    "好きな登場人物",
+    "A favourite character",
+    "Eine Lieblingsfigur",
+    "喜欢的人物"
+   ],
+   "opener": {
+    "examples": [
+     "好きな登場人物がいます",
+     "好きなキャラクターがいます",
+     "好きな主人公がいます",
+     "この登場人物が好きです",
+     "主人公が好きです",
+     "すきなきゃらがいます",
+     "物語の中に好きな人がいます",
+     "好きなキャラがいます"
+    ],
+    "react": [
+     [
+      "好きな登場人物は、物語の友だちですね。",
+      "A favourite character is a friend inside the story.",
+      "Eine Lieblingsfigur ist wie ein Freund in der Geschichte.",
+      "喜欢的人物，就像故事里的朋友。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "登場人物",
+      "キャラクター",
+      "主人公",
+      "キャラ",
+      "人物",
+      "きゃら",
+      "物語の中"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "その人は、どういう人ですか？",
+       "What sort of person is that?",
+       "Was für ein Mensch ist das?",
+       "那是怎样的人？"
+      ]
+     ],
+     "again": [
+      [
+       "その人は、どんな性格ですか？",
+       "What is the character like?",
+       "Wie ist die Figur?",
+       "那个人是什么性格？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "brave",
+       "examples": [
+        "勇気がある人です",
+        "強い人です",
+        "かっこいい人です",
+        "勇敢な人です",
+        "正義感が強い人です",
+        "勇気のある人です",
+        "ゆうかんです",
+        "勇気がある人",
+        "強い人",
+        "かっこいい人",
+        "勇敢な人",
+        "正義感が強い人",
+        "勇気のある人",
+        "ゆうかん"
+       ],
+       "react": [
+        [
+         "勇気のある人を見ると、背中が伸びますね。",
+         "Seeing a brave person, you stand up straighter.",
+         "Beim Anblick eines mutigen Menschen richtet man sich auf.",
+         "看到有勇气的人，腰板都挺直了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "kind",
+       "examples": [
+        "やさしい人です",
+        "親切な人です",
+        "あたたかい人です",
+        "おだやかな人です",
+        "いい人です",
+        "優しいです",
+        "しんせつです",
+        "やさしい人",
+        "親切な人",
+        "あたたかい人",
+        "おだやかな人",
+        "いい人",
+        "優しい",
+        "しんせつ"
+       ],
+       "react": [
+        [
+         "やさしい人は、物語の中でも安心できますね。",
+         "A kind person is reassuring even in a story.",
+         "Ein freundlicher Mensch gibt auch in einer Geschichte Halt.",
+         "温柔的人，在故事里也让人安心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "おもしろい人です",
+        "変わった人です",
+        "明るい人です",
+        "ユーモアがあります",
+        "頭がいい人です",
+        "賢い人です",
+        "おもしろいです",
+        "おもしろい人",
+        "変わった人",
+        "明るい人",
+        "頭がいい人",
+        "賢い人",
+        "おもしろい"
+       ],
+       "react": [
+        [
+         "おもしろい人が出てくると、物語が明るくなりますね。",
+         "A funny person brightens the story.",
+         "Eine lustige Figur macht die Geschichte heller.",
+         "有趣的人物出场，故事就明亮起来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、旅をする、静かなおばあさんが好きです。",
+       "I like a quiet old woman who travels.",
+       "Ich mag eine stille alte Dame, die reist.",
+       "我喜欢旅行的、安静的老奶奶。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな登場人物には、その人の憧れが出ますね。",
+       "A favourite character shows your admiration.",
+       "Die Lieblingsfigur zeigt die eigenen Vorbilder.",
+       "喜欢的人物，体现着一个人的憧憬。"
+      ],
+      [
+       "どんな人か、少し見えてきました。",
+       "I begin to see what kind of person.",
+       "Ich sehe allmählich, was für ein Mensch.",
+       "那是个什么样的人，我有点看到了。"
+      ],
+      [
+       "物語の人物は、読んだあとも心にいますよね。",
+       "Characters stay in the heart after reading.",
+       "Figuren bleiben auch nach dem Lesen im Herzen.",
+       "故事里的人物，读完之后也留在心里。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "その人の、どこが好きですか？",
+       "What do you like about that person?",
+       "Was magst du an der Figur?",
+       "你喜欢那个人的什么地方？"
+      ]
+     ],
+     "again": [
+      [
+       "魅力を感じるのは、どこですか？",
+       "Where do you feel its charm?",
+       "Wo spürst du den Reiz?",
+       "你觉得魅力在哪里？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "words",
+       "examples": [
+        "言葉です",
+        "話し方です",
+        "言うことです",
+        "ことばです",
+        "せりふです",
+        "名言です",
+        "口ぐせです",
+        "話し方",
+        "言うこと",
+        "ことば",
+        "せりふ",
+        "口ぐせ"
+       ],
+       "react": [
+        [
+         "心に残る言葉は、何度も思い出しますね。",
+         "Words that stay in the heart come back again and again.",
+         "Worte, die im Herzen bleiben, fallen einem immer wieder ein.",
+         "留在心里的话，会一遍遍想起。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "act",
+       "examples": [
+        "行動です",
+        "生き方です",
+        "考え方です",
+        "選んだ道です",
+        "最後の決断です",
+        "何があっても進むところです",
+        "いきかたです",
+        "生き方",
+        "考え方",
+        "選んだ道",
+        "最後の決断",
+        "何があっても進むところ",
+        "いきかた"
+       ],
+       "react": [
+        [
+         "生き方に憧れる気持ち、分かります。",
+         "I understand admiring a way of living.",
+         "Die Bewunderung für eine Lebensweise kann ich verstehen.",
+         "憧憬一种生活方式，我能理解。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "見た目です",
+        "服です",
+        "顔です",
+        "雰囲気です",
+        "声です",
+        "笑顔です",
+        "ふんいきです",
+        "見た目",
+        "雰囲気",
+        "ふんいき"
+       ],
+       "react": [
+        [
+         "雰囲気に惹かれるのも、自然ですね。",
+         "Being drawn by the atmosphere is natural.",
+         "Sich von der Ausstrahlung anziehen zu lassen, ist natürlich.",
+         "被气质吸引，也很自然。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、あまり話さないけれど、よく見ているところが好きです。",
+       "I like that she says little but observes well.",
+       "Ich mag, dass sie wenig sagt, aber gut beobachtet.",
+       "我喜欢她话不多，却很会观察。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きなところは、自分に似ていたり、憧れだったりしますよね。",
+       "What we like resembles us or is an ideal.",
+       "Was wir mögen, ähnelt uns oder ist ein Vorbild.",
+       "喜欢的地方，往往是和自己相似，或是憧憬的地方。"
+      ],
+      [
+       "理由を聞くと、その物語を読みたくなります。",
+       "Hearing the reason, I want to read that story.",
+       "Bei der Begründung möchte ich die Geschichte lesen.",
+       "听了理由，就想读读那个故事了。"
+      ],
+      [
+       "どんなところも、好きな理由になりますね。",
+       "Anything can be a reason to love someone.",
+       "Alles kann ein Grund zum Mögen sein.",
+       "任何一点，都可能成为喜欢的理由。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "その人に会えたら、何を話しますか？",
+       "If you could meet that person, what would you talk about?",
+       "Worüber würdest du mit der Figur sprechen, wenn du sie träfst?",
+       "如果能见到那个人，你想聊什么？"
+      ]
+     ],
+     "again": [
+      [
+       "会えたら、何を聞きたいですか？",
+       "If you could meet, what would you ask?",
+       "Was würdest du fragen, wenn du sie träfst?",
+       "如果见到，你想问什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "ask",
+       "examples": [
+        "いろいろ質問したいです",
+        "どうしてそうしたのか聞きたいです",
+        "話を聞きたいです",
+        "秘密を聞きたいです",
+        "昔の話を聞きたいです",
+        "聞きたいことがたくさんあります",
+        "しつもんしたいです",
+        "いろいろ質問したい",
+        "どうしてそうしたのか聞きたい",
+        "話を聞きたい",
+        "秘密を聞きたい",
+        "昔の話を聞きたい",
+        "しつもんしたい"
+       ],
+       "react": [
+        [
+         "聞いてみたいことがたくさんあるのは、好きだからですね。",
+         "Having many questions shows you care.",
+         "Viele Fragen zu haben, zeigt Zuneigung.",
+         "有很多想问的，说明真的喜欢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "thanks",
+       "examples": [
+        "お礼を言いたいです",
+        "ありがとうと言いたいです",
+        "感謝したいです",
+        "握手したいです",
+        "会えて光栄ですと言います",
+        "おれいです",
+        "ほめたいです",
+        "お礼を言いたい",
+        "ありがとうと言いたい",
+        "感謝したい",
+        "握手したい",
+        "おれい",
+        "ほめたい"
+       ],
+       "react": [
+        [
+         "お礼を言いたい気持ちは、すてきですね。",
+         "Wanting to say thanks is lovely.",
+         "Der Wunsch zu danken, ist schön.",
+         "想道谢的心情，很棒。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "いっしょに散歩したいです",
+        "お茶を飲みたいです",
+        "いっしょにごはんを食べたいです",
+        "いっしょに旅をしたいです",
+        "一緒にいたいです",
+        "ただ会いたいです",
+        "ただいっしょにいたいです",
+        "いっしょに散歩したい",
+        "お茶を飲みたい",
+        "いっしょにごはんを食べたい",
+        "いっしょに旅をしたい",
+        "一緒にいたい",
+        "ただ会いたい",
+        "ただいっしょにいたい"
+       ],
+       "react": [
+        [
+         "何も話さなくても、いっしょにいたいんですね。",
+         "You just want to be together, even without talking.",
+         "Du möchtest einfach zusammen sein, auch ohne zu reden.",
+         "就算不说话，也想在一起呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、旅のお土産話を、ゆっくり聞きたいです。",
+       "I would like to hear her travel stories slowly.",
+       "Ich würde ihre Reisegeschichten gern in Ruhe hören.",
+       "我想慢慢听她讲旅途中的故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "会えたらと思うほど、大切な人物なんですね。",
+       "A character you long to meet is truly important.",
+       "Eine Figur, die man gern träfe, ist wirklich wichtig.",
+       "想着“要是能见到”，说明是很重要的人物。"
+      ],
+      [
+       "想像するだけで、わくわくしますね。",
+       "Just imagining is exciting.",
+       "Schon die Vorstellung macht aufgeregt.",
+       "光是想象，就让人期待。"
+      ],
+      [
+       "その場面が、目に浮かびます。",
+       "I can picture that scene.",
+       "Ich sehe die Szene vor mir.",
+       "我能想象那个场景。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kodomo-no-hon",
+   "level": "A2",
+   "title": [
+    "子どものころの本",
+    "A book from childhood",
+    "Ein Buch aus der Kindheit",
+    "小时候的书"
+   ],
+   "opener": {
+    "examples": [
+     "子どものころ、絵本が好きでした",
+     "小さいころ、よく本を読みました",
+     "子どものころ、昔話をよく読みました",
+     "小さいとき、本が好きでした",
+     "こどものころ、えほんをよみました",
+     "絵本をよく読みました",
+     "子どものころの本を思い出しました"
+    ],
+    "react": [
+     [
+      "子どものころの本は、ずっと心に残りますね。",
+      "Books from childhood stay in the heart.",
+      "Bücher aus der Kindheit bleiben im Herzen.",
+      "小时候的书，会一直留在心里。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "子どものころ",
+      "小さいころ",
+      "小さいとき",
+      "こどものころ",
+      "子供のころ",
+      "ちいさいとき"
+     ],
+     [
+      "本",
+      "絵本",
+      "昔話",
+      "読ん",
+      "えほん",
+      "むかしばなし"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな話でしたか？",
+       "What was the story?",
+       "Was war das für eine Geschichte?",
+       "是什么样的故事？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな内容の本でしたか？",
+       "What was in the book?",
+       "Was stand im Buch?",
+       "书里写的是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "animal",
+       "examples": [
+        "動物の話です",
+        "動物が出てきます",
+        "犬の話です",
+        "くまの話です",
+        "きつねの話です",
+        "うさぎの話です",
+        "どうぶつです",
+        "動物の話",
+        "犬の話",
+        "くまの話",
+        "きつねの話",
+        "うさぎの話",
+        "どうぶつ"
+       ],
+       "react": [
+        [
+         "動物の出てくる話は、子どもに人気ですね。",
+         "Stories with animals are popular with children.",
+         "Geschichten mit Tieren sind bei Kindern beliebt.",
+         "有动物出场的故事，很受孩子欢迎。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "adventure",
+       "examples": [
+        "冒険の話です",
+        "旅の話です",
+        "魔法の話です",
+        "宝探しです",
+        "お姫さまの話です",
+        "ぼうけんです",
+        "不思議な話です",
+        "冒険の話",
+        "旅の話",
+        "魔法の話",
+        "宝探し",
+        "お姫さまの話",
+        "ぼうけん",
+        "不思議な話"
+       ],
+       "react": [
+        [
+         "冒険の話は、わくわくしながら読めましたね。",
+         "You read adventures with excitement.",
+         "Abenteuergeschichten las man mit Herzklopfen.",
+         "冒险故事，读的时候总是心跳不已。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "昔話です",
+        "日本の昔話です",
+        "民話です",
+        "桃太郎です",
+        "むかしばなしです",
+        "おとぎ話です",
+        "昔の話です",
+        "日本の昔話",
+        "桃太郎",
+        "むかしばなし",
+        "おとぎ話",
+        "昔の話"
+       ],
+       "react": [
+        [
+         "昔話は、何度聞いてもいいものですね。",
+         "Folktales are good however often you hear them.",
+         "Märchen sind gut, so oft man sie auch hört.",
+         "民间故事，听多少遍都不腻。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、きつねの出てくる昔話が好きでした。",
+       "I liked a folktale with a fox.",
+       "Mir gefiel ein Märchen mit einem Fuchs.",
+       "我喜欢有狐狸出场的民间故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "子どものころの本には、特別な匂いがありますね。",
+       "Childhood books have a special smell.",
+       "Bücher aus der Kindheit haben einen besonderen Geruch.",
+       "小时候的书，有特别的气味。"
+      ],
+      [
+       "どんな本だったか、少し見えてきました。",
+       "I begin to see what the book was like.",
+       "Ich sehe allmählich, wie das Buch war.",
+       "那是本什么样的书，我有点看到了。"
+      ],
+      [
+       "絵本の話は、聞いていてほっとします。",
+       "Talk of picture books is soothing.",
+       "Gespräche über Bilderbücher beruhigen.",
+       "聊起绘本，听着就让人安心。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれが読んでくれましたか？",
+       "Who read it to you?",
+       "Wer hat es dir vorgelesen?",
+       "是谁读给你听的？"
+      ]
+     ],
+     "again": [
+      [
+       "だれと読みましたか？",
+       "Who did you read it with?",
+       "Mit wem hast du es gelesen?",
+       "和谁一起读的？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "parent",
+       "examples": [
+        "母です",
+        "父です",
+        "両親です",
+        "お母さんです",
+        "おとうさんです",
+        "ははです",
+        "親です",
+        "お母さん",
+        "おとうさん"
+       ],
+       "react": [
+        [
+         "お母さんやお父さんの声は、よく覚えていますよね。",
+         "You remember a parent's voice well.",
+         "Die Stimme von Mutter oder Vater behält man gut im Ohr.",
+         "妈妈或爸爸的声音，记得很清楚。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "grand",
+       "examples": [
+        "祖母です",
+        "祖父です",
+        "おばあちゃんです",
+        "おじいちゃんです",
+        "祖父母です",
+        "そぼです",
+        "おばあさんです",
+        "おばあちゃん",
+        "おじいちゃん",
+        "祖父母",
+        "おばあさん"
+       ],
+       "react": [
+        [
+         "おじいちゃんやおばあちゃんの読み聞かせは、ゆっくりで優しいですね。",
+         "Grandparents read slowly and gently.",
+         "Großeltern lesen langsam und sanft vor.",
+         "爷爷奶奶读故事，慢悠悠的，很温柔。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "自分で読みました",
+        "ひとりで読みました",
+        "だれもいません",
+        "きょうだいです",
+        "姉です",
+        "先生です",
+        "自分です",
+        "きょうだい"
+       ],
+       "react": [
+        [
+         "自分で読む本は、特別な冒険ですね。",
+         "A book you read yourself is a special adventure.",
+         "Ein selbst gelesenes Buch ist ein besonderes Abenteuer.",
+         "自己读的书，是一场特别的冒险。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、おばあちゃんが、寝る前に読んでくれました。",
+       "My grandmother read it to me before bed.",
+       "Meine Großmutter hat es mir vor dem Schlafen vorgelesen.",
+       "是奶奶睡前读给我听的。"
+      ]
+     ],
+     "taken": [
+      [
+       "読んでくれた人の声は、本といっしょに残りますね。",
+       "The voice of the reader stays with the book.",
+       "Die Stimme des Vorlesenden bleibt mit dem Buch in Erinnerung.",
+       "读书给你听的人的声音，会和书一起留下来。"
+      ],
+      [
+       "寝る前の本は、いい夢につながりますね。",
+       "Bedtime books lead to good dreams.",
+       "Bücher vor dem Schlafen führen zu guten Träumen.",
+       "睡前的书，会连着美梦。"
+      ],
+      [
+       "そのときの様子が、目に浮かびます。",
+       "I can picture that time.",
+       "Ich sehe die Szene vor mir.",
+       "我能想象那时的情景。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "今も、その本を持っていますか？",
+       "Do you still have the book?",
+       "Hast du das Buch noch?",
+       "现在还留着那本书吗？"
+      ]
+     ],
+     "again": [
+      [
+       "その本は、まだありますか？",
+       "Is the book still around?",
+       "Gibt es das Buch noch?",
+       "那本书还在吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、持っています",
+        "はい",
+        "まだあります",
+        "大切にしています",
+        "家にあります",
+        "実家にあります",
+        "もっています"
+       ],
+       "react": [
+        [
+         "今も持っているなんて、大切な宝物ですね。",
+         "Still having it, it is a treasured possession.",
+         "Dass du es noch hast, macht es zum kostbaren Schatz.",
+         "至今还留着，是珍贵的宝物。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "なくなりました",
+        "捨てました",
+        "もうありません",
+        "覚えていません",
+        "ないです"
+       ],
+       "react": [
+        [
+         "本がなくても、話の記憶は残りますよね。",
+         "Even without the book, the story remains in memory.",
+         "Auch ohne das Buch bleibt die Geschichte in Erinnerung.",
+         "书不在了，故事的记忆也还在。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、今も大切にしています。",
+       "I still treasure it.",
+       "Ich bewahre es bis heute sorgfältig auf.",
+       "我现在也一直珍藏着。"
+      ]
+     ],
+     "taken": [
+      [
+       "子どものころの本を持っているかどうかは、人によって違いますね。",
+       "Whether you keep childhood books differs.",
+       "Ob man Kinderbücher aufbewahrt, ist verschieden.",
+       "有没有留着小时候的书，因人而异。"
+      ],
+      [
+       "思い出は、本がなくても心の中にありますね。",
+       "Memories live in the heart even without the book.",
+       "Erinnerungen leben auch ohne Buch im Herzen.",
+       "回忆，就算没有书，也在心里。"
+      ],
+      [
+       "いつかもう一度読んでみたいですね。",
+       "Someday you might like to read it again.",
+       "Eines Tages möchte man es vielleicht noch einmal lesen.",
+       "也许哪天还想再读一遍。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  }
+ ]
+}
