@@ -5,7 +5,11 @@ import type { DeviceProfile, LocalModelEntry } from '../../src';
 
 const GPU: DeviceProfile = { webgpu: { available: true, shaderF16: true, maxBufferMb: 4000 }, wasm: true, deviceMemoryGb: 8, freeStorageMb: 50_000 };
 const biggest = LOCAL_MODELS[0]!;
-const smallest = LOCAL_MODELS.find((m) => m.builds.some((b) => b.backend === 'wasm'))!;
+const smallest = LOCAL_MODELS[LOCAL_MODELS.length - 1]!;
+/** The 0.8B model with a 32-bit build and no 16-bit one, to test chips without 16-bit shader maths. */
+const f32only = { ...smallest, builds: smallest.builds.filter((b) => b.dtype === 'q4') };
+/** A model that also has a WebAssembly build (none in the catalogue today: the CPU runtime lacks GatherBlockQuantized). */
+const withCpu = { ...smallest, builds: [...smallest.builds, { ...smallest.builds[0]!, backend: 'wasm' as const }] };
 
 describe('catalogue', () => {
   it('lists best first and has unique ids', () => {
@@ -19,7 +23,7 @@ describe('catalogue', () => {
     expect(m.corrections).toBe(false); // owner 22 Dec 2026: chat only
     expect(m.builds.length).toBeGreaterThan(0);
     for (const b of m.builds) {
-      expect(b.backend === 'webgpu' ? b.dtype === 'q4f16' : b.dtype === 'q4').toBe(true);
+      expect(['q4f16', 'q4']).toContain(b.dtype);
       expect(new Set(b.files.map((f) => f.path)).size).toBe(b.files.length);
       for (const f of b.files) {
         expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
@@ -46,9 +50,15 @@ describe('assessModel', () => {
   });
   it('falls back to WebAssembly only for a model that has that build', () => {
     const noGpu = { ...GPU, webgpu: { available: false, shaderF16: false, maxBufferMb: 0 } };
-    const a = assessModel(smallest, noGpu);
+    const a = assessModel(withCpu, noGpu);
     expect(a.ok && a.build.backend).toBe('wasm');
+    expect(assessModel(smallest, noGpu)).toEqual({ ok: false, reason: 'no-engine' });
     expect(assessModel(biggest, noGpu)).toEqual({ ok: false, reason: 'no-engine' });
+  });
+  it('a chip without 16-bit maths gets the 32-bit build when the model has one', () => {
+    const a = assessModel(f32only, { ...GPU, webgpu: { available: true, shaderF16: false, maxBufferMb: 4000 } });
+    expect(a.ok && a.build.dtype).toBe('q4');
+    expect(assessModel(smallest, { ...GPU, webgpu: { available: true, shaderF16: false, maxBufferMb: 4000 } }).ok).toBe(true);
   });
   it('names why a graphics chip is not enough', () => {
     expect(assessModel(biggest, { ...GPU, webgpu: { available: true, shaderF16: false, maxBufferMb: 4000 } })).toEqual({ ok: false, reason: 'no-f16' });

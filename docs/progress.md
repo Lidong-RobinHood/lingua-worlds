@@ -791,3 +791,19 @@ your current part shows and the rest is behind "All units", with short names. **
 New to it → Board; do three 2-minute lessons: after the third, the ticket shows "Tarragona · n of 292 …" and the next
 lesson's stamp screen drives the train a little toward it.
 
+
+## 2026-12-22 — Open models to download
+What changed: Settings → AI has one folded row, "Download a language model (optional)". The built-in partner needs no
+download and stays the recommendation; the row exists for anyone who wants a freer chat partner and has the space. It
+lists three open Qwen models (best first: 2B about 1.4 GB, 1.7B about 1.4 GB, 0.8B about 0.6 GB), each with its size on
+your device, your free space, the languages tried, one plain line and its state. Tapping Download opens a sheet that
+says what, from whom (Hugging Face), how big, that Wi-Fi is advised and that nothing you write is sent; only the
+button on that sheet starts a download. Every file is checked against a fixed fingerprint, a cancelled download leaves
+nothing behind, one model at a time, and Remove frees the model and the shared runtime. On an iPhone, or a device
+without enough memory or graphics support, the rows say "Not possible on this device" and point to the built-in
+partner. These models are for free chat only: they never correct, grade or touch your progress, and their answers are
+labelled "may be wrong" (in our test the 2B fixed only 1 of 6 faulty Spanish, 2 of 7 French and 1 of 6 Japanese
+sentences). Also fixed: the switch labels no longer contain their state, they have a 44 px tap area, and the "may use
+your text" note appears once per provider you turn on instead of seven times. How to try it: Settings → AI → open the
+row (nothing is requested until you confirm the sheet). Not checked on real phones; see the open items in ADR-0095 and
+the pitfalls entry of the same date.
