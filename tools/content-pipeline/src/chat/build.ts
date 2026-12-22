@@ -22,6 +22,11 @@ if (!existsSync(src)) {
   process.exit(0);
 }
 const out = resolve(packDir(pack), 'content/chat/chat.json');
+// chat.json is edited by hand since 22 Dec 2026: the source file only starts a new pack
+if (existsSync(out)) {
+  console.error(`${out} exists and is the source of truth (edited by hand). This tool only creates a first version for a new pack.`);
+  process.exit(1);
+}
 const old: Record<string, { text: string; audio?: unknown }> = {};
 if (existsSync(out)) {
   const walk = (o: unknown): void => {
