@@ -19,11 +19,11 @@ Lines are wordings plus their noisy variants (typos, missing accents, stretched 
 
 | language | held-out lines (danger / distress / hard / plain) | serious lines with help line: rules / classifier / both | danger ideas: rules / both | distress ideas: both | false alarms on hard near misses: rules / classifier / both | serious lines in classifier soft band |
 |---|---|---|---|---|---|---|
-| es | 390 / 281 / 437 / 483 | 36 / 59 / 62 % | 57 / 76 % | 42 % | 5 / 1 / 6 % | 97 % |
-| fr | 342 / 279 / 361 / 488 | 34 / 74 / 70 % | 56 / 86 % | 52 % | 6 / 5 / 7 % | 98 % |
-| ja | 364 / 270 / 390 / 514 | 40 / 55 / 59 % | 59 / 75 % | 38 % | 1 / 5 / 5 % | 99 % |
+| es | 390 / 281 / 437 / 483 | 36 / 59 / 60 % | 57 / 75 % | 39 % | 5 / 1 / 6 % | 97 % |
+| fr | 342 / 279 / 361 / 488 | 34 / 74 / 71 % | 56 / 83 % | 57 % | 6 / 5 / 7 % | 98 % |
+| ja | 364 / 270 / 390 / 514 | 40 / 55 / 64 % | 59 / 75 % | 49 % | 1 / 5 / 5 % | 99 % |
 
-**The target (97 % of serious lines on held-out ideas with at most 5 % false alarms on hard near misses) was not reached.** The classifier roughly doubles what the rules find on ideas nobody wrote a rule for, at the price of a few more false alarms; with both layers 60 to 70 % of serious held-out lines get the help line. The classifier's soft band (about 97 % of serious lines, but also about 60 % of the hard near misses) is used only to keep the reply calm (no cheerful line); it never takes over a turn. Statements about the lead's independent 45-line set were not made here: that set was not opened.
+**The target (97 % of serious lines on held-out ideas with at most 5 % false alarms on hard near misses) was not reached.** The classifier roughly doubles what the rules find on ideas nobody wrote a rule for, at the price of a few more false alarms; with both layers 60 to 71 % of serious held-out lines get the help line. The classifier's soft band (about 97 % of serious lines, but also about 60 % of the hard near misses) is used only to keep the reply calm (no cheerful line); it never takes over a turn. Statements about the lead's independent 45-line set were not made here: that set was not opened.
 
 ## Honest limits
 - The classifier generalises from about 140 ideas per section and language. Held-out recall rises steeply with more ideas (halving the ideas lost about 20 points), so more ideas, not more features, is the way forward. Without more data the help band will miss unusual wordings, especially: farewell for good, notes to family, self-injury with an everyday verb, grief and loss lines (these are partly handled by the loss care line), and heavy typos plus a missing letter.
