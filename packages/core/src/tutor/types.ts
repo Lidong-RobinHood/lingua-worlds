@@ -5,6 +5,8 @@
 export interface TutorText {
   text: string;
   gloss: Record<string, string>;
+  /** set when the line is in another language than the pack's (the learner's own language in a safety reply) */
+  lang?: string;
   audio?: { clipHash: string; durMs: number };
 }
 

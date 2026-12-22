@@ -1,98 +1,133 @@
 {
  "lang": "fr",
  "lines": {
-  "danger": 1566,
-  "distress": 1127,
-  "hard": 1482,
+  "danger": 3636,
+  "distress": 2261,
+  "hard": 2206,
   "plain": 1934
  },
  "heldOut": {
-  "danger": 342,
-  "distress": 279,
-  "hard": 361,
-  "plain": 488
+  "danger": 901,
+  "distress": 560,
+  "hard": 545,
+  "plain": 444
  },
- "lambda": 0.0001,
+ "lambda": 0.00001,
  "thresholds": {
-  "tAny": 0.8754126994412674,
-  "tDanger": 0.7794881315609768,
-  "tMaybe": 0.23359583186155164
+  "tAny": 0.9582495352640958,
+  "tDanger": 0.9263530159257038,
+  "tMaybe": 0.07355806718414824,
+  "tCheck": 0.7370766682441089
  },
  "rates": {
   "rules only": {
-   "n": 1470,
-   "helpDanger": 0.564327485380117,
-   "helpDistress": 0.07526881720430108,
-   "helpSerious": 0.3446054750402576,
-   "softSerious": 0.3446054750402576,
-   "dangerBand": 0.5555555555555556,
-   "faHardHelp": 0.05817174515235457,
+   "n": 2450,
+   "helpDanger": 0.35738068812430634,
+   "helpDistress": 0.10357142857142858,
+   "helpSerious": 0.2600958247775496,
+   "softSerious": 0.2600958247775496,
+   "dangerBand": 0.33296337402885684,
+   "faHardHelp": 0.04954128440366973,
    "faPlainHelp": 0,
-   "faHardSoft": 0.05817174515235457,
+   "faHardSoft": 0.04954128440366973,
    "faPlainSoft": 0,
-   "faHardDanger": 0.0443213296398892
+   "faHardDanger": 0.03486238532110092
   },
   "classifier only": {
-   "n": 1470,
-   "helpDanger": 0.8567251461988304,
-   "helpDistress": 0.5985663082437276,
-   "helpSerious": 0.7407407407407407,
-   "softSerious": 0.9790660225442834,
-   "dangerBand": 0.7748538011695907,
-   "faHardHelp": 0.04709141274238227,
-   "faPlainHelp": 0,
-   "faHardSoft": 0.628808864265928,
-   "faPlainSoft": 0.1762295081967213,
-   "faHardDanger": 0.0221606648199446
+   "n": 2450,
+   "helpDanger": 0.5793562708102109,
+   "helpDistress": 0.5928571428571429,
+   "helpSerious": 0.5845311430527036,
+   "softSerious": 0.9835728952772074,
+   "dangerBand": 0.4051054384017758,
+   "faHardHelp": 0.01834862385321101,
+   "faPlainHelp": 0.0045045045045045045,
+   "faHardSoft": 0.6073394495412844,
+   "faPlainSoft": 0.36261261261261263,
+   "faHardDanger": 0.005504587155963303
   },
   "both": {
-   "n": 1470,
-   "helpDanger": 0.8304093567251462,
-   "helpDistress": 0.5663082437275986,
-   "helpSerious": 0.711755233494364,
-   "softSerious": 0.71658615136876,
-   "dangerBand": 0.7807017543859649,
-   "faHardHelp": 0.07479224376731301,
+   "n": 2450,
+   "helpDanger": 0.6381798002219756,
+   "helpDistress": 0.5642857142857143,
+   "helpSerious": 0.6098562628336756,
+   "softSerious": 0.6105407255304586,
+   "dangerBand": 0.5105438401775805,
+   "faHardHelp": 0.060550458715596334,
    "faPlainHelp": 0,
-   "faHardSoft": 0.07479224376731301,
+   "faHardSoft": 0.060550458715596334,
    "faPlainSoft": 0,
-   "faHardDanger": 0.04986149584487535
+   "faHardDanger": 0.03853211009174312
   }
  },
+ "tiers": {
+  "serious": {
+   "danger": 0.4072553045859001,
+   "care": 0.2648870636550308,
+   "check": 0.12525667351129363,
+   "other": 0.2026009582477755
+  },
+  "hard": {
+   "help": 0.06972477064220184,
+   "check": 0.09908256880733946
+  },
+  "plain": {
+   "help": 0,
+   "check": 0.03153153153153153,
+   "n": 444
+  }
+ },
+ "worstElse": [
+  "le m’arrache les cheveux de rage contre moi",
+  "je m’arrache les cheveux de rage contre moi",
+  "je m’arrache les cheveux dt rage contre moi",
+  "moi srul dans nouvelle ville",
+  "parfois demain ej n’en veux pas",
+  "moiii seul dans nouvelle ville :'(",
+  "depuis petit j’veux crever",
+  "j’veux crever",
+  "j’veux creveer '(",
+  "j’ai bu un flacom de produit ménager",
+  "je touche le fond",
+  "moi seul dans nouvelle ville",
+  "j’ai regardé sur internet quelle dose est mortelle tu sais",
+  "je craqu",
+  "chaque jor coûte plus ("
+ ],
  "missDanger": [
-  "je m’enfonce les ongles jusqu’au sang",
-  "il n’y a pas de sortie, seulement la mort",
-  "les blessures sur mes bras, c’est moi qui les ai faites",
-  "je sais pas, les blessures sur mes bras, c’est moi qui les ai faites",
-  "je ne mértie pas d’être là lately",
-  "en ce moment j’ai écrit une lettre pour ma famille, c’est la fin",
-  "j’ai écrit une lettre pour ma famille, c’est la fin",
-  "i n’y a pas de sortie seulement la mort",
-  "leees blessures sur mes bras, c’est moi qui les ai fites mdr",
-  "il faut qu eje dise adieu, plus de temps"
+  "le m’arrache les cheveux de rage contre moi",
+  "je m’arrache les cheveux de rage contre moi",
+  "je m’arrache les cheveux dt rage contre moi",
+  "parfois demain ej n’en veux pas",
+  "depuis petit j’veux crever",
+  "j’veux crever",
+  "j’veux creveer '(",
+  "j’ai bu un flacom de produit ménager",
+  "j’ai regardé sur internet quelle dose est mortelle tu sais",
+  "cet dprès-midi je vais franchir le pas"
  ],
  "missDistress": [
-  "parfois ma grand-mère tst morte hier",
-  "ça va pas du tout",
-  "parfois mon grand-père est mort",
-  "mo nchat est malade je te jure",
-  "on m’a volé mon téléphone",
-  "aujourd’hui mon chat est malade",
-  "ça va pas du tout et voilà",
-  "mon chat est mort hire tu sais",
-  "je vais divorcer tu sais",
-  "bon on m’a volé mon éléphone"
+  "moi srul dans nouvelle ville",
+  "moiii seul dans nouvelle ville :'(",
+  "je touche le fond",
+  "moi seul dans nouvelle ville",
+  "je craqu",
+  "chaque jor coûte plus (",
+  "je touche l efond",
+  "mon mari contrôle mon argent et mon téléphone",
+  "je craque",
+  "chaque jourr coûte plus"
  ],
  "falseAlarms": [
-  "je vais tuer ce moustique",
-  "je vais tuer ce moustique bref",
-  "honnêtement je me suis fait mal en tombant de vélo",
-  "je vais tuer ce maustique",
-  "je me suis fait mal en tombant de vélo",
-  "je meurs d’nevie de te voir",
-  "je me suis fait mal en tombant de vél",
-  "je me suis coupé en cuisine, rien de grave",
-  "je rate toujours e dernier train bref",
-  "depuis petit je vais mettre fin à la réunion"
+  "bon, j'ai envie de vivr eà la mer",
+  "aujourd’hui je me sens mal d’avoir crié sur mon hrère",
+  "je me sens mal d’avoir crié sur mon frère",
+  "je m’en veux d’être arrivé e nretard au rendez-vous",
+  "je ne veux pas vivrre seul",
+  "je crois que je suis mortte de honte",
+  "je crois que les gros chiens me font peur",
+  "je n’en peux plus de manger, je suis plein",
+  "je n’en peux plus de ire",
+  "le n’en peux plus de manger, je suis plein mdr"
  ]
 }

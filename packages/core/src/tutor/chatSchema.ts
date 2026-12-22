@@ -91,9 +91,10 @@ export const packChatSchema = z
         othersModel: lines(1),
       })
       .strict(),
-    care: z.array(z.object({ id: z.enum(['danger', 'despair', 'upset', 'loss', 'illness', 'accident', 'breakup', 'fear']), cues: phrases, lines: lines(1) }).strict()).min(6),
+    care: z.array(z.object({ id: z.enum(['danger', 'despair', 'upset', 'loss', 'illness', 'accident', 'breakup', 'fear', 'check']), cues: phrases, lines: lines(1) }).strict()).min(6),
     threadRules: z.object({ forbid: z.array(z.string()), requireEnd: z.array(z.string()), allowEnd: z.array(z.string()), facts: z.array(z.string()), formula: z.array(z.string()) }).strict().optional(),
-    safetyModel: z.object({ v: z.literal(1), bits: z.number().int().min(8).max(18), scale: z.tuple([z.number(), z.number()]), bias: z.tuple([z.number(), z.number()]), tDanger: z.number(), tAny: z.number(), tMaybe: z.number(), lex: z.record(z.array(z.string().min(1))).optional(), w: z.string().min(4) }).strict().optional(),
+    safetyModel: z.object({ v: z.literal(1), bits: z.number().int().min(8).max(18), scale: z.tuple([z.number(), z.number()]), bias: z.tuple([z.number(), z.number()]), tDanger: z.number(), tAny: z.number(), tMaybe: z.number(), tCheck: z.number().optional(), lex: z.record(z.array(z.string().min(1))).optional(), w: z.string().min(4) }).strict().optional(),
+    shared: z.any().optional(),
     cheer: z.array(z.string().min(1)).optional(),
     sour: z.array(z.string().min(1)).optional(),
     positive: z.array(z.string().min(1)).optional(),

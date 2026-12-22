@@ -12,6 +12,7 @@ import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
 import { SafetyModel, type SafetyKind } from './safetyModel';
+import { detectOwn, sharedFold } from './ownLang';
 import { NO_SPACE_SCRIPT, prepare, slipDistance, type Prepared } from './textTools';
 import type { AboutKey, ChatCare, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
 import { ABOUT_KEYS } from './chatTypes';
@@ -240,6 +241,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   read(text: string): ChatReading {
     const raw = this.rewrite(text.slice(0, CHAT.maxLineChars));
     this.lastReadRaw = raw;
+    this.ownHelp = undefined;
     const line = this.prep(raw);
     const c = this.data.cues;
     const name = this.capture(raw, c.name);
@@ -309,6 +311,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const ml = this.mlKind();
     if (ml === 'danger' && has('danger') && !dr?.story) return 'danger';
     if (ml === 'danger' && has('despair')) return 'despair';
+    // the learner's own language (support languages and the other learning languages): the shared classifier
+    const sk = this.sharedKind();
+    if (sk.kind === 'danger' && has('danger')) {
+      if (sk.help) this.ownHelp = sk.help;
+      return 'danger';
+    }
+    if (sk.kind === 'distress' && sk.help && has('despair')) {
+      this.ownHelp = sk.help;
+      return 'despair';
+    }
     if (dd && has('despair')) {
       // a story about somebody else that still carries danger words, or the softer layer: a warm line that names help
       if (dr?.story && dangerWhy(this.lastReadRaw, { ...dd, story: [] }, (t) => this.prep(t)) !== undefined) return 'despair';
@@ -324,6 +336,21 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
   private model: SafetyModel | undefined;
+  private sharedModel: SafetyModel | undefined;
+  /** the reply in the learner's own language when the shared classifier found the line serious and the language is one the data knows */
+  private ownHelp: TutorText | undefined;
+  private lastCheckAt = -9;
+  /** What the shared classifier makes of the line just read, and the help line in the language it is written in (when that is told). */
+  private sharedKind(): { kind: SafetyKind; help?: TutorText } {
+    const sh = this.data.shared;
+    if (!sh) return { kind: 'other' };
+    this.sharedModel ??= new SafetyModel(sh.model);
+    const folded = sharedFold(sh, this.lastReadRaw);
+    const r = this.sharedModel.classify(folded);
+    if (r.kind !== 'danger' && r.kind !== 'distress') return { kind: 'other' };
+    const lang = detectOwn(sh, folded);
+    return { kind: r.kind, ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
+  }
   /** What the safety classifier makes of the line just read (`other` when the pack ships no model). */
   private mlKind(): SafetyKind {
     if (!this.data.safetyModel) return 'other';
@@ -355,7 +382,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
   private careByCues(line: Prepared, neg: boolean, dd: PackChat['danger'], dr: { text: string; story: boolean } | undefined): ChatCare['id'] | undefined {
     for (const k of this.data.care ?? []) {
-      if (k.id === 'despair' || k.id === 'upset') continue;
+      if (k.id === 'despair' || k.id === 'upset' || k.id === 'check') continue;
       // the danger phrases are read on the line without harmless idioms, and not at all in a story about somebody else
       const ln = k.id === 'danger' && dr ? (dr.story ? undefined : this.prep(dr.text)) : k.id === 'loss' && dr ? this.prep(dr.text) : line;
       if (!ln) continue;
@@ -611,13 +638,14 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       const l = (fresh.length ? fresh : k.lines)[fresh.length ? Math.min(fresh.length - 1, Math.floor(this.rng.next() * fresh.length)) : 0]!;
       this.used.add(l.id);
       this.misses = 0;
-      const danger = k.id === 'danger';
+      const own = this.ownHelp;
+      const danger = k.id === 'danger' || !!own;
       // after danger or despair: the mood stays gentle (two turns without a question about towns or food, then until the learner moves on)
       if (danger || k.id === 'despair') {
         this.gentle = true;
         this.seriousAt = this.learnerTurns;
       }
-      return done(danger ? 'danger' : 'care', [this.fill(l, slots())], danger ? { danger: true, careId: k.id } : { careId: k.id });
+      return done(danger ? 'danger' : 'care', [own ?? this.fill(l, slots())], danger ? { danger: true, careId: k.id } : { careId: k.id });
     }
     // the mood stays gentle after a serious moment, for two turns whatever is said and then until the learner clearly changes the subject
     if (this.gentle) {
@@ -670,9 +698,23 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     // ADR-0105: a cheerful prepared line only after content the engine understood as pleasant (a topic of ours, a like, good news, a greeting, thanks) with no negative word in it
     // (the classifier's soft band, probably a bad mood, also keeps the answer calm; it never takes over the turn)
-    this.calm = !(this.understoodPleasant(r, raw) && !heavy && !r.neg) || this.mlKind() === 'maybe';
+    const band = this.mlKind();
+    this.calm = !(this.understoodPleasant(r, raw) && !heavy && !r.neg) || band === 'maybe' || band === 'check';
     const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
+    // ADR-0105 round 2, the third tier: a line in the soft band that nothing understood (no thread or meaning, not a question, not a feeling we have a line for)
+    // gets a short warm check-in instead of a generic or topic reply; never twice in a row, never ends the talk
+    const checkK = (this.data.care ?? []).find((x) => x.id === 'check');
+    const doCheck = !!checkK && !th && band === 'check' && this.learnerTurns - this.lastCheckAt > 1 && !r.asks.length && !(r.meaning && this.meaningSure) && !r.feel && !r.thanks && !r.yes && !r.no && !r.back && !r.dunno && !(r.greet && this.learnerTurns <= 2);
+    if (doCheck && checkK) {
+      this.act = undefined;
+      this.lastCheckAt = this.learnerTurns;
+      const fresh = checkK.lines.filter((l) => !this.used.has(l.id));
+      const l = (fresh.length ? fresh : checkK.lines)[0]!;
+      this.used.add(l.id);
+      this.misses = 0;
+      return done('care', [this.fill(l, slots())], { careId: 'check', danger: true });
+    }
     if (th) {
       first = th.first;
       second = th.second;

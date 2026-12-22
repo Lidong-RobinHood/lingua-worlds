@@ -34,6 +34,22 @@ export interface ChatTopic {
   tries: ChatLine[];
 }
 
+/** A language the learner may write in when in need (data: packages/language-data): how to recognise it and the help line in it. */
+export interface OwnLang {
+  id: string;
+  /** a regular expression source: one character of this script is enough to recognise the language (empty for languages told apart by words) */
+  script?: string;
+  /** common function words (folded) used to tell languages of the same script apart */
+  words: string[];
+  help: { text: string; gloss: Record<string, string> };
+}
+export interface SharedSafety {
+  model: SafetyModelData;
+  langs: OwnLang[];
+  /** traditional → simplified characters as one string of pairs ("說说"), folded before matching */
+  t2s: string;
+}
+
 /** The file a pack ships (`content/chat/safety.json`). */
 export interface SafetyModelData {
   v: 1;
@@ -48,6 +64,8 @@ export interface SafetyModelData {
   tAny: number;
   /** a softer band: 1 − P(other) reaches this but not `tAny`: a gentle, neutral line without help (the line is probably only about a bad mood) */
   tMaybe: number;
+  /** between the help band and the soft band: when no thread or meaning understood the line, a short check-in ("are you all right?") instead of a generic reply; optional in old files (then = tMaybe) */
+  tCheck?: number;
   /** the concept groups the tags are built from (name → words, a trailing * makes a stem), matched like the danger parts */
   lex?: Record<string, string[]>;
   /** base64 of 2 · 2^bits int8: the danger vector, then the distress vector */
@@ -62,7 +80,7 @@ export interface ChatPattern {
 
 /** One kind of sad news: cue phrases and the warm, short lines that answer it (no topic jump). `danger` answers self-harm or danger. */
 export interface ChatCare {
-  id: 'danger' | 'despair' | 'upset' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
+  id: 'danger' | 'despair' | 'upset' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear' | 'check';
   cues: string[];
   lines: ChatLine[];
 }
@@ -142,6 +160,8 @@ export interface PackChat {
   danger?: DangerParts;
   /** ADR-0105: the small statistical safety classifier next to the danger rules (content/chat/safety.json, loaded with the chat) */
   safetyModel?: SafetyModelData | undefined;
+  /** ADR-0105 round 2: the shared safety classifier for the support languages and the other learning languages (packages/language-data), lazily loaded with the chat */
+  shared?: SharedSafety | undefined;
   /** ADR-0102: answers a thread step takes: words per kind of answer, the neutral reactions per kind, and sample answers the validator runs through every step */
   takes?: ChatTakes;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */

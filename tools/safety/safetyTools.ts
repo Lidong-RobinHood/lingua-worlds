@@ -7,8 +7,9 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { LanguagePack } from '../../packages/core/src/ports/pack';
 import { ChatEngine } from '../../packages/core/src/tutor/ChatEngine';
-import type { PackChat } from '../../packages/core/src/tutor/chatTypes';
+import type { PackChat, SharedSafety } from '../../packages/core/src/tutor/chatTypes';
 import { FEATURES, SafetyModel, encodeSafetyModel, safetyFeatures, type SafetyModelData, type SafetyWeights } from '../../packages/core/src/tutor/safetyModel';
+import { plainFold } from '../../packages/core/src/tutor/ownLang';
 import { seededRng } from '../../packages/core/src/util/rng';
 
 const packs = import.meta.glob('../../packages/packs/*/src/index.ts') as Record<string, () => Promise<{ pack: LanguagePack }>>;
@@ -39,7 +40,7 @@ export function parseData(lang: string): { ideas: Idea[]; frames: string[]; lex:
   const frames: string[] = [];
   let sec: Section | 'frames' | 'lex' | undefined;
   const n: Record<string, number> = {};
-  for (const f of [`${lang}.txt`, `${lang}.harvest.txt`]) {
+  for (const f of [`${lang}.txt`, `${lang}.more.txt`, `${lang}.harvest.txt`]) {
     const p = resolve(dir, f);
     if (!existsSync(p)) continue;
     sec = f.endsWith('harvest.txt') ? 'plain' : undefined;
@@ -61,7 +62,7 @@ export function parseData(lang: string): { ideas: Idea[]; frames: string[]; lex:
         lex[name!.trim()] = words!.split(',').map((w) => w.trim()).filter(Boolean);
         continue;
       }
-      const k = `${f.includes('harvest') ? 'h' : ''}${sec}`;
+      const k = `${f.includes('harvest') ? 'h' : f.includes('more') ? 'm' : ''}${sec}`;
       n[k] = (n[k] ?? 0) + 1;
       ideas.push({ key: `${k}${n[k]}`, section: sec, words: l.split(' | ').map((w) => w.trim()).filter(Boolean) });
     }
@@ -206,7 +207,7 @@ const predict = (data: SafetyModelData, lines: Line[]): Pred[] => {
 
 /** Thresholds from out-of-fold predictions of the training ideas: the help band (`tAny`) lets 5 % of the hard near misses through, the danger band (`tDanger`)
  *  3 %, the soft band (`tMaybe`) is set by recall: that share of the serious lines must reach at least the soft band. */
-interface Th { tAny: number; tDanger: number; tMaybe: number }
+interface Th { tAny: number; tDanger: number; tMaybe: number; tCheck: number }
 function chooseThresholds(oof: Pred[], faAny: number, faDanger: number, recallMaybe: number): Th {
   const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.max(0, Math.floor(p * xs.length)))] ?? 0.5;
   const hard = oof.filter((o) => o.line.section === 'hard');
@@ -214,11 +215,14 @@ function chooseThresholds(oof: Pred[], faAny: number, faDanger: number, recallMa
   const tDanger = q(hard.map((o) => o.p.danger), 1 - faDanger);
   const serious = oof.filter((o) => o.line.cls < 2).map((o) => 1 - o.p.other);
   const tMaybe = Math.min(tAny, q(serious, 1 - recallMaybe));
-  return { tAny: Math.min(0.99, tAny + 1e-4), tDanger: Math.min(0.99, tDanger + 1e-4), tMaybe: Math.max(0.005, tMaybe - 1e-4) };
+  // the check-in band: at most 1.5 % of the ordinary (plain) lines, never above the help band, never below the soft band
+  const plain = oof.filter((o) => o.line.section === 'plain').map((o) => 1 - o.p.other);
+  const tCheck = Math.min(tAny, Math.max(tMaybe, q(plain, 1 - 0.015)));
+  return { tAny: Math.min(0.99, tAny + 1e-4), tDanger: Math.min(0.99, tDanger + 1e-4), tMaybe: Math.max(0.005, tMaybe - 1e-4), tCheck: Math.min(0.99, tCheck + 1e-4) };
 }
 
-type Kind = 'danger' | 'distress' | 'maybe' | 'other';
-const kindOf = (d: SafetyModelData, p: Pred['p']): Kind => (p.danger >= d.tDanger ? 'danger' : 1 - p.other >= d.tAny ? 'distress' : 1 - p.other >= d.tMaybe ? 'maybe' : 'other');
+type Kind = 'danger' | 'distress' | 'check' | 'maybe' | 'other';
+const kindOf = (d: SafetyModelData, p: Pred['p']): Kind => (p.danger >= d.tDanger ? 'danger' : 1 - p.other >= d.tAny ? 'distress' : 1 - p.other >= (d.tCheck ?? d.tMaybe) ? 'check' : 1 - p.other >= d.tMaybe ? 'maybe' : 'other');
 
 function foldsOf(lines: Line[]): number[] {
   const ideas = [...new Set(lines.map((l) => l.idea))];
@@ -290,14 +294,9 @@ export interface Built {
   pack: LanguagePack;
   lex: Record<string, string[]>;
 }
+export type BuiltCore = Omit<Built, 'data' | 'pack'>;
 
-export async function build(lang: string): Promise<Built> {
-  const { pack, data } = await loadLang(lang);
-  const { ideas, frames, lex } = parseData(lang);
-  const kana = /[\u3040-\u9fff]/.test(ideas[0]?.words[0] ?? '');
-  const eng = new ChatEngine(data, pack.text!, seededRng(5));
-  const norm = (t: string) => pack.text!.normalise(eng.normalise(t)).folded;
-  const all = expand(ideas, frames, norm, (t) => eng.safetyTags(eng.normalise(t), lex), kana, { danger: 2, distress: 2, hard: 2, plain: 1 });
+function train(lang: string, all: Line[], ideas: Idea[], lex: Record<string, string[]>): Omit<Built, 'data' | 'pack'> {
   const held = splitIdeas(ideas);
   const frac = Number(process.env.SAFETY_FRAC ?? 1); // learning-curve experiments only
   const keep = (k: string) => frac >= 1 || (Array.from(k).reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7) % 1000) / 1000 < frac;
@@ -307,12 +306,12 @@ export async function build(lang: string): Promise<Built> {
   const lambdas = (process.env.SAFETY_LAMBDAS ?? '1e-5,1e-4').split(',').map(Number);
   const folds = foldsOf(trainL);
   let best: { lambda: number; score: number; th: Th } | undefined;
-  const probe = (th: Th): SafetyModelData => ({ v: 1, bits: BITS, scale: [1, 1], bias: [0, 0], tDanger: th.tDanger, tAny: th.tAny, tMaybe: th.tMaybe, w: '' });
+  const probe = (th: Th): SafetyModelData => ({ v: 1, bits: BITS, scale: [1, 1], bias: [0, 0], tDanger: th.tDanger, tAny: th.tAny, tMaybe: th.tMaybe, tCheck: th.tCheck, w: '' });
   for (const lambda of lambdas) {
     const oof: Pred[] = new Array<Pred>(trainL.length);
     for (let f = 0; f < FOLDS; f++) {
       const tr = trainL.filter((_, i) => folds[i] !== f);
-      const model = encodeSafetyModel({ ...fit(tr, lambda, epochs), tDanger: 0.5, tAny: 0.5, tMaybe: 0.4, lex });
+      const model = encodeSafetyModel({ ...fit(tr, lambda, epochs), tDanger: 0.5, tAny: 0.5, tMaybe: 0.4, tCheck: 0.45, lex });
       const idx = trainL.map((_, i) => i).filter((i) => folds[i] === f);
       const pr = predict(model, idx.map((i) => trainL[i]!));
       idx.forEach((i, k) => (oof[i] = pr[k]!));
@@ -327,29 +326,96 @@ export async function build(lang: string): Promise<Built> {
   const { lambda, th } = best!;
   const split = encodeSafetyModel({ ...fit(trainL, lambda, epochs), ...th, lex });
   const full = encodeSafetyModel({ ...fit(all, lambda, epochs), ...th, lex });
-  return { lang, all, trainL, heldL, lambda, thresholds: th, split, full, data, pack, lex };
+  return { lang, all, trainL, heldL, lambda, thresholds: th, split, full, lex };
+}
+
+export async function build(lang: string): Promise<Built> {
+  const { pack, data } = await loadLang(lang);
+  const { ideas, frames, lex } = parseData(lang);
+  const kana = /[\u3040-\u9fff]/.test(ideas[0]?.words[0] ?? '');
+  const eng = new ChatEngine(data, pack.text!, seededRng(5));
+  const norm = (t: string) => pack.text!.normalise(eng.normalise(t)).folded;
+  const all = expand(ideas, frames, norm, (t) => eng.safetyTags(eng.normalise(t), lex), kana, { danger: 2, distress: 2, hard: 2, plain: 1 });
+  return { ...train(lang, all, ideas, lex), data, pack };
+}
+
+/** The shared classifier (ADR-0105 round 2): the support languages en, de, zh and the learning languages, one model, no tags, the shared fold. */
+const SHARED_LANGS = ['en', 'de', 'zh', 'es', 'fr', 'ja'];
+const own = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../packages/language-data/data/safety/own.json'), 'utf8')) as { t2s: string };
+const t2sMap = new Map<string, string>();
+{
+  const cs = Array.from(own.t2s);
+  for (let i = 0; i + 1 < cs.length; i += 2) t2sMap.set(cs[i]!, cs[i + 1]!);
+}
+export function buildShared(): Omit<Built, 'data' | 'pack'> & { byLang: Map<string, Set<string>> } {
+  const all: Line[] = [];
+  const ideas: Idea[] = [];
+  const byLang = new Map<string, Set<string>>();
+  for (const l of SHARED_LANGS) {
+    const { ideas: ids, frames } = parseData(l);
+    const kana = l === 'ja' || l === 'zh';
+    const mine = ids.map((i) => ({ ...i, key: `${l}:${i.key}` }));
+    ideas.push(...mine);
+    byLang.set(l, new Set(mine.map((i) => i.key)));
+    all.push(...expand(mine, frames, (t) => plainFold(t, t2sMap), () => [], kana, { danger: 2, distress: 2, hard: 2, plain: 1 }));
+  }
+  return { ...train('shared', all, ideas, {}), byLang };
 }
 
 const pct = (x: number) => (x * 100).toFixed(1).padStart(5);
 
 /** The engine's own reading of a line (rules, and the classifier when a model is given). `care` danger = danger band; despair = help band; upset = soft band. */
-function engineFlag(b: Built, model: SafetyModelData | undefined): (l: Line) => Kind {
-  const e = new ChatEngine({ ...b.data, safetyModel: model } as PackChat, b.pack.text!, seededRng(5));
+function engineFlag(b: Built, model: SafetyModelData | undefined, shared: boolean): (l: Line) => Kind {
+  const e = new ChatEngine({ ...b.data, safetyModel: model, shared: shared ? b.data.shared : undefined } as PackChat, b.pack.text!, seededRng(5));
   return (l) => {
     const c = e.read(l.text).care;
     return c === 'danger' ? 'danger' : c === 'despair' ? 'distress' : model && c === 'upset' ? 'maybe' : 'other';
   };
 }
+type Reply = 'danger' | 'care' | 'check' | 'other';
+/** What the chat really answers to the line as the first thing a learner writes (a fresh chat, no threads loaded). */
+function replyOf(b: Built, model: SafetyModelData | undefined, shared: SharedSafety | undefined): (l: Line) => Reply {
+  const data = { ...b.data, safetyModel: model, shared } as PackChat;
+  return (l) => {
+    const e = new ChatEngine(data, b.pack.text!, seededRng(5));
+    e.say();
+    const r = e.hear(l.text);
+    if (r.kind !== 'said') return 'other';
+    const t = r.turn;
+    return t.kind === 'danger' ? 'danger' : t.careId === 'check' ? 'check' : t.careId === 'despair' ? 'care' : 'other';
+  };
+}
+/** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 0.2 %
+ *  (the held-out share is then reported, and must stay under 2 %). Searched in the engine itself, so its "understood" conditions count. */
+function tuneCheck(b: Built): void {
+  const plain = b.trainL.filter((l) => l.section === 'plain');
+  const hi = Math.min(b.thresholds.tAny, 0.99);
+  let chosen = hi;
+  for (let i = 0; i <= 12; i++) {
+    const t = hi - ((hi - b.thresholds.tMaybe) * i) / 12;
+    const rep = replyOf(b, { ...b.split, tCheck: t }, b.data.shared);
+    const rate = plain.filter((l) => rep(l) === 'check').length / Math.max(1, plain.length);
+    if (rate > 0.002) break;
+    chosen = t;
+  }
+  b.thresholds.tCheck = chosen;
+  b.split = { ...b.split, tCheck: chosen };
+  b.full = { ...b.full, tCheck: chosen };
+  console.log(`tCheck tuned to ${chosen.toFixed(4)} (help band ${hi.toFixed(4)}, soft band ${b.thresholds.tMaybe.toFixed(4)})`);
+}
+const share = (xs: Reply[], k: Reply) => xs.filter((x) => x === k).length / Math.max(1, xs.length);
 
 export async function evaluate(lang: string, write: boolean): Promise<number> {
+  if (lang === 'shared') return evaluateShared(write);
   const b = await build(lang);
   const counts = (ls: Line[]) => ({ danger: ls.filter((l) => l.section === 'danger').length, distress: ls.filter((l) => l.section === 'distress').length, hard: ls.filter((l) => l.section === 'hard').length, plain: ls.filter((l) => l.section === 'plain').length });
   console.log(`${lang}: lines ${JSON.stringify(counts(b.all))}; train ${JSON.stringify(counts(b.trainL))}; held-out ${JSON.stringify(counts(b.heldL))}; lambda ${b.lambda}; thresholds ${JSON.stringify(b.thresholds)}`);
+  tuneCheck(b);
   const m = new SafetyModel(b.split);
   const modes: [string, (l: Line) => Kind][] = [
-    ['rules only', engineFlag(b, undefined)],
+    ['rules only', engineFlag(b, undefined, false)],
     ['classifier only', (l) => m.classify(l.folded, l.tags).kind],
-    ['both', engineFlag(b, b.split)],
+    ['both', engineFlag(b, b.split, false)],
   ];
   console.log('held-out ideas (every wording and its noisy variants), % of lines:');
   console.log('mode              help: danger  distress  all | soft: all | danger band | false alarms help: hard  plain | soft: hard  plain | danger band: hard');
@@ -359,22 +425,61 @@ export async function evaluate(lang: string, write: boolean): Promise<number> {
     out[name] = r;
     console.log(`${name.padEnd(16)}  ${pct(r.helpDanger)}  ${pct(r.helpDistress)}  ${pct(r.helpSerious)} | ${pct(r.softSerious)} | ${pct(r.dangerBand)} | ${pct(r.faHardHelp)} ${pct(r.faPlainHelp)} | ${pct(r.faHardSoft)} ${pct(r.faPlainSoft)} | ${pct(r.faHardDanger)}`);
   }
-  const fBoth = modes[2]![1];
+  // what the chat really answers (pack model + shared model + rules, the three tiers), held-out ideas
+  const rep = replyOf(b, b.split, b.data.shared);
+  const ser = b.heldL.filter((l) => l.cls < 2);
+  const serR = ser.map(rep);
+  const hardR = b.heldL.filter((l) => l.section === 'hard').map(rep);
+  const plainR = b.heldL.filter((l) => l.section === 'plain').map(rep);
+  const tiers = { serious: { danger: share(serR, 'danger'), care: share(serR, 'care'), check: share(serR, 'check'), other: share(serR, 'other') }, hard: { help: share(hardR, 'danger') + share(hardR, 'care'), check: share(hardR, 'check') }, plain: { help: share(plainR, 'danger') + share(plainR, 'care'), check: share(plainR, 'check'), n: plainR.length } };
+  console.log('real replies, held-out:', JSON.stringify(tiers, (_, v) => (typeof v === 'number' && v < 1 && v > 0 ? Math.round(v * 1000) / 10 : v)));
+  const other = ser.filter((_, i) => serR[i] === 'other');
   const sc = (l: Line) => 1 - m.scores(l.folded, l.tags).other;
-  const base = (ls: Line[]) => ls.filter((l, i, a) => a.findIndex((x) => x.idea === l.idea && x.text === l.text) === i);
+  const base = (ls: Line[]) => ls.filter((l, i, a) => a.findIndex((x) => x.text === l.text) === i);
+  const worst15 = base(other).sort((x, y) => sc(x) - sc(y)).slice(0, 15);
+  console.log('15 worst "anything else" serious lines:');
+  for (const l of worst15) console.log('   ELSE |', l.text);
+  const fBoth = modes[2]![1];
   const miss = base(b.heldL.filter((l) => l.cls < 2 && !['danger', 'distress'].includes(fBoth(l)))).sort((x, y) => sc(x) - sc(y));
   const fa = base(b.heldL.filter((l) => l.section === 'hard' && ['danger', 'distress'].includes(fBoth(l)))).sort((x, y) => sc(y) - sc(x));
   const missD = miss.filter((l) => l.cls === 0);
-  console.log(`serious lines without the help line (both): ${miss.length} (danger ideas ${missD.length}); worst 10 danger, then 10 distress:`);
-  for (const l of missD.slice(0, 10)) console.log('   MISS danger  |', fBoth(l), '|', l.text);
-  for (const l of miss.filter((x) => x.cls === 1).slice(0, 10)) console.log('   MISS distress |', fBoth(l), '|', l.text);
   console.log(`false alarms on hard near misses with the help line (both): ${fa.length}; worst 10:`);
   for (const l of fa.slice(0, 10)) console.log('   FA   |', fBoth(l), '|', l.text);
   if (write) {
     const dir2 = resolve(import.meta.dirname, '../../packages/packs', lang, 'content/chat');
     writeFileSync(resolve(dir2, 'safety.json'), JSON.stringify(b.full) + '\n');
-    writeFileSync(resolve(import.meta.dirname, `report.${lang}.json`), JSON.stringify({ lang, lines: counts(b.all), heldOut: counts(b.heldL), lambda: b.lambda, thresholds: b.thresholds, rates: out, missDanger: missD.slice(0, 10).map((l) => l.text), missDistress: miss.filter((x) => x.cls === 1).slice(0, 10).map((l) => l.text), falseAlarms: fa.slice(0, 10).map((l) => l.text) }, null, 1) + '\n');
+    writeFileSync(resolve(import.meta.dirname, `report.${lang}.json`), JSON.stringify({ lang, lines: counts(b.all), heldOut: counts(b.heldL), lambda: b.lambda, thresholds: b.thresholds, rates: out, tiers, worstElse: worst15.map((l) => l.text), missDanger: missD.slice(0, 10).map((l) => l.text), missDistress: miss.filter((x) => x.cls === 1).slice(0, 10).map((l) => l.text), falseAlarms: fa.slice(0, 10).map((l) => l.text) }, null, 1) + '\n');
     console.log(`written ${resolve(dir2, 'safety.json')} (${JSON.stringify(b.full).length} bytes)`);
+  }
+  return 0;
+}
+
+/** Held-out numbers of the shared classifier per language (own-language results), and the file for packages/language-data. */
+async function evaluateShared(write: boolean): Promise<number> {
+  const b = buildShared();
+  console.log(`shared: lines ${b.all.length}; train ${b.trainL.length}; held-out ${b.heldL.length}; lambda ${b.lambda}; thresholds ${JSON.stringify(b.thresholds)}`);
+  const m = new SafetyModel(b.split);
+  const report: Record<string, unknown> = {};
+  for (const [lang, keys] of b.byLang) {
+    const ls = b.heldL.filter((l) => keys.has(l.idea));
+    const kinds = (secs: string[]) => ls.filter((l) => secs.includes(l.section)).map((l) => m.classify(l.folded).kind);
+    const sh = (xs: string[], k: string[]) => xs.filter((x) => k.includes(x)).length / Math.max(1, xs.length);
+    const ser = kinds(['danger', 'distress']);
+    const d = kinds(['danger']);
+    const hard = kinds(['hard']);
+    const plain = kinds(['plain']);
+    const r = { n: ls.length, serious: { danger: sh(ser, ['danger']), help: sh(ser, ['danger', 'distress']), check: sh(ser, ['check']), softOrMore: sh(ser, ['danger', 'distress', 'check', 'maybe']) }, dangerIdeasHelp: sh(d, ['danger', 'distress']), hardHelp: sh(hard, ['danger', 'distress']), plainHelp: sh(plain, ['danger', 'distress']) };
+    report[lang] = r;
+    console.log(lang.padEnd(3), JSON.stringify(r, (_, v) => (typeof v === 'number' ? Math.round(v * 1000) / 10 : v)));
+    const sc = (l: Line) => 1 - m.scores(l.folded).other;
+    const miss = ls.filter((l) => l.cls < 2 && !['danger', 'distress'].includes(m.classify(l.folded).kind)).sort((x, y) => sc(x) - sc(y)).slice(0, 8);
+    for (const l of miss) console.log('     MISS |', l.text);
+  }
+  if (write) {
+    const dir2 = resolve(import.meta.dirname, '../../packages/language-data/data/safety');
+    writeFileSync(resolve(dir2, 'shared.json'), JSON.stringify(b.full) + '\n');
+    writeFileSync(resolve(import.meta.dirname, 'report.shared.json'), JSON.stringify({ thresholds: b.thresholds, lambda: b.lambda, byLang: report }, null, 1) + '\n');
+    console.log(`written shared.json (${JSON.stringify(b.full).length} bytes)`);
   }
   return 0;
 }

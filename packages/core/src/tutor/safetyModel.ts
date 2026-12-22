@@ -8,7 +8,7 @@
 import type { SafetyModelData } from './chatTypes';
 
 export type { SafetyModelData } from './chatTypes';
-export type SafetyKind = 'danger' | 'distress' | 'maybe' | 'other';
+export type SafetyKind = 'danger' | 'distress' | 'check' | 'maybe' | 'other';
 
 /** Float weights (the trainer's result, before quantising). */
 export interface SafetyWeights {
@@ -20,6 +20,7 @@ export interface SafetyWeights {
   tDanger: number;
   tAny: number;
   tMaybe: number;
+  tCheck?: number;
   lex?: Record<string, string[]> | undefined;
 }
 
@@ -125,7 +126,7 @@ export function encodeSafetyModel(w: SafetyWeights): SafetyModelData {
     for (let i = 0; i < n; i++) q[c * n + i] = Math.max(-127, Math.min(127, Math.round(v[i]! / scale[c]!)));
   });
   const r = (x: number): number => Math.round(x * 1e5) / 1e5;
-  return { v: 1, bits: w.bits, scale: [r(scale[0]), r(scale[1])], bias: [r(w.biasDanger), r(w.biasDistress)], tDanger: r(w.tDanger), tAny: r(w.tAny), tMaybe: r(w.tMaybe), ...(w.lex ? { lex: w.lex } : {}), w: b64encode(q) };
+  return { v: 1, bits: w.bits, scale: [r(scale[0]), r(scale[1])], bias: [r(w.biasDanger), r(w.biasDistress)], tDanger: r(w.tDanger), tAny: r(w.tAny), tMaybe: r(w.tMaybe), ...(w.tCheck !== undefined ? { tCheck: r(w.tCheck) } : {}), ...(w.lex ? { lex: w.lex } : {}), w: b64encode(q) };
 }
 
 export class SafetyModel {
@@ -163,7 +164,7 @@ export class SafetyModel {
   classify(folded: string, tags: readonly string[] = []): { kind: SafetyKind; p: { danger: number; distress: number; other: number } } {
     const p = this.scores(folded, tags);
     const any = 1 - p.other;
-    const kind: SafetyKind = p.danger >= this.data.tDanger ? 'danger' : any >= this.data.tAny ? 'distress' : any >= this.data.tMaybe ? 'maybe' : 'other';
+    const kind: SafetyKind = p.danger >= this.data.tDanger ? 'danger' : any >= this.data.tAny ? 'distress' : any >= (this.data.tCheck ?? this.data.tMaybe) ? 'check' : any >= this.data.tMaybe ? 'maybe' : 'other';
     return { kind, p };
   }
 }

@@ -162,7 +162,8 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
   const sayAll = useCallback(
     async (lines: readonly TutorText[], slow = false) => {
       const mine = ++token.current;
-      for (const l of lines) await say(l, slow, mine);
+      // a safety reply in the learner's own language is shown, not read out in the target-language voice
+      for (const l of lines) if (!l.lang) await say(l, slow, mine);
       if (mine !== token.current) return;
       setSpeaking(false);
       envRef.current = null;

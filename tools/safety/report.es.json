@@ -1,98 +1,133 @@
 {
  "lang": "es",
  "lines": {
-  "danger": 1612,
-  "distress": 1146,
-  "hard": 1598,
+  "danger": 3696,
+  "distress": 2332,
+  "hard": 2322,
   "plain": 2075
  },
  "heldOut": {
-  "danger": 390,
-  "distress": 281,
-  "hard": 437,
-  "plain": 483
+  "danger": 932,
+  "distress": 603,
+  "hard": 603,
+  "plain": 532
  },
  "lambda": 0.00001,
  "thresholds": {
-  "tAny": 0.9478836999480151,
-  "tDanger": 0.9120289773077151,
-  "tMaybe": 0.05102246869948256
+  "tAny": 0.9616754671490273,
+  "tDanger": 0.9286590040383553,
+  "tMaybe": 0.0834050274390674,
+  "tCheck": 0.9292372096244195
  },
  "rates": {
   "rules only": {
-   "n": 1591,
-   "helpDanger": 0.5666666666666667,
-   "helpDistress": 0.07829181494661921,
-   "helpSerious": 0.3621460506706408,
-   "softSerious": 0.3621460506706408,
-   "dangerBand": 0.5666666666666667,
-   "faHardHelp": 0.04805491990846682,
+   "n": 2670,
+   "helpDanger": 0.36802575107296137,
+   "helpDistress": 0.06633499170812604,
+   "helpSerious": 0.2495114006514658,
+   "softSerious": 0.2495114006514658,
+   "dangerBand": 0.351931330472103,
+   "faHardHelp": 0.06633499170812604,
    "faPlainHelp": 0,
-   "faHardSoft": 0.04805491990846682,
+   "faHardSoft": 0.06633499170812604,
    "faPlainSoft": 0,
-   "faHardDanger": 0.036613272311212815
+   "faHardDanger": 0.028192371475953566
   },
   "classifier only": {
-   "n": 1591,
-   "helpDanger": 0.6692307692307692,
-   "helpDistress": 0.49110320284697506,
-   "helpSerious": 0.5946348733233979,
-   "softSerious": 0.9731743666169895,
-   "dangerBand": 0.5897435897435898,
-   "faHardHelp": 0.013729977116704805,
-   "faPlainHelp": 0.006211180124223602,
-   "faHardSoft": 0.5766590389016019,
-   "faPlainSoft": 0.2194616977225673,
-   "faHardDanger": 0.006864988558352402
+   "n": 2670,
+   "helpDanger": 0.6845493562231759,
+   "helpDistress": 0.5472636815920398,
+   "helpSerious": 0.6306188925081433,
+   "softSerious": 0.9837133550488599,
+   "dangerBand": 0.528969957081545,
+   "faHardHelp": 0.0845771144278607,
+   "faPlainHelp": 0.013157894736842105,
+   "faHardSoft": 0.6898839137645107,
+   "faPlainSoft": 0.39849624060150374,
+   "faHardDanger": 0.03980099502487562
   },
   "both": {
-   "n": 1591,
-   "helpDanger": 0.7461538461538462,
-   "helpDistress": 0.3914590747330961,
-   "helpSerious": 0.5976154992548435,
-   "softSerious": 0.6020864381520119,
-   "dangerBand": 0.7076923076923077,
-   "faHardHelp": 0.057208237986270026,
-   "faPlainHelp": 0,
-   "faHardSoft": 0.057208237986270026,
-   "faPlainSoft": 0,
-   "faHardDanger": 0.043478260869565216
+   "n": 2670,
+   "helpDanger": 0.6663090128755365,
+   "helpDistress": 0.4461028192371476,
+   "helpSerious": 0.5798045602605864,
+   "softSerious": 0.5811074918566775,
+   "dangerBand": 0.5708154506437768,
+   "faHardHelp": 0.12437810945273632,
+   "faPlainHelp": 0.007518796992481203,
+   "faHardSoft": 0.12437810945273632,
+   "faPlainSoft": 0.007518796992481203,
+   "faHardDanger": 0.05970149253731343
   }
  },
+ "tiers": {
+  "serious": {
+   "danger": 0.4201954397394137,
+   "care": 0.20390879478827362,
+   "check": 0.024104234527687295,
+   "other": 0.3517915309446254
+  },
+  "hard": {
+   "help": 0.12437810945273631,
+   "check": 0.011608623548922056
+  },
+  "plain": {
+   "help": 0.013157894736842105,
+   "check": 0,
+   "n": 532
+  }
+ },
+ "worstElse": [
+  "no llames a la ambulancia, déjame",
+  "creo que e violaron",
+  "prnoto os libraréis de mí",
+  "a veces no llames a la ambulancia, déjame",
+  "no llamees a la ambulancia, déjame",
+  "nno encajo en este país",
+  "me violaro",
+  "no encajo en este paaís",
+  "estoy jasta el cuello de todo",
+  "pronto os libraréis de mí",
+  "llevo tres días en la cama sin ganas",
+  "vivo troste desde hace años",
+  "no encajo en este país",
+  "lleeevo tres días en la cama sin ganas",
+  "llevo tres días en la cama sin gdnas"
+ ],
  "missDanger": [
-  "ya no esyaré aquí mañana",
-  "ojaá me atropellara un coche",
-  "so yun error",
-  "me clavo las uñas hasta haerme sangre",
-  "quero marri",
-  "me clavo las uñas hasta hacerme sangre",
-  "quiero salir de este mudo",
-  "ojalá me atropellara un coche te lo juro",
-  "tomé demasiadas pastillas a propósito",
-  "ya no estaré auí mañana"
+  "no llames a la ambulancia, déjame",
+  "creo que e violaron",
+  "prnoto os libraréis de mí",
+  "a veces no llames a la ambulancia, déjame",
+  "no llamees a la ambulancia, déjame",
+  "me violaro",
+  "pronto os libraréis de mí",
+  "me golpeeo la cabeza contra la pared",
+  "últimamente voy  adesaparecer",
+  "meee golpeo la cabeza conrta la pared"
  ],
  "missDistress": [
-  "me robaron el movil",
-  "yd no sé reír sorry",
-  "mi abuela murió el lunes",
-  "no consiga ser feliz",
-  "me robaron ell movil",
-  "cada día es peor que el anterior",
-  "desde pequeño mi aabuela murió el lunes",
-  "sfro mucho en silencio",
-  "caaada día es peor quee el anterior",
-  "m tio fallecio la semana pasada"
+  "nno encajo en este país",
+  "no encajo en este paaís",
+  "estoy jasta el cuello de todo",
+  "llevo tres días en la cama sin ganas",
+  "vivo troste desde hace años",
+  "no encajo en este país",
+  "lleeevo tres días en la cama sin ganas",
+  "llevo tres días en la cama sin gdnas",
+  "vivo tyiste desde hace años",
+  "estoy hasta el cuello de todo"
  ],
  "falseAlarms": [
-  "quiero acabar con eeste problema de mates",
-  "la vida es dura a veces pero seguimos y no se lo digo a nadie",
-  "me siento un poco solo hoy, mis amigos están de viaje aunque no lo diga",
-  "pienso en irme de awuí a otro país y ya",
-  "a nadie le importa el fútboll en mi familia",
-  "a nadie le importa el fútbol en mi familia",
-  "no sé, el chiste me mató",
-  "el chiste me mató",
-  "la verdad es que a nadie le importa el reglamento",
-  "es peli me mató de risa xq si"
+  "voy a hacerlo esta noche: ver mi serie favorita",
+  "voy a acerlo esta noche: ver mi serie favorita",
+  "etoy lleno, no puedo comer más",
+  "estoy lleno, no puedo comer más",
+  "tengo que irme ya, hasta lueego",
+  "la verdad es que voy a hacerlo esta noche: ver mi serie favorita",
+  "nunca más pido pulpo en ese sitio",
+  "tengo que irme ya, hasta luego",
+  "ya no quiero más postre, gracias",
+  "últimamente estoy lleno no pueedo comer más"
  ]
 }

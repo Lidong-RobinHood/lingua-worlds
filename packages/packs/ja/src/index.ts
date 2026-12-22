@@ -1,4 +1,4 @@
-import { makeChecker } from '@lw/core';
+import { makeChecker, loadSharedSafety } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot, PlaceFood, ScriptCourse } from '@lw/core';
 import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen, PackDialogues, PackChat, PackPortrait, SafetyModelData } from '@lw/core';
 import funData from '../content/fun/fun.json';
@@ -63,7 +63,7 @@ export const pack: LanguagePack = {
   // ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner, on demand with the pack download
   dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
   // ADR-0098 (LANGUAGE_PACK_SPEC §3.20): built-in free chat data, on demand
-  chat: { load: async () => ({ ...((await import('../content/chat/chat.json')).default as unknown as PackChat), safetyModel: (await import('../content/chat/safety.json')).default as unknown as SafetyModelData }) },
+  chat: { load: async () => ({ ...((await import('../content/chat/chat.json')).default as unknown as PackChat), safetyModel: (await import('../content/chat/safety.json')).default as unknown as SafetyModelData, shared: await loadSharedSafety() }) },
   // ADR-0104: the guide's call portrait (names and face boxes of the hosted pictures under portraits/<lang>/), on demand
   portrait: { load: async () => (await import('../portrait/portrait.json')).default as unknown as PackPortrait },
   corner: { sentenceSeparator: '', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
