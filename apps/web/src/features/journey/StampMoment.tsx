@@ -8,7 +8,7 @@
 // and the first-day tip comes below the rail, so the drive is never under the dock; the very first lesson ends here too. The journal line, the voice note, the real-life tips and
 // the honest note that mastery is checked elsewhere are one tap away ("More"). Mastery is not touched. When the next
 // lesson would have nothing to do, the main action is the Journal's calm alternative (the bookshop), never a dead end.
-import { chaptersClosed, helpLangs, plotProgress, railGate, railHop, railView } from '@lw/core';
+import { chaptersClosed, helpLangs, plotProgress, railHop, railView } from '@lw/core';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { JourneyText, OutputAttempt, PlotChapter, StampRow, VisitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
@@ -34,7 +34,6 @@ import { RealLifeCard } from './RealLifeCard';
 import { NextTeaserFor } from './NextTeaser';
 import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
-import { useGateCount } from './useGate';
 import { useTour } from './useTour';
 
 /** ms before the train drives off: the stamp lands first (matches --hop-delay on the stamp moment, journey.css). */
@@ -51,7 +50,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const { profile, langs } = useProfile();
   const nav = useNav();
   const lvl = usePlaceLevel(lang);
-  // ADR-0091: the level estimate as it stood before this lesson — the drive toward a city that opens at a level starts there
+  // ADR-0094: what opened places as it stood before this lesson — the drive toward the next city starts there
   const lvlBefore = usePlaceLevel(lang, sessionId);
   // the same rounding as the stored session (SessionRunner.finish: tenths of a minute)
   const [actual] = useState(() => Math.round((s.clock.now().getTime() - startedAt) / 6000) / 10);
@@ -100,21 +99,15 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   }, [s, place?.id, profileId, sessionId]);
 
   const dayKey = s.clock.localDayKey(s.clock.now());
-  // ADR-0091: before and after this lesson, each with its own gate (the city that opens at a level) and the words
-  // learned on the way there then and now — the train drives a little toward it after every lesson
+  // ADR-0094: before and after this lesson, each with its own opening (the start level and the words and patterns met
+  // then and now) — the train drives a little toward the next city after every lesson
   const stampsBefore = useMemo(() => (stamps && visit ? stamps.filter((x) => x.id !== visit.stamp.id) : undefined), [stamps, visit]);
-  const gateAfter = journey && stamps && lvl.ready ? railGate(journey, plot, stamps, dayKey, lvl.level) : undefined;
-  const gateBefore = journey && stampsBefore && lvlBefore.ready ? railGate(journey, plot, stampsBefore, dayKey, lvlBefore.level) : undefined;
-  const countAfter = useGateCount(lang, gateAfter);
-  const countBefore = useGateCount(lang, gateBefore, sessionId);
   const [after, before] = useMemo(
     () =>
-      journey && stamps && stampsBefore && lvl.ready && lvlBefore.ready && countAfter.ready && countBefore.ready
-        ? [railView(journey, plot, stamps, dayKey, lvl.level, countAfter.count), railView(journey, plot, stampsBefore, dayKey, lvlBefore.level, countBefore.count)]
-        : [undefined, undefined],
-    [journey, plot, stamps, stampsBefore, dayKey, lvl.ready, lvl.level, lvlBefore.ready, lvlBefore.level, countAfter.ready, countAfter.count, countBefore.ready, countBefore.count],
+      journey && stamps && stampsBefore && lvl.ready && lvlBefore.ready ? [railView(journey, plot, stamps, dayKey, lvl.opening), railView(journey, plot, stampsBefore, dayKey, lvlBefore.opening)] : [undefined, undefined],
+    [journey, plot, stamps, stampsBefore, dayKey, lvl.ready, lvl.opening, lvlBefore.ready, lvlBefore.opening],
   );
-  // never backwards on screen (a level estimate that dropped shows the token staying put)
+  // never backwards on screen (nothing a level estimate does can move it; an older view shows the token staying put)
   const hop = before && after ? railHop(before, after) : undefined;
   const nextPlaceId = after?.nextPlaceId ?? placeId;
 

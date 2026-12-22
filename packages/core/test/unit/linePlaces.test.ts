@@ -42,9 +42,9 @@ describe('real places on every stop, a separate line included', () => {
     expect(checkPackPlot(bad, journey, ctx).join('\n')).toContain('main journal: chapters must follow the trip stops');
   });
 
-  it('the story counts visits on line places like any place (thread chapters are written, open by level)', () => {
+  it('the story counts visits on line places like any place (thread chapters are written, open from the start level)', () => {
     const stamps = [1, 2, 3].map((d) => makeStamp({ profileId: 'p1', placeId: 'es.place.cancun', sessionId: `s${d}`, ts: d, dayKey: `2026-12-0${d}` }));
-    const p = plotProgress(plot, journey.places, stamps, '2026-12-09', 50)!;
+    const p = plotProgress(plot, journey.places, stamps, '2026-12-09', { startLevel: 50, progress: 0 })!;
     expect(p.threads[0]!.chapters.map((c) => c.state)).toEqual(['done', 'opens', 'coming']);
     expect(p.chapters.map((c) => c.state)).toEqual(['current', 'opens']);
   });

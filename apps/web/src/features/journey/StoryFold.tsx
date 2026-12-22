@@ -32,7 +32,7 @@ export default function StoryFold({ lang, placeId }: { lang: string; placeId: st
   }, [s, profile, lang]);
   if (!profile || !journey || !plot || journeyLang !== lang || !stamps || !lvl.ready) return null;
   const place = journey.places.find((p) => p.id === placeId);
-  const story = plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.level);
+  const story = plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.opening);
   const opening = place && story && story.step.kind === 'start' && story.step.placeId === place.id ? story.chapters[story.step.chapter] : undefined;
   if (!place || !opening?.chapter.start) return null;
   const heading = tj('journey.plot.chapter', { n: opening.n, city: glossOf(place.city, helpLangs(profile)) });

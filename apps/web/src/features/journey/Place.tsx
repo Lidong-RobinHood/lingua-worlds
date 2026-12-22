@@ -5,7 +5,7 @@
 // Level + visits (owner decision 9 Dec 2026): a place whose level the learner has not reached yet says calmly when it
 // opens and offers no start (only open places are visited).
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { helpLangs, openPlaceIds, opensAtOf, plotProgress } from '@lw/core';
+import { helpLangs, openPlaceIds, placeLeft, plotProgress } from '@lw/core';
 import type { JourneyText, StampRow } from '@lw/core';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
@@ -69,8 +69,8 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
   const line = guide.greetings.find((x) => !x.placeId) ?? guide.greetings[0];
   const visits = stamps.filter((x) => x.placeId === place.id).length;
   // ADR-0062 §2: the first visit of a chapter at this place opens with the guide's scene (in place of her short line)
-  const story = plot ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.level) : undefined;
-  const isOpen = openPlaceIds(journey.places, lvl.level, stamps).has(place.id);
+  const story = plot ? plotProgress(plot, journey.places, stamps, s.clock.localDayKey(s.clock.now()), lvl.opening) : undefined;
+  const isOpen = openPlaceIds(journey.places, lvl.opening, stamps).has(place.id);
   const opening = story && story.step.kind === 'start' && story.step.placeId === place.id ? story.chapters[story.step.chapter] : undefined;
   const start = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=${minutes}&context=${context}${query.sound === 'off' ? '&sound=off' : ''}&place=${encodeURIComponent(place.id)}`, { replace: true });
   const ride = !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
@@ -132,7 +132,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
           </button>
         ) : (
           <p className="j-quiet" data-testid="place-opens">
-            {tj('journey.place.opens', { city: g(place.city), level: lvl.label(opensAtOf(place)) })}
+            {tj('journey.place.opens', { city: g(place.city), left: lvl.leftLabel(Math.max(1, placeLeft(journey.places, lvl.opening, place.id))) })}
           </p>
         )}
       </div>

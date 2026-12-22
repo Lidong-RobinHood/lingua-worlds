@@ -47,6 +47,7 @@ export * from './journey/types';
 export * from './journey/Journey';
 export * from './journey/Plot';
 export * from './journey/Rail';
+export * from './journey/Opening';
 export * from './journey/placeContent';
 export * from './journey/food';
 export * from './script/ScriptCourse';

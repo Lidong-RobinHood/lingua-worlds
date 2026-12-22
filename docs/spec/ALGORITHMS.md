@@ -149,6 +149,9 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `REWARDS` | `{comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08}`: presentation only — the combo is shown at 3 right answers in a row, then at 5, 10, 15 …; the finish screen counts an item as "now in long-term memory" when its FSRS stability crossed 21 days in the session; 8 praise words rotate; the lesson bar starts 8 % filled (endowed progress, visual only — the count and aria values stay honest); never read by ratings, FSRS or mastery | UI_SPEC §3.3, §8 |
 | *Added for the beginner on-ramp (`ENGINE_PARAMS_VERSION` 20, ADR-0088)* | | |
 | `ONRAMP` | `{units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24}`: seed 0, no placement, fewer than 30 units met → new units easiest first, never above the top of the first level band (the second level's d0, else 35), units with a practice sentence of ≤ 8 tokens first; sentences shown cut to ≤ 8 tokens when the unit has one; pieces on every recall, one-word answers as whole-word pieces. `ENGINE_PARAMS_VERSION` 21 (ADR-0088 addendum, owner 18 Dec 2026): the pack's `firstUnits` lead; the echo line is the short opener scene, else the shortest short sentence the lesson showed, else the scene's first clause (a part between ; : or commas with ≥ 4 tokens); a listening item fits with a sentence of ≤ 8 tokens and options of ≤ 24 characters | §6.3b, §5 |
+| *Added for cities that open after a fixed count (`ENGINE_PARAMS_VERSION` 22, ADR-0094)* | | |
+| `CITY_OPEN_COUNT` | 30: the k-th city of a line that is not open from the start opens after 30 × k course words and patterns met since the start (units with evidence; the ticket reads "Tarragona · 12 of 30") | §22a |
+| `CITY_RULE_FROM` | 22 Dec 2026 (UTC ms): evidence before this day, and the first placement, are the learner's *start* (what their level opened then stays open; nothing is counted twice) | §22a |
 
 ---
 
@@ -1076,29 +1079,40 @@ Unit tests: Easter 2027 = 28 March; "third Thursday of November 2026" = 19 Novem
 - **Calm mode**: hides surprise rewards, wardrobe, quests; keeps story and skill map.
 Unit tests: trail never decreases `totalDays`; 5-of-7 rule; collectibles idempotent per trigger; quests ≤ 3/week.
 
-### 22a. Journey rail (`journey/Rail.ts`, ADR-0083, ADR-0091)
+### 22a. Journey rail (`journey/Rail.ts`, `journey/Journey.ts`, `journey/Opening.ts`, ADR-0083, ADR-0091, ADR-0094)
 - **Next stop** (`nextStopOf`): the story chapter's place while it has visits to make (step start/visit, place open),
   else today's place among the open places (`todayPlace`).
-- **Token** (`railView`, stop units: k = at stop k, k + f = share f toward stop k + 1): before the next chapter's place
-  it stands `(visit − 1) / need` of the way; never behind the furthest stop reached (a closed chapter; without a story a
-  visited stop); without a story at today's place once stamped, else one stop before. The result is the highest view
-  over a replay of the last `RAIL_REPLAY` (40) visits, so it never moves back as stamps are added; it is derived, never
-  stored. The stamp moment's hop is `railHop` (never backwards on screen).
-- **Toward a city that opens at a level (ADR-0091).** `railGate` names the story's next stop when it is not the first
-  place and opens at `opensAt` > the `opensAt` of the main-line place before it (band [from, to)). `gateCount` counts
-  the course units with difficulty in that band and how many are learned (Library state ≠ new; evidence is append-only),
-  named words / patterns / mixed by their kinds. With `toward = {placeId, learned, total}` for that gate, the token stands
-  at `gate − 1 + min(learned / total, RAIL_GATE_CAP)` (0.95) while the gate is closed (and the view carries `toward` for
-  the ticket); when the gate is open and the learner made a visit after the previous chapter closed and before the first
-  visit there, the token stands at the gate (it arrived when it opened) through that chapter; otherwise the visit
-  approach applies with the learned share as a floor. The level is the §6.5 reading position, the same estimate that
-  opens places (`openPlaces`); the stamp moment's "before" view uses the estimate and the count without the lesson's
-  events (`levels`/`gateCount` with `beforeSession`).
-Unit tests (`rail.test.ts`): gate and band; share, cap and the ticket's count; arrival exactly at the opening level after
-waiting visits, staying for the chapter; open-from-start stop keeps the visit approach with the share as a floor; counts
-by kind. Property (`rail.prop.test.ts`): monotone in learned items, never backwards over any visit order, never on a
-closed gate, on it exactly when it opens; existing forward/in-bounds/window properties. Integration
-(`seedRunner.integration.test.ts`): `gateCount` and `levels` with and without one session.
+- **What opens a city (ADR-0094, owner 22 Dec 2026; replaces the level gate of ADR-0062 §5 / ADR-0091).** `PlaceOpening =
+  {startLevel, progress, unit}`. Per line (the main line = places without `line`): the places up to the last one whose
+  `opensAt` the **start level** reaches (the first place of the pack always) are open from the start (leg 0); each place
+  after it has leg k = 1, 2, … in line order and opens when `progress ≥ CITY_OPEN_COUNT × k` (`placeLegs`, `openPlaceIds`).
+  A place with a stamp stays open. A pack without `opensAt` is all leg 0 (no opening is read). A side line follows the
+  same rule along its own line (its first city is leg 1 when the start level reaches none of its cities); both lines
+  share one `progress`. After the start nothing a level estimate does can open or close a place.
+- **Reading the opening from the log (`SeedRunner.cityOpening`, `startEvents`, `unitsMet`; nothing stored).** The *start
+  events* are those before `CITY_RULE_FROM` (an existing tester keeps what their level estimate of that day opened) plus the
+  probes of the first placement session. `startLevel` = the reading position (§6.5, the displayed level) over the start
+  events with the self-rated seed. `progress` = course units with any non-correction event in the whole log minus those in
+  the start events (a corrected answer still counts, so it only grows). `unit` = words / patterns / mixed by the course
+  kinds. The stamp moment's "before" leaves one session's events out (`beforeSession`).
+- **Token** (`railView`, stop units: k = at stop k, k + f = share f toward stop k + 1): the story's position `base` is the
+  highest of (a) the visit approach, `(visit − 1) / need` of the way to the current chapter's stop and (b) the furthest
+  stop reached (a closed chapter; without a story a visited stop); the count's drive (c) puts it at the furthest city the
+  count has opened, and, on the way to the first city not open yet, at `base + min(RAIL_GATE_CAP, met-in-leg / 30) ×
+  (stop(city) − base)` (`RAIL_GATE_CAP` 0.95). So it is never behind the story, short of a closed city and at it exactly
+  when the count opens it, and a lesson that adds words moves it on. The view also carries `toward = {placeId, learned
+  (0…29), total 30, fraction}` for the ticket and the chapter card. Highest over a
+  replay of the last `RAIL_REPLAY` (40) visits, so it never moves back as stamps are added; derived, never stored. The
+  stamp moment's hop is `railHop` (never backwards on screen).
+- **Copy.** A closed city shows `placeLeft` = `30 × k − progress` ("18 more words & patterns"; the Trip's later rows are
+  cumulative), the ticket "Tarragona · 12 of 30 words & patterns"; no level, no "locked".
+Unit tests (`rail.test.ts`, `placeOpening.test.ts`, `opening.test.ts`): legs per line, the start level, fresh 0 for an
+advanced starter, the exact 30 × k boundary, share and cap, arrival at the opening, count as a floor under the visit
+approach, placement/legacy/lesson split of the log. Property (`rail.prop.test.ts`, `placeOpening.prop.test.ts`): for any
+order of evidence, visits and level changes open places never close, the count never falls, the Journal's and the stamp
+moment's token never move back, short of a closed city and at it once the count opens it; the k-th leg opens at exactly
+30 × k. Integration (`seedRunner.integration.test.ts`): `cityOpening` with a placement, lessons, a bad lesson, a legacy
+tester and `beforeSession`.
 
 ---
 
