@@ -53,7 +53,11 @@
 - Without recorded clips (none of the chat lines is rendered yet) every voice is a device voice: the mouth moves by rhythm, not level.
 - The WebGL shader is the approved prototype's; the 2D fallback has a slight shift instead of the depth turn.
 - Subtitle lines are plain text with the meaning on a second tap; tap-a-word and reading aids are in the text version and after the call.
-- Margaux's and Haruko's mouth and blink frames were not ready when the kit tool was first run: their kits start without layers
-  (gentle parallax and breathing) and are rebuilt with the same tool when the frames exist.
-- Licence rows: the pictures (FLUX.2 klein 4B, Apache-2.0) and the depth network used for the depth maps are in the ledger; the
-  depth network's exact licence is **open** (see the ledger note).
+- All three kits (es, fr, ja) have mouth and blink layers (checked frame by frame in the running app).
+- Licence rows: the pictures (FLUX.2 klein 4B, Apache-2.0) and the depth network used for the depth maps (Depth Anything V2 Small,
+  Apache-2.0, file identified by sha256) are in the ledger.
+- Release flag: with `FREE_TALK` off (`VITE_FREE_TALK=off`, ADR-0105) `/partner` is the situations list as before and there is no call
+  and no free chat; with it on the call is the front door. Practice's "Call <name>" leads to `/partner` in both.
+- The text version shows a small round head, the talk so far, and her last line whole (with its meaning on a tap) right above the input;
+  after a danger or despair line her calm line and its meaning come first, the learner's sentence is not repeated, and Speak is quiet.
+- "Worth keeping" lists only statements of hers that answer the learner (no greeting, name, stock question, closing); nothing if none.

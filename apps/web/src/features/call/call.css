@@ -6,7 +6,6 @@
 .call-top { position: relative; flex: none; }
 .call-stage { position: relative; height: calc(min(52dvh, 520px) * (1 - var(--kb-open, 0) * 0.55)); background: var(--c-surface-2); overflow: hidden; touch-action: pan-y; }
 .call-screen[data-phase='pre'] .call-stage { height: min(56dvh, 560px); }
-.call-top-small .call-stage { height: clamp(112px, 17dvh, 168px); }
 .call-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .call-stage canvas.is-night { filter: brightness(0.8) saturate(0.8); }
 .call-drawn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -74,6 +73,30 @@
 .call-body > * { flex: none; }
 .call-screen[data-phase='call'] .call-stage { height: calc(clamp(180px, 44dvh, 520px) * (1 - var(--kb-open, 0) * 0.55)); }
 .call-keep-title { margin-bottom: var(--s-2); }
-/* small screens: the last line of the talk always keeps room; the controls scroll when help and the accent bar make them tall */
-.call-typing .call-list { min-height: 88px; }
-.call-typing .call-controls { max-height: 58dvh; overflow-y: auto; }
+
+/* ADR-0104 text version and after screen: a small round head, the talk, her last line whole right above the input */
+.call-bar { flex: none; display: flex; align-items: center; gap: var(--s-2); padding: calc(var(--s-2) + env(safe-area-inset-top, 0px)) var(--s-4) var(--s-2); }
+.call-bar .call-time { margin-left: auto; }
+.call-stage.call-head-round { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--call-ink); background: var(--c-surface-2); }
+.call-after .call-bar { justify-content: flex-start; padding-top: calc(var(--s-4) + env(safe-area-inset-top, 0px)); }
+.call-who-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.call-bar .call-who { font-size: var(--t-md); }
+.call-gloss { font-size: var(--t-xs); color: var(--c-text-muted); padding-left: var(--s-2); }
+.call-head .call-who-wrap { align-items: flex-start; }
+.call-head .call-gloss { background: var(--c-surface); border: 1px solid var(--call-ink); border-radius: 10px; padding: 0 var(--s-2); color: var(--c-text); }
+.call-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.call-scroll .call-list { flex: none; overflow: visible; padding-bottom: var(--s-2); margin-top: auto; }
+.call-last { flex: none; border-top: 2px solid var(--call-ink); background: var(--c-surface); padding: var(--s-2) var(--s-4); display: flex; flex-direction: column; gap: var(--s-1); max-height: none; }
+.call-last .tl { margin: 0; font-size: 1.1rem; line-height: 1.45; text-wrap: balance; }
+.call-last .call-meaning { margin: 0; text-align: left; }
+.call-controls { gap: var(--s-1); padding-top: var(--s-2); max-height: 46dvh; overflow-y: auto; border-top: 0; }
+.call-input { min-height: 44px; }
+.call-accents { overflow-x: auto; }
+.call-accents > * { flex-wrap: nowrap; }
+@media (max-height: 520px) { .call-quietrow { display: none; } .call-tri .btn { min-height: 44px; } .call-controls .btn-wide { min-height: 44px; } }
+/* subtitle breaks: by phrase where the browser can (auto-phrase), balanced lines, never inside a word */
+.call-line, .call-danger .tl { text-wrap: balance; word-break: auto-phrase; overflow-wrap: break-word; }
+.call-speak[data-quiet='true'] .speak-btn { background: var(--c-surface); color: var(--c-text); border-color: var(--c-line); box-shadow: none; font-weight: var(--fw-bold); }
+.call-after .call-body { padding-top: var(--s-2); }
+.call-screen[data-phase] .call-stage.call-head-round { height: 64px; width: 64px; }
+.call-screen > .call-bar { width: min(100%, 520px); }

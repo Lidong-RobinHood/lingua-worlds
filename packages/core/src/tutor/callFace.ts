@@ -107,8 +107,13 @@ export function callEnd(report: ChatReport, topics: readonly string[] = []): Cal
   const ranked: { line: TutorText; need: boolean; len: number; at: number }[] = [];
   t.forEach((e, k) => {
     if (e.speaker !== 'partner' || e.source === 'model') return;
+    // only what she said in answer to the learner (not the opening), and only lines with content: no greeting, name, stock question or closing
+    if (!t.slice(0, k).some((x) => x.speaker === 'learner')) return;
+    const id = (e.line as { id?: string }).id ?? '';
+    if (STOCK_ID.test(id)) return;
     const text = e.line.text.trim();
-    if (text.length < 3 || seen.has(text) || !Object.values(e.line.gloss).some((g) => g)) return;
+    if (isQuestion(text) || !hasContent(text)) return;
+    if (seen.has(text) || !Object.values(e.line.gloss).some((g) => g)) return;
     seen.add(text);
     // the learner line that follows (skipping her other lines) was said with help: she was stuck on this one
     let j = k + 1;
@@ -117,6 +122,18 @@ export function callEnd(report: ChatReport, topics: readonly string[] = []): Cal
   });
   ranked.sort((a, b) => Number(b.need) - Number(a.need) || a.len - b.len || a.at - b.at);
   return { topics: [...topics], keep: ranked.slice(0, CALL.keepMax).map((r) => r.line) };
+}
+
+/** Line ids that are stock: greetings, thanks, goodbyes, names, places, openers, follow-up questions, tries, care lines, thread takes. */
+const STOCK_ID = /\.(general|ask|open|about|care|takes|try|tries)\./;
+/** A line that is only a question (ends with a question mark and holds no sentence of its own before it). */
+function isQuestion(text: string): boolean {
+  if (!/[?？]\s*$/.test(text)) return false;
+  return !/[.!。！]\s*\S/.test(text.replace(/[?？]\s*$/, ''));
+}
+/** Enough to be worth keeping: a few words, or (scripts without spaces) a few characters. */
+function hasContent(text: string): boolean {
+  return wordsOf(text) >= 4 || (wordsOf(text) <= 2 && text.replace(/[\s、。！？!?.,]/g, '').length >= 8);
 }
 
 /**

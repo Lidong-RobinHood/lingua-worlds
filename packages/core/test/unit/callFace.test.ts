@@ -77,12 +77,33 @@ describe('callEnd', () => {
   const rep = (transcript: ChatEntry[]): ChatReport => ({ turns: 3, said: 2, helped: 1, transcript });
   const P = (line: TutorText, source: 'prepared' | 'model' = 'prepared'): ChatEntry => ({ speaker: 'partner', line, source });
   const Y = (t: string, helped = false): ChatEntry => ({ speaker: 'learner', line: { text: t, gloss: {} }, ...(helped ? { helped: true } : {}) });
-  it('keeps at most three glossed lines of hers, the ones before a helped reply first, each once, never model lines or unglossed ones', () => {
-    const r = rep([P(L('Hola a todos los amigos', 'hello')), Y('hola'), P(L('Hola a todos los amigos', 'hello')), P(L('¿Y tú?', 'and you?')), Y('bien'), P(L('¿Dónde vives tú ahora?', 'where do you live')), Y('berlín', true), P(L('Qué bien', 'nice')), P(L('sin glosa', '')), P(L('modelo largo largo', 'x'), 'model'), Y('adiós'), P(L('Adiós, hasta luego amigo', 'bye'))]);
+  const Li = (text: string, gloss: string, id: string): TutorText => ({ ...L(text, gloss), id }) as TutorText;
+  it('keeps at most three glossed statements of hers that answer the learner: the ones before a helped reply first, each once, never model lines, unglossed lines, questions, greetings or stock lines', () => {
+    const r = rep([
+      P(Li('¡Hola! Soy Carmen todos los días', 'hello', 'x.chat.general.start.1')),
+      P(L('¿Cómo te llamas y de dónde eres?', 'name?')),
+      Y('hola'),
+      P(Li('Encantada, Pedro, qué bien conocerte hoy', 'nice', 'x.chat.general.nameKnown.1')),
+      P(L('Qué bien, a mí también me gusta la música', 'me too')),
+      P(L('Qué bien, a mí también me gusta la música', 'me too')),
+      P(L('¿Desde cuándo te gusta la música?', 'since when')),
+      Y('bien'),
+      P(L('Los domingos voy al mercado con mi hermana', 'sundays')),
+      Y('berlín', true),
+      P(L('Es una ciudad muy grande y bonita', 'big city')),
+      P(L('sin glosa pero con muchas palabras', '')),
+      P(L('modelo largo largo largo largo', 'x'), 'model'),
+      Y('adiós'),
+      P(Li('Adiós, hasta luego amigo mío', 'bye', 'x.chat.general.bye.1')),
+    ]);
     const e = callEnd(r, ['food', 'food', 'city']);
-    expect(e.keep.map((l) => l.text)).toEqual(['¿Dónde vives tú ahora?', '¿Y tú?', 'Qué bien']);
+    expect(e.keep.map((l) => l.text)).toEqual(['Los domingos voy al mercado con mi hermana', 'Es una ciudad muy grande y bonita', 'Qué bien, a mí también me gusta la música']);
     expect(e.keep).toHaveLength(3);
     expect(e.topics).toEqual(['food', 'food', 'city']);
+  });
+  it('shows nothing when there is nothing good: only greetings, names and stock questions', () => {
+    const r = rep([P(Li('¡Hola! Soy Carmen todos los días', 'hello', 'x.chat.general.start.1')), Y('hola'), P(Li('Encantada, Pedro, qué bien conocerte', 'nice', 'x.chat.general.nameKnown.1')), P(L('¿Y tú?', 'and you?')), Y('bien'), P(L('¿Dónde vives tú ahora?', 'where'))]);
+    expect(callEnd(r).keep).toEqual([]);
   });
   it('an empty call keeps nothing', () => {
     expect(callEnd(rep([]))).toEqual({ topics: [], keep: [] });

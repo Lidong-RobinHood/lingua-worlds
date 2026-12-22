@@ -111,9 +111,8 @@
   text prompt plus the guide's own earlier picture as reference); the mouth ("slightly open", "open") and blink layers are further frames of
   the same painted face. All three are **fictional persons**; no real person, photograph or other artist's work was used as a reference.
   The depth maps `d-*.webp` are grey images computed from our own pictures by a monocular depth network run once on the build machine
-  (licence of that network: open question, see `licence-ledger.csv` row `portrait-depth-network`). The pictures are built into WebP files by
+  (Depth Anything V2 Small, Apache-2.0; ledger row `portrait-depth-network`). The pictures are built into WebP files by
   `tools/content-pipeline/py/portrait_kit.py` (colour-matched, feathered layers) and hosted outside the app bundle. Licence CC BY 4.0 for the
-  pictures as our own output; the model licence is in the ledger. The Margaux and Haruko kits get their mouth and blink layers when those frames
-  are painted; each new file gets its name added here.
+  pictures as our own output; the model licences are in the ledger. Each new file gets its name added here.
 - **Call screen art** `apps/web/src/features/call/live.ts`, `Portrait.tsx`, `call.css`: own code (the shader is the approved prototype's, written by
   Claude Code for the owner); no third-party art.

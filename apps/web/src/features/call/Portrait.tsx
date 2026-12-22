@@ -23,9 +23,11 @@ export interface PortraitProps {
   still: boolean;
   night: boolean;
   paused: boolean;
+  /** a small round head (the face centred) instead of the whole picture */
+  head?: boolean;
 }
 
-export function Portrait({ kit, urls, fallback, label, speaking, level, nod, still, night, paused }: PortraitProps) {
+export function Portrait({ kit, urls, fallback, label, speaking, level, nod, still, night, paused, head = false }: PortraitProps) {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const live = useRef({ speaking, level, still, night, paused, drag: 0 });
@@ -49,7 +51,7 @@ export function Portrait({ kit, urls, fallback, label, speaking, level, nod, sti
   useEffect(() => {
     const el = cv.current;
     if (!el || !kit || !urls) return;
-    let painter: Painter | null = mode === 'gl' ? webglPainter(el, kit, urls, () => setMode('flat')) : flatPainter(el, kit, urls);
+    let painter: Painter | null = mode === 'gl' ? webglPainter(el, kit, urls, () => setMode('flat'), head) : flatPainter(el, kit, urls, head);
     if (!painter && mode === 'gl') {
       // no WebGL: the same picture on a 2D canvas needs a canvas that never had a webgl context
       setMode('flat');
@@ -103,7 +105,7 @@ export function Portrait({ kit, urls, fallback, label, speaking, level, nod, sti
       p.release();
       painter = null;
     };
-  }, [kit, urls, mode]);
+  }, [kit, urls, mode, head]);
 
   function turn(ev: React.PointerEvent) {
     const b = box.current?.getBoundingClientRect();
@@ -113,10 +115,10 @@ export function Portrait({ kit, urls, fallback, label, speaking, level, nod, sti
   }
   const drawn = !kit || !urls || state === 'failed';
   return (
-    <div className="call-stage" ref={box} data-testid="call-portrait" data-state={drawn ? 'drawn' : state} data-mode={mode} data-speaking={speaking ? 'true' : 'false'} onPointerMove={turn} onPointerLeave={() => ((live.current.drag = 0), wake.current())}>
+    <div className={head ? 'call-stage call-head-round' : 'call-stage'} ref={box} data-testid="call-portrait" data-state={drawn ? 'drawn' : state} data-mode={mode} data-speaking={speaking ? 'true' : 'false'} onPointerMove={turn} onPointerLeave={() => ((live.current.drag = 0), wake.current())}>
       {drawn ? (
         <span className="call-drawn" role="img" aria-label={label}>
-          {fallback && <GuidePortrait parts={fallback} size={160} />}
+          {fallback && <GuidePortrait parts={fallback} size={head ? 64 : 160} />}
         </span>
       ) : (
         <canvas key={mode} ref={cv} role="img" aria-label={label} className={night && mode === 'flat' ? 'is-night' : undefined} />

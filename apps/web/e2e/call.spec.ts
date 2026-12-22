@@ -164,6 +164,10 @@ test('call (ES): danger line is always shown as text with its meaning, whatever 
   await expect(page.getByTestId('call-danger')).toContainText(/emerg/i);
   await expect(page.getByTestId('call-danger').getByTestId('chat-danger-gloss')).toContainText(/emergency/);
   await expect(page.getByTestId('chat-subs')).toBeDisabled();
+  // after a danger line her calm line comes first, the learner's sentence is not repeated under it, Speak is quiet
+  await expect(page.getByTestId('call-said')).toHaveCount(0);
+  await expect(page.getByTestId('call-speak')).toHaveAttribute('data-quiet', 'true');
+  await expect(page.getByTestId('chat-help')).toHaveCount(0);
   await shot(page, 'es-danger-360');
   await axe(page);
 });
@@ -285,4 +289,73 @@ test('call (ES): 360 and 1240 px, light and dark, keyboard never covers the inpu
   await shot(page, 'es-after-360-light');
   await page.setViewportSize({ width: 1240, height: 860 });
   await shot(page, 'es-after-1240');
+});
+
+/** The text version: her last line is always whole, between the talk and the input, whatever the screen and keyboard. */
+for (const [w, h] of [[320, 640], [360, 740], [360, 380]] as const) {
+  test(`call (ES): typing view at ${w}x${h} shows her whole last line above the input, with its meaning`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await fakeVoice(page);
+    await hideBuiltInAi(page);
+    await page.setViewportSize({ width: w, height: h });
+    await toCall(page);
+    await page.getByTestId('call-start').click();
+    await page.getByTestId('call-type').click();
+    await say(page, 'Me llamo Pedro y vivo en Berlín');
+    await say(page, 'Me gusta la música');
+    await page.getByTestId('chat-mean').click();
+    await expect(page.getByTestId('chat-meaning').first()).toBeVisible();
+    const last = page.getByTestId('chat-last');
+    const box = (await last.boundingBox())!;
+    const input = (await page.getByTestId('chat-input').boundingBox())!;
+    const head = (await page.getByTestId('call-portrait').boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(head.y + head.height - 1); // not under the picture
+    expect(box.y + box.height).toBeLessThanOrEqual(input.y + 1); // not under the input
+    expect(box.y + box.height).toBeLessThanOrEqual(h);
+    expect(await last.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true); // nothing of it is cut
+    expect(head.width).toBeLessThanOrEqual(80); // a small round head, not a strip of the picture
+    expect(input.y + input.height).toBeLessThanOrEqual(h + 1);
+    await shot(page, `es-typing-${w}x${h}`);
+  });
+}
+
+test('call (ES): the end shows a round head, no greeting among the lines worth keeping', async ({ page }) => {
+  test.setTimeout(90_000);
+  await fakeVoice(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await toCall(page);
+  await page.getByTestId('call-start').click();
+  await page.getByTestId('call-type').click();
+  await say(page, 'Me llamo Pedro y vivo en Berlín');
+  await say(page, 'Me gusta la música');
+  await page.getByTestId('call-hangup').click();
+  await expect(page.getByTestId('call-end')).toBeVisible();
+  const head = (await page.getByTestId('call-portrait').boundingBox())!;
+  expect(head.width).toBeLessThanOrEqual(80);
+  expect(Math.abs(head.width - head.height)).toBeLessThanOrEqual(1);
+  const keep = page.getByTestId('call-keep');
+  if (await keep.count()) {
+    await expect(keep).not.toContainText(/Soy Carmen|Encantada|¿Cómo te llamas/);
+    await expect(keep).not.toContainText('?');
+  }
+  await shot(page, 'es-after-head-360');
+});
+
+test('call (JA): the app language shows her name as on Practice (Call Haruko), the picture shows the native name with the gloss', async ({ page }) => {
+  test.setTimeout(90_000);
+  await fakeVoice(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await toCall(page, 'ja');
+  await expect(page.getByTestId('call-start')).toHaveText('Call Haruko');
+  await expect(page.getByTestId('call-honest')).toContainText('Haruko is a character');
+  await expect(page.getByTestId('chat-details')).toContainText('How Haruko answers');
+  await expect(page.getByTestId('chat-persona')).toHaveText('春子さん');
+  await expect(page.getByTestId('call-gloss')).toHaveText('Haruko');
+  await page.getByTestId('call-start').click();
+  await expect(page.getByTestId('call-gloss')).toBeVisible();
+  // a subtitle never breaks inside a word: every phrase group is one unbreakable piece
+  await page.getByTestId('chat-subs').click();
+  const broken = await page.getByTestId('call-bubble').evaluate((el) => [...el.querySelectorAll('span[style*="nowrap"]')].filter((n) => n.getClientRects().length > 1).length);
+  expect(broken).toBe(0);
+  await shot(page, 'ja-subs-name-360');
 });

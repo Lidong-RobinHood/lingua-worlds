@@ -19,6 +19,7 @@ import { TapText } from '../session/TapText';
 import { SpeakBox, useSpeechRoute } from '../speech/SpeakBox';
 import { useTPartner, type TPartner } from '../partner/useTPartner';
 import { Portrait } from './Portrait';
+import { Phrased } from './phrases';
 import { useChatTalk, type Entry } from './useChatTalk';
 import './call.css';
 
@@ -34,6 +35,8 @@ export function Call({ lang }: { lang?: string }) {
   const [data, setData] = useState<PackChat | null | undefined>();
   const [kit, setKit] = useState<PackPortrait | null | undefined>();
   const [parts, setParts] = useState<PortraitParts | undefined>();
+  const [gname, setGname] = useState<string | undefined>();
+  const { lang: uiLang } = useI18n();
   useEffect(() => {
     let live = true;
     setData(undefined);
@@ -47,13 +50,17 @@ export function Call({ lang }: { lang?: string }) {
       () => live && setKit(null),
     );
     void entry?.pack.journey?.load().then(
-      (j) => live && setParts(j.guide.portrait),
+      (j) => {
+        if (!live) return;
+        setParts(j.guide.portrait);
+        setGname(j.guide.name.gloss[uiLang] ?? j.guide.name.text); // the name as the learner reads it in the app language (as on Practice)
+      },
       () => undefined,
     );
     return () => {
       live = false;
     };
-  }, [entry]);
+  }, [entry, uiLang]);
   if (!entry || data === null) {
     return (
       <main className="call-screen call-plain" data-testid="call-screen" data-phase="none">
@@ -74,12 +81,12 @@ export function Call({ lang }: { lang?: string }) {
       </main>
     );
   }
-  return <CallView key={entry.pack.manifest.lang} entry={entry} data={data} kit={kit ?? undefined} parts={parts} tp={tp} />;
+  return <CallView key={entry.pack.manifest.lang} entry={entry} data={data} kit={kit ?? undefined} parts={parts} gname={gname} tp={tp} />;
 }
 
 type Mode = 'call' | 'type';
 
-function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: PackChat; kit: PackPortrait | undefined; parts: PortraitParts | undefined; tp: TPartner }) {
+function CallView({ entry, data, kit, parts, gname, tp }: { entry: PackEntry; data: PackChat; kit: PackPortrait | undefined; parts: PortraitParts | undefined; gname: string | undefined; tp: TPartner }) {
   const s = useServices();
   const nav = useNav();
   const { t } = useI18n();
@@ -132,7 +139,8 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
   const danger = !!current?.danger;
   const subs = tutor ? tutor.callSubtitles({ sound: talk.sound, wanted: subsWanted, danger }) : { text: true, auto: true };
   const gloss = (x: { gloss: Record<string, string> }) => x.gloss[sl] ?? x.gloss[fb] ?? '';
-  const name = persona.name;
+  const native = persona.name; // on the picture, as the pack writes it
+  const name = gname || native; // in the app's sentences, in the app language ("Call Haruko")
   const label = tp('call.portrait', { name, role });
   const kitUrls = useMemo(() => {
     if (!kit) return undefined;
@@ -209,8 +217,21 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
   };
 
   const showAi = current?.source === 'model';
-  const portrait = (
-    <Portrait kit={kit} urls={kitUrls} fallback={parts} label={label} speaking={talk.speaking && !hidden} level={talk.level} nod={nod} still={appearance.still} night={appearance.night} paused={hidden || phase === 'after'} />
+  const portraitEl = (head: boolean) => (
+    <Portrait kit={kit} urls={kitUrls} fallback={parts} label={label} speaking={talk.speaking && !hidden} level={talk.level} nod={nod} still={appearance.still} night={appearance.night} paused={hidden || phase === 'after'} head={head} />
+  );
+  const portrait = portraitEl(false);
+  const whoChip = (
+    <div className="call-who-wrap">
+      <h1 className="call-chip call-who" lang={tl} data-testid="chat-persona">
+        {native}
+      </h1>
+      {name !== native && (
+        <span className="call-gloss" data-testid="call-gloss">
+          {name}
+        </span>
+      )}
+    </div>
   );
   const header = (
     <div className="call-head">
@@ -219,9 +240,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
           <Icon name="back" />
         </button>
       ) : null}
-      <h1 className="call-chip call-who" lang={tl} data-testid="chat-persona">
-        {name}
-      </h1>
+      {whoChip}
       {phase === 'call' && (
         <span className="call-chip call-time" role="timer" aria-label={tp('call.time')} data-testid="call-time">
           {tutor ? tutor.callClock(sec) : '0:00'}
@@ -286,9 +305,12 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
   if (phase === 'after') {
     return (
       <main className="call-screen call-after" data-testid="call-screen" data-phase="after" data-guide={persona.id}>
-        <div className="call-top call-top-small">
-          {portrait}
-          {header}
+        <div className="call-bar">
+          <button type="button" className="call-chip call-iconbtn" aria-label={tp('call.back')} data-testid="call-back" onClick={() => nav.go('/practice')}>
+            <Icon name="back" />
+          </button>
+          {portraitEl(true)}
+          {whoChip}
         </div>
         <div className="call-body" data-testid="call-end" aria-live="polite">
           <h2 className="call-end-title">{tp('call.end.title')}</h2>
@@ -385,7 +407,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
       {lines.map((l, k) => (
         <div key={k}>
           <p className="tl" lang={tl}>
-            {pack.text.typography.display(l.text)}
+            <Phrased text={pack.text.typography.display(l.text)} lang={tl} />
           </p>
           <p lang={sl} data-testid="chat-danger-gloss">
             {gloss(l)}
@@ -396,26 +418,43 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
   );
 
   if (mode === 'type') {
+    // the text version: a small round head, the talk so far, then her last line (always whole, with its meaning on a tap) right above the input
+    const past = talk.log.slice(0, Math.max(0, talk.log.length - (talk.log.length && talk.log[talk.log.length - 1]!.speaker === 'partner' ? lines.length : 0)));
     return (
       <main className="call-screen call-typing" data-testid="call-screen" data-phase="call" data-mode="type" data-guide={persona.id}>
-        <div className="call-top call-top-small">
-          {portrait}
-          {header}
+        <div className="call-bar">
+          {portraitEl(true)}
+          {whoChip}
+          <span className="call-chip call-time" role="timer" aria-label={tp('call.time')} data-testid="call-time">
+            {tutor ? tutor.callClock(sec) : '0:00'}
+          </span>
         </div>
-        <ol ref={list} className="call-list" aria-label={tp('call.messages')} data-testid="chat-history">
-          {talk.log.map((e, k) => (
-            <LogLine key={k} e={e} k={k} entry={entry} tl={tl} sl={sl} fb={fb} meaning={meaning && k >= talk.log.length - lines.length} tp={tp} />
+        <div className="call-scroll">
+          <ol ref={list} className="call-list" aria-label={tp('call.messages')} data-testid="chat-history">
+            {past.map((e, k) => (
+              <LogLine key={k} e={e} k={k} entry={entry} tl={tl} sl={sl} fb={fb} tp={tp} />
+            ))}
+          </ol>
+        </div>
+        <div className="call-last" data-testid="chat-last" aria-live="polite">
+          {lines.map((l, k) => (
+            <div key={k}>
+              <TapText entry={entry} id={`call.last.${k}`} text={l.text} gloss={l.gloss} />
+              {(danger || meaning) && (
+                <p className="small call-meaning" lang={sl} data-testid={danger ? 'chat-danger-gloss' : 'chat-meaning'}>
+                  {gloss(l) || tp('partner.chat.noGloss')}
+                </p>
+              )}
+            </div>
           ))}
-        </ol>
-        <section className="call-controls" data-testid="chat-turn">
-          {helpBlock}
           {showAi && (
-            <p className="small">
-              <span className="badge" data-testid="chat-ai-label">
-                {tp('partner.chat.ai')}
-              </span>
-            </p>
+            <span className="badge small" data-testid="chat-ai-label">
+              {tp('partner.chat.ai')}
+            </span>
           )}
+        </div>
+        <section className="call-controls" data-testid="chat-turn">
+          {!danger && helpBlock}
           {current?.fallback && talk.source !== 'prepared' && (
             <p className="small muted" data-testid="chat-fellback">
               {tp('partner.chat.fellBack')}
@@ -427,7 +466,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
               ref={input}
               className="tl call-input"
               lang={tl}
-              rows={2}
+              rows={1}
               data-testid="chat-input"
               placeholder={tp('partner.yourLine')}
               value={draft}
@@ -443,13 +482,15 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
               spellCheck={false}
             />
           </label>
-          <AccentBar chars={pack.input?.accentBar} lang={tl} target={input} value={draft} onChange={typing} label="" />
+          <div className="call-accents">
+            <AccentBar chars={pack.input?.accentBar} lang={tl} target={input} value={draft} onChange={typing} label="" />
+          </div>
           {talk.pending && (
             <p className="muted small" role="status" data-testid="chat-thinking">
               {tp('partner.chat.thinking', { name })}
             </p>
           )}
-          <button type="button" className="btn btn-primary btn-wide call-gold" data-testid="chat-send" disabled={!draft.trim() || talk.pending} onClick={() => void send(draft)}>
+          <button type="button" className={danger ? 'btn btn-wide' : 'btn btn-primary btn-wide call-gold'} data-testid="chat-send" disabled={!draft.trim() || talk.pending} onClick={() => void send(draft)}>
             {tp('call.send')}
           </button>
           <div className="call-tri">
@@ -493,7 +534,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
             <button type="button" className="call-bubble" data-testid="call-bubble" aria-describedby="call-bubble-hint" onClick={() => setMeaning((v) => !v)}>
               {lines.map((_l, k) => (
                 <span key={k} className="tl call-line" lang={tl}>
-                  {bubbleLines[k]}
+                  <Phrased text={bubbleLines[k]!} lang={tl} />
                 </span>
               ))}
               {meaning &&
@@ -549,7 +590,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
                 <span className="call-quiet">{tp('call.fix')}</span>
               </button>
             )
-          ) : said ? (
+          ) : said && !danger ? (
             <p className="call-said" data-testid="call-said">
               <span className="tl" lang={tl}>
                 {said}
@@ -569,9 +610,9 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
               </button>
             </p>
           )}
-          {helpBlock}
+          {!danger && helpBlock}
         </div>
-        <div className="call-speak" data-testid="call-speak">
+        <div className="call-speak" data-testid="call-speak" data-quiet={danger ? 'true' : 'false'}>
           {canRecognise ? (
             <SpeakBox
               mode="dictate"
@@ -590,7 +631,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
           ) : (
             <button
               type="button"
-              className="btn btn-primary btn-wide call-gold"
+              className={danger ? 'btn btn-wide' : 'btn btn-primary btn-wide call-gold'}
               data-testid="call-speak-fallback"
               disabled={!route}
               onClick={() => {
@@ -625,7 +666,7 @@ function CallView({ entry, data, kit, parts, tp }: { entry: PackEntry; data: Pac
   );
 }
 
-function LogLine({ e, k, entry, tl, sl, fb, meaning, tp }: { e: Entry; k: number; entry: PackEntry; tl: string; sl: string; fb: string; meaning: boolean; tp: TPartner }) {
+function LogLine({ e, k, entry, tl, sl, fb, tp }: { e: Entry; k: number; entry: PackEntry; tl: string; sl: string; fb: string; tp: TPartner }) {
   const g = e.line.gloss[sl] ?? e.line.gloss[fb] ?? '';
   return (
     <li data-speaker={e.speaker}>
@@ -633,8 +674,8 @@ function LogLine({ e, k, entry, tl, sl, fb, meaning, tp }: { e: Entry; k: number
         <>
           <TapText entry={entry} id={`call.${k}`} text={e.line.text} gloss={e.line.gloss} />
           {e.ai && <span className="badge small">{tp('partner.chat.ai')}</span>}
-          {(e.danger || meaning) && (
-            <p className="small" lang={sl} data-testid={e.danger ? 'chat-danger-gloss' : 'chat-meaning'}>
+          {e.danger && (
+            <p className="small" lang={sl} data-testid="chat-danger-gloss">
               {g || tp('partner.chat.noGloss')}
             </p>
           )}

@@ -2,7 +2,7 @@
 // says it again, first words, only then a whole line); a whole Spanish dialogue is finished with the network off; axe at 320 px.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { onboard, tab, openPracticeMore } from './helpers';
+import { onboard, tab } from './helpers';
 import { axe } from './aiHelpers';
 
 interface Intent { accepts: string[]; next: string }
@@ -14,13 +14,10 @@ test('partner (ES): sound first, help in steps, finish a dialogue offline, axe a
   await page.setViewportSize({ width: 320, height: 640 });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Practice');
-  await openPracticeMore(page);
-  await page.getByRole('button', { name: 'Write & talk' }).click();
-  await page.getByRole('button', { name: 'Conversation practice' }).click();
-  // the partner is one tap away and nothing asks for a key
-  await expect(page.getByTestId('partner-open')).toBeVisible();
+  // the call is one tap away and nothing asks for a key; the prepared situations are one quiet row on it (ADR-0104)
+  await expect(page.getByTestId('practice-call')).toBeVisible();
   await expect(page.getByTestId('consent-sheet')).toHaveCount(0);
-  await page.getByTestId('partner-open').click();
+  await page.getByTestId('practice-call').click();
   await page.getByTestId('call-situations').click();
   await page.getByTestId(`partner-card-${dialogue.id}`).click();
   await expect(page.getByTestId('partner-intro')).toBeVisible();

@@ -41,7 +41,13 @@ function load(src: string | undefined, optional: boolean): Promise<HTMLImageElem
 }
 
 /** The visible part of the 3:4 picture for a canvas of this shape: [x, y, width, height] as fractions of the picture (top-weighted, slightly zoomed). */
-export function fitOf(canvasAspect: number, face: PackPortrait['face'], pictureAspect = 0.75): [number, number, number, number] {
+export function fitOf(canvasAspect: number, face: PackPortrait['face'], pictureAspect = 0.75, head = false): [number, number, number, number] {
+  if (head) {
+    // a round head next to the talk: the face centred, with a little hair and shoulder around it
+    const w = Math.min(1, face[2] * 3.1);
+    const h = Math.min(1, (w * pictureAspect) / canvasAspect);
+    return [Math.min(1 - w, Math.max(0, face[0] - w / 2)), Math.min(1 - h, Math.max(0, face[1] + 0.02 - h / 2)), w, h];
+  }
   const z = 1.07;
   let w = 1 / z;
   let h = 1 / z;
@@ -61,7 +67,7 @@ function size(cv: HTMLCanvasElement, maxDpr: number): [number, number] {
   return [W, H];
 }
 
-export function webglPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: KitUrls, onLost: () => void): Painter | null {
+export function webglPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: KitUrls, onLost: () => void, head = false): Painter | null {
   const g = cv.getContext('webgl', { antialias: false });
   if (!g) return null;
   const prog = g.createProgram()!;
@@ -117,7 +123,7 @@ export function webglPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: Kit
       if (!ok || released || !cv.clientWidth) return;
       const [W, H] = size(cv, 2);
       g.viewport(0, 0, W, H);
-      g.uniform4fv(u('fit'), fitOf(W / H, kit.face, kit.size[0] / kit.size[1]));
+      g.uniform4fv(u('fit'), fitOf(W / H, kit.face, kit.size[0] / kit.size[1], head));
       g.uniform3fv(u('v'), f.v);
       g.uniform4fv(u('w'), f.w);
       g.uniform1f(u('ng'), night ? 1 : 0);
@@ -136,7 +142,7 @@ export function webglPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: Kit
 }
 
 /** The same picture without WebGL: the base drawn flat with the layers on top and a slight shift for the turn. */
-export function flatPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: KitUrls): Painter | null {
+export function flatPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: KitUrls, head = false): Painter | null {
   const c = cv.getContext('2d');
   if (!c) return null;
   let ims: (HTMLImageElement | null)[] = [];
@@ -150,7 +156,7 @@ export function flatPainter(cv: HTMLCanvasElement, kit: PackPortrait, urls: KitU
       const [base, m1, m2, ey] = ims;
       if (!base || released || !cv.clientWidth) return;
       const [W, H] = size(cv, 2);
-      const [fx, fy, fw, fh] = fitOf(W / H, kit.face, kit.size[0] / kit.size[1]);
+      const [fx, fy, fw, fh] = fitOf(W / H, kit.face, kit.size[0] / kit.size[1], head);
       const bw = base.naturalWidth;
       const bh = base.naturalHeight;
       const sx = Math.min(bw * (1 - fw), Math.max(0, bw * fx - f.v[0] * bw * 0.6));
