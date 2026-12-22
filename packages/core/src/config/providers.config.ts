@@ -33,6 +33,8 @@ export const PROVIDER_IDS = {
   whisperLocal: 'whisper-local',
   /** ADR-0066: the browser's built-in on-device language model (Chrome's Prompt API), where it exists. */
   onDevice: 'on-device-llm',
+  /** ADR-0095: an open language model the learner downloaded (runs on the device; free chat only). */
+  localModel: 'local-model',
 } as const;
 
 /** Suggested chain when the learner adds keys (PROMPTS §0.1, ADR-0031). Gemini is never suggested. */

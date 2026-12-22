@@ -11,10 +11,12 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
-import { ConsentSheet, DataUse, UnlockPrompt } from '../ai/AiGate';
+import { ConsentSheet, DataUse, RegionNote, UnlockPrompt } from '../ai/AiGate';
 import { LocalSpeechCard, SpeechRouteLine } from '../speech/LocalSpeechCard';
 import { AiHelpers } from '../ai/AiHelpers';
 import { PassphraseSetup } from '../ai/FreeKeyGuide';
+import { LocalModels } from '../models/LocalModels';
+import '../models/models.css';
 import { HeadInfo } from '../../ui/components/InfoButton';
 
 interface VaultState {
@@ -151,11 +153,12 @@ export function AiSettings() {
             <h3 id={`prov-${p.meta.id}`}>{p.meta.label}</h3>
             {(p.meta.id === PROVIDER_IDS.mistral || p.meta.id === PROVIDER_IDS.groq) && <span className="badge">{t('ai.suggested')}</span>}
           </div>
-          <label className="row">
+          <label className="ai-switch">
             <input type="checkbox" checked={inChain('llm', p.meta.id)} onChange={(e) => toggle('llm', ai.llmProviders, p.meta.id, e.target.checked)} />
             <span>{t('ai.use', { provider: p.meta.label })}</span>
           </label>
-          <DataUse meta={p.meta} />
+          {/* the data-use badge appears once per provider, when the learner turns that provider on (the consent sheet shows it again before any request) */}
+          {inChain('llm', p.meta.id) ? <DataUse meta={p.meta} /> : <RegionNote meta={p.meta} />}
           <ModelField p={p} value={rowOf('llm')?.modelOverrides?.[p.meta.id] ?? ''} onSave={(m) => setModel(p.meta.id, m)} />
           <KeyField p={p} has={!!keys[p.keyId]} vault={vault} onChange={() => void refresh()} />
           <div className="row">
@@ -167,6 +170,8 @@ export function AiSettings() {
         </section>
       ))}
 
+      <LocalModels />
+
       <h2>{t('ai.stt.title')}</h2>
       <p className="muted small">{t('ai.stt.help')}</p>
       <SpeechRouteLine lang={speechLang} stamp={rows} />
@@ -176,11 +181,11 @@ export function AiSettings() {
         .map((p) => (
           <section key={p.meta.id} className="card stack" aria-labelledby={`prov-${p.meta.id}`} data-testid={`provider-${p.meta.id}`}>
             <h3 id={`prov-${p.meta.id}`}>{p.meta.label}</h3>
-            <label className="row">
+            <label className="ai-switch">
               <input type="checkbox" checked={inChain('stt', p.meta.id)} onChange={(e) => toggle('stt', ai.sttProviders, p.meta.id, e.target.checked)} />
               <span>{t('ai.use', { provider: p.meta.label })}</span>
             </label>
-            <DataUse meta={p.meta} />
+            {inChain('stt', p.meta.id) ? <DataUse meta={p.meta} /> : <RegionNote meta={p.meta} />}
             {p.meta.needsKey && <p className="small muted">{keys[p.keyId] ? t('ai.stt.sharedKeySaved') : t('ai.stt.sharedKey')}</p>}
           </section>
         ))}

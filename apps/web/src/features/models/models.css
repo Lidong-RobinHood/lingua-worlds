@@ -1,0 +1,11 @@
+/* ADR-0095: the optional model list. Calm, no red; every control keeps a 44 px tap area. */
+.lm-fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: var(--fw-bold); }
+.lm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.lm-row-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.lm-row-head h4 { margin: 0; }
+.lm-acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.lm-acts .btn, .lm-acts .linkbtn { min-height: 44px; }
+.lm-bar { width: 100%; height: 10px; }
+/* a switch row: the whole row is the tap area (AiHelpers) */
+.ai-switch { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; cursor: pointer; }
+.ai-switch input[type='checkbox'] { width: 24px; height: 24px; flex: none; margin: 10px; }
