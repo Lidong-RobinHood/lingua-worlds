@@ -35,7 +35,7 @@ const WritingCoach = lazy(() => import('../features/write/WritingCoach').then((m
 const Conversation = lazy(() => import('../features/talk/Conversation').then((m) => ({ default: m.Conversation })));
 const Partner = lazy(() => import('../features/partner/Partner').then((m) => ({ default: m.Partner })));
 const PartnerList = lazy(() => import('../features/partner/PartnerList').then((m) => ({ default: m.PartnerList })));
-const Chat = lazy(() => import('../features/partner/Chat').then((m) => ({ default: m.Chat })));
+const Call = lazy(() => import('../features/call/Call').then((m) => ({ default: m.Call })));
 const HowDoISay = lazy(() => import('../features/partner/HowDoISay').then((m) => ({ default: m.HowDoISay })));
 const SttCheck = lazy(() => import('../features/speech/SttCheck').then((m) => ({ default: m.SttCheck })));
 const ReaderList = lazy(() => import('../features/reader/ReaderList').then((m) => ({ default: m.ReaderList })));
@@ -194,9 +194,10 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'languages') screen = <MyLanguages key={query.added ?? ''} add={query.add === '1'} {...(query.added ? { added: query.added } : {})} />;
   else if (head === 'write' && arg) screen = <WritingCoach key={arg} taskId={arg} lang={query.lang ?? ''} />;
   else if (head === 'write') screen = <PracticeList key="write" kind="write" />;
-  else if (head === 'partner' && arg === 'chat') screen = <Chat key={`chat-${query.lang}`} lang={query.lang ?? ''} />;
+  // ADR-0104: the call is the partner's front door; the prepared situations are one row away (`/partner/situations`); `/partner/chat` is the old address
+  else if (head === 'partner' && (arg === 'chat' || !arg)) screen = <Call key={`call-${query.lang}`} {...(query.lang ? { lang: query.lang } : {})} />;
+  else if (head === 'partner' && arg === 'situations') screen = <PartnerList key="partner" />;
   else if (head === 'partner' && arg) screen = <Partner key={`${arg}-${query.lang}`} dialogueId={decodeURIComponent(arg)} lang={query.lang ?? ''} />;
-  else if (head === 'partner') screen = <PartnerList key="partner" />;
   else if (head === 'phrase') screen = <HowDoISay key="phrase" />;
   else if (head === 'talk' && arg) screen = <Conversation key={arg} scenarioId={arg} lang={query.lang ?? ''} />;
   else if (head === 'speech-check' && arg) screen = <SttCheck key={arg} lang={arg} />;

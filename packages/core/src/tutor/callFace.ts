@@ -118,3 +118,16 @@ export function callEnd(report: ChatReport, topics: readonly string[] = []): Cal
   ranked.sort((a, b) => Number(b.need) - Number(a.need) || a.len - b.len || a.at - b.at);
   return { topics: [...topics], keep: ranked.slice(0, CALL.keepMax).map((r) => r.line) };
 }
+
+/**
+ * The device voice that fits the guide best (only used when no recording of the line exists): the first voice whose name holds one of the
+ * pack's hints (best hint first, case-insensitive); none when no hint matches (the device default is used then).
+ */
+export function pickVoice(voices: readonly { id: string; label: string }[], hints: readonly string[] = []): string | undefined {
+  for (const h of hints) {
+    const w = h.toLowerCase();
+    const v = voices.find((x) => x.label.toLowerCase().includes(w) || x.id.toLowerCase().includes(w));
+    if (v) return v.id;
+  }
+  return undefined;
+}

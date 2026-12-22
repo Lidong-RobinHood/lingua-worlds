@@ -1,7 +1,7 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
 import type { CornerService, ExternalLinks } from '@lw/core';
-import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, QuizService, DrillService, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, QuizService, DrillService, AppearancePort, PagePort, Sfx, TTS } from '@lw/core';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -83,6 +83,8 @@ export interface Services {
   corner: CornerService;
   /** ADR-0058: opens a corner card's link in the browser, only on a tap (adapter; https only, no prefetch). */
   links: ExternalLinks;
+  /** ADR-0104: page visibility and a read of the small device preferences (the call screen pauses in the background and says its first-call line once). */
+  page?: PagePort;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }

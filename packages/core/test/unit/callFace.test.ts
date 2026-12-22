@@ -1,6 +1,6 @@
 // ADR-0104 call screen: the pure face, the subtitle rule, the help clock and the short end of a call (toy data, no language).
 import { describe, expect, it } from 'vitest';
-import { FaceMotion, callClock, callEnd, callSubtitles, helpClockRunning, lid, rhythm } from '../../src/tutor';
+import { FaceMotion, callClock, pickVoice, callEnd, callSubtitles, helpClockRunning, lid, rhythm } from '../../src/tutor';
 import type { ChatEntry, ChatReport, TutorText } from '../../src/tutor';
 
 const L = (text: string, gloss = text): TutorText => ({ text, gloss: gloss ? { en: gloss } : {} });
@@ -86,5 +86,15 @@ describe('callEnd', () => {
   });
   it('an empty call keeps nothing', () => {
     expect(callEnd(rep([]))).toEqual({ topics: [], keep: [] });
+  });
+});
+
+describe('pickVoice', () => {
+  const v = [{ id: 'a', label: 'Voice One (male)' }, { id: 'b', label: 'Ana (Female)' }, { id: 'c', label: 'Mia' }];
+  it('takes the first voice that holds the best hint, else none', () => {
+    expect(pickVoice(v, ['mia', 'female'])).toBe('c');
+    expect(pickVoice(v, ['nobody', 'female'])).toBe('b');
+    expect(pickVoice(v, ['zzz'])).toBeUndefined();
+    expect(pickVoice(v)).toBeUndefined();
   });
 });

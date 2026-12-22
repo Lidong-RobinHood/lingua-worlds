@@ -169,6 +169,8 @@ export interface PagePort {
   subscribe(cb: (hidden: boolean) => void): () => void;
   /** A small device preference written by `Services.savePref` (undefined when never written or storage is blocked). */
   readPref(key: string): string | undefined;
+  /** URL of a file the app hosts next to itself (`portraits/<lang>/<file>`), for the app's base path (golden rule 14). */
+  assetUrl(path: string): string;
 }
 
 export interface EpisodeChapterAction {

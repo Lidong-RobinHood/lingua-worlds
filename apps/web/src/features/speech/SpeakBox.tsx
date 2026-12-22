@@ -67,6 +67,8 @@ export interface SpeakBoxProps {
   /** ADR-0090 (item 13): one mic button only — the route line and the setup link live behind the caller's ⓘ
    * (`SpeechRouteInfo`), and "Play the model" waits for the learner's own recording */
   compact?: boolean;
+  /** ADR-0104 (call screen): told when the phase changes, so the call can pause its help clock while the learner speaks */
+  onPhase?(phase: 'idle' | 'listening' | 'working' | 'result'): void;
 }
 
 /** The route said in one line, with the setup link when a recogniser could be switched on (for an ⓘ sheet). */
@@ -89,7 +91,7 @@ export function SpeechRouteInfo({ lang }: { lang: string }) {
   );
 }
 
-export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, onTyping, compact }: SpeakBoxProps) {
+export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, onTyping, compact, onPhase }: SpeakBoxProps) {
   const s = useServices();
   const t = useTSpeak();
   const nav = useNav();
@@ -104,6 +106,9 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
   const session = useRef<SttSession | null>(null);
   const mine = useRef<BlobLike | null>(null);
   const live = useRef(true);
+  useEffect(() => {
+    onPhase?.(phase);
+  }, [phase]);
   /** the result (self-check or what was heard): scrolled into view above a lesson's sticky Continue (learner check 7 Dec 2026) */
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => {

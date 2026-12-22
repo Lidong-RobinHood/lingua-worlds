@@ -3,7 +3,7 @@
 import type { PagePort } from '@lw/core';
 import { localPrefs } from './locale';
 
-export function webPage(): PagePort {
+export function webPage(base: string): PagePort {
   return {
     hidden: () => document.visibilityState === 'hidden',
     subscribe(cb) {
@@ -16,5 +16,6 @@ export function webPage(): PagePort {
       };
     },
     readPref: (key) => localPrefs.get(key) ?? undefined,
+    assetUrl: (path) => `${base}${path}`,
   };
 }

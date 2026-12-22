@@ -110,6 +110,7 @@ export function compose(p: PlatformDeps): Services {
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
     ...(p.tts ? { tts: p.tts } : {}),
+    ...(p.page ? { page: p.page } : {}),
     ...(p.online ? { online: p.online } : {}),
   };
 }

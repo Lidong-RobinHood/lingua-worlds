@@ -1,5 +1,5 @@
 // What the platform hands to the composition root (compose.ts) and, from there, to the AI composition (aiCompose.ts).
-import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS, ExternalLinks } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, PagePort, Sfx, TTS, ExternalLinks } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import type { Services } from '../state/services';
 
@@ -28,6 +28,8 @@ export interface PlatformDeps {
   sfx: Sfx;
   /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
+  /** ADR-0104: page visibility and device preferences (call screen). */
+  page?: PagePort;
   /** Connectivity for the offline badge. */
   online?: Services['online'];
   /** ADR-0058: external links of the Library corner (default: the browser adapter). */
