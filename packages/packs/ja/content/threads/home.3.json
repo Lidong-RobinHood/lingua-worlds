@@ -1,0 +1,852 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "hikkoshi",
+   "level": "B1",
+   "title": [
+    "引っ越し",
+    "Moving house",
+    "Der Umzug",
+    "搬家"
+   ],
+   "opener": {
+    "examples": [
+     "先月、引っ越しました",
+     "去年、新しい町に引っ越しました",
+     "先週、引っ越しました",
+     "やっと引っ越しが終わりました",
+     "新しい家に引っ越しました",
+     "最近、引っ越しをしました",
+     "引っ越しを終えました",
+     "この前、引っ越しました"
+    ],
+    "react": [
+     [
+      "引っ越しですか。それは、お疲れさまでした。",
+      "You moved? That must have been a lot of work.",
+      "Du bist umgezogen? Da hattest du viel zu tun.",
+      "搬家了啊。辛苦了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "引っ越",
+      "ひっこし",
+      "引越"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "新しい家は、どうですか？",
+       "How is the new place?",
+       "Wie ist die neue Wohnung?",
+       "新家怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "新しい家の住み心地は、どうですか？",
+       "How does it feel to live there?",
+       "Wie wohnt es sich dort?",
+       "住起来感觉怎么样？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "気に入っています",
+        "いい家です",
+        "快適です",
+        "広くなりました",
+        "とてもいいです",
+        "住みやすいです",
+        "すごく気に入っています",
+        "いい家",
+        "とてもいい",
+        "住みやすい"
+       ],
+       "react": [
+        [
+         "よかったです。いい家に会えましたね。",
+         "I am glad. You found a good home.",
+         "Wie schön. Da hast du ein gutes Zuhause gefunden.",
+         "太好了。遇到了一个好家呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "notyet",
+       "examples": [
+        "まだ慣れていません",
+        "少し不便です",
+        "まだ片づいていません",
+        "慣れません",
+        "落ち着きません",
+        "まだ箱だらけです",
+        "まだ分かりません",
+        "少し不便",
+        "まだ箱だらけ"
+       ],
+       "react": [
+        [
+         "分かります。私も、しばらく箱が机がわりでした。",
+         "I know. For a while a box was my table too.",
+         "Das kenne ich. Bei mir war eine Weile ein Karton der Tisch.",
+         "我懂。我也有一阵子拿箱子当桌子。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "五年前に今の家に引っ越して、すぐ気に入りました。",
+       "I moved to my current home five years ago and liked it at once.",
+       "Ich bin vor fünf Jahren in mein jetziges Haus gezogen und mochte es gleich.",
+       "我五年前搬到现在的家，马上就喜欢上了。"
+      ]
+     ],
+     "taken": [
+      [
+       "私も五年前に引っ越して、まず近所を歩きました。",
+       "I moved five years ago too, and walked around first.",
+       "Ich bin vor fünf Jahren umgezogen und erst mal herumspaziert.",
+       "我五年前也搬过家，先在附近走了走。"
+      ],
+      [
+       "新しい家は、音もにおいも違いますよね。",
+       "A new home sounds and smells different.",
+       "In einem neuen Zuhause klingt und riecht alles anders.",
+       "新家的声音和气味都不一样呢。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いちばん大変だったのは、何ですか？",
+       "What was the hardest part?",
+       "Was war am schwierigsten?",
+       "最辛苦的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "引っ越しで、何が大変でしたか？",
+       "What was difficult about the move?",
+       "Was war beim Umzug mühsam?",
+       "搬家时什么最麻烦？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "pack",
+       "examples": [
+        "荷造りです",
+        "荷物です",
+        "段ボールです",
+        "片づけです",
+        "荷物を運ぶことです",
+        "荷物が多すぎました",
+        "にづくりです",
+        "荷造り",
+        "段ボール",
+        "片づけ",
+        "荷物を運ぶこと",
+        "にづくり"
+       ],
+       "react": [
+        [
+         "こんなに持っていたのかと、びっくりしますよね。",
+         "You are amazed at how much you own.",
+         "Man staunt, wie viel man besitzt.",
+         "会吓一跳：原来我有这么多东西。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "paper",
+       "examples": [
+        "手続きです",
+        "書類です",
+        "電気やガスです",
+        "役所です",
+        "住所の変更です",
+        "手続きが多かったです",
+        "連絡です",
+        "手続き",
+        "電気やガス",
+        "住所の変更",
+        "手続きが多かった"
+       ],
+       "react": [
+        [
+         "同じ住所を、何回も書くんですよね。",
+         "You write the same address over and over.",
+         "Man schreibt immer wieder dieselbe Adresse.",
+         "同一个地址要写好多遍呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "leave",
+       "examples": [
+        "前の町を離れることです",
+        "友だちと別れることです",
+        "前の家が好きでした",
+        "さびしかったです",
+        "慣れた町を出ることです",
+        "お別れです",
+        "前の町を離れること",
+        "友だちと別れること",
+        "さびしかった",
+        "慣れた町を出ること",
+        "お別れ"
+       ],
+       "react": [
+        [
+         "慣れた町を離れるのは、名残おしいですよね。",
+         "It is sad to leave a town you know.",
+         "Eine vertraute Stadt zu verlassen, ist traurig.",
+         "离开熟悉的城市，总有些舍不得。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "荷造りより、荷ほどきのほうが大変でした。",
+       "For me, unpacking was harder than packing.",
+       "Für mich war das Auspacken schwerer als das Packen.",
+       "对我来说，拆箱比打包更累。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、荷ほどきの途中で、何度もお茶を飲みました。",
+       "I stopped for tea many times while unpacking.",
+       "Beim Auspacken habe ich ständig Teepausen gemacht.",
+       "我拆行李时，中途喝了好几次茶。"
+      ],
+      [
+       "本当に、お疲れさまでした。",
+       "You really deserve a rest.",
+       "Da hast du wirklich viel geschafft.",
+       "真是辛苦了。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "新しい町で、最初に行きたい場所は、どこですか？",
+       "Which place in the new town do you want to visit first?",
+       "Welchen Ort in der neuen Stadt willst du zuerst besuchen?",
+       "在新的城市里，你最想先去哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "まず、どこに行ってみたいですか？",
+       "Where would you like to go first?",
+       "Wohin möchtest du zuerst gehen?",
+       "你想先去哪里看看？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "shop",
+       "examples": [
+        "スーパーです",
+        "市場です",
+        "お店です",
+        "商店街です",
+        "パン屋です",
+        "本屋です",
+        "コンビニです",
+        "カフェです",
+        "スーパー",
+        "商店街",
+        "パン屋",
+        "コンビニ",
+        "カフェ"
+       ],
+       "react": [
+        [
+         "そこが決まると、暮らしが落ち着きますよね。",
+         "Once you have that, daily life settles down.",
+         "Wenn man das gefunden hat, kommt Ruhe in den Alltag.",
+         "找到了那里，生活就安定下来了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "green",
+       "examples": [
+        "公園です",
+        "川です",
+        "散歩道です",
+        "海です",
+        "山です",
+        "近くの公園です",
+        "お寺です",
+        "散歩道",
+        "近くの公園"
+       ],
+       "react": [
+        [
+         "散歩しながら、少しずつ道を覚えられますね。",
+         "On walks you get to know the streets bit by bit.",
+         "Beim Spazieren lernt man nach und nach die Wege.",
+         "边散步边慢慢认路，挺好的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "station",
+       "examples": [
+        "駅です",
+        "図書館です",
+        "学校です",
+        "会社です",
+        "役所です",
+        "郵便局です",
+        "図書館",
+        "郵便局"
+       ],
+       "react": [
+        [
+         "まず必要な場所からですね。しっかりしています。",
+         "The useful places first. Very sensible.",
+         "Erst die wichtigen Orte. Sehr vernünftig.",
+         "先从必要的地方开始啊。真周到。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "undecided",
+       "examples": [
+        "まだ決めていません",
+        "特にありません",
+        "まだありません",
+        "まだわかりません",
+        "ありません",
+        "決めていません"
+       ],
+       "react": [
+        [
+         "ぶらぶら歩いて、見つけるのも楽しいですよ。",
+         "Strolling around and finding things is fun too.",
+         "Einfach bummeln und entdecken macht auch Spaß.",
+         "随便走走，慢慢发现也很有趣。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "まず市場に行って、お店の人にあいさつしました。",
+       "I went to the market first and greeted the shopkeepers.",
+       "Ich bin zuerst auf den Markt gegangen und habe die Händler begrüßt.",
+       "我先去了市场，向店里的人打了招呼。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、まず市場へ行って、大根を買いました。",
+       "I went to the market first and bought a radish.",
+       "Ich bin zuerst zum Markt und habe einen Rettich gekauft.",
+       "我先去了市场，买了根萝卜。"
+      ],
+      [
+       "最初に行った場所って、ずっと覚えていますよね。",
+       "You never forget the first place you went.",
+       "Den ersten Ort vergisst man nicht.",
+       "第一个去的地方，会一直记得呢。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "katazuke",
+   "level": "B1",
+   "title": [
+    "片づけ",
+    "Tidying up",
+    "Aufräumen",
+    "整理房间"
+   ],
+   "opener": {
+    "examples": [
+     "今日は部屋を片づけました",
+     "週末に掃除をします",
+     "毎日そうじをします",
+     "部屋を片づけるのが好きです",
+     "片づけが苦手です",
+     "部屋が散らかっています",
+     "大そうじをしました",
+     "今、掃除をしています",
+     "おそうじは大変です"
+    ],
+    "react": [
+     [
+      "片づけですか。私は、始めるまでが長いです。",
+      "Tidying? It takes me ages to get started.",
+      "Aufräumen? Ich brauche ewig, bis ich anfange.",
+      "收拾屋子啊。我总是要很久才能开始。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "片づけ",
+      "片付け",
+      "掃除",
+      "そうじ",
+      "かたづけ",
+      "整理",
+      "散らか",
+      "ちらか"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこから始めますか？",
+       "Where do you start?",
+       "Wo fängst du an?",
+       "从哪里开始？"
+      ]
+     ],
+     "again": [
+      [
+       "まず、どこを片づけますか？",
+       "Which part do you tidy first?",
+       "Was räumst du zuerst auf?",
+       "先整理哪里？"
+      ]
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "desk",
+       "examples": [
+        "机です",
+        "机の上です",
+        "つくえです",
+        "本です",
+        "書類です",
+        "机から始めます",
+        "本棚です",
+        "机の上",
+        "つくえ"
+       ],
+       "react": [
+        [
+         "分かります。でも、古い手紙が出てくると止まりますよね。",
+         "I know. But then an old letter turns up, and you stop.",
+         "Verstehe. Aber dann taucht ein alter Brief auf, und man hört auf.",
+         "我懂。不过一翻出旧信就停下来了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "floor",
+       "examples": [
+        "床です",
+        "ゆかです",
+        "目の前です",
+        "目に入ったところです",
+        "床のものからです",
+        "いちばん散らかっているところです",
+        "目の前",
+        "目に入ったところ",
+        "床のものから",
+        "いちばん散らかっているところ"
+       ],
+       "react": [
+        [
+         "まず歩けるようにする、ですね。私もです。",
+         "First make room to walk. Me too.",
+         "Erst mal Platz zum Laufen schaffen. Ich auch.",
+         "先弄出走路的地方。我也是。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "kitchen",
+       "examples": [
+        "台所です",
+        "キッチンです",
+        "洗面所です",
+        "玄関です",
+        "トイレです",
+        "水まわりです",
+        "押し入れです",
+        "キッチン",
+        "洗面所",
+        "トイレ",
+        "水まわり",
+        "押し入れ"
+       ],
+       "react": [
+        [
+         "水まわりがきれいだと、気持ちいいですよね。",
+         "A clean sink feels so good.",
+         "Wenn alles blitzt, fühlt man sich gleich wohl.",
+         "那些地方干净了，心情就好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "まず窓を開けて、床の上のものを片づけます。",
+       "I open the windows first and clear things off the floor.",
+       "Ich öffne zuerst die Fenster und räume den Boden frei.",
+       "我先开窗，再收拾地板上的东西。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、まず窓を開けます。それでやる気が出ます。",
+       "I open the windows first. That gets me going.",
+       "Ich mache erst die Fenster auf. Das bringt mich in Schwung.",
+       "我先开窗，这样就有干劲了。"
+      ],
+      [
+       "始めてしまえば、早いんですよね。",
+       "Once you start, it goes quickly, though.",
+       "Wenn man erst mal anfängt, geht es ja schnell.",
+       "一旦动手，其实很快的。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "捨てるのは、得意ですか？",
+       "Are you good at throwing things away?",
+       "Kannst du gut wegwerfen?",
+       "你擅长丢东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "ものは、すぐ捨てますか？",
+       "Do you throw things out quickly?",
+       "Wirfst du Dinge schnell weg?",
+       "东西会马上丢掉吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、すぐ捨てます",
+        "はい",
+        "得意です",
+        "すぐ捨てます",
+        "わりと得意です",
+        "捨てるのは好きです",
+        "わりと得意",
+        "捨てるのは好き"
+       ],
+       "react": [
+        [
+         "うらやましいです。私は、箱ばかり増えていきます。",
+         "I envy you. I just get more and more boxes.",
+         "Beneidenswert. Bei mir werden es nur mehr Kisten.",
+         "真羡慕。我家只有箱子越来越多。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "とっておきます",
+        "むずかしいです",
+        "苦手です",
+        "なかなか捨てられません",
+        "少しだけです",
+        "思い出があるので",
+        "むずかしい",
+        "少しだけ"
+       ],
+       "react": [
+        [
+         "分かります。いつか使うかも、と思うんですよね。",
+         "I know. You think you might need it one day.",
+         "Verstehe. Man denkt, man braucht es noch mal.",
+         "我懂。总想着说不定哪天会用到。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "使わなくなったものは、お礼を言って手放します。",
+       "I thank things I no longer use and let them go.",
+       "Ich bedanke mich bei Dingen, die ich nicht mehr brauche, und gebe sie her.",
+       "不用的东西，我会道声谢再放手。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、「ありがとう」と言ってから手放します。",
+       "I say thank you before I let a thing go.",
+       "Ich sage erst danke, bevor ich etwas weggebe.",
+       "我会先说声谢谢，再放手。"
+      ],
+      [
+       "物によっても、違いますよね。",
+       "It depends on the thing, too.",
+       "Es kommt auch auf die Sache an.",
+       "也要看是什么东西呢。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "終わったあとは、どんな気持ちですか？",
+       "How do you feel afterwards?",
+       "Wie fühlst du dich danach?",
+       "结束之后是什么心情？"
+      ]
+     ],
+     "again": [
+      [
+       "片づけたあとは、どうですか？",
+       "How is it after tidying?",
+       "Wie ist es nach dem Aufräumen?",
+       "整理完之后怎么样？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "fresh",
+       "examples": [
+        "すっきりします",
+        "気持ちいいです",
+        "さっぱりします",
+        "達成感があります",
+        "うれしいです",
+        "気分がいいです",
+        "すっきりです",
+        "気持ちいい",
+        "うれしい",
+        "気分がいい",
+        "すっきり"
+       ],
+       "react": [
+        [
+         "用もないのに、部屋を見に行きたくなりますよね。",
+         "You keep going back just to look at the room.",
+         "Man geht ohne Grund noch mal hin, nur um zu schauen.",
+         "没事也想再去看一眼房间呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tired",
+       "examples": [
+        "つかれます",
+        "疲れます",
+        "くたくたです",
+        "眠くなります",
+        "動きたくありません",
+        "つかれました",
+        "くたくた"
+       ],
+       "react": [
+        [
+         "お疲れさまです。あとは、座ってお茶ですね。",
+         "Well done. Now sit down and have some tea.",
+         "Gut gemacht. Jetzt hinsetzen und Tee trinken.",
+         "辛苦了。接下来就坐下喝茶吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "ほっとします",
+        "落ち着きます",
+        "安心します",
+        "のんびりします",
+        "ゆっくりします",
+        "お茶を飲みます"
+       ],
+       "react": [
+        [
+         "そのひと息のために、片づけるのかもしれませんね。",
+         "Maybe that little break is why we tidy up.",
+         "Vielleicht räumen wir nur für diese Pause auf.",
+         "也许就是为了那口气才收拾的呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "お茶をいれて、きれいになった部屋をながめます。",
+       "I brew tea and look at the cleaned room.",
+       "Ich brühe Tee auf und betrachte das aufgeräumte Zimmer.",
+       "我泡杯茶，看着整洁的房间。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、お茶をいれて、しばらく部屋をながめます。",
+       "I make tea and admire the room for a while.",
+       "Ich mache Tee und bewundere eine Weile das Zimmer.",
+       "我会泡杯茶，欣赏一会儿房间。"
+      ],
+      [
+       "きれいなうちに、誰か呼びたくなりますね。",
+       "You want to invite someone while it is still tidy.",
+       "Solange es ordentlich ist, möchte man jemanden einladen.",
+       "趁还干净，真想请人来坐坐。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

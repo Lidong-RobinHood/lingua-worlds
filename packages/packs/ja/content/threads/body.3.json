@@ -1,0 +1,857 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kenkou-na-ichinichi",
+   "level": "B1",
+   "title": [
+    "体にやさしい一日",
+    "A kind day for the body",
+    "Ein körperfreundlicher Tag",
+    "对身体温柔的一天"
+   ],
+   "opener": {
+    "examples": [
+     "体にやさしい一日を過ごしたいです",
+     "今日は体を大事にしました",
+     "健康的な一日を過ごしました",
+     "今日は、体にやさしい物を食べました",
+     "体を休める日にしました",
+     "からだにやさしいいちにちでした",
+     "無理をしない日でした",
+     "今日は早く寝ます"
+    ],
+    "react": [
+     [
+      "そういう日が、ときどき必要ですよね。",
+      "We all need a day like that now and then.",
+      "So einen Tag braucht man ab und zu.",
+      "偶尔需要这样的一天呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "体にやさしい",
+      "体を大事",
+      "健康的",
+      "体を休め",
+      "無理をしない",
+      "やさしい一日",
+      "からだにやさしい",
+      "体をいたわ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな一日にしたいですか？",
+       "What kind of day do you want?",
+       "Was für einen Tag wünschst du dir?",
+       "想过怎样的一天？"
+      ]
+     ],
+     "again": [
+      [
+       "理想の一日は、どんな感じですか？",
+       "What does an ideal day feel like?",
+       "Wie fühlt sich ein idealer Tag an?",
+       "理想的一天是什么感觉？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "slow",
+       "examples": [
+        "ゆっくりした一日です",
+        "のんびりします",
+        "急がない一日です",
+        "何もしない日です",
+        "静かな一日です",
+        "ゆっくりです",
+        "予定のない日です",
+        "ゆっくりした一日",
+        "急がない一日",
+        "何もしない日",
+        "静かな一日",
+        "ゆっくり",
+        "予定のない日"
+       ],
+       "react": [
+        [
+         "時計をしまっておきたいですね。",
+         "You would want to hide the clock.",
+         "Da möchte man die Uhr wegstecken.",
+         "真想把钟收起来呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "外を歩く一日です",
+        "散歩をします",
+        "自然の中で過ごします",
+        "外に出ます",
+        "日光を浴びます",
+        "歩く日です",
+        "公園に行きます",
+        "外を歩く一日",
+        "歩く日"
+       ],
+       "react": [
+        [
+         "風のにおいだけで、もう元気になれますね。",
+         "The smell of the wind alone does you good.",
+         "Schon der Geruch vom Wind tut gut.",
+         "光闻到风的气息就有精神了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "おいしいものを食べます",
+        "温かいごはんです",
+        "ごはんをゆっくり食べます",
+        "野菜をたくさん食べます",
+        "手作りのごはんです",
+        "食事です",
+        "おいしいお茶を飲みます",
+        "温かいごはん",
+        "手作りのごはん"
+       ],
+       "react": [
+        [
+         "私もそれがいちばんです。湯気がごちそうですね。",
+         "That is the best for me too. The steam alone is a treat.",
+         "Das ist für mich auch das Beste. Schon der Dampf ist ein Genuss.",
+         "我也觉得这样最好。热气就是美味呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "朝の空気を吸って、夜は早く寝る日です。",
+       "Mine is a day of breathing morning air and sleeping early.",
+       "Meiner ist ein Tag mit Morgenluft und frühem Schlafen.",
+       "我的理想，是呼吸着早晨的空气，晚上早睡的一天。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、朝の空気を吸って、早く寝られたら満足です。",
+       "Some morning air and an early night, and I am happy.",
+       "Morgenluft und früh ins Bett, dann bin ich zufrieden.",
+       "我能吸口早晨的空气、早早睡下就满足了。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "食べ物では、何に気をつけますか？",
+       "What do you pay attention to in food?",
+       "Worauf achtest du beim Essen?",
+       "饮食上注意什么？"
+      ]
+     ],
+     "again": [
+      [
+       "食べるものを選ぶとき、何を考えますか？",
+       "What do you consider when choosing food?",
+       "Was bedenkst du bei der Wahl deines Essens?",
+       "选吃的时候，考虑什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "野菜を多めに食べます",
+        "バランスです",
+        "彩りです",
+        "栄養です",
+        "やさいです",
+        "魚と野菜です",
+        "バランス",
+        "やさい",
+        "魚と野菜"
+       ],
+       "react": [
+        [
+         "切っていると、台所がにぎやかな色になりますね。",
+         "Cutting them fills the kitchen with colour.",
+         "Beim Schneiden wird die Küche schön bunt.",
+         "切着切着，厨房就五颜六色了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "time",
+       "examples": [
+        "時間です",
+        "夜遅く食べないことです",
+        "食べすぎないことです",
+        "食べる量です",
+        "ゆっくり食べることです",
+        "腹八分です",
+        "ごはんの時間です",
+        "夜遅く食べないこと",
+        "食べすぎないこと",
+        "食べる量",
+        "ゆっくり食べること",
+        "腹八分",
+        "ごはんの時間"
+       ],
+       "react": [
+        [
+         "それがいちばん難しいです。おいしいと、つい食べます。",
+         "That is the hardest part. If it is good, I keep eating.",
+         "Das ist das Schwerste. Wenn es schmeckt, esse ich weiter.",
+         "这最难了。好吃就停不下来。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "特にありません",
+        "何も気にしません",
+        "好きなものを食べます",
+        "気にしていません",
+        "あまり考えません",
+        "なんでも食べます",
+        "おいしければいいです",
+        "おいしければいい"
+       ],
+       "react": [
+        [
+         "楽しく食べるのが、私もいちばんだと思います。",
+         "Enjoying your food is what counts.",
+         "Hauptsache, es macht Freude.",
+         "吃得开心最重要呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "朝のお味噌汁に、野菜をたくさん入れます。",
+       "In my morning miso soup I add many vegetables.",
+       "In meine Morgen-Misosuppe gebe ich viel Gemüse.",
+       "我早上的味噌汤里，会放很多蔬菜。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、朝のお味噌汁に、大根とねぎをたっぷり入れます。",
+       "I put lots of radish and leek in my morning miso soup.",
+       "In meine Misosuppe kommen morgens viel Rettich und Lauch.",
+       "我早上的味噌汤里放很多萝卜和葱。"
+      ],
+      [
+       "冷蔵庫の中と、相談ですよね。",
+       "You have to consult the fridge.",
+       "Man muss den Kühlschrank fragen.",
+       "得跟冰箱商量一下呢。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "夕食のあとの時間は、どうしますか？",
+       "What do you do in the time after dinner?",
+       "Was machst du nach dem Abendessen?",
+       "晚饭后的时间怎么度过？"
+      ]
+     ],
+     "again": [
+      [
+       "一日の終わりは、どうしますか？",
+       "What do you do at the day's end?",
+       "Was machst du am Ende des Tages?",
+       "一天结束时做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "bath",
+       "examples": [
+        "お風呂に入ります",
+        "ゆっくりお湯につかります",
+        "シャワーを浴びます",
+        "お風呂です",
+        "湯船です",
+        "おふろです",
+        "足湯をします",
+        "お風呂",
+        "おふろ"
+       ],
+       "react": [
+        [
+         "肩までつかると、声が出ますよね。",
+         "Up to the shoulders, and you sigh out loud.",
+         "Bis zu den Schultern, und man seufzt laut.",
+         "泡到肩膀，就会舒服得出声呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かに過ごします",
+        "本を読みます",
+        "音楽を聞きます",
+        "ぼんやりします",
+        "日記を書きます",
+        "しずかです",
+        "何もしません",
+        "しずか"
+       ],
+       "react": [
+        [
+         "夜の音が聞こえてくる時間ですね。",
+         "The time when you can hear the night.",
+         "Die Zeit, in der man die Nacht hört.",
+         "是能听见夜晚声音的时候呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "早く寝ます",
+        "すぐ寝ます",
+        "布団に入ります",
+        "電気を消します",
+        "寝る準備をします",
+        "はやくねます",
+        "九時に寝ます"
+       ],
+       "react": [
+        [
+         "それがいちばんのぜいたくですね。おやすみなさい、です。",
+         "That is the greatest luxury. Good night, then.",
+         "Das ist der größte Luxus. Gute Nacht also.",
+         "那是最大的奢侈。晚安啦。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "お風呂のあと、日記を書いて早めに寝ます。",
+       "After the bath I write my diary and sleep early.",
+       "Nach dem Bad schreibe ich Tagebuch und gehe früh schlafen.",
+       "我泡完澡，写日记，然后早点睡。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、日記にその日のお茶の味を書きます。",
+       "In my diary I write how the tea tasted that day.",
+       "Ins Tagebuch schreibe ich, wie der Tee geschmeckt hat.",
+       "我会在日记里写下当天茶的味道。"
+      ],
+      [
+       "夜がゆっくりだと、一日が長くなった気がしますね。",
+       "A slow evening makes the day feel longer.",
+       "Ein ruhiger Abend macht den Tag länger.",
+       "夜晚慢下来，一天好像变长了呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oyasumi-no-ocha",
+   "level": "B1",
+   "title": [
+    "静かな夜のお茶",
+    "A quiet evening with tea",
+    "Ein ruhiger Abend mit Tee",
+    "安静夜晚的茶"
+   ],
+   "opener": {
+    "examples": [
+     "夜にお茶を飲みます",
+     "夜のお茶は、ほうじ茶です",
+     "夜は温かい飲み物を飲みます",
+     "夜のお茶が好きです",
+     "夜はほうじ茶です",
+     "よるにおちゃをのみます",
+     "夜はコーヒーを飲みません",
+     "ハーブティーを飲みます"
+    ],
+    "react": [
+     [
+      "夜のお茶ですか。仲間がいて、うれしいです。",
+      "Tea at night? I am glad I am not the only one.",
+      "Tee am Abend? Schön, dass es noch jemand macht.",
+      "晚上喝茶啊。有同伴真高兴。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "夜",
+      "寝る前",
+      "お茶",
+      "ハーブティー",
+      "ほうじ茶",
+      "白湯",
+      "温かい飲み物",
+      "よる"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "何を飲みますか？",
+       "What do you drink?",
+       "Was trinkst du?",
+       "喝什么？"
+      ]
+     ],
+     "again": [
+      [
+       "夜は、どんな飲み物ですか？",
+       "What drink do you have at night?",
+       "Welches Getränk trinkst du abends?",
+       "晚上喝什么饮品？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "hojicha",
+       "examples": [
+        "ほうじ茶です",
+        "麦茶です",
+        "玄米茶です",
+        "カフェインのないお茶です",
+        "焙じたお茶です",
+        "ほうじちゃです",
+        "番茶です",
+        "ほうじ茶",
+        "玄米茶",
+        "カフェインのないお茶",
+        "焙じたお茶",
+        "ほうじちゃ"
+       ],
+       "react": [
+        [
+         "わあ、いっしょですね。あの香ばしさがいいんです。",
+         "Oh, same as me. I love that roasted smell.",
+         "Oh, wie bei mir. Ich mag diesen Röstduft.",
+         "哇，跟我一样。就喜欢那股焙香。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "herb",
+       "examples": [
+        "ハーブティーです",
+        "カモミールです",
+        "ミントティーです",
+        "しょうが湯です",
+        "はちみつ湯です",
+        "ハーブです",
+        "フルーツティーです",
+        "ハーブティー",
+        "カモミール",
+        "ミントティー",
+        "しょうが湯",
+        "はちみつ湯",
+        "ハーブ",
+        "フルーツティー"
+       ],
+       "react": [
+        [
+         "部屋じゅうが、いい香りになりますね。",
+         "The whole room smells good.",
+         "Da duftet das ganze Zimmer.",
+         "整个房间都香香的呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "plain",
+       "examples": [
+        "お湯です",
+        "白湯です",
+        "水です",
+        "温かい水です",
+        "ホットミルクです",
+        "牛乳です",
+        "さゆです",
+        "温かい水",
+        "ホットミルク"
+       ],
+       "react": [
+        [
+         "あっさりしていて、夜にはちょうどいいですね。",
+         "Light, just right for the night.",
+         "Schön leicht, genau richtig für abends.",
+         "清清淡淡的，晚上正合适。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "夜はほうじ茶です。小さな急須でいれます。",
+       "At night I brew hojicha in a small teapot.",
+       "Abends koche ich Hojicha in einer kleinen Teekanne.",
+       "晚上，我用小茶壶泡焙茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、祖母の小さな急須で、ほうじ茶をいれます。",
+       "I make roasted tea in my grandmother's little pot.",
+       "Ich mache Hojicha in Omas kleiner Kanne.",
+       "我用奶奶的小茶壶泡焙茶。"
+      ],
+      [
+       "両手でカップを持つと、ほっとしますよね。",
+       "Holding the cup in both hands feels so good.",
+       "Die Tasse mit beiden Händen zu halten, tut gut.",
+       "双手捧着杯子，就觉得安心呢。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで飲みますか？",
+       "Where do you drink it?",
+       "Wo trinkst du ihn?",
+       "在哪里喝？"
+      ]
+     ],
+     "again": [
+      [
+       "夜のお茶は、どの部屋で飲みますか？",
+       "In which room do you drink evening tea?",
+       "In welchem Zimmer trinkst du den Abendtee?",
+       "夜里的茶，在哪个房间喝？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "room",
+       "examples": [
+        "自分の部屋です",
+        "寝室です",
+        "部屋です",
+        "ベッドのそばです",
+        "机の前です",
+        "へやです",
+        "机で飲みます",
+        "自分の部屋",
+        "ベッドのそば",
+        "机の前"
+       ],
+       "react": [
+        [
+         "だれにも話しかけられない場所ですね。",
+         "A place where nobody talks to you.",
+         "Ein Ort, wo einen keiner anspricht.",
+         "是没人来打扰的地方呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "living",
+       "examples": [
+        "居間です",
+        "リビングです",
+        "ソファです",
+        "テレビの前です",
+        "台所です",
+        "食卓です",
+        "いまです",
+        "リビング",
+        "ソファ",
+        "テレビの前"
+       ],
+       "react": [
+        [
+         "一日の話をするのに、いい場所ですね。",
+         "A good place to talk about the day.",
+         "Ein guter Ort, um vom Tag zu erzählen.",
+         "适合聊聊一天的地方呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "縁側です",
+        "庭です",
+        "ベランダです",
+        "窓のそばです",
+        "外です",
+        "えんがわです",
+        "バルコニーです",
+        "ベランダ",
+        "窓のそば",
+        "えんがわ",
+        "バルコニー"
+       ],
+       "react": [
+        [
+         "夜の空気といっしょに飲むと、また違いますよね。",
+         "With the night air it tastes different again.",
+         "Mit der Nachtluft schmeckt er noch mal anders.",
+         "配着夜晚的空气，味道又不同了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "縁側で、夜の庭を見ながら飲みます。",
+       "I drink on the veranda looking at the night garden.",
+       "Ich trinke auf der Veranda und schaue in den nächtlichen Garten.",
+       "我在檐廊，看着夜里的庭院喝。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は縁側です。梅の木の影がゆれます。",
+       "For me it is the veranda, where the plum tree's shadow sways.",
+       "Bei mir ist es die Veranda, wo der Schatten der Pflaume schwankt.",
+       "我在檐廊上，梅树的影子轻轻摇晃。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "飲んだあとは、すぐ寝ますか？",
+       "Do you go to bed right after your tea?",
+       "Gehst du nach dem Tee gleich schlafen?",
+       "喝完就马上睡吗？"
+      ]
+     ],
+     "again": [
+      [
+       "お茶のあとは、すぐ寝ますか？",
+       "Do you sleep right after the tea?",
+       "Gehst du nach dem Tee gleich schlafen?",
+       "喝完茶就睡吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、すぐ寝ます",
+        "はい",
+        "寝ます",
+        "歯をみがいて寝ます",
+        "そのまま寝ます",
+        "寝る準備をします",
+        "すぐねます"
+       ],
+       "react": [
+        [
+         "体が温かいうちに、ですね。気持ちよさそうです。",
+         "While you are still warm. That sounds lovely.",
+         "Solange man noch warm ist. Das klingt schön.",
+         "趁身子还暖和呢。好舒服的样子。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "少し本を読みます",
+        "テレビを見ます",
+        "日記を書きます",
+        "しばらく起きています",
+        "ゆっくりします",
+        "音楽を聞きます"
+       ],
+       "react": [
+        [
+         "寝る前の、もう少しだけの時間ですね。分かります。",
+         "Just a little more time before bed. I know.",
+         "Noch ein bisschen Zeit vor dem Schlafen. Verstehe.",
+         "睡前再多一点点时间呢。我懂。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "日記を少し書いてから寝ます。",
+       "After tea I write a little in my diary and sleep.",
+       "Nach dem Tee schreibe ich etwas ins Tagebuch und gehe schlafen.",
+       "我喝完茶，写一点日记，就睡了。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、日記を少し書いて、湯のみを洗います。",
+       "I write a little in my diary and wash the cup.",
+       "Ich schreibe kurz Tagebuch und spüle die Tasse.",
+       "我写几句日记，再洗好茶杯。"
+      ],
+      [
+       "今夜も、いい夜になりそうですね。",
+       "It sounds like a good night tonight too.",
+       "Das klingt nach einem schönen Abend.",
+       "今晚也会是个好夜晚吧。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

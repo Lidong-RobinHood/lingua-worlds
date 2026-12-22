@@ -1,0 +1,1280 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "tonari-no-neko",
+   "level": "A2",
+   "title": [
+    "近所の猫",
+    "A neighbourhood cat",
+    "Eine Katze aus der Nachbarschaft",
+    "附近的猫"
+   ],
+   "opener": {
+    "examples": [
+     "近所に猫がいます",
+     "よく見る猫がいます",
+     "野良猫に会いました",
+     "庭に猫が来ます",
+     "毎朝、猫に会います",
+     "きんじょにねこがいます",
+     "うちの前に猫がいます",
+     "猫が窓の外にいました"
+    ],
+    "react": [
+     [
+      "近所の猫、つい目で追ってしまいますよね。",
+      "You cannot help following a local cat with your eyes.",
+      "Eine Katze aus der Nachbarschaft muss man einfach anschauen.",
+      "附近的猫，总忍不住用眼睛追着看呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "近所",
+      "野良",
+      "庭に",
+      "よく見る",
+      "窓の外",
+      "うちの前",
+      "きんじょ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "猫に会うのは、何時ごろですか？",
+       "When do you meet the cat?",
+       "Wann triffst du sie?",
+       "什么时候遇到它？"
+      ]
+     ],
+     "again": [
+      [
+       "その猫は、どの時間に来ますか？",
+       "At what time does that cat come?",
+       "Zu welcher Zeit kommt die Katze?",
+       "那只猫什么时候来？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "朝です",
+        "毎朝です",
+        "朝早くです",
+        "出かけるときです",
+        "朝ごはんのときです",
+        "あさです",
+        "朝の散歩のときです",
+        "朝早く",
+        "出かけるとき",
+        "朝ごはんのとき",
+        "朝の散歩のとき"
+       ],
+       "react": [
+        [
+         "「行ってらっしゃい」と言われている気がしますね。",
+         "It feels like it is seeing you off.",
+         "Als ob sie dir einen schönen Tag wünscht.",
+         "像在对你说“路上小心”呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "夕方です",
+        "夜です",
+        "帰りです",
+        "夕ごはんのころです",
+        "暗くなったころです",
+        "ゆうがたです",
+        "寝る前です",
+        "夕ごはんのころ",
+        "暗くなったころ",
+        "ゆうがた",
+        "寝る前"
+       ],
+       "react": [
+        [
+         "「おかえり」の係ですね。",
+         "It is in charge of \"welcome home\".",
+         "Sie ist fürs „Willkommen daheim“ zuständig.",
+         "是负责说“欢迎回来”的呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "いつでもです",
+        "ときどきです",
+        "決まっていません",
+        "気まぐれです",
+        "昼間です",
+        "いつもです",
+        "会えない日もあります",
+        "いつでも",
+        "ときどき",
+        "気まぐれ",
+        "いつも"
+       ],
+       "react": [
+        [
+         "会えたら、いい日ですね。",
+         "If you meet it, it is a good day.",
+         "Trifft man sie, ist es ein guter Tag.",
+         "遇见了就是好日子呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "うちには朝、茶色い猫が来ます。縁側の下で休んで帰ります。",
+       "A brown cat comes in the morning, rests under my veranda and leaves.",
+       "Morgens kommt eine braune Katze, ruht unter der Veranda und geht.",
+       "早上有只棕猫来，在檐廊下歇会儿就走。"
+      ]
+     ],
+     "taken": [
+      [
+       "猫にも、見回りの時間があるみたいですね。",
+       "Cats seem to have their rounds, too.",
+       "Katzen haben wohl auch ihre feste Runde.",
+       "猫好像也有巡逻时间呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何か、あげますか？",
+       "Do you give it anything?",
+       "Gibst du ihr etwas?",
+       "会给它什么吗？"
+      ]
+     ],
+     "again": [
+      [
+       "その猫に、食べ物をあげますか？",
+       "Do you give that cat food?",
+       "Gibst du der Katze etwas zu fressen?",
+       "会给那只猫吃的吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あげます",
+        "はい",
+        "あげます",
+        "少しだけあげます",
+        "水をあげます",
+        "ときどきあげます",
+        "あげることがあります"
+       ],
+       "react": [
+        [
+         "もう、顔を覚えられていますね。",
+         "It knows your face by now.",
+         "Dein Gesicht kennt sie längst.",
+         "它已经记住你的脸了呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あげません",
+        "見るだけです",
+        "あげないようにしています",
+        "触りません",
+        "見ています",
+        "遠くから見ます",
+        "見るだけ"
+       ],
+       "react": [
+        [
+         "目が合うだけで、十分うれしいです。",
+         "When your eyes meet, that is enough.",
+         "Ein Blickwechsel reicht schon.",
+         "光是对上眼就很高兴了呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は何もあげません。それでも来るので、お茶の香りが好きなのかもしれません。",
+       "I give it nothing. It comes anyway, so perhaps it likes the smell of tea.",
+       "Ich gebe ihr nichts. Sie kommt trotzdem, vielleicht mag sie den Teeduft.",
+       "我什么都不喂，它还是来，也许是喜欢茶香。"
+      ]
+     ],
+     "taken": [
+      [
+       "猫は、もらっても知らん顔ですよね。",
+       "Cats never say thank you anyway.",
+       "Katzen bedanken sich sowieso nie.",
+       "猫就算得了好处，也装不知道呢。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "その猫と、仲良くなりたいですか？",
+       "Do you want to befriend it?",
+       "Möchtest du dich mit ihr anfreunden?",
+       "想和它成为朋友吗？"
+      ]
+     ],
+     "again": [
+      [
+       "その猫を、触りたいですか？",
+       "Do you want to touch that cat?",
+       "Möchtest du die Katze streicheln?",
+       "想摸摸那只猫吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、触りたいです",
+        "はい",
+        "触りたいです",
+        "なでたいです",
+        "仲良くなりたいです",
+        "抱っこしたいです",
+        "さわりたいです",
+        "触りたい",
+        "なでたい",
+        "仲良くなりたい",
+        "抱っこしたい",
+        "さわりたい"
+       ],
+       "react": [
+        [
+         "まずは、知らないふりからですね。",
+         "Start by pretending not to look.",
+         "Am besten tut man erst mal so, als sähe man nichts.",
+         "先从假装没看见开始吧。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "見るだけでいいです",
+        "触りません",
+        "このままでいいです",
+        "遠くからでいいです",
+        "いまのままです",
+        "近づきません",
+        "見るだけでいい",
+        "このままでいい",
+        "遠くからでいい",
+        "いまのまま"
+       ],
+       "react": [
+        [
+         "毎日のあいさつだけの仲も、いいですよね。",
+         "Just saying hello each day is nice too.",
+         "Sich nur täglich zu grüßen, ist auch schön.",
+         "每天打个招呼的交情也很好呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、猫のほうから来るのを待っています。三年目です。",
+       "I am waiting for the cat to come to me. This is year three.",
+       "Ich warte, bis die Katze zu mir kommt. Das ist das dritte Jahr.",
+       "我在等猫主动过来，已经第三年了。"
+      ]
+     ],
+     "taken": [
+      [
+       "決めるのは、いつも猫のほうですよね。",
+       "It is always the cat who decides.",
+       "Entscheiden tut immer die Katze.",
+       "做决定的总是猫呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "お話を聞くの、楽しいです。",
+       "I enjoy hearing about it.",
+       "Es macht mir Spaß, dir zuzuhören.",
+       "听你说这些很开心。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hoshii-dobutsu",
+   "level": "A2",
+   "title": [
+    "飼いたい動物",
+    "An animal I would like",
+    "Ein Tier, das ich gern hätte",
+    "想养的动物"
+   ],
+   "opener": {
+    "examples": [
+     "飼ってみたい動物がいます",
+     "いつか犬を飼いたいです",
+     "小さな動物を飼ってみたいです",
+     "うさぎを飼いたいです",
+     "鳥を飼いたいです",
+     "かいたいどうぶつがいます",
+     "将来は動物を飼いたいです",
+     "動物を飼いたいです"
+    ],
+    "react": [
+     [
+      "考えるだけで、わくわくする話ですね。",
+      "That is exciting just to think about.",
+      "Schon der Gedanke daran ist aufregend.",
+      "光是想想就让人兴奋呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "飼いたい",
+      "飼ってみたい",
+      "いつか",
+      "将来は",
+      "かいたい",
+      "飼う予定"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうして、その動物ですか？",
+       "Why that animal?",
+       "Warum dieses Tier?",
+       "为什么是那种动物？"
+      ]
+     ],
+     "again": [
+      [
+       "その動物の、どこがいいですか？",
+       "What do you like about it?",
+       "Was gefällt dir an ihm?",
+       "它哪里好？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "cute",
+       "examples": [
+        "かわいいからです",
+        "顔がかわいいです",
+        "見た目がいいです",
+        "もふもふだからです",
+        "小さいからです",
+        "かわいいです",
+        "ふわふわだからです",
+        "かわいいから",
+        "顔がかわいい",
+        "見た目がいい",
+        "もふもふだから",
+        "小さいから",
+        "かわいい",
+        "ふわふわだから"
+       ],
+       "react": [
+        [
+         "分かります。理由は、それで十分ですよね。",
+         "I know. That is reason enough.",
+         "Verstehe. Das reicht als Grund.",
+         "我懂。这理由就足够了呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "静かだからです",
+        "おとなしいからです",
+        "世話が楽だからです",
+        "手がかからないからです",
+        "落ち着いているからです",
+        "しずかです",
+        "おとなしいです",
+        "静かだから",
+        "おとなしいから",
+        "世話が楽だから",
+        "手がかからないから",
+        "落ち着いているから",
+        "しずか",
+        "おとなしい"
+       ],
+       "react": [
+        [
+         "いっしょに、ぼんやりできますね。",
+         "You could daydream together.",
+         "Da könnt ihr zusammen träumen.",
+         "可以一起发呆呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちになれるからです",
+        "いっしょに遊べるからです",
+        "話しかけられるからです",
+        "家族のようだからです",
+        "いっしょにいたいからです",
+        "ともだちです",
+        "散歩ができるからです",
+        "友だちになれるから",
+        "いっしょに遊べるから",
+        "話しかけられるから",
+        "家族のようだから",
+        "いっしょにいたいから",
+        "ともだち",
+        "散歩ができるから"
+       ],
+       "react": [
+        [
+         "帰ったときに、だれかがいるのはうれしいですよね。",
+         "It is nice when someone is there when you get home.",
+         "Schön, wenn beim Heimkommen jemand da ist.",
+         "回家时有谁在，真开心呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は庭に、鳥の水場を作りたいです。飼うより、来てほしいんです。",
+       "I want a bird bath in my garden. I want them to visit, not to stay.",
+       "Ich möchte eine Vogeltränke im Garten. Sie sollen kommen, nicht bleiben.",
+       "我想在院子里做个鸟儿喝水的地方，不是养，是盼它们来。"
+      ]
+     ],
+     "taken": [
+      [
+       "動物を好きになるのに、理由はいりませんよね。",
+       "You need no reason to love an animal.",
+       "Um ein Tier zu mögen, braucht man keinen Grund.",
+       "喜欢动物不需要理由呢。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いつごろ、飼いたいですか？",
+       "When would you like one?",
+       "Wann hättest du gern eins?",
+       "想什么时候养？"
+      ]
+     ],
+     "again": [
+      [
+       "飼うのは、いつごろですか？",
+       "When do you plan to?",
+       "Wann hast du es vor?",
+       "打算什么时候养？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "soon",
+       "examples": [
+        "もうすぐです",
+        "すぐです",
+        "近いうちです",
+        "今年です",
+        "来年です",
+        "もうすぐ飼います",
+        "そろそろです",
+        "もうすぐ",
+        "近いうち",
+        "そろそろ"
+       ],
+       "react": [
+        [
+         "わあ、もう名前を考えないといけませんね。",
+         "Oh, then it is time to think of a name.",
+         "Oh, dann wird es Zeit für einen Namen.",
+         "哇，那得开始想名字了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "later",
+       "examples": [
+        "いつかです",
+        "将来です",
+        "まだ先です",
+        "大きくなったらです",
+        "引っ越したらです",
+        "広い家に住んだらです",
+        "いつかは",
+        "いつか",
+        "まだ先",
+        "大きくなったら",
+        "引っ越したら",
+        "広い家に住んだら"
+       ],
+       "react": [
+        [
+         "それまでは、よその子をなでて待ちましょうね。",
+         "Until then let us pat other people's.",
+         "Bis dahin streicheln wir die der anderen.",
+         "在那之前，先摸摸别人家的吧。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "分かりません",
+        "決まっていません",
+        "まだ分かりません",
+        "まだ決めていません",
+        "夢です",
+        "わかりません",
+        "考えているところです",
+        "考えているところ"
+       ],
+       "react": [
+        [
+         "夢のままでも、いい顔になりますよね。",
+         "Even as a dream it makes you smile.",
+         "Auch als Traum macht es froh.",
+         "就算只是梦想，也会笑起来呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私の水場は、梅が咲くまでに作りたいです。まだ石が一つです。",
+       "I want it done before the plum blooms. So far I have one stone.",
+       "Meine Tränke soll fertig sein, bevor die Pflaume blüht. Bisher habe ich einen Stein.",
+       "我想在梅花开之前做好，现在才有一块石头。"
+      ]
+     ],
+     "taken": [
+      [
+       "いい出会いは、急に来ますよね。",
+       "The right one turns up suddenly.",
+       "Das Richtige kommt meist ganz plötzlich.",
+       "好的缘分总是突然来的呢。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ],
+      [
+       "またひとつ、あなたのことが分かりました。",
+       "Now I know one more thing about you.",
+       "Jetzt weiß ich wieder etwas mehr über dich.",
+       "我又多了解你一点了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "その動物と、何をしたいですか？",
+       "What would you like to do with it?",
+       "Was möchtest du mit ihm tun?",
+       "想和它做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "いっしょに、何をしたいですか？",
+       "What do you want to do together?",
+       "Was möchtest du zusammen machen?",
+       "想一起做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "散歩をしたいです",
+        "いっしょに歩きたいです",
+        "走りたいです",
+        "公園に行きたいです",
+        "旅行をしたいです",
+        "さんぽです",
+        "出かけたいです",
+        "散歩をしたい",
+        "いっしょに歩きたい",
+        "走りたい",
+        "公園に行きたい",
+        "旅行をしたい",
+        "さんぽ",
+        "出かけたい"
+       ],
+       "react": [
+        [
+         "知っている道が、新しく見えそうですね。",
+         "The old streets will look new.",
+         "Da sehen die alten Wege ganz neu aus.",
+         "熟悉的路也会变得新鲜吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "いっしょに寝たいです",
+        "家でのんびりしたいです",
+        "なでたいです",
+        "話しかけたいです",
+        "遊びたいです",
+        "いっしょにいたいです",
+        "ごはんをあげたいです",
+        "いっしょに寝たい",
+        "家でのんびりしたい",
+        "なでたい",
+        "話しかけたい",
+        "遊びたい",
+        "いっしょにいたい",
+        "ごはんをあげたい"
+       ],
+       "react": [
+        [
+         "それは、休みの日に起きられませんね。",
+         "Then you will never get up on days off.",
+         "Da kommt man an freien Tagen nicht aus dem Bett.",
+         "那休息日就起不来了呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "見ていたいです",
+        "毎日見たいです",
+        "写真を撮りたいです",
+        "観察したいです",
+        "ながめたいです",
+        "みていたいです",
+        "絵に描きたいです",
+        "見ていたい",
+        "毎日見たい",
+        "写真を撮りたい",
+        "観察したい",
+        "ながめたい",
+        "みていたい",
+        "絵に描きたい"
+       ],
+       "react": [
+        [
+         "スマホが、写真でいっぱいになりますね。",
+         "Your phone will be full of photos.",
+         "Dein Handy ist dann voller Fotos.",
+         "手机里会全是照片吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、鳥の水浴びを見ながらお茶を飲みたいです。",
+       "I want to watch the birds bathe over a cup of tea.",
+       "Ich möchte beim Tee den Vögeln beim Baden zusehen.",
+       "我想边喝茶边看小鸟洗澡。"
+      ]
+     ],
+     "taken": [
+      [
+       "その日が来たら、写真を見せてくださいね。",
+       "When the day comes, show me a photo.",
+       "Wenn es so weit ist, zeig mir ein Foto.",
+       "到了那天，给我看照片哦。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    }
+   ],
+   "when": "any"
+  },
+  {
+   "id": "doubutsuen",
+   "level": "A2",
+   "title": [
+    "動物園",
+    "The zoo",
+    "Der Zoo",
+    "动物园"
+   ],
+   "opener": {
+    "examples": [
+     "動物園に行きました",
+     "動物園が好きです",
+     "動物園に行きたいです",
+     "動物園で動物を見ました",
+     "先週、動物園に行きました",
+     "どうぶつえんにいきました",
+     "動物園は楽しかったです",
+     "家族と動物園に行きました"
+    ],
+    "react": [
+     [
+      "動物園、大人になっても楽しいですよね。",
+      "A zoo is fun even when you are grown up.",
+      "Ein Zoo macht auch als Erwachsener Spaß.",
+      "动物园，长大了还是很好玩呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "動物園",
+      "どうぶつえん",
+      "ズー",
+      "水族館",
+      "動物を見"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな動物を見ましたか？",
+       "What animals did you see?",
+       "Welche Tiere hast du gesehen?",
+       "看到了什么动物？"
+      ]
+     ],
+     "again": [
+      [
+       "いちばん印象に残った動物は、何ですか？",
+       "Which animal left the strongest impression?",
+       "Welches Tier mochtest du am meisten?",
+       "最喜欢什么动物？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "ゾウです",
+        "キリンです",
+        "ライオンです",
+        "トラです",
+        "クマです",
+        "ぞうです",
+        "カバです",
+        "キリン",
+        "ライオン"
+       ],
+       "react": [
+        [
+         "目の前だと、思わず小さい声になります。",
+         "Up close you start to whisper.",
+         "So nah dran flüstert man plötzlich.",
+         "站在面前，不由得就小声了呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "サルです",
+        "ペンギンです",
+        "うさぎです",
+        "リスです",
+        "カワウソです",
+        "さるです",
+        "ミーアキャットです",
+        "ペンギン",
+        "うさぎ",
+        "カワウソ",
+        "ミーアキャット"
+       ],
+       "react": [
+        [
+         "一匹ずつ見ていると、日が暮れますね。",
+         "Watch them one by one, and the day is over.",
+         "Schaut man jedes einzeln an, ist der Tag um.",
+         "一只只看下去，天都黑了呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bird",
+       "examples": [
+        "鳥です",
+        "ペリカンです",
+        "フラミンゴです",
+        "ワシです",
+        "ふくろうです",
+        "フクロウです",
+        "オウムです",
+        "ペリカン",
+        "フラミンゴ",
+        "ふくろう",
+        "フクロウ",
+        "オウム"
+       ],
+       "react": [
+        [
+         "あの色は、だれが考えたんでしょうね。",
+         "I wonder who thought up those colours.",
+         "Wer sich wohl diese Farben ausgedacht hat.",
+         "那些颜色，不知是谁想出来的呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私はペンギンです。とことこ歩く姿から、動けなくなります。",
+       "Penguins for me. I cannot stop watching them toddle along.",
+       "Bei mir sind es Pinguine. Von ihrem Watscheln komme ich nicht los.",
+       "我喜欢企鹅，看它们摇摇摆摆走，就挪不动步了。"
+      ]
+     ],
+     "taken": [
+      [
+       "寝ている動物も、ずっと見てしまいますよね。",
+       "You can watch even a sleeping animal for ages.",
+       "Sogar schlafenden Tieren schaut man ewig zu.",
+       "连睡觉的动物，也会一直看呢。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どなたと行きましたか？",
+       "Who did you go with?",
+       "Mit wem warst du dort?",
+       "和谁去的？"
+      ]
+     ],
+     "again": [
+      [
+       "動物園には、いつも、どなたと行きますか？",
+       "Who do you always visit the zoo with?",
+       "Mit wem besuchst du den Zoo immer?",
+       "去动物园总是和谁一起？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "子どもです",
+        "親です",
+        "兄弟です",
+        "両親と行きます",
+        "かぞくです",
+        "みんなで行きます",
+        "子ども",
+        "かぞく"
+       ],
+       "react": [
+        [
+         "見たい動物が、みんな違うんです。",
+         "Everyone wants to see a different animal.",
+         "Jeder will ein anderes Tier sehen.",
+         "每个人想看的动物都不一样呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "仲間です",
+        "恋人です",
+        "同僚です",
+        "ともだちです",
+        "友だちと行きます",
+        "いっしょに行く人がいます",
+        "友だち",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "だれが何に似ているか、という話になりますよね。",
+         "You end up saying who looks like which animal.",
+         "Am Ende geht es darum, wer welchem Tier ähnelt.",
+         "总会聊起谁像什么动物呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で行きます",
+        "ひとりで行くのが好きです",
+        "だれとも行きません",
+        "ひとりでのんびりです",
+        "ひとりがいいです",
+        "自分だけです",
+        "ひとり",
+        "ひとりで行くのが好き",
+        "ひとりでのんびり",
+        "ひとりがいい",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "好きな動物の前に、一時間いてもいいですね。",
+         "You can stay an hour with your favourite.",
+         "Da kann man eine Stunde beim Lieblingstier bleiben.",
+         "在喜欢的动物面前待一小时也行呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は近所の子どもたちとです。動物の名前を全部教わりました。",
+       "With the neighbours' children. They taught me all the names.",
+       "Mit den Nachbarskindern. Sie haben mir alle Namen beigebracht.",
+       "我和邻居的孩子们去，动物的名字都是他们教我的。"
+      ]
+     ],
+     "taken": [
+      [
+       "帰るころには、みんな足が棒ですよね。",
+       "By the end everyone's legs are like lead.",
+       "Am Ende hat jeder schwere Beine.",
+       "回家时，大家腿都走酸了呢。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "動物園には、また行きたいですか？",
+       "Do you want to visit the zoo again?",
+       "Möchtest du den Zoo wieder besuchen?",
+       "还想再去动物园吗？"
+      ]
+     ],
+     "again": [
+      [
+       "次の休みにも、行ってみたいですか？",
+       "Would you go again on the next day off?",
+       "Möchtest du nochmal hingehen?",
+       "还想再去吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、行きたいです",
+        "はい",
+        "また行きたいです",
+        "行きたいです",
+        "すぐ行きたいです",
+        "ぜひ行きたいです",
+        "いきたいです",
+        "また行きたい",
+        "行きたい",
+        "すぐ行きたい",
+        "ぜひ行きたい",
+        "いきたい"
+       ],
+       "react": [
+        [
+         "動物たちも、待っていますよ。",
+         "The animals are waiting for you.",
+         "Die Tiere warten schon auf dich.",
+         "动物们也在等你呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "しばらくはいいです",
+        "もう行きません",
+        "一度で十分です",
+        "人が多いです",
+        "そんなに行きません",
+        "あまり行きたくないです",
+        "しばらくはいい",
+        "一度で十分",
+        "人が多い",
+        "あまり行きたくない"
+       ],
+       "react": [
+        [
+         "一日歩くと、もうへとへとです。",
+         "A whole day on your feet wears you out.",
+         "Ein ganzer Tag auf den Beinen macht k. o.",
+         "走上一整天，真累人呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、またペンギンに会いに行きます。向こうは私を知りません。",
+       "I will visit the penguins again. They do not know me.",
+       "Ich gehe wieder zu den Pinguinen. Sie kennen mich nicht.",
+       "我还会去看企鹅，它们可不认识我。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、お土産のお店でも長くなります。",
+       "I also spend ages in the gift shop.",
+       "Im Souvenirladen brauche ich auch ewig.",
+       "我在礼品店也会逛很久。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

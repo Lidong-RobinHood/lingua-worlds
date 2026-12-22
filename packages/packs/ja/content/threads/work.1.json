@@ -1,0 +1,1304 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "shigoto",
+   "level": "A1",
+   "title": [
+    "私の仕事",
+    "My job",
+    "Mein Beruf",
+    "我的工作"
+   ],
+   "opener": {
+    "examples": [
+     "会社で働いています",
+     "お店で働いています",
+     "会社員です",
+     "仕事は事務です",
+     "学校で働いています",
+     "料理人です",
+     "しごとをしています",
+     "仕事はたのしいです",
+     "毎日働いています",
+     "はたらいている"
+    ],
+    "react": [
+     [
+      "お仕事、いつもお疲れさまです。",
+      "You work hard, well done.",
+      "Du arbeitest fleißig, alle Achtung.",
+      "工作一直辛苦了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "仕事",
+      "働",
+      "はたら",
+      "会社員",
+      "事務",
+      "しごと",
+      "勤め",
+      "つとめ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな仕事ですか？",
+       "What kind of job is it?",
+       "Was für eine Arbeit ist es?",
+       "是什么样的工作？"
+      ]
+     ],
+     "again": [
+      [
+       "毎日、何をしますか？",
+       "What do you do every day?",
+       "Was machst du jeden Tag?",
+       "每天做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "desk",
+       "examples": [
+        "事務です",
+        "パソコンの仕事です",
+        "デスクワークです",
+        "会社員です",
+        "書類の仕事です",
+        "メールを書きます",
+        "じむです",
+        "パソコンをつかいます",
+        "パソコンの仕事",
+        "デスクワーク",
+        "会社員",
+        "書類の仕事"
+       ],
+       "react": [
+        [
+         "肩がこりそうですね。お疲れさまです。",
+         "Your shoulders must get stiff. Well done.",
+         "Da werden sicher die Schultern steif. Tapfer.",
+         "肩膀会酸吧。辛苦了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人と話す仕事です",
+        "お客さんと話します",
+        "店で働いています",
+        "接客です",
+        "教えています",
+        "先生です",
+        "おきゃくさんです",
+        "人に会います",
+        "人と話す仕事",
+        "おきゃくさん"
+       ],
+       "react": [
+        [
+         "私と同じですね。毎日、出会いがあります。",
+         "Same as me. Every day you meet someone.",
+         "Wie bei mir. Man trifft jeden Tag jemanden.",
+         "跟我一样。每天都会遇到人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "hands",
+       "examples": [
+        "体を使う仕事です",
+        "作る仕事です",
+        "料理を作ります",
+        "運ぶ仕事です",
+        "立ち仕事です",
+        "外で働きます",
+        "ものを作ります",
+        "つくります",
+        "体を使う仕事",
+        "作る仕事",
+        "運ぶ仕事",
+        "立ち仕事"
+       ],
+       "react": [
+        [
+         "帰ったら、ごはんがおいしいでしょうね。",
+         "Dinner must taste good after that.",
+         "Danach schmeckt das Essen sicher gut.",
+         "回家后吃饭一定很香吧。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "お茶の店をしています。お客さんとよく話します。",
+       "I work at a tea stall, talking with customers.",
+       "Ich arbeite an einem Teestand und rede mit Kunden.",
+       "我在茶店里，和客人聊天做生意。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、小さなお茶の店をしています。",
+       "I run a small tea stall.",
+       "Ich habe einen kleinen Teestand.",
+       "我开着一个小茶摊。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "仕事は、好きですか？",
+       "Do you like your job?",
+       "Magst du deine Arbeit?",
+       "你喜欢这份工作吗？"
+      ]
+     ],
+     "again": [
+      [
+       "その仕事は、楽しいですか？",
+       "Is the job fun?",
+       "Macht die Arbeit Spaß?",
+       "这份工作有意思吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、好きです",
+        "はい",
+        "好きです",
+        "楽しいです",
+        "とても好きです",
+        "たのしいです",
+        "すきです",
+        "楽しい",
+        "とても好き",
+        "たのしい"
+       ],
+       "react": [
+        [
+         "それは、すてきですね。私もです。",
+         "That is lovely. Me too.",
+         "Wie schön. Ich auch.",
+         "那真好。我也是。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "まあまあです",
+        "ふつうです",
+        "普通です",
+        "そうでもありません",
+        "どちらでもありません",
+        "まあまあ",
+        "ふつう"
+       ],
+       "react": [
+        [
+         "楽しい日も、そうでない日もありますよね。",
+         "Some days are fun, some are not.",
+         "Mal macht es Spaß, mal nicht.",
+         "有开心的日子，也有不开心的日子。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり好きではありません",
+        "好きではありません",
+        "きらいです",
+        "つまらないです",
+        "たいへんです",
+        "きらい",
+        "つまらない",
+        "たいへん"
+       ],
+       "react": [
+        [
+         "正直ですね。そういうときも、ありますよね。",
+         "You are honest. There are times like that.",
+         "Ehrlich gesagt. Solche Zeiten gibt es.",
+         "你真坦率。也有这样的时候呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "お茶の仕事が大好きです。",
+       "I love working with tea.",
+       "Ich liebe meine Arbeit mit Tee.",
+       "我很喜欢茶的工作。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、お茶を量る時間が好きです。",
+       "I like the time when I weigh the tea.",
+       "Ich mag es, wenn ich den Tee abwiege.",
+       "我喜欢称茶叶的时候。"
+      ],
+      [
+       "毎日のことですからね。",
+       "It is every day, after all.",
+       "Man macht es ja jeden Tag.",
+       "毕竟是每天的事嘛。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "その仕事は、いつからですか？",
+       "Since when have you done this job?",
+       "Seit wann machst du diese Arbeit?",
+       "这份工作做了多久？"
+      ]
+     ],
+     "again": [
+      [
+       "どのくらい、続けていますか？",
+       "How long have you kept at it?",
+       "Wie lange machst du das schon?",
+       "做了多长时间了？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "new",
+       "examples": [
+        "去年からです",
+        "最近始めました",
+        "今年からです",
+        "新しい仕事です",
+        "先月からです",
+        "まだ短いです",
+        "さいきんです",
+        "去年から",
+        "今年から",
+        "新しい仕事",
+        "先月から",
+        "まだ短い",
+        "さいきん"
+       ],
+       "react": [
+        [
+         "まだ緊張しますよね。応援しています。",
+         "Still a bit nerve-racking. I am cheering for you.",
+         "Noch etwas aufregend. Ich drücke die Daumen.",
+         "还会紧张吧。我给你加油。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "三年前からです",
+        "五年前からです",
+        "十年前からです",
+        "三年です",
+        "五年です",
+        "数年です",
+        "三年くらいです",
+        "三年前から",
+        "五年前から",
+        "十年前から",
+        "三年くらい"
+       ],
+       "react": [
+        [
+         "もう頼りにされていそうですね。",
+         "People must rely on you by now.",
+         "Man verlässt sich sicher schon auf dich.",
+         "大家应该都依靠你了吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "ずっと前からです",
+        "二十年です",
+        "長いです",
+        "子どものときからです",
+        "生まれたときからです",
+        "昔からです",
+        "ずっとです",
+        "ずっと前から",
+        "二十年",
+        "子どものときから",
+        "生まれたときから",
+        "昔から",
+        "ずっと"
+       ],
+       "react": [
+        [
+         "わあ、大ベテランですね。",
+         "Wow, a real old hand.",
+         "Oh, ein alter Hase also.",
+         "哇，是老手了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "お茶の店は、十年前に始めました。",
+       "I started my tea stall ten years ago.",
+       "Ich habe meinen Teestand vor zehn Jahren eröffnet.",
+       "我十年前开了这家茶店。"
+      ]
+     ],
+     "taken": [
+      [
+       "私の店は、もう十年になります。",
+       "My stall is ten years old now.",
+       "Meinen Stand gibt es schon zehn Jahre.",
+       "我的店已经十年了。"
+      ],
+      [
+       "時間がたつのは、早いですね。",
+       "Time flies.",
+       "Wie die Zeit vergeht.",
+       "时间过得真快。"
+      ],
+      [
+       "あら、そうでしたか。",
+       "Oh, is that so.",
+       "Ach, so ist das.",
+       "哎呀，是这样啊。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsuukin",
+   "level": "A1",
+   "title": [
+    "仕事への道",
+    "The way to work",
+    "Der Weg zur Arbeit",
+    "上班的路"
+   ],
+   "opener": {
+    "examples": [
+     "電車で会社に行きます",
+     "バスで仕事に行きます",
+     "自転車で通勤します",
+     "歩いて会社に行きます",
+     "車で職場に行きます",
+     "毎朝電車に乗ります",
+     "会社まで三十分です",
+     "職場まで歩いて行きます",
+     "でんしゃでかいしゃにいく"
+    ],
+    "react": [
+     [
+      "毎日の道ですね。お疲れさまです。",
+      "Your daily way. That is quite something.",
+      "Dein täglicher Weg also. Ganz schön fleißig.",
+      "每天的路啊。辛苦了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "会社",
+      "仕事",
+      "職場",
+      "通勤",
+      "出勤",
+      "しごと",
+      "かいしゃ"
+     ],
+     [
+      "電車",
+      "バス",
+      "自転車",
+      "歩",
+      "車",
+      "行",
+      "乗",
+      "通勤",
+      "でんしゃ",
+      "じてんしゃ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どのくらいかかりますか？",
+       "How long does it take?",
+       "Wie lange dauert es?",
+       "要花多久？"
+      ]
+     ],
+     "again": [
+      [
+       "会社まで、何分ですか？",
+       "How many minutes to work?",
+       "Wie viele Minuten bis zur Arbeit?",
+       "到公司要几分钟？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "十分です",
+        "五分です",
+        "近いです",
+        "すぐです",
+        "歩いて五分です",
+        "ちかいです",
+        "十分くらいです",
+        "歩いて五分",
+        "ちかい",
+        "十分くらい"
+       ],
+       "react": [
+        [
+         "近い！朝、ゆっくりできますね。",
+         "So close! You can take it easy in the morning.",
+         "So nah! Da hast du morgens Zeit.",
+         "好近！早上可以慢慢来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "三十分です",
+        "四十分です",
+        "三十分くらいです",
+        "三十分かかります",
+        "ちょうどいいです",
+        "一時間くらいです",
+        "三十分",
+        "四十分",
+        "三十分くらい",
+        "ちょうどいい",
+        "一時間くらい"
+       ],
+       "react": [
+        [
+         "気持ちを切り替えるのに、ちょうどいいですね。",
+         "Just right to get into work mode.",
+         "Genau richtig, um umzuschalten.",
+         "正好可以转换一下心情。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "二時間です",
+        "遠いです",
+        "とても長いです",
+        "一時間半です",
+        "長いです",
+        "二時間かかります",
+        "二時間",
+        "とても長い",
+        "一時間半"
+       ],
+       "react": [
+        [
+         "わあ、遠いですね。毎日えらいです。",
+         "Oh, that is far. Hats off to you.",
+         "Oh, das ist weit. Respekt.",
+         "哇，好远。每天真不容易。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "自転車で十分くらいです。",
+       "It takes me about ten minutes by bike.",
+       "Mit dem Fahrrad brauche ich etwa zehn Minuten.",
+       "我骑自行车大约十分钟。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、自転車で市場の前を通ります。",
+       "I cycle past the market.",
+       "Ich fahre mit dem Rad am Markt vorbei.",
+       "我骑车经过市场门口。"
+      ],
+      [
+       "雨の日は、少し長く感じますよね。",
+       "On rainy days it feels a bit longer.",
+       "An Regentagen kommt es einem länger vor.",
+       "下雨天会觉得更久一些。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "道では、どう過ごしますか？",
+       "How do you spend the way?",
+       "Wie verbringst du den Weg?",
+       "路上怎么度过？"
+      ]
+     ],
+     "again": [
+      [
+       "途中で、何かしますか？",
+       "Do you do something on the way?",
+       "Machst du unterwegs etwas?",
+       "路上会做点什么吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "音楽を聞きます",
+        "本を読みます",
+        "スマホを見ます",
+        "ニュースを見ます",
+        "ほんをよみます",
+        "おんがくです",
+        "ゲームをします",
+        "おんがく"
+       ],
+       "react": [
+        [
+         "夢中になると、降りる駅を忘れそうです。",
+         "I would get absorbed and miss my stop.",
+         "Ich würde darin versinken und das Aussteigen vergessen.",
+         "换我会太入迷，忘了下车。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "外を見ます",
+        "景色を見ます",
+        "ぼんやりします",
+        "考えます",
+        "何もしません",
+        "人を見ます",
+        "そとをみます"
+       ],
+       "react": [
+        [
+         "毎日見ても、小さな発見がありますよね。",
+         "Even every day there are little discoveries.",
+         "Auch jeden Tag entdeckt man etwas Neues.",
+         "天天看，也会有小发现呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "sleep",
+       "examples": [
+        "寝ます",
+        "ねます",
+        "眠ります",
+        "うとうとします",
+        "朝は眠いです",
+        "目をつぶります",
+        "朝は眠い"
+       ],
+       "react": [
+        [
+         "ふふ、それでも降りる駅で目が覚めますよね。",
+         "Hehe, and yet you wake up at your stop.",
+         "Hihi, und an der richtigen Station wacht man doch auf.",
+         "呵呵，可到站时偏偏会醒呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "自転車で、朝の市場の前を通ります。",
+       "On my bike I pass the morning market.",
+       "Auf dem Fahrrad komme ich am Morgenmarkt vorbei.",
+       "我骑车会路过早晨的市场。"
+      ]
+     ],
+     "taken": [
+      [
+       "朝の市場は、野菜のにおいがします。",
+       "The morning market smells of vegetables.",
+       "Der Morgenmarkt riecht nach Gemüse.",
+       "早上的市场有蔬菜的味道。"
+      ],
+      [
+       "朝は、頭がまだ寝ていますよね。",
+       "In the morning your head is still asleep.",
+       "Morgens schläft der Kopf noch.",
+       "早上脑子还没醒呢。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "その時間は、好きですか？",
+       "Do you like that time?",
+       "Magst du diese Zeit?",
+       "你喜欢那段时间吗？"
+      ]
+     ],
+     "again": [
+      [
+       "通勤は、きらいではありませんか？",
+       "Do you not dislike the commute?",
+       "Magst du den Arbeitsweg ganz gern?",
+       "你不讨厌通勤吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、好きです",
+        "はい",
+        "好きです",
+        "いい時間です",
+        "楽しいです",
+        "すきです",
+        "悪くないです",
+        "いい時間",
+        "楽しい",
+        "悪くない"
+       ],
+       "react": [
+        [
+         "それなら、朝もいい気分ですね。",
+         "Then the morning starts well.",
+         "Dann fängt der Morgen gut an.",
+         "那早上心情也好呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "きらいです",
+        "あまり好きではありません",
+        "あきてしまいます",
+        "長すぎます",
+        "混んでいます",
+        "こんでいます",
+        "きらい"
+       ],
+       "react": [
+        [
+         "そうですよね。毎日、お疲れさまです。",
+         "I can imagine. Hang in there.",
+         "Kann ich mir denken. Halt durch.",
+         "是吧。每天都辛苦了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "ふつうです",
+        "普通です",
+        "どちらでもありません",
+        "まあまあです",
+        "慣れました",
+        "なれました",
+        "ふつう",
+        "まあまあ"
+       ],
+       "react": [
+        [
+         "いつもの道は、足が覚えていますよね。",
+         "Your feet know the way by heart.",
+         "Den Weg kennen die Füße von allein.",
+         "走惯的路，脚都记住了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "朝の道が好きです。空気が気持ちいいです。",
+       "I like the morning road. The air feels good.",
+       "Ich mag den Morgenweg. Die Luft tut gut.",
+       "我喜欢早晨的路，空气很舒服。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、朝の空気が好きで、早めに出ます。",
+       "I like the morning air, so I leave early.",
+       "Ich mag die Morgenluft und gehe früh los.",
+       "我喜欢早晨的空气，所以早点出门。"
+      ],
+      [
+       "天気がいい日は、少し違いますよね。",
+       "It feels different when the weather is nice.",
+       "Bei schönem Wetter ist es anders.",
+       "天气好的时候，感觉就不一样了。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hiruyasumi",
+   "level": "A1",
+   "title": [
+    "昼休み",
+    "Lunch break",
+    "Mittagspause",
+    "午休"
+   ],
+   "opener": {
+    "examples": [
+     "お昼は会社で食べます",
+     "昼ごはんは外で食べます",
+     "昼休みは長いです",
+     "お昼に同僚と食べます",
+     "昼ごはんはいつも同じです",
+     "昼休みはみじかいです",
+     "お昼は家に帰ります",
+     "おひるはそとでたべる",
+     "昼休みがあります"
+    ],
+    "react": [
+     [
+      "お昼ごはん、一日の楽しみですよね。",
+      "Lunch is a highlight of the day.",
+      "Das Mittagessen ist doch ein Höhepunkt.",
+      "午饭是一天的乐趣呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "お昼",
+      "昼ごはん",
+      "ひるごはん",
+      "昼休み",
+      "ランチ",
+      "昼食",
+      "おひる",
+      "ひるやすみ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "お昼は、どこで食べますか？",
+       "Where do you eat lunch?",
+       "Wo isst du zu Mittag?",
+       "午饭在哪里吃？"
+      ]
+     ],
+     "again": [
+      [
+       "昼ごはんは、どこですか？",
+       "Where is lunch?",
+       "Wo ist das Mittagessen?",
+       "午饭在哪儿？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "desk",
+       "examples": [
+        "机です",
+        "席です",
+        "会社の中です",
+        "自分の席です",
+        "食堂です",
+        "休憩室です",
+        "つくえです",
+        "会社の中",
+        "自分の席",
+        "休憩室",
+        "つくえ"
+       ],
+       "react": [
+        [
+         "近くていいですね。食べたら眠くなりそうです。",
+         "Nice and close. I would get sleepy after eating.",
+         "Schön nah. Ich würde danach müde werden.",
+         "近，挺好的。吃完要犯困了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "外です",
+        "店です",
+        "レストランです",
+        "公園です",
+        "近くのお店です",
+        "外で食べます",
+        "そとです",
+        "レストラン",
+        "近くのお店"
+       ],
+       "react": [
+        [
+         "何を食べるか、毎日迷いそうですね。",
+         "You must wonder every day what to have.",
+         "Da überlegt man sicher jeden Tag, was es gibt.",
+         "每天都要纠结吃什么吧。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "家に帰ります",
+        "うちです",
+        "うちで食べます",
+        "いえです",
+        "自分の家です",
+        "自分の家"
+       ],
+       "react": [
+        [
+         "家のお昼、ほっとしますよね。",
+         "Lunch at home is so relaxing.",
+         "Mittag zu Hause ist so gemütlich.",
+         "在家吃午饭，很放松呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "お店のうしろで、おにぎりを食べます。",
+       "I eat a rice ball behind the stall.",
+       "Ich esse hinter dem Stand einen Reisball.",
+       "我在店后面吃饭团。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、店のうしろでおにぎりです。",
+       "For me it is a rice ball behind the stall.",
+       "Bei mir gibt es Reisbällchen hinter dem Stand.",
+       "我是在店后面吃饭团。"
+      ],
+      [
+       "おなかがすいてきました。",
+       "Now I am getting hungry.",
+       "Jetzt bekomme ich Hunger.",
+       "我都饿了。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "ひとりで食べますか？",
+       "Do you eat alone?",
+       "Isst du allein?",
+       "一个人吃吗？"
+      ]
+     ],
+     "again": [
+      [
+       "だれかと食べますか？",
+       "Do you eat with someone?",
+       "Isst du mit jemandem?",
+       "和谁一起吃？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "はい、ひとりです",
+        "ひとりです",
+        "一人で食べます",
+        "一人です",
+        "ひとりで食べます",
+        "はい",
+        "ひとり"
+       ],
+       "react": [
+        [
+         "私もです。静かでいいです。",
+         "Me too. It is nice and quiet.",
+         "Ich auch. Schön ruhig.",
+         "我也是。安安静静挺好的。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "with",
+       "examples": [
+        "いいえ",
+        "同僚と食べます",
+        "友だちと食べます",
+        "みんなと食べます",
+        "いっしょに食べます",
+        "おなじ部屋の人です",
+        "どうりょうです",
+        "おなじ部屋の人",
+        "どうりょう"
+       ],
+       "react": [
+        [
+         "休み時間が、すぐ終わりそうですね。",
+         "The break must be over in no time.",
+         "Da ist die Pause sicher schnell vorbei.",
+         "休息时间一下子就过去了吧。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "お昼はたいていひとりです。",
+       "I usually eat alone.",
+       "Ich esse meistens allein.",
+       "我通常一个人吃。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、たまに常連のおじいさんと食べます。",
+       "Sometimes I eat with an old man, a regular of mine.",
+       "Manchmal esse ich mit einem alten Stammkunden.",
+       "我偶尔跟一位常来的老爷爷一起吃。"
+      ],
+      [
+       "日によって違うのも、いいですよね。",
+       "It is nice when it varies from day to day.",
+       "Mal so, mal so ist auch schön.",
+       "每天不一样也不错。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "昼休みは、何をしますか？",
+       "What do you do in the break?",
+       "Was machst du in der Pause?",
+       "午休时做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "食べたあとは、何をしますか？",
+       "What do you do after eating?",
+       "Was machst du nach dem Essen?",
+       "吃完以后做什么？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "nap",
+       "examples": [
+        "寝ます",
+        "ねます",
+        "昼寝をします",
+        "休みます",
+        "目を休めます",
+        "ゆっくりします",
+        "ひるねです",
+        "ひるね"
+       ],
+       "react": [
+        [
+         "十分だけでも、違いますよね。",
+         "Even ten minutes makes a difference.",
+         "Schon zehn Minuten helfen.",
+         "哪怕十分钟，也不一样呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "散歩します",
+        "歩きます",
+        "外に出ます",
+        "買い物に行きます",
+        "さんぽです",
+        "外を歩きます",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "気持ちよさそう！午後も元気でいられますね。",
+         "Sounds lovely! That helps for the afternoon.",
+         "Klingt herrlich! So schafft man den Nachmittag.",
+         "好舒服的样子！下午也有劲了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "スマホを見ます",
+        "本を読みます",
+        "ゲームをします",
+        "メッセージを送ります",
+        "電話をします",
+        "ニュースを読みます",
+        "ほんです"
+       ],
+       "react": [
+        [
+         "それで、あっという間に終わるんです。",
+         "And then the break is gone in a flash.",
+         "Und schon ist die Pause um.",
+         "然后一眨眼休息就结束了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "店の前で、少し空を見ます。",
+       "I look at the sky for a while in front of the stall.",
+       "Ich schaue vor dem Stand eine Weile in den Himmel.",
+       "我在店前看一会儿天空。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、店の前で少し空を見ます。",
+       "I look at the sky a little in front of the stall.",
+       "Ich schaue vor dem Stand kurz in den Himmel.",
+       "我会在店门口看看天空。"
+      ],
+      [
+       "昼休み、もう少し長いといいですよね。",
+       "If only the break were a bit longer.",
+       "Wäre die Pause nur etwas länger.",
+       "午休要是再长一点就好了。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

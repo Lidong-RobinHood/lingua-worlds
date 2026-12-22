@@ -1,0 +1,1309 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "ryokou-yotei",
+   "level": "A2",
+   "title": [
+    "旅行の予定",
+    "A trip I plan",
+    "Eine geplante Reise",
+    "计划中的旅行"
+   ],
+   "opener": {
+    "examples": [
+     "来月、旅行に行きます",
+     "今度の夏に旅行します",
+     "旅行に行くつもりです",
+     "来年、外国に行きます",
+     "旅行に行く予定です",
+     "旅行の予定があります",
+     "今度、旅行に行きたいです",
+     "来月、旅行に行くつもりです",
+     "来月、旅行に出かける予定です"
+    ],
+    "react": [
+     [
+      "わあ、もう楽しみですね。",
+      "Oh, you must be looking forward to it already.",
+      "Oh, da freust du dich sicher schon.",
+      "哇，已经很期待了吧。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "旅行",
+      "旅",
+      "りょこう",
+      "たび"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこに行きますか？",
+       "Where will you go?",
+       "Wohin fährst du?",
+       "要去哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "行き先は、もう決めましたか？",
+       "Have you decided on the destination?",
+       "Steht das Ziel schon fest?",
+       "目的地定了吗？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "japan",
+       "examples": [
+        "日本です",
+        "国内です",
+        "京都です",
+        "北海道です",
+        "沖縄です",
+        "温泉です",
+        "にほんです",
+        "北海道",
+        "にほん"
+       ],
+       "react": [
+        [
+         "週末にも行けそうで、うらやましいです。",
+         "Close enough for a weekend. I envy you.",
+         "Das ginge ja übers Wochenende. Beneidenswert.",
+         "周末都能去，真羡慕。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "abroad",
+       "examples": [
+        "外国です",
+        "海外です",
+        "アメリカです",
+        "ヨーロッパです",
+        "フランスです",
+        "スペインです",
+        "がいこくです",
+        "アメリカ",
+        "ヨーロッパ",
+        "フランス",
+        "スペイン",
+        "がいこく"
+       ],
+       "react": [
+        [
+         "遠いですね。荷物より先に、心が飛んでいきそうです。",
+         "Far away. My heart would fly off before my bags.",
+         "So weit. Mein Herz wäre vor dem Koffer dort.",
+         "好远。心会比行李先飞过去呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "undecided",
+       "examples": [
+        "まだ決めていません",
+        "決まっていません",
+        "まだです",
+        "考え中です",
+        "わかりません",
+        "いくつか迷っています",
+        "まだ迷っています",
+        "考え中"
+       ],
+       "react": [
+        [
+         "迷っている時間も、もう旅のうちですね。",
+         "Making up your mind is part of the trip.",
+         "Das Überlegen gehört schon zur Reise.",
+         "犹豫的时间，也是旅行的一部分。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "祖母の日記の町に、もう一度行きます。",
+       "I will go once more to a town in my grandmother's diary.",
+       "Ich fahre noch einmal in eine Stadt aus dem Tagebuch meiner Großmutter.",
+       "我要再去一次奶奶日记里的城市。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、また日記の中の町に行きたいです。",
+       "I want to go back to a town from the diary.",
+       "Ich will wieder in eine Stadt aus dem Tagebuch.",
+       "我想再去日记里的一个小城。"
+      ],
+      [
+       "あとで、地図を見てみますね。",
+       "I will look at the map later.",
+       "Ich schaue nachher auf die Karte.",
+       "我待会儿看看地图。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "もう、計画は立てましたか？",
+       "Have you made plans yet?",
+       "Hast du schon geplant?",
+       "已经制定计划了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "計画は、できていますか？",
+       "Is the plan ready?",
+       "Ist der Plan fertig?",
+       "计划做好了吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、立てました",
+        "はい",
+        "もう決めました",
+        "ほとんどできています",
+        "予約しました",
+        "計画があります",
+        "立てました"
+       ],
+       "react": [
+        [
+         "準備がいいですねえ。あとは待つだけですね。",
+         "Well prepared. Now you only have to wait.",
+         "Gut vorbereitet. Jetzt heißt es nur noch warten.",
+         "准备得真好。接下来等着就行了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "まだです",
+        "これからです",
+        "少しだけです",
+        "何も決めていません",
+        "まだ決めていません",
+        "あまり決めません",
+        "これから",
+        "少しだけ"
+       ],
+       "react": [
+        [
+         "私も、行ってから決めるほうです。",
+         "I decide when I get there too.",
+         "Ich entscheide auch erst vor Ort.",
+         "我也是到了再决定的那种。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "地図に、行きたい場所の印をつけました。",
+       "I marked the places I want to go on a map.",
+       "Ich habe die Orte, die ich besuchen will, auf einer Karte markiert.",
+       "我在地图上标出了想去的地方。"
+      ]
+     ],
+     "taken": [
+      [
+       "私の計画は、地図に印をつけるだけです。",
+       "My plan is just a few marks on the map.",
+       "Mein Plan sind nur ein paar Kreuze auf der Karte.",
+       "我的计划只是在地图上做记号。"
+      ],
+      [
+       "聞きながら、うなずいています。",
+       "I am nodding as I listen.",
+       "Ich nicke beim Zuhören.",
+       "我一边听一边点头。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばん楽しみなことは、何ですか？",
+       "What are you looking forward to most?",
+       "Worauf freust du dich am meisten?",
+       "最期待什么？"
+      ]
+     ],
+     "again": [
+      [
+       "特に、何が楽しみですか？",
+       "What do you especially look forward to?",
+       "Worauf freust du dich besonders?",
+       "特别期待什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "食べ物です",
+        "ごはんです",
+        "おいしいものです",
+        "料理です",
+        "お菓子です",
+        "お酒です",
+        "たべものです",
+        "食べ物",
+        "ごはん",
+        "おいしいもの",
+        "お菓子",
+        "たべもの"
+       ],
+       "react": [
+        [
+         "今から、おなかを空けておかないといけませんね。",
+         "You should save some room from now on.",
+         "Da musst du jetzt schon Platz im Magen lassen.",
+         "从现在起就得留着肚子了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "view",
+       "examples": [
+        "景色です",
+        "海です",
+        "山です",
+        "町を歩くことです",
+        "写真です",
+        "観光です",
+        "けしきです",
+        "町を歩くこと",
+        "けしき"
+       ],
+       "react": [
+        [
+         "お天気に恵まれますように、願っています。",
+         "I hope you get good weather.",
+         "Ich drücke die Daumen für gutes Wetter.",
+         "祝你遇上好天气。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "友だちに会うことです",
+        "家族に会うことです",
+        "人に会うことです",
+        "出会いです",
+        "友だちに会うこと",
+        "家族に会うこと",
+        "人に会うこと",
+        "出会い"
+       ],
+       "react": [
+        [
+         "待っている人も、きっと楽しみにしていますね。",
+         "They must be looking forward to it too.",
+         "Die anderen freuen sich sicher auch schon.",
+         "对方一定也很期待吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "のんびりすることです",
+        "休むことです",
+        "ゆっくりすることです",
+        "のんびりです",
+        "なにもしないことです",
+        "のんびりすること",
+        "休むこと",
+        "ゆっくりすること",
+        "のんびり",
+        "なにもしないこと"
+       ],
+       "react": [
+        [
+         "予定がない旅、いちばんぜいたくですよね。",
+         "A trip without plans is the greatest luxury.",
+         "Eine Reise ohne Termine ist der größte Luxus.",
+         "没有安排的旅行最奢侈了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "日記に書いてあるお店で、お茶を飲みたいです。",
+       "I look forward to drinking tea at the shop in the diary.",
+       "Ich freue mich darauf, in dem Laden aus dem Tagebuch Tee zu trinken.",
+       "我期待在日记里提到的那家店喝杯茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、日記にあるお店でお茶を飲みたいです。",
+       "I want to drink tea in the shop from the diary.",
+       "Ich will in dem Laden aus dem Tagebuch Tee trinken.",
+       "我想在日记里写的店喝杯茶。"
+      ],
+      [
+       "出発まで、毎日わくわくですね。",
+       "Every day until you leave will be exciting.",
+       "Bis zur Abreise ist jeder Tag aufregend.",
+       "出发前每天都很兴奋呢。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ]
+     ]
+    }
+   ],
+   "when": "plan"
+  },
+  {
+   "id": "suki-na-machi",
+   "level": "A2",
+   "title": [
+    "好きな町",
+    "A town I like",
+    "Eine Stadt, die ich mag",
+    "喜欢的城市"
+   ],
+   "opener": {
+    "examples": [
+     "好きな町があります",
+     "あの町が好きです",
+     "きれいな町が好きです",
+     "古い町が好きです",
+     "小さな町が好きです",
+     "町を歩くのが好きです",
+     "まちがすきです",
+     "街が好きです",
+     "大きな都市が好きです"
+    ],
+    "react": [
+     [
+      "好きな町の話、もっと聞きたいです。",
+      "I want to hear more about that town.",
+      "Von der Stadt möchte ich mehr hören.",
+      "我想多听听那个地方的事。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "町",
+      "街",
+      "まち",
+      "都市"
+     ],
+     [
+      "好き",
+      "すき",
+      "いい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "あの町の、どこがいちばん好きですか？",
+       "What do you like most about that town?",
+       "Was gefällt dir an der Stadt am meisten?",
+       "你最喜欢那座城市的哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "その町の、どこがいいですか？",
+       "What is good about the town?",
+       "Was ist gut an der Stadt?",
+       "这座城市哪里好？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "old",
+       "examples": [
+        "古い建物です",
+        "歴史です",
+        "お寺です",
+        "古い道です",
+        "昔の町並みです",
+        "古さです",
+        "ふるいたてものです",
+        "古い建物",
+        "古い道",
+        "昔の町並み",
+        "ふるいたてもの"
+       ],
+       "react": [
+        [
+         "角を曲がるたびに、立ち止まってしまいそうです。",
+         "I would stop at every corner.",
+         "Ich würde an jeder Ecke stehen bleiben.",
+         "我大概每个拐角都会停下来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "自然です",
+        "海です",
+        "山です",
+        "川です",
+        "緑です",
+        "空気です",
+        "しぜんです",
+        "しぜん"
+       ],
+       "react": [
+        [
+         "窓を開けたら見えるなんて、夢みたいですね。",
+         "Having that so close is like a dream.",
+         "So etwas ganz nah zu haben, ist wie ein Traum.",
+         "离得那么近，像做梦一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "食べ物です",
+        "ごはんです",
+        "おいしいお店です",
+        "市場です",
+        "お茶です",
+        "カフェです",
+        "たべものです",
+        "食べ物",
+        "ごはん",
+        "おいしいお店",
+        "カフェ",
+        "たべもの"
+       ],
+       "react": [
+        [
+         "それは、大事な理由ですよね。私もです。",
+         "That is an important reason. For me too.",
+         "Das ist ein wichtiger Grund. Für mich auch.",
+         "这是很重要的理由。我也是。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人です",
+        "やさしい人です",
+        "町の人です",
+        "のんびりしているところです",
+        "雰囲気です",
+        "静かなところです",
+        "ふんいきです",
+        "やさしい人",
+        "町の人",
+        "のんびりしているところ",
+        "雰囲気",
+        "静かなところ",
+        "ふんいき"
+       ],
+       "react": [
+        [
+         "歩いているだけで、ほっとしそうですね。",
+         "Just walking there must be soothing.",
+         "Dort zu spazieren, tut sicher gut.",
+         "光走在那里就会很放松吧。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "尾道のような、坂のある海の町が好きです。",
+       "I like hilly seaside towns like Onomichi.",
+       "Ich mag hügelige Küstenstädte wie Onomichi.",
+       "我喜欢像尾道这样有坡道的海边城市。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、尾道の坂道が好きです。猫がいます。",
+       "I love the slopes of Onomichi. There are cats.",
+       "Ich mag die Hänge von Onomichi. Da sind Katzen.",
+       "我喜欢尾道的坡道。那里有猫。"
+      ],
+      [
+       "好きな町の話をすると、行きたくなりますね。",
+       "Talking about a favourite town makes you want to go.",
+       "Wenn man davon redet, will man gleich hin.",
+       "说起喜欢的地方，就想去了。"
+      ],
+      [
+       "あとで、地図を見てみますね。",
+       "I will look at the map later.",
+       "Ich schaue nachher auf die Karte.",
+       "我待会儿看看地图。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何回、行きましたか？",
+       "How many times have you been?",
+       "Wie oft warst du dort?",
+       "去过几次？"
+      ]
+     ],
+     "again": [
+      [
+       "その町には、何度行きましたか？",
+       "How often have you been to the town?",
+       "Wie oft warst du in der Stadt?",
+       "去过那座城市多少次？"
+      ]
+     ],
+     "takes": [
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "once",
+       "examples": [
+        "一回です",
+        "一度だけです",
+        "一度です",
+        "一回だけです",
+        "いっかいです",
+        "一度だけ",
+        "一回だけ",
+        "いっかい"
+       ],
+       "react": [
+        [
+         "一度で好きになったんですね。すてきです。",
+         "Love at first visit. How nice.",
+         "Liebe auf den ersten Besuch. Wie schön.",
+         "去一次就喜欢上了啊。真好。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "二回です",
+        "三回です",
+        "何回か行きました",
+        "数回です",
+        "二、三回です",
+        "にかいです",
+        "四回です",
+        "二、三回",
+        "にかい"
+       ],
+       "react": [
+        [
+         "もう、好きな道があるんでしょうね。",
+         "You must have a favourite street by now.",
+         "Du hast sicher schon eine Lieblingsstraße.",
+         "应该已经有喜欢的小路了吧。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "たくさんです",
+        "何十回です",
+        "数えきれません",
+        "毎年です",
+        "いつも行きます",
+        "十回以上です",
+        "よく行きます",
+        "たくさん",
+        "何十回",
+        "十回以上"
+       ],
+       "react": [
+        [
+         "もう、町の人に覚えられていそうですね。",
+         "The locals must know you by now.",
+         "Die Leute dort kennen dich sicher schon.",
+         "当地人大概都认识你了吧。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "never",
+       "examples": [
+        "まだ行っていません",
+        "行きたいです",
+        "行ったことがありません",
+        "まだです",
+        "いきたいです",
+        "行ってみたいです",
+        "行きたい",
+        "いきたい",
+        "行ってみたい"
+       ],
+       "react": [
+        [
+         "これからですか。いちばん楽しいときですね。",
+         "Still to come? That is the best part.",
+         "Noch vor dir? Das ist die schönste Zeit.",
+         "还没去啊。这时候最期待了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "尾道には二度行きました。",
+       "I have been twice.",
+       "Ich war zweimal dort.",
+       "我去过两次。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、二度行きました。まだ足りません。",
+       "I have been twice. It is not enough yet.",
+       "Ich war zweimal dort. Das reicht mir noch nicht.",
+       "我去过两次，还不够呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "そこに住みたいですか？",
+       "Would you like to live there?",
+       "Würdest du gern dort wohnen?",
+       "你想住在那里吗？"
+      ]
+     ],
+     "again": [
+      [
+       "住むなら、その町がいいですか？",
+       "Would you pick that town to live in?",
+       "Würdest du dort leben wollen?",
+       "要住的话，会选那座城市吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、住みたいです",
+        "はい",
+        "住みたいです",
+        "住んでみたいです",
+        "いつか住みたいです",
+        "ぜひ住みたいです",
+        "すみたいです",
+        "住みたい",
+        "住んでみたい",
+        "いつか住みたい",
+        "ぜひ住みたい",
+        "すみたい"
+       ],
+       "react": [
+        [
+         "引っ越したら、ぜひお茶に呼んでください。",
+         "If you move there, do invite me for tea.",
+         "Wenn du hinziehst, lade mich zum Tee ein.",
+         "搬过去的话，请一定叫我去喝茶。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "旅行だけでいいです",
+        "住みたくないです",
+        "行くだけがいいです",
+        "住むのは難しいです",
+        "わかりません",
+        "旅で行くのがいいです",
+        "旅行だけでいい",
+        "住みたくない",
+        "行くだけがいい",
+        "住むのは難しい",
+        "旅で行くのがいい"
+       ],
+       "react": [
+        [
+         "私もです。たまに行くから、特別なんですよね。",
+         "Me too. It is special because you rarely go.",
+         "Ich auch. Gerade weil man selten hinfährt, ist es besonders.",
+         "我也是。偶尔去才特别呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "旅で行くから、好きなのかもしれません。",
+       "Maybe I like it because I only visit on trips.",
+       "Vielleicht mag ich sie, weil ich nur auf Reisen hinfahre.",
+       "也许是因为只在旅行时去，才喜欢的。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、坂道の買い物で、すぐ疲れそうです。",
+       "I would soon be tired, shopping on those slopes.",
+       "Beim Einkaufen am Hang wäre ich schnell müde.",
+       "在坡道上买东西，我很快就会累吧。"
+      ],
+      [
+       "住むのと旅するのは、違いますよね。",
+       "Living there and visiting are two things.",
+       "Dort wohnen und dort Urlaub machen ist zweierlei.",
+       "住在那儿和去旅行，是两回事呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yado",
+   "level": "A2",
+   "title": [
+    "泊まった宿",
+    "Where I stayed",
+    "Wo ich übernachtet habe",
+    "住过的旅馆"
+   ],
+   "opener": {
+    "examples": [
+     "ホテルに泊まりました",
+     "旅館に泊まりました",
+     "いいホテルでした",
+     "小さな宿に泊まりました",
+     "ホテルを予約しました",
+     "ホテルが好きです",
+     "ほてるにとまった",
+     "民宿に泊まりました",
+     "旅行で宿に泊まりました"
+    ],
+    "react": [
+     [
+      "宿の話、旅の気分になります。",
+      "Talking about places to stay puts me in a travel mood.",
+      "Bei Unterkünften komme ich in Reisestimmung.",
+      "一说住宿，就有旅行的感觉了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ホテル",
+      "旅館",
+      "宿",
+      "民宿",
+      "ほてる",
+      "ゲストハウス",
+      "泊ま",
+      "とまっ",
+      "やど"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな部屋でしたか？",
+       "What was the room like?",
+       "Wie war das Zimmer?",
+       "房间是什么样的？"
+      ]
+     ],
+     "again": [
+      [
+       "部屋は、どうでしたか？",
+       "How was the room?",
+       "Wie war das Zimmer?",
+       "房间怎么样？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "small",
+       "examples": [
+        "小さい部屋でした",
+        "小さかったです",
+        "せまかったです",
+        "こじんまりしていました",
+        "ちいさかったです",
+        "ふつうでした",
+        "簡単な部屋でした",
+        "小さかった",
+        "せまかった",
+        "ちいさかった"
+       ],
+       "react": [
+        [
+         "手をのばせば、全部とどきますね。私は好きです。",
+         "Everything within reach. I like that.",
+         "Alles in Reichweite. Das mag ich.",
+         "伸手就能拿到一切。我喜欢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nice",
+       "examples": [
+        "広かったです",
+        "きれいでした",
+        "いい部屋でした",
+        "景色がよかったです",
+        "ベッドが大きかったです",
+        "新しかったです",
+        "ひろかったです",
+        "広かった",
+        "景色がよかった",
+        "ベッドが大きかった",
+        "新しかった",
+        "ひろかった"
+       ],
+       "react": [
+        [
+         "わあ、出かけたくなくなりそうです。",
+         "Oh, I would not want to go out any more.",
+         "Oh, da würde ich gar nicht mehr rausgehen.",
+         "哇，那都不想出门了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "古い部屋でした",
+        "畳の部屋でした",
+        "和室でした",
+        "古かったです",
+        "日本の部屋でした",
+        "昔風でした",
+        "ふるかったです",
+        "古かった",
+        "ふるかった"
+       ],
+       "react": [
+        [
+         "そういう部屋、大好きです。よく眠れます。",
+         "I love rooms like that. I sleep well there.",
+         "Solche Zimmer liebe ich. Da schlafe ich gut.",
+         "我最喜欢那样的房间。睡得很香。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "畳の小さな部屋が好きです。",
+       "I like small tatami rooms.",
+       "Ich mag kleine Tatami-Zimmer.",
+       "我喜欢榻榻米的小房间。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、小さな畳の部屋だと落ち着きます。",
+       "I feel at home in a small tatami room.",
+       "In einem kleinen Tatamizimmer fühle ich mich wohl.",
+       "我在小小的榻榻米房间里最自在。"
+      ],
+      [
+       "部屋のドアを開けるとき、どきどきしますよね。",
+       "Opening the room door is always exciting.",
+       "Die Zimmertür zu öffnen, ist immer spannend.",
+       "打开房门的那一刻总很激动呢。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "朝ごはんは、ありましたか？",
+       "Was breakfast included?",
+       "Gab es Frühstück?",
+       "有早饭吗？"
+      ]
+     ],
+     "again": [
+      [
+       "宿で、朝ごはんを食べましたか？",
+       "Did you have breakfast there?",
+       "Hast du dort gefrühstückt?",
+       "在旅馆吃早饭了吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、ありました",
+        "はい",
+        "ありました",
+        "食べました",
+        "おいしかったです",
+        "和食でした",
+        "ビュッフェでした",
+        "おいしかった"
+       ],
+       "react": [
+        [
+         "宿の朝ごはんだと、なぜか二杯食べられます。",
+         "At an inn I somehow manage two bowls.",
+         "In der Unterkunft schaffe ich irgendwie zwei Schalen.",
+         "住店的早饭，不知怎么能吃两碗。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありませんでした",
+        "食べませんでした",
+        "外で食べました",
+        "自分で買いました",
+        "ありません",
+        "なかったです",
+        "なかった"
+       ],
+       "react": [
+        [
+         "近くで何か探すのも、楽しいですよね。",
+         "Looking for something nearby is fun too.",
+         "In der Nähe etwas zu suchen, macht auch Spaß.",
+         "在附近找点吃的也挺有意思。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "朝ごはんが付いている宿を選びます。",
+       "I choose lodgings that include breakfast.",
+       "Ich wähle Unterkünfte mit Frühstück.",
+       "我会选包早饭的旅馆。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、朝ごはんで宿を選びます。",
+       "I choose the place by its breakfast.",
+       "Ich suche die Unterkunft nach dem Frühstück aus.",
+       "我是看早饭选住处的。"
+      ],
+      [
+       "旅先だと、朝からおなかがすきますよね。",
+       "On a trip you wake up hungry.",
+       "Auf Reisen wacht man hungrig auf.",
+       "旅途中一早就会饿呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "また泊まりたいですか？",
+       "Would you stay again?",
+       "Würdest du wieder dort übernachten?",
+       "还想再住吗？"
+      ]
+     ],
+     "again": [
+      [
+       "もう一度、泊まりますか？",
+       "Would you stay there again?",
+       "Würdest du noch einmal dort bleiben?",
+       "还会再住一次吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、また泊まりたいです",
+        "はい",
+        "また泊まります",
+        "泊まりたいです",
+        "もちろんです",
+        "ぜひ泊まりたいです",
+        "とまりたいです",
+        "泊まりたい",
+        "もちろん",
+        "ぜひ泊まりたい",
+        "とまりたい"
+       ],
+       "react": [
+        [
+         "宿の人も、喜んでくれますね。",
+         "The people there will be happy.",
+         "Die Leute dort freuen sich bestimmt.",
+         "店里的人也会高兴的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "別の宿がいいです",
+        "どうでしょう",
+        "一度でいいです",
+        "ほかのところに泊まりたいです",
+        "わかりません",
+        "わからないです",
+        "別の宿がいい",
+        "一度でいい",
+        "ほかのところに泊まりたい",
+        "わからない"
+       ],
+       "react": [
+        [
+         "いろいろ泊まってみるのも、楽しいですよね。",
+         "Trying different places is fun too.",
+         "Verschiedene auszuprobieren, macht auch Spaß.",
+         "多住几家试试也有意思。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "宿の人と話すのが好きなので、また泊まりたいです。",
+       "I like talking with the staff, so I would stay again.",
+       "Ich unterhalte mich gern mit den Leuten dort, deshalb würde ich wiederkommen.",
+       "我喜欢和旅馆的人聊天，所以想再住。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、宿の人と話しすぎて、出発が遅れます。",
+       "I chat too long with the staff and leave late.",
+       "Ich rede zu lange mit den Leuten und komme spät los.",
+       "我跟店里的人聊太久，总是晚出发。"
+      ],
+      [
+       "最後は、人かもしれませんね。",
+       "In the end it may be the people that count.",
+       "Am Ende zählen vielleicht die Menschen.",
+       "说到底，也许还是看人呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
