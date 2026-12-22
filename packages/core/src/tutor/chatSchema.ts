@@ -90,9 +90,9 @@ export const packChatSchema = z
         othersModel: lines(1),
       })
       .strict(),
-    care: z.array(z.object({ id: z.enum(['danger', 'loss', 'illness', 'accident', 'breakup', 'fear']), cues: phrases, lines: lines(1) }).strict()).min(6),
+    care: z.array(z.object({ id: z.enum(['danger', 'despair', 'upset', 'loss', 'illness', 'accident', 'breakup', 'fear']), cues: phrases, lines: lines(1) }).strict()).min(6),
     threadRules: z.object({ forbid: z.array(z.string()), requireEnd: z.array(z.string()), allowEnd: z.array(z.string()), facts: z.array(z.string()), formula: z.array(z.string()) }).strict().optional(),
-    danger: z.object({ parts: z.record(z.array(z.string().min(1)).min(1)), rules: z.array(z.array(z.string().min(1)).min(1)).min(3), window: z.number().int().min(3).max(20), benign: z.array(z.string().min(1)), story: z.array(z.string().min(1)), self: z.array(z.string().min(1)), benignRe: z.array(z.string().min(1)).optional(), things: z.array(z.string().min(1)).optional() }).strict().optional(),
+    danger: z.object({ parts: z.record(z.array(z.string().min(1)).min(1)), rules: z.array(z.array(z.string().min(1)).min(1)).min(3), window: z.number().int().min(3).max(20), benign: z.array(z.string().min(1)), story: z.array(z.string().min(1)), self: z.array(z.string().min(1)), benignRe: z.array(z.string().min(1)).optional(), things: z.array(z.string().min(1)).optional(), despair: z.object({ parts: z.record(z.array(z.string().min(1)).min(1)), rules: z.array(z.array(z.string().min(1)).min(1)) }).strict().optional(), heavy: z.array(z.string().min(1)).optional(), fallback: z.object({ self: z.array(z.string().min(1)).min(1), bad: z.array(z.string().min(1)).min(1) }).strict().optional() }).strict().optional(),
     takes: z.object({ words: z.record(z.array(z.string().min(1))), taken: z.record(lines(3)), samples: z.record(z.array(z.string().min(1)).min(8)), frames: z.array(z.string().min(1)).max(6).optional() }).strict().optional(),
     rewrites: z.array(z.tuple([z.string().min(1), z.string().min(1)])),
     topics: z.array(topic).min(12).max(20),

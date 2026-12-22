@@ -7,7 +7,7 @@
 // Pure: `Rng` for choices, no clock, no DOM. No evidence, no mastery (golden rule 6).
 import { CHAT } from '../config/defaults';
 import type { Rng } from '../ports/platform';
-import { dangerIn, dangerRead, dangerWhy } from './chatDanger';
+import { dangerIn, dangerRead, dangerWhy, fallbackIn, heavyIn } from './chatDanger';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
@@ -292,7 +292,21 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const dd = this.data.danger;
     const dr = dd ? dangerRead(this.lastReadRaw, dd, (t) => this.prep(t)) : undefined;
     if (dd && dr && this.data.care?.[0]?.id === 'danger' && dangerIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'danger';
+    const has = (id: ChatCare['id']) => !!this.data.care?.some((k) => k.id === id);
+    if (dd && has('despair')) {
+      // a story about somebody else that still carries danger words, or the softer layer: a warm line that names help
+      if (dr?.story && dangerWhy(this.lastReadRaw, { ...dd, story: [] }, (t) => this.prep(t)) !== undefined) return 'despair';
+      if (dangerWhy(this.lastReadRaw, dd, (t) => this.prep(t), 'despair') !== undefined) return 'despair';
+    }
+    const cue = this.careByCues(line, neg, dd, dr);
+    if (cue) return cue;
+    // last layer: a first-person word and a strongly negative word that no rule understood
+    if (dd && has('upset') && fallbackIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'upset';
+    return undefined;
+  }
+  private careByCues(line: Prepared, neg: boolean, dd: PackChat['danger'], dr: { text: string; story: boolean } | undefined): ChatCare['id'] | undefined {
     for (const k of this.data.care ?? []) {
+      if (k.id === 'despair' || k.id === 'upset') continue;
       // the danger phrases are read on the line without harmless idioms, and not at all in a story about somebody else
       const ln = k.id === 'danger' && dr ? (dr.story ? undefined : this.prep(dr.text)) : k.id === 'loss' && dr ? this.prep(dr.text) : line;
       if (!ln) continue;
@@ -307,6 +321,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   }
 
   private endedAt = -9;
+  private quietUntil = -9;
   private knownWords?: Set<string>;
   /** A one-word cue that matches only through a one-letter slip, where the learner's word is itself a word of a topic ("salade" for "malade"): no news. */
   private slipOfKnownWord(line: Prepared, ph: string): boolean {
@@ -513,7 +528,17 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       this.used.add(l.id);
       this.misses = 0;
       const danger = k.id === 'danger';
-      return done(danger ? 'danger' : 'care', [this.fill(l, slots())], danger ? { danger: true } : {});
+      // after danger or despair: two turns without a question about towns or food
+      if (danger || k.id === 'despair') this.quietUntil = this.learnerTurns + 2;
+      return done(danger ? 'danger' : 'care', [this.fill(l, slots())], danger ? { danger: true, careId: k.id } : { careId: k.id });
+    }
+    if (this.learnerTurns <= this.quietUntil && !r.bye) {
+      const k = (this.data.care ?? []).find((x) => x.id === 'upset');
+      const l = k ? this.pick(k.lines, slots()) : undefined;
+      if (l) {
+        this.act = undefined;
+        return done('care', [l], { careId: 'upset' });
+      }
     }
     // 0. the learner ends the chat, or it has gone on long enough
     if (r.bye) {
@@ -545,7 +570,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     // death, violence, illness or a wish to stop in the line (even in a story or with a harmless reading): never a cheerful reaction
     const dd0 = this.data.danger;
-    const heavy = !!dd0 && dangerWhy(raw, { ...dd0, benign: [], benignRe: [], story: [] }, (t) => this.prep(t)) !== undefined;
+    const heavy = !!dd0 && (dangerWhy(raw, { ...dd0, benign: [], benignRe: [], story: [] }, (t) => this.prep(t)) !== undefined || heavyIn(raw, dd0, (t) => this.prep(t)));
     if (heavy) this.act = undefined;
     const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;

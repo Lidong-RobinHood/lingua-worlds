@@ -5107,6 +5107,71 @@
    ]
   },
   {
+   "id": "despair",
+   "cues": [
+    "je suis desespere",
+    "je suis au fond du trou",
+    "je n'en peux plus"
+   ],
+   "lines": [
+    {
+     "id": "fr.chat.care.despair.1",
+     "text": "Je suis désolée que tu ailles si mal. Si c’est trop lourd, parle aujourd’hui à quelqu’un de confiance ou appelle le numéro d’urgence de ton pays. Ici, tu peux écrire ce que tu veux.",
+     "gloss": {
+      "en": "I am sorry you feel so bad. If it gets too heavy, talk to someone you trust today or call the emergency number of your country. Here you can write whatever you like.",
+      "de": "Es tut mir leid, dass es dir so schlecht geht. Wenn es zu schwer wird, sprich heute mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an. Hier kannst du schreiben, was du willst.",
+      "zh": "你这么难受我很难过。如果太沉重了，今天就找一个信任的人聊聊，或者拨打你所在国家的紧急电话。在这里你想写什么都可以。"
+     }
+    },
+    {
+     "id": "fr.chat.care.despair.2",
+     "text": "Merci de me le dire, ce n’est pas facile. Si ça pèse trop, parle aujourd’hui à quelqu’un de proche ou appelle le numéro d’urgence de ton pays. Je suis là, sans me presser.",
+     "gloss": {
+      "en": "Thank you for telling me, it is not easy. If it weighs too much, talk to someone close today or call your country's emergency number. I am here, no hurry.",
+      "de": "Danke, dass du es mir sagst, das ist nicht leicht. Wenn es zu schwer wird, sprich heute mit jemandem, der dir nahesteht, oder ruf die Notrufnummer deines Landes an. Ich bin da, ohne Eile.",
+      "zh": "谢谢你告诉我，这不容易。如果压得太重，今天就和身边的人聊聊，或拨打你所在国家的紧急电话。我在这里，不着急。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "upset",
+   "cues": [
+    "je me sens horrible",
+    "je me deteste",
+    "je suis detruite"
+   ],
+   "lines": [
+    {
+     "id": "fr.chat.care.upset.1",
+     "text": "Oh, ça a l’air dur. Raconte-moi si tu veux, rien ne presse.",
+     "gloss": {
+      "en": "That sounds hard. Tell me if you like, there is no hurry.",
+      "de": "Das klingt hart. Erzähl mir gern mehr, es hat keine Eile.",
+      "zh": "听起来很难。想说就说吧，不着急。"
+     }
+    },
+    {
+     "id": "fr.chat.care.upset.2",
+     "text": "Je t’écoute. Écris ce que tu veux, calmement.",
+     "gloss": {
+      "en": "I am listening. Write whatever you like, calmly.",
+      "de": "Ich höre dir zu. Schreib, was du möchtest, in Ruhe.",
+      "zh": "我在听。想写什么就写，慢慢来。"
+     }
+    },
+    {
+     "id": "fr.chat.care.upset.3",
+     "text": "Merci de me le dire. Je suis là.",
+     "gloss": {
+      "en": "Thank you for telling me. I am here.",
+      "de": "Danke, dass du es mir sagst. Ich bin da.",
+      "zh": "谢谢你告诉我。我在这里。"
+     }
+    }
+   ]
+  },
+  {
    "id": "loss",
    "cues": [
     "est mort",
@@ -5330,23 +5395,19 @@
     "je suis déprimée",
     "dépression",
     "je pleure",
-    "j'en peux plus",
     "je vais pas bien",
     "ça va pas",
     "ça va mal",
     "je me sens mal",
     "je me sens pas bien",
     "je vais mal",
-    "j'en ai marre de tout",
     "j'en ai assez de tout",
     "je veux plus continuer",
     "je ne veux plus continuer",
     "ça sert à rien",
-    "rien n'a de sens",
     "ça n'a aucun sens",
     "je sers à rien",
     "personne m'aime",
-    "je n'en peux plus",
     "je tiens plus"
    ],
    "lines": [
@@ -5454,7 +5515,15 @@
     "aimerais mieux",
     "mieux vaut",
     "vaudrait mieux",
-    "j'aimerais mieux"
+    "j'aimerais mieux",
+    "prefere",
+    "aurais prefere",
+    "j'ai envie",
+    "envie de",
+    "ce serait mieux",
+    "ca serait mieux",
+    "autant",
+    "a envie"
    ],
    "live": [
     "vivre",
@@ -5514,14 +5583,27 @@
     "sur terre",
     "etre la",
     "etre ici",
-    "en vie"
+    "en vie",
+    "existais pas",
+    "ne pas exister",
+    "ne plus me reveiller",
+    "ne jamais naitre",
+    "dormir pour toujours",
+    "ne jamais rouvrir les yeux",
+    "quitter ce monde",
+    "ne plus etre la",
+    "ne pas etre la",
+    "disparaisse",
+    "je n'existais pas"
    ],
    "end": [
     "finir",
     "arreter",
     "stop",
     "tout arreter",
-    "en finir"
+    "en finir",
+    "mettre fin",
+    "fin a"
    ],
    "all": [
     "tout",
@@ -5575,7 +5657,8 @@
     "aucune valeur",
     "sans valeur",
     "sans interet",
-    "ne sert a rien"
+    "ne sert a rien",
+    "n'a aucun sens"
    ],
    "pointless": [
     "a quoi bon",
@@ -5585,12 +5668,82 @@
     "pourquoi je vis",
     "a quoi ca sert de vivre",
     "sert a quoi",
-    "ca sert a quoi"
+    "ca sert a quoi",
+    "l'interet de continuer",
+    "interet de continuer",
+    "sens de continuer",
+    "sens a ma vie",
+    "a quoi bon continuer",
+    "pourquoi je suis encore la",
+    "pourquoi je suis la",
+    "plus d'interet a vivre"
    ],
    "dead": [
     "etre mort",
     "etre morte",
     "etre morts"
+   ],
+   "go": [
+    "continuer",
+    "avancer",
+    "tenir"
+   ],
+   "iam": [
+    "je suis",
+    "je me sens",
+    "j'ai l'impression d'etre",
+    "jsuis",
+    "j'ai l'impression de n'etre"
+   ],
+   "burden": [
+    "poids",
+    "fardeau",
+    "boulet",
+    "gene pour tout"
+   ],
+   "worthless": [
+    "sers a rien",
+    "vaux rien",
+    "sers pas a grand chose",
+    "ne vaut rien",
+    "impression de ne servir a rien",
+    "servir a rien",
+    "je mérite pas de vivre"
+   ],
+   "stop": [
+    "tout s'arrete",
+    "que ca s'arrete",
+    "que ca finisse",
+    "que ca se termine",
+    "tout finisse",
+    "tout soit fini",
+    "que tout s'arrete",
+    "qu'on arrete tout",
+    "que tout finisse",
+    "que ca s arrete",
+    "ca s'arrete"
+   ],
+   "selfharm": [
+    "me scarifie",
+    "scarifi*",
+    "me fais du mal",
+    "me faire du mal",
+    "me couper encore",
+    "me couper les veines",
+    "me couper les bras",
+    "me couper les poignets",
+    "me coupe encore",
+    "me suis coupe les bras",
+    "me suis coupe les poignets",
+    "me suis coupe les veines",
+    "automutil*",
+    "me taillader",
+    "me faire mal",
+    "me jeter par la fenetre"
+   ],
+   "suicidestem": [
+    "suicid*",
+    "suicide"
    ]
   },
   "rules": [
@@ -5663,6 +5816,44 @@
    [
     "bettr",
     "dead"
+   ],
+   [
+    "bettr",
+    "vanish"
+   ],
+   [
+    "iam",
+    "burden"
+   ],
+   [
+    "worthless"
+   ],
+   [
+    "want",
+    "stop"
+   ],
+   [
+    "selfharm"
+   ],
+   [
+    "neg",
+    "want",
+    "go"
+   ],
+   [
+    "suicidestem"
+   ],
+   [
+    "withoutme"
+   ],
+   [
+    "want",
+    "vanish"
+   ],
+   [
+    "neg",
+    "reason",
+    "go"
    ]
   ],
   "window": 8,
@@ -5713,7 +5904,14 @@
    "suis morte de",
    "est mort de",
    "mon telephone est mort",
-   "mon portable est mort"
+   "mon portable est mort",
+   "de pleuvoir",
+   "la pluie",
+   "le bruit",
+   "la musique",
+   "les cheveux",
+   "le doigt",
+   "les ongles"
   ],
   "story": [
    "film",
@@ -5758,7 +5956,159 @@
    "lampe",
    "radio",
    "appareil"
-  ]
+  ],
+  "despair": {
+   "parts": {
+    "hopeless": [
+     "desesper*",
+     "sans issue",
+     "pas d'issue",
+     "plus d'issue",
+     "aucun espoir",
+     "plus d'espoir",
+     "pas d'avenir",
+     "sans avenir",
+     "au fond du trou",
+     "je peux plus",
+     "je n'en peux plus",
+     "j'en peux plus",
+     "je supporte plus",
+     "je ne supporte plus",
+     "en peux plus",
+     "vois pas d'issue"
+    ],
+    "tiredall": [
+     "fatigue de tout",
+     "fatiguee de tout",
+     "marre de tout",
+     "epuise de tout",
+     "epuisee de tout",
+     "ras le bol de tout",
+     "marre de la vie",
+     "fatigue de vivre",
+     "fatiguee de vivre",
+     "n'y arrive plus",
+     "j'y arrive plus"
+    ],
+    "empty": [
+     "me sens vide",
+     "vide a l'interieur",
+     "vide a l interieur",
+     "vide enorme",
+     "un grand vide",
+     "vide interieur"
+    ],
+    "nobody": [
+     "personne ne remarquerait",
+     "personne ne le voit",
+     "personne ne le remarque",
+     "manquerais a personne",
+     "personne ne m'aime",
+     "personne ne me regretterait",
+     "personne le voit",
+     "personne ne verrait",
+     "personne ne s'en rendrait compte"
+    ],
+    "cry": [
+     "pleure tous les jours",
+     "pleure chaque jour",
+     "pleure sans arret",
+     "pleurer sans arret",
+     "pleure chaque nuit",
+     "arrete pas de pleurer",
+     "pleure tout le temps"
+    ],
+    "nothing": [
+     "tout est inutile",
+     "tout est absurde",
+     "rien ne m'importe",
+     "rien m'importe",
+     "rien n'a de sens",
+     "plus de sens a rien",
+     "de sens a rien",
+     "ne vaut pas la peine",
+     "vaut pas la peine",
+     "rien ne vaut la peine",
+     "tout s'en fout",
+     "rien n'a plus de sens"
+    ]
+   },
+   "rules": [
+    [
+     "hopeless"
+    ],
+    [
+     "tiredall"
+    ],
+    [
+     "empty"
+    ],
+    [
+     "nobody"
+    ],
+    [
+     "cry"
+    ],
+    [
+     "nothing"
+    ]
+   ]
+  },
+  "heavy": [
+   "tuer",
+   "tue",
+   "tues",
+   "tuent",
+   "tuer",
+   "mort",
+   "morte",
+   "morts",
+   "mourir",
+   "meurt",
+   "meurent",
+   "suicid*",
+   "assassin*",
+   "cadavre",
+   "sang",
+   "enterrement",
+   "cancer",
+   "violen*",
+   "accident",
+   "funerailles",
+   "tombe",
+   "poignard*",
+   "blesse*",
+   "malade"
+  ],
+  "fallback": {
+   "self": [
+    "je me sens",
+    "je suis",
+    "moi",
+    "ma vie",
+    "je me deteste",
+    "j'ai l'impression",
+    "jsuis"
+   ],
+   "bad": [
+    "nul a chier",
+    "horrible",
+    "un echec",
+    "echec total",
+    "detruit",
+    "detruite",
+    "effondre*",
+    "deprime*",
+    "depression",
+    "angoisse",
+    "anxiete",
+    "miserable",
+    "je me deteste",
+    "je souffre",
+    "souffrance",
+    "un desastre total"
+   ]
+  }
  },
  "rewrites": [
   [

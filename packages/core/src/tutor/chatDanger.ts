@@ -27,9 +27,10 @@ function positions(line: { tokens: string[]; lemmas: Set<string>[]; dense: strin
     return out;
   }
   const n = ph.tokens.length;
+  const stem = raw.trim().endsWith('*');
   for (let i = 0; i + n <= line.tokens.length; i++) {
     let ok = true;
-    for (let j = 0; j < n && ok; j++) ok = tokHit(line.tokens[i + j]!, line.lemmas[i + j]!, ph.tokens[j]!);
+    for (let j = 0; j < n && ok; j++) ok = tokHit(line.tokens[i + j]!, line.lemmas[i + j]!, stem && j === n - 1 ? `${ph.tokens[j]!}*` : ph.tokens[j]!);
     if (ok) out.push(i);
   }
   return out;
@@ -60,9 +61,13 @@ export function dangerRead(raw: string, d: DangerParts, prep: Prep): { text: str
 }
 
 /** Which rule (its part names joined by +) made the line a danger; undefined = no danger. */
-export function dangerWhy(raw: string, d: DangerParts, prep: Prep): string | undefined {
+export function dangerWhy(raw: string, d: DangerParts, prep: Prep, layer: 'danger' | 'despair' = 'danger'): string | undefined {
   const dr = dangerRead(raw, d, prep);
-  if (dr.story) return undefined;
+  if (dr.story && layer === 'danger') return undefined;
+  if (layer === 'despair') {
+    if (!d.despair) return undefined;
+    d = { ...d, parts: { ...d.parts, ...d.despair.parts }, rules: d.despair.rules };
+  }
   const base = prep(dr.text);
   const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
   const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
@@ -92,4 +97,29 @@ export function dangerWhy(raw: string, d: DangerParts, prep: Prep): string | und
     if (search(0, Number.MAX_SAFE_INTEGER, -1)) return rule.join('+');
   }
   return undefined;
+}
+
+/** Does the line (harmless idioms blanked) carry a word of death, violence or illness? */
+export function heavyIn(raw: string, d: DangerParts, prep: Prep): boolean {
+  if (!d.heavy?.length) return false;
+  const dr = dangerRead(raw, d, prep);
+  const base = prep(dr.text);
+  const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
+  const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+  return d.heavy.some((w) => positions(line, prep(w), w).length > 0);
+}
+
+/** A first-person word and a strongly negative word close together (the last layer, when no rule understood the line). */
+export function fallbackIn(raw: string, d: DangerParts, prep: Prep): boolean {
+  const f = d.fallback;
+  if (!f) return false;
+  const dr = dangerRead(raw, d, prep);
+  const base = prep(dr.text);
+  const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
+  const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+  const at = (list: string[]) => list.flatMap((w) => positions(line, prep(w), w));
+  const a = at(f.self);
+  const b = at(f.bad);
+  const win = (chars ? d.window * 2 : d.window) + 4;
+  return a.some((x) => b.some((y) => Math.abs(x - y) <= win));
 }

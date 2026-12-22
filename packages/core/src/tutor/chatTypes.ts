@@ -42,7 +42,7 @@ export interface ChatPattern {
 
 /** One kind of sad news: cue phrases and the warm, short lines that answer it (no topic jump). `danger` answers self-harm or danger. */
 export interface ChatCare {
-  id: 'danger' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
+  id: 'danger' | 'despair' | 'upset' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
   cues: string[];
   lines: ChatLine[];
 }
@@ -157,6 +157,8 @@ export interface PartnerTurn {
   ended: boolean;
   /** a danger line: the view shows its meaning in the app language at once */
   danger?: true;
+  /** the care entry that answered (danger, despair, upset, loss …) */
+  careId?: ChatCare["id"];
   /** the partner did not understand the learner (honest line) */
   unclear?: boolean;
   source: 'prepared' | 'model';
@@ -224,6 +226,12 @@ export interface DangerParts {
   benignRe?: string[];
   /** objects that can "die" (phone, battery): a death word with one of them is no news of a person */
   things?: string[];
+  /** the softer layer: despair (hopeless, cannot go on, empty …) → a warm line that names help; same part/rule form, may use the parts above */
+  despair?: { parts: Record<string, string[]>; rules: string[][] };
+  /** words of death, violence, illness: a line with one (after harmless idioms are blanked) never gets a cheerful reaction */
+  heavy?: string[];
+  /** last layer: a first-person word and a strongly negative word that no rule understood → a neutral caring line */
+  fallback?: { self: string[]; bad: string[] };
 }
 
 export const TAKE_KINDS = ['thing', 'person', 'place', 'time', 'amount', 'reason', 'feeling', 'yesno', 'any'] as const;

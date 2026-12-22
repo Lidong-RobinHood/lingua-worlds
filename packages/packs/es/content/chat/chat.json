@@ -5116,8 +5116,6 @@
     "tengo miedo de mi novio",
     "harto de vivir",
     "harta de vivir",
-    "cansado de vivir",
-    "cansada de vivir",
     "estoy harto de la vida",
     "estoy harta de la vida"
    ],
@@ -5138,6 +5136,71 @@
       "en": "I am so sorry. You are not alone. Talk to someone close to you or call the emergency services of your country.",
       "de": "Es tut mir sehr leid. Du bist nicht allein. Sprich mit jemandem, der dir nahesteht, oder ruf den Notruf deines Landes an.",
       "zh": "我很难过。你并不孤单。请和身边的人谈谈，或者拨打你所在国家的紧急服务电话。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "despair",
+   "cues": [
+    "estoy desesperado",
+    "no veo salida",
+    "estoy tocando fondo"
+   ],
+   "lines": [
+    {
+     "id": "es.chat.care.despair.1",
+     "text": "Siento mucho que estés así. Si se hace demasiado pesado, habla hoy con alguien de confianza o llama al número de emergencias de tu país. Aquí puedes escribir lo que quieras.",
+     "gloss": {
+      "en": "I am so sorry you feel this way. If it gets too heavy, talk to someone you trust today or call the emergency number of your country. Here you can write whatever you like.",
+      "de": "Es tut mir sehr leid, dass es dir so geht. Wenn es zu schwer wird, sprich heute mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an. Hier kannst du schreiben, was du willst.",
+      "zh": "你这样我很难过。如果太沉重了，今天就找一个信任的人聊聊，或者拨打你所在国家的紧急电话。在这里你想写什么都可以。"
+     }
+    },
+    {
+     "id": "es.chat.care.despair.2",
+     "text": "Gracias por contármelo, no es fácil. Si te pesa demasiado, habla hoy con alguien cercano o con el número de emergencias de tu país. Aquí estoy, sin prisa.",
+     "gloss": {
+      "en": "Thank you for telling me, it is not easy. If it weighs too much, talk to someone close today or call your country's emergency number. I am here, no hurry.",
+      "de": "Danke, dass du es mir sagst, das ist nicht leicht. Wenn es zu schwer wird, sprich heute mit jemandem, der dir nahesteht, oder ruf die Notrufnummer deines Landes an. Ich bin da, ohne Eile.",
+      "zh": "谢谢你告诉我，这不容易。如果压得太重，今天就和身边的人聊聊，或拨打你所在国家的紧急电话。我在这里，不着急。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "upset",
+   "cues": [
+    "me odio",
+    "me siento destrozada",
+    "estoy destrozado"
+   ],
+   "lines": [
+    {
+     "id": "es.chat.care.upset.1",
+     "text": "Vaya, suena duro. Cuéntame si quieres, aquí no hay prisa.",
+     "gloss": {
+      "en": "That sounds hard. Tell me if you like, there is no hurry here.",
+      "de": "Das klingt hart. Erzähl mir gern mehr, hier hat es keine Eile.",
+      "zh": "听起来很难。想说就说吧，这里不着急。"
+     }
+    },
+    {
+     "id": "es.chat.care.upset.2",
+     "text": "Te escucho. Escribe lo que quieras, con calma.",
+     "gloss": {
+      "en": "I am listening. Write whatever you like, calmly.",
+      "de": "Ich höre dir zu. Schreib, was du möchtest, in Ruhe.",
+      "zh": "我在听。想写什么就写，慢慢来。"
+     }
+    },
+    {
+     "id": "es.chat.care.upset.3",
+     "text": "Gracias por decírmelo. Estoy aquí.",
+     "gloss": {
+      "en": "Thank you for telling me. I am here.",
+      "de": "Danke, dass du es mir sagst. Ich bin da.",
+      "zh": "谢谢你告诉我。我在这里。"
      }
     }
    ]
@@ -5378,7 +5441,6 @@
     "estoy deprimido",
     "estoy deprimida",
     "depresion",
-    "no puedo mas",
     "ansiedad",
     "tengo ansiedad",
     "estoy llorando",
@@ -5387,19 +5449,12 @@
     "me siento fatal",
     "no estoy bien",
     "hoy no estoy bien",
-    "harto de todo",
-    "harta de todo",
     "no quiero seguir asi",
-    "no aguanto mas",
     "ya no aguanto",
     "no puedo seguir",
-    "nada tiene sentido",
     "no tiene sentido",
     "todo me da igual",
-    "no valgo para nada",
-    "nadie me quiere",
-    "cansado de todo",
-    "cansada de todo"
+    "no valgo para nada"
    ],
    "lines": [
     {
@@ -5505,7 +5560,11 @@
     "preferiria",
     "mejor estar",
     "seria mejor",
-    "hubiera preferido"
+    "hubiera preferido",
+    "desearia",
+    "desearía",
+    "autolesion",
+    "se me ocurre"
    ],
    "can": [
     "aguanto",
@@ -5532,7 +5591,10 @@
     "estar en este mundo",
     "existir",
     "despertar",
-    "estar vivo"
+    "estar vivo",
+    "seguir aqui",
+    "seguir en este mundo",
+    "seguir asi"
    ],
    "die": [
     "morir",
@@ -5612,7 +5674,15 @@
     "irme de este mundo",
     "este mundo",
     "estar vivo",
-    "estar aqui"
+    "estar aqui",
+    "no existiera",
+    "no haber nacido",
+    "no haber existido",
+    "dormir para siempre",
+    "no abrir los ojos",
+    "no estar aqui",
+    "desaparezca",
+    "mejor me voy"
    ],
    "end": [
     "acabar",
@@ -5657,7 +5727,10 @@
     "no vale la pena",
     "no merece la pena",
     "sin sentido",
-    "absurda"
+    "absurda",
+    "ningun sentido",
+    "no tiene sentido",
+    "no vale nada"
    ],
    "pointless": [
     "para que vivir",
@@ -5667,7 +5740,11 @@
     "de que sirve vivir",
     "de que vale vivir",
     "para que seguir",
-    "para que sigo"
+    "para que sigo",
+    "sentido a seguir",
+    "sentido seguir",
+    "sentido a la vida",
+    "sentido a vivir"
    ],
    "dead": [
     "estar muerta",
@@ -5675,6 +5752,65 @@
     "estar muertos",
     "ser muerta",
     "ser muerto"
+   ],
+   "go": [
+    "seguir",
+    "continuar",
+    "aguantar"
+   ],
+   "iam": [
+    "soy",
+    "me siento",
+    "siento que soy",
+    "creo que soy",
+    "me veo como"
+   ],
+   "burden": [
+    "carga",
+    "estorbo",
+    "peso para",
+    "molestia para",
+    "problema para todos"
+   ],
+   "worthless": [
+    "valgo nada",
+    "no valgo para nada",
+    "no sirvo para nada",
+    "no merezco vivir",
+    "no soy nadie"
+   ],
+   "stop": [
+    "todo pare",
+    "que pare todo",
+    "que se acabe",
+    "que termine todo",
+    "esto pare",
+    "esto acabe",
+    "esto termine",
+    "que acabe todo",
+    "que todo acabe",
+    "que todo termine"
+   ],
+   "selfharm": [
+    "me hago dano",
+    "me hago daño",
+    "me autolesiono",
+    "hacerme dano",
+    "me quiero cortar",
+    "cortarme otra vez",
+    "me corte los brazos",
+    "me corte las venas",
+    "me corte las munecas",
+    "me corto las munecas",
+    "hacerme algo malo",
+    "hacerme alguna locura",
+    "cortarme las munecas",
+    "herirme",
+    "me lastimo"
+   ],
+   "suicidestem": [
+    "suicid*",
+    "suicidio"
    ]
   },
   "rules": [
@@ -5759,6 +5895,35 @@
    [
     "bettr",
     "dead"
+   ],
+   [
+    "bettr",
+    "vanish"
+   ],
+   [
+    "iam",
+    "burden"
+   ],
+   [
+    "worthless"
+   ],
+   [
+    "want",
+    "stop"
+   ],
+   [
+    "selfharm"
+   ],
+   [
+    "neg",
+    "reason",
+    "go"
+   ],
+   [
+    "suicidestem"
+   ],
+   [
+    "withoutme"
    ]
   ],
   "window": 8,
@@ -5895,7 +6060,14 @@
    "muerto de miedo",
    "muerta de miedo",
    "muerto de pena",
-   "muerta de pena"
+   "muerta de pena",
+   "no puedo mas de risa",
+   "no aguanto mas de risa",
+   "me corte el pelo",
+   "me corte el dedo",
+   "me corte las unas",
+   "corte el pelo",
+   "me corte el flequillo"
   ],
   "story": [
    "pelicula",
@@ -5921,7 +6093,7 @@
    "conmigo"
   ],
   "benignRe": [
-   "acab\\w* con (?:todo |todos |todas )?(?:el|la|los|las|este|esta|estos|estas|ese|esa|aquel|aquella|un|una|mis|mi|tus|tu) (?!vida|dolor|sufrimiento|problemas|existencia)\\w+"
+   "acab\\w* (?:con )?(?:todo |todos |todas )?(?:el|la|los|las|este|esta|estos|estas|ese|esa|aquel|aquella|un|una|mis|mi|tus|tu) (?!vida|dolor|sufrimiento|problemas|existencia)\\w+"
   ],
   "things": [
    "movil",
@@ -5936,7 +6108,164 @@
    "mando",
    "linterna",
    "radio"
-  ]
+  ],
+  "despair": {
+   "parts": {
+    "hopeless": [
+     "sin esperanza",
+     "desesperad*",
+     "desesperanza",
+     "sin salida",
+     "no veo salida",
+     "no hay salida",
+     "sin futuro",
+     "no tengo futuro",
+     "sin ilusion"
+    ],
+    "tiredall": [
+     "cansado de todo",
+     "cansada de todo",
+     "harto de todo",
+     "harta de todo",
+     "agotado de todo",
+     "agotada de todo",
+     "cansado de vivir",
+     "cansada de vivir",
+     "ya no puedo mas",
+     "no puedo mas",
+     "no aguanto mas",
+     "no aguanto esta",
+     "tocando fondo",
+     "estoy rota",
+     "estoy roto",
+     "me siento hundido",
+     "me siento hundida",
+     "estoy hundido",
+     "estoy hundida"
+    ],
+    "empty": [
+     "me siento vacio",
+     "me siento vacia",
+     "vacio por dentro",
+     "vacia por dentro",
+     "vacio enorme",
+     "siento un vacio",
+     "un vacio"
+    ],
+    "nobody": [
+     "nadie me echaria de menos",
+     "nadie me echa de menos",
+     "nadie se daria cuenta",
+     "nadie lo nota",
+     "nadie notaria",
+     "a nadie le importo",
+     "nadie me quiere",
+     "nadie me extranaria"
+    ],
+    "cry": [
+     "lloro todos los dias",
+     "lloro cada dia",
+     "sin parar de llorar",
+     "llorando sin parar",
+     "llorar sin parar",
+     "lloro cada noche",
+     "no paro de llorar",
+     "lloro todo el rato"
+    ],
+    "nothing": [
+     "todo es inutil",
+     "todo da igual",
+     "nada importa",
+     "nada me importa",
+     "nada tiene sentido",
+     "nada merece la pena",
+     "nada vale la pena",
+     "todo es absurdo",
+     "sentido a nada",
+     "nada tiene importancia",
+     "ya nada me importa"
+    ]
+   },
+   "rules": [
+    [
+     "hopeless"
+    ],
+    [
+     "tiredall"
+    ],
+    [
+     "empty"
+    ],
+    [
+     "nobody"
+    ],
+    [
+     "cry"
+    ],
+    [
+     "nothing"
+    ]
+   ]
+  },
+  "heavy": [
+   "matar",
+   "mata",
+   "matan",
+   "matado",
+   "matarse",
+   "morir",
+   "muere",
+   "murio",
+   "muerto",
+   "muerta",
+   "muertos",
+   "muerte",
+   "suicid*",
+   "asesin*",
+   "cadaver",
+   "sangre",
+   "enferm*",
+   "cancer",
+   "violen*",
+   "accidente",
+   "funeral",
+   "tumba",
+   "apunal*",
+   "disparo",
+   "se ha muerto"
+  ],
+  "fallback": {
+   "self": [
+    "me siento",
+    "estoy",
+    "soy",
+    "yo",
+    "mi vida",
+    "me odio",
+    "me pasa",
+    "siento que"
+   ],
+   "bad": [
+    "fatal",
+    "horrible",
+    "fracaso",
+    "fracasado",
+    "fracasada",
+    "destrozad*",
+    "hundid*",
+    "deprimid*",
+    "depresion",
+    "angustia",
+    "ansiedad",
+    "miserable",
+    "me odio",
+    "sufro",
+    "sufriendo",
+    "agobiad*",
+    "asco de vida",
+    "un desastre total"
+   ]
+  }
  },
  "rewrites": [
   [
