@@ -5,7 +5,7 @@ export const shelfZh: Record<ShelfKey, string> = {
   'shelf.callGuide': '给向导打电话',
   'shelf.listen': '听',
   'shelf.more': '更多',
-  'shelf.moreSub': '故事、对话、测验、考试',
+  'shelf.moreSub': '对话、测验、考试',
   'shelf.g.read': '读与听',
   'shelf.g.speak': '说与写',
   'shelf.g.again': '再看看',

@@ -5,7 +5,7 @@ export const shelfDe: Record<ShelfKey, string> = {
   'shelf.callGuide': 'Deinen Guide anrufen',
   'shelf.listen': 'Hören',
   'shelf.more': 'Mehr',
-  'shelf.moreSub': 'Geschichten, Gespräche, Quiz, Prüfung',
+  'shelf.moreSub': 'Gespräche, Quiz, Prüfung',
   'shelf.g.read': 'Lesen und hören',
   'shelf.g.speak': 'Sprechen und schreiben',
   'shelf.g.again': 'Nochmal ansehen',

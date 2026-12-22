@@ -5,7 +5,7 @@ export const shelfEn = {
   'shelf.callGuide': 'Call your guide',
   'shelf.listen': 'Listen',
   'shelf.more': 'More',
-  'shelf.moreSub': 'stories, talks, quiz, exam',
+  'shelf.moreSub': 'talks, quiz, exam',
   'shelf.g.read': 'Read and listen',
   'shelf.g.speak': 'Speak and write',
   'shelf.g.again': 'Look again',

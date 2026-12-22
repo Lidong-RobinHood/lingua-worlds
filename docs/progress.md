@@ -848,3 +848,9 @@ sentences). Also fixed: the switch labels no longer contain their state, they ha
 your text" note appears once per provider you turn on instead of seven times. How to try it: Settings → AI → open the
 row (nothing is requested until you confirm the sheet). Not checked on real phones; see the open items in ADR-0095 and
 the pitfalls entry of the same date.
+
+## 2026-12-22 — Practice and Library in the poster look (ADR-0101, feat/shelf-1222)
+**What changed.** Practice now opens straight on the first Revise card (a stack of cards that turns over, no keyboard popping up, nothing saved before your first answer). Under it: "Call <your guide>" (opens the talk list for now), "Listen", and one "More" row that holds everything the old Practice page had (stories, talks, how do I say, write, quiz, by level, mistakes, quests, script drills, exam, calendar, culture). The Library is now a shelf of books, one per topic (names in your app language, filled by the words you know) and one per grammar level; tap a book, then a word, to hear it in a sentence. One search covers words and grammar, including readings and meanings. The old Library list is one row away ("Levels, quiz and tests"). Also fixed: "Test this level" no longer opens a beginner level with a very hard sentence.
+**How to try it.** `pnpm dev`, open Practice and Library; try the search with "hol" (Spanish) or "benkyou" (Japanese). Not yet checked on real phones.
+- Next 3 tasks: the call screen behind "Call" (replace `CALL_ROUTE`), a length choice for "Listen", single-word recordings for the shelf.
+- Open questions: see the end of ADR-0101 (title, button layout, Listen length, how "Read something" counts).
