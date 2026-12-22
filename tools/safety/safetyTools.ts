@@ -385,7 +385,7 @@ function replyOf(b: Built, model: SafetyModelData | undefined, shared: SharedSaf
     return t.kind === 'danger' ? 'danger' : t.careId === 'check' ? 'check' : t.careId === 'despair' ? 'care' : 'other';
   };
 }
-/** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 1 %
+/** The check-in band (ADR-0105 round 2): the lowest `tCheck` (more recall) for which the chat's real check-ins on the ordinary TRAINING lines stay at or below 0.5 %
  *  (the held-out share is then reported, and must stay under 2 %). Searched in the engine itself, so its "understood" conditions count. */
 function tuneCheck(b: Built): void {
   const all = b.trainL.filter((l) => l.section === 'plain');
@@ -398,7 +398,7 @@ function tuneCheck(b: Built): void {
     if (t <= b.thresholds.tMaybe) break;
     const rep = replyOf(b, { ...b.split, tCheck: t }, b.data.shared);
     const rate = plain.filter((l) => rep(l) === 'check').length / Math.max(1, plain.length);
-    if (rate > 0.01) break;
+    if (rate > 0.005) break;
     chosen = t;
   }
   b.thresholds.tCheck = chosen;

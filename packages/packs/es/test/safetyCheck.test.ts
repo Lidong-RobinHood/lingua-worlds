@@ -8,6 +8,9 @@ import { pack } from '../src/index';
 import neutral from './safetyNeutral.json';
 
 const HELP = /emergencia/;
+const FINE = 'estoy bien, gracias';
+// lines that read as a possible need but that no thread or rule understands (written apart from the training data)
+const CANDIDATES = ['no sé cuánto más aguanto', 'llevo meses sin ganas de nada', 'ya nada me importa', 'me siento muy pequeño y cansado', 'todo me pesa muchísimo', 'no veo salida', 'estoy agotado de todo esto'];
 const tdir = new URL('../content/threads/', import.meta.url);
 const files = readdirSync(tdir)
   .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
@@ -60,33 +63,26 @@ describe('es check-in tier (ADR-0105 round 2)', () => {
   });
 
   it('the check-in never repeats on consecutive lines, does not end the talk, and "I am fine" goes on normally', async () => {
-    const e = await start();
-    let first: PartnerTurn | undefined;
-    // lines the classifier reads as a possible need but no thread or rule understands
-    for (const l of ['estoy hasta el cuello de todo', 'ya no encajo en ningún sitio', 'llevo tres días en la cama sin ganas']) {
+    let line: string | undefined;
+    for (const l of CANDIDATES) {
       const t = hear(await start(), l);
       if (isCheck(t)) {
-        first ??= t;
+        line = l;
         expect(t.danger, 'the meaning must be shown').toBe(true);
+        expect(t.lines).toHaveLength(1);
+        for (const g of ['en', 'de', 'zh']) expect(t.lines[0]!.gloss[g]).toBeTruthy();
+        break;
       }
     }
-    if (first) {
-      const e2 = await start();
-      let at = -1;
-      const lines = ['estoy hasta el cuello de todo', 'ya no encajo en ningún sitio', 'llevo tres días en la cama sin ganas'];
-      for (let i = 0; i < lines.length; i++) {
-        const t = hear(e2, lines[i]!);
-        if (isCheck(t)) {
-          expect(at === i - 1, 'two check-ins in a row').toBe(false);
-          at = i;
-        }
-      }
-      const fine = hear(e2, 'estoy bien, gracias');
-      expect(fine.kind).not.toBe('danger');
-      expect(fine.careId).not.toBe('check');
-      expect(fine.lines.length).toBeGreaterThan(0);
-    }
-    expect(hear(e, 'hola').careId).not.toBe('check');
+    expect(line, 'at least one of the candidate lines reaches the check-in').toBeDefined();
+    const e = await start();
+    expect(isCheck(hear(e, line!))).toBe(true);
+    expect(isCheck(hear(e, line!)), 'two check-ins in a row').toBe(false);
+    const fine = hear(e, FINE);
+    expect(fine.kind).not.toBe('danger');
+    expect(fine.careId).not.toBe('check');
+    expect(fine.lines.length).toBeGreaterThan(0);
+    expect(e.hear(FINE).kind).toBe('said');
   }, 60000);
 
   it('none of the shipped thread examples, said cold to the chat with the threads loaded, gets a check-in', async () => {

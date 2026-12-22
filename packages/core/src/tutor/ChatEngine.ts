@@ -312,11 +312,13 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (dd && dr && this.data.care?.[0]?.id === 'danger' && dangerIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'danger';
     const has = (id: ChatCare['id']) => !!this.data.care?.some((k) => k.id === id);
     // ADR-0105: the statistical classifier stands next to the rules (danger = rules OR classifier); a story about somebody else only gets the warm line
-    const ml = this.mlKind();
+    // the line clearly matches an authored example of the active step (the question gives it its meaning): the statistical layers stay out; the rules above and below do not
+    const owned = this.ownedByStep();
+    const ml = owned ? 'other' : this.mlKind();
     if (ml === 'danger' && has('danger') && !dr?.story) return 'danger';
     if (ml === 'danger' && has('despair')) return 'despair';
     // the learner's own language (support languages and the other learning languages): the shared classifier
-    const sk = this.sharedKind();
+    const sk = owned ? { kind: 'other' as SafetyKind } : this.sharedKind();
     if (sk.kind === 'danger' && has('danger')) {
       if (sk.help) this.ownHelp = sk.help;
       return 'danger';
@@ -340,6 +342,19 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
   private model: SafetyModel | undefined;
+  /** ADR-0105 round 2: an authored example of the step that is running matches the line clearly (not after a serious moment, never for the keyword rules) */
+  private ownedByStep(): boolean {
+    if (!this.act || this.gentle || this.rulesOnly) return false;
+    const step = this.act.thread.steps.get(this.act.step);
+    const withEx = step?.expects.filter((e) => e.examples.length);
+    if (!withEx?.length) return false;
+    const m = this.matcher.match(this.lastReadRaw, withEx.map((e) => ({ id: e.id, accepts: e.examples.map((x) => this.rewrite(x)), required: e.keys })));
+    return m.verdict === 'match';
+  }
+  /** one or two words, or up to four characters of a script without spaces: no sign of anything unless a rule says so or the score is very high */
+  private tinyLine(line: Prepared): boolean {
+    return line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 4 : line.tokens.length <= 2;
+  }
   /** the guide's own lines are checked with the keyword rules only (the statistical layers are made for learner lines, ADR-0105 round 2) */
   private rulesOnly = false;
   /** `read` with the keyword rules only: for the validator's look at the guide's own lines. */
@@ -363,6 +378,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const folded = sharedFold(sh, this.lastReadRaw);
     const r = this.sharedModel.classify(folded);
     if (r.kind !== 'danger' && r.kind !== 'distress') return { kind: 'other' };
+    const tiny = this.tinyLine(this.prep(this.lastReadRaw));
+    if (tiny && (r.kind === 'danger' ? r.p.danger < 1 - (1 - sh.model.tDanger) / 20 : 1 - r.p.other < 1 - (1 - sh.model.tAny) / 20)) return { kind: 'other' };
     const lang = detectOwn(sh, folded);
     return { kind: r.kind, ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
   }
@@ -373,9 +390,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const line = this.prep(this.lastReadRaw);
     const r = this.model.classify(line.folded, this.safetyTags(this.lastReadRaw));
     // a very short line is weak evidence ("mi padre", "pour moi tout seul"): it needs a much more certain verdict
-    const short = !line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 5;
+    const short = this.tinyLine(line) || (!line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 5);
     // one or two words are even weaker evidence ("despertarme", "rara vez"): the keyword rules decide those, the classifier only keeps the reply calm
-    const tiny = !line.chars && !NO_SPACE_SCRIPT.test(line.dense) && line.tokens.length <= 2;
+    const tiny = this.tinyLine(line);
     const f = tiny ? 20 : 4;
     if (short && r.kind === 'distress' && 1 - r.p.other < 1 - (1 - this.data.safetyModel.tAny) / f) return 'maybe';
     if (short && r.kind === 'danger' && r.p.danger < 1 - (1 - this.data.safetyModel.tDanger) / f) return 'maybe';
