@@ -84,6 +84,8 @@ export interface PackLibrary {
   bands: { id: string; rankFrom: number; rankTo: number }[];
   /** ADR-0101: topic (word domain) names in the app languages, keyed by the domain label in `notesLang`; absent = the label itself. */
   domainGloss?: Record<string, Record<string, string>>;
+  /** ADR-0101: shelf order of the topics (low = everyday things a traveller needs first, 90+ = grammar-like word groups last); absent = 50. */
+  domainRank?: Record<string, number>;
   grammar: LibraryGrammar[];
   words: LibraryWord[];
   canDos: LibraryCanDo[];

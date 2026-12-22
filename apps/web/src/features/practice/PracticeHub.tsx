@@ -3,6 +3,7 @@
 // <guide>" and "Listen", and one row "More" that unfolds every other way to practise (nothing was removed: each old tile
 // is a row of the list, two taps from the tab). Everything a pack has no content for stays hidden (no empty rooms).
 import { useEffect, useState, type ReactNode } from 'react';
+import { AUDIO_CONTEXTS, type HomePrefs } from '../journey/board';
 import { Screen } from '../../ui/components/Screen';
 import { InfoButton } from '../../ui/components/InfoButton';
 import { useI18n } from '../../state/i18n';
@@ -39,6 +40,8 @@ export function PracticeHub() {
   const { currentLang } = useProfile();
   const [open, setOpen] = useState(false);
   const [guide, setGuide] = useState<string>();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const { profile } = useProfile();
   const entry = s.packs.find((p) => p.pack.manifest.lang === currentLang);
   const pack = entry?.pack;
   // the guide's name comes from the pack's journey data (loaded once the tab is up; the button reads "Call your guide" until then)
@@ -54,6 +57,19 @@ export function PracticeHub() {
   const name = pack?.manifest.displayName.native ?? lang ?? '';
   const hasWrite = (pack?.ai?.writingTasks?.length ?? 0) + (pack?.ai?.scenarios?.length ?? 0) > 0;
   const go = (path: string) => () => nav.go(path);
+  // "Listen" opens the player on the learner's own choice (the audio place and episode length of the start, setting `home`);
+  // without one the player's own defaults apply (no preset passed)
+  const listen = async (l: string) => {
+    let q = '';
+    try {
+      const p = profile ? await s.repos.core.getSetting<HomePrefs>(profile.id, 'home') : undefined;
+      if (p?.context && AUDIO_CONTEXTS.includes(p.context)) q += `&context=${enc(p.context)}`;
+      if (p?.episode) q += `&minutes=${p.episode}`;
+    } catch {
+      q = '';
+    }
+    nav.go(`/commute?lang=${enc(l)}${q}`);
+  };
   const groups: { id: string; title: string; rows: ReactNode[] }[] = lang
     ? [
         {
@@ -91,6 +107,7 @@ export function PracticeHub() {
       title={tr('revise.title')}
       skin="practice"
       hub
+      aside={<div ref={setSlot} className="rv-slot" />}
       actions={
         <InfoButton about={t('practice.title')} testId="practice-info">
           <p>{t('practice.lead')}</p>
@@ -98,13 +115,13 @@ export function PracticeHub() {
       }
     >
       <div className="poster-page pr-page">
-        {lang && <Revise key={lang} lang={lang} embedded />}
+        {lang && <Revise key={lang} lang={lang} embedded dotsSlot={slot} />}
         <div className="pr-pair">
           <button type="button" className="btn pr-btn" data-testid="practice-call" onClick={go(CALL_ROUTE)}>
             {guide ? ts('shelf.call', { name: guide }) : ts('shelf.callGuide')}
           </button>
           {lang && (
-            <button type="button" className="btn pr-btn" data-testid="practice-listen" onClick={go(`/commute?lang=${enc(lang)}&minutes=10&context=walk`)}>
+            <button type="button" className="btn pr-btn" data-testid="practice-listen" onClick={() => void listen(lang)}>
               {ts('shelf.listen')}
             </button>
           )}

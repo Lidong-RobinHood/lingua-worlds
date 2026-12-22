@@ -24,8 +24,11 @@ function ordered<T extends { id: string; d: number }>(items: T[], statuses: Read
   return [...items].sort((a, b) => tier(statuses.get(a.id)) - tier(statuses.get(b.id)) || a.d - b.d || (a.id < b.id ? -1 : 1)).map((x) => x.id);
 }
 
-/** One book per word topic, the easiest topics first (median difficulty), then by name. */
-export function wordBooks(lib: Pick<PackLibrary, 'words'>, statuses: ReadonlyMap<string, UnitMasteryState>): ShelfBook[] {
+/**
+ * One book per word topic. Order: topics with words the learner already met first, then everyday topics a traveller
+ * needs (the pack's `domainRank`), grammar-like word groups last; ties by median difficulty, then name.
+ */
+export function wordBooks(lib: Pick<PackLibrary, 'words' | 'domainRank'>, statuses: ReadonlyMap<string, UnitMasteryState>): ShelfBook[] {
   const by = new Map<string, LibraryWord[]>();
   for (const w of lib.words) {
     const a = by.get(w.domain);
@@ -34,8 +37,8 @@ export function wordBooks(lib: Pick<PackLibrary, 'words'>, statuses: ReadonlyMap
   }
   const med = (xs: LibraryWord[]) => [...xs].map((x) => x.d).sort((a, b) => a - b)[xs.length >> 1] ?? 0;
   return [...by]
-    .map(([label, ws]) => ({ label, ws, m: med(ws) }))
-    .sort((a, b) => a.m - b.m || (a.label < b.label ? -1 : 1))
+    .map(([label, ws]) => ({ label, ws, m: med(ws), met: ws.some((w) => isLearned(statuses.get(w.id))) ? 0 : 1, r: lib.domainRank?.[label] ?? 50 }))
+    .sort((a, b) => a.met - b.met || a.r - b.r || a.m - b.m || (a.label < b.label ? -1 : 1))
     .map(({ label, ws }) => ({ id: `w:${label}`, kind: 'words' as const, label, total: ws.length, learned: ws.filter((w) => isLearned(statuses.get(w.id))).length, ids: ordered(ws, statuses) }));
 }
 
@@ -54,15 +57,47 @@ const firstOf = (map: Record<string, string> | undefined, order: readonly string
   return l ? { lang: l, text: map[l]! } : undefined;
 };
 
-/** A topic's name in the app language order; without a translation the pack's label, with its language (`notesLang`). */
+/** A topic's short name in the first language of the learner's order that has one; else the pack's label (in `notesLang`). */
 export function topicName(label: string, lib: Pick<PackLibrary, 'domainGloss' | 'notesLang'>, order: readonly string[]): { text: string; lang: string } {
-  // the first language of the learner's order that has the name; the label is already in `notesLang`
   for (const l of order) {
-    if (l === lib.notesLang) break;
     const g = lib.domainGloss?.[label]?.[l];
     if (g) return { text: g, lang: l };
   }
   return { text: label, lang: lib.notesLang };
+}
+
+const PLACEHOLDER = /(?<![A-Za-z])(?:N\d?|V|A|Adj|Adv|X|Y|S)(?:-(?=[\u3040-\u30ff])|-[a-z]+(?![A-Za-z]))?(?![A-Za-z])|(?<=\+\s)(?:inf|infinitive|verb|noun|adj|adjective|time|number|participle|subj|subjunctive|pronouns?)(?![A-Za-z])|(?<![A-Za-z])(?:inf|infinitive|verb|noun|adj|time)(?=\s\+)/g;
+const ENGLISH = /\b(?:and|of|with|for|the|to|or|in|without|after|before|that|from|only)\b/i;
+const items = (x: string, n = 2) => x.split(/,\s*/).slice(0, n).join(', ');
+const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
+
+/**
+ * What a grammar chip shows: the form itself in the target language, the syllabus notation cleaned up (a placeholder such as
+ * N1, V-te, X becomes 〜 in a form written with kana or kanji and … otherwise; "~" is written 〜), a long list cut to its first
+ * alternative and a long English description replaced by the target-language examples inside it. Its plain meaning is
+ * shown on tap, never in the chip.
+ */
+export function grammarChip(form: string, example?: string): string {
+  let s = form.trim();
+  const par = /\(([^()]*)\)/.exec(s);
+  const outside = s.replace(/\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+  // a form written in a script without spaces is already the target-language form; for the rest a part of the form whose
+  // words occur in the grammar point's own example sentence is target-language text (the rest is the curriculum's description)
+  const known = example && !CJK.test(form) ? new Set(example.toLocaleLowerCase().match(/\p{L}{2,}/gu)) : undefined;
+  const inExample = (x: string) => !!known && (x.toLocaleLowerCase().match(/\p{L}{2,}/gu) ?? []).some((w) => known.has(w));
+  const parts = [...outside.split(/[;:]|,\s|\s→\s/), ...(par?.[1] ?? '').split(/[;,]\s?/)].map((x) => x.trim()).filter((x) => x && x.length <= 34);
+  const own = parts.find(inExample);
+  const colon = outside.indexOf(':');
+  const head = colon > 0 ? outside.slice(0, colon).trim() : '';
+  if (own) s = own;
+  else if (colon > 0) s = ENGLISH.test(head) ? items(outside.slice(colon + 1).trim()) : head;
+  else if (par && ENGLISH.test(outside) && par[1]) s = items(par[1]);
+  else s = (outside || s).split(/,\s/)[0]!;
+  s = s.split(/\s\/\s|;\s?/)[0]!.trim();
+  const mark = CJK.test(s) ? '〜' : '…';
+  s = s.replace(/~/g, '〜').replace(PLACEHOLDER, mark);
+  s = s.replace(new RegExp(`${mark}(?:\\s*[+/・]?\\s*${mark})+`, 'g'), mark).replace(/\s+\+\s*$/, '').replace(/\s+/g, ' ').trim();
+  return s.length > 34 ? `${s.slice(0, 33).replace(/[\s,+]+\S*$/, '')}…` : s;
 }
 
 /** A grammar point's short plain title: its meaning in the app language (never the syllabus notation). */

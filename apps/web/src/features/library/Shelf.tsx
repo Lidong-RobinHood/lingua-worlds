@@ -3,7 +3,7 @@
 // new dashed); a tapped word is said in a real sentence with the word marked, one link to its page. One search over
 // words AND grammar. The old list (levels, quiz, tests, can-do) is one row away. Read-only; nothing here writes evidence.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buildShelfIndex, grammarBooks, grammarShort, isLearned, searchShelf, topicName, wordBooks, wordSpan } from '@lw/core';
+import { buildShelfIndex, grammarBooks, grammarChip, grammarShort, isLearned, searchShelf, topicName, wordBooks, wordSpan } from '@lw/core';
 import type { PackLibrary, ShelfBook, ShelfEntry, UnitMasteryState } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { InfoButton } from '../../ui/components/InfoButton';
@@ -53,7 +53,7 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
   const [kind, setKind] = useState<'words' | 'grammar'>(last.kind ?? 'words');
   const books = useMemo(() => (kind === 'words' ? wordBooks(lib, statuses) : grammarBooks(lib, statuses)), [lib, statuses, kind]);
   const [sel, setSel] = useState<string | undefined>(last.id);
-  const book = books.find((b) => b.id === sel) ?? books.find((b) => b.learned > 0) ?? books[0];
+  const book = books.find((b) => b.id === sel) ?? books[0];
   const [shown, setShown] = useState(STEP);
   const [picked, setPicked] = useState<Picked>();
   const [said, setSaid] = useState<Said | undefined | null>();
@@ -155,16 +155,15 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
     const g = e.kind === 'grammar' ? gram.get(e.id) : undefined;
     if (!w && !g) return null;
     const learned = isLearned(statuses.get(e.id));
-    const gt = g ? grammarShort(g, lib, order) : undefined;
     return (
-      <button key={key ?? e.id} type="button" className={`sh-chip${learned ? '' : ' sh-chip--new'}`} aria-pressed={picked?.id === e.id} data-testid="shelf-chip" data-id={e.id} data-learned={learned ? '1' : '0'} onClick={() => void pick(e)} {...(gt?.lang ? { lang: gt.lang } : {})}>
+      <button key={key ?? e.id} type="button" className={`sh-chip${learned ? '' : ' sh-chip--new'}`} aria-pressed={picked?.id === e.id} data-testid="shelf-chip" data-id={e.id} data-learned={learned ? '1' : '0'} onClick={() => void pick(e)}>
         {w ? (
           <span lang={bcp}>
             {display(w.lemma)}
             {w.reading && <span className="sh-rd">{w.reading}</span>}
           </span>
         ) : (
-          gt!.text
+          <span lang={bcp}>{grammarChip(g!.form, g!.example)}</span>
         )}
       </button>
     );
@@ -186,7 +185,15 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
               })()}
             </p>
           )}
-          {picked.kind === 'grammar' && gram.get(picked.id) && <p className="sh-mean">{grammarShort(gram.get(picked.id)!, lib, order).text}</p>}
+          {picked.kind === 'grammar' && gram.get(picked.id) && (
+            <p className="sh-mean">
+              <strong lang={bcp}>{grammarChip(gram.get(picked.id)!.form, gram.get(picked.id)!.example)}</strong>
+              {(() => {
+                const m = grammarShort(gram.get(picked.id)!, lib, order);
+                return m.lang ? <span lang={m.lang}> · {m.text}</span> : null;
+              })()}
+            </p>
+          )}
           {said ? (
             <>
               <p className="tl sh-sentence" lang={bcp}>
@@ -228,10 +235,6 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
   const list = `/library/${enc(lang)}?view=list`;
   const search = (
     <div className="stack">
-      <label className="sh-search">
-        <span className="sr-only">{ts('shelf.search')}</span>
-        <input ref={searchRef} type="search" value={q} placeholder={ts('shelf.searchHint')} autoComplete="off" spellCheck={false} data-testid="shelf-search" onChange={(e) => (setQ(e.target.value), setMore(STEP))} />
-      </label>
       {q.trim() && index && hits.length === 0 && <p className="poster-quiet">{ts('shelf.noResults', { q: q.trim() })}</p>}
       <div className="sh-chips" data-testid="shelf-hits">
         {hits.slice(0, more).map((h) => chip(h, `${h.kind}:${h.id}`))}
@@ -246,21 +249,10 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
   );
 
   return (
-    <Screen
-      title={ts('shelf.libTitle')}
-      skin={pack.world?.id}
-      hub
-      actions={
-        <button type="button" className="btn sh-searchbtn" aria-pressed={searching} data-testid="shelf-search-btn" onClick={() => (setSearching((x) => !x), setQ(''), setPicked(undefined), setSaid(undefined))}>
-          {searching ? ts('shelf.searchClose') : ts('shelf.search')}
-        </button>
-      }
-    >
+    <Screen title={ts('shelf.libTitle')} skin={pack.world?.id} hub>
       <div className="poster-page sh-page" data-testid="library-shelf">
-        {searching ? (
-          search
-        ) : (
-          <>
+        <div className="sh-bar">
+          {!searching && (
             <div role="group" aria-label={ts('shelf.books')} className="sh-kinds">
               {(['words', 'grammar'] as const).map((k) => (
                 <button key={k} type="button" className="sh-kind" aria-pressed={kind === k} data-testid={`shelf-kind-${k}`} onClick={() => switchKind(k)}>
@@ -268,11 +260,26 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
                 </button>
               ))}
             </div>
+          )}
+          {searching && (
+            <label className="sh-search">
+              <span className="sr-only">{ts('shelf.search')}</span>
+              <input ref={searchRef} type="search" value={q} placeholder={ts('shelf.searchHint')} autoComplete="off" spellCheck={false} data-testid="shelf-search" onChange={(e) => (setQ(e.target.value), setMore(STEP))} />
+            </label>
+          )}
+          <button type="button" className="btn sh-searchbtn" aria-pressed={searching} data-testid="shelf-search-btn" onClick={() => (setSearching((x) => !x), setQ(''), setPicked(undefined), setSaid(undefined))}>
+            {searching ? ts('shelf.searchClose') : ts('shelf.search')}
+          </button>
+        </div>
+        {searching ? (
+          search
+        ) : (
+          <>
             <div className="sh-shelf" role="group" aria-label={ts('shelf.books')} data-testid="shelf">
-              {books.map((b, k) => {
+              {books.map((b) => {
                 const nm = nameOf(b);
                 return (
-                  <button key={b.id} type="button" className="sh-book" style={{ height: `${60 + (40 * b.total) / maxTotal}%`, ['--k' as string]: k % 6 }} aria-pressed={b === book} aria-label={ts('shelf.book', { name: nm.text, n: b.learned, total: b.total })} data-testid="shelf-book" data-id={b.id} onClick={() => pickBook(b)}>
+                  <button key={b.id} type="button" className="sh-book" style={{ height: `${150 + Math.round((40 * b.total) / maxTotal)}px` }} aria-pressed={b === book} aria-label={ts('shelf.book', { name: nm.text, n: b.learned, total: b.total })} data-testid="shelf-book" data-id={b.id} onClick={() => pickBook(b)}>
                     <i style={{ height: `${(100 * b.learned) / b.total}%` }} />
                     <b lang={nm.lang}>{nm.text}</b>
                   </button>

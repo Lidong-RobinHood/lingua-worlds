@@ -61,5 +61,11 @@
 .rv-deck .ask-card .prompt-card .tl, .rv-deck .rv-sentence .tl { font-size: var(--t-lg); line-height: 1.4; }
 .rv-deck .keys-tip { display: none; }
 .rv-deck .ask-card { gap: var(--s-2); }
-.rv-embed .rv-top { min-height: 12px; }
+/* the whole first card fits above the tab bar at 320 px: the piece tiles and the card's padding are a little tighter in the deck */
+.rv-deck .pieces-line { min-height: 48px; padding: var(--s-1) var(--s-2); }
+.rv-deck .pieces-bank { gap: 6px; }
+.rv-deck .piece { min-height: 44px; min-width: 44px; padding: 0 var(--s-3); font-size: var(--t-md); }
+.rv-deck > .ask-card { padding: var(--s-2) var(--s-3) var(--s-3); gap: var(--s-1); }
+.rv-deck .ask-card .prompt-card { padding: 0; }
+.rv-deck .ask-card .stack { gap: var(--s-1); }
 .rv-deck .card-head > .infobtn { flex: none; min-width: 44px; }

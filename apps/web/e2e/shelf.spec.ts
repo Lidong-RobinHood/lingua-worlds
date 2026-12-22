@@ -132,3 +132,95 @@ test('es: Library fits 320, 360, 412 and 1240 px and opens fast with 4,000 words
     expect(await page.locator('[data-testid="shelf-chip"]').count()).toBeLessThanOrEqual(24);
   }
 });
+
+// Owner review of 22 Dec 2026 against the preview (approved-four.png)
+for (const p of [
+  { lang: 'es', w: 360 },
+  { lang: 'ja', w: 320 },
+]) {
+  test(`${p.lang}: Library books are tall enough for their names, the open one steps forward, three rows of chips show above the tab bar`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: p.w, height: p.w === 320 ? 640 : 740 });
+    await onboard(page, { packs: [{ id: p.lang, role: 'study', level: 'beginner' }] });
+    await seedLearned(page, p.lang, 12);
+    await tab(page, 'Library');
+    await page.getByTestId('shelf').waitFor();
+    const m = await page.evaluate(() => {
+      const shelf = document.querySelector('.sh-shelf')!.getBoundingClientRect();
+      const books = Array.from(document.querySelectorAll<HTMLElement>('.sh-book'));
+      const tabbar = document.querySelector('[data-testid="tabbar"]')!.getBoundingClientRect();
+      const chips = Array.from(document.querySelectorAll<HTMLElement>('[data-testid="shelf-chip"]')).map((c) => c.getBoundingClientRect()).filter((r) => r.bottom <= tabbar.top);
+      const names = books.map((b) => b.querySelector('b')!);
+      const pressed = books.find((b) => b.getAttribute('aria-pressed') === 'true')!;
+      const other = books.find((b) => b !== pressed)!;
+      return {
+        shelfH: Math.round(shelf.height),
+        heights: books.map((b) => Math.round(b.getBoundingClientRect().height)),
+        cut: names.filter((n) => n.scrollHeight > n.clientHeight + 1).map((n) => n.textContent),
+        rows: new Set(chips.map((r) => Math.round(r.top))).size,
+        forward: getComputedStyle(pressed).transform !== getComputedStyle(other).transform,
+        firstName: names[0]!.textContent,
+        h1: document.querySelector('h1')!.getBoundingClientRect().bottom,
+        bar: document.querySelector('.sh-bar')!.getBoundingClientRect().top,
+      };
+    });
+    expect(m.shelfH).toBe(216);
+    expect(Math.min(...m.heights)).toBeGreaterThanOrEqual(150);
+    expect(Math.max(...m.heights)).toBeLessThanOrEqual(195);
+    expect(m.cut).toEqual([]);
+    expect(m.forward).toBe(true);
+    expect(m.firstName).not.toMatch(/^(Little words|Core words|Describing|Me & you)$/);
+    if (p.w === 360) expect(m.rows).toBeGreaterThanOrEqual(3);
+  });
+}
+
+test('es: in German no book title is cut and the names are German', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await page.goto('./#/settings');
+  await page.getByRole('group', { name: 'App language' }).getByRole('button', { name: 'Deutsch', exact: true }).click();
+  await page.goto('./#/library/es');
+  await page.getByTestId('shelf').waitFor();
+  const r = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('.sh-book b')).map((n) => ({ t: n.textContent!, cut: n.scrollHeight > n.clientHeight + 1 })));
+  expect(r.filter((x) => x.cut)).toEqual([]);
+  expect(r.map((x) => x.t)).toContain('Begrüßung');
+  expect(r.map((x) => x.t).join(' ')).not.toMatch(/greetings|function words/i);
+});
+
+test('ja: grammar chips show the form in Japanese, no syllabus notation, meaning on tap', async ({ page }) => {
+  test.setTimeout(180_000);
+  await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'beginner' }] });
+  await tab(page, 'Library');
+  await page.getByTestId('shelf-kind-grammar').click();
+  const chips = page.locator('[data-testid="shelf-chip"]');
+  await chips.first().waitFor();
+  const texts = await chips.allTextContents();
+  expect(texts.length).toBeGreaterThan(3);
+  for (const t of texts) expect(t, t).not.toMatch(/(^|[^A-Za-z])(N\d?|V|A|Adj)([^A-Za-z]|$)|~/);
+  await chips.first().click();
+  await expect(page.getByTestId('shelf-say')).toContainText('·');
+});
+
+test('es: Practice shows the whole first card at 320 × 640, the title and dots on one line, and Listen carries no surprising preset', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  await seedMet(page, 'es', { count: 8 });
+  await tab(page, 'Journal');
+  await tab(page, 'Practice');
+  await page.getByTestId('revise-card').waitFor();
+  const m = await page.evaluate(() => {
+    const tabbar = document.querySelector('[data-testid="tabbar"]')!.getBoundingClientRect();
+    const dk = Array.from(document.querySelectorAll<HTMLElement>('[data-testid="revise-card"] button')).find((b) => /don.t know/i.test(b.textContent ?? ''))!.getBoundingClientRect();
+    const h1 = document.querySelector('h1')!.getBoundingClientRect();
+    const dots = document.querySelector('[data-testid="revise-dots"]')!.getBoundingClientRect();
+    return { dkBottom: dk.bottom, tabTop: tabbar.top, h1Mid: (h1.top + h1.bottom) / 2, dotsTop: dots.top, dotsBottom: dots.bottom, sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+  });
+  expect(m.dkBottom).toBeLessThanOrEqual(m.tabTop);
+  expect(m.h1Mid).toBeGreaterThan(m.dotsTop);
+  expect(m.h1Mid).toBeLessThan(m.dotsBottom);
+  expect(m.sideways).toBe(false);
+  await page.getByTestId('practice-listen').click();
+  await expect.poll(() => new URL(page.url()).hash).toMatch(/^#\/commute\?lang=es$/);
+});

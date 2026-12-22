@@ -4,6 +4,7 @@
 // "From memory" or "It comes back soon"; five dots fill; a missed item returns once, in another sentence. The round ends
 // with what happened, one real fact, "5 more" and a quiet "Stop here". The answers are the normal reviews of the other
 // drills (SeedRunner.submit) but never mastery-eligible. No streak, no loss, no counts of what is owed (UI_SPEC §11).
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { fromMemory, helpLangs, reviseFact, taskCueFor } from '@lw/core';
 import type { PackTaskCues, ReviseResult, ReviseRound, SessionStep, SubmitResult } from '@lw/core';
@@ -71,7 +72,7 @@ function revealed({ blank, ...task }: SessionStep['task']): SessionStep['task'] 
 
 /** `embedded` (ADR-0101): the Practice tab's own deck: the same round and answers, drawn inside the tab (no full-screen
  * frame, no close button, no keyboard on arrival, nothing written before an answer). */
-export function Revise({ lang, from, embedded = false }: { lang: string; from?: string; embedded?: boolean }) {
+export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: string; from?: string; embedded?: boolean; /** ADR-0101: the element on the tab's title line that carries the five dots (without it the dots sit above the card) */ dotsSlot?: HTMLElement | null }) {
   const s = useServices();
   const { t } = useI18n();
   const tr = useTRevise();
@@ -182,7 +183,18 @@ export function Revise({ lang, from, embedded = false }: { lang: string; from?: 
   const n = round?.steps.length ?? 0;
   const done = firsts.filter((f) => f !== undefined).length;
   // the round's own ⓘ (what it is, that it never counts towards mastery) sits on the screens without a card of their own
-  const top = (info: boolean) => (
+  const dotsEl =
+    n > 0 ? (
+      <div className="rv-dots" role="progressbar" aria-label={tr('revise.progress', { n: done, total: n })} aria-valuemin={0} aria-valuemax={n} aria-valuenow={done} data-testid="revise-dots">
+        {firsts.map((f, k) => (
+          <span key={k} className="rv-dot" data-fill={f ? (f.fromMemory ? 'ok' : 'soon') : 'empty'} />
+        ))}
+      </div>
+    ) : null;
+  const top = (info: boolean) =>
+    embedded && dotsSlot ? (
+      dotsEl && createPortal(dotsEl, dotsSlot)
+    ) : (
     <div className={embedded ? 'rv-top' : 'lesson-top'}>
       {!embedded && (
         <button type="button" className="iconbtn" aria-label={t('common.close')} onClick={leave} data-testid="revise-close">
@@ -190,20 +202,14 @@ export function Revise({ lang, from, embedded = false }: { lang: string; from?: 
         </button>
       )}
       {!embedded && <h1 className="rv-title">{tr('revise.title')}</h1>}
-      {n > 0 && (
-        <div className="rv-dots" role="progressbar" aria-label={tr('revise.progress', { n: done, total: n })} aria-valuemin={0} aria-valuemax={n} aria-valuenow={done} data-testid="revise-dots">
-          {firsts.map((f, k) => (
-            <span key={k} className="rv-dot" data-fill={f ? (f.fromMemory ? 'ok' : 'soon') : 'empty'} />
-          ))}
-        </div>
-      )}
+      {dotsEl}
       {info && !embedded && (
         <InfoButton about={tr('revise.title')} testId="revise-info">
           <p>{tr('revise.lead')}</p>
         </InfoButton>
       )}
     </div>
-  );
+    );
 
   if (!round || !round.steps.length)
     return (

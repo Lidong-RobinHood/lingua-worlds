@@ -33,7 +33,7 @@ export const pack: LanguagePack = {
   library: {
     load: async () => {
       const [meta, grammar, words, domains] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json'), import('../content/library/domains.json')]);
-      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), domainGloss: domains.default as PackLibrary['domainGloss'], grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
+      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), domainGloss: (domains.default as { gloss: PackLibrary['domainGloss'] }).gloss, domainRank: (domains.default as { rank: PackLibrary['domainRank'] }).rank, grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
     // ADR-0062 §5 (level + visits): only the level bands, for "opens at <level>" on the trip
     levels: async () => ((await import('../content/library/meta.json')).default as Omit<PackLibrary, 'grammar' | 'words'>).levels,

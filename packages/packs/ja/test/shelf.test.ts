@@ -2,7 +2,7 @@
 // on the real ja library (every word in exactly one book, every topic named in de and zh, search by form, reading and
 // meaning in any language, fast enough for thousands of words).
 import { describe, expect, it } from 'vitest';
-import { buildShelfIndex, grammarBooks, isLearned, searchShelf, topicName, wordBooks } from '@lw/core';
+import { buildShelfIndex, grammarBooks, grammarChip, isLearned, searchShelf, topicName, wordBooks } from '@lw/core';
 import type { UnitMasteryState } from '@lw/core';
 import { pack } from '../src';
 
@@ -31,16 +31,42 @@ describe('ja shelf books', () => {
     expect(b.ids[1]).toBe(easy);
     expect([isLearned('new'), isLearned('mastered'), isLearned('needs-refresh'), isLearned(undefined)]).toEqual([false, true, true, false]);
   });
-  it('orders the topics easiest first', () => {
-    const med = (id: string) => lib.words.filter((w) => 'w:' + w.domain === id).map((w) => w.d).sort((a, b) => a - b);
-    const ms = wordBooks(lib, none).map((b) => med(b.id)[med(b.id).length >> 1]!);
-    expect(ms).toEqual([...ms].sort((a, b) => a - b));
+  it('orders the topics: met words first, then everyday topics, grammar-like word groups last; the first book is never a word-class group', () => {
+    const wb = wordBooks(lib, none);
+    const rank = (b: { label: string }) => lib.domainRank?.[b.label] ?? 50;
+    const rs = wb.map(rank);
+    expect(rs).toEqual([...rs].sort((a, b) => a - b));
+    expect(rs[0]).toBeLessThan(10);
+    expect(rs[rs.length - 1]).toBeGreaterThanOrEqual(90);
+    // a topic with a learned word comes before every everyday topic without one
+    const last = wb[wb.length - 1]!;
+    const st = new Map<string, UnitMasteryState>([[last.ids[0]!, 'learning']]);
+    expect(wordBooks(lib, st)[0]!.id).toBe(last.id);
   });
-  it('names every topic in the app languages the pack carries (never the notes language by mistake)', () => {
-    for (const d of new Set(lib.words.map((w) => w.domain))) {
-      expect(topicName(d, lib, ['de', lib.notesLang]).lang).toBe('de');
-      expect(topicName(d, lib, ['zh', lib.notesLang]).text.length).toBeGreaterThan(0);
-      expect(topicName(d, lib, [lib.notesLang, 'de'])).toEqual({ text: d, lang: lib.notesLang });
+  it('names every topic in en, de and zh, short enough for a book spine (en and de at most 12 characters, zh at most 6)', () => {
+    const labels = new Set(lib.words.map((w) => w.domain));
+    for (const d of labels) {
+      for (const l of ['en', 'de', 'zh']) expect(lib.domainGloss?.[d]?.[l], `${d} in ${l}`).toBeTruthy();
+      expect(lib.domainGloss![d]!.en!.length, d).toBeLessThanOrEqual(12);
+      expect(lib.domainGloss![d]!.de!.length, d).toBeLessThanOrEqual(12);
+      expect([...lib.domainGloss![d]!.zh!].length, d).toBeLessThanOrEqual(6);
+      expect(topicName(d, lib, ['de', 'en']).lang).toBe('de');
+      expect(topicName(d, lib, ['zh', 'en']).lang).toBe('zh');
+      expect(topicName(d, lib, ['en']).lang).toBe('en');
+    }
+    for (const l of ['en', 'de', 'zh']) {
+      const names = [...labels].map((d) => lib.domainGloss![d]![l]!);
+      // a book is told apart by its name: the few repeats are the pack's own pairs (e.g. "Society" and "Society 2" differ)
+      expect(new Set(names).size, l).toBeGreaterThan(names.length - 3);
+    }
+  });
+  it('shows no syllabus notation on a grammar chip (N1, V-te, Adj, X: replaced by 〜 or …)', () => {
+    const bad = /(?<![A-Za-z])(?:N\d?|V|A|Adj|Adv)(?![A-Za-z])|(?<![A-Za-z])V-|~/;
+    for (const g of lib.grammar) {
+      const c = grammarChip(g.form, g.example);
+      expect(c.length, g.id).toBeGreaterThan(0);
+      expect(c.length, `${g.id} ${c}`).toBeLessThanOrEqual(36);
+      expect(bad.test(c), `${g.id}: ${c}`).toBe(false);
     }
   });
 });

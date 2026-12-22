@@ -1,24 +1,29 @@
 /* ADR-0101 Library shelf: books in CSS 3D (the tapped one comes forward), chips, the sentence panel. Poster look: ui/worlds/poster.css. */
-.sh-page { padding-top: var(--s-2); }
-.sh-searchbtn { min-height: 44px; padding: 0 var(--s-4); margin-bottom: 0; background: var(--c-surface-2); border: var(--poster-bw) solid var(--poster-ink); box-shadow: 0 2px 0 var(--poster-ink); white-space: nowrap; }
+.sh-page { padding-top: 0; gap: var(--s-2); }
+.screen:has(.sh-page) .hub-head { margin: 0; padding-bottom: var(--s-1); border-bottom: 0; }
+.screen:has(.sh-page) .hub-head h1 { font-size: 1.75rem; }
+.screen:has(.sh-page) .stack { gap: var(--s-2); }
+.sh-bar { display: flex; gap: var(--s-2); align-items: center; }
+.sh-bar .sh-kinds, .sh-bar .sh-search { flex: 1 1 auto; min-width: 0; }
+.sh-searchbtn { flex: none; min-height: 44px; padding: 0 var(--s-3); margin: 0; background: var(--c-surface-2); border: var(--poster-bw) solid var(--poster-ink); box-shadow: 0 2px 0 var(--poster-ink); white-space: nowrap; }
 .sh-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
-.sh-kind { min-height: 44px; border-radius: var(--r-pill); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface); color: var(--c-text); font: inherit; font-weight: var(--fw-bold); cursor: pointer; padding: 0 var(--s-2); overflow-wrap: anywhere; }
+.sh-kind { min-height: 44px; border-radius: var(--r-pill); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface); color: var(--c-text); font: inherit; font-weight: var(--fw-bold); cursor: pointer; padding: 0 6px; font-size: 0.9rem; overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
 .sh-kind[aria-pressed='true'] { background: var(--c-primary); color: var(--c-on-primary); }
 .sh-shelf { --bk0: #a4421f; --bk1: #5a2a78; --bk2: #1f5a40; --bk3: #274e7d; --bk4: #85500f; --bk5: #7a2d4c;
-  display: flex; align-items: flex-end; gap: 7px; height: 176px; padding: 20px 8px 0; overflow-x: auto; overflow-y: hidden; perspective: 700px; scrollbar-width: thin; border-bottom: 14px solid #8a5a33; background: linear-gradient(var(--c-surface-2), var(--c-surface-2)) 0 0 / 100% 100% no-repeat; border-radius: var(--r-md) var(--r-md) 0 0; overscroll-behavior-x: contain; }
+  display: flex; align-items: flex-end; gap: 8px; height: 216px; padding: 0 14px 0 14px; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; perspective: 700px; scrollbar-width: thin; border-bottom: 12px solid #8a5a33; background: linear-gradient(var(--c-surface-2), var(--c-surface-2)) 0 0 / 100% 100% no-repeat; border-radius: var(--r-md) var(--r-md) 0 0; overscroll-behavior-x: contain; }
 :root[data-mode='dark'] .sh-shelf { border-bottom-color: #4a3220; }
-.sh-book { flex: 0 0 46px; min-width: 46px; position: relative; padding: 0; border: var(--poster-bw) solid var(--poster-ink); border-radius: 7px 7px 3px 3px; color: #fff6e6; background: var(--bk0); transform: rotateY(-18deg); transform-origin: left center; transition: transform var(--d-base) var(--ease-world); box-shadow: inset -8px 0 0 #0003; overflow: hidden; cursor: pointer; font: inherit; }
+.sh-book { flex: 0 0 52px; min-width: 52px; align-self: flex-end; position: relative; padding: 0; border: var(--poster-bw) solid var(--poster-ink); border-radius: 7px 7px 3px 3px; color: #fff6e6; background: var(--bk0); transform: rotateY(-18deg); transform-origin: left center; transition: transform var(--d-base) var(--ease-world); box-shadow: inset -8px 0 0 #0003; overflow: hidden; cursor: pointer; font: inherit; }
 .sh-book:nth-child(6n+1) { background: var(--bk0); } .sh-book:nth-child(6n+2) { background: var(--bk1); } .sh-book:nth-child(6n+3) { background: var(--bk2); }
 .sh-book:nth-child(6n+4) { background: var(--bk3); } .sh-book:nth-child(6n+5) { background: var(--bk4); } .sh-book:nth-child(6n) { background: var(--bk5); }
-.sh-book[aria-pressed='true'] { transform: translateY(-14px) translateZ(30px) rotateY(0); z-index: 1; }
+.sh-book[aria-pressed='true'] { transform: translateY(-16px) translateZ(40px) rotateY(0); z-index: 1; box-shadow: 0 6px 0 #0003, inset -8px 0 0 #0003; }
 .sh-book i { position: absolute; left: 0; right: 0; bottom: 0; background: #ffffff40; border-top: 2px solid #ffe3a8; }
 .sh-book i[style*='height: 0%'] { border-top: 0; }
-.sh-book b { position: absolute; left: 50%; bottom: 12px; max-height: calc(100% - 22px); writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: 15px; font-weight: var(--fw-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-book b { position: absolute; left: 50%; bottom: 10px; max-height: calc(100% - 20px); writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: 15px; font-weight: var(--fw-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sh-book:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; z-index: 2; }
-.sh-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-3); }
-.sh-head h2 { margin: 0; font-size: var(--t-lg); overflow-wrap: anywhere; }
-.sh-head .sh-count { grid-row: 2; grid-column: 1; }
-.sh-count { color: var(--c-text-muted); font-size: var(--t-sm); }
+.sh-head { display: flex; align-items: center; gap: var(--s-2); }
+.sh-head h2 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--t-lg); overflow-wrap: anywhere; }
+.sh-head .infobtn { flex: none; min-width: 44px; }
+.sh-count { flex: none; color: var(--c-text-muted); font-size: var(--t-sm); white-space: nowrap; }
 .sh-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .sh-chip { min-height: 44px; min-width: 44px; max-width: 100%; padding: 0 14px; border-radius: 14px; border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface); color: var(--c-text); font: inherit; font-weight: var(--fw-bold); cursor: pointer; text-align: left; overflow-wrap: anywhere; line-height: 1.2; }
 .sh-chip--new { border-style: dashed; border-color: var(--c-text-muted); color: var(--c-text-muted); font-weight: 500; }
@@ -28,7 +33,7 @@
 .sh-say p { margin: 0; }
 .sh-sentence { font-size: var(--t-lg); line-height: 1.5; }
 .sh-mean { overflow-wrap: anywhere; }
-.sh-search input { width: 100%; min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-btn); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-md); }
+.sh-search input { width: 100%; min-height: 44px; padding: 0 var(--s-3); border-radius: var(--r-btn); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-md); }
 .sh-rows { margin-top: var(--s-2); }
 @media (prefers-reduced-motion: reduce) { .sh-book { transition: none; } }
 :root[data-motion='reduced'] .sh-book { transition: none; }
