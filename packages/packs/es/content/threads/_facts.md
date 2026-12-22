@@ -14,3 +14,7 @@
 - Work: Julia organises everything with a list; Carmen and Julia have morning coffee in the back room; boss talks about books daily, lets her choose window books; Carmen dreams of a flower garden and selling flowers (would first visit a plant nursery on a Saturday); she takes notes and draws flowers in meetings; walks ten minutes to work, listens to music or looks at shop windows.
 - Weekend: stays in bed until about nine with a book, then makes coffee and opens the window; Saturday market then walk; Sunday morning goes to her parents' village.
 - Friends: Clara is always late; friends meet in the square by the fountain; Carmen walks alone at her own pace along the river garden to the sea (sometimes with Marta), takes water and an orange; after errands she has a coffee on the balcony; she starts with the shopping.
+- Routine: Carmen does not talk to anyone before her second coffee; hears the market stalls open early.
+- Routine: she dries dishes then reads after lunch; puts the phone in the kitchen at night and reads in bed.
+- Routine: on Mondays the market is quietest; Friday makes her lazy; she always ends up tidying on a quiet day.
+- Weekend: she goes out little, to the same bar in the square, home around twelve; day trip with sister to a small village with a white church.
