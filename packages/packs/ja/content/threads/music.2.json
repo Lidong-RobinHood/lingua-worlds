@@ -1,0 +1,1355 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "konsaato",
+   "level": "A2",
+   "title": [
+    "コンサート",
+    "A concert",
+    "Ein Konzert",
+    "音乐会"
+   ],
+   "opener": {
+    "examples": [
+     "コンサートに行きました",
+     "先週、ライブに行きました",
+     "昨日、コンサートを聞きました",
+     "友だちとライブに行きました",
+     "小さなコンサートに行きました",
+     "音楽会に行きました",
+     "らいぶにいきました",
+     "路上ライブを見ました",
+     "演奏会を聞きに行きました"
+    ],
+    "react": [
+     [
+      "生の音楽は、体で聞くものですね。",
+      "Live music is heard with the body.",
+      "Live-Musik hört man mit dem ganzen Körper.",
+      "现场的音乐，是用身体来听的。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "コンサート",
+      "ライブ",
+      "音楽会",
+      "演奏会",
+      "路上",
+      "らいぶ",
+      "こんさーと"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "だれの音楽でしたか？",
+       "Whose music was it?",
+       "Wessen Musik war es?",
+       "是谁的音乐？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな演奏でしたか？",
+       "What kind of performance was it?",
+       "Was für eine Aufführung war es?",
+       "是什么样的演出？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "band",
+       "examples": [
+        "バンドです",
+        "好きなバンドです",
+        "ロックです",
+        "ポップスです",
+        "歌手です",
+        "アイドルです",
+        "ばんどです",
+        "バンド",
+        "好きなバンド",
+        "ロック",
+        "ポップス",
+        "アイドル",
+        "ばんど"
+       ],
+       "react": [
+        [
+         "好きなバンドの生演奏は、特別ですね。",
+         "A favourite band live is special.",
+         "Die Lieblingsband live zu hören, ist etwas Besonderes.",
+         "喜欢的乐队的现场演出，很特别。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "classic",
+       "examples": [
+        "オーケストラです",
+        "クラシックです",
+        "ピアノです",
+        "バイオリンです",
+        "ジャズです",
+        "弦楽四重奏です",
+        "じゃずです",
+        "オーケストラ",
+        "クラシック",
+        "ピアノ",
+        "バイオリン",
+        "ジャズ",
+        "弦楽四重奏",
+        "じゃず"
+       ],
+       "react": [
+        [
+         "クラシックやジャズは、会場の静けさも楽しみですね。",
+         "With classical or jazz, the hall's silence is a pleasure too.",
+         "Bei Klassik oder Jazz gehört die Stille im Saal zum Genuss.",
+         "古典乐和爵士，会场的安静也是享受的一部分。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "友だちです",
+        "知らない人です",
+        "路上の人です",
+        "学生です",
+        "地元の人です",
+        "小さなグループです",
+        "ともだちです",
+        "友だち",
+        "知らない人",
+        "路上の人",
+        "地元の人",
+        "小さなグループ",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "知らない人の演奏に出会うのも、楽しいですね。",
+         "Coming across strangers' music is fun too.",
+         "Auch die Musik Unbekannter zu entdecken, macht Freude.",
+         "偶遇陌生人的演奏，也很有趣。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ギターと笛の、小さなコンサートでした。",
+       "It was a small concert of guitar and flute.",
+       "Es war ein kleines Konzert mit Gitarre und Flöte.",
+       "那是吉他和笛子的小型音乐会。"
+      ]
+     ],
+     "taken": [
+      [
+       "音楽は、聞く場所で印象が変わりますね。",
+       "Music's impression changes with the place.",
+       "Der Eindruck der Musik hängt vom Ort ab.",
+       "音乐的印象，会因听的地方而不同。"
+      ],
+      [
+       "生で聞いた音楽は、記憶に残りますよね。",
+       "Music heard live stays in memory.",
+       "Live gehörte Musik bleibt in Erinnerung.",
+       "现场听的音乐，会留在记忆里。"
+      ],
+      [
+       "どんな演奏だったか、想像できます。",
+       "I can imagine the performance.",
+       "Ich kann mir die Aufführung vorstellen.",
+       "我能想象那场演出的样子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで聞きましたか？",
+       "Where did you hear it?",
+       "Wo hast du es gehört?",
+       "在哪里听的？"
+      ]
+     ],
+     "again": [
+      [
+       "会場は、どんなところでしたか？",
+       "What was the venue like?",
+       "Wie war der Veranstaltungsort?",
+       "会场是什么样的地方？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "hall",
+       "examples": [
+        "ホールです",
+        "大きなホールです",
+        "劇場です",
+        "会場です",
+        "音楽ホールです",
+        "コンサートホールです",
+        "ほーるです",
+        "ホール",
+        "大きなホール",
+        "音楽ホール",
+        "コンサートホール",
+        "ほーる"
+       ],
+       "react": [
+        [
+         "ホールの音は、体に響きますね。",
+         "A hall's sound resonates in the body.",
+         "Der Klang in einem Saal hallt im Körper nach.",
+         "音乐厅的声音，会在身体里回响。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "外です",
+        "公園です",
+        "野外です",
+        "広場です",
+        "道です",
+        "駅の前です",
+        "そとです",
+        "駅の前"
+       ],
+       "react": [
+        [
+         "外で聞く音楽は、風も一緒に聞こえますね。",
+         "Music outdoors comes with the wind.",
+         "Musik draußen kommt samt Wind.",
+         "在户外听音乐，风声也一起听到了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "小さな店です",
+        "カフェです",
+        "バーです",
+        "ライブハウスです",
+        "お寺です",
+        "教会です",
+        "お店です",
+        "小さな店",
+        "カフェ",
+        "ライブハウス"
+       ],
+       "react": [
+        [
+         "小さな場所は、演奏者との距離が近くていいですね。",
+         "Small places bring you close to the players.",
+         "In kleinen Räumen ist man den Spielern nah.",
+         "小场地离演奏者近，很棒。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、お寺の庭で聞きました。",
+       "I heard it in a temple garden.",
+       "Ich habe es in einem Tempelgarten gehört.",
+       "我是在寺院的庭院里听的。"
+      ]
+     ],
+     "taken": [
+      [
+       "場所が分かると、その日の空気が見えてきます。",
+       "Knowing the place, I see the day's air.",
+       "Beim Ort sehe ich die Stimmung des Tages vor mir.",
+       "知道了地点，那天的氛围就浮现出来。"
+      ],
+      [
+       "場所で、音の聞こえ方も変わりますね。",
+       "The place changes how sound is heard.",
+       "Der Ort verändert, wie der Klang wirkt.",
+       "地点不同，声音听起来也不同。"
+      ],
+      [
+       "いい場所だったことが、伝わってきます。",
+       "I can tell it was a good place.",
+       "Man merkt, dass es ein schöner Ort war.",
+       "能感觉到那是个很好的地方。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "聞いた感想は、どうでしたか？",
+       "What was your impression?",
+       "Wie war dein Eindruck?",
+       "听后的感想怎么样？"
+      ]
+     ],
+     "again": [
+      [
+       "聞いて、どんな気持ちでしたか？",
+       "How did you feel hearing it?",
+       "Wie hast du dich beim Zuhören gefühlt?",
+       "听了之后是什么心情？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "great",
+       "examples": [
+        "最高でした",
+        "とてもよかったです",
+        "すばらしかったです",
+        "感動しました",
+        "楽しかったです",
+        "よかったです",
+        "さいこうでした",
+        "とてもよかった",
+        "すばらしかった",
+        "楽しかった",
+        "よかった"
+       ],
+       "react": [
+        [
+         "最高の夜だったんですね。",
+         "It was a wonderful night.",
+         "Das war ein wunderbarer Abend.",
+         "那是极好的一晚呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "loud",
+       "examples": [
+        "うるさかったです",
+        "音が大きかったです",
+        "人が多かったです",
+        "混んでいました",
+        "暑かったです",
+        "つかれました",
+        "こんでいました",
+        "うるさかった",
+        "音が大きかった",
+        "人が多かった",
+        "暑かった"
+       ],
+       "react": [
+        [
+         "にぎやかな会場は、元気がいりますよね。",
+         "A lively hall takes energy.",
+         "Ein lebhafter Saal kostet Kraft.",
+         "热闹的会场，需要体力呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かでした",
+        "落ち着きました",
+        "やさしい音でした",
+        "ゆっくりでした",
+        "ほっとしました",
+        "眠くなりました",
+        "しずかでした"
+       ],
+       "react": [
+        [
+         "静かな演奏は、心がほぐれますね。",
+         "A quiet performance loosens the heart.",
+         "Ein stilles Spiel löst das Herz.",
+         "安静的演奏，让人心里放松。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、虫の声も一緒に聞こえて、すてきでした。",
+       "The insects' voices joined in, and it was lovely.",
+       "Die Stimmen der Insekten waren mit zu hören, es war wunderbar.",
+       "连虫鸣也一起听见了，很美好。"
+      ]
+     ],
+     "taken": [
+      [
+       "音楽の感想は、人それぞれですね。",
+       "Impressions of music differ.",
+       "Eindrücke von Musik sind verschieden.",
+       "对音乐的感受，因人而异。"
+      ],
+      [
+       "聞いた気持ちを話せるのは、いいことですね。",
+       "Being able to talk about how it felt is good.",
+       "Schön, dass man darüber sprechen kann, wie es war.",
+       "能说出听后的感受，真好。"
+      ],
+      [
+       "そのときの空気が、目に浮かびます。",
+       "I can picture the air of that time.",
+       "Ich sehe die Stimmung von damals vor mir.",
+       "当时的空气，浮现在眼前。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "utau",
+   "level": "A2",
+   "title": [
+    "歌うこと",
+    "Singing",
+    "Singen",
+    "唱歌"
+   ],
+   "opener": {
+    "examples": [
+     "歌うのが好きです",
+     "よく歌います",
+     "カラオケに行きます",
+     "お風呂で歌います",
+     "歌うのは苦手です",
+     "歌は下手です",
+     "うたうのがすきです",
+     "歌いながら料理します",
+     "歌うことが多いです"
+    ],
+    "react": [
+     [
+      "歌うと、体の中の空気が入れかわりますね。",
+      "Singing refreshes the air inside you.",
+      "Beim Singen wird die Luft im Körper erneuert.",
+      "唱歌的时候，身体里的空气都换新了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "歌う",
+      "歌い",
+      "うたう",
+      "うたい",
+      "カラオケ",
+      "歌が下手",
+      "歌は下手",
+      "歌は苦手",
+      "歌うの"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "上手でなくても、歌うと気持ちがいいですよ。",
+      "Even if not good at it, singing feels good.",
+      "Auch wer nicht gut singt, fühlt sich dabei wohl.",
+      "唱得不好，唱起来也很舒服。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんなときに歌いますか？",
+       "When do you sing?",
+       "Wann singst du?",
+       "什么时候唱歌？"
+      ]
+     ],
+     "again": [
+      [
+       "歌うのは、どんなときですか？",
+       "On what occasions do you sing?",
+       "Bei welchen Gelegenheiten singst du?",
+       "在什么场合唱歌？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "bath",
+       "examples": [
+        "お風呂です",
+        "お風呂のときです",
+        "ひとりのときです",
+        "シャワーのときです",
+        "家です",
+        "おふろです",
+        "寝る前です",
+        "お風呂",
+        "お風呂のとき",
+        "ひとりのとき",
+        "シャワーのとき",
+        "おふろ",
+        "寝る前"
+       ],
+       "react": [
+        [
+         "お風呂の歌は、よく響きますよね。",
+         "Bath songs resound well.",
+         "Lieder im Bad klingen schön.",
+         "洗澡时唱歌，回声很好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "karaoke",
+       "examples": [
+        "カラオケです",
+        "友だちとです",
+        "パーティーです",
+        "みんなでです",
+        "お酒のときです",
+        "からおけです",
+        "家族とです",
+        "カラオケ",
+        "友だちと",
+        "パーティー",
+        "みんなで",
+        "お酒のとき",
+        "からおけ",
+        "家族と"
+       ],
+       "react": [
+        [
+         "みんなで歌うと、場が一つになりますね。",
+         "Singing together unites the room.",
+         "Gemeinsames Singen verbindet.",
+         "大家一起唱，气氛就融为一体了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "料理のときです",
+        "掃除のときです",
+        "歩くときです",
+        "運転のときです",
+        "仕事のときです",
+        "無意識です",
+        "りょうりのときです",
+        "ほとんど歌いません",
+        "料理のとき",
+        "掃除のとき",
+        "歩くとき",
+        "運転のとき",
+        "仕事のとき",
+        "無意識",
+        "りょうりのとき"
+       ],
+       "react": [
+        [
+         "何かをしながら歌うのは、自然ですね。",
+         "Singing while doing something is natural.",
+         "Beim Tun nebenbei zu singen, ist ganz natürlich.",
+         "边做事边唱歌，很自然。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、お茶をいれながら、小さな声で歌います。",
+       "I sing in a small voice while brewing tea.",
+       "Beim Teekochen singe ich mit leiser Stimme.",
+       "我一边泡茶，一边小声唱。"
+      ]
+     ],
+     "taken": [
+      [
+       "歌うときは、人によって違いますね。",
+       "When people sing differs.",
+       "Wann man singt, ist verschieden.",
+       "什么时候唱歌，因人而异。"
+      ],
+      [
+       "歌う場面が想像できます。",
+       "I can picture the occasions.",
+       "Ich kann mir die Gelegenheiten vorstellen.",
+       "我能想象唱歌的场景。"
+      ],
+      [
+       "歌は、いつでもどこでも歌えるのがいいですね。",
+       "The good thing about singing is you can do it anywhere.",
+       "Schön am Singen ist, dass man es überall kann.",
+       "唱歌的好处，就是随时随地都能唱。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どんな歌を歌いますか？",
+       "What do you sing?",
+       "Was singst du?",
+       "唱什么样的歌？"
+      ]
+     ],
+     "again": [
+      [
+       "よく歌う歌は、何ですか？",
+       "Which songs do you often sing?",
+       "Welche Lieder singst du oft?",
+       "常唱哪些歌？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "old",
+       "examples": [
+        "古い歌です",
+        "昔の歌です",
+        "懐かしい歌です",
+        "子どものころの歌です",
+        "童謡です",
+        "日本の歌です",
+        "むかしのうたです",
+        "古い歌",
+        "昔の歌",
+        "懐かしい歌",
+        "子どものころの歌",
+        "日本の歌",
+        "むかしのうた"
+       ],
+       "react": [
+        [
+         "懐かしい歌は、歌うとあのころに戻れますね。",
+         "Nostalgic songs take you back when you sing.",
+         "Wehmütig-vertraute Lieder führen beim Singen zurück.",
+         "怀旧的歌，唱着唱着就回到了那时候。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "pop",
+       "examples": [
+        "流行の歌です",
+        "ポップスです",
+        "ロックです",
+        "好きな歌手の歌です",
+        "アニメの歌です",
+        "新しい歌です",
+        "はやりのうたです",
+        "流行の歌",
+        "ポップス",
+        "ロック",
+        "好きな歌手の歌",
+        "アニメの歌",
+        "新しい歌",
+        "はやりのうた"
+       ],
+       "react": [
+        [
+         "好きな歌手の歌は、真似したくなりますね。",
+         "Songs of a favourite singer make you want to imitate.",
+         "Lieder des Lieblingssängers will man nachsingen.",
+         "喜欢的歌手的歌，总想模仿着唱。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "何でも歌います",
+        "決まっていません",
+        "その日の気分です",
+        "気分で歌います",
+        "いろいろです",
+        "鼻歌です",
+        "はなうたです",
+        "その日の気分",
+        "いろいろ",
+        "はなうた"
+       ],
+       "react": [
+        [
+         "鼻歌は、気持ちがそのまま出ますね。",
+         "Humming shows feelings as they are.",
+         "Summen zeigt die Gefühle unverstellt.",
+         "哼歌，心情会直接流露出来。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、おばあちゃんがよく歌っていた古い歌を歌います。",
+       "I sing old songs my grandmother used to sing.",
+       "Ich singe alte Lieder, die meine Großmutter oft gesungen hat.",
+       "我唱奶奶以前常唱的老歌。"
+      ]
+     ],
+     "taken": [
+      [
+       "歌う歌には、その人の思い出が入っていますね。",
+       "The songs you sing hold your memories.",
+       "Die Lieder, die man singt, tragen Erinnerungen.",
+       "唱的歌里，有那个人的回忆。"
+      ],
+      [
+       "どんな歌でも、歌うと元気になりますね。",
+       "Whatever the song, singing perks you up.",
+       "Egal welches Lied, Singen macht munter.",
+       "不管什么歌，唱了就有精神。"
+      ],
+      [
+       "聞いてみたい気がします。",
+       "I feel like listening.",
+       "Ich würde gern zuhören.",
+       "我有点想听听。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "ひとりと、みんなと、どちらがいいですか？",
+       "Alone or together, which is better?",
+       "Allein oder gemeinsam, was ist dir lieber?",
+       "一个人唱和大家一起唱，哪个好？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで歌いますか、みんなで歌いますか？",
+       "Do you sing alone or with others?",
+       "Singst du allein oder mit anderen?",
+       "是一个人唱，还是大家一起唱？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "ひとりのほうがいいです",
+        "一人で歌います",
+        "ひとりが好きです",
+        "一人です",
+        "ひとりでうたいます",
+        "自分だけです",
+        "ひとり",
+        "ひとりのほうがいい",
+        "ひとりが好き",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "ひとりで歌うと、遠慮がいりませんね。",
+         "Alone, you need no reserve.",
+         "Allein muss man keine Rücksicht nehmen.",
+         "一个人唱，不用顾虑。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "group",
+       "examples": [
+        "みんなです",
+        "みんなでです",
+        "友だちとです",
+        "みんなで歌います",
+        "合唱です",
+        "いっしょです",
+        "みんなのほうがいいです",
+        "みんな",
+        "みんなで",
+        "友だちと",
+        "いっしょ",
+        "みんなのほうがいい"
+       ],
+       "react": [
+        [
+         "みんなで声を合わせると、気持ちがいいですね。",
+         "Joining voices feels good.",
+         "Stimmen zu verbinden, tut gut.",
+         "大家的声音合在一起，很舒服。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "either",
+       "examples": [
+        "どちらでもいいです",
+        "どちらも好きです",
+        "その日によります",
+        "どっちもです",
+        "気分です",
+        "決まっていません",
+        "どちらもです",
+        "どちらでもいい",
+        "どちらも好き",
+        "どっちも",
+        "どちらも"
+       ],
+       "react": [
+        [
+         "どちらも楽しめるのは、いいですね。",
+         "Enjoying both is nice.",
+         "Beides genießen zu können, ist schön.",
+         "两种都能享受，很好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、ひとりで歌うほうが好きです。",
+       "I prefer singing alone.",
+       "Ich singe lieber allein.",
+       "我更喜欢一个人唱。"
+      ]
+     ],
+     "taken": [
+      [
+       "歌い方の好みは、人それぞれですね。",
+       "Tastes in how to sing differ.",
+       "Der Geschmack beim Singen ist verschieden.",
+       "喜欢怎么唱，因人而异。"
+      ],
+      [
+       "ひとりでも、みんなでも、歌は歌ですね。",
+       "Alone or together, a song is a song.",
+       "Allein oder gemeinsam, ein Lied bleibt ein Lied.",
+       "一个人也好，大家一起也好，歌就是歌。"
+      ],
+      [
+       "どちらも、いい時間ですね。",
+       "Both are good times.",
+       "Beides sind schöne Zeiten.",
+       "两种都是美好的时光。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kashu",
+   "level": "A2",
+   "title": [
+    "好きな歌手",
+    "A favourite artist",
+    "Ein Lieblingskünstler",
+    "喜欢的歌手"
+   ],
+   "opener": {
+    "examples": [
+     "好きなバンドがあります",
+     "好きな歌手がいます",
+     "この歌手のファンです",
+     "好きなアーティストがいます",
+     "よく聞くグループがあります",
+     "あのバンドが好きです",
+     "すきなかしゅがいます",
+     "古い歌手が好きです",
+     "ミュージシャンが好きです"
+    ],
+    "react": [
+     [
+      "好きな音楽家がいると、新しい曲が出るのも楽しみですね。",
+      "With a favourite musician, new releases are a pleasure.",
+      "Mit einem Lieblingsmusiker freut man sich auf Neues.",
+      "有喜欢的音乐人，新歌出来也让人期待。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "バンド",
+      "歌手",
+      "アーティスト",
+      "グループ",
+      "ファン",
+      "かしゅ",
+      "ミュージシャン",
+      "ばんど"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いつから聞いていますか？",
+       "Since when have you listened?",
+       "Seit wann hörst du das?",
+       "从什么时候开始听的？"
+      ]
+     ],
+     "again": [
+      [
+       "いつごろ、知りましたか？",
+       "When did you find them?",
+       "Wann hast du sie entdeckt?",
+       "什么时候知道的？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "child",
+       "examples": [
+        "子どものころからです",
+        "小さいころからです",
+        "ずっと前からです",
+        "昔からです",
+        "学生のときからです",
+        "こどものころです",
+        "生まれたときからです",
+        "子どものころから",
+        "小さいころから",
+        "ずっと前から",
+        "昔から",
+        "学生のときから",
+        "こどものころ",
+        "生まれたときから"
+       ],
+       "react": [
+        [
+         "子どものころから聞いていると、思い出が重なりますね。",
+         "Listening since childhood layers memories.",
+         "Wer seit der Kindheit hört, dem sind Erinnerungen verwoben.",
+         "从小听到现在，回忆就叠在一起了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "最近です",
+        "去年からです",
+        "今年からです",
+        "つい最近です",
+        "数か月前からです",
+        "この前です",
+        "さいきんです",
+        "去年から",
+        "今年から",
+        "つい最近",
+        "数か月前から",
+        "この前",
+        "さいきん"
+       ],
+       "react": [
+        [
+         "最近出会った音楽は、新鮮ですよね。",
+         "Music met recently feels fresh.",
+         "Neu entdeckte Musik wirkt frisch.",
+         "新近遇到的音乐，很新鲜。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "数年前からです",
+        "三年前からです",
+        "五年前からです",
+        "大人になってからです",
+        "高校のときからです",
+        "十年前からです",
+        "何年か前からです",
+        "数年前から",
+        "三年前から",
+        "五年前から",
+        "大人になってから",
+        "高校のときから",
+        "十年前から",
+        "何年か前から"
+       ],
+       "react": [
+        [
+         "長く聞いている人は、その人の変化も見えてきますね。",
+         "Listening long, you also see the artist change.",
+         "Wer lange hört, sieht auch die Entwicklung.",
+         "长期听的话，也能看到那个人的变化。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、子どものころ、おばあちゃんのレコードで聞きました。",
+       "As a child I heard it on my grandmother's records.",
+       "Als Kind habe ich es auf den Schallplatten meiner Großmutter gehört.",
+       "我小时候在奶奶的唱片里听到的。"
+      ]
+     ],
+     "taken": [
+      [
+       "出会いの時期は、人それぞれですね。",
+       "When you meet music differs.",
+       "Wann man Musik entdeckt, ist verschieden.",
+       "与音乐相遇的时期，因人而异。"
+      ],
+      [
+       "いつ聞き始めたかで、思い出も変わりますね。",
+       "The start time changes the memories.",
+       "Der Beginn prägt die Erinnerungen.",
+       "从什么时候开始听，回忆也不同。"
+      ],
+      [
+       "その出会いの様子が、目に浮かびます。",
+       "I can picture that meeting.",
+       "Ich sehe diese Begegnung vor mir.",
+       "我能想象那次相遇的情景。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いちばんの魅力は、何ですか？",
+       "What is their greatest charm?",
+       "Was ist ihr größter Reiz?",
+       "最大的魅力是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "特に、どこがいいですか？",
+       "What is especially good?",
+       "Was ist besonders gut?",
+       "特别好的是哪里？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "voice",
+       "examples": [
+        "声です",
+        "歌声です",
+        "声が好きです",
+        "声がやさしいです",
+        "声がきれいです",
+        "こえです",
+        "声の感じです",
+        "声が好き",
+        "声がやさしい",
+        "声がきれい",
+        "声の感じ"
+       ],
+       "react": [
+        [
+         "声が好きだと、何を歌っても聞きたくなりますね。",
+         "Loving a voice, you want to hear anything it sings.",
+         "Wer die Stimme liebt, hört alles gern, was sie singt.",
+         "喜欢那个声音，不管唱什么都想听。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "words",
+       "examples": [
+        "歌詞です",
+        "言葉です",
+        "詩です",
+        "歌詞がいいです",
+        "言葉がきれいです",
+        "うたのことばです",
+        "メッセージです",
+        "歌詞がいい",
+        "言葉がきれい",
+        "うたのことば",
+        "メッセージ"
+       ],
+       "react": [
+        [
+         "歌詞が好きだと、言葉の勉強にもなりますね。",
+         "Loving the lyrics also teaches you words.",
+         "Wer die Texte mag, lernt dabei auch Wörter.",
+         "喜欢歌词，也能学到词语。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "tune",
+       "examples": [
+        "メロディーです",
+        "音楽です",
+        "リズムです",
+        "曲です",
+        "演奏です",
+        "サウンドです",
+        "めろでぃーです",
+        "メロディー",
+        "リズム",
+        "サウンド",
+        "めろでぃー"
+       ],
+       "react": [
+        [
+         "メロディーが好きだと、頭の中で何度も流れますね。",
+         "A loved melody keeps playing in your head.",
+         "Eine geliebte Melodie läuft immer wieder im Kopf.",
+         "喜欢的旋律，会在脑子里一遍遍响起。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、声のやわらかいところが好きです。",
+       "I like the soft quality of the voice.",
+       "Ich mag das Weiche in der Stimme.",
+       "我喜欢那种柔和的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きなところは、人によって違いますね。",
+       "What you like differs by person.",
+       "Was man mag, ist verschieden.",
+       "喜欢的点，因人而异。"
+      ],
+      [
+       "好きな理由が分かると、音楽が近くなりますね。",
+       "Knowing why you like it brings the music closer.",
+       "Wenn ich den Grund kenne, kommt mir die Musik näher.",
+       "知道了喜欢的理由，音乐就更近了。"
+      ],
+      [
+       "その魅力は、聞いてみないと分かりませんね。",
+       "Their charm is known only by listening.",
+       "Den Reiz erkennt man erst beim Hören.",
+       "那种魅力，要听了才知道。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "ライブには、行ったことがありますか？",
+       "Have you been to a live show?",
+       "Warst du schon auf einem Live-Konzert?",
+       "去过现场演出吗？"
+      ]
+     ],
+     "again": [
+      [
+       "生で聞いたことは、ありますか？",
+       "Have you heard them live?",
+       "Hast du sie schon live gehört?",
+       "现场听过吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "はい",
+        "あります",
+        "何回か行きました",
+        "行ったことがあります",
+        "一度だけあります",
+        "あるよ"
+       ],
+       "react": [
+        [
+         "生で聞いたことがあるのは、うらやましいです。",
+         "I envy that you have heard them live.",
+         "Dass du sie live gehört hast, macht mich neidisch.",
+         "听过现场，真让人羡慕。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "まだありません",
+        "一度もありません",
+        "行ってみたいです",
+        "ないです",
+        "行ったことがありません",
+        "行ってみたい"
+       ],
+       "react": [
+        [
+         "いつか生で聞ける日が来るといいですね。",
+         "I hope the day comes when you can hear them live.",
+         "Hoffentlich kannst du sie eines Tages live hören.",
+         "希望哪天能去现场听。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、まだ行ったことがありません。行ってみたいです。",
+       "I have not been yet. I would like to go.",
+       "Ich war noch nicht dort. Ich würde gern hingehen.",
+       "我还没去过，想去看看。"
+      ]
+     ],
+     "taken": [
+      [
+       "生の音楽は、また別の良さがありますね。",
+       "Live music has its own charm.",
+       "Live-Musik hat einen eigenen Reiz.",
+       "现场音乐，有另一种好处。"
+      ],
+      [
+       "行く機会は、人によって違いますよね。",
+       "Chances to go differ.",
+       "Die Gelegenheiten dazu sind verschieden.",
+       "有没有机会去，因人而异。"
+      ],
+      [
+       "聞いて、行きたい気持ちが伝わりました。",
+       "I felt how much you want to go.",
+       "Ich habe gespürt, wie gern du hingehen willst.",
+       "听出来你很想去。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

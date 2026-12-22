@@ -1,0 +1,1295 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "suki-na-uta",
+   "level": "A1",
+   "title": [
+    "好きな歌",
+    "A favourite song",
+    "Ein Lieblingslied",
+    "喜欢的歌"
+   ],
+   "opener": {
+    "examples": [
+     "この歌が好きです",
+     "好きな歌があります",
+     "この曲を毎日聞きます",
+     "この歌手の歌が好きです",
+     "うたがすきです",
+     "いい曲を見つけました",
+     "好きな曲は静かです",
+     "この曲が大好きです"
+    ],
+    "react": [
+     [
+      "好きな歌があると、毎日が少し楽しくなりますね。",
+      "A favourite song makes the days a bit happier.",
+      "Mit einem Lieblingslied wird der Alltag etwas schöner.",
+      "有喜欢的歌，每天都会变得有点快乐。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "歌",
+      "曲",
+      "うた",
+      "きょく",
+      "ソング"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな歌ですか？",
+       "What kind of song is it?",
+       "Was für ein Lied ist es?",
+       "是什么样的歌？"
+      ]
+     ],
+     "again": [
+      [
+       "その歌は、どんな雰囲気ですか？",
+       "What mood does the song have?",
+       "Welche Stimmung hat das Lied?",
+       "那首歌是什么氛围？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "静かな歌です",
+        "ゆっくりした歌です",
+        "やさしい歌です",
+        "しずかです",
+        "おだやかな歌です",
+        "落ち着く歌です",
+        "静かな曲です",
+        "静かな歌",
+        "ゆっくりした歌",
+        "やさしい歌",
+        "しずか",
+        "おだやかな歌",
+        "落ち着く歌",
+        "静かな曲"
+       ],
+       "react": [
+        [
+         "静かな歌は、夜に合いますね。",
+         "A quiet song suits the night.",
+         "Ein stilles Lied passt zur Nacht.",
+         "安静的歌，很配夜晚。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bright",
+       "examples": [
+        "明るい歌です",
+        "元気な歌です",
+        "楽しい歌です",
+        "にぎやかです",
+        "速い歌です",
+        "あかるいです",
+        "元気が出ます",
+        "明るい歌",
+        "元気な歌",
+        "楽しい歌",
+        "にぎやか",
+        "速い歌",
+        "あかるい"
+       ],
+       "react": [
+        [
+         "明るい歌を聞くと、足が軽くなりますね。",
+         "Hearing a bright song lightens your steps.",
+         "Ein fröhliches Lied macht die Schritte leicht.",
+         "听着明快的歌，脚步也轻快了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "古い歌です",
+        "昔の歌です",
+        "新しい歌です",
+        "外国の歌です",
+        "有名な歌です",
+        "ふるいうたです",
+        "日本の歌です",
+        "古い歌",
+        "昔の歌",
+        "新しい歌",
+        "外国の歌",
+        "有名な歌",
+        "ふるいうた",
+        "日本の歌"
+       ],
+       "react": [
+        [
+         "古い歌には、昔の空気が入っていますね。",
+         "An old song carries the air of its time.",
+         "Ein altes Lied trägt die Luft seiner Zeit.",
+         "老歌里，带着从前的空气。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ゆっくりしたギターの曲が好きです。",
+       "I like slow guitar pieces.",
+       "Ich mag langsame Gitarrenstücke.",
+       "我喜欢慢悠悠的吉他曲。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな歌には、その人の気持ちが出ますね。",
+       "A favourite song shows your feelings.",
+       "Das Lieblingslied zeigt die Gefühle.",
+       "喜欢的歌，体现着一个人的心情。"
+      ],
+      [
+       "聞いてみたくなります。",
+       "It makes me want to listen.",
+       "Ich möchte es gern hören.",
+       "真想听听看。"
+      ],
+      [
+       "歌の話は、いつ聞いても楽しいです。",
+       "Talk of songs is always fun.",
+       "Gespräche über Lieder machen immer Freude.",
+       "聊歌的话题，什么时候都有趣。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いつ聞きますか？",
+       "When do you listen?",
+       "Wann hörst du es?",
+       "什么时候听？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなときに聞きますか？",
+       "On what occasions do you listen?",
+       "Zu welchen Gelegenheiten hörst du es?",
+       "在什么时候听？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "朝です",
+        "朝、聞きます",
+        "起きたときです",
+        "朝ごはんのときです",
+        "あさです",
+        "朝の準備のときです",
+        "出かける前です",
+        "起きたとき",
+        "朝ごはんのとき",
+        "朝の準備のとき",
+        "出かける前"
+       ],
+       "react": [
+        [
+         "朝の一曲で、一日の気分が決まりますね。",
+         "One song in the morning sets the day's mood.",
+         "Ein Lied am Morgen bestimmt die Stimmung des Tages.",
+         "早晨的一首歌，决定了一天的心情。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "go",
+       "examples": [
+        "歩くときです",
+        "電車の中です",
+        "移動中です",
+        "通勤のときです",
+        "散歩のときです",
+        "でかけるときです",
+        "運転中です",
+        "歩くとき",
+        "電車の中",
+        "移動中",
+        "通勤のとき",
+        "散歩のとき",
+        "でかけるとき",
+        "運転中"
+       ],
+       "react": [
+        [
+         "移動中の歌は、景色と混ざりますね。",
+         "A song on the move mixes with the scenery.",
+         "Ein Lied unterwegs vermischt sich mit der Landschaft.",
+         "路上听的歌，会和风景融在一起。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "night",
+       "examples": [
+        "夜です",
+        "寝る前です",
+        "仕事のあとです",
+        "ひとりのときです",
+        "休みの日です",
+        "よるです",
+        "家にいるときです",
+        "寝る前",
+        "仕事のあと",
+        "ひとりのとき",
+        "休みの日",
+        "家にいるとき"
+       ],
+       "react": [
+        [
+         "夜に聞く歌は、心に深く入りますね。",
+         "A song at night goes deep into the heart.",
+         "Ein Lied am Abend geht tief ins Herz.",
+         "夜里听的歌，会深深地进到心里。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、午後に、お茶を飲みながら聞きます。",
+       "I listen in the afternoon while drinking tea.",
+       "Ich höre es nachmittags beim Teetrinken.",
+       "我下午一边喝茶一边听。"
+      ]
+     ],
+     "taken": [
+      [
+       "聞く時間も、歌の一部ですね。",
+       "The time you listen is part of the song.",
+       "Auch die Zeit, in der man hört, gehört zum Lied.",
+       "听歌的时间，也是歌的一部分。"
+      ],
+      [
+       "聞く時間が決まっているのは、いいですね。",
+       "Having a set listening time is nice.",
+       "Eine feste Hörzeit zu haben, ist schön.",
+       "有固定的听歌时间，很好。"
+      ],
+      [
+       "その時間の様子が、目に浮かびます。",
+       "I can picture that time.",
+       "Ich kann mir diese Zeit vorstellen.",
+       "我能想象那段时间的样子。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "歌詞も、分かりますか？",
+       "Do you understand the words too?",
+       "Verstehst du auch den Text?",
+       "歌词也听得懂吗？"
+      ]
+     ],
+     "again": [
+      [
+       "言葉も好きですか？",
+       "Do you like the words too?",
+       "Magst du auch die Worte?",
+       "歌词你也喜欢吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、分かります",
+        "はい",
+        "分かります",
+        "好きです",
+        "歌詞も好きです",
+        "覚えています",
+        "わかります",
+        "歌詞も好き"
+       ],
+       "react": [
+        [
+         "言葉が分かると、歌がもっと近くなりますね。",
+         "Understanding the words brings the song closer.",
+         "Wer die Worte versteht, dem ist das Lied näher.",
+         "听懂歌词，歌就更近了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "分かりません",
+        "外国語です",
+        "メロディーだけです",
+        "少しだけです",
+        "わかりません",
+        "あまり分かりません",
+        "外国語",
+        "メロディーだけ",
+        "少しだけ"
+       ],
+       "react": [
+        [
+         "言葉が分からなくても、メロディーで伝わりますよね。",
+         "Even without the words, the melody gets through.",
+         "Auch ohne Worte kommt die Melodie an.",
+         "就算听不懂歌词，旋律也能传达。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、歌詞も好きです。短い言葉が多いです。",
+       "I like the words too. There are many short phrases.",
+       "Ich mag auch den Text. Es gibt viele kurze Wendungen.",
+       "我也喜欢歌词，有很多简短的话。"
+      ]
+     ],
+     "taken": [
+      [
+       "歌の言葉は、あとから分かることもありますね。",
+       "Sometimes you understand a song's words only later.",
+       "Die Worte eines Liedes versteht man manchmal erst später.",
+       "歌词的意思，有时过后才明白。"
+      ],
+      [
+       "メロディーも言葉も、歌の大切な部分ですね。",
+       "Melody and words are both important parts.",
+       "Melodie und Text sind beide wichtig.",
+       "旋律和歌词，都是歌的重要部分。"
+      ],
+      [
+       "どんな歌か、いつか聞かせてほしいです。",
+       "I would like to hear it some day.",
+       "Ich würde es gern einmal hören.",
+       "真希望哪天能听听这首歌。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gakki",
+   "level": "A1",
+   "title": [
+    "楽器",
+    "Instruments",
+    "Musikinstrumente",
+    "乐器"
+   ],
+   "opener": {
+    "examples": [
+     "ギターを弾きます",
+     "ピアノを習いました",
+     "楽器を弾きます",
+     "笛を吹きます",
+     "ドラムをやっています",
+     "楽器はできません",
+     "ピアノを弾くのが好きです",
+     "ぎたーをひきます",
+     "楽器が好きです"
+    ],
+    "react": [
+     [
+      "楽器の音は、言葉がなくても話しますね。",
+      "The sound of an instrument speaks without words.",
+      "Der Klang eines Instruments spricht ohne Worte.",
+      "乐器的声音，不用语言也能说话。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "楽器",
+      "ギター",
+      "ピアノ",
+      "ドラム",
+      "笛",
+      "バイオリン",
+      "がっき",
+      "ぎたー",
+      "ぴあの",
+      "三味線",
+      "太鼓"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "楽器をしなくても、聞くのが好きな人は多いですよね。",
+      "Even without playing, many love listening.",
+      "Auch wer nicht spielt, hört oft gern zu.",
+      "即使不演奏，很多人也喜欢听。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな音が好きですか？",
+       "What sounds do you like?",
+       "Welche Klänge magst du?",
+       "你喜欢什么样的声音？"
+      ]
+     ],
+     "again": [
+      [
+       "好きな楽器の音は、何ですか？",
+       "Which instrument's sound do you like?",
+       "Welcher Instrumentenklang gefällt dir?",
+       "喜欢哪种乐器的声音？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "string",
+       "examples": [
+        "ギターです",
+        "バイオリンです",
+        "ハープです",
+        "三味線です",
+        "弦の音です",
+        "ギターの音です",
+        "ぎたーです",
+        "ギター",
+        "バイオリン",
+        "ハープ",
+        "三味線",
+        "弦の音",
+        "ギターの音",
+        "ぎたー"
+       ],
+       "react": [
+        [
+         "弦の音は、やわらかくていいですね。",
+         "The sound of strings is soft and good.",
+         "Der Klang von Saiten ist weich und schön.",
+         "弦乐的声音，柔和又好听。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "key",
+       "examples": [
+        "ピアノです",
+        "ピアノの音です",
+        "電子ピアノです",
+        "キーボードです",
+        "ぴあのです",
+        "鍵盤です",
+        "きれいな音です",
+        "ピアノ",
+        "ピアノの音",
+        "電子ピアノ",
+        "キーボード",
+        "ぴあの",
+        "きれいな音"
+       ],
+       "react": [
+        [
+         "ピアノの音は、静かな部屋に合いますね。",
+         "Piano suits a quiet room.",
+         "Ein Klavierklang passt zu einem stillen Raum.",
+         "钢琴的声音，很配安静的房间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drum",
+       "examples": [
+        "ドラムです",
+        "太鼓です",
+        "笛です",
+        "フルートです",
+        "トランペットです",
+        "リズムです",
+        "どらむです",
+        "ドラム",
+        "フルート",
+        "トランペット",
+        "リズム",
+        "どらむ"
+       ],
+       "react": [
+        [
+         "リズムのある音は、体が動きますね。",
+         "Rhythmic sounds make the body move.",
+         "Rhythmische Klänge bringen den Körper in Bewegung.",
+         "有节奏的声音，会让身体动起来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ギターの音が好きです。木の音がします。",
+       "I like the guitar. It sounds like wood.",
+       "Ich mag die Gitarre. Sie klingt nach Holz.",
+       "我喜欢吉他的声音，有木头的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな音は、人によって違いますね。",
+       "Favourite sounds differ.",
+       "Der Lieblingsklang ist bei jedem anders.",
+       "喜欢的声音，因人而异。"
+      ],
+      [
+       "音の好みには、その人の性格が出ますね。",
+       "Taste in sound shows personality.",
+       "Der Klanggeschmack verrät die Persönlichkeit.",
+       "对声音的喜好，能看出性格。"
+      ],
+      [
+       "聞いていると、その音が聞こえてきそうです。",
+       "Listening, I can almost hear that sound.",
+       "Beim Zuhören höre ich den Klang fast.",
+       "听着听着，好像能听到那个声音。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "聞くのと弾くのと、どちらが好きですか？",
+       "Listening or playing, which do you like?",
+       "Hören oder Spielen, was magst du lieber?",
+       "听和演奏，你更喜欢哪个？"
+      ]
+     ],
+     "again": [
+      [
+       "聞くほうが好きですか、弾くほうですか？",
+       "Do you prefer listening or playing?",
+       "Magst du Zuhören oder Spielen lieber?",
+       "你更喜欢听，还是演奏？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "listen",
+       "examples": [
+        "聞くほうです",
+        "聞くのが好きです",
+        "聞くだけです",
+        "聞きます",
+        "聞くほうが好きです",
+        "ききます",
+        "聞くのです",
+        "聞くほう",
+        "聞くのが好き",
+        "聞くだけ",
+        "聞くほうが好き",
+        "聞くの"
+       ],
+       "react": [
+        [
+         "聞くだけでも、音楽は十分楽しめますね。",
+         "Just listening is already enough to enjoy music.",
+         "Schon Zuhören genügt, um Musik zu genießen.",
+         "光是听，音乐也能充分享受。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "弾くほうです",
+        "弾くのが好きです",
+        "弾きます",
+        "演奏するほうです",
+        "弾くほうが好きです",
+        "ひくほうです",
+        "やるほうです",
+        "弾くほう",
+        "弾くのが好き",
+        "演奏するほう",
+        "弾くほうが好き",
+        "ひくほう",
+        "やるほう"
+       ],
+       "react": [
+        [
+         "自分で弾くと、音が体の中から出ますね。",
+         "Playing yourself, the sound comes from within.",
+         "Selbst zu spielen, lässt den Klang aus dem Körper kommen.",
+         "自己演奏，声音是从身体里出来的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "どちらも好きです",
+        "両方です",
+        "両方好きです",
+        "どっちもです",
+        "どちらもです",
+        "どちらもすきです",
+        "全部好きです",
+        "どちらも好き",
+        "両方好き",
+        "どっちも",
+        "どちらも",
+        "どちらもすき",
+        "全部好き"
+       ],
+       "react": [
+        [
+         "どちらも好きなら、音楽が生活の中にありますね。",
+         "Liking both, music is part of life.",
+         "Wer beides mag, hat Musik im Alltag.",
+         "两样都喜欢，音乐就在生活里了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、弾くより、聞くのが好きです。",
+       "I like listening more than playing.",
+       "Ich höre lieber zu, als zu spielen.",
+       "比起演奏，我更喜欢听。"
+      ]
+     ],
+     "taken": [
+      [
+       "音楽との付き合い方は、人それぞれですね。",
+       "Ways with music differ.",
+       "Wie man mit Musik umgeht, ist verschieden.",
+       "与音乐相处的方式，因人而异。"
+      ],
+      [
+       "どちらでも、音楽は音楽ですね。",
+       "Either way, music is music.",
+       "So oder so, Musik bleibt Musik.",
+       "不管哪种，音乐就是音乐。"
+      ],
+      [
+       "好きな形で音楽を楽しめるのが、いちばんです。",
+       "Enjoying music in the form you like is best.",
+       "Musik in der Form zu genießen, die man mag, ist am besten.",
+       "用自己喜欢的方式享受音乐，最好。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "弾いてみたい楽器は、ありますか？",
+       "Is there an instrument you would like to try?",
+       "Gibt es ein Instrument, das du ausprobieren möchtest?",
+       "有想试着弹的乐器吗？"
+      ]
+     ],
+     "again": [
+      [
+       "これから、やってみたい楽器は何ですか？",
+       "Which instrument would you like to try?",
+       "Welches Instrument würdest du gern ausprobieren?",
+       "接下来想试试哪种乐器？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "あります",
+        "はい",
+        "ギターです",
+        "ピアノです",
+        "ドラムです",
+        "三味線です",
+        "笛です",
+        "ギター",
+        "ピアノ",
+        "ドラム",
+        "三味線"
+       ],
+       "react": [
+        [
+         "やってみたい楽器があるのは、いいですね。",
+         "Having an instrument you want to try is good.",
+         "Ein Instrument, das man ausprobieren möchte, ist etwas Schönes.",
+         "有想试试的乐器，很好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "ありません",
+        "いいえ",
+        "特にありません",
+        "ないです",
+        "今のままでいいです",
+        "いまのままです",
+        "聞くだけでいいです",
+        "今のままでいい",
+        "いまのまま",
+        "聞くだけでいい"
+       ],
+       "react": [
+        [
+         "今のままで音楽を楽しめれば、それでいいですね。",
+         "If you enjoy music as it is, that is enough.",
+         "Wenn du die Musik so genießt, wie sie ist, genügt das.",
+         "能这样享受音乐，就够了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、三味線を弾いてみたいです。",
+       "I would like to try the shamisen.",
+       "Ich würde gern Shamisen ausprobieren.",
+       "我想试试弹三味线。"
+      ]
+     ],
+     "taken": [
+      [
+       "新しい楽器に挑戦するのは、わくわくしますね。",
+       "Trying a new instrument is exciting.",
+       "Ein neues Instrument auszuprobieren, ist spannend.",
+       "尝试新的乐器，让人期待。"
+      ],
+      [
+       "やってみたいと思う気持ちが、大切ですね。",
+       "The wish to try matters.",
+       "Der Wunsch, es zu probieren, ist wichtig.",
+       "想试试看的心情，很重要。"
+      ],
+      [
+       "いつか音を聞かせてほしいです。",
+       "I would like to hear it some day.",
+       "Ich würde den Klang gern einmal hören.",
+       "真希望哪天能听到那个声音。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sagyouchuu",
+   "level": "A1",
+   "title": [
+    "作業中の音楽",
+    "Music while working",
+    "Musik bei der Arbeit",
+    "工作时的音乐"
+   ],
+   "opener": {
+    "examples": [
+     "仕事中に音楽を聞きます",
+     "勉強しながら音楽を聞きます",
+     "音楽を聞きながら働きます",
+     "作業中は音楽をかけます",
+     "静かなほうが好きです",
+     "仕事中は音楽がありません",
+     "音楽なしで仕事をします",
+     "ラジオを聞きながら仕事をします"
+    ],
+    "react": [
+     [
+      "音楽と仕事は、相性がありますよね。",
+      "Music and work have a matching of their own.",
+      "Musik und Arbeit passen nicht immer zusammen.",
+      "音乐和工作，也有合不合的问题。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "音楽",
+      "おんがく",
+      "ラジオ",
+      "BGM",
+      "静か"
+     ],
+     [
+      "仕事",
+      "作業",
+      "勉強",
+      "しながら",
+      "ながら",
+      "働",
+      "しごと"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "音がないほうが集中できる人も、いますよね。",
+      "Some people concentrate better without sound.",
+      "Manche können sich ohne Ton besser konzentrieren.",
+      "也有人没有声音反而更能集中。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "音楽があると、集中できますか？",
+       "Can you concentrate with music?",
+       "Kannst du dich mit Musik konzentrieren?",
+       "有音乐能集中精神吗？"
+      ]
+     ],
+     "again": [
+      [
+       "音楽は、助けになりますか？",
+       "Does music help?",
+       "Hilft dir Musik?",
+       "音乐有帮助吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、集中できます",
+        "はい",
+        "集中できます",
+        "助かります",
+        "元気が出ます",
+        "やる気が出ます",
+        "できます"
+       ],
+       "react": [
+        [
+         "音楽で気分が上がると、仕事も進みますね。",
+         "If music lifts your mood, work moves along.",
+         "Wenn Musik die Stimmung hebt, geht die Arbeit voran.",
+         "音乐让心情好起来，工作也会顺利。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "集中できません",
+        "邪魔になります",
+        "気が散ります",
+        "できません",
+        "静かなほうがいいです",
+        "しずかがいいです",
+        "静かなほうがいい",
+        "しずかがいい"
+       ],
+       "react": [
+        [
+         "音がないほうが落ち着く人も、多いですね。",
+         "Many people feel calmer without sound.",
+         "Viele fühlen sich ohne Ton ruhiger.",
+         "没有声音更能静下心的人，也不少。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、店では、小さな音で音楽をかけます。",
+       "At my stall I play music softly.",
+       "An meinem Stand spiele ich leise Musik.",
+       "我在店里会轻轻地放点音乐。"
+      ]
+     ],
+     "taken": [
+      [
+       "仕事の環境は、人によって合うものが違いますね。",
+       "The right work setting differs by person.",
+       "Was bei der Arbeit passt, ist von Mensch zu Mensch verschieden.",
+       "适合工作的环境，因人而异。"
+      ],
+      [
+       "集中できる条件は、自分で見つけるものですね。",
+       "Conditions for focus are found by oneself.",
+       "Die Bedingungen für Konzentration findet man selbst.",
+       "能集中的条件，要自己去发现。"
+      ],
+      [
+       "音が仕事に与える影響は、大きいですよね。",
+       "The effect of sound on work is large.",
+       "Der Einfluss von Klang auf die Arbeit ist groß.",
+       "声音对工作的影响，很大。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "静かな音と音楽、どちらが好きですか？",
+       "Quiet or music, which do you prefer?",
+       "Stille oder Musik, was magst du lieber?",
+       "安静和音乐，更喜欢哪个？"
+      ]
+     ],
+     "again": [
+      [
+       "仕事中は、何の音がいいですか？",
+       "What sound do you like during work?",
+       "Welcher Ton ist dir bei der Arbeit recht?",
+       "工作时喜欢什么声音？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "音楽です",
+        "音楽がいいです",
+        "音楽をかけます",
+        "好きな音楽です",
+        "曲です",
+        "おんがくです",
+        "歌です",
+        "音楽がいい",
+        "好きな音楽",
+        "おんがく"
+       ],
+       "react": [
+        [
+         "好きな音楽があると、作業が楽しくなりますね。",
+         "With music you like, tasks get pleasant.",
+         "Mit Lieblingsmusik macht Arbeit Spaß.",
+         "有喜欢的音乐，工作就愉快了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かな音です",
+        "静かです",
+        "しずかです",
+        "何もないほうがいいです",
+        "静けさです",
+        "音なしです",
+        "無音です",
+        "静かな音",
+        "しずか",
+        "何もないほうがいい",
+        "静けさ",
+        "音なし"
+       ],
+       "react": [
+        [
+         "静けさの中の仕事は、頭がすっきりしますね。",
+         "Work in silence clears the head.",
+         "Arbeit in Stille macht den Kopf frei.",
+         "在安静中工作，头脑会清爽。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "雨の音です",
+        "自然の音です",
+        "ラジオです",
+        "鳥の声です",
+        "波の音です",
+        "風の音です",
+        "あめのおとです",
+        "雨の音",
+        "自然の音",
+        "ラジオ",
+        "鳥の声",
+        "波の音",
+        "風の音",
+        "あめのおと"
+       ],
+       "react": [
+        [
+         "自然の音は、仕事の邪魔をしませんね。",
+         "Natural sounds do not disturb work.",
+         "Naturgeräusche stören die Arbeit nicht.",
+         "自然的声音，不会妨碍工作。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、窓の外の雨の音が好きです。",
+       "I like the sound of rain outside the window.",
+       "Ich mag das Geräusch des Regens vor dem Fenster.",
+       "我喜欢窗外的雨声。"
+      ]
+     ],
+     "taken": [
+      [
+       "好きな音は、人それぞれですね。",
+       "Favourite sounds differ.",
+       "Der Lieblingsklang ist verschieden.",
+       "喜欢的声音，因人而异。"
+      ],
+      [
+       "音の好みが分かると、その人の様子が見えますね。",
+       "Knowing someone's sound taste shows the person.",
+       "Wer den Klanggeschmack kennt, sieht den Menschen.",
+       "知道对声音的喜好，就能看到一个人。"
+      ],
+      [
+       "聞いていると、その音がしてきそうです。",
+       "Listening, I can almost hear that sound.",
+       "Beim Zuhören höre ich den Klang fast.",
+       "听着听着，好像能听到那个声音。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "歌のある音楽でも、大丈夫ですか？",
+       "Is music with singing fine?",
+       "Ist Musik mit Gesang in Ordnung?",
+       "有歌词的音乐也可以吗？"
+      ]
+     ],
+     "again": [
+      [
+       "歌詞があると、気になりますか？",
+       "Do lyrics bother you?",
+       "Stören dich Liedtexte?",
+       "有歌词会在意吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "ok",
+       "examples": [
+        "はい、大丈夫です",
+        "はい",
+        "大丈夫です",
+        "気になりません",
+        "歌があってもいいです",
+        "どちらでもいいです",
+        "だいじょうぶです",
+        "大丈夫",
+        "歌があってもいい",
+        "どちらでもいい",
+        "だいじょうぶ"
+       ],
+       "react": [
+        [
+         "歌があっても集中できるのは、すごいですね。",
+         "Concentrating even with singing is impressive.",
+         "Auch mit Gesang konzentriert zu bleiben, ist beeindruckend.",
+         "有歌声也能集中，很厉害。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "歌がないほうがいいです",
+        "気になります",
+        "集中できません",
+        "歌のない音楽がいいです",
+        "楽器だけがいいです",
+        "歌はだめです",
+        "歌がないほうがいい",
+        "歌のない音楽がいい",
+        "楽器だけがいい",
+        "歌はだめ"
+       ],
+       "react": [
+        [
+         "歌のない音楽は、仕事に合いますね。",
+         "Music without vocals suits work.",
+         "Musik ohne Gesang passt zur Arbeit.",
+         "没有歌的音乐，很适合工作。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、歌のない音楽のほうが、落ち着きます。",
+       "I feel calmer with music without vocals.",
+       "Mit Musik ohne Gesang fühle ich mich ruhiger.",
+       "我听没有歌词的音乐，会更平静。"
+      ]
+     ],
+     "taken": [
+      [
+       "歌詞の影響は、人によって違いますね。",
+       "The effect of lyrics differs.",
+       "Die Wirkung von Texten ist verschieden.",
+       "歌词的影响，因人而异。"
+      ],
+      [
+       "聞くものを選ぶのも、仕事の準備ですね。",
+       "Choosing what to hear is part of preparing for work.",
+       "Die Auswahl der Musik gehört zur Vorbereitung der Arbeit.",
+       "挑选要听的东西，也是工作的准备。"
+      ],
+      [
+       "自分に合う音を見つけられるといいですね。",
+       "It is good to find the sound that suits you.",
+       "Schön, wenn man den passenden Klang findet.",
+       "能找到适合自己的声音，就好了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

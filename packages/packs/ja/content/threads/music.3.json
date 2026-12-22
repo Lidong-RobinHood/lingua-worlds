@@ -1,0 +1,911 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "gakki-narau",
+   "level": "B1",
+   "title": [
+    "楽器を習う",
+    "Learning an instrument",
+    "Ein Instrument lernen",
+    "学乐器"
+   ],
+   "opener": {
+    "examples": [
+     "楽器を習いたいです",
+     "ギターを習っています",
+     "ピアノを練習しています",
+     "新しい楽器を始めました",
+     "楽器を習い始めました",
+     "練習が大変です",
+     "楽器を始めたいと思っています",
+     "がっきをならっています",
+     "バイオリンを習っています"
+    ],
+    "react": [
+     [
+      "楽器を習うのは、新しい言葉を覚えるのに似ていますね。",
+      "Learning an instrument is like learning a new language.",
+      "Ein Instrument zu lernen, ist wie eine neue Sprache zu lernen.",
+      "学乐器，很像学一门新语言。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "習",
+      "練習",
+      "れんしゅう",
+      "ならい",
+      "ならっ",
+      "始め",
+      "はじめ"
+     ],
+     [
+      "楽器",
+      "ギター",
+      "ピアノ",
+      "バイオリン",
+      "ドラム",
+      "笛",
+      "三味線",
+      "がっき",
+      "ぎたー",
+      "ぴあの"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうして、その楽器を選びましたか？",
+       "Why did you choose that instrument?",
+       "Warum hast du dieses Instrument gewählt?",
+       "为什么选了那种乐器？"
+      ]
+     ],
+     "again": [
+      [
+       "その楽器を選んだ理由は、何ですか？",
+       "What is the reason you chose it?",
+       "Aus welchem Grund hast du es gewählt?",
+       "选它的理由是什么？"
+      ]
+     ],
+     "takes": [
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "sound",
+       "examples": [
+        "音が好きだからです",
+        "音がきれいだからです",
+        "音色が好きだからです",
+        "あの音を出したいからです",
+        "音がいいからです",
+        "おとがすきだからです",
+        "音楽が好きだからです",
+        "音が好きだから",
+        "音がきれいだから",
+        "音色が好きだから",
+        "あの音を出したいから",
+        "音がいいから",
+        "おとがすきだから",
+        "音楽が好きだから"
+       ],
+       "react": [
+        [
+         "音に惹かれて選ぶのは、いちばん自然ですね。",
+         "Choosing out of attraction to the sound is the most natural.",
+         "Sich vom Klang leiten zu lassen, ist am natürlichsten.",
+         "被声音吸引而选，是最自然的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "easy",
+       "examples": [
+        "簡単そうだからです",
+        "始めやすいからです",
+        "安いからです",
+        "小さいからです",
+        "家にあったからです",
+        "持ち運べるからです",
+        "ひとりで弾けるからです",
+        "簡単そうだから",
+        "始めやすいから",
+        "安いから",
+        "小さいから",
+        "家にあったから",
+        "持ち運べるから",
+        "ひとりで弾けるから"
+       ],
+       "react": [
+        [
+         "始めやすいことは、続けるための大事な条件ですね。",
+         "Being easy to start is a key condition for continuing.",
+         "Dass man leicht anfangen kann, ist eine wichtige Bedingung fürs Dranbleiben.",
+         "容易上手，是坚持下去的重要条件。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "person",
+       "examples": [
+        "友だちに誘われたからです",
+        "家族が弾いていたからです",
+        "先生にすすめられたからです",
+        "憧れの人が弾いていたからです",
+        "子どものころからの夢です",
+        "なんとなくです",
+        "夢だったからです",
+        "友だちに誘われたから",
+        "家族が弾いていたから",
+        "先生にすすめられたから",
+        "憧れの人が弾いていたから",
+        "子どものころからの夢",
+        "なんとなく",
+        "夢だったから"
+       ],
+       "react": [
+        [
+         "人との出会いが、楽器との出会いになるんですね。",
+         "A meeting with a person becomes a meeting with an instrument.",
+         "Die Begegnung mit einem Menschen wird zur Begegnung mit einem Instrument.",
+         "与人的相遇，成了与乐器的相遇。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、ギターを選びたいです。木の音が好きだからです。",
+       "I would choose the guitar. I like the wooden sound.",
+       "Ich würde die Gitarre wählen, weil ich den Holzklang mag.",
+       "我想选吉他，因为我喜欢木头的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "楽器を選ぶ理由は、人それぞれですね。",
+       "Reasons for choosing an instrument differ.",
+       "Die Gründe für die Wahl sind verschieden.",
+       "选乐器的理由，因人而异。"
+      ],
+      [
+       "理由を聞くと、その楽器が身近になりますね。",
+       "Hearing the reason, the instrument feels closer.",
+       "Beim Grund wird das Instrument vertraut.",
+       "听了理由，那件乐器就变得亲近了。"
+      ],
+      [
+       "楽器との出会いには、いろいろな物語がありますね。",
+       "Meetings with instruments have many stories.",
+       "Die Begegnung mit Instrumenten hat viele Geschichten.",
+       "与乐器的相遇，有各种各样的故事。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "練習は、どのくらいしますか？",
+       "How much do you practise?",
+       "Wie viel übst du?",
+       "练习多久？"
+      ]
+     ],
+     "again": [
+      [
+       "どのくらいの時間、練習しますか？",
+       "How much time do you practise?",
+       "Wie viel Zeit übst du?",
+       "每次练习多长时间？"
+      ]
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "毎日です",
+        "毎日少しです",
+        "毎日三十分です",
+        "毎日一時間です",
+        "ほとんど毎日です",
+        "毎日練習します",
+        "まいにちです",
+        "毎日少し",
+        "毎日三十分",
+        "毎日一時間",
+        "ほとんど毎日",
+        "まいにち"
+       ],
+       "react": [
+        [
+         "毎日少しずつが、いちばん上達しますね。",
+         "A little every day brings the most progress.",
+         "Täglich ein wenig bringt am meisten Fortschritt.",
+         "每天一点点，进步最大。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "weekly",
+       "examples": [
+        "週に二、三回です",
+        "週末だけです",
+        "週に一度です",
+        "時間があるときです",
+        "レッスンの日だけです",
+        "週に数回です",
+        "しゅうにいっかいです",
+        "週に二、三回",
+        "週末だけ",
+        "週に一度",
+        "時間があるとき",
+        "レッスンの日だけ",
+        "週に数回",
+        "しゅうにいっかい"
+       ],
+       "react": [
+        [
+         "週に一回でも、続ければ力になりますね。",
+         "Even once a week, if kept up, counts.",
+         "Auch einmal pro Woche zählt, wenn man dranbleibt.",
+         "一周一次，坚持下去也是力量。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "あまりしません",
+        "ほとんどしません",
+        "忙しくてできません",
+        "ときどきです",
+        "たまにです",
+        "めったにしません",
+        "できていません",
+        "ときどき",
+        "たまに"
+       ],
+       "react": [
+        [
+         "忙しいと、練習時間をとるのは難しいですよね。",
+         "When busy, finding practice time is hard.",
+         "Wenn viel los ist, ist Übungszeit schwer zu finden.",
+         "忙的时候，抽出练习时间很难。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、始めたら、毎日少しずつやりたいと思います。",
+       "When I start, I would like to do a little every day.",
+       "Wenn ich anfange, möchte ich täglich ein wenig üben.",
+       "如果开始了，我想每天练一点。"
+      ]
+     ],
+     "taken": [
+      [
+       "練習の仕方は、人によって違いますね。",
+       "Ways of practising differ.",
+       "Wie man übt, ist verschieden.",
+       "练习的方式，因人而异。"
+      ],
+      [
+       "練習の時間は、生活と相談ですね。",
+       "Practice time depends on life.",
+       "Die Übungszeit hängt vom Alltag ab.",
+       "练习时间，要和生活商量着来。"
+      ],
+      [
+       "続けているのが、いちばんすごいことですね。",
+       "Keeping at it is the greatest thing.",
+       "Dranzubleiben ist das Größte.",
+       "坚持本身，就是最了不起的事。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "いちばんの壁は、何ですか？",
+       "What is the biggest hurdle?",
+       "Was ist die größte Hürde?",
+       "最大的难关是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "習っていて、難しいのは何ですか？",
+       "What is hard about learning?",
+       "Was fällt beim Lernen schwer?",
+       "学习中什么最难？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "hands",
+       "examples": [
+        "指の動きです",
+        "指が動きません",
+        "手です",
+        "手の動きです",
+        "音を出すことです",
+        "コードです",
+        "ゆびです",
+        "指の動き",
+        "手の動き",
+        "音を出すこと",
+        "コード"
+       ],
+       "react": [
+        [
+         "指が覚えるまでは、時間がかかりますね。",
+         "It takes time until the fingers remember.",
+         "Bis die Finger es sich merken, dauert es.",
+         "手指记住之前，需要时间。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rhythm",
+       "examples": [
+        "リズムです",
+        "楽譜です",
+        "楽譜を読むことです",
+        "タイミングです",
+        "テンポです",
+        "耳で聞いて弾くことです",
+        "がくふです",
+        "リズム",
+        "楽譜を読むこと",
+        "タイミング",
+        "テンポ",
+        "耳で聞いて弾くこと",
+        "がくふ"
+       ],
+       "react": [
+        [
+         "リズムや楽譜は、慣れるまで言葉のように感じますよね。",
+         "Rhythm and notation feel like a language until you are used to them.",
+         "Rhythmus und Noten wirken wie eine Sprache, bis man sich daran gewöhnt.",
+         "节奏和乐谱，没习惯之前就像另一种语言。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "keep",
+       "examples": [
+        "続けることです",
+        "練習の時間です",
+        "やる気です",
+        "時間です",
+        "毎日の練習です",
+        "あきないことです",
+        "つづけることです",
+        "続けること",
+        "練習の時間",
+        "やる気",
+        "毎日の練習",
+        "あきないこと",
+        "つづけること"
+       ],
+       "react": [
+        [
+         "続けることが難しいのは、どんなことでも同じですね。",
+         "Continuing is hard in everything.",
+         "Dranzubleiben ist bei allem das Schwerste.",
+         "坚持下去难，是任何事都一样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、続けることが、いちばん難しいと思います。",
+       "I think continuing is the hardest.",
+       "Ich denke, das Dranbleiben ist am schwersten.",
+       "我觉得坚持是最难的。"
+      ]
+     ],
+     "taken": [
+      [
+       "難しいところは、人によって違いますね。",
+       "The hard part differs by person.",
+       "Das Schwere ist von Mensch zu Mensch verschieden.",
+       "难处因人而异。"
+      ],
+      [
+       "難しいことがあるから、弾けたときがうれしいですね。",
+       "Because it is hard, playing it feels great.",
+       "Gerade weil es schwer ist, freut man sich, wenn es klappt.",
+       "正因为难，弹成的时候才高兴。"
+      ],
+      [
+       "話を聞いていると、応援したくなります。",
+       "Listening, I want to cheer you on.",
+       "Beim Zuhören möchte ich dich anfeuern.",
+       "听着听着，就想为你加油。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuni-no-ongaku",
+   "level": "B1",
+   "title": [
+    "自分の国の音楽",
+    "Music from my country",
+    "Musik aus meinem Land",
+    "自己国家的音乐"
+   ],
+   "opener": {
+    "examples": [
+     "私の国の音楽を紹介したいです",
+     "私の国には、伝統的な音楽があります",
+     "私の国の歌をよく聞きます",
+     "故郷の音楽が好きです",
+     "国の民謡があります",
+     "自分の国の楽器があります",
+     "私の国の音楽は有名です",
+     "わたしのくにのおんがくをききます"
+    ],
+    "react": [
+     [
+      "ほかの国の音楽の話は、とても気になります。",
+      "I am very interested in music from other countries.",
+      "Ich interessiere mich sehr für Musik aus anderen Ländern.",
+      "我对其他国家的音乐很感兴趣。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "国の音楽",
+      "国の歌",
+      "故郷の音楽",
+      "民謡",
+      "伝統音楽",
+      "伝統的な音楽",
+      "国の楽器",
+      "くにのおんがく",
+      "国の民",
+      "自分の国の",
+      "私の国の音"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな音楽ですか？",
+       "What kind of music is it?",
+       "Was für eine Musik ist es?",
+       "是什么样的音乐？"
+      ]
+     ],
+     "again": [
+      [
+       "その音楽は、どんな感じですか？",
+       "What is that music like?",
+       "Wie klingt diese Musik?",
+       "那种音乐是什么感觉？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "ゆっくりした音楽です",
+        "静かな音楽です",
+        "やさしい音楽です",
+        "落ち着く音楽です",
+        "のんびりしています",
+        "おだやかです",
+        "ゆっくりです",
+        "ゆっくりした音楽",
+        "静かな音楽",
+        "やさしい音楽",
+        "落ち着く音楽",
+        "おだやか",
+        "ゆっくり"
+       ],
+       "react": [
+        [
+         "ゆっくりした音楽は、心が休まりますね。",
+         "Slow music rests the heart.",
+         "Langsame Musik beruhigt das Herz.",
+         "慢节奏的音乐，让人心里得到休息。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "lively",
+       "examples": [
+        "にぎやかです",
+        "元気な音楽です",
+        "明るい音楽です",
+        "踊る音楽です",
+        "楽しい音楽です",
+        "リズムが強いです",
+        "ダンスの音楽です",
+        "にぎやか",
+        "元気な音楽",
+        "明るい音楽",
+        "踊る音楽",
+        "楽しい音楽",
+        "リズムが強い",
+        "ダンスの音楽"
+       ],
+       "react": [
+        [
+         "踊りたくなる音楽は、聞いているだけで楽しいですね。",
+         "Music that makes you want to dance is fun even to hear.",
+         "Musik, die zum Tanzen einlädt, macht schon beim Hören Spaß.",
+         "让人想跳舞的音乐，光听就开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "古い音楽です",
+        "伝統的です",
+        "昔から続いています",
+        "お祭りの音楽です",
+        "民謡です",
+        "みんなが歌います",
+        "歴史があります",
+        "古い音楽",
+        "伝統的",
+        "お祭りの音楽"
+       ],
+       "react": [
+        [
+         "昔から続く音楽は、土地の記憶ですね。",
+         "Music that goes back long is a land's memory.",
+         "Musik, die seit langem besteht, ist das Gedächtnis eines Landes.",
+         "自古延续的音乐，是土地的记忆。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の国の音楽は、三味線や琴の、静かな音が好きです。",
+       "From my country's music I like the quiet sounds of the shamisen and koto.",
+       "Von der Musik meines Landes mag ich die leisen Klänge von Shamisen und Koto.",
+       "我国的音乐里，我喜欢三味线和筝的安静的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "国の音楽には、その土地の空気がありますね。",
+       "A country's music carries the air of its land.",
+       "Die Musik eines Landes trägt die Luft seiner Heimat.",
+       "一个国家的音乐，带着那片土地的空气。"
+      ],
+      [
+       "聞いたことのない音楽は、想像するだけでわくわくします。",
+       "Imagining music I have never heard is exciting.",
+       "Musik, die ich nie gehört habe, macht schon beim Vorstellen Lust.",
+       "没听过的音乐，光想象就让人期待。"
+      ],
+      [
+       "話を聞いていると、聞いてみたくなります。",
+       "Listening to you, I want to hear it.",
+       "Beim Zuhören möchte ich es hören.",
+       "听你这么说，我也想听听。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どんな楽器を使いますか？",
+       "What instruments are used?",
+       "Welche Instrumente werden verwendet?",
+       "会用什么乐器？"
+      ]
+     ],
+     "again": [
+      [
+       "代表的な楽器は、何ですか？",
+       "What are the typical instruments?",
+       "Welche Instrumente sind typisch?",
+       "有代表性的乐器是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "string",
+       "examples": [
+        "ギターです",
+        "バイオリンです",
+        "弦楽器です",
+        "ハープです",
+        "ギターのような楽器です",
+        "ぎたーです",
+        "琴のような楽器です",
+        "ギター",
+        "バイオリン",
+        "弦楽器",
+        "ハープ",
+        "ギターのような楽器",
+        "ぎたー",
+        "琴のような楽器"
+       ],
+       "react": [
+        [
+         "弦楽器は、世界中にありますが、音がそれぞれ違いますね。",
+         "Stringed instruments are everywhere but each sounds different.",
+         "Saiteninstrumente gibt es überall, aber jedes klingt anders.",
+         "弦乐器世界各地都有，但声音各不相同。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "drum",
+       "examples": [
+        "太鼓です",
+        "ドラムです",
+        "打楽器です",
+        "リズムの楽器です",
+        "手で叩きます",
+        "たいこです",
+        "足で踏みます",
+        "ドラム",
+        "打楽器",
+        "リズムの楽器",
+        "たいこ"
+       ],
+       "react": [
+        [
+         "打楽器は、体に直接響きますね。",
+         "Percussion resonates straight into the body.",
+         "Schlaginstrumente hallen direkt im Körper wider.",
+         "打击乐器，会直接在身体里响。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "wind",
+       "examples": [
+        "笛です",
+        "ふえです",
+        "管楽器です",
+        "フルートです",
+        "口で吹きます",
+        "トランペットです",
+        "アコーディオンです",
+        "管楽器",
+        "フルート",
+        "トランペット",
+        "アコーディオン"
+       ],
+       "react": [
+        [
+         "笛の音は、遠くまで聞こえそうですね。",
+         "A flute sound seems to travel far.",
+         "Ein Flötenton scheint weit zu tragen.",
+         "笛子的声音，好像能传得很远。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、三味線の音を、もっとゆっくり聞いてみたいです。",
+       "I would like to listen to the shamisen more slowly.",
+       "Ich würde den Klang der Shamisen gern in Ruhe hören.",
+       "我想更悠闲地听听三味线的声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "楽器には、その国の暮らしが映っていますね。",
+       "Instruments reflect the country's life.",
+       "Instrumente spiegeln das Leben eines Landes wider.",
+       "乐器里，映着这个国家的生活。"
+      ],
+      [
+       "どんな音がするのか、想像してみます。",
+       "I try to imagine how it sounds.",
+       "Ich versuche mir den Klang vorzustellen.",
+       "我试着想象那是什么声音。"
+      ],
+      [
+       "楽器の話は、どこの国でも盛り上がりますね。",
+       "Talk of instruments is lively anywhere.",
+       "Gespräche über Instrumente sind überall lebendig.",
+       "聊乐器的话题，在哪个国家都能聊得热闹。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "私も、聞くことができますか？",
+       "Can I listen too?",
+       "Kann ich es auch hören?",
+       "我也能听到吗？"
+      ]
+     ],
+     "again": [
+      [
+       "聞いてみることは、できますか？",
+       "Is it possible to listen?",
+       "Kann man es sich anhören?",
+       "可以听到吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、聞けます",
+        "はい",
+        "もちろんです",
+        "ぜひ聞いてください",
+        "聞けますよ",
+        "インターネットで聞けます",
+        "ききます",
+        "もちろん"
+       ],
+       "react": [
+        [
+         "いつか聞かせてもらえたらうれしいです。",
+         "I would be glad if you let me hear it some day.",
+         "Ich würde mich freuen, wenn ich es eines Tages hören dürfte.",
+         "如果哪天能让我听听，我会很高兴。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "聞けません",
+        "むずかしいです",
+        "日本では聞けません",
+        "手に入りにくいです",
+        "ありません",
+        "ほとんどありません",
+        "むずかしい",
+        "手に入りにくい"
+       ],
+       "react": [
+        [
+         "聞けなくても、話を聞くだけで少し分かります。",
+         "Even if I cannot hear it, your words tell me a little.",
+         "Auch wenn ich es nicht hören kann, erfahre ich durch deine Worte etwas.",
+         "就算听不到，听你说一说，也能了解一点。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、日本の音楽も、ぜひ聞いてほしいです。",
+       "I would also like you to listen to Japanese music.",
+       "Ich möchte, dass du auch japanische Musik hörst.",
+       "我也很希望你能听听日本的音乐。"
+      ]
+     ],
+     "taken": [
+      [
+       "お互いの国の音楽を聞き合えるのは、いいですね。",
+       "Listening to each other's music is lovely.",
+       "Sich gegenseitig Musik aus dem Heimatland vorzuspielen, ist schön.",
+       "能互相听对方国家的音乐，很棒。"
+      ],
+      [
+       "音楽は、言葉がなくても伝わりますね。",
+       "Music gets across without words.",
+       "Musik kommt auch ohne Worte an.",
+       "音乐不需要语言也能传达。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du es mir erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
