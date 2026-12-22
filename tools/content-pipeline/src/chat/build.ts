@@ -41,11 +41,12 @@ const line = (scope: string, field: string, body: string, ln: number) => {
   counters.set(key, n);
   const id = `${pack}.chat.${key}.${n}`;
   const prev = old[id];
-  return { id, text: parts[0]!, gloss: Object.fromEntries(SUPPORT.map((l, i) => [l, parts[i + 1]!])), ...(prev?.text === parts[0] && prev.audio ? { audio: prev.audio } : {}) };
+  return { id, text: parts[0]!, gloss: Object.fromEntries(SUPPORT.map((l, i) => [l, parts[i + 1]!])), ...(prev && prev.text === parts[0] && prev.audio ? { audio: prev.audio } : {}) };
 };
 const list = (s: string) => s.split('|').map((x) => x.trim()).filter(Boolean);
 
 // biome-ignore lint: loose builder
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const doc: any = { version: 1, persona: { id: '', name: '', role: {} }, firstTopic: '', cues: { name: [], place: [] }, about: {}, general: {}, topics: [], meanings: [], review: 'unreviewed', provenance: { stage: 'chat@1', generator: 'claude-code', generatedOn: '2026-12-22' } };
 const topic = (id: string) => {
   let t = doc.topics.find((x: { id: string }) => x.id === id);

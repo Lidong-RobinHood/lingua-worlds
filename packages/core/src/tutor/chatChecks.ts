@@ -47,7 +47,10 @@ export function checkChat(data: PackChat, pack: TutorPackText, support: readonly
     seen.set(l.text, l.id);
   }
   const ids = new Set<string>();
-  for (const l of lines) (ids.has(l.id) ? bad.push(`${l.id}: duplicate id`) : ids.add(l.id));
+  for (const l of lines) {
+    if (ids.has(l.id)) bad.push(`${l.id}: duplicate id`);
+    ids.add(l.id);
+  }
 
   // a partner turn must never end without a question (dead end): pools that can end a turn
   for (const pool of ['open', 'ask', 'recall', 'general.unclear', 'general.echo', 'general.deflect', 'general.dunno', 'general.placeKnown'])

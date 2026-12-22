@@ -15,7 +15,7 @@ import type { AboutKey, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatP
 import { ABOUT_KEYS } from './chatTypes';
 import type { TutorPackText, TutorText } from './types';
 
-const MARKUP = /[<>{}\[\]\\]/g;
+const MARKUP = /[<>{}[\]\\]/g;
 
 /** A short, safe piece of the learner's text to quote (a name, a place, a word). */
 function clean(s: string, max = 24): string {
@@ -180,7 +180,10 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     for (const t of this.data.topics) {
       let n = 0;
       let word = '';
-      for (const w of t.words) if (this.phrase(line, w, true, 7)) (n += 1), (word ||= w);
+      for (const w of t.words) if (this.phrase(line, w, true, 7)) {
+          n += 1;
+          word ||= w;
+        }
       if (n) hits.push({ id: t.id, word, n });
     }
     hits.sort((a, b) => b.n - a.n);
@@ -491,6 +494,27 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (this.rung === 2) return { kind: 'hint', starts: this.matcher.startOf(l.text) };
     this.used.add(l.id);
     return { kind: 'model', model: { text: l.text, gloss: l.gloss, ...(l.audio ? { audio: l.audio } : {}) } };
+  }
+  /** "New topic": the learner asks for another subject; the partner opens one (never a topic already used or disliked). */
+  changeTopic(): PartnerTurn {
+    const bridge = this.general('bridge');
+    const open = this.newTopic();
+    const lines = [bridge, open].filter((l): l is TutorText => !!l);
+    if (!open) {
+      const close = this.general('close', this.memory());
+      this.finished = true;
+      const turn: PartnerTurn = { lines: [close].filter((l): l is TutorText => !!l), ended: true, kind: 'close', source: 'prepared' };
+      this.last = turn;
+      this.transcript.push(...turn.lines.map((l) => ({ speaker: 'partner' as const, line: l, source: 'prepared' as const })));
+      return turn;
+    }
+    this.rung = 0;
+    this.lastTry = undefined;
+    this.misses = 0;
+    const turn: PartnerTurn = { lines: lines.slice(-CHAT.maxPartnerLines), ended: false, kind: 'start', topic: open ? this.current ?? '' : '', source: 'prepared' };
+    this.last = turn;
+    this.transcript.push(...turn.lines.map((l) => ({ speaker: 'partner' as const, line: l, source: 'prepared' as const })));
+    return turn;
   }
   /** A reply the partner did not understand counts as one help step (the caller passes it to `help`). */
   get misunderstood(): boolean {

@@ -29,7 +29,10 @@ const walk = (o: unknown): void => {
       const h = voice ? clipHash(voice, r.text) : '';
       const row = manifest[h];
       if (row) r.audio = { clipHash: h, durMs: row.durMs };
-      else (delete r.audio, (missing += 1));
+      else {
+        delete r.audio;
+        missing += 1;
+      }
     }
     return;
   }

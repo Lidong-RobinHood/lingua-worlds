@@ -30,7 +30,7 @@ export interface ChatModelDeps {
 
 const SENTENCE_END = /[.!?。！？…]+/u;
 const QUESTION_END = /[?？]["”»'’)\s]*$/u;
-const BAD = /https?:\/\/|www\.|[*_`#<>\[\]{}|\\]|\p{Extended_Pictographic}|learner_text/u;
+const BAD = /https?:\/\/|www\.|[*_`#<>[\]{}|\\]|\p{Extended_Pictographic}|learner_text/u;
 
 /** The output checks of a model reply (ADR-0098): the cleaned reply, or why it was dropped. */
 export function checkModelReply(raw: string, earlier: readonly string[] = [], accept?: (t: string) => boolean): { ok: true; text: string } | { ok: false; why: string } {
@@ -79,6 +79,10 @@ export class ChatModel implements PartnerRunner<ChatReply, ChatHelp, ChatReport>
   }
   help(step: number): ChatHelp {
     return this.engine.help(step);
+  }
+  /** "New topic": a prepared topic opener (complete lines with clips), in a model chat too. */
+  changeTopic(): PartnerTurn {
+    return this.engine.changeTopic();
   }
   end(): ChatReport {
     return this.engine.end();
