@@ -24,7 +24,6 @@ const dark = (c: RGB, k = 0.6): RGB => scale(c, k);
 
 /** Ground and parts of one place, centred on (cx, cz). `people: false` leaves the figures out (a small town). */
 export function addIsland(m: Mesh, scene: PackScene, pal: Pal, cx: number, cz: number, opts: { people?: boolean } = {}): Island {
-  m.ink = pal.ink;
   m.night = pal.night;
   const rows = scene.ground.length;
   const cols = scene.ground[0]?.length ?? 0;

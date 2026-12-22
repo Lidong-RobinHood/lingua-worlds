@@ -13,8 +13,11 @@ export interface StageWorld {
   sky: RGB;
   parts: Record<string, PartData>;
   ink?: boolean;
+  inkColour?: RGB;
+  inkPx?: number;
   rise?: number;
   ground?: number;
+  fit?: number;
 }
 export interface StageLabel {
   id: string;
@@ -66,7 +69,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     const w = worldRef.current;
     if (!g || !w || !dirty.current || !visible.current) return;
     dirty.current = false;
-    g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.rise === undefined ? {} : { rise: w.rise }), ...(w.ground === undefined ? {} : { ground: w.ground }) });
+    g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.rise === undefined ? {} : { rise: w.rise }), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }) });
     const box = wrap.current;
     if (!box) return;
     for (const l of labelsRef.current) {
@@ -150,7 +153,9 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     g.keep(new Set(Object.keys(world.parts)));
     for (const [id, p] of Object.entries(world.parts)) g.set(id, p);
     draw();
-  }, [world, draw, epoch, failed]);
+  }, [world?.parts, draw, epoch, failed]);
+  // anything else about the world (the rise, the view) needs a redraw, not a new upload
+  useEffect(() => draw(), [world, draw]);
 
   useEffect(() => draw(), [labels, draw]);
 

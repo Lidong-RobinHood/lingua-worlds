@@ -1,7 +1,8 @@
 // The 3D kit's geometry (ADR-0100): flat-shaded convex solids with a poster ink outline, packed for one WebGL buffer.
 // Pure functions, no DOM, no language data. Every solid is oriented from its own centre, so a builder never has to get
-// a winding right; the outline is the same solid pushed out along its vertex normals and drawn from the back only
-// (front-face culling), which leaves a thin dark rim around every silhouette — the 1960s travel-poster ink line.
+// a winding right; the outline is the same solid pushed out along its vertex normals (by the vertex shader, a fixed
+// number of screen pixels) and drawn from the back only (front-face culling), which leaves a thin dark rim around every
+// silhouette — the 1960s travel-poster ink line.
 export type V3 = readonly [number, number, number];
 export type RGB = readonly [number, number, number];
 
@@ -37,14 +38,16 @@ export interface Packed {
 }
 
 const word = (c: RGB, flag: number): number => ((Math.round(c[0] * 255) | (Math.round(c[1] * 255) << 8) | (Math.round(c[2] * 255) << 16)) | (flag << 24)) >>> 0;
+/** Ink vertex: the vertex normal in the colour bytes and the outline's weight (1 = the base thickness) in the last byte. */
+const inkWord = (n: V3, weight: number, flag: number): number => word([n[0] * 0.5 + 0.5, n[1] * 0.5 + 0.5, n[2] * 0.5 + 0.5], (Math.min(100, Math.round(weight * 100)) + (flag ? 128 : 0)) & 255);
+/** An outline of `rim` world units at a normal size is 1 (the shader keeps its thickness the same on screen at any zoom). */
+const RIM_UNIT = 0.05;
 
 export class Mesh {
   private fp: number[] = [];
   private fc: number[] = [];
   private ip: number[] = [];
   private ic: number[] = [];
-  /** ink colour of the outline of everything added from now on */
-  ink: RGB = [0.1, 0.07, 0.14];
   night = false;
   /** 255 = the "rise once" flag for the vertices added next (the town's new objects) */
   flag = 0;
@@ -76,7 +79,8 @@ export class Mesh {
 
   /**
    * A convex solid: `faces` index `verts` (any winding — each face is turned to look outward from the centre). Each
-   * face is lit flat; `rim` > 0 adds the ink outline (the solid grown by `rim` along its vertex normals, back faces only).
+   * face is lit flat; `rim` > 0 adds the ink outline (the shader grows the solid along its vertex normals by a fixed number
+   * of screen pixels, times rim / 0.05, and draws its back faces only).
    */
   solid(verts: readonly V3[], faces: readonly (readonly number[])[], base: RGB, rim = 0): void {
     const c = [0, 0, 0] as [number, number, number];
@@ -106,15 +110,14 @@ export class Mesh {
     oriented.forEach((g, k) => {
       for (const i of g) for (let j = 0; j < 3; j++) vn[i]![j]! += normals[k]![j]!;
     });
-    const grown = verts.map((v, i) => {
-      const n = norm(vn[i]!);
-      return [v[0] + n[0] * rim, v[1] + n[1] * rim, v[2] + n[2] * rim] as V3;
-    });
-    const w = word(this.ink, this.flag);
+    const unit = vn.map((n) => norm(n));
+    const w = rim / RIM_UNIT;
     for (const g of oriented)
       for (let i = 1; i < g.length - 1; i++) {
-        this.ip.push(...grown[g[0]!]!, ...grown[g[i]!]!, ...grown[g[i + 1]!]!);
-        this.ic.push(w, w, w);
+        for (const k of [g[0]!, g[i]!, g[i + 1]!]) {
+          this.ip.push(...verts[k]!);
+          this.ic.push(inkWord(unit[k]!, w, this.flag));
+        }
       }
   }
 

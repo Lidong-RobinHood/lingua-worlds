@@ -4,8 +4,10 @@
 import { viewProj, type Cam } from './camera';
 import type { Packed, RGB } from './mesh';
 
-const VS = `attribute vec3 p;attribute vec4 c;uniform mat4 m;uniform vec3 o;uniform float r,rise,g;varying vec3 v;varying float w;
-void main(){float s=sin(r),k=cos(r);vec3 q=vec3(p.x*k+p.z*s,p.y,-p.x*s+p.z*k);if(c.a>.5)q.y=g+(q.y-g)*rise;q+=o;v=c.rgb;gl_Position=m*vec4(q,1.);w=gl_Position.w;}`;
+const VS = `attribute vec3 p;attribute vec4 c;uniform mat4 m;uniform vec3 o;uniform float r,rise,g,px,pass;uniform vec3 ink;varying vec3 v;varying float w;
+void main(){float s=sin(r),k=cos(r);vec3 q=vec3(p.x*k+p.z*s,p.y,-p.x*s+p.z*k);bool up=c.a>.5;if(up)q.y=g+(q.y-g)*rise;q+=o;v=c.rgb;
+if(pass>.5){float a=c.a*255.;if(up)a-=128.;vec3 n=c.rgb*2.-1.;vec3 nr=vec3(n.x*k+n.z*s,n.y,-n.x*s+n.z*k);vec4 t=m*vec4(q,1.);q+=nr*(a/100.)*px*t.w;v=ink;}
+gl_Position=m*vec4(q,1.);w=gl_Position.w;}`;
 const FS = `precision mediump float;varying vec3 v;varying float w;uniform vec3 f;uniform vec2 fog;uniform float gr;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec3 col=v+(h(floor(gl_FragCoord.xy/1.5))-.5)*gr;gl_FragColor=vec4(mix(col,f,clamp((w-fog.x)/fog.y,0.,1.)),1.);}`;
@@ -24,7 +26,12 @@ export interface DrawOpts {
   ground?: number;
   /** false leaves the outline out (a very large town seen from far away) */
   ink?: boolean;
+  /** the outline's colour and thickness in screen pixels */
+  inkColour?: RGB;
+  inkPx?: number;
   grain?: number;
+  /** the window shape the camera frames as is (wider than this, the view stays; narrower, it zooms out to keep the width) */
+  fit?: number;
 }
 
 interface Slot {
@@ -66,7 +73,7 @@ export class StageGL {
     gl.useProgram(prog);
     this.prog = prog;
     this.attr = { p: gl.getAttribLocation(prog, 'p'), c: gl.getAttribLocation(prog, 'c') };
-    for (const k of ['m', 'o', 'r', 'rise', 'g', 'f', 'fog', 'gr']) this.loc[k] = gl.getUniformLocation(prog, k);
+    for (const k of ['m', 'o', 'r', 'rise', 'g', 'f', 'fog', 'gr', 'px', 'pass', 'ink']) this.loc[k] = gl.getUniformLocation(prog, k);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
   }
@@ -112,13 +119,17 @@ export class StageGL {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(sky[0], sky[1], sky[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.matrix = viewProj(cam, this.width / this.height);
+    this.matrix = viewProj(cam, this.width / this.height, o.fit);
     gl.uniformMatrix4fv(this.loc['m']!, false, this.matrix);
     gl.uniform3f(this.loc['f']!, sky[0], sky[1], sky[2]);
     gl.uniform2f(this.loc['fog']!, cam.dist + 14, 26);
     gl.uniform1f(this.loc['rise']!, o.rise ?? 1);
     gl.uniform1f(this.loc['g']!, o.ground ?? 0);
     gl.uniform1f(this.loc['gr']!, o.grain ?? 0.04);
+    const f = Math.min(1, this.width / this.height / (o.fit ?? 1.02)) / Math.tan(cam.fov / 2);
+    gl.uniform1f(this.loc['px']!, ((o.inkPx ?? 1.5) * 2) / (f * this.height));
+    const ic = o.inkColour ?? [0.1, 0.07, 0.14];
+    gl.uniform3f(this.loc['ink']!, ic[0], ic[1], ic[2]);
     this.drawn = 0;
     for (const pass of [0, 1] as const) {
       if (pass === 1 && o.ink === false) break;
@@ -133,6 +144,7 @@ export class StageGL {
         gl.vertexAttribPointer(this.attr.c, 4, gl.UNSIGNED_BYTE, true, 16, 12);
         gl.uniform3f(this.loc['o']!, s.offset[0], s.offset[1], s.offset[2]);
         gl.uniform1f(this.loc['r']!, s.yaw);
+        gl.uniform1f(this.loc['pass']!, pass);
         gl.drawArrays(gl.TRIANGLES, pass === 0 ? 0 : s.fill, n);
         this.drawn += n / 3;
       }
