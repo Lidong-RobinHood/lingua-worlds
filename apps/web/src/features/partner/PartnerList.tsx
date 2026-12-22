@@ -41,8 +41,8 @@ export function PartnerList() {
     <Screen title={tp('partner.open')} back={{ label: tp('partner.title'), onClick: () => nav.go('/talk') }} info={<p>{tp('partner.openSub')}</p>}>
       {persona && (
         <button type="button" className="card stack" data-testid="partner-card-chat" style={{ textAlign: 'left', width: '100%', font: 'inherit', color: 'inherit', cursor: 'pointer', minHeight: 44 }} onClick={() => nav.go(`/partner/chat?lang=${encodeURIComponent(entry!.pack.manifest.lang)}`)}>
-          <strong>{tp('partner.chat.open')}</strong>
-          <span className="small muted">{tp('partner.chat.openSub', { name: persona })}</span>
+          <strong style={{ display: 'block' }}>{tp('partner.chat.open')}</strong>
+          <span className="small muted" style={{ display: 'block' }}>{tp('partner.chat.openSub', { name: persona })}</span>
         </button>
       )}
       {list === undefined && <p role="status">{tp('partner.loading')}</p>}

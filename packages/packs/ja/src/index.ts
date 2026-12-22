@@ -62,7 +62,7 @@ export const pack: LanguagePack = {
   listen: { load: async () => (await import('../content/listen/listen.json')).default as PackListen },
   // ADR-0093 (LANGUAGE_PACK_SPEC §3.18): authored branching dialogues for the built-in partner, on demand with the pack download
   dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
-  // ADR-0098 (LANGUAGE_PACK_SPEC §3.19): built-in free chat data, on demand
+  // ADR-0098 (LANGUAGE_PACK_SPEC §3.20): built-in free chat data, on demand
   chat: { load: async () => (await import('../content/chat/chat.json')).default as unknown as PackChat },
   corner: { sentenceSeparator: '', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
   // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand

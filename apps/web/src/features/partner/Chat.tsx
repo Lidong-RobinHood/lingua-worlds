@@ -243,13 +243,16 @@ function ChatTalk({ entry, data, tp }: { entry: PackEntry; data: PackChat; tp: T
     setDraft('');
     const helped = (help?.step ?? 0) >= 3;
     setLog((l) => [...l, { speaker: 'learner', line: { text: text.trim(), gloss: {} }, helped }, ...turn.lines.map((line) => ({ speaker: 'partner' as const, line, ai: turn.source === 'model' }))]);
-    if (turn.unclear && helpState.current) helpState.current = engine.missHelp(helpState.current, s.clock);
     if (turn.ended) {
       setCurrent(turn);
       setHelp(undefined);
       setReport(c.end());
       void sayAll(turn.lines);
-    } else beginTurn(engine, turn);
+    } else {
+      beginTurn(engine, turn);
+      // a line the partner did not understand counts as a first sign of being stuck: step 1 comes at the next tick (core HelpSteps)
+      if (turn.unclear && helpState.current) helpState.current = engine.missHelp(helpState.current, s.clock);
+    }
   }
 
   async function send() {

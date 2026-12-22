@@ -1,4 +1,4 @@
-// ADR-0098 / LANGUAGE_PACK_SPEC §3.19: the Zod schema of a pack's chat data (content/chat/chat.json). Pack tests and tools only
+// ADR-0098 / LANGUAGE_PACK_SPEC §3.20: the Zod schema of a pack's chat data (content/chat/chat.json). Pack tests and tools only
 // (`@lw/core/tutor-schema`): the app never loads Zod for it.
 import { z } from 'zod';
 

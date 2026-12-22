@@ -1,4 +1,4 @@
-// `node src/chat/build.ts <pack>`: builds packages/packs/<pack>/content/chat/chat.json (LANGUAGE_PACK_SPEC §3.19, ADR-0098)
+// `node src/chat/build.ts <pack>`: builds packages/packs/<pack>/content/chat/chat.json (LANGUAGE_PACK_SPEC §3.20, ADR-0098)
 // from the authored source chat-src/<pack>.chat.txt. One entry per line: `@scope field: target // en // de // zh`.
 //   @persona <guide id> | <name>    @role: en // de // zh            @first <topic id>
 //   @cue <key>: a | b | c           (phrase list)      @cue name: <regex>   @cue place: <regex>   (one pattern per line)

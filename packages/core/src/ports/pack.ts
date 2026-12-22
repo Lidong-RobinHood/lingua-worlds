@@ -407,7 +407,7 @@ export interface LanguagePack {
    *  demand with the pack download. Every line is authored target language with glosses (and a clip); the engine
    *  never invents text. Optional. */
   dialogues?: { load(): Promise<PackDialogues> };
-  /** ADR-0098 (LANGUAGE_PACK_SPEC §3.19): the data of the built-in small talk ("Chat freely"): persona = the pack's story guide, a fact
+  /** ADR-0098 (LANGUAGE_PACK_SPEC §3.20): the data of the built-in small talk ("Chat freely"): persona = the pack's story guide, a fact
    *  sheet, about 15 topics with word forms and prepared lines, general meanings with example lines. Loaded on demand (a hosted
    *  static file, not precached). Optional; a pack without it has no built-in free chat. */
   chat?: { load(): Promise<PackChat> };

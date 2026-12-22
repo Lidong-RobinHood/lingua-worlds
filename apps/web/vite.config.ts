@@ -46,15 +46,15 @@ export default defineConfig({
         // A pack's sentence file is large (es words 1–4,000: 18 MB). It is not precached (every learner would download
         // every pack): it is fetched when its pack installs, stored in the pack DB (works offline from there) and kept
         // in a runtime cache. Pack content is outside the install budget (check:bundle).
-        // ADR-0093: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues stay out of the install precache
+        // ADR-0093/0098: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues and chat data stay out of the install precache
         // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/{Partner,PartnerList,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
+        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [
           { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/dialogues-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:Partner|PartnerList|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+          { urlPattern: /\/assets\/(?:dialogues|chat)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
+          { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
           { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },
         ],
       },

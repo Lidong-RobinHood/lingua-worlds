@@ -1,4 +1,4 @@
-// `pnpm check:packs <id>`: the free chat's data (LANGUAGE_PACK_SPEC §3.19 capability `chat`, ADR-0098). Optional until a pack ships
+// `pnpm check:packs <id>`: the free chat's data (LANGUAGE_PACK_SPEC §3.20 capability `chat`, ADR-0098). Optional until a pack ships
 // content/chat/chat.json; then: the persona is the pack's story guide, ≥ 12 topics each complete (every reaction pool filled, so no
 // line is unreachable), ≥ 150 distinct partner lines, a gloss in each support language, slots only {name} {place} {word}, no
 // duplicate id or text, every question pool ends in a question, review "unreviewed" until a person approves. The reading checks

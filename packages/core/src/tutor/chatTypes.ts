@@ -1,4 +1,4 @@
-// ADR-0098 / LANGUAGE_PACK_SPEC §3.19 `chat`: the data of the built-in small talk. Every partner line is a complete,
+// ADR-0098 / LANGUAGE_PACK_SPEC §3.20 `chat`: the data of the built-in small talk. Every partner line is a complete,
 // prepared sentence with a gloss per support language (and a clip once rendered). Slots exist only where the grammar is safe
 // in every language: `{name}` (a name), `{place}` (a place name) and `{word}` (the learner's own word, quoted). The engine
 // never writes target-language text of its own.
