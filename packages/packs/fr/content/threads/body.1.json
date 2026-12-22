@@ -1,0 +1,898 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "la-sieste",
+   "level": "A1",
+   "title": [
+    "La sieste",
+    "The nap",
+    "Das Nickerchen",
+    "午睡"
+   ],
+   "opener": {
+    "examples": [
+     "je fais la sieste le dimanche",
+     "j'aime la sieste",
+     "je dors un peu l'après-midi",
+     "je fais une petite sieste après le déjeuner",
+     "la sieste est sacrée chez moi",
+     "je fais la sieste dans le canapé",
+     "je fais une sieste quand je peux",
+     "j'adore les siestes"
+    ],
+    "react": [
+     [
+      "Une sieste, quelle bonne idée ! Moi, je m’endors en lisant.",
+      "A nap, what a good idea! I fall asleep while reading.",
+      "Ein Nickerchen, was für eine gute Idee! Ich schlafe beim Lesen ein.",
+      "午睡，好主意！我常常读着读着就睡着了。"
+     ]
+    ],
+    "keys": [
+     [
+      "sieste",
+      "siestes",
+      "dormir",
+      "dors",
+      "somme",
+      "repos"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu dors combien de temps ?",
+       "How long do you sleep?",
+       "Wie lange schläfst du?",
+       "你睡多久？"
+      ]
+     ],
+     "again": [
+      [
+       "Ta sieste dure combien de temps ?",
+       "How long does your nap last?",
+       "Wie lange dauert dein Nickerchen?",
+       "你的午觉睡多长？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "vingt minutes",
+        "dix minutes",
+        "un quart d'heure",
+        "une demi-heure",
+        "pas longtemps",
+        "quinze minutes",
+        "trente minutes",
+        "un petit moment"
+       ],
+       "react": [
+        [
+         "Court et efficace, c’est la bonne recette.",
+         "Short and effective, that is the right recipe.",
+         "Kurz und wirksam, das ist das richtige Rezept.",
+         "短而有效，这才是对的做法。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "une heure",
+        "deux heures",
+        "longtemps",
+        "une heure et demie",
+        "toute l'après-midi",
+        "trois heures",
+        "plus d'une heure",
+        "des heures"
+       ],
+       "react": [
+        [
+         "Deux heures ! Là, tu as dû rêver de belles choses.",
+         "Two hours! You must have dreamed beautiful things.",
+         "Zwei Stunden! Da hast du bestimmt schöne Dinge geträumt.",
+         "两小时！你一定做了好梦。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "variable",
+       "examples": [
+        "ça dépend",
+        "je ne sais pas",
+        "je ne compte pas",
+        "je ne regarde pas l'heure",
+        "un peu",
+        "quand je me réveille",
+        "ça varie",
+        "ça change"
+       ],
+       "react": [
+        [
+         "Sans réveil, c’est le vrai luxe.",
+         "Without an alarm, that is the real luxury.",
+         "Ohne Wecker ist das der wahre Luxus.",
+         "没有闹钟，才叫真正的奢侈。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, vingt minutes, pas plus, sinon je suis perdue pour la soirée.",
+       "Twenty minutes, no more, otherwise I am lost for the evening.",
+       "Zwanzig Minuten, nicht mehr, sonst bin ich für den Abend verloren.",
+       "我最多二十分钟，不然整个晚上就废了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Mon fauteuil vert serait idéal, mais il est pour les livres.",
+       "My green armchair would be ideal, but it is for books.",
+       "Mein grüner Sessel wäre ideal, aber er ist für Bücher.",
+       "我的绿扶手椅本来最合适，但它留给书。"
+      ],
+      [
+       "Hugo ne dort jamais l’après-midi, puis s’endort en trois minutes.",
+       "Hugo never naps, then falls asleep in three minutes.",
+       "Hugo schläft nachmittags nie, dann schläft er in drei Minuten ein.",
+       "雨果从不午睡，然后三分钟就睡着了。"
+      ],
+      [
+       "Après la sieste, j’ai la marque du coussin sur la joue.",
+       "After a nap I have the cushion mark on my cheek.",
+       "Nach dem Nickerchen habe ich den Kissenabdruck auf der Wange.",
+       "午睡醒来，我脸上有枕头印。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu dors où, pour ta sieste ?",
+       "And where do you sleep for your nap?",
+       "Und wo schläfst du bei deinem Nickerchen?",
+       "你在哪儿午睡？"
+      ]
+     ],
+     "again": [
+      [
+       "Où est-ce que tu fais ta sieste ?",
+       "Where do you take your nap?",
+       "Wo machst du dein Nickerchen?",
+       "你在哪里午睡？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bed",
+       "examples": [
+        "dans mon lit",
+        "sur mon lit",
+        "au lit",
+        "dans ma chambre",
+        "dans la chambre",
+        "sous la couverture",
+        "dans mon lit, avec les rideaux fermés",
+        "sur le lit"
+       ],
+       "react": [
+        [
+         "Dans son lit, c’est du sérieux, pas une petite sieste !",
+         "In your own bed, that is serious, not a little nap!",
+         "Im eigenen Bett, das ist ernsthaft, kein kleines Nickerchen!",
+         "躺在自己床上，这可是认真的，不是小打盹！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sofa",
+       "examples": [
+        "sur le canapé",
+        "sur le sofa",
+        "dans le salon",
+        "dans un fauteuil",
+        "sur le divan",
+        "dans mon fauteuil",
+        "devant la télé",
+        "sur mon canapé"
+       ],
+       "react": [
+        [
+         "Le canapé, c’est le grand classique, et c’est confortable.",
+         "The sofa is the great classic, and comfortable.",
+         "Das Sofa ist der große Klassiker, und bequem.",
+         "沙发是经典选择，而且很舒服。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "elsewhere",
+       "examples": [
+        "au bureau",
+        "dans le train",
+        "dans le bus",
+        "dehors",
+        "au parc",
+        "sur l'herbe",
+        "dans la voiture",
+        "n'importe où"
+       ],
+       "react": [
+        [
+         "N’importe où ! Quel talent, moi, j’ai besoin de mon plaid.",
+         "Anywhere! What a talent, I need my blanket.",
+         "Überall! Was für ein Talent, ich brauche meine Decke.",
+         "哪儿都行！真有本事，我可离不开我的毯子。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "Sur le canapé du salon, avec un plaid et la fenêtre entrouverte.",
+       "On the living-room sofa, with a blanket and the window ajar.",
+       "Auf dem Wohnzimmersofa, mit Decke und angelehntem Fenster.",
+       "在客厅沙发上，盖毯子，窗开着一条缝。"
+      ]
+     ],
+     "taken": [
+      [
+       "Odette dit que la sieste est un art, et elle est douée.",
+       "Odette says napping is an art, and she is gifted.",
+       "Odette sagt, ein Nickerchen sei eine Kunst, und sie ist begabt.",
+       "奥黛特说午睡是门艺术，她很有天赋。"
+      ],
+      [
+       "Moi, le dimanche, je dors un peu entre deux chapitres.",
+       "On Sundays I doze a little between two chapters.",
+       "Sonntags döse ich ein bisschen zwischen zwei Kapiteln.",
+       "周日我会在两章书之间睡一小会儿。"
+      ],
+      [
+       "Dans ma famille, après le déjeuner du dimanche, plus personne ne parle.",
+       "In my family, after Sunday lunch, nobody talks any more.",
+       "In meiner Familie spricht nach dem Sonntagsessen niemand mehr.",
+       "在我家，周日午饭后就没人说话了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matin-lent",
+   "level": "A1",
+   "title": [
+    "Un réveil lent",
+    "A slow wake-up",
+    "Ein langsames Aufwachen",
+    "慢慢醒来"
+   ],
+   "opener": {
+    "examples": [
+     "je me réveille lentement",
+     "j'ai besoin de temps le matin",
+     "je suis lent le matin",
+     "je ne parle pas le matin",
+     "j'ai sommeil quand je me lève",
+     "le matin, j'ai du mal à me réveiller",
+     "je suis endormi jusqu'à dix heures",
+     "j'ai besoin de café pour me réveiller"
+    ],
+    "react": [
+     [
+      "Alors, on a le même programme du matin !",
+      "So we have the same morning programme!",
+      "Dann haben wir dasselbe Morgenprogramm!",
+      "那我们的早晨节目是一样的！"
+     ]
+    ],
+    "keys": [
+     [
+      "réveille",
+      "réveiller",
+      "réveil",
+      "sommeil",
+      "endormi",
+      "matin",
+      "lent",
+      "lentement"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qui te sort du lit ?",
+       "What gets you out of bed?",
+       "Was holt dich aus dem Bett?",
+       "什么让你起得了床？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as quelque chose qui t’aide à émerger ?",
+       "Do you have something that helps you wake up?",
+       "Hast du etwas, das dir beim Wachwerden hilft?",
+       "你有什么东西能帮你清醒？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "drink",
+       "examples": [
+        "un café",
+        "du café",
+        "un thé",
+        "mon café",
+        "du café fort",
+        "un jus",
+        "le thé",
+        "le petit déjeuner"
+       ],
+       "react": [
+        [
+         "Le café du matin fait des miracles, ou il essaie !",
+         "Morning coffee works miracles, or tries to!",
+         "Der Morgenkaffee wirkt Wunder, oder versucht es!",
+         "早晨的咖啡创造奇迹，至少在努力！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wash",
+       "examples": [
+        "une douche",
+        "une douche froide",
+        "la douche",
+        "l'eau froide",
+        "me laver le visage",
+        "l'eau",
+        "me laver",
+        "un bain"
+       ],
+       "react": [
+        [
+         "Une douche, c’est le bouton « marche » !",
+         "A shower is the “on” button!",
+         "Eine Dusche ist der „Ein“-Knopf!",
+         "冲个澡，就是“开机键”！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "la musique",
+        "le soleil",
+        "la lumière",
+        "mon réveil",
+        "le bruit",
+        "mon chat",
+        "mon chien",
+        "mes enfants"
+       ],
+       "react": [
+        [
+         "Le soleil dans la chambre, c’est une belle façon de se lever.",
+         "Sun in the bedroom is a lovely way to get up.",
+         "Sonne im Schlafzimmer ist eine schöne Art aufzustehen.",
+         "阳光洒进卧室，这是个很好的起床方式。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, mon thé très chaud et la fenêtre grande ouverte.",
+       "Me, my very hot tea and the window wide open.",
+       "Bei mir ein sehr heißer Tee und das weit geöffnete Fenster.",
+       "我靠很烫的茶，还有大开的窗户。"
+      ]
+     ],
+     "taken": [
+      [
+       "On ne me parle pas avant mon thé, c’est une règle.",
+       "Nobody talks to me before my tea, that is a rule.",
+       "Vor meinem Tee spricht mich niemand an, das ist eine Regel.",
+       "喝茶前不许跟我说话，这是规矩。"
+      ],
+      [
+       "Inès est réveillée dès le premier mot, ça me surprend.",
+       "Inès is awake from the first word, it surprises me.",
+       "Inès ist ab dem ersten Wort wach, das überrascht mich.",
+       "伊内丝从第一句话起就精神饱满，我很佩服。"
+      ],
+      [
+       "Mon téléphone est dans la cuisine, alors je dois me lever.",
+       "My phone is in the kitchen, so I have to get up.",
+       "Mein Handy liegt in der Küche, also muss ich aufstehen.",
+       "我的手机在厨房，所以我得起床。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu parles, le matin ?",
+       "Do you talk in the morning?",
+       "Sprichst du morgens?",
+       "你早上说话吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu aimes parler, le matin ?",
+       "Do you like talking in the morning?",
+       "Redest du gern morgens?",
+       "你喜欢早上说话吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, j'aime parler",
+        "je parle tout de suite",
+        "oui, dès le matin",
+        "oui, je suis bavard",
+        "oui, avec ma famille",
+        "oui, je parle beaucoup"
+       ],
+       "react": [
+        [
+         "Ça, c’est un vrai talent, parler dès le matin !",
+         "That is a real talent, talking from the morning!",
+         "Das ist ein echtes Talent, schon morgens zu reden!",
+         "一大早就能说话，这可是真本事！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas du tout",
+        "non, je ne parle pas",
+        "je préfère le silence",
+        "non, je suis silencieux",
+        "non, pas avant le café",
+        "pas vraiment",
+        "je ne dis rien"
+       ],
+       "react": [
+        [
+         "Alors, toi et moi, on se comprend à demi-mot.",
+         "Then you and I understand each other without words.",
+         "Dann verstehen wir beide uns ohne viele Worte.",
+         "那我们俩不用多说就懂彼此。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "un peu",
+        "parfois",
+        "pas trop",
+        "si je dois",
+        "à midi",
+        "après le café",
+        "un petit peu"
+       ],
+       "react": [
+        [
+         "Un peu, c’est la bonne dose, le matin.",
+         "A little is the right dose in the morning.",
+         "Ein bisschen ist morgens die richtige Dosis.",
+         "早上说一点点，剂量刚好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, non : les mots arrivent après mon deuxième thé.",
+       "Not me: words arrive after my second tea.",
+       "Ich nicht: Die Worte kommen nach meinem zweiten Tee.",
+       "我不：话要等第二杯茶之后才来。"
+      ]
+     ],
+     "taken": [
+      [
+       "Au travail, Nadine comprend, elle me laisse le temps du thé.",
+       "At work Nadine understands, she gives me time for my tea.",
+       "Bei der Arbeit versteht Nadine das, sie lässt mir Zeit für meinen Tee.",
+       "工作时娜丁很理解，让我喝完茶再说话。"
+      ],
+      [
+       "Le matin, je pense beaucoup, mais à voix basse.",
+       "In the morning I think a lot, but quietly.",
+       "Morgens denke ich viel, aber leise.",
+       "我早上想很多，但是悄悄的。"
+      ],
+      [
+       "Le matin, chez moi, on entend surtout la bouilloire.",
+       "In the morning at mine you mostly hear the kettle.",
+       "Morgens hört man bei mir vor allem den Wasserkocher.",
+       "我家早上主要听见水壶的声音。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boire-de-l-eau",
+   "level": "A1",
+   "title": [
+    "Boire de l’eau",
+    "Drinking water",
+    "Wasser trinken",
+    "喝水"
+   ],
+   "opener": {
+    "examples": [
+     "je bois de l'eau chaque matin",
+     "je ne bois pas assez d'eau",
+     "j'oublie de boire",
+     "je bois de l'eau toute la journée",
+     "je bois deux litres d'eau par jour",
+     "je bois de l'eau le matin",
+     "j'ai toujours une bouteille avec moi",
+     "je préfère l'eau gazeuse"
+    ],
+    "react": [
+     [
+      "Boire de l’eau, c’est simple et personne n’y pense !",
+      "Drinking water is simple and nobody thinks of it!",
+      "Wasser trinken ist einfach, und niemand denkt daran!",
+      "喝水很简单，却没人记得！"
+     ]
+    ],
+    "keys": [
+     [
+      "eau",
+      "boire",
+      "bois",
+      "bouteille",
+      "litres",
+      "gazeuse",
+      "verre"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu la bois comment ?",
+       "How do you drink it?",
+       "Wie trinkst du es?",
+       "你怎么喝？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu bois l’eau toute seule, ou avec quelque chose ?",
+       "Do you drink the water on its own, or with something?",
+       "Trinkst du das Wasser pur oder mit etwas?",
+       "你直接喝水，还是加点什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "plain",
+       "examples": [
+        "de l'eau",
+        "seulement de l'eau",
+        "nature",
+        "de l'eau du robinet",
+        "de l'eau fraîche",
+        "juste de l'eau",
+        "froide",
+        "de l'eau pure"
+       ],
+       "react": [
+        [
+         "De l’eau toute simple, c’est la meilleure, au fond.",
+         "Plain water is the best, in the end.",
+         "Ganz einfaches Wasser ist im Grunde das Beste.",
+         "白水其实最好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "flavour",
+       "examples": [
+        "avec du citron",
+        "avec de la menthe",
+        "avec du sirop",
+        "de l'eau gazeuse",
+        "gazeuse",
+        "avec des fruits",
+        "avec du jus",
+        "avec une tranche de citron"
+       ],
+       "react": [
+        [
+         "Un peu de goût, ça rend la carafe plus tentante.",
+         "A little flavour makes the carafe more tempting.",
+         "Ein bisschen Geschmack macht die Karaffe verlockender.",
+         "加点味道，水瓶就更诱人了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "du thé",
+        "de la tisane",
+        "du thé froid",
+        "plutôt du thé",
+        "du café",
+        "des jus",
+        "des boissons",
+        "un peu de tout"
+       ],
+       "react": [
+        [
+         "Le thé, c’est de l’eau avec une histoire !",
+         "Tea is water with a story!",
+         "Tee ist Wasser mit einer Geschichte!",
+         "茶，是带着故事的水！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, avec des feuilles de menthe de mon balcon, ça change tout.",
+       "With mint leaves from my balcony, it changes everything.",
+       "Ich mit Minzblättern von meinem Balkon, das ändert alles.",
+       "我加阳台上的薄荷叶，味道完全不一样。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, une carafe attend sur la table en bois.",
+       "At mine a carafe waits on the wooden table.",
+       "Bei mir wartet eine Karaffe auf dem Holztisch.",
+       "我家木桌上总有一壶水。"
+      ],
+      [
+       "À la boutique, je bois quand je vois boire Inès.",
+       "At the shop I drink when I see Inès drinking.",
+       "Im Laden trinke ich, wenn ich Inès trinken sehe.",
+       "在店里，看见伊内丝喝水我才想起喝。"
+      ],
+      [
+       "Mon défi : ne pas oublier ma bouteille sur un banc.",
+       "My challenge: not to forget my bottle on a bench.",
+       "Meine Herausforderung: die Flasche nicht auf einer Bank vergessen.",
+       "我的挑战：别把水瓶落在长椅上。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as toujours une bouteille avec toi ?",
+       "Do you always have a bottle with you?",
+       "Hast du immer eine Flasche dabei?",
+       "你总是带着水瓶吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu sors avec une bouteille d’eau ?",
+       "Do you go out with a bottle of water?",
+       "Gehst du mit einer Wasserflasche aus dem Haus?",
+       "你出门带水瓶吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, dans mon sac",
+        "bien sûr",
+        "oui, une grande",
+        "oui, j'en ai une",
+        "toujours une petite",
+        "oui, partout"
+       ],
+       "react": [
+        [
+         "Bien équipé, voilà une habitude que j’envie.",
+         "Well equipped, a habit I envy.",
+         "Gut ausgerüstet, eine Gewohnheit, um die ich dich beneide.",
+         "准备周全，这习惯真让人羡慕。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "pas toujours",
+        "j'oublie",
+        "non, j'oublie",
+        "non, c'est lourd",
+        "je préfère acheter",
+        "non, pas d'habitude"
+       ],
+       "react": [
+        [
+         "Haha, on trouve toujours une fontaine, c’est vrai.",
+         "Haha, you always find a fountain, true.",
+         "Haha, man findet immer einen Brunnen, stimmt.",
+         "哈哈，总能找到饮水处，没错。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, dans mon sac, et je la perds une fois par mois.",
+       "Yes, in my bag, and I lose it once a month.",
+       "Ja, in meiner Tasche, und ich verliere sie einmal im Monat.",
+       "带，在包里，我每个月丢一次。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, ma bouteille a un autocollant, pour la retrouver.",
+       "My bottle has a sticker so I can find it again.",
+       "Meine Flasche hat einen Aufkleber, damit ich sie wiederfinde.",
+       "我的水瓶上贴了张贴纸，方便找回来。"
+      ],
+      [
+       "À Lyon, on a des fontaines partout, et personne ne les regarde.",
+       "In Lyon there are fountains everywhere and nobody looks at them.",
+       "In Lyon gibt es überall Brunnen, und niemand sieht sie an.",
+       "里昂到处是喷泉，却没人多看一眼。"
+      ],
+      [
+       "Mon papa dit qu’un verre d’eau avant le café, c’est la politesse.",
+       "My dad says a glass of water before coffee is politeness.",
+       "Mein Papa sagt, ein Glas Wasser vor dem Kaffee sei höflich.",
+       "我爸说，喝咖啡前先喝杯水才礼貌。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,622 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "sport-essaye",
+   "level": "B1",
+   "title": [
+    "Un sport que j’ai essayé",
+    "A sport I tried",
+    "Eine Sportart, die ich ausprobiert habe",
+    "我试过的一项运动"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai fait un cours de yoga",
+     "l'année dernière, j'ai essayé l'escalade",
+     "hier, j'ai fait un cours de danse",
+     "j'ai fait de la boxe une fois",
+     "c'était mon premier cours de natation",
+     "hier, j'ai essayé le judo avec des amis",
+     "l'année dernière, j'ai fait du tennis",
+     "j'ai fait du tir à l'arc, c'était nouveau"
+    ],
+    "react": [
+     [
+      "Oh, il faut du courage pour essayer ! Moi, je me contente de regarder.",
+      "Oh, it takes courage to try! I am content to watch.",
+      "Oh, man braucht Mut, es auszuprobieren! Ich schaue lieber zu.",
+      "哦，试一试需要勇气！我就只会看看。"
+     ]
+    ],
+    "keys": [
+     [
+      "essayé",
+      "testé",
+      "cours",
+      "premier",
+      "yoga",
+      "escalade",
+      "danse",
+      "boxe",
+      "judo",
+      "tennis"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Alors, ça t’a plu ?",
+       "So, did you like it?",
+       "Und, hat es dir gefallen?",
+       "那么，你喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as aimé ça ?",
+       "Did you like it?",
+       "Hat es dir gefallen?",
+       "你喜欢吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, j'ai adoré",
+        "c'était génial",
+        "oui, c'était super",
+        "oui, j'ai bien aimé",
+        "oui, c'était amusant",
+        "oui, je me suis bien amusé"
+       ],
+       "react": [
+        [
+         "Tant mieux, ça donne envie de t’imiter !",
+         "Good, it makes me want to copy you!",
+         "Prima, da bekommt man Lust, dich nachzumachen!",
+         "太好了，让我也想学你了！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, c'était dur",
+        "non, c'était trop difficile",
+        "non, j'ai pas aimé",
+        "non, c'était ennuyeux",
+        "pas du tout",
+        "non, trop fatigant"
+       ],
+       "react": [
+        [
+         "Une fois, ça suffit parfois, on sait au moins que ce n’est pas pour soi.",
+         "Once is sometimes enough, at least you know it is not for you.",
+         "Einmal reicht manchmal, dann weiß man wenigstens, dass es nichts für einen ist.",
+         "有时一次就够了，至少知道它不适合自己。"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "bof",
+        "ça dépend",
+        "un peu",
+        "c'était pas mal",
+        "c'était bien, mais difficile",
+        "j'ai aimé et pas aimé",
+        "c'était étrange",
+        "c'était intéressant"
+       ],
+       "react": [
+        [
+         "Entre les deux, c’est souvent une bonne raison de réessayer.",
+         "Somewhere in between is often a good reason to try again.",
+         "Dazwischen ist oft ein guter Grund, es nochmal zu probieren.",
+         "不上不下，往往是再试一次的好理由。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, j’ai essayé le yoga, et je me suis endormie sur le tapis !",
+       "I tried yoga and fell asleep on the mat!",
+       "Ich habe Yoga probiert und bin auf der Matte eingeschlafen!",
+       "我试过瑜伽，结果在垫子上睡着了！"
+      ]
+     ],
+     "taken": [
+      [
+       "La première fois, on se sent toujours un peu ridicule, et ça va.",
+       "The first time you always feel a bit ridiculous, and that is fine.",
+       "Beim ersten Mal fühlt man sich immer etwas lächerlich, und das ist okay.",
+       "第一次总会觉得有点可笑，这没关系。"
+      ],
+      [
+       "Léa m’avait dit : « Essaie, tu verras », et depuis, je me méfie de ses conseils.",
+       "Léa had told me: “Try it, you will see”, and since then I distrust her advice.",
+       "Léa hatte gesagt: „Probier es, du wirst sehen“, und seitdem misstraue ich ihren Tipps.",
+       "蕾雅说过：“试试看吧”，从那以后我就不太信她的建议了。"
+      ],
+      [
+       "J’aime bien raconter mes essais ratés, ça fait rire Inès.",
+       "I like telling about my failed attempts, it makes Inès laugh.",
+       "Ich erzähle gern von meinen missglückten Versuchen, das bringt Inès zum Lachen.",
+       "我爱讲自己失败的尝试，能逗笑伊内丝。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu vas continuer, ou c’était juste une fois ?",
+       "And will you continue, or was it just once?",
+       "Und machst du weiter, oder war es nur einmal?",
+       "你会继续，还是只试那一次？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu penses y retourner un jour ?",
+       "Do you think you will go back one day?",
+       "Denkst du, du gehst irgendwann wieder hin?",
+       "你觉得以后会再去吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "continue",
+       "examples": [
+        "oui",
+        "je vais continuer",
+        "je continue",
+        "je recommence",
+        "j'y retourne",
+        "bientôt",
+        "oui, une fois par semaine",
+        "je veux en faire plus"
+       ],
+       "react": [
+        [
+         "Alors, bravo, ça devient une habitude !",
+         "Then bravo, it is becoming a habit!",
+         "Dann bravo, das wird zur Gewohnheit!",
+         "那太好了，这就养成习惯了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "stop",
+       "examples": [
+        "non",
+        "c'était la dernière fois",
+        "je ne pense pas",
+        "une fois, ça suffit",
+        "j'arrête",
+        "non, c'est fini",
+        "je ne crois pas",
+        "je ne retourne pas"
+       ],
+       "react": [
+        [
+         "Au moins, tu as essayé, et ça compte.",
+         "At least you tried, and that counts.",
+         "Wenigstens hast du es versucht, und das zählt.",
+         "至少你试过了，这也算数。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "maybe",
+       "examples": [
+        "peut-être",
+        "je ne sais pas",
+        "je verrai",
+        "on verra",
+        "ça dépend",
+        "pourquoi pas",
+        "je réfléchis",
+        "plus tard"
+       ],
+       "react": [
+        [
+         "On verra, c’est une jolie réponse !",
+         "We will see is a lovely answer!",
+         "Mal sehen, das ist eine schöne Antwort!",
+         "“走着瞧”是个不错的回答！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je veux retenter, mais sans m’endormir cette fois !",
+       "I want to try again, but without falling asleep this time!",
+       "Ich will es nochmal versuchen, aber diesmal ohne einzuschlafen!",
+       "我想再试，不过这次不要睡着！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je reviens vite sur ce que j’aime, et je laisse tomber le reste.",
+       "I quickly return to what I like and drop the rest.",
+       "Ich kehre schnell zu dem zurück, was ich mag, und lasse den Rest.",
+       "我很快就回到自己喜欢的事上，其他的就放下。"
+      ],
+      [
+       "Certaines choses, on ne les aime qu’à la troisième fois, comme le café.",
+       "Some things you only like on the third time, like coffee.",
+       "Manche Dinge mag man erst beim dritten Mal, wie Kaffee.",
+       "有些东西要试第三次才会喜欢，比如咖啡。"
+      ],
+      [
+       "Après chaque essai, je note une phrase dans mon carnet, juste pour m’en souvenir.",
+       "After each try I write a line in my notebook just to remember.",
+       "Nach jedem Versuch schreibe ich einen Satz in mein Heft, nur um mich zu erinnern.",
+       "每次尝试后，我都在本子上记一句，免得忘了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garder-le-rythme",
+   "level": "B1",
+   "title": [
+    "Garder le rythme",
+    "Keeping it up",
+    "Dranbleiben",
+    "坚持下去"
+   ],
+   "opener": {
+    "examples": [
+     "j'essaie de bouger régulièrement",
+     "je voudrais faire plus de sport",
+     "j'ai du mal à faire du sport régulièrement",
+     "je cherche une motivation pour faire du sport",
+     "je veux me remettre au sport",
+     "je me motive avec des amis",
+     "je veux marcher tous les jours",
+     "j'aimerais bouger davantage"
+    ],
+    "react": [
+     [
+      "Les bonnes résolutions, tout le monde en fait, la suite est plus difficile !",
+      "Good resolutions, everybody makes them, the rest is harder!",
+      "Gute Vorsätze machen alle, das Dranbleiben ist schwerer!",
+      "好决心人人都有，后面才是难的！"
+     ]
+    ],
+    "keys": [
+     [
+      "régulièrement",
+      "motivation",
+      "habitude",
+      "remettre",
+      "davantage",
+      "plus de sport",
+      "bouger"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qui te fait tenir ?",
+       "What keeps you going?",
+       "Was hilft dir durchzuhalten?",
+       "是什么让你坚持下去？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te donne envie de continuer ?",
+       "What makes you want to keep going?",
+       "Was macht dir Lust weiterzumachen?",
+       "什么让你想继续？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "examples": [
+        "mes amis",
+        "ma famille",
+        "mon frère",
+        "un partenaire",
+        "un groupe",
+        "les autres",
+        "un ami qui m'attend",
+        "l'équipe"
+       ],
+       "react": [
+        [
+         "Quelqu’un qui nous attend, c’est la meilleure des alarmes.",
+         "Somebody waiting for us is the best alarm.",
+         "Jemand, der auf einen wartet, ist der beste Wecker.",
+         "有人在等你，就是最好的闹钟。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "plan",
+       "examples": [
+        "un programme",
+        "un horaire fixe",
+        "le calendrier",
+        "une habitude",
+        "je note tout",
+        "une application",
+        "mon agenda",
+        "la routine"
+       ],
+       "react": [
+        [
+         "Un petit programme, et on n’a plus à décider chaque jour.",
+         "A little plan and you no longer decide every day.",
+         "Ein kleiner Plan, und man muss nicht jeden Tag neu entscheiden.",
+         "有个小计划，就不用天天重新决定了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "feeling",
+       "examples": [
+        "la motivation",
+        "l'envie",
+        "le plaisir",
+        "le bien-être",
+        "me sentir bien",
+        "l'énergie",
+        "ça me fait du bien",
+        "le résultat"
+       ],
+       "react": [
+        [
+         "Si ça fait plaisir, c’est déjà gagné.",
+         "If it feels good, it is already won.",
+         "Wenn es Freude macht, ist schon alles gewonnen.",
+         "只要觉得开心，就已经赢了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, un jour fixe avec Inès, sinon je reste dans mon fauteuil vert.",
+       "A fixed day with Inès, otherwise I stay in my green armchair.",
+       "Ein fester Tag mit Inès, sonst bleibe ich in meinem grünen Sessel.",
+       "我跟伊内丝定个固定的日子，不然就窝在绿扶手椅里。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je me promets toujours de me lever tôt pour marcher, et mon réveil rit de moi.",
+       "I always promise myself to get up early to walk, and my alarm laughs at me.",
+       "Ich verspreche mir immer, früh aufzustehen, um zu gehen, und mein Wecker lacht mich aus.",
+       "我总答应自己早起去走路，我的闹钟都在笑我。"
+      ],
+      [
+       "Camille, elle, a une règle : jamais plus de deux jours sans bouger.",
+       "Camille has a rule: never more than two days without moving.",
+       "Camille hat eine Regel: nie mehr als zwei Tage ohne Bewegung.",
+       "卡米耶有条规矩：绝不超过两天不动。"
+      ],
+      [
+       "Une petite marche, même courte, vaut mieux qu’un grand projet oublié.",
+       "A short walk is better than a big forgotten project.",
+       "Ein kurzer Spaziergang ist besser als ein großes, vergessenes Vorhaben.",
+       "哪怕走一小段，也比一个被遗忘的大计划强。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et quand tu n’as pas envie, tu fais quoi ?",
+       "And when you do not feel like it, what do you do?",
+       "Und was machst du, wenn du keine Lust hast?",
+       "不想动的时候，你怎么办？"
+      ]
+     ],
+     "again": [
+      [
+       "Les jours sans envie, tu fais comment ?",
+       "On days without motivation, what do you do?",
+       "An Tagen ohne Lust, wie machst du es dann?",
+       "没劲头的日子，你怎么办？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "go",
+       "examples": [
+        "j'y vais quand même",
+        "je me force",
+        "je pars",
+        "je mets mes baskets",
+        "je commence petit",
+        "je fais dix minutes",
+        "je ne réfléchis pas",
+        "je sors quand même"
+       ],
+       "react": [
+        [
+         "On commence, et le reste suit, voilà le secret.",
+         "You start, and the rest follows, that is the secret.",
+         "Man fängt an, und der Rest folgt, das ist das Geheimnis.",
+         "先开始，剩下的自然跟上，这就是秘诀。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "skip",
+       "examples": [
+        "je reste chez moi",
+        "je ne fais rien",
+        "je me repose",
+        "je saute la séance",
+        "je remets à demain",
+        "je regarde la télé",
+        "j'attends le lendemain",
+        "je dors"
+       ],
+       "react": [
+        [
+         "Un jour de repos de temps en temps, ça ne fait de mal à personne.",
+         "A rest day now and then does nobody any harm.",
+         "Ein Ruhetag ab und zu schadet niemandem.",
+         "偶尔歇一天，对谁都没坏处。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "je change d'activité",
+        "je fais autre chose",
+        "je marche",
+        "je demande à un ami",
+        "ça dépend",
+        "je choisis plus doux",
+        "je m'étire",
+        "je vais à un cours"
+       ],
+       "react": [
+        [
+         "Changer de programme, c’est une bonne astuce, je la retiens.",
+         "Changing the programme is a good trick, I will remember it.",
+         "Das Programm wechseln ist ein guter Trick, den merke ich mir.",
+         "换个活动，这招不错，我记住了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, je me dis juste dix minutes, et souvent, je continue.",
+       "I just tell myself ten minutes, and often I carry on.",
+       "Ich sage mir nur zehn Minuten, und oft mache ich weiter.",
+       "我就对自己说只做十分钟，往往就继续下去了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je mets mes chaussures près de la porte, comme ça, elles me regardent.",
+       "I put my shoes by the door so they look at me.",
+       "Ich stelle meine Schuhe an die Tür, damit sie mich anschauen.",
+       "我把鞋放在门边，让它们盯着我。"
+      ],
+      [
+       "Il y a des jours où le meilleur sport, c’est un thé et un livre.",
+       "There are days when the best sport is a tea and a book.",
+       "Es gibt Tage, an denen der beste Sport ein Tee und ein Buch ist.",
+       "有些日子，最好的运动就是一杯茶加一本书。"
+      ],
+      [
+       "Avec le temps, bouger devient comme se brosser les dents : on n’y pense plus.",
+       "With time moving becomes like brushing your teeth: you stop thinking about it.",
+       "Mit der Zeit wird Bewegung wie Zähneputzen: Man denkt nicht mehr darüber nach.",
+       "时间久了，运动就像刷牙一样，不用再想。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "se-reposer",
+   "level": "B1",
+   "title": [
+    "Savoir se reposer",
+    "Knowing how to rest",
+    "Sich ausruhen können",
+    "学会休息"
+   ],
+   "opener": {
+    "examples": [
+     "je sais me reposer",
+     "je ne sais pas me reposer",
+     "j'ai du mal à ne rien faire",
+     "je veux apprendre à me reposer",
+     "je m'arrête rarement",
+     "je prends du temps pour moi",
+     "je fais des pauses dans la journée",
+     "j'ai besoin de pauses"
+    ],
+    "react": [
+     [
+      "Se reposer, c’est un vrai talent, et je m’y exerce encore.",
+      "Resting is a real talent, and I am still practising.",
+      "Sich auszuruhen ist ein echtes Talent, und ich übe noch.",
+      "休息是一种真本事，我还在练习。"
+     ]
+    ],
+    "keys": [
+     [
+      "repos",
+      "reposer",
+      "pause",
+      "pauses",
+      "temps pour moi",
+      "ne rien faire",
+      "souffler"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu fais, pour vraiment te reposer ?",
+       "What do you do to really rest?",
+       "Was machst du, um dich wirklich auszuruhen?",
+       "你怎么才算真正休息？"
+      ]
+     ],
+     "again": [
+      [
+       "Pour toi, c’est quoi, un vrai moment de repos ?",
+       "For you, what is a real moment of rest?",
+       "Was ist für dich ein echter Moment der Ruhe?",
+       "对你来说，什么是真正的休息时刻？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "je lis",
+        "je lis un livre",
+        "j'écoute de la musique",
+        "je me couche",
+        "je dors",
+        "je ne fais rien",
+        "je m'assois et je respire",
+        "je reste au calme"
+       ],
+       "react": [
+        [
+         "Un livre, le calme, c’est un grand classique, et il marche toujours.",
+         "A book and calm is a great classic, and it always works.",
+         "Ein Buch und Ruhe, das ist ein großer Klassiker, und es funktioniert immer.",
+         "一本书、一份安静，是经典配方，永远管用。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "outside",
+       "examples": [
+        "je me promène",
+        "je marche dans la nature",
+        "je vais au parc",
+        "je sors dans la nature",
+        "je vais à la campagne",
+        "je prends l'air",
+        "je vais voir l'eau",
+        "je fais une balade"
+       ],
+       "react": [
+        [
+         "Aller dehors pour souffler, je suis d’accord, l’air fait du bien.",
+         "Going out to breathe, I agree, the air does good.",
+         "Zum Durchatmen nach draußen zu gehen, da stimme ich zu, die Luft tut gut.",
+         "出去透透气，我同意，空气让人舒服。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "je vois des amis",
+        "je parle avec ma famille",
+        "je sors avec des amis",
+        "je passe du temps avec mes enfants",
+        "je téléphone à un ami",
+        "un repas entre amis",
+        "je vois ma famille",
+        "je discute avec quelqu'un"
+       ],
+       "react": [
+        [
+         "Les amis, c’est une autre façon de se reposer, plus bruyante, mais efficace !",
+         "Friends are another way of resting, louder but effective!",
+         "Freunde sind eine andere Art, sich auszuruhen, lauter, aber wirksam!",
+         "朋友也是休息的一种方式，吵一点，但有效！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, je m’installe dans mon fauteuil vert avec un livre, et je laisse le téléphone dans la cuisine.",
+       "I settle in my green armchair with a book and leave the phone in the kitchen.",
+       "Ich setze mich mit einem Buch in meinen grünen Sessel und lasse das Handy in der Küche.",
+       "我窝进绿扶手椅看书，手机留在厨房。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je me repose mieux quand je ne le dis à personne, sinon on m’invite.",
+       "I rest better when I tell nobody, otherwise I get invited.",
+       "Ich ruhe mich besser aus, wenn ich es niemandem sage, sonst werde ich eingeladen.",
+       "我不告诉任何人才休息得好，不然就会被邀请出去。"
+      ],
+      [
+       "Mon dimanche après-midi est plutôt calme, avec un plaid et des chaussettes épaisses.",
+       "My Sunday afternoon is rather calm, with a blanket and thick socks.",
+       "Mein Sonntagnachmittag ist eher ruhig, mit Decke und dicken Socken.",
+       "我的周日下午很平静，盖着毯子，穿着厚袜子。"
+      ],
+      [
+       "Les pauses de Nadine au thé du matin, c’est ma plus belle découverte au travail.",
+       "Nadine’s morning tea breaks are my best discovery at work.",
+       "Nadines Pausen beim Morgentee sind meine schönste Entdeckung bei der Arbeit.",
+       "娜丁早上喝茶的小憩，是我在工作中最棒的发现。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu y arrives, à ne rien faire ?",
+       "And do you manage to do nothing?",
+       "Und gelingt es dir, nichts zu tun?",
+       "你能做到什么都不做吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ne rien faire, c’est facile pour toi ?",
+       "Is doing nothing easy for you?",
+       "Ist es für dich leicht, nichts zu tun?",
+       "什么都不做，对你来说容易吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, facilement",
+        "oui, c'est facile",
+        "oui, sans problème",
+        "oui, j'y arrive bien",
+        "oui, je sais le faire",
+        "oui, très bien",
+        "oui, depuis toujours"
+       ],
+       "react": [
+        [
+         "Quel talent ! Moi, je dois encore m’entraîner.",
+         "What talent! I still have to practise.",
+         "Was für ein Talent! Ich muss noch üben.",
+         "真有天赋！我还得继续练。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, c'est difficile",
+        "pas vraiment",
+        "non, jamais",
+        "j'ai du mal",
+        "non, je m'ennuie",
+        "non, j'ai toujours quelque chose à faire",
+        "pas du tout"
+       ],
+       "react": [
+        [
+         "Un tiroir à ranger, une lettre à écrire, il y a toujours quelque chose, hein.",
+         "A drawer to tidy, a letter to write, there is always something.",
+         "Eine Schublade zum Aufräumen, ein Brief zu schreiben, es gibt immer etwas.",
+         "有抽屉要理，有信要写，总有点事做，对吧。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "parfois",
+        "un peu",
+        "je m'entraîne",
+        "je progresse",
+        "petit à petit",
+        "quand je suis très fatigué",
+        "ça vient doucement"
+       ],
+       "react": [
+        [
+         "Petit à petit, ça vient, comme tout le reste.",
+         "Little by little it comes, like everything else.",
+         "Nach und nach kommt es, wie alles andere.",
+         "慢慢来，会好的，就像其他事一样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Pas vraiment : au bout de dix minutes, je range un tiroir !",
+       "Not really: after ten minutes I tidy a drawer!",
+       "Nicht wirklich: Nach zehn Minuten räume ich eine Schublade auf!",
+       "不太容易：十分钟后，我就去整理抽屉了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Certains jours, ne rien faire me demande plus d’énergie que le reste.",
+       "Some days doing nothing takes more energy than anything else.",
+       "An manchen Tagen braucht Nichtstun mehr Energie als alles andere.",
+       "有些日子，什么都不做比做别的还耗力气。"
+      ],
+      [
+       "Dans ma famille, on se repose en cuisinant, et on appelle ça des vacances.",
+       "In my family we rest by cooking, and call it a holiday.",
+       "In meiner Familie ruht man sich beim Kochen aus und nennt das Urlaub.",
+       "我家是边做饭边休息，还管这叫假期。"
+      ],
+      [
+       "Je crois qu’il faut apprendre à ne pas culpabiliser, et ça prend du temps.",
+       "I think you have to learn not to feel guilty, and that takes time.",
+       "Ich glaube, man muss lernen, kein schlechtes Gewissen zu haben, und das braucht Zeit.",
+       "我觉得得学会别内疚，而这需要时间。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisane-du-soir",
+   "level": "B1",
+   "title": [
+    "La tisane du soir",
+    "The evening herbal tea",
+    "Der Abendtee",
+    "晚间的花草茶"
+   ],
+   "opener": {
+    "examples": [
+     "le soir, j'aime boire une tisane tranquille",
+     "ma tisane préférée est la verveine",
+     "je bois une infusion avant de dormir",
+     "après le dîner, je prépare une tisane",
+     "j'ai toujours de la tisane chez moi",
+     "je fais ma tisane à la fin de la journée",
+     "je bois du thé le soir, quand je suis calme",
+     "j'adore les tisanes aux herbes"
+    ],
+    "react": [
+     [
+      "Une tisane le soir, c’est un petit rituel qui fait tout le calme d’une journée.",
+      "An evening herbal tea is a little ritual that brings calm to a whole day.",
+      "Ein Abendtee ist ein kleines Ritual, das den ganzen Tag beruhigt.",
+      "晚上一杯花草茶，是个小仪式，让一整天都沉静下来。"
+     ]
+    ],
+    "keys": [
+     [
+      "tisane",
+      "tisanes",
+      "infusion",
+      "verveine",
+      "camomille",
+      "herbes",
+      "thé"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Quelle tisane tu préfères ?",
+       "Which herbal tea do you prefer?",
+       "Welchen Kräutertee magst du am liebsten?",
+       "你最喜欢哪种花草茶？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu choisis quel goût, d’habitude ?",
+       "Which flavour do you usually choose?",
+       "Welchen Geschmack wählst du normalerweise?",
+       "你通常选什么口味？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "herb",
+       "examples": [
+        "la menthe",
+        "la verveine",
+        "la camomille",
+        "le thym",
+        "la sauge",
+        "le romarin",
+        "la lavande",
+        "une tisane aux herbes"
+       ],
+       "react": [
+        [
+         "Des herbes qu’on sent déjà en y pensant, j’aime ça.",
+         "Herbs you can smell just by thinking of them, I like that.",
+         "Kräuter, die man schon beim Daran-Denken riecht, das mag ich.",
+         "光想想就闻得到的香草，我喜欢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fruit",
+       "examples": [
+        "au citron",
+        "aux fruits",
+        "aux fruits rouges",
+        "au gingembre",
+        "à la pomme",
+        "à l'orange",
+        "au miel",
+        "au citron et au miel"
+       ],
+       "react": [
+        [
+         "Un peu de fruit, de miel, c’est doux comme un petit dessert.",
+         "A little fruit, some honey, as sweet as a small dessert.",
+         "Ein bisschen Obst, etwas Honig, süß wie ein kleines Dessert.",
+         "一点水果、一点蜂蜜，甜得像个小甜点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "du thé",
+        "du thé vert",
+        "du thé noir",
+        "du thé sans théine",
+        "du rooibos",
+        "du thé au jasmin",
+        "plutôt du thé",
+        "je préfère le thé"
+       ],
+       "react": [
+        [
+         "Du thé le soir, c’est une habitude qui me plaît beaucoup.",
+         "Tea in the evening is a habit I like a lot.",
+         "Tee am Abend ist eine Gewohnheit, die mir sehr gefällt.",
+         "晚上喝茶，这习惯我很喜欢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, la menthe de mon balcon, et le thym quand il fait froid.",
+       "Me, the mint from my balcony, and thyme when it is cold.",
+       "Ich nehme die Minze von meinem Balkon, und Thymian, wenn es kalt ist.",
+       "我用阳台上的薄荷，天冷了就用百里香。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, la bouilloire chante à huit heures et demie, comme un petit réveil.",
+       "At mine the kettle sings at half past eight like a small alarm.",
+       "Bei mir singt der Wasserkocher um halb neun wie ein kleiner Wecker.",
+       "我家水壶八点半就唱歌，像个小闹钟。"
+      ],
+      [
+       "Jeanne mettait toujours trois feuilles de menthe dans ma tasse, jamais deux.",
+       "Jeanne always put three mint leaves in my cup, never two.",
+       "Jeanne gab immer drei Minzblätter in meine Tasse, nie zwei.",
+       "珍妮总往我杯里放三片薄荷叶，从不放两片。"
+      ],
+      [
+       "Mon placard de cuisine est plein de boîtes, et chacune a une étiquette écrite à la main.",
+       "My kitchen cupboard is full of tins, each with a handwritten label.",
+       "Mein Küchenschrank ist voller Dosen, jede mit handgeschriebenem Etikett.",
+       "我的厨房柜子里全是罐子，每个都有手写标签。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu la bois où, et avec quoi, en général ?",
+       "Where do you drink it, and with what, usually?",
+       "Wo trinkst du ihn, und womit, normalerweise?",
+       "你一般在哪儿喝，配着什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu la bois tranquillement, avec une activité ?",
+       "Do you drink it quietly, with an activity?",
+       "Trinkst du ihn in Ruhe, mit einer Beschäftigung?",
+       "你是安安静静地喝，还是一边做点什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "reading",
+       "examples": [
+        "en lisant",
+        "avec un livre",
+        "je lis un livre",
+        "je lis un magazine",
+        "avec mon livre",
+        "en lisant au lit",
+        "je lis le journal",
+        "avec un roman"
+       ],
+       "react": [
+        [
+         "Un livre et une tasse, c’est la meilleure compagnie.",
+         "A book and a cup is the best company.",
+         "Ein Buch und eine Tasse sind die beste Gesellschaft.",
+         "一本书加一杯茶，是最好的陪伴。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "screen",
+       "examples": [
+        "devant la télé",
+        "en regardant une série",
+        "avec mon téléphone",
+        "sur le canapé devant un film",
+        "en regardant un film",
+        "devant mon ordinateur",
+        "en regardant la télé",
+        "avec une série"
+       ],
+       "react": [
+        [
+         "Une série et une tasse, c’est aussi une très bonne soirée.",
+         "A series and a cup is also a very good evening.",
+         "Eine Serie und eine Tasse sind auch ein sehr guter Abend.",
+         "追剧再加一杯茶，也是很好的夜晚。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "sans rien faire",
+        "en silence",
+        "tranquillement",
+        "seul",
+        "dans le calme",
+        "avec ma famille",
+        "en parlant",
+        "à la fenêtre"
+       ],
+       "react": [
+        [
+         "Rien d’autre, c’est parfois exactement ce qu’il faut.",
+         "Nothing else, that is sometimes exactly what it takes.",
+         "Nichts weiter, das ist manchmal genau das Richtige.",
+         "别无他物，有时恰恰是最需要的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Dans mon fauteuil, avec un chapitre de mon livre, et rien d’autre.",
+       "In my armchair, with a chapter of my book and nothing else.",
+       "In meinem Sessel, mit einem Kapitel aus meinem Buch und sonst nichts.",
+       "在我的扶手椅上，配一章书，别的什么都没有。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le soir, la maison est silencieuse, et la tasse chaude entre les mains, c’est presque un chat.",
+       "In the evening the house is quiet and the warm cup in your hands is almost a cat.",
+       "Abends ist das Haus still, und die warme Tasse in den Händen ist fast wie eine Katze.",
+       "晚上屋里很安静，双手捧着热杯子，几乎像捧着一只猫。"
+      ],
+      [
+       "Moi, je bois lentement, et ma tisane refroidit toujours un peu.",
+       "I drink slowly and my tea always goes a little cold.",
+       "Ich trinke langsam, und mein Tee wird immer ein bisschen kalt.",
+       "我喝得慢，茶总是凉了一点。"
+      ],
+      [
+       "Parfois, Odette m’apporte la sienne par-dessus la rampe du balcon, et on boit ensemble de loin.",
+       "Sometimes Odette passes hers over the balcony rail, and we drink together from afar.",
+       "Manchmal reicht Odette mir ihren über das Balkongeländer, und wir trinken zusammen aus der Ferne.",
+       "有时奥黛特把她的茶隔着阳台栏杆递过来，我们隔着一段距离一起喝。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

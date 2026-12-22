@@ -1,0 +1,620 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "au-zoo",
+   "level": "B1",
+   "title": [
+    "Une visite au zoo",
+    "A visit to the zoo",
+    "Ein Besuch im Zoo",
+    "去动物园"
+   ],
+   "opener": {
+    "examples": [
+     "hier, je suis allé au zoo",
+     "le week-end dernier, j'ai visité un zoo",
+     "l'année dernière, j'ai vu des girafes au zoo",
+     "samedi dernier, j'ai emmené mes enfants au zoo",
+     "j'ai fait le tour du zoo, c'était long",
+     "hier, j'ai vu des éléphants",
+     "c'était ma première visite dans un zoo",
+     "l'été dernier, j'ai fait le tour du zoo"
+    ],
+    "react": [
+     [
+      "Un zoo ! Ça fait longtemps que je n’y ai pas mis les pieds.",
+      "A zoo! It is a long time since I set foot in one.",
+      "Ein Zoo! Ich war schon lange nicht mehr in einem.",
+      "动物园！我好久没去过了。"
+     ]
+    ],
+    "keys": [
+     [
+      "zoo",
+      "animaux",
+      "girafes",
+      "éléphants",
+      "pandas",
+      "singes",
+      "lions",
+      "visite"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Quel animal t’a le plus plu ?",
+       "Which animal did you like most?",
+       "Welches Tier hat dir am besten gefallen?",
+       "哪种动物你最喜欢？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y en a un qui t’a marqué ?",
+       "Is there one that struck you?",
+       "Gibt es eins, das dich beeindruckt hat?",
+       "有哪种动物给你留下了深刻印象？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "l'éléphant",
+        "la girafe",
+        "les girafes",
+        "le lion",
+        "l'ours",
+        "le tigre",
+        "les éléphants",
+        "le rhinocéros"
+       ],
+       "react": [
+        [
+         "Les grands animaux, ils ont une présence, on se sent tout petit.",
+         "Big animals have a presence, you feel tiny.",
+         "Große Tiere haben eine Ausstrahlung, man fühlt sich winzig.",
+         "大动物自带气场，让人觉得自己好渺小。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "les singes",
+        "les pingouins",
+        "les suricates",
+        "le panda",
+        "les petits singes",
+        "le paresseux",
+        "les loutres",
+        "les flamants"
+       ],
+       "react": [
+        [
+         "Les singes ou les pingouins, ça fait rire tout le monde, même les enfants sérieux.",
+         "Monkeys and penguins make everybody laugh, even serious children.",
+         "Affen und Pinguine bringen alle zum Lachen, sogar ernste Kinder.",
+         "猴子、企鹅让所有人发笑，连严肃的孩子也一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "les oiseaux",
+        "les poissons",
+        "les serpents",
+        "le perroquet",
+        "les papillons",
+        "tous",
+        "je ne sais pas",
+        "les reptiles"
+       ],
+       "react": [
+        [
+         "Moi aussi, j’ai un faible pour les animaux qu’on regarde longtemps.",
+         "I also have a weakness for animals you watch for a long time.",
+         "Ich habe auch eine Schwäche für Tiere, die man lange anschaut.",
+         "我也特别爱那种能看很久的动物。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’aime les girafes : elles ont l’air de réfléchir, tout là-haut.",
+       "I like giraffes: they look as if they are thinking, up there.",
+       "Ich mag Giraffen: Sie sehen aus, als würden sie da oben nachdenken.",
+       "我喜欢长颈鹿：它们在高处，好像在思考。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, devant les animaux, j’oublie mon téléphone, c’est rare.",
+       "In front of animals I forget my phone, which is rare.",
+       "Vor Tieren vergesse ich mein Handy, das ist selten.",
+       "看动物的时候，我会忘了手机，这很少见。"
+      ],
+      [
+       "Hugo me raconte l’histoire de chaque animal, avec des détails inventés.",
+       "Hugo tells me the story of every animal, with invented details.",
+       "Hugo erzählt mir die Geschichte jedes Tiers, mit erfundenen Details.",
+       "雨果给我讲每种动物的故事，细节全是编的。"
+      ],
+      [
+       "Au parc de la Tête d’Or, à Lyon, il y a aussi des girafes, j’y vais pour elles.",
+       "In the Parc de la Tête d’Or in Lyon there are giraffes too, I go for them.",
+       "Im Parc de la Tête d’Or in Lyon gibt es auch Giraffen, ich gehe ihretwegen hin.",
+       "里昂的金头公园也有长颈鹿，我是为它们去的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu as pris des photos ?",
+       "And did you take photos?",
+       "Und hast du Fotos gemacht?",
+       "你拍照了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as pris des photos, ou tu as seulement regardé ?",
+       "Did you take photos, or only watch?",
+       "Hast du Fotos gemacht, oder nur geschaut?",
+       "你拍了照，还是只是看？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, des centaines",
+        "oui, trop",
+        "oui, plein de photos",
+        "oui, avec mon téléphone",
+        "oui, j'ai tout pris en photo",
+        "bien sûr"
+       ],
+       "react": [
+        [
+         "Les photos d’animaux, on les montre à tout le monde ensuite !",
+         "Animal photos, you show them to everyone afterwards!",
+         "Tierfotos zeigt man danach allen!",
+         "动物照片，事后肯定要给所有人看！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, j'ai seulement regardé",
+        "pas du tout",
+        "non, pas de photos",
+        "non, j'ai préféré regarder",
+        "non, j'ai pas pris de photos",
+        "j'ai seulement regardé",
+        "non, rien"
+       ],
+       "react": [
+        [
+         "Regarder, c’est le plus beau, on garde l’image dans la tête.",
+         "Looking is best, you keep the picture in your head.",
+         "Schauen ist das Schönste, man behält das Bild im Kopf.",
+         "好好看才是最好的，画面留在脑子里。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "few",
+       "examples": [
+        "quelques-unes",
+        "un peu",
+        "seulement deux ou trois",
+        "une ou deux",
+        "quelques photos",
+        "pas beaucoup",
+        "très peu",
+        "trois ou quatre"
+       ],
+       "react": [
+        [
+         "Quelques photos, ça suffit pour se rappeler le meilleur.",
+         "A few photos suffice to remember the best.",
+         "Ein paar Fotos genügen, um sich an das Beste zu erinnern.",
+         "几张照片，就够留住最精彩的部分。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, oui, trop de girafes, et toujours floues !",
+       "Me, yes, too many giraffes, and always blurry!",
+       "Ich ja, zu viele Giraffen, und immer unscharf!",
+       "我拍了，长颈鹿拍太多，还总是糊的！"
+      ]
+     ],
+     "taken": [
+      [
+       "Mon téléphone est plein de girafes, d’escaliers et de pieds de table.",
+       "My phone is full of giraffes, staircases and table legs.",
+       "Mein Handy ist voller Giraffen, Treppen und Tischbeine.",
+       "我手机里全是长颈鹿、楼梯和桌子腿。"
+      ],
+      [
+       "Après le zoo, il y a toujours une glace, c’est la règle de Léa.",
+       "After the zoo there is always an ice cream, it is Léa’s rule.",
+       "Nach dem Zoo gibt es immer ein Eis, das ist Léas Regel.",
+       "逛完动物园总要吃冰淇淋，这是蕾雅定的规矩。"
+      ],
+      [
+       "Les animaux dorment la moitié du temps, et ce sont ceux qu’on voit le moins.",
+       "Animals sleep half the time, and those are the ones you see least.",
+       "Tiere schlafen die Hälfte der Zeit, und die sieht man am wenigsten.",
+       "动物一半时间在睡觉，所以最难看到它们。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-animal-voisin",
+   "level": "B1",
+   "title": [
+    "L’animal du voisin",
+    "The neighbour’s animal",
+    "Das Tier vom Nachbarn",
+    "邻居的动物"
+   ],
+   "opener": {
+    "examples": [
+     "le chat de ma voisine vient chez moi",
+     "mon voisin a un chien qui aboie",
+     "il y a un chat dans mon escalier",
+     "les oiseaux chantent près de ma fenêtre",
+     "mon voisin promène son chien le matin",
+     "j'ai un voisin avec un grand chien",
+     "la voisine nourrit les chats du quartier",
+     "il y a toujours un animal dans ma rue"
+    ],
+    "react": [
+     [
+      "Un voisin avec un animal, ça fait souvent un deuxième animal pour toi !",
+      "A neighbour with an animal often makes a second animal for you!",
+      "Ein Nachbar mit Tier ist oft ein zweites Tier für dich!",
+      "邻居有只动物，往往也算你多了一只动物！"
+     ]
+    ],
+    "keys": [
+     [
+      "voisin",
+      "voisine",
+      "chat",
+      "chien",
+      "animal",
+      "oiseaux",
+      "escalier",
+      "quartier"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Ça te plaît, ou ça te gêne ?",
+       "Do you like it, or does it bother you?",
+       "Gefällt dir das, oder stört es dich?",
+       "你喜欢这样，还是觉得打扰？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu t’en réjouis, ou c’est plutôt pénible ?",
+       "Are you glad of it, or is it rather a nuisance?",
+       "Freust du dich darüber, oder ist es eher lästig?",
+       "你觉得开心，还是有点烦？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "like",
+       "examples": [
+        "ça me plaît",
+        "j'aime bien",
+        "j'adore",
+        "c'est sympa",
+        "ça me fait plaisir",
+        "j'aime ça",
+        "c'est mignon",
+        "ça me rend heureux"
+       ],
+       "react": [
+        [
+         "Un petit visiteur, c’est une présence qui réchauffe.",
+         "A small visitor is a warming presence.",
+         "Ein kleiner Besucher ist eine wärmende Gegenwart.",
+         "一位小访客，是份暖心的陪伴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bother",
+       "examples": [
+        "ça me gêne",
+        "un peu gênant",
+        "ça m'énerve",
+        "c'est bruyant",
+        "je n'aime pas trop",
+        "ça me dérange",
+        "c'est pénible",
+        "parfois, c'est trop"
+       ],
+       "react": [
+        [
+         "Quand c’est trop, on a le droit de le dire doucement au voisin.",
+         "When it is too much, you have the right to tell the neighbour gently.",
+         "Wenn es zu viel ist, darf man es dem Nachbarn sanft sagen.",
+         "太过分的话，可以轻声跟邻居说一说。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ça dépend",
+        "ça va",
+        "je m'y suis habitué",
+        "je m'en fiche",
+        "pas de problème",
+        "c'est normal",
+        "je m'habitue",
+        "ça m'est égal"
+       ],
+       "react": [
+        [
+         "Avec le temps, on s’habitue à tout, même aux aboiements du matin.",
+         "With time you get used to everything, even the morning barking.",
+         "Mit der Zeit gewöhnt man sich an alles, sogar an das Bellen am Morgen.",
+         "日子久了，什么都习惯，连早上的狗叫也是。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, ça me plaît : Moustache passe sur mon balcon comme un petit visiteur.",
+       "I like it: Moustache comes by my balcony like a small visitor.",
+       "Mir gefällt es: Moustache kommt auf meinen Balkon wie ein kleiner Besucher.",
+       "我喜欢：“胡子”像个小访客一样路过我的阳台。"
+      ]
+     ],
+     "taken": [
+      [
+       "Une rue sans animaux, ce serait comme une boulangerie sans odeur.",
+       "A street without animals would be like a bakery without smell.",
+       "Eine Straße ohne Tiere wäre wie eine Bäckerei ohne Duft.",
+       "街上没有动物，就像面包店没有香味。"
+      ],
+      [
+       "Moi, je connais le nom de tous les chats de l’immeuble, mais pas celui de tous les voisins.",
+       "I know the name of all the building’s cats, but not of all the neighbours.",
+       "Ich kenne die Namen aller Katzen im Haus, aber nicht die aller Nachbarn.",
+       "楼里的猫我都叫得出名字，邻居倒不是个个认得。"
+      ],
+      [
+       "Odette a commencé à me parler grâce à une histoire de colis, mais le chat y est pour beaucoup.",
+       "Odette started talking to me over a parcel, but the cat has a lot to do with it.",
+       "Odette hat wegen eines Pakets angefangen, mit mir zu reden, aber die Katze hat viel damit zu tun.",
+       "奥黛特是因为一个包裹开始跟我说话的，不过猫功劳不小。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu lui parles, à cet animal ?",
+       "Do you talk to this animal?",
+       "Sprichst du mit diesem Tier?",
+       "你会跟这只动物说话吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu lui dis bonjour, quand tu le croises ?",
+       "Do you say hello when you meet him?",
+       "Sagst du Hallo, wenn du ihm begegnest?",
+       "碰到它时你会打招呼吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, tous les jours",
+        "bien sûr",
+        "je lui parle",
+        "oui, je lui dis bonjour",
+        "oui, je lui dis tout",
+        "oui, doucement"
+       ],
+       "react": [
+        [
+         "Un animal à qui on parle, c’est déjà un ami.",
+         "An animal you talk to is already a friend.",
+         "Ein Tier, mit dem man spricht, ist schon ein Freund.",
+         "会跟你说话的动物，就已经是朋友了。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, il s'en va",
+        "pas vraiment",
+        "non, il me regarde, c'est tout",
+        "non, je ne lui parle pas",
+        "rarement",
+        "non, je n'ose pas"
+       ],
+       "react": [
+        [
+         "Pas de paroles, mais un regard, ça suffit parfois.",
+         "No words, but a look, sometimes that is enough.",
+         "Keine Worte, aber ein Blick, das genügt manchmal.",
+         "不说话，只是对视，有时就够了。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "un peu",
+        "ça dépend",
+        "si je suis tranquille",
+        "quand j'ai le temps",
+        "de temps en temps",
+        "quand il est là",
+        "un petit peu"
+       ],
+       "react": [
+        [
+         "De temps en temps, une petite phrase, c’est déjà de la politesse.",
+         "Now and then a little sentence is already politeness.",
+         "Ab und zu ein kleiner Satz ist schon Höflichkeit.",
+         "偶尔说一句，就已经算礼貌了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, tous les matins, et il ne répond jamais, mais il reste.",
+       "Every morning, and he never answers, but he stays.",
+       "Jeden Morgen, und er antwortet nie, aber er bleibt.",
+       "我每天早上都说，它从不回应，但会留下。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les animaux comprennent le ton, pas les mots, c’est ce que je crois.",
+       "Animals understand tone, not words, that is what I think.",
+       "Tiere verstehen den Ton, nicht die Worte, glaube ich.",
+       "动物听得懂语气，听不懂字眼，我是这么想的。"
+      ],
+      [
+       "Odette dit que Moustache me connaît, mais je pense qu’il connaît surtout mon balcon.",
+       "Odette says Moustache knows me, but I think he mostly knows my balcony.",
+       "Odette sagt, Moustache kenne mich, aber ich glaube, er kennt vor allem meinen Balkon.",
+       "奥黛特说“胡子”认识我，我想它主要认识我的阳台。"
+      ],
+      [
+       "Dans le quartier, on a tous un animal préféré qui n’est pas le nôtre.",
+       "In the neighbourhood we all have a favourite animal that is not ours.",
+       "Im Viertel hat jeder ein Lieblingstier, das nicht das eigene ist.",
+       "在街区里，每个人都有个最爱的动物，却不是自己养的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

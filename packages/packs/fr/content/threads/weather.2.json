@@ -1,0 +1,914 @@
+{
+ "version": 1,
+ "topic": "weather",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "chaleur-de-l-ete",
+   "level": "A2",
+   "title": [
+    "La chaleur de l’été",
+    "Summer heat",
+    "Die Sommerhitze",
+    "夏天的炎热"
+   ],
+   "opener": {
+    "examples": [
+     "il fait très chaud en été chez moi",
+     "l'été est chaud ici",
+     "je supporte mal la chaleur",
+     "en été, il fait trente degrés",
+     "j'aime la chaleur",
+     "la chaleur me fatigue en été",
+     "en été on cherche l'ombre",
+     "en juillet, il fait vraiment chaud"
+    ],
+    "react": [
+     [
+      "Oh là là, l’été, ça se sent dans la voix !",
+      "Oh dear, summer can be felt in your voice!",
+      "Oje, den Sommer hört man in der Stimme!",
+      "哎呀，夏天都能从语气里听出来！"
+     ]
+    ],
+    "keys": [
+     [
+      "chaleur",
+      "chaud",
+      "canicule",
+      "ventilateur",
+      "climatisation",
+      "été",
+      "ete"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ah, alors l’été, ce n’est pas ton moment préféré ?",
+      "Ah, so summer is not your favourite time?",
+      "Ach, der Sommer ist also nicht deine liebste Zeit?",
+      "啊，所以夏天不是你最爱的时候？"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu fais pour avoir moins chaud ?",
+       "What do you do to feel less hot?",
+       "Was machst du, damit dir weniger heiß ist?",
+       "你怎么让自己少热一点？"
+      ]
+     ],
+     "again": [
+      [
+       "Comment tu fais, quand il fait très chaud ?",
+       "What do you do when it is very hot?",
+       "Was machst du, wenn es sehr heiß ist?",
+       "天很热的时候你怎么办？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "drink",
+       "examples": [
+        "je bois de l'eau",
+        "je bois beaucoup",
+        "je mange des glaces",
+        "je bois de l'eau froide",
+        "des boissons fraîches",
+        "un jus de fruits",
+        "je prends une limonade",
+        "beaucoup d'eau"
+       ],
+       "react": [
+        [
+         "Voilà, la menthe et l’eau fraîche, ça sauve tout.",
+         "There, mint and cold water save everything.",
+         "Genau, Minze und kaltes Wasser retten alles.",
+         "对，薄荷加冰水，能救一切。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shade",
+       "examples": [
+        "je reste à l'ombre",
+        "je reste dans la maison",
+        "je ferme les volets",
+        "j'ouvre les fenêtres",
+        "le ventilateur",
+        "je reste au frais",
+        "la climatisation",
+        "je reste dedans"
+       ],
+       "react": [
+        [
+         "Oui, on devient un peu comme les chats, on cherche l’ombre !",
+         "Yes, we turn a bit like cats, looking for shade!",
+         "Ja, man wird ein bisschen wie die Katzen und sucht Schatten!",
+         "对，我们有点像猫，到处找阴凉！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "water",
+       "examples": [
+        "je vais à la piscine",
+        "je me baigne",
+        "je vais à la mer",
+        "je vais à la rivière",
+        "je nage",
+        "je prends une douche froide",
+        "je vais au lac",
+        "la plage"
+       ],
+       "react": [
+        [
+         "Ça, c’est une belle solution ! Moi, il me faut aussi de l’eau.",
+         "That is a great solution! I need water too.",
+         "Das ist eine schöne Lösung! Ich brauche auch Wasser.",
+         "这个办法好！我也离不开水。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place",
+      "any"
+     ],
+     "back": [
+      [
+       "Je ferme mes volets et je bois de l’eau à la menthe.",
+       "I close my shutters and drink mint water.",
+       "Ich schließe die Läden und trinke Minzwasser.",
+       "我关上百叶窗，喝薄荷水。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, l’été, le balcon sert surtout le soir, quand l’air redevient doux.",
+       "At mine, in summer, the balcony is for the evening, when the air turns soft again.",
+       "Bei mir ist im Sommer der Balkon vor allem für den Abend, wenn die Luft wieder weich wird.",
+       "夏天我的阳台主要晚上用，空气又变柔和的时候。"
+      ],
+      [
+       "Au travail, on a un ventilateur, et Inès le garde pour elle !",
+       "At work we have a fan, and Inès keeps it for herself!",
+       "Bei der Arbeit haben wir einen Ventilator, und Inès behält ihn für sich!",
+       "店里有台风扇，伊内丝据为己有！"
+      ],
+      [
+       "Dans la nuit, je dors avec la fenêtre grande ouverte.",
+       "At night I sleep with the window wide open.",
+       "Nachts schlafe ich bei weit geöffnetem Fenster.",
+       "晚上我开着窗户睡觉。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu préfères quelle heure de la journée ?",
+       "And which time of day do you prefer?",
+       "Und welche Tageszeit magst du am liebsten?",
+       "你最喜欢一天里的哪个时候？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a une heure du jour que tu aimes en été ?",
+       "Is there a time of day you like in summer?",
+       "Gibt es eine Tageszeit, die du im Sommer magst?",
+       "夏天你喜欢一天中的哪个时段？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "le matin",
+        "tôt le matin",
+        "de bonne heure",
+        "au lever du soleil",
+        "le matin, il fait frais",
+        "à six heures",
+        "dès le matin",
+        "le petit matin"
+       ],
+       "react": [
+        [
+         "Le matin, l’air est encore neuf !",
+         "In the morning the air is still new!",
+         "Morgens ist die Luft noch neu!",
+         "早上空气还是新的！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "le soir",
+        "la nuit",
+        "le soir, c'est mieux",
+        "après le travail",
+        "quand le soleil se couche",
+        "à la tombée de la nuit",
+        "tard le soir",
+        "au coucher du soleil"
+       ],
+       "react": [
+        [
+         "Oh, une soirée d’été, c’est un vrai petit cadeau !",
+         "Oh, a summer evening is a real little gift!",
+         "Oh, ein Sommerabend ist ein richtiges kleines Geschenk!",
+         "夏天的傍晚，简直是份小礼物！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "noon",
+       "examples": [
+        "à midi",
+        "l'après-midi",
+        "toute la journée",
+        "en pleine journée",
+        "vers midi",
+        "à midi, avec le soleil",
+        "quand il fait chaud",
+        "à deux heures"
+       ],
+       "react": [
+        [
+         "Haha, tu es courageux, à midi, c’est la pleine chaleur !",
+         "Haha, you are brave, at noon it is full heat!",
+         "Haha, du bist mutig, mittags ist die volle Hitze!",
+         "哈哈，你真勇敢，中午可是最热的时候！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "thing"
+     ],
+     "back": [
+      [
+       "Le soir, quand le soleil descend et que les toits deviennent roses.",
+       "In the evening, when the sun goes down and the roofs turn pink.",
+       "Abends, wenn die Sonne sinkt und die Dächer rosa werden.",
+       "傍晚，太阳落下，屋顶变成粉红色的时候。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, après quatre heures, j’ouvre les volets et je respire un peu.",
+       "After four o’clock I open the shutters and breathe a bit.",
+       "Nach vier Uhr öffne ich die Läden und atme ein bisschen durch.",
+       "过了四点，我就打开百叶窗，透口气。"
+      ],
+      [
+       "Pour moi, un été sans glace, ça n’existe pas.",
+       "For me, a summer without ice cream does not exist.",
+       "Für mich gibt es keinen Sommer ohne Eis.",
+       "对我来说，没有冰淇淋的夏天不存在。"
+      ],
+      [
+       "Les nuits d’été, à Lyon, on entend les gens parler dans la rue.",
+       "Summer nights in Lyon, you hear people talk in the street.",
+       "In den Sommernächten hört man in Lyon die Leute auf der Straße reden.",
+       "里昂的夏夜，能听见街上人们说话。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ce-que-je-porte",
+   "level": "A2",
+   "title": [
+    "Ce que je porte selon le temps",
+    "What I wear depending on the weather",
+    "Was ich je nach Wetter trage",
+    "看天气穿什么"
+   ],
+   "opener": {
+    "examples": [
+     "aujourd'hui je porte un pull",
+     "je mets une veste quand il fait froid",
+     "je porte un manteau en hiver",
+     "je mets des bottes quand il pleut",
+     "je porte un chapeau au soleil",
+     "en été, je mets une robe légère",
+     "je mets toujours une écharpe",
+     "je porte des lunettes de soleil"
+    ],
+    "react": [
+     [
+      "Ça fait envie, ça ! Je vois déjà la couleur.",
+      "That looks tempting! I can already see the colour.",
+      "Das klingt gut! Ich sehe schon die Farbe.",
+      "听着不错！我已经看到颜色了。"
+     ]
+    ],
+    "keys": [
+     [
+      "porte",
+      "mets",
+      "manteau",
+      "pull",
+      "veste",
+      "écharpe",
+      "bottes",
+      "chapeau",
+      "vêtements",
+      "robe"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est de quelle couleur ?",
+       "And what colour is it?",
+       "Und welche Farbe hat es?",
+       "是什么颜色的？"
+      ]
+     ],
+     "again": [
+      [
+       "Plutôt sombre, ou plutôt coloré ?",
+       "Rather dark, or rather colourful?",
+       "Eher dunkel oder eher bunt?",
+       "偏深色，还是偏鲜艳？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dark",
+       "examples": [
+        "noir",
+        "gris",
+        "bleu",
+        "bleu foncé",
+        "sombre",
+        "marron",
+        "vert foncé",
+        "noir comme toujours"
+       ],
+       "react": [
+        [
+         "Les couleurs sobres, ça va avec tout, tu as raison.",
+         "Plain colours go with everything, you are right.",
+         "Schlichte Farben passen zu allem, du hast recht.",
+         "素色什么都搭，你说得对。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bright",
+       "examples": [
+        "rouge",
+        "jaune",
+        "orange",
+        "rose",
+        "vert",
+        "bleu clair",
+        "très coloré",
+        "de toutes les couleurs"
+       ],
+       "react": [
+        [
+         "Oh, avec ça, on te voit de loin, c’est joyeux !",
+         "Oh, with that people see you from afar, it is cheerful!",
+         "Oh, damit sieht man dich schon von Weitem, das ist fröhlich!",
+         "哇，这么显眼，老远就看见你，真喜庆！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "blanc",
+        "beige",
+        "clair",
+        "crème",
+        "rose pâle",
+        "gris clair",
+        "bleu ciel",
+        "pastel"
+       ],
+       "react": [
+        [
+         "Le clair, c’est doux. Mais ça se salit vite, hein !",
+         "Light colours are soft. But they get dirty fast!",
+         "Helle Farben sind weich. Aber sie werden schnell schmutzig!",
+         "浅色很柔和。不过脏得快！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, en hiver, c’est toujours une écharpe rouge.",
+       "In winter it is always a red scarf for me.",
+       "Bei mir ist es im Winter immer ein roter Schal.",
+       "我冬天总是一条红围巾。"
+      ]
+     ],
+     "taken": [
+      [
+       "À la boutique, Inès dit que je suis toujours en gris. Elle exagère un peu.",
+       "At the shop Inès says I am always in grey. She exaggerates a bit.",
+       "Im Laden sagt Inès, ich trage immer Grau. Sie übertreibt ein bisschen.",
+       "在店里伊内丝说我总穿灰色。她有点夸张。"
+      ],
+      [
+       "Mon placard est plein, et je mets toujours les mêmes trois choses.",
+       "My wardrobe is full and I always wear the same three things.",
+       "Mein Schrank ist voll, und ich trage immer dieselben drei Sachen.",
+       "我的衣柜满满的，可我总穿那三件。"
+      ],
+      [
+       "Chez moi, on ne sort pas sans quelque chose autour du cou.",
+       "At mine, nobody goes out without something around the neck.",
+       "Bei mir geht man nicht ohne etwas um den Hals raus.",
+       "在我家，出门脖子上总得围点什么。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as un vêtement préféré pour la pluie ?",
+       "Do you have a favourite piece of clothing for rain?",
+       "Hast du ein Lieblingsstück für Regen?",
+       "下雨天你有最喜欢的衣服吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu mets quand il pleut ?",
+       "What do you wear when it rains?",
+       "Was ziehst du an, wenn es regnet?",
+       "下雨时你穿什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coat",
+       "examples": [
+        "un imperméable",
+        "un manteau",
+        "ma veste",
+        "un blouson",
+        "une veste de pluie",
+        "un manteau à capuche",
+        "mon manteau",
+        "une cape"
+       ],
+       "react": [
+        [
+         "Un bon manteau de pluie, ça change la vie !",
+         "A good rain coat changes life!",
+         "Ein guter Regenmantel verändert das Leben!",
+         "一件好雨衣，真能改变生活！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "shoes",
+       "examples": [
+        "des bottes",
+        "mes bottes",
+        "des bottes de pluie",
+        "des chaussures qui ne craignent rien",
+        "mes baskets",
+        "des chaussures étanches",
+        "mes vieilles chaussures",
+        "des chaussures de marche"
+       ],
+       "react": [
+        [
+         "Les pieds au sec, c’est le plus important.",
+         "Dry feet are the most important thing.",
+         "Trockene Füße sind das Wichtigste.",
+         "脚是干的，这最重要。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "un parapluie",
+        "un chapeau",
+        "une capuche",
+        "rien de spécial",
+        "rien",
+        "je mets ce que j'ai",
+        "ça dépend",
+        "je ne sais pas"
+       ],
+       "react": [
+        [
+         "Moi aussi, souvent, je prends ce que j’ai sous la main !",
+         "Me too, often I take whatever is at hand!",
+         "Ich nehme auch oft, was gerade da ist!",
+         "我也常常随手拿到什么就穿什么！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Mon imperméable jaune. Hugo dit que je ressemble à un canard !",
+       "My yellow raincoat. Hugo says I look like a duck!",
+       "Meinen gelben Regenmantel. Hugo sagt, ich sehe aus wie eine Ente!",
+       "我的黄雨衣。雨果说我像只鸭子！"
+      ]
+     ],
+     "taken": [
+      [
+       "En plein hiver, je mets trois couches, comme un oignon.",
+       "In midwinter I wear three layers, like an onion.",
+       "Mitten im Winter trage ich drei Schichten wie eine Zwiebel.",
+       "大冬天我穿三层，像个洋葱。"
+      ],
+      [
+       "À Lyon, avec la pluie, on voit surtout des parapluies noirs, et le mien est violet.",
+       "In Lyon with rain you see mostly black umbrellas, and mine is purple.",
+       "In Lyon sieht man bei Regen meist schwarze Schirme, und meiner ist violett.",
+       "里昂下雨天多是黑伞，我的是紫色的。"
+      ],
+      [
+       "Je regarde souvent les vêtements des gens, à cause du travail.",
+       "I often look at people’s clothes, because of work.",
+       "Ich schaue oft auf die Kleidung der Leute, wegen der Arbeit.",
+       "因为工作的缘故，我常看别人的衣服。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matin-d-hiver",
+   "level": "A2",
+   "title": [
+    "Un matin d’hiver",
+    "A winter morning",
+    "Ein Wintermorgen",
+    "冬天的早晨"
+   ],
+   "opener": {
+    "examples": [
+     "le matin d'hiver, il fait noir",
+     "en hiver, je me lève dans le noir",
+     "en hiver, il gèle chez moi",
+     "le matin, je n'aime pas le froid",
+     "l'hiver, j'ai du mal à sortir du lit",
+     "en hiver, il y a du brouillard le matin",
+     "le matin d'hiver, j'ai froid",
+     "en hiver, il fait nuit à sept heures"
+    ],
+    "react": [
+     [
+      "Ça, c’est un vrai sport, de sortir du lit !",
+      "That is a real sport, getting out of bed!",
+      "Das ist echter Sport, aus dem Bett zu kommen!",
+      "这简直是项运动，从被窝里出来！"
+     ]
+    ],
+    "keys": [
+     [
+      "hiver",
+      "froid",
+      "matin",
+      "gelée",
+      "noir",
+      "brouillard",
+      "neige"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ah, alors l’hiver, tu le passes autrement.",
+      "Ah, so you spend winter differently.",
+      "Ach, dann verbringst du den Winter anders.",
+      "啊，那你是另一种方式过冬。"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu bois, pour te réchauffer ?",
+       "What do you drink to warm up?",
+       "Was trinkst du, um dich zu wärmen?",
+       "你喝什么来暖身子？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu prends quelque chose de chaud le matin ?",
+       "Do you have something hot in the morning?",
+       "Nimmst du morgens etwas Heißes?",
+       "早上你会喝点热的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "du café",
+        "un café",
+        "un café au lait",
+        "un café noir",
+        "un espresso",
+        "je bois du café",
+        "beaucoup de café",
+        "un grand café"
+       ],
+       "react": [
+        [
+         "Un café bien chaud, j’aime l’odeur !",
+         "A very hot coffee, I love the smell!",
+         "Ein richtig heißer Kaffee, ich liebe den Geruch!",
+         "一杯热咖啡，我喜欢那个味道！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "du thé",
+        "un thé",
+        "du thé chaud",
+        "une tisane",
+        "du thé vert",
+        "un thé au citron",
+        "un thé noir",
+        "j'aime le thé"
+       ],
+       "react": [
+        [
+         "Le thé, ça se boit lentement, et on est mieux dans la journée.",
+         "Tea is drunk slowly, and the day goes better.",
+         "Tee trinkt man langsam, und der Tag wird besser.",
+         "茶要慢慢喝，这一天就顺了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "du chocolat chaud",
+        "du lait chaud",
+        "une soupe",
+        "de l'eau chaude",
+        "rien",
+        "un bol de lait",
+        "du lait",
+        "de l'eau chaude avec du citron"
+       ],
+       "react": [
+        [
+         "Oh, voilà qui réchauffe jusqu’aux orteils !",
+         "Oh, that warms right to the toes!",
+         "Oh, das wärmt bis in die Zehen!",
+         "哦，这能暖到脚趾头！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, un thé très chaud, avant de parler à qui que ce soit.",
+       "A very hot tea, before talking to anyone.",
+       "Einen sehr heißen Tee, bevor ich mit irgendwem rede.",
+       "一杯很烫的茶，在跟任何人说话之前。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, la bouilloire se met en marche avant moi.",
+       "At mine, the kettle starts before I do.",
+       "Bei mir fängt der Wasserkocher vor mir an.",
+       "在我家，水壶比我先开工。"
+      ],
+      [
+       "J’ouvre la fenêtre cinq secondes, juste pour sentir le froid.",
+       "I open the window for five seconds just to feel the cold.",
+       "Ich öffne das Fenster fünf Sekunden, nur um die Kälte zu spüren.",
+       "我开窗五秒钟，就为了感受一下冷空气。"
+      ],
+      [
+       "Mon téléphone dort dans la cuisine, alors je suis obligée de me lever.",
+       "My phone sleeps in the kitchen, so I have to get up.",
+       "Mein Handy schläft in der Küche, also muss ich aufstehen.",
+       "我的手机放在厨房，所以我只能起床。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu t’habilles comment, pour sortir ?",
+       "And how do you dress to go out?",
+       "Und wie ziehst du dich an, um rauszugehen?",
+       "出门你怎么穿？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu mets quoi, pour sortir dans le froid ?",
+       "What do you wear to go out in the cold?",
+       "Was ziehst du an, um in die Kälte zu gehen?",
+       "出门去冷天里，你穿什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "warm",
+       "examples": [
+        "un gros manteau",
+        "beaucoup de vêtements",
+        "un pull et un manteau",
+        "un bonnet",
+        "des gants",
+        "un manteau chaud",
+        "plusieurs couches",
+        "une écharpe et des gants"
+       ],
+       "react": [
+        [
+         "Bien emmitouflé, voilà qui fait plaisir à voir !",
+         "Well wrapped up, a pleasure to see!",
+         "Gut eingepackt, das sieht schön aus!",
+         "裹得严严实实，看着真舒服！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "little",
+       "examples": [
+        "pas grand-chose",
+        "une veste",
+        "juste un pull",
+        "un manteau léger",
+        "je n'ai pas froid",
+        "une veste et c'est tout",
+        "presque rien",
+        "un petit manteau"
+       ],
+       "react": [
+        [
+         "Pas froid du tout, je suis impressionnée.",
+         "Not cold at all, I am impressed.",
+         "Gar nicht kalt, ich bin beeindruckt.",
+         "一点都不冷，我好佩服。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "amount"
+     ],
+     "back": [
+      [
+       "Un gros manteau, des gants et mon écharpe rouge.",
+       "A big coat, gloves and my red scarf.",
+       "Einen dicken Mantel, Handschuhe und meinen roten Schal.",
+       "一件厚外套、手套，还有我的红围巾。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, les gants disparaissent un par un, je ne sais pas comment.",
+       "At mine gloves vanish one by one, I do not know how.",
+       "Bei mir verschwinden die Handschuhe einer nach dem anderen, ich weiß nicht, wie.",
+       "我家的手套一只一只消失，不知怎么回事。"
+      ],
+      [
+       "À la boutique, Nadine allume le chauffage avant d’enlever son manteau.",
+       "At the shop Nadine turns on the heating before taking off her coat.",
+       "Im Laden schaltet Nadine die Heizung ein, bevor sie den Mantel auszieht.",
+       "在店里，娜丁脱外套之前先开暖气。"
+      ],
+      [
+       "Dans le tram, au moins, il fait chaud, avec tout ce monde.",
+       "In the tram at least it is warm, with all those people.",
+       "In der Tram ist es wenigstens warm, bei all den Leuten.",
+       "电车里人挤人，至少暖和。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

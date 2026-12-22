@@ -1,0 +1,917 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "la-place-du-marche",
+   "level": "A2",
+   "title": [
+    "La place du marché",
+    "The market square",
+    "Der Marktplatz",
+    "集市广场"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime la place de mon quartier",
+     "sur la place, il y a un marché",
+     "il y a une grande place près de chez moi",
+     "le samedi, il y a du monde sur la place",
+     "j'aime m'asseoir sur la place",
+     "ma ville a une jolie place",
+     "sur la place, il y a une fontaine",
+     "la place est le centre de ma ville"
+    ],
+    "react": [
+     [
+      "Une place, c’est le salon d’un quartier, et tout le monde s’y croise.",
+      "A square is a district’s living room, and everybody meets there.",
+      "Ein Platz ist das Wohnzimmer eines Viertels, und alle begegnen sich dort.",
+      "广场是一个街区的客厅，人人都在这儿碰面。"
+     ]
+    ],
+    "keys": [
+     [
+      "place",
+      "marché",
+      "fontaine",
+      "centre",
+      "bancs",
+      "terrasse"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qu’il y a, autour de la place ?",
+       "What is there around the square?",
+       "Was gibt es rund um den Platz?",
+       "广场周围有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Autour, on trouve quoi ?",
+       "Around it, what do you find?",
+       "Was findet man ringsherum?",
+       "四周有些什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "cafes",
+       "examples": [
+        "des cafés",
+        "des restaurants",
+        "des terrasses",
+        "un café",
+        "des bars",
+        "une boulangerie",
+        "des cafés partout",
+        "un bistro"
+       ],
+       "react": [
+        [
+         "Des cafés autour, on a toujours où s’asseoir pour regarder passer les gens.",
+         "Cafés around, there is always somewhere to sit and watch people pass.",
+         "Cafés ringsum, da kann man immer sitzen und Leute beobachten.",
+         "周围有咖啡馆，总有个座位让你看人来人往。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shops",
+       "examples": [
+        "des magasins",
+        "des boutiques",
+        "une pharmacie",
+        "une poste",
+        "un cinéma",
+        "une banque",
+        "un supermarché",
+        "des commerces"
+       ],
+       "react": [
+        [
+         "Les petits commerces font vivre une place, et j’y suis très attachée.",
+         "Little shops keep a square alive, and I am attached to them.",
+         "Kleine Geschäfte beleben einen Platz, und ich hänge sehr daran.",
+         "小店让广场有生气，我对它们很有感情。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "scenery",
+       "examples": [
+        "des bâtiments anciens",
+        "un vieux bâtiment",
+        "une mairie",
+        "des arbres",
+        "une fontaine",
+        "des bancs",
+        "une statue",
+        "des fleurs"
+       ],
+       "react": [
+        [
+         "Une vieille fontaine, des arbres, c’est tout ce qu’il faut pour une jolie place.",
+         "An old fountain and trees are all a pretty square needs.",
+         "Ein alter Brunnen und Bäume sind alles, was ein hübscher Platz braucht.",
+         "一座老喷泉加几棵树，就足以成就一个漂亮的广场。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, des cafés, des arbres, et une boulangerie où je me trompe toujours de file.",
+       "Cafés, trees, and a bakery where I always queue wrong.",
+       "Cafés, Bäume und eine Bäckerei, in der ich mich immer in der falschen Schlange anstelle.",
+       "咖啡馆、树，还有一家面包店，我总是排错队。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le samedi, les gens se croisent avec leurs paniers, et on se salue.",
+       "On Saturdays people meet with their baskets and say hello.",
+       "Samstags begegnet man sich mit Körben und grüßt sich.",
+       "周六大家提着篮子碰面，互相打招呼。"
+      ],
+      [
+       "Chez moi, la place est petite, et les marchands se serrent.",
+       "At mine the square is small, and stallholders squeeze together.",
+       "Bei mir ist der Platz klein, und die Händler rücken zusammen.",
+       "我那儿广场小，摊贩们挤在一起。"
+      ],
+      [
+       "Une place, c’est la meilleure salle d’attente de la ville.",
+       "A square is the best waiting room of the city.",
+       "Ein Platz ist der beste Wartesaal der Stadt.",
+       "广场是城里最好的候车室。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu t’assois parfois sur un banc ?",
+       "Do you sometimes sit on a bench?",
+       "Setzt du dich manchmal auf eine Bank?",
+       "你偶尔会坐在长椅上吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu prends le temps de t’asseoir, quand tu passes ?",
+       "Do you take time to sit when you pass?",
+       "Nimmst du dir Zeit, dich zu setzen, wenn du vorbeikommst?",
+       "路过时你会抽空坐一会儿吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, tous les jours",
+        "oui, quand il fait beau",
+        "oui, à midi",
+        "oui, le week-end",
+        "oui, avec un café",
+        "oui, volontiers"
+       ],
+       "react": [
+        [
+         "Un banc au soleil, un café, voilà un bon moment.",
+         "A bench in the sun, a coffee, a good moment.",
+         "Eine Bank in der Sonne, ein Kaffee, ein schöner Moment.",
+         "阳光下一条长椅，一杯咖啡，就是美好的时刻。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rarement",
+        "non, je n'ai pas le temps",
+        "non, je passe vite",
+        "non, jamais",
+        "non, je préfère marcher",
+        "non, je suis toujours pressé",
+        "pas vraiment"
+       ],
+       "react": [
+        [
+         "Passer vite, c’est le rythme de la ville, mais un jour, essaie de t’asseoir.",
+         "Passing quickly is the city’s rhythm, but one day try sitting.",
+         "Schnell vorbeizugehen ist der Rhythmus der Stadt, aber probier eines Tages, dich zu setzen.",
+         "匆匆路过是城市的节奏，不过哪天试试坐下来。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "un peu",
+        "si je suis fatigué",
+        "quand il y a un banc libre",
+        "de temps en temps",
+        "quand je suis en avance",
+        "selon le temps"
+       ],
+       "react": [
+        [
+         "Quand on a le temps, c’est la meilleure raison de le faire.",
+         "When you have time, that is the best reason to do it.",
+         "Wenn man Zeit hat, ist das der beste Grund dafür.",
+         "有空的时候，就是最好的理由。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Oui, à midi, avec un sandwich, sans téléphone.",
+       "Yes, at noon, with a sandwich, without a phone.",
+       "Ja, mittags, mit einem Sandwich, ohne Handy.",
+       "会，中午，带个三明治，不看手机。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, les bancs sont pris par des journaux et des pigeons.",
+       "At mine the benches are taken by newspapers and pigeons.",
+       "Bei mir sind die Bänke von Zeitungen und Tauben besetzt.",
+       "我那儿的长椅被报纸和鸽子占着。"
+      ],
+      [
+       "Un banc, c’est l’endroit où on entend tout sans écouter.",
+       "A bench is the place where you hear everything without listening.",
+       "Eine Bank ist der Ort, an dem man alles hört, ohne zuzuhören.",
+       "长椅是个不用刻意听也能听到一切的地方。"
+      ],
+      [
+       "Je connais deux bancs au bord de la Saône avec une très belle vue.",
+       "I know two benches by the Saône with a very lovely view.",
+       "Ich kenne zwei Bänke an der Saône mit einer wunderschönen Aussicht.",
+       "我知道索恩河边有两条长椅，景色很美。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-gare",
+   "level": "A2",
+   "title": [
+    "À la gare",
+    "At the station",
+    "Am Bahnhof",
+    "在车站"
+   ],
+   "opener": {
+    "examples": [
+     "je vais souvent à la gare",
+     "la gare est près de chez moi",
+     "j'aime les gares",
+     "j'attends mon train à la gare",
+     "je prends le train toutes les semaines",
+     "il y a du monde à la gare",
+     "j'arrive toujours en avance à la gare",
+     "ma gare est grande"
+    ],
+    "react": [
+     [
+      "Une gare, c’est un endroit où tout le monde va ailleurs, et c’est très beau.",
+      "A station is a place where everybody is going elsewhere, and it is very beautiful.",
+      "Ein Bahnhof ist ein Ort, an dem alle woanders hinwollen, und das ist sehr schön.",
+      "车站是个人人都要去别处的地方，很美。"
+     ]
+    ],
+    "keys": [
+     [
+      "gare",
+      "train",
+      "quai",
+      "voie",
+      "attendre",
+      "valise",
+      "voyageurs"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu attends longtemps, d’habitude ?",
+       "Do you usually wait long?",
+       "Wartest du normalerweise lange?",
+       "你通常要等很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu arrives en avance, ou juste à l’heure ?",
+       "Do you arrive early, or just on time?",
+       "Kommst du früh oder gerade pünktlich?",
+       "你提前到，还是刚好赶上？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "un peu en avance",
+        "je suis toujours en avance",
+        "trop tôt",
+        "très tôt",
+        "une demi-heure avant",
+        "vingt minutes avant",
+        "en avance",
+        "je préfère être en avance"
+       ],
+       "react": [
+        [
+         "En avance, tu es le voyageur modèle, tu me fais honte !",
+         "Early, you are the model traveller, you shame me!",
+         "Früh, du bist der Musterreisende, du beschämst mich!",
+         "提前到，你是模范旅客，让我汗颜！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "ontime",
+       "examples": [
+        "juste à l'heure",
+        "à la dernière minute",
+        "je cours",
+        "à l'heure",
+        "juste avant le départ",
+        "au dernier moment",
+        "je cours toujours",
+        "je monte au dernier moment"
+       ],
+       "react": [
+        [
+         "À la dernière minute, c’est un sport que je connais aussi !",
+         "At the last minute is a sport I know too!",
+         "In letzter Minute, das ist ein Sport, den ich auch kenne!",
+         "踩着点上车，这种运动我也懂！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wait",
+       "examples": [
+        "j'attends longtemps",
+        "je dois attendre",
+        "parfois, j'attends",
+        "une heure",
+        "j'attends souvent",
+        "le train est en retard",
+        "trente minutes",
+        "ça dépend"
+       ],
+       "react": [
+        [
+         "Attendre fait partie du voyage, il faut de bons livres.",
+         "Waiting is part of travel, you need good books.",
+         "Warten gehört zur Reise, man braucht gute Bücher.",
+         "等待是旅行的一部分，得备几本好书。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, toujours dix minutes trop tôt, comme ça, j’ai un café.",
+       "Me, always ten minutes too early, so I get a coffee.",
+       "Ich immer zehn Minuten zu früh, so bekomme ich einen Kaffee.",
+       "我总是早到十分钟，这样就能喝杯咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans les gares, tout le monde a l’air d’avoir une histoire à raconter.",
+       "In stations everybody seems to have a story to tell.",
+       "In Bahnhöfen scheint jeder eine Geschichte zu erzählen zu haben.",
+       "在车站，每个人都像有故事要讲。"
+      ],
+      [
+       "Mon sac est toujours trop petit pour ce que je prends, c’est ma spécialité.",
+       "My bag is always too small for what I take, it is my speciality.",
+       "Meine Tasche ist immer zu klein für das, was ich mitnehme, das ist meine Spezialität.",
+       "我的包总是装不下我要带的东西，这是我的特长。"
+      ],
+      [
+       "Je connais mal les panneaux, alors je regarde où vont les autres.",
+       "I know signs poorly, so I look at where the others go.",
+       "Ich kenne die Schilder schlecht, also schaue ich, wohin die anderen gehen.",
+       "我看不太懂指示牌，所以看别人往哪儿走。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu fais quoi pour passer le temps ?",
+       "What do you do to pass the time?",
+       "Was machst du, um die Zeit zu vertreiben?",
+       "你怎么打发时间？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu fais sur le quai ?",
+       "What do you do on the platform?",
+       "Was machst du auf dem Bahnsteig?",
+       "你在站台上做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "reading",
+       "examples": [
+        "je lis",
+        "un livre",
+        "un journal",
+        "un magazine",
+        "je lis un livre",
+        "je lis mes messages",
+        "je lis le journal",
+        "je lis un roman"
+       ],
+       "react": [
+        [
+         "Lire dans une gare, c’est un double voyage !",
+         "Reading in a station is a double journey!",
+         "In einem Bahnhof zu lesen ist eine doppelte Reise!",
+         "在车站看书，等于踏上了两趟旅程！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "mon téléphone",
+        "je regarde mon téléphone",
+        "j'écoute de la musique",
+        "j'écris des messages",
+        "je joue",
+        "je regarde des vidéos",
+        "je téléphone",
+        "j'appelle quelqu'un"
+       ],
+       "react": [
+        [
+         "Le téléphone, ça fait passer le temps, mais on rate le quai !",
+         "The phone makes time pass, but you miss the platform!",
+         "Das Handy lässt die Zeit vergehen, aber man verpasst den Bahnsteig!",
+         "手机能打发时间，不过容易错过站台！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "je regarde les gens",
+        "je regarde les trains",
+        "je regarde les départs",
+        "je marche",
+        "je regarde le tableau",
+        "je ne fais rien",
+        "je m'assois",
+        "je regarde autour de moi"
+       ],
+       "react": [
+        [
+         "Regarder les gens, c’est mon passe-temps préféré aussi.",
+         "Watching people is my favourite pastime too.",
+         "Leute zu beobachten ist auch mein liebster Zeitvertreib.",
+         "看人来人往，也是我最爱的消遣。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, un livre, un café, et je regarde les départs.",
+       "Me, a book, a coffee, and I watch the departures.",
+       "Ich, ein Buch, einen Kaffee, und ich schaue auf die Abfahrten.",
+       "我看书、喝咖啡，还看发车信息。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans une gare, on devine les histoires des gens à leurs valises.",
+       "In a station you guess people’s stories from their suitcases.",
+       "Im Bahnhof errät man die Geschichten der Leute an ihren Koffern.",
+       "在车站，你能从行李箱猜出人们的故事。"
+      ],
+      [
+       "Un café de gare, on le boit toujours un peu trop vite.",
+       "A station coffee is always drunk a bit too fast.",
+       "Einen Bahnhofskaffee trinkt man immer ein bisschen zu schnell.",
+       "车站的咖啡，总是喝得有点太快。"
+      ],
+      [
+       "Le plus beau, c’est quand le train arrive et que tout le monde se lève ensemble.",
+       "The best is when the train arrives and everyone stands up together.",
+       "Am schönsten ist, wenn der Zug einfährt und alle gemeinsam aufstehen.",
+       "最美的是火车进站，大家一起站起来的那一刻。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-train-en-retard",
+   "level": "A2",
+   "title": [
+    "Un train en retard",
+    "A late train",
+    "Ein verspäteter Zug",
+    "晚点的火车"
+   ],
+   "opener": {
+    "examples": [
+     "mon train est en retard",
+     "j'ai raté mon train",
+     "le train avait du retard",
+     "hier, mon train est arrivé tard",
+     "le train a eu une heure de retard",
+     "j'attends un train en retard",
+     "j'ai attendu le train longtemps",
+     "mon train est arrivé avec une heure de retard"
+    ],
+    "react": [
+     [
+      "Un train en retard, c’est une histoire qui commence mal, mais qui finit souvent bien.",
+      "A late train is a story that starts badly but often ends well.",
+      "Ein verspäteter Zug ist eine Geschichte, die schlecht beginnt, aber oft gut endet.",
+      "晚点的火车，故事开头不好，结局往往不错。"
+     ]
+    ],
+    "keys": [
+     [
+      "train",
+      "retard",
+      "raté",
+      "attendre",
+      "attendu",
+      "quai",
+      "départ"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu as fait quoi, en attendant ?",
+       "What did you do while waiting?",
+       "Was hast du in der Zwischenzeit gemacht?",
+       "等的时候你做了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as occupé ton temps comment ?",
+       "How did you occupy your time?",
+       "Wie hast du deine Zeit verbracht?",
+       "你是怎么打发时间的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "read",
+       "examples": [
+        "j'ai lu",
+        "un livre",
+        "mon livre",
+        "j'ai lu un journal",
+        "un magazine",
+        "j'ai lu mon livre",
+        "j'ai lu des messages",
+        "j'ai lu mes messages"
+       ],
+       "react": [
+        [
+         "Un bon livre, et le retard devient un cadeau.",
+         "A good book, and the delay becomes a gift.",
+         "Ein gutes Buch, und die Verspätung wird zum Geschenk.",
+         "有本好书，晚点反倒成了礼物。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "un café",
+        "j'ai mangé",
+        "j'ai bu un café",
+        "un sandwich",
+        "j'ai pris un thé",
+        "un croissant",
+        "j'ai mangé quelque chose",
+        "un chocolat"
+       ],
+       "react": [
+        [
+         "Un café ou un croissant, c’est la meilleure réponse à une attente.",
+         "A coffee or a croissant is the best answer to waiting.",
+         "Ein Kaffee oder ein Croissant ist die beste Antwort aufs Warten.",
+         "一杯咖啡或一个可颂，是对付等待的最佳办法。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "j'ai attendu",
+        "je me suis assis",
+        "j'ai regardé les gens",
+        "j'ai marché",
+        "j'ai téléphoné",
+        "j'ai regardé mon téléphone",
+        "j'ai regardé le tableau"
+       ],
+       "react": [
+        [
+         "Parfois, regarder le tableau des départs est un passe-temps à lui seul.",
+         "Sometimes watching the departures board is a pastime on its own.",
+         "Manchmal ist der Blick auf die Abfahrtstafel ein Zeitvertreib für sich.",
+         "有时盯着发车显示屏，本身就是种消遣。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, une fois, j’ai lu mon livre en entier, assise sur ma valise.",
+       "Once I read my whole book, sitting on my suitcase.",
+       "Einmal habe ich mein ganzes Buch gelesen, auf meinem Koffer sitzend.",
+       "有一次我坐在行李箱上，把一整本书读完了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, quand le train a du retard, je note les phrases que j’entends dans mon carnet.",
+       "When the train is late I note the sentences I hear in my notebook.",
+       "Wenn der Zug Verspätung hat, notiere ich die Sätze, die ich höre, in mein Heft.",
+       "火车晚点时，我把听到的句子记在本子上。"
+      ],
+      [
+       "Un retard, c’est surtout du temps qu’on n’avait pas prévu, et qu’on peut aimer.",
+       "A delay is mostly time you had not planned, and you can like it.",
+       "Eine Verspätung ist vor allem Zeit, die man nicht eingeplant hatte, und die man mögen kann.",
+       "晚点其实就是一段没计划的时间，也可以喜欢上它。"
+      ],
+      [
+       "Dans les gares, tout le monde parle plus gentiment quand les trains sont en retard.",
+       "In stations everyone talks more kindly when trains are late.",
+       "In Bahnhöfen sprechen alle freundlicher, wenn die Züge Verspätung haben.",
+       "在车站，火车晚点时，大家说话都更和气。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as prévenu quelqu’un ?",
+       "Did you warn anybody?",
+       "Hast du jemandem Bescheid gesagt?",
+       "你通知了谁吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un t’attendait, de l’autre côté ?",
+       "Was someone waiting for you on the other side?",
+       "Hat jemand am anderen Ende auf dich gewartet?",
+       "那一头有人在等你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, j'ai écrit",
+        "oui, j'ai téléphoné",
+        "j'ai envoyé un message",
+        "oui, j'ai prévenu mes amis",
+        "oui, j'ai appelé",
+        "oui, ma famille",
+        "oui, tout de suite"
+       ],
+       "react": [
+        [
+         "Prévenir, c’est élégant, les gens apprécient toujours.",
+         "Warning is elegant, people always appreciate it.",
+         "Bescheid zu sagen ist elegant, die Leute schätzen das immer.",
+         "提前打个招呼很得体，人们总会领情。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "je n'ai prévenu personne",
+        "non, personne",
+        "non, j'étais seul",
+        "non, pas besoin",
+        "non, j'ai oublié",
+        "non, personne n'attendait",
+        "non, c'était trop tard"
+       ],
+       "react": [
+        [
+         "Pas d’attente à l’arrivée, alors personne n’est inquiet, c’est reposant.",
+         "No one waiting on arrival, so nobody is worried, restful.",
+         "Niemand wartet bei der Ankunft, also macht sich niemand Sorgen, das ist erholsam.",
+         "到站没人等，就没人着急，也挺轻松。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "j'ai envoyé un petit message",
+        "plus tard",
+        "pas tout de suite",
+        "seulement à la fin",
+        "j'ai prévenu un ami",
+        "j'ai prévenu à la fin",
+        "un message court"
+       ],
+       "react": [
+        [
+         "Un petit message suffit, personne n’attend un roman.",
+         "A little message is enough, nobody expects a novel.",
+         "Eine kurze Nachricht genügt, niemand erwartet einen Roman.",
+         "发条短信就够了，没人指望一篇长文。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Oui, j’ai écrit à Léa, et elle m’a envoyé un vocal pour me faire patienter.",
+       "Yes, I wrote to Léa, and she sent a voice message to make me wait.",
+       "Ja, ich habe Léa geschrieben, und sie hat mir eine Sprachnachricht geschickt, damit ich Geduld habe.",
+       "有，我写了信息给蕾雅，她发了条语音让我耐心等。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un message « je suis en retard » fait déjà arriver le sourire de l’autre côté.",
+       "A “I am late” message already makes the smile arrive on the other side.",
+       "Eine „Ich bin spät“-Nachricht lässt das Lächeln schon auf der anderen Seite ankommen.",
+       "一句“我晚点了”，笑容就先一步到了对方那边。"
+      ],
+      [
+       "Moi, dès que je dis « retard », Léa répond avec une photo de Nougat.",
+       "As soon as I say “late”, Léa answers with a photo of Nougat.",
+       "Sobald ich „Verspätung“ sage, antwortet Léa mit einem Foto von Nougat.",
+       "我一说“晚点”，蕾雅就回一张努加的照片。"
+      ],
+      [
+       "Dans un retard, il y a toujours un moment où on rit, même seul.",
+       "In a delay there is always a moment when you laugh, even alone.",
+       "In einer Verspätung gibt es immer einen Moment, in dem man lacht, auch allein.",
+       "晚点的时候总会有个瞬间让你笑出来，哪怕是一个人。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

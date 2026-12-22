@@ -1,0 +1,613 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "un-cadeau-pour-lea",
+   "level": "B1",
+   "title": [
+    "Un cadeau pour une amie",
+    "A gift for a friend",
+    "Ein Geschenk für eine Freundin",
+    "给朋友的礼物"
+   ],
+   "opener": {
+    "examples": [
+     "je cherche un cadeau pour une amie",
+     "je voudrais offrir un disque",
+     "ma sœur adore les disques",
+     "j'ai acheté un livre pour mon ami",
+     "je cherche un cadeau pour mon frère",
+     "je veux un cadeau original",
+     "j'aime choisir un cadeau pour mes amis",
+     "mon amie a un anniversaire"
+    ],
+    "react": [
+     [
+      "Chercher un cadeau, c’est déjà penser à quelqu’un, et c’est très beau.",
+      "Looking for a gift is already thinking of someone, and it is lovely.",
+      "Ein Geschenk zu suchen heißt schon an jemanden zu denken, und das ist schön.",
+      "找礼物本身就是在想念一个人，很美。"
+     ]
+    ],
+    "keys": [
+     [
+      "cadeau",
+      "cadeaux",
+      "offrir",
+      "disque",
+      "disques",
+      "livre",
+      "amie",
+      "ami",
+      "original"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Il ou elle aime quoi, en général ?",
+       "What does he or she like, in general?",
+       "Was mag er oder sie im Allgemeinen?",
+       "他或她一般喜欢什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu sais ce qui lui ferait plaisir ?",
+       "Do you know what would please them?",
+       "Weißt du, was ihm oder ihr Freude machen würde?",
+       "你知道什么会让对方高兴吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "la musique",
+        "le jazz",
+        "les disques",
+        "les concerts",
+        "le rock",
+        "la guitare",
+        "le piano",
+        "les chansons"
+       ],
+       "react": [
+        [
+         "La musique, c’est une valeur sûre, mais il faut le bon genre.",
+         "Music is a safe bet, but you need the right genre.",
+         "Musik ist eine sichere Sache, aber man braucht das richtige Genre.",
+         "音乐是稳妥的选择，但得选对类型。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "books",
+       "examples": [
+        "les livres",
+        "la lecture",
+        "les romans",
+        "la poésie",
+        "les bandes dessinées",
+        "les magazines",
+        "les histoires",
+        "les carnets"
+       ],
+       "react": [
+        [
+         "Un livre, c’est le cadeau que je choisis le mieux, avec un mot dedans.",
+         "A book is the gift I choose best, with a note inside.",
+         "Ein Buch ist das Geschenk, das ich am besten wähle, mit einem Zettel darin.",
+         "书是我最会挑的礼物，里面再夹张字条。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "things",
+       "examples": [
+        "les plantes",
+        "la cuisine",
+        "le thé",
+        "les bougies",
+        "le sport",
+        "les voyages",
+        "la mode",
+        "les objets pour la maison"
+       ],
+       "react": [
+        [
+         "Des goûts bien précis, ça aide à choisir.",
+         "Very precise tastes help choose.",
+         "Ganz bestimmte Vorlieben helfen bei der Auswahl.",
+         "口味明确的话，选起来就容易。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Léa aime les disques, le vieux jazz, les pochettes colorées.",
+       "Léa likes records, old jazz, colourful sleeves.",
+       "Léa mag Schallplatten, alten Jazz, bunte Hüllen.",
+       "蕾雅喜欢唱片、老爵士、色彩缤纷的封套。"
+      ]
+     ],
+     "taken": [
+      [
+       "Pour trouver une idée, j’écoute les gens parler des petites choses qu’ils regardent.",
+       "To find an idea I listen to people talk about the little things they look at.",
+       "Um eine Idee zu finden, höre ich zu, wenn Leute von den kleinen Dingen sprechen, die sie anschauen.",
+       "为了找灵感，我听人们说起他们留意的小东西。"
+      ],
+      [
+       "Un bon cadeau, je crois, dit « je t’ai écoutée » plus que « je t’ai gâtée ».",
+       "A good gift, I think, says “I listened to you” more than “I spoiled you”.",
+       "Ein gutes Geschenk sagt, glaube ich, „ich habe dir zugehört“ mehr als „ich habe dich verwöhnt“.",
+       "我觉得好礼物说的是“我听你说过”，而不是“我宠着你”。"
+      ],
+      [
+       "Hugo, lui, voudrait offrir un camion à tout le monde, et il le dit avec conviction.",
+       "Hugo would like to give a truck to everyone, and he says it with conviction.",
+       "Hugo würde allen einen Lastwagen schenken wollen, und er sagt es mit Überzeugung.",
+       "雨果想送每个人一辆卡车，而且说得很坚定。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu l’as trouvé, finalement ?",
+       "Did you find it, finally?",
+       "Hast du es am Ende gefunden?",
+       "你最后找到了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça y est, tu as une idée ?",
+       "That is it, you have an idea?",
+       "Na, hast du eine Idee?",
+       "好了，你有主意了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, enfin",
+        "oui, j'ai trouvé",
+        "oui, c'est un livre",
+        "oui, je crois",
+        "oui, après une longue recherche",
+        "oui, c'est fait",
+        "oui, c'est un disque"
+       ],
+       "react": [
+        [
+         "Trouvé ! Tu peux enfin respirer et emballer.",
+         "Found! You can finally breathe and wrap.",
+         "Gefunden! Du kannst endlich aufatmen und einpacken.",
+         "找到了！终于可以松口气去包装了。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas encore",
+        "non, je cherche toujours",
+        "non, je n'ai pas d'idée",
+        "non, c'est compliqué",
+        "non, je suis perdu",
+        "non, rien de bien",
+        "pas du tout"
+       ],
+       "react": [
+        [
+         "Ça viendra, les bonnes idées arrivent quand on ne les cherche plus.",
+         "It will come, good ideas arrive when you stop looking.",
+         "Das kommt, gute Ideen kommen, wenn man nicht mehr sucht.",
+         "会有的，好点子往往在你不找的时候出现。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "presque",
+        "j'hésite",
+        "j'ai deux idées",
+        "peut-être",
+        "je crois",
+        "j'ai une piste",
+        "un peu",
+        "pas sûr"
+       ],
+       "react": [
+        [
+         "Deux idées, c’est déjà un bon début, il reste à choisir.",
+         "Two ideas is already a good start, you still need to choose.",
+         "Zwei Ideen sind schon ein guter Anfang, nun muss man wählen.",
+         "有两个想法已是好开头，剩下的就是选。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, un disque d’occasion, avec une petite rayure qui fait un son à elle.",
+       "Yes, a second-hand record with a little scratch that has a sound of its own.",
+       "Ja, eine gebrauchte Platte mit einem kleinen Kratzer, der einen eigenen Klang hat.",
+       "找到了，一张二手唱片，有道小划痕，自带一种声音。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’ai souvent trois idées, et j’en cache deux dans mon carnet pour plus tard.",
+       "I often have three ideas and hide two in my notebook for later.",
+       "Ich habe oft drei Ideen und verstecke zwei in meinem Heft für später.",
+       "我常常有三个主意，把两个藏在本子里留作以后用。"
+      ],
+      [
+       "Le meilleur moment, c’est quand l’autre ouvre le paquet, on ne regarde que son visage.",
+       "The best moment is when the other opens the parcel, you only watch their face.",
+       "Der schönste Moment ist, wenn der andere das Paket öffnet, man schaut nur auf sein Gesicht.",
+       "最好的时刻是对方拆礼物时，你只看着他的脸。"
+      ],
+      [
+       "Un cadeau réussi, à mon avis, ne se mesure pas à sa taille, mais à son attention.",
+       "A successful gift, in my view, is not measured by size but by attention.",
+       "Ein gelungenes Geschenk misst sich meiner Meinung nach nicht an der Größe, sondern an der Aufmerksamkeit.",
+       "我觉得成功的礼物不在大小，而在用心。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-livre-de-la-semaine",
+   "level": "B1",
+   "title": [
+    "Une librairie",
+    "A bookshop",
+    "Eine Buchhandlung",
+    "书店"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime aller à la librairie",
+     "je passe du temps dans les librairies",
+     "je pousse la porte de la librairie",
+     "je vais à la librairie le samedi",
+     "je vais à la bibliothèque",
+     "je discute avec le libraire",
+     "j'adore l'odeur d'une librairie"
+    ],
+    "react": [
+     [
+      "Une librairie, c’est un lieu qui sent le papier et la patience, ma maison préférée.",
+      "A bookshop is a place that smells of paper and patience, my favourite house.",
+      "Eine Buchhandlung ist ein Ort, der nach Papier und Geduld riecht, mein liebstes Haus.",
+      "书店是一个带着纸张和耐心气味的地方，是我最爱的家。"
+     ]
+    ],
+    "keys": [
+     [
+      "librairie",
+      "libraire",
+      "bibliothèque",
+      "rayons"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu parles avec le libraire ?",
+       "Do you talk with the bookseller?",
+       "Sprichst du mit dem Buchhändler?",
+       "你会跟书店老板聊天吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu demandes conseil au libraire ?",
+       "Do you ask the bookseller for advice?",
+       "Fragst du den Buchhändler um Rat?",
+       "你会向店员请教吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, j'aime ça",
+        "oui, il me connaît",
+        "oui, j'ai besoin de conseils",
+        "oui, toujours",
+        "oui, il est sympa",
+        "oui, je demande conseil"
+       ],
+       "react": [
+        [
+         "Un libraire qui connaît ses lecteurs, c’est un vrai trésor de quartier.",
+         "A bookseller who knows their readers is a real neighbourhood treasure.",
+         "Ein Buchhändler, der seine Leser kennt, ist ein echter Schatz des Viertels.",
+         "认识读者的书店老板，是街区的真正宝贝。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rarement",
+        "non, je préfère chercher seul",
+        "non, je regarde seul",
+        "non, jamais",
+        "non, je lis les résumés",
+        "non, je suis timide",
+        "non, pas besoin"
+       ],
+       "react": [
+        [
+         "Chercher seul, c’est un plaisir : on se perd entre les rayons.",
+         "Looking alone is a pleasure: you get lost among the shelves.",
+         "Allein zu suchen ist ein Vergnügen: Man verliert sich zwischen den Regalen.",
+         "自己找是一种乐趣：在书架之间迷路。"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "un peu",
+        "quand je ne sais pas",
+        "quand il y a peu de monde",
+        "si je n'ai pas d'idée",
+        "quand je cherche un cadeau",
+        "si je suis perdu"
+       ],
+       "react": [
+        [
+         "Quand on ne sait pas, c’est une bonne raison de demander.",
+         "When you do not know, it is a good reason to ask.",
+         "Wenn man es nicht weiß, ist das ein guter Grund zu fragen.",
+         "不知道的时候，正是开口问的好理由。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui, il m’a déjà conseillé deux livres que j’ai adorés.",
+       "Yes, he already advised me two books I loved.",
+       "Ja, er hat mir schon zwei Bücher empfohlen, die ich geliebt habe.",
+       "会，他曾推荐过两本我很喜欢的书。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un libraire, c’est quelqu’un qui a déjà lu ce qu’on cherche, ou presque.",
+       "A bookseller is someone who has already read what you look for, or almost.",
+       "Ein Buchhändler ist jemand, der schon gelesen hat, was man sucht, oder fast.",
+       "书店老板差不多已经读过你想找的那本书。"
+      ],
+      [
+       "J’ai toujours un livre dans mon sac, au cas où l’attente serait longue.",
+       "I always have a book in my bag, in case the wait is long.",
+       "Ich habe immer ein Buch in der Tasche, falls das Warten lang wird.",
+       "我包里总有一本书，万一要等很久。"
+      ],
+      [
+       "Chez moi, la pile de livres à lire est plus haute que la table de nuit.",
+       "At mine the pile of books to read is taller than the bedside table.",
+       "Bei mir ist der Stapel ungelesener Bücher höher als der Nachttisch.",
+       "我家待读的书堆得比床头柜还高。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu lis un livre à la fois ?",
+       "Do you read one book at a time?",
+       "Liest du ein Buch auf einmal?",
+       "你一次只读一本吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as plusieurs livres en même temps ?",
+       "Do you have several books at the same time?",
+       "Hast du mehrere Bücher gleichzeitig?",
+       "你同时读好几本吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "one",
+       "examples": [
+        "un seul",
+        "un à la fois",
+        "un livre à la fois",
+        "un seul livre",
+        "je finis avant d'en commencer un autre",
+        "un à la fois, toujours",
+        "un seul, jusqu'à la fin",
+        "seulement un"
+       ],
+       "react": [
+        [
+         "Un seul livre, on lui reste fidèle, c’est beau.",
+         "One book, you stay faithful to it, that is lovely.",
+         "Ein einziges Buch, man bleibt ihm treu, das ist schön.",
+         "一次一本，对它忠诚，这很美。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "several",
+       "examples": [
+        "plusieurs",
+        "deux ou trois",
+        "trois en même temps",
+        "plusieurs livres",
+        "quatre",
+        "beaucoup",
+        "je lis plusieurs livres",
+        "un peu de tout"
+       ],
+       "react": [
+        [
+         "Plusieurs à la fois, on choisit selon l’humeur, je fais pareil.",
+         "Several at once, you choose by mood, I do the same.",
+         "Mehrere gleichzeitig, man wählt nach Stimmung, ich mache es genauso.",
+         "同时读几本，看心情选，我也这样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "depends",
+       "examples": [
+        "ça dépend",
+        "selon l'humeur",
+        "selon le livre",
+        "ça dépend du livre",
+        "selon la saison",
+        "selon l'envie",
+        "parfois un, parfois deux",
+        "ça dépend du moment"
+       ],
+       "react": [
+        [
+         "Selon le livre, on sait vite combien on en lit.",
+         "Depending on the book you know quickly how many you read.",
+         "Je nach Buch weiß man schnell, wie viele man liest.",
+         "看是哪本书，很快就知道会读几本。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, trois en même temps : un dans le sac, un sur la table, un au lit.",
+       "Three at once: one in the bag, one on the table, one in bed.",
+       "Drei gleichzeitig: eins in der Tasche, eins auf dem Tisch, eins im Bett.",
+       "我同时读三本：包里一本，桌上一本，床上一本。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un livre, ça se lit mieux avec une tasse de thé et un fauteuil vert.",
+       "A book reads better with a cup of tea and a green armchair.",
+       "Ein Buch liest sich besser mit einer Tasse Tee und einem grünen Sessel.",
+       "书配一杯茶和一把绿扶手椅，读起来更好。"
+      ],
+      [
+       "Je laisse souvent des petits papiers dans mes livres, ils servent de marque-pages.",
+       "I often leave little papers in my books, they serve as bookmarks.",
+       "Ich lasse oft kleine Zettel in meinen Büchern, sie dienen als Lesezeichen.",
+       "我常在书里夹小纸条，当书签用。"
+      ],
+      [
+       "Un livre qu’on ne finit pas, on ne l’abandonne pas, on le met de côté pour plus tard.",
+       "A book you do not finish is not abandoned, it is set aside for later.",
+       "Ein Buch, das man nicht beendet, gibt man nicht auf, man legt es für später beiseite.",
+       "没读完的书不叫放弃，只是先放一放。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

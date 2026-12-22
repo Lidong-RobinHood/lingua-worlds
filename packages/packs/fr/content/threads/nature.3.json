@@ -1,0 +1,918 @@
+{
+ "version": 1,
+ "topic": "nature",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-jardin-de-jeanne",
+   "level": "B1",
+   "title": [
+    "Le jardin de ma grand-mère",
+    "My grandmother’s garden",
+    "Der Garten meiner Großmutter",
+    "外婆的花园"
+   ],
+   "opener": {
+    "examples": [
+     "l'année dernière, j'ai visité le jardin de ma grand-mère",
+     "hier, j'ai pensé au jardin de ma grand-mère",
+     "samedi dernier, je suis allée dans un jardin",
+     "ma grand-mère avait un grand jardin",
+     "l'année dernière, j'ai travaillé dans le jardin de mes grands-parents",
+     "j'ai fait de la confiture avec les fruits du jardin",
+     "hier, j'ai planté des fleurs",
+     "j'ai fait un bouquet avec les fleurs du jardin"
+    ],
+    "react": [
+     [
+      "Le jardin d’une grand-mère, c’est souvent le premier paradis qu’on connaît.",
+      "A grandmother’s garden is often the first paradise one knows.",
+      "Der Garten einer Großmutter ist oft das erste Paradies, das man kennt.",
+      "外婆的花园，往往是人认识的第一个乐园。"
+     ]
+    ],
+    "keys": [
+     [
+      "jardin",
+      "grand-mère",
+      "planté",
+      "cueilli",
+      "confiture",
+      "fruits",
+      "potager",
+      "fleurs"
+     ]
+    ],
+    "next": "s1"
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qui poussait, dans ce jardin ?",
+       "What grew in that garden?",
+       "Was wuchs in diesem Garten?",
+       "那个花园里种些什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y avait quoi, dans ce jardin ?",
+       "What was in that garden?",
+       "Was gab es in diesem Garten?",
+       "那个花园里有些什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "veg",
+       "examples": [
+        "des légumes",
+        "des tomates",
+        "des carottes",
+        "des pommes de terre",
+        "des salades",
+        "des haricots",
+        "des courgettes",
+        "un potager"
+       ],
+       "react": [
+        [
+         "Un potager, c’est un jardin qui nourrit, je trouve ça très beau.",
+         "A vegetable patch is a garden that feeds, I find that very beautiful.",
+         "Ein Gemüsegarten ernährt, das finde ich sehr schön.",
+         "菜园是能养人的花园，我觉得很美。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fruit",
+       "examples": [
+        "des fruits",
+        "des pommes",
+        "des fraises",
+        "des poires",
+        "des cerises",
+        "un pommier",
+        "un cerisier",
+        "des framboises"
+       ],
+       "react": [
+        [
+         "Des fruits qu’on cueille soi-même, c’est le meilleur goût de l’été.",
+         "Fruit you pick yourself is the best taste of summer.",
+         "Obst, das man selbst pflückt, ist der beste Geschmack des Sommers.",
+         "自己摘的水果，是夏天最好的味道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "flowers",
+       "examples": [
+        "des fleurs",
+        "des roses",
+        "des tulipes",
+        "des herbes",
+        "du jasmin",
+        "des fleurs sauvages",
+        "des fleurs jaunes",
+        "des arbres"
+       ],
+       "react": [
+        [
+         "Un jardin de fleurs, c’est un tableau qui change chaque semaine.",
+         "A flower garden is a painting that changes each week.",
+         "Ein Blumengarten ist ein Gemälde, das sich jede Woche verändert.",
+         "花园是一幅每周都在变的画。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez Jeanne, des tomates, des fraisiers et un grand pommier.",
+       "At Jeanne’s, tomatoes, strawberry plants and a big apple tree.",
+       "Bei Jeanne: Tomaten, Erdbeeren und ein großer Apfelbaum.",
+       "在珍妮家：番茄、草莓，还有一棵大苹果树。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chaque fruit avait un nom, et Jeanne disait « celle-là est pour toi ».",
+       "Every fruit had a name, and Jeanne said “this one is for you”.",
+       "Jede Frucht hatte einen Namen, und Jeanne sagte „diese ist für dich“.",
+       "每个水果都有名字，珍妮会说“这个是给你的”。"
+      ],
+      [
+       "Dans un jardin, on apprend à attendre, parce que rien ne pousse plus vite.",
+       "In a garden you learn to wait, because nothing grows faster.",
+       "In einem Garten lernt man zu warten, denn nichts wächst schneller.",
+       "在花园里人学会等待，因为什么也长不快。"
+      ],
+      [
+       "Ma mère garde encore le pommier, et personne ne l’a jamais taillé.",
+       "My mother still keeps the apple tree, and nobody has ever pruned it.",
+       "Meine Mutter hat den Apfelbaum noch, und niemand hat ihn je geschnitten.",
+       "我妈妈还留着那棵苹果树，从来没人修剪过它。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu y travaillais avec elle ?",
+       "Did you work there with her?",
+       "Hast du dort mit ihr gearbeitet?",
+       "你跟她一起在那儿干活吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu l’aidais, dans le jardin ?",
+       "Did you help her in the garden?",
+       "Hast du ihr im Garten geholfen?",
+       "你在花园里帮她吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, je l'aidais",
+        "oui, tous les étés",
+        "oui, j'arrosais",
+        "oui, je plantais",
+        "oui, avec plaisir",
+        "oui, je cueillais des fruits"
+       ],
+       "react": [
+        [
+         "Aider au jardin, c’est apprendre sans s’en rendre compte.",
+         "Helping in the garden is learning without noticing.",
+         "Im Garten zu helfen heißt lernen, ohne es zu merken.",
+         "在花园里帮忙，是不知不觉间学会东西。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "non, j'étais trop petit",
+        "non, je regardais",
+        "non, je jouais",
+        "non, je lisais",
+        "non, je mangeais",
+        "non, pas du tout"
+       ],
+       "react": [
+        [
+         "Regarder aussi, c’est une manière d’être là.",
+         "Watching too is a way of being there.",
+         "Zuzuschauen ist auch eine Art, dabei zu sein.",
+         "在旁边看着，也是一种陪伴。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "parfois",
+        "de temps en temps",
+        "quelquefois",
+        "un petit peu",
+        "quand je venais",
+        "pendant les vacances",
+        "un peu, mais pas beaucoup"
+       ],
+       "react": [
+        [
+         "Un peu, c’est déjà beaucoup pour un enfant.",
+         "A little is already a lot for a child.",
+         "Ein bisschen ist für ein Kind schon viel.",
+         "对一个孩子来说，一点点已经很多。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, je tenais le panier, et je mangeais les fraises.",
+       "Yes, I held the basket, and ate the strawberries.",
+       "Ja, ich hielt den Korb und aß die Erdbeeren.",
+       "有，我拿篮子，同时偷吃草莓。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les fraises, on les mangeait dans le jardin avant qu’elles arrivent à la cuisine.",
+       "We ate the strawberries in the garden before they reached the kitchen.",
+       "Die Erdbeeren aßen wir im Garten, bevor sie die Küche erreichten.",
+       "草莓还没进厨房，就先在花园里被我们吃掉了。"
+      ],
+      [
+       "Jeanne disait que le jardin était son bureau, et que les plantes étaient ses collègues.",
+       "Jeanne said the garden was her office, and the plants her colleagues.",
+       "Jeanne sagte, der Garten sei ihr Büro und die Pflanzen ihre Kollegen.",
+       "珍妮说花园是她的办公室，植物是她的同事。"
+      ],
+      [
+       "Chez moi, tout ce que je cuisine avec de la menthe me rappelle ce jardin.",
+       "At mine everything I cook with mint reminds me of that garden.",
+       "Bei mir erinnert mich alles, was ich mit Minze koche, an diesen Garten.",
+       "在我家，凡是用薄荷做的菜都让我想起那个花园。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-pique-nique",
+   "level": "B1",
+   "title": [
+    "Un pique-nique",
+    "A picnic",
+    "Ein Picknick",
+    "野餐"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime les pique-niques",
+     "ce week-end, on fait un pique-nique",
+     "je prépare un pique-nique pour demain",
+     "on mange dehors quand il fait beau",
+     "je vais faire un pique-nique avec mes amis",
+     "j'aime manger sur l'herbe",
+     "pour un pique-nique, j'apporte une couverture",
+     "on va au bord de l'eau pour manger"
+    ],
+    "react": [
+     [
+      "Un pique-nique, c’est un repas sans murs, et tout a plus de goût.",
+      "A picnic is a meal without walls, and everything tastes better.",
+      "Ein Picknick ist ein Essen ohne Wände, und alles schmeckt besser.",
+      "野餐是没有墙的一餐，什么都更好吃。"
+     ]
+    ],
+    "keys": [
+     [
+      "pique-nique",
+      "pique-niques",
+      "couverture",
+      "herbe",
+      "manger dehors",
+      "panier",
+      "sandwich"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu prépares quoi, d’habitude ?",
+       "What do you usually prepare?",
+       "Was bereitest du normalerweise vor?",
+       "你通常准备些什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu mets dans le panier ?",
+       "What do you put in the basket?",
+       "Was packst du in den Korb?",
+       "你在篮子里放什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sandwich",
+       "examples": [
+        "des sandwichs",
+        "un sandwich",
+        "du pain",
+        "du jambon",
+        "des tartines",
+        "du fromage",
+        "des baguettes",
+        "des salades"
+       ],
+       "react": [
+        [
+         "Un bon sandwich et une belle vue, il ne faut pas plus.",
+         "A good sandwich and a lovely view, you need nothing more.",
+         "Ein gutes Sandwich und eine schöne Aussicht, mehr braucht man nicht.",
+         "一个好三明治加一片好风景，就足够了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fruit",
+       "examples": [
+        "des fruits",
+        "des fraises",
+        "des pommes",
+        "des cerises",
+        "du raisin",
+        "un melon",
+        "des abricots",
+        "des tomates"
+       ],
+       "react": [
+        [
+         "Des fruits au soleil, c’est le dessert le plus simple.",
+         "Fruit in the sun is the simplest dessert.",
+         "Obst in der Sonne ist das einfachste Dessert.",
+         "阳光下的水果，是最简单的甜点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "cake",
+       "examples": [
+        "un gâteau",
+        "des biscuits",
+        "du chocolat",
+        "une tarte",
+        "des gâteaux",
+        "une quiche",
+        "du thé",
+        "un thermos de thé"
+       ],
+       "react": [
+        [
+         "Un gâteau fait maison, tout le monde le remarque.",
+         "A homemade cake, everyone notices it.",
+         "Einen selbstgebackenen Kuchen bemerkt jeder.",
+         "自制蛋糕，人人都会注意到。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, du pain, du fromage, des tomates et une grande bouteille d’eau.",
+       "Bread, cheese, tomatoes and a big bottle of water.",
+       "Brot, Käse, Tomaten und eine große Flasche Wasser.",
+       "我带面包、奶酪、番茄，还有一大瓶水。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans mon panier, il y a toujours une serviette de plus, parce que quelqu’un oublie.",
+       "There is always one more napkin in my basket, because someone forgets.",
+       "In meinem Korb ist immer eine Serviette mehr, weil jemand sie vergisst.",
+       "我的篮子里总是多一张餐巾，因为总有人忘带。"
+      ],
+      [
+       "Le fromage et la tomate au soleil, c’est une odeur de vacances.",
+       "Cheese and tomato in the sun, that is the smell of holidays.",
+       "Käse und Tomate in der Sonne, das ist der Duft von Ferien.",
+       "阳光下的奶酪和番茄，是假期的味道。"
+      ],
+      [
+       "Pour moi, la couverture compte plus que le menu, il faut un bon endroit.",
+       "For me the blanket matters more than the menu, you need a good spot.",
+       "Für mich ist die Decke wichtiger als das Menü, man braucht einen guten Platz.",
+       "对我来说，毯子比菜单重要，得有个好位置。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu choisis comment l’endroit ?",
+       "How do you choose the spot?",
+       "Wie wählst du den Platz aus?",
+       "你怎么挑地方？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui fait un bon endroit, pour toi ?",
+       "What makes a good spot, for you?",
+       "Was macht für dich einen guten Platz aus?",
+       "对你来说，什么样的地方才算好？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shade",
+       "examples": [
+        "de l'ombre",
+        "un arbre",
+        "de la fraîcheur",
+        "un coin tranquille",
+        "sous un arbre",
+        "à l'ombre",
+        "un endroit frais",
+        "un grand arbre"
+       ],
+       "react": [
+        [
+         "L’ombre d’un grand arbre, ça change tout, surtout en été.",
+         "The shade of a big tree changes everything, especially in summer.",
+         "Der Schatten eines großen Baumes verändert alles, besonders im Sommer.",
+         "大树的阴凉改变一切，尤其在夏天。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "view",
+       "examples": [
+        "une belle vue",
+        "la vue",
+        "un joli paysage",
+        "de l'eau",
+        "le lac",
+        "la rivière",
+        "la montagne",
+        "un point de vue"
+       ],
+       "react": [
+        [
+         "Une belle vue donne un goût à tout ce qu’on mange.",
+         "A lovely view gives a taste to all one eats.",
+         "Eine schöne Aussicht gibt allem, was man isst, Geschmack.",
+         "好风景让吃进去的东西都更有味。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "du calme",
+        "pas de bruit",
+        "peu de gens",
+        "un endroit calme",
+        "la tranquillité",
+        "de l'espace",
+        "un endroit sans foule",
+        "du silence"
+       ],
+       "react": [
+        [
+         "Du calme, des amis, de quoi manger, il ne manque rien.",
+         "Calm, friends, something to eat, nothing is missing.",
+         "Ruhe, Freunde, etwas zu essen, es fehlt nichts.",
+         "安静、朋友、食物，什么都不缺了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, un arbre pour l’ombre et pas trop de monde autour.",
+       "A tree for shade and not too many people around.",
+       "Ein Baum für den Schatten und nicht zu viele Leute ringsum.",
+       "要有棵树遮阴，周围别太多人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les meilleurs endroits se trouvent souvent en marchant dix minutes de plus.",
+       "The best spots are often found by walking ten minutes more.",
+       "Die besten Plätze findet man oft, wenn man zehn Minuten weiter geht.",
+       "最好的地方，往往要再多走十分钟才找得到。"
+      ],
+      [
+       "Chez nous, il y a toujours quelqu’un qui apporte une guitare, mais rarement l’eau.",
+       "At ours someone always brings a guitar, but rarely the water.",
+       "Bei uns bringt immer jemand eine Gitarre mit, aber selten das Wasser.",
+       "我们这儿总有人带吉他，却很少有人带水。"
+      ],
+      [
+       "Je crois qu’un repas dehors est plus lent, et c’est ce que j’aime.",
+       "I think a meal outside is slower, and that is what I like.",
+       "Ich glaube, ein Essen draußen ist langsamer, und das mag ich.",
+       "我觉得在户外吃饭更慢，这正是我喜欢的。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-bouquet-du-marche",
+   "level": "B1",
+   "title": [
+    "Les fleurs du marché",
+    "Market flowers",
+    "Blumen vom Markt",
+    "市场上的花"
+   ],
+   "opener": {
+    "examples": [
+     "j'achète des fleurs au marché",
+     "chaque semaine, je prends un petit bouquet",
+     "j'aime les fleurs de saison",
+     "je mets des fleurs sur ma table",
+     "le marchand de fleurs est sympa",
+     "j'aime les couleurs du marché",
+     "mon marchand de fleurs me connaît",
+     "je choisis mes fleurs selon les saisons"
+    ],
+    "react": [
+     [
+      "Un bouquet du marché, c’est un petit morceau de saison dans un vase.",
+      "A market bouquet is a small piece of the season in a vase.",
+      "Ein Marktstrauß ist ein kleines Stück Jahreszeit in der Vase.",
+      "市场上的花束，是一小块季节放进了花瓶。"
+     ]
+    ],
+    "keys": [
+     [
+      "fleurs",
+      "bouquet",
+      "marchand",
+      "saison",
+      "couleurs",
+      "pivoines",
+      "tulipes",
+      "roses"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Comment tu les choisis ?",
+       "How do you choose them?",
+       "Wie wählst du sie aus?",
+       "你怎么挑？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu les prends selon quoi ?",
+       "What do you pick them by?",
+       "Wonach wählst du sie?",
+       "你依据什么挑？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "colour",
+       "examples": [
+        "selon la couleur",
+        "les couleurs",
+        "je prends les plus belles",
+        "celles qui me plaisent",
+        "la couleur",
+        "les fleurs jaunes",
+        "les fleurs rouges",
+        "les couleurs vives"
+       ],
+       "react": [
+        [
+         "Les couleurs, c’est ce qui parle en premier, et ça se comprend.",
+         "Colours speak first, and that is understandable.",
+         "Die Farben sprechen zuerst, und das ist verständlich.",
+         "颜色最先开口，这很好理解。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "season",
+       "examples": [
+        "selon la saison",
+        "les fleurs de saison",
+        "celles de la saison",
+        "ce qui pousse en ce moment",
+        "les fleurs du moment",
+        "les fleurs du printemps",
+        "en été, les tournesols",
+        "en hiver, les branches"
+       ],
+       "react": [
+        [
+         "De saison, c’est toujours le meilleur choix, pour l’odeur aussi.",
+         "In season is always the best choice, for the scent too.",
+         "Aus der Saison ist immer die beste Wahl, auch für den Duft.",
+         "当季永远是最佳选择，香气也是。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "advice",
+       "examples": [
+        "je demande conseil",
+        "le marchand",
+        "un conseil",
+        "je me laisse conseiller",
+        "j'écoute le marchand",
+        "j'écoute le vendeur",
+        "je demande à la dame",
+        "je ne sais pas, alors je demande"
+       ],
+       "react": [
+        [
+         "Un bon marchand connaît ses fleurs par leur prénom, je lui fais confiance.",
+         "A good seller knows their flowers by first name, I trust them.",
+         "Ein guter Händler kennt seine Blumen beim Vornamen, ich vertraue ihm.",
+         "好卖花人连每种花的名字都认得，我信任他们。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, selon les couleurs, et selon ce que le marchand me conseille.",
+       "Me, by colour, and by what the seller advises.",
+       "Ich nach den Farben und nach dem, was der Händler mir rät.",
+       "我看颜色，也看卖花人的推荐。"
+      ]
+     ],
+     "taken": [
+      [
+       "Mon fleuriste m’a appris que les tulipes continuent de pousser dans le vase.",
+       "My florist taught me that tulips keep growing in the vase.",
+       "Mein Blumenhändler hat mir beigebracht, dass Tulpen in der Vase weiterwachsen.",
+       "我的花店老板告诉我，郁金香在花瓶里还会继续长。"
+      ],
+      [
+       "Un bouquet, c’est le moyen le plus facile d’avoir un peu de printemps en hiver.",
+       "A bouquet is the easiest way to have a bit of spring in winter.",
+       "Ein Strauß ist der einfachste Weg, im Winter ein wenig Frühling zu haben.",
+       "一束花是冬天里拥有一点春天的最简单办法。"
+      ],
+      [
+       "Moi, je change l’eau du vase tous les deux jours, comme ma grand-mère le faisait.",
+       "I change the vase water every two days, as my grandmother did.",
+       "Ich wechsle das Vasenwasser alle zwei Tage, wie es meine Großmutter tat.",
+       "我每两天换一次花瓶水，像我外婆过去那样。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu les mets où ?",
+       "Where do you put them?",
+       "Wohin stellst du sie?",
+       "你把花放在哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans quelle pièce tu aimes les voir ?",
+       "In which room do you like to see them?",
+       "In welchem Zimmer siehst du sie gern?",
+       "你喜欢在哪个房间看到它们？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "kitchen",
+       "examples": [
+        "dans la cuisine",
+        "sur la table",
+        "à côté du lit",
+        "sur la table de la cuisine",
+        "sur le comptoir",
+        "près de l'évier",
+        "dans l'entrée",
+        "dans la salle à manger"
+       ],
+       "react": [
+        [
+         "Dans la cuisine, on les voit cent fois par jour, c’est bien.",
+         "In the kitchen you see them a hundred times a day, that is good.",
+         "In der Küche sieht man sie hundertmal am Tag, das ist gut.",
+         "放在厨房，一天要看上百次，很好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "living",
+       "examples": [
+        "dans le salon",
+        "au salon",
+        "sur la table basse",
+        "près de la fenêtre",
+        "sur une étagère",
+        "près du canapé",
+        "dans le séjour",
+        "sur la cheminée"
+       ],
+       "react": [
+        [
+         "Au salon, elles font un peu d’effet, et les invités les remarquent.",
+         "In the living room they make a bit of an effect, and guests notice them.",
+         "Im Wohnzimmer machen sie etwas her, und Gäste bemerken sie.",
+         "放在客厅，会有点气氛，客人也会注意到。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bedroom",
+       "examples": [
+        "dans la chambre",
+        "près de mon lit",
+        "sur ma table de nuit",
+        "sur mon bureau",
+        "dans mon bureau",
+        "au travail",
+        "sur la table de nuit",
+        "à côté de mon lit"
+       ],
+       "react": [
+        [
+         "Près du lit, on s’endort avec un peu de jardin, c’est doux.",
+         "Near the bed you fall asleep with a bit of garden, it is gentle.",
+         "Neben dem Bett schläft man mit ein bisschen Garten ein, das ist sanft.",
+         "放在床边，带着一点花园入睡，很温柔。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, sur la table de la cuisine, pour les voir en mangeant.",
+       "On the kitchen table, to see them while eating.",
+       "Auf dem Küchentisch, um sie beim Essen zu sehen.",
+       "我放在厨房的桌上，吃饭时看得到。"
+      ]
+     ],
+     "taken": [
+      [
+       "Le matin, je regarde mon bouquet avant mon téléphone, et la journée commence mieux.",
+       "In the morning I look at my bouquet before my phone, and the day starts better.",
+       "Morgens schaue ich meinen Strauß an, bevor ich mein Handy anschaue, und der Tag beginnt besser.",
+       "早上我先看花，再看手机，一天开头更好。"
+      ],
+      [
+       "Quand les fleurs fanent, je les garde un peu séchées dans un livre.",
+       "When the flowers fade I keep them a bit dried in a book.",
+       "Wenn die Blumen welken, bewahre ich sie getrocknet in einem Buch auf.",
+       "花谢了，我就把它们压干夹在书里留一阵。"
+      ],
+      [
+       "Un jour, je voudrais apprendre à faire un bouquet toute seule, comme les fleuristes.",
+       "One day I would like to learn to make a bouquet myself, like florists.",
+       "Eines Tages möchte ich lernen, einen Strauß allein zu binden, wie die Floristen.",
+       "有一天我想学会自己扎花束，像花店师傅那样。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

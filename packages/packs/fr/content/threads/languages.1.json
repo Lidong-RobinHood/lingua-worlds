@@ -1,0 +1,873 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "pourquoi-le-francais",
+   "level": "A1",
+   "title": [
+    "Pourquoi le français ?",
+    "Why French?",
+    "Warum Französisch?",
+    "为什么学法语？"
+   ],
+   "opener": {
+    "examples": [
+     "j'apprends le français pour mon travail",
+     "j'apprends le français parce que j'aime la France",
+     "j'étudie le français depuis un an",
+     "je veux parler français",
+     "j'apprends le français pour voyager",
+     "j'apprends le français pour mes amis",
+     "j'étudie le français à l'école",
+     "je veux vivre en France un jour"
+    ],
+    "react": [
+     [
+      "Oh, merci d’avoir choisi ma langue, elle a besoin d’amis !",
+      "Oh, thanks for choosing my language, it needs friends!",
+      "Oh, danke, dass du meine Sprache gewählt hast, sie braucht Freunde!",
+      "哦，谢谢你选了我的语言，它正缺朋友呢！"
+     ]
+    ],
+    "keys": [
+     [
+      "français",
+      "francais",
+      "apprends",
+      "apprendre",
+      "étudie",
+      "étudier",
+      "langue",
+      "parler français"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu l’apprends depuis longtemps ?",
+       "Have you been learning it for long?",
+       "Lernst du es schon lange?",
+       "你学了很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu apprends depuis des années ?",
+       "Have you been learning for years?",
+       "Lernst du seit Jahren?",
+       "你学了好几年了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "depuis longtemps",
+        "depuis cinq ans",
+        "depuis dix ans",
+        "depuis l'école",
+        "depuis trois ans",
+        "oui, longtemps",
+        "depuis toujours",
+        "plusieurs années"
+       ],
+       "react": [
+        [
+         "Tu as de la patience, bravo !",
+         "You have patience, bravo!",
+         "Du hast Geduld, bravo!",
+         "你很有耐心，真棒！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "short",
+       "examples": [
+        "depuis peu",
+        "depuis un mois",
+        "depuis quelques semaines",
+        "depuis un an",
+        "depuis six mois",
+        "non, pas longtemps",
+        "je commence",
+        "depuis l'année dernière"
+       ],
+       "react": [
+        [
+         "Alors, c’est la partie la plus drôle : tout est nouveau.",
+         "Then it is the funniest part: everything is new.",
+         "Dann ist es der lustigste Teil: alles ist neu.",
+         "那是最有趣的阶段：样样都新鲜。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, j’apprends l’italien un mot par soir, depuis un an.",
+       "I learn Italian one word a night, for a year.",
+       "Ich lerne seit einem Jahr jeden Abend ein italienisches Wort.",
+       "我一年来每晚学一个意大利语单词。"
+      ]
+     ],
+     "taken": [
+      [
+       "En italien, quand je me trompe, on me répond en anglais.",
+       "In Italian, when I get it wrong, people answer in English.",
+       "Wenn ich mich auf Italienisch irre, antwortet man mir auf Englisch.",
+       "我意大利语说错，人家就用英语回我。"
+      ],
+      [
+       "Une langue, c’est une plante : un peu d’eau chaque jour.",
+       "A language is a plant: a little water each day.",
+       "Eine Sprache ist wie eine Pflanze: jeden Tag etwas Wasser.",
+       "语言就像植物：每天浇一点水。"
+      ],
+      [
+       "Léa dit que je parle italien avec beaucoup de gestes.",
+       "Léa says I speak Italian with lots of gestures.",
+       "Léa sagt, ich spreche Italienisch mit vielen Gesten.",
+       "蕾雅说我说意大利语手势特别多。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qu’est-ce qui est le plus difficile ?",
+       "What is the hardest part?",
+       "Was ist am schwersten?",
+       "什么最难？"
+      ]
+     ],
+     "again": [
+      [
+       "Pour toi, c’est quoi le point difficile ?",
+       "For you, what is the difficult point?",
+       "Was ist für dich der schwierige Punkt?",
+       "对你来说难点是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "speaking",
+       "examples": [
+        "parler",
+        "la prononciation",
+        "prononcer",
+        "le r",
+        "les sons",
+        "l'accent",
+        "parler vite",
+        "comprendre quand on parle vite"
+       ],
+       "react": [
+        [
+         "Parler, c’est le plus dur, et le plus utile !",
+         "Speaking is hardest, and most useful!",
+         "Sprechen ist am schwersten und am nützlichsten!",
+         "开口说最难，也最有用！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "grammar",
+       "examples": [
+        "la grammaire",
+        "les verbes",
+        "les conjugaisons",
+        "le genre",
+        "masculin et féminin",
+        "l'orthographe",
+        "écrire",
+        "les accents"
+       ],
+       "react": [
+        [
+         "La grammaire, ça ressemble à un grand puzzle.",
+         "Grammar is like a big puzzle.",
+         "Grammatik ist wie ein großes Puzzle.",
+         "语法就像一幅大拼图。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "words",
+       "examples": [
+        "les mots",
+        "le vocabulaire",
+        "retenir les mots",
+        "les expressions",
+        "les mots nouveaux",
+        "les mots longs",
+        "apprendre les mots",
+        "les mots difficiles"
+       ],
+       "react": [
+        [
+         "Les mots, on les retient mieux avec une petite histoire.",
+         "Words are remembered better with a little story.",
+         "Wörter merkt man sich besser mit einer kleinen Geschichte.",
+         "单词配个小故事，更容易记。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Pour moi, ce sont les accents, partout, sur toutes les lettres !",
+       "For me it is the accents, everywhere, on every letter!",
+       "Für mich sind es die Akzente, überall, auf jedem Buchstaben!",
+       "对我来说是重音符号，每个字母上都有！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’écris les mots nouveaux dans mon carnet, avec un dessin.",
+       "I write new words in my notebook, with a drawing.",
+       "Ich schreibe neue Wörter mit einer Zeichnung in mein Heft.",
+       "我把新单词写进本子，旁边画个小图。"
+      ],
+      [
+       "Tout le monde trouve quelque chose de difficile, et c’est normal.",
+       "Everybody finds something hard, and that is normal.",
+       "Jeder findet etwas schwer, und das ist normal.",
+       "谁都会觉得有难点，这很正常。"
+      ],
+      [
+       "Un jour, tu seras surpris de tout ce que tu comprends.",
+       "One day you will be surprised by all you understand.",
+       "Eines Tages wirst du überrascht sein, wie viel du verstehst.",
+       "总有一天，你会惊讶自己听懂了这么多。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mot-prefere",
+   "level": "A1",
+   "title": [
+    "Mon mot préféré",
+    "My favourite word",
+    "Mein Lieblingswort",
+    "我最爱的词"
+   ],
+   "opener": {
+    "examples": [
+     "mon mot préféré est « bonjour »",
+     "j'aime le mot « croissant »",
+     "j'aime un mot français",
+     "mon mot préféré, c'est « merci »",
+     "j'adore le mot « papillon »",
+     "je trouve « chouette » drôle",
+     "j'aime les mots longs",
+     "mon mot favori est « boulangerie »"
+    ],
+    "react": [
+     [
+      "Un mot qu’on aime, on le dit plus souvent, je trouve.",
+      "A word you like, you say more often, I find.",
+      "Ein Wort, das man mag, sagt man öfter, finde ich.",
+      "喜欢的词，我们会常说，我觉得。"
+     ]
+    ],
+    "keys": [
+     [
+      "mot",
+      "mots",
+      "préféré",
+      "aime le mot",
+      "favori"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Dans ce mot, qu’est-ce qui te plaît ?",
+       "In this word, what pleases you?",
+       "An diesem Wort, was gefällt dir?",
+       "这个词里什么让你喜欢？"
+      ]
+     ],
+     "again": [
+      [
+       "Il te plaît pour quelle raison ?",
+       "For what reason do you like it?",
+       "Aus welchem Grund gefällt es dir?",
+       "你是因为什么喜欢它？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sound",
+       "examples": [
+        "il sonne bien",
+        "c'est joli",
+        "le son",
+        "j'aime le son",
+        "ça sonne joli",
+        "c'est musical",
+        "j'aime comment ça sonne",
+        "il est doux"
+       ],
+       "react": [
+        [
+         "Oui, certains mots sont une petite musique.",
+         "Yes, some words are a little music.",
+         "Ja, manche Wörter sind eine kleine Musik.",
+         "是啊，有些词本身就是一小段音乐。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "meaning",
+       "examples": [
+        "il veut dire quelque chose de beau",
+        "le sens",
+        "il est drôle",
+        "c'est un mot gentil",
+        "il est utile",
+        "j'aime ce qu'il veut dire",
+        "il est important",
+        "il est amusant"
+       ],
+       "react": [
+        [
+         "Un mot gentil, ça fait plaisir à dire.",
+         "A kind word is nice to say.",
+         "Ein freundliches Wort sagt man gern.",
+         "说一个温柔的词，自己也开心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "memory",
+       "examples": [
+        "un souvenir",
+        "je l'ai appris tôt",
+        "je l'ai entendu en voyage",
+        "mon professeur l'a dit",
+        "je l'ai vu dans un film",
+        "mon ami me l'a appris",
+        "c'est le premier mot que j'ai appris",
+        "je l'ai entendu à Paris"
+       ],
+       "react": [
+        [
+         "Un mot de souvenir, c’est une petite photo.",
+         "A word of memory is a small photograph.",
+         "Ein Wort der Erinnerung ist ein kleines Foto.",
+         "带着回忆的词，就像一张小照片。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, j’aime « flâner » : il sonne comme une promenade.",
+       "I like “flâner”: it sounds like a stroll.",
+       "Ich mag „flâner“: Es klingt wie ein Spaziergang.",
+       "我喜欢“flâner”：它听起来像在散步。"
+      ]
+     ],
+     "taken": [
+      [
+       "Papa dit « goûte » dès qu’on s’assoit, c’est son mot.",
+       "Dad says “taste” as soon as we sit, that is his word.",
+       "Papa sagt „probier“, sobald wir sitzen, das ist sein Wort.",
+       "我们一坐下，爸爸就说“尝尝”，这是他的词。"
+      ],
+      [
+       "À la boutique, on aime les mots qui sonnent comme des vitrines.",
+       "At the shop we like words that sound like shop windows.",
+       "Im Laden mögen wir Wörter, die wie Schaufenster klingen.",
+       "在店里，我们喜欢听起来像橱窗的词。"
+      ],
+      [
+       "Mon carnet a une page de mots qui me plaisent.",
+       "My notebook has a page of words I like.",
+       "Mein Heft hat eine Seite mit Wörtern, die ich mag.",
+       "我的本子里有一页专写我喜欢的词。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu l’utilises souvent ?",
+       "Do you use it often?",
+       "Benutzt du es oft?",
+       "你常用它吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu le dis souvent, ce mot ?",
+       "Do you say it often, this word?",
+       "Sagst du es oft, dieses Wort?",
+       "你常说这个词吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "tous les jours",
+        "oui, tout le temps",
+        "oui, beaucoup",
+        "oui, chaque jour",
+        "toujours",
+        "oui, je le dis souvent"
+       ],
+       "react": [
+        [
+         "Tu devrais l’écrire sur ton frigo !",
+         "You should write it on your fridge!",
+         "Du solltest es auf deinen Kühlschrank schreiben!",
+         "你该把它写在冰箱上！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas souvent",
+        "rarement",
+        "non, jamais",
+        "pas encore",
+        "non, je le garde pour plus tard",
+        "pas vraiment",
+        "seulement dans ma tête"
+       ],
+       "react": [
+        [
+         "Un mot gardé pour plus tard, c’est une jolie réserve.",
+         "A word kept for later is a nice reserve.",
+         "Ein für später aufgehobenes Wort ist ein schöner Vorrat.",
+         "留着以后用的词，是份漂亮的储备。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "de temps en temps",
+        "ça dépend",
+        "un peu",
+        "quand j'y pense",
+        "si je peux",
+        "le week-end",
+        "quand c'est possible"
+       ],
+       "react": [
+        [
+         "Parfois suffit, ça fait un petit moment de plaisir.",
+         "Sometimes is enough, it makes a little moment of pleasure.",
+         "Manchmal reicht es, das ist ein kleiner Moment der Freude.",
+         "偶尔用一下就够了，是个小小的快乐时刻。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je dis « chouette » tous les jours, sans pouvoir m’arrêter.",
+       "I say “chouette” every day, unable to stop.",
+       "Ich sage jeden Tag „chouette“, ohne aufhören zu können.",
+       "我天天说“chouette”，停不下来。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je répète mes mots préférés en rangeant, tout bas.",
+       "I repeat my favourite words while tidying, very quietly.",
+       "Ich wiederhole meine Lieblingswörter beim Aufräumen, ganz leise.",
+       "我收拾东西时小声念我最爱的词。"
+      ],
+      [
+       "Hugo adore les mots longs, comme « hippopotame ».",
+       "Hugo loves long words, like “hippopotamus”.",
+       "Hugo liebt lange Wörter, wie „Nilpferd“.",
+       "雨果喜欢长词，比如“河马”。"
+      ],
+      [
+       "On aime des mots sans savoir pourquoi, c’est le charme.",
+       "You like words without knowing why, that is the charm.",
+       "Man mag Wörter, ohne zu wissen warum, das ist der Reiz.",
+       "喜欢某些词却说不出为什么，这就是魅力。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mes-langues",
+   "level": "A1",
+   "title": [
+    "Mes langues",
+    "My languages",
+    "Meine Sprachen",
+    "我会的语言"
+   ],
+   "opener": {
+    "examples": [
+     "je parle deux langues",
+     "je parle anglais et français",
+     "ma langue maternelle est l'allemand",
+     "je parle un peu d'anglais",
+     "je parle chinois à la maison",
+     "je parle espagnol aussi",
+     "je parle plusieurs langues",
+     "j'apprends aussi l'italien"
+    ],
+    "react": [
+     [
+      "Plusieurs langues, c’est comme plusieurs maisons !",
+      "Several languages are like several homes!",
+      "Mehrere Sprachen sind wie mehrere Zuhause!",
+      "好几种语言，就像好几个家！"
+     ]
+    ],
+    "keys": [
+     [
+      "langue",
+      "langues",
+      "parle",
+      "maternelle",
+      "anglais",
+      "allemand",
+      "chinois",
+      "espagnol"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu parles quelle langue à la maison ?",
+       "Which language do you speak at home?",
+       "Welche Sprache sprichst du zu Hause?",
+       "你在家说哪种语言？"
+      ]
+     ],
+     "again": [
+      [
+       "Chez toi, on parle quelle langue ?",
+       "Which language is spoken at your place?",
+       "Welche Sprache spricht man bei dir?",
+       "你们家说什么语言？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "one",
+       "examples": [
+        "l'anglais",
+        "l'allemand",
+        "le chinois",
+        "l'espagnol",
+        "le japonais",
+        "ma langue maternelle",
+        "l'italien",
+        "le russe"
+       ],
+       "react": [
+        [
+         "Une langue pour la maison, c’est la langue du cœur.",
+         "One language for home is the language of the heart.",
+         "Eine Sprache für zu Hause ist die Sprache des Herzens.",
+         "家里说的那门语言，是心里的语言。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mix",
+       "examples": [
+        "les deux",
+        "plusieurs langues",
+        "un mélange",
+        "deux langues",
+        "ça dépend",
+        "un peu de tout",
+        "les deux langues",
+        "je mélange"
+       ],
+       "react": [
+        [
+         "Un mélange, ça doit donner de belles phrases !",
+         "A mix must make lovely sentences!",
+         "Eine Mischung ergibt bestimmt schöne Sätze!",
+         "混着说，一定能造出不少有趣的句子！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez moi, c’est le français, avec quelques mots d’italien.",
+       "At mine it is French, with a few Italian words.",
+       "Bei mir ist es Französisch, mit ein paar italienischen Wörtern.",
+       "在我家说法语，夹着几个意大利语单词。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez moi, les mots font un bazar, avec des notes au frigo.",
+       "At mine words make a jumble, with notes on the fridge.",
+       "Bei mir gibt es ein Wörter-Durcheinander, mit Zetteln am Kühlschrank.",
+       "我家词语乱成一团，冰箱上贴满便条。"
+      ],
+      [
+       "Paul, à Montréal, dit « char » pour voiture, et je ris.",
+       "Paul in Montreal says “char” for car, and I laugh.",
+       "Paul in Montréal sagt „char“ für Auto, und ich lache.",
+       "保罗在蒙特利尔把汽车叫“char”，我就笑。"
+      ],
+      [
+       "Une langue, c’est une façon de ranger le monde.",
+       "A language is a way of tidying the world.",
+       "Eine Sprache ist eine Art, die Welt zu ordnen.",
+       "语言是整理世界的一种方式。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu préfères laquelle ?",
+       "And which do you prefer?",
+       "Und welche magst du lieber?",
+       "你更喜欢哪一种？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a une langue que tu aimes plus ?",
+       "Is there a language you like more?",
+       "Gibt es eine Sprache, die du lieber magst?",
+       "有没有哪种语言你更喜欢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "own",
+       "examples": [
+        "ma langue maternelle",
+        "ma langue",
+        "la mienne",
+        "le chinois",
+        "l'allemand",
+        "l'espagnol",
+        "le japonais",
+        "celle de ma famille"
+       ],
+       "react": [
+        [
+         "Ta langue à toi, c’est celle où tu rêves.",
+         "Your own language is the one you dream in.",
+         "Deine eigene Sprache ist die, in der du träumst.",
+         "你自己的语言，是你做梦时用的那种吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "french",
+       "examples": [
+        "le français",
+        "celle-ci",
+        "le français, bien sûr",
+        "j'aime le français",
+        "le français, c'est joli",
+        "le français maintenant",
+        "français",
+        "je dis français"
+       ],
+       "react": [
+        [
+         "Merci, ça me touche, mais je suis un peu partiale !",
+         "Thanks, that touches me, but I am a bit biased!",
+         "Danke, das rührt mich, aber ich bin ein bisschen parteiisch!",
+         "谢谢，我很感动，不过我有点偏心！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "l'anglais",
+        "l'italien",
+        "aucune",
+        "toutes",
+        "les deux",
+        "je ne sais pas",
+        "je les aime toutes",
+        "ça dépend du jour"
+       ],
+       "react": [
+        [
+         "Toutes, c’est la bonne réponse, au fond.",
+         "All of them, that is the right answer, in the end.",
+         "Alle, das ist im Grunde die richtige Antwort.",
+         "全都喜欢，其实是最好的回答。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, je préfère le français, mais l’italien chante mieux.",
+       "I prefer French, but Italian sings better.",
+       "Ich bevorzuge Französisch, aber Italienisch klingt singender.",
+       "我更喜欢法语，但意大利语更像在唱歌。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je change de langue selon la chanson, avec mon accent inventé.",
+       "I change language with the song, with my invented accent.",
+       "Ich wechsle die Sprache je nach Lied, mit meinem erfundenen Akzent.",
+       "我跟着歌换语言，用我自己编的口音。"
+      ],
+      [
+       "Parler plusieurs langues, c’est avoir plusieurs vies, un peu.",
+       "Speaking several languages is having several lives, a bit.",
+       "Mehrere Sprachen zu sprechen heißt, ein bisschen mehrere Leben zu haben.",
+       "会几种语言，就像有了好几种人生。"
+      ],
+      [
+       "Quand je rêve, c’est toujours en français, mais avec des gens bizarres.",
+       "When I dream it is always in French, but with strange people.",
+       "Wenn ich träume, ist es immer auf Französisch, aber mit seltsamen Leuten.",
+       "我做梦总是用法语，不过梦里的人都怪怪的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "langue-maternelle",
+   "level": "B1",
+   "title": [
+    "Ma langue maternelle",
+    "My mother tongue",
+    "Meine Muttersprache",
+    "我的母语"
+   ],
+   "opener": {
+    "examples": [
+     "je parle allemand à la maison",
+     "chez moi, on parle chinois",
+     "dans ma famille, on parle deux langues",
+     "ma première langue est l'espagnol",
+     "je parle ma langue avec mes parents",
+     "ma langue est très différente du français",
+     "je rêve dans ma langue",
+     "ma langue maternelle est le japonais"
+    ],
+    "react": [
+     [
+      "Ta langue à toi, j’aimerais bien l’entendre un jour, même un seul mot !",
+      "Your own language, I would love to hear it one day, even a single word!",
+      "Deine eigene Sprache würde ich gern einmal hören, und sei es nur ein Wort!",
+      "你自己的语言，我真想哪天听一听，哪怕一个词！"
+     ]
+    ],
+    "keys": [
+     [
+      "maternelle",
+      "première langue",
+      "ma langue",
+      "famille",
+      "parents",
+      "rêve",
+      "différente"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce qui est très différent du français ?",
+       "What is very different from French?",
+       "Was ist sehr anders als Französisch?",
+       "跟法语比，哪里很不一样？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui change le plus, par rapport au français ?",
+       "What changes the most compared with French?",
+       "Was ist im Vergleich zum Französischen am anderen?",
+       "跟法语相比，变化最大的是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sounds",
+       "examples": [
+        "les sons",
+        "la prononciation",
+        "l'accent",
+        "la musique de la langue",
+        "les voyelles",
+        "le rythme",
+        "la mélodie",
+        "on prononce autrement"
+       ],
+       "react": [
+        [
+         "La musique d’une langue, c’est ce qui reste quand on oublie les mots.",
+         "A language’s music is what remains when you forget the words.",
+         "Die Musik einer Sprache bleibt, wenn man die Wörter vergisst.",
+         "一门语言的音乐，是忘了单词之后还留下的东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "grammar",
+       "examples": [
+        "la grammaire",
+        "l'ordre des mots",
+        "les verbes",
+        "les conjugaisons",
+        "les articles",
+        "il n'y a pas d'articles",
+        "le genre",
+        "la structure"
+       ],
+       "react": [
+        [
+         "L’ordre des mots, c’est la clé, et chaque langue a la sienne.",
+         "Word order is the key, and each language has its own.",
+         "Die Wortstellung ist der Schlüssel, und jede Sprache hat ihre eigene.",
+         "词序是关键，每种语言都有自己的一套。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "writing",
+       "examples": [
+        "l'écriture",
+        "les lettres",
+        "les caractères",
+        "l'alphabet",
+        "les accents",
+        "on écrit autrement",
+        "les signes",
+        "l'orthographe"
+       ],
+       "react": [
+        [
+         "L’écriture, c’est un monde à part, avec sa propre beauté.",
+         "Writing is a world apart, with its own beauty.",
+         "Die Schrift ist eine Welt für sich, mit eigener Schönheit.",
+         "文字自成一个世界，有它自己的美。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, je pense que c’est la place des mots, ça me surprend toujours.",
+       "I think it is the word order, it always surprises me.",
+       "Ich denke, es ist die Wortstellung, sie überrascht mich immer.",
+       "我觉得是词序，每次都让我吃惊。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un mot qu’on ne peut pas traduire, c’est souvent le plus beau.",
+       "A word you cannot translate is often the most beautiful.",
+       "Ein Wort, das man nicht übersetzen kann, ist oft das schönste.",
+       "无法翻译的词，往往是最美的。"
+      ],
+      [
+       "Chez moi, la langue de la cuisine est celle de ma famille, avec des mots de Jeanne.",
+       "At mine the language of the kitchen is my family’s, with Jeanne’s words.",
+       "Bei mir ist die Sprache der Küche die meiner Familie, mit Jeannes Wörtern.",
+       "在我家，厨房里说的是家人的话，带着珍妮的词汇。"
+      ],
+      [
+       "Je crois qu’on ne voit vraiment sa langue qu’en apprenant celle des autres.",
+       "I think you only really see your own language when you learn others’.",
+       "Ich glaube, man sieht seine eigene Sprache erst richtig, wenn man andere lernt.",
+       "我觉得学了别人的语言，才真正看清自己的语言。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu rêves dans quelle langue, d’habitude ?",
+       "In which language do you usually dream?",
+       "In welcher Sprache träumst du normalerweise?",
+       "你通常用哪种语言做梦？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans tes rêves, on parle quelle langue ?",
+       "In your dreams, what language is spoken?",
+       "In deinen Träumen, welche Sprache spricht man?",
+       "在你的梦里，说的是哪种语言？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "own",
+       "examples": [
+        "dans ma langue",
+        "ma langue maternelle",
+        "dans ma langue maternelle",
+        "en allemand",
+        "en chinois",
+        "en espagnol",
+        "en japonais",
+        "toujours dans ma langue"
+       ],
+       "react": [
+        [
+         "Dans sa langue, c’est normal, on rêve avec ses premières images.",
+         "In your own language, that is normal, you dream with your first images.",
+         "In der eigenen Sprache, das ist normal, man träumt mit seinen ersten Bildern.",
+         "用母语，很正常，梦里是最初的那些画面。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "en français",
+        "en anglais",
+        "ça dépend",
+        "un peu de tout",
+        "je mélange",
+        "dans plusieurs langues",
+        "parfois en français",
+        "en anglais surtout"
+       ],
+       "react": [
+        [
+         "Rêver en français, alors là, bravo, tu es déjà bien dedans !",
+         "Dreaming in French, bravo, you are well inside it already!",
+         "Auf Französisch träumen, bravo, da bist du schon richtig drin!",
+         "用法语做梦，太棒了，你已经融进去了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "je ne rêve pas",
+        "je ne me souviens pas",
+        "je ne me rappelle pas",
+        "rarement",
+        "je ne sais pas",
+        "jamais",
+        "j'oublie mes rêves",
+        "pas de rêve"
+       ],
+       "react": [
+        [
+         "Beaucoup d’entre nous oublient tout au réveil, avec le premier café.",
+         "Many of us forget everything on waking, with the first coffee.",
+         "Viele von uns vergessen beim Aufwachen alles, mit dem ersten Kaffee.",
+         "很多人醒来就忘光了，一杯咖啡下肚就没了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, en français, mais avec des gens qui parlent n’importe comment.",
+       "In French, but with people who talk any old way.",
+       "Auf Französisch, aber mit Leuten, die irgendwie reden.",
+       "用法语，不过梦里的人说话乱七八糟。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans mes rêves, je me perds souvent, et je demande mon chemin à des gens qui parlent trois langues.",
+       "In my dreams I often get lost and ask the way of people speaking three languages.",
+       "In meinen Träumen verlaufe ich mich oft und frage Leute nach dem Weg, die drei Sprachen sprechen.",
+       "我的梦里常迷路，还向说三种语言的人问路。"
+      ],
+      [
+       "Ce qu’on dit en rêve, on ne le sait que quelques secondes, puis ça s’en va.",
+       "What you say in a dream you only know for a few seconds, then it goes.",
+       "Was man im Traum sagt, weiß man nur ein paar Sekunden, dann ist es weg.",
+       "梦里说的话，只在醒来几秒内还记得，然后就没了。"
+      ],
+      [
+       "Parfois, je note un mot de rêve dans mon carnet, mais le matin, il n’a plus de sens.",
+       "Sometimes I note a dream word in my notebook, but in the morning it makes no sense.",
+       "Manchmal notiere ich ein Traumwort in mein Heft, aber am Morgen ergibt es keinen Sinn mehr.",
+       "有时我把梦里的词记在本子上，早上看却毫无意义。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mon-prochain-but",
+   "level": "B1",
+   "title": [
+    "Mon prochain objectif",
+    "My next goal",
+    "Mein nächstes Ziel",
+    "我的下一个目标"
+   ],
+   "opener": {
+    "examples": [
+     "je veux parler couramment",
+     "je veux passer un examen de français",
+     "mon but est de parler avec des Français",
+     "je veux écrire en français",
+     "je veux habiter en France un jour",
+     "je veux comprendre les films sans sous-titres",
+     "l'année prochaine, je veux mieux parler",
+     "mon objectif, c'est un voyage en France"
+    ],
+    "react": [
+     [
+      "Un objectif, c’est comme une petite lumière au bout du chemin.",
+      "A goal is like a small light at the end of the road.",
+      "Ein Ziel ist wie ein kleines Licht am Ende des Weges.",
+      "目标就像路尽头的一盏小灯。"
+     ]
+    ],
+    "keys": [
+     [
+      "veux",
+      "but",
+      "objectif",
+      "couramment",
+      "examen",
+      "comprendre",
+      "écrire",
+      "habiter",
+      "voyage"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu fais, déjà, pour y arriver ?",
+       "What are you already doing to get there?",
+       "Was tust du schon, um dorthin zu kommen?",
+       "为了达成它，你现在做了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as un plan, ou tu y vas au jour le jour ?",
+       "Do you have a plan, or do you go day by day?",
+       "Hast du einen Plan, oder gehst du es Tag für Tag an?",
+       "你有计划，还是走一步看一步？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "study",
+       "examples": [
+        "j'étudie tous les jours",
+        "je fais des exercices",
+        "j'ai un cours",
+        "je révise",
+        "je lis",
+        "j'apprends des mots",
+        "j'ai un professeur",
+        "je fais un peu chaque jour"
+       ],
+       "react": [
+        [
+         "Un peu chaque jour, c’est ce qui marche le mieux, vraiment.",
+         "A little each day is what works best, really.",
+         "Ein bisschen jeden Tag funktioniert wirklich am besten.",
+         "每天一点点，真的最管用。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "practice",
+       "examples": [
+        "je parle avec des amis",
+        "je regarde des films",
+        "j'écoute de la musique",
+        "je pratique avec une application",
+        "je discute en ligne",
+        "je parle avec des gens",
+        "j'écoute des podcasts",
+        "je pratique la conversation"
+       ],
+       "react": [
+        [
+         "Parler avec des gens, voilà ce qui fait avancer le plus vite.",
+         "Talking with people is what makes you advance fastest.",
+         "Mit Leuten zu sprechen bringt am schnellsten voran.",
+         "跟人说话，是进步最快的办法。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "pas encore",
+        "rien",
+        "je ne sais pas",
+        "je vais commencer",
+        "je réfléchis",
+        "pas grand-chose",
+        "je n'ai pas de plan",
+        "je cherche encore"
+       ],
+       "react": [
+        [
+         "Réfléchir d’abord, c’est aussi un début, on ne perd pas de temps.",
+         "Thinking first is a beginning too, no time is lost.",
+         "Erst nachzudenken ist auch ein Anfang, man verliert keine Zeit.",
+         "先想一想也是个开始，并不浪费时间。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, un mot par soir dans mon carnet, et une série sans sous-titres le dimanche.",
+       "A word a night in my notebook and a series without subtitles on Sundays.",
+       "Ein Wort pro Abend in mein Heft und sonntags eine Serie ohne Untertitel.",
+       "我每晚在本子里记一个词，周日看一部不带字幕的剧。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un objectif, ça se découpe en petits morceaux, comme une pizza.",
+       "A goal is cut into small pieces, like a pizza.",
+       "Ein Ziel schneidet man in kleine Stücke, wie eine Pizza.",
+       "目标要切成小块，像切比萨。"
+      ],
+      [
+       "Moi, mon objectif, ce serait de lire un roman entier en italien sans dictionnaire.",
+       "My goal would be to read a whole novel in Italian without a dictionary.",
+       "Mein Ziel wäre, einen ganzen Roman auf Italienisch ohne Wörterbuch zu lesen.",
+       "我的目标是不查词典，读完一整本意大利语小说。"
+      ],
+      [
+       "Parfois, le plus dur, c’est de s’asseoir et de commencer, après c’est facile.",
+       "Sometimes the hardest is to sit down and start, then it is easy.",
+       "Manchmal ist das Schwerste, sich hinzusetzen und anzufangen, danach ist es leicht.",
+       "有时最难的是坐下来开始，之后就容易了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et dans un an, tu voudrais en être où ?",
+       "And in a year, where would you like to be?",
+       "Und wo möchtest du in einem Jahr stehen?",
+       "一年后，你希望自己到哪一步？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans un an, qu’est-ce que tu voudrais savoir faire ?",
+       "In a year, what would you like to be able to do?",
+       "Was möchtest du in einem Jahr können?",
+       "一年后，你希望自己能做到什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "talk",
+       "examples": [
+        "parler avec des Français",
+        "avoir une conversation",
+        "parler couramment",
+        "discuter librement",
+        "parler sans réfléchir",
+        "parler avec mes amis",
+        "faire une présentation",
+        "parler au téléphone"
+       ],
+       "react": [
+        [
+         "Une vraie conversation, ça se prépare petit à petit, et ça se réussit.",
+         "A real conversation is prepared step by step, and it succeeds.",
+         "Ein echtes Gespräch bereitet man Schritt für Schritt vor, und es gelingt.",
+         "一场真正的对话要慢慢准备，而且会成功。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "lire un livre",
+        "lire un roman",
+        "lire le journal",
+        "comprendre les textes",
+        "lire sans dictionnaire",
+        "écrire un texte",
+        "écrire des messages",
+        "écrire une lettre"
+       ],
+       "react": [
+        [
+         "Lire un roman entier, c’est un beau défi, et un beau cadeau à soi-même.",
+         "Reading a whole novel is a nice challenge and a nice gift to yourself.",
+         "Einen ganzen Roman zu lesen ist eine schöne Herausforderung und ein Geschenk an sich selbst.",
+         "读完一整本小说，是个好挑战，也是送给自己的礼物。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "life",
+       "examples": [
+        "habiter en France",
+        "travailler en France",
+        "voyager",
+        "passer un examen",
+        "trouver un travail",
+        "étudier en France",
+        "vivre en France",
+        "faire un voyage"
+       ],
+       "react": [
+        [
+         "La France, tu y seras comme chez toi, avec ton français tout neuf.",
+         "France, you will be at home there with your brand-new French.",
+         "Frankreich, dort bist du mit deinem neuen Französisch wie zu Hause.",
+         "到了法国，有了你崭新的法语，你会像在家一样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je voudrais commander à Turin sans que le serveur passe à l’anglais !",
+       "I would like to order in Turin without the waiter switching to English!",
+       "Ich möchte in Turin bestellen, ohne dass der Kellner ins Englische wechselt!",
+       "我想在都灵点餐，服务员别再改说英语！"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans un an, on se souvient seulement du chemin, pas des doutes.",
+       "In a year you only remember the way, not the doubts.",
+       "In einem Jahr erinnert man sich nur an den Weg, nicht an die Zweifel.",
+       "一年之后，你只会记得走过的路，不会记得当时的疑虑。"
+      ],
+      [
+       "Mes objectifs à moi tiennent sur une page de carnet, avec une petite flèche.",
+       "My own goals fit on a notebook page, with a little arrow.",
+       "Meine eigenen Ziele passen auf eine Heftseite, mit einem kleinen Pfeil.",
+       "我的目标写在本子的一页上，旁边画个小箭头。"
+      ],
+      [
+       "Un objectif, c’est plus joli quand quelqu’un d’autre le sait, alors merci de me l’avoir dit.",
+       "A goal is nicer when somebody else knows it, so thanks for telling me.",
+       "Ein Ziel ist schöner, wenn jemand anderes davon weiß, also danke, dass du es mir gesagt hast.",
+       "目标让别人知道更好，所以谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

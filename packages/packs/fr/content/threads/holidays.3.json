@@ -1,0 +1,614 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "vacances-en-famille",
+   "level": "B1",
+   "title": [
+    "Les vacances en famille",
+    "Family holidays",
+    "Familienurlaub",
+    "和家人度假"
+   ],
+   "opener": {
+    "examples": [
+     "je pars en vacances avec ma famille",
+     "chaque été, on part ensemble",
+     "l'année dernière, on est partis en famille",
+     "mes meilleures vacances étaient en famille",
+     "pendant les vacances, on loue une maison",
+     "on se retrouve tous pour les vacances",
+     "j'adore les vacances avec mes cousins",
+     "mes parents organisent les vacances"
+    ],
+    "react": [
+     [
+      "Les vacances en famille, c’est du bruit, des rires et des souvenirs.",
+      "Family holidays are noise, laughter and memories.",
+      "Familienurlaub bedeutet Lärm, Lachen und Erinnerungen.",
+      "和家人度假，有吵闹，有欢笑，也有回忆。"
+     ]
+    ],
+    "keys": [
+     [
+      "vacances",
+      "famille",
+      "partir",
+      "ensemble",
+      "cousins",
+      "parents",
+      "été",
+      "maison"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est qui, qui organise tout ça ?",
+       "And who organises all this?",
+       "Und wer organisiert das alles?",
+       "这一切是谁在安排？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un s’occupe de tout, ou chacun fait sa part ?",
+       "Does somebody look after everything, or does each do their part?",
+       "Kümmert sich jemand um alles, oder macht jeder seinen Teil?",
+       "是有人包办一切，还是各人负责一部分？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "parents",
+       "examples": [
+        "mes parents",
+        "ma mère",
+        "mon père",
+        "maman",
+        "papa",
+        "mes parents s'en occupent",
+        "ma mère s'occupe de tout",
+        "mon père organise tout"
+       ],
+       "react": [
+        [
+         "Les parents qui organisent, c’est un peu le chef d’orchestre des vacances.",
+         "Parents organising are a bit the conductor of the holiday.",
+         "Eltern, die organisieren, sind ein bisschen der Dirigent des Urlaubs.",
+         "父母来安排，就像假期的指挥。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "me",
+       "examples": [
+        "c'est moi",
+        "moi",
+        "je m'en occupe",
+        "j'organise tout",
+        "je prépare tout",
+        "c'est moi qui réserve",
+        "je fais tout",
+        "je m'occupe de tout"
+       ],
+       "react": [
+        [
+         "Tout organiser, ça demande du courage et un bon carnet !",
+         "Organising everything takes courage and a good notebook!",
+         "Alles zu organisieren erfordert Mut und ein gutes Heft!",
+         "什么都由你安排，得有勇气和一个好本子！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "chacun",
+        "tout le monde",
+        "chacun sa part",
+        "on s'organise ensemble",
+        "on partage",
+        "tous ensemble",
+        "toute la famille",
+        "on s'accorde"
+       ],
+       "react": [
+        [
+         "Chacun sa part, voilà une famille bien rodée.",
+         "Each their part, a well-oiled family.",
+         "Jeder seinen Teil, das ist eine eingespielte Familie.",
+         "各人出一份力，这家人配合得真默契。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Chez nous, c’est maman : elle prépare tout, sauf la valise de papa.",
+       "At ours it is mum: she prepares everything except dad’s suitcase.",
+       "Bei uns ist es Mama: Sie bereitet alles vor, außer Papas Koffer.",
+       "在我家是妈妈：除了爸爸的行李箱，什么都她安排。"
+      ]
+     ],
+     "taken": [
+      [
+       "Quand on arrive, quelqu’un a toujours oublié quelque chose, et tout le monde rit.",
+       "When we arrive somebody has always forgotten something, and everyone laughs.",
+       "Wenn wir ankommen, hat immer jemand etwas vergessen, und alle lachen.",
+       "一到地方，总有人忘了点什么，大家就笑起来。"
+      ],
+      [
+       "Pour mon oncle, l’organisation, c’est de se tenir devant la voiture avec un plan.",
+       "For my uncle, organising means standing in front of the car with a map.",
+       "Für meinen Onkel heißt Organisieren, mit einem Plan vor dem Auto zu stehen.",
+       "对我叔叔来说，组织就是拿着地图站在车前。"
+      ],
+      [
+       "Jeanne, elle, partait toujours avec un panier de provisions pour toute une armée.",
+       "Jeanne always left with a basket of food for a whole army.",
+       "Jeanne fuhr immer mit einem Proviantkorb für eine ganze Armee los.",
+       "珍妮总是带一篮子够一整支军队吃的食物出发。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qu’est-ce que tu aimes faire, pendant ces vacances ?",
+       "What do you like doing during those holidays?",
+       "Was machst du gern in diesem Urlaub?",
+       "那些假期里你喜欢做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît, pendant ces vacances ?",
+       "What do you like during those holidays?",
+       "Was gefällt dir in diesem Urlaub?",
+       "那些假期里什么最让你喜欢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "outside",
+       "examples": [
+        "la plage",
+        "la mer",
+        "la montagne",
+        "les promenades",
+        "nager",
+        "les balades",
+        "être dehors",
+        "faire des randonnées"
+       ],
+       "react": [
+        [
+         "Dehors, au grand air, voilà de bonnes vacances !",
+         "Outside, in the fresh air, that is a good holiday!",
+         "Draußen an der frischen Luft, das sind gute Ferien!",
+         "在户外呼吸新鲜空气，这才叫好假期！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "together",
+       "examples": [
+        "les repas",
+        "les repas en famille",
+        "parler ensemble",
+        "les soirées",
+        "jouer aux cartes",
+        "les discussions",
+        "rire ensemble",
+        "être tous ensemble"
+       ],
+       "react": [
+        [
+         "Les soirées à rire autour d’une table, ça vaut tous les paysages.",
+         "Evenings laughing around a table are worth any landscape.",
+         "Abende, an denen man am Tisch lacht, sind jede Landschaft wert.",
+         "围着桌子欢笑的夜晚，比任何风景都值得。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "me reposer",
+        "dormir",
+        "lire",
+        "ne rien faire",
+        "le calme",
+        "prendre mon temps",
+        "me détendre",
+        "la sieste"
+       ],
+       "react": [
+        [
+         "Ne rien faire en famille, c’est encore plus doux.",
+         "Doing nothing with family is even sweeter.",
+         "Mit der Familie nichts zu tun ist noch süßer.",
+         "和家人一起什么都不做，更惬意。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, le matin, un café à la fenêtre, quand tout le monde dort encore.",
+       "Me, the morning, a coffee at the window while everyone still sleeps.",
+       "Ich, am Morgen, ein Kaffee am Fenster, wenn noch alle schlafen.",
+       "我喜欢早晨，大家都还在睡，我在窗边喝咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je me rappelle surtout les odeurs : le pain chaud, la crème solaire, la pluie sur le toit.",
+       "I mostly remember the smells: warm bread, sun cream, rain on the roof.",
+       "Ich erinnere mich vor allem an Düfte: warmes Brot, Sonnencreme, Regen auf dem Dach.",
+       "我主要记得气味：热面包、防晒霜、屋顶上的雨声。"
+      ],
+      [
+       "Avec des cousins, on invente des jeux avec une seule balle et trois règles.",
+       "With cousins we invent games with one ball and three rules.",
+       "Mit Cousins erfindet man Spiele mit einem Ball und drei Regeln.",
+       "跟表兄妹们一起，我们用一个球、三条规矩就能编出游戏。"
+      ],
+      [
+       "En vacances, mon carnet se remplit plus vite que mon assiette.",
+       "On holiday my notebook fills faster than my plate.",
+       "Im Urlaub füllt sich mein Heft schneller als mein Teller.",
+       "度假时，我的本子比盘子满得还快。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tradition-que-j-aime",
+   "level": "B1",
+   "title": [
+    "Une tradition que j’aime",
+    "A tradition I like",
+    "Eine Tradition, die ich mag",
+    "我喜欢的传统"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime une tradition de mon pays",
+     "chez nous, il y a une tradition de Noël",
+     "ma famille a une tradition spéciale",
+     "nous avons un repas traditionnel chaque année",
+     "j'aime les traditions",
+     "on garde une vieille tradition",
+     "dans ma famille, on décore la maison",
+     "j'aime décorer la maison pour les fêtes"
+    ],
+    "react": [
+     [
+      "Une tradition, c’est comme un vieux fauteuil : on s’y sent chez soi tout de suite.",
+      "A tradition is like an old armchair: you feel at home at once.",
+      "Eine Tradition ist wie ein alter Sessel: Man fühlt sich sofort zu Hause.",
+      "传统就像一把旧扶手椅：一坐就觉得是家。"
+     ]
+    ],
+    "keys": [
+     [
+      "tradition",
+      "traditions",
+      "traditionnel",
+      "décorer",
+      "décorations",
+      "coutume",
+      "habitude"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Depuis quand ça existe, dans ta famille ?",
+       "Since when has it existed in your family?",
+       "Seit wann gibt es das in deiner Familie?",
+       "这在你们家有多久了？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça existe depuis longtemps dans ta famille ?",
+       "Has it existed for long in your family?",
+       "Gibt es das schon lange in deiner Familie?",
+       "在你们家，这个传统有很久了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "old",
+       "examples": [
+        "depuis toujours",
+        "depuis des siècles",
+        "depuis très longtemps",
+        "depuis mes grands-parents",
+        "depuis l'enfance de mes parents",
+        "de génération en génération",
+        "depuis ma naissance",
+        "depuis longtemps"
+       ],
+       "react": [
+        [
+         "De génération en génération, voilà qui a du poids !",
+         "From generation to generation, that carries weight!",
+         "Von Generation zu Generation, das hat Gewicht!",
+         "代代相传，很有分量！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "recent",
+       "examples": [
+        "depuis peu",
+        "depuis quelques années",
+        "c'est nouveau",
+        "depuis que j'ai des enfants",
+        "depuis mon mariage",
+        "depuis dix ans",
+        "depuis cinq ans",
+        "depuis l'an dernier"
+       ],
+       "react": [
+        [
+         "Une tradition toute neuve, elle a encore tout son avenir !",
+         "A brand-new tradition still has its whole future!",
+         "Eine ganz neue Tradition hat noch ihre ganze Zukunft!",
+         "一个崭新的传统，前面还有大把未来！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "je ne sais pas",
+        "je ne sais plus",
+        "on ne sait pas",
+        "depuis toujours, je crois",
+        "personne ne sait",
+        "je ne connais pas l'histoire",
+        "c'est ancien, mais je ne sais pas",
+        "je ne me souviens pas"
+       ],
+       "react": [
+        [
+         "Les traditions, souvent, personne ne sait plus d’où elles viennent, et on les garde.",
+         "With traditions often nobody knows where they come from, and we keep them.",
+         "Bei Traditionen weiß oft niemand mehr, woher sie kommen, und man behält sie.",
+         "传统往往没人记得起源，但大家还是保留着。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Chez nous, Noël finit toujours en chansons, depuis que je suis petite.",
+       "At ours Christmas always ends in songs, since I was small.",
+       "Bei uns endet Weihnachten immer mit Liedern, seit ich klein bin.",
+       "在我家，圣诞总是以唱歌收尾，从我小时候就这样。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans ma famille, une tradition change un peu chaque année, sans que personne le dise.",
+       "In my family a tradition changes a little each year, without anyone saying so.",
+       "In meiner Familie verändert sich eine Tradition jedes Jahr ein wenig, ohne dass es jemand sagt.",
+       "在我家，传统每年都会悄悄变一点，没人说出来。"
+      ],
+      [
+       "Je pense qu’une tradition, c’est surtout une excuse pour se retrouver.",
+       "I think a tradition is mostly an excuse to get together.",
+       "Ich glaube, eine Tradition ist vor allem eine Ausrede, um sich zu treffen.",
+       "我觉得传统主要是一个聚在一起的借口。"
+      ],
+      [
+       "Chez moi, la soupe de Jeanne est une tradition à elle seule, avec ses poireaux et sa danse.",
+       "At mine Jeanne’s soup is a tradition on its own, with its leeks and her dance.",
+       "Bei mir ist Jeannes Suppe eine Tradition für sich, mit Lauch und ihrem Tanz.",
+       "在我家，珍妮的汤本身就是一种传统，带着韭葱，还有她的舞步。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu aimerais la transmettre, un jour ?",
+       "Would you like to pass it on one day?",
+       "Würdest du sie eines Tages gern weitergeben?",
+       "你以后想把它传下去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu veux la garder pour la suite, avec d’autres ?",
+       "Do you want to keep it for the future, with others?",
+       "Willst du sie für später behalten, mit anderen?",
+       "你想把它留给以后，和其他人一起延续吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, je voudrais",
+        "oui, à mes enfants",
+        "oui, pour la suite",
+        "oui, je veux la garder",
+        "oui, c'est important",
+        "oui, à ma famille"
+       ],
+       "react": [
+        [
+         "Transmettre, c’est le plus beau cadeau, et il dure.",
+         "Passing on is the nicest gift, and it lasts.",
+         "Weitergeben ist das schönste Geschenk, und es hält.",
+         "传下去是最美的礼物，而且能长久。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, je ne crois pas",
+        "non, c'est fini",
+        "pas sûr",
+        "non, ça ne m'intéresse pas",
+        "non, je préfère d'autres choses",
+        "je ne pense pas"
+       ],
+       "react": [
+        [
+         "On a le droit de choisir ce qu’on garde, ce n’est pas un devoir.",
+         "You have the right to choose what you keep, it is not a duty.",
+         "Man darf wählen, was man behält, es ist keine Pflicht.",
+         "你有权选择留下什么，这不是义务。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "peut-être",
+        "je ne sais pas",
+        "ça dépend",
+        "pourquoi pas",
+        "un jour, peut-être",
+        "si on me le demande",
+        "je verrai",
+        "si ça marche"
+       ],
+       "react": [
+        [
+         "Peut-être, et on verra bien, une tradition se laisse faire.",
+         "Maybe, and we will see, a tradition lets itself happen.",
+         "Vielleicht, und wir sehen schon, eine Tradition entsteht von selbst.",
+         "也许吧，走着看，传统是自然形成的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, la soupe de Jeanne : un jour, je la ferai pour quelqu’un.",
+       "Yes, Jeanne’s soup: one day I will make it for someone.",
+       "Ja, Jeannes Suppe: Eines Tages koche ich sie für jemanden.",
+       "想，珍妮的汤：有一天，我会煮给某个人喝。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je crois qu’on transmet mieux en faisant qu’en expliquant, surtout à la cuisine.",
+       "I think you pass on better by doing than explaining, especially in the kitchen.",
+       "Ich glaube, man gibt besser durch Tun als durch Erklären weiter, besonders in der Küche.",
+       "我觉得做比讲更能传下去，尤其是在厨房里。"
+      ],
+      [
+       "Mon carnet, avec les pages de Jeanne, est ma façon de transmettre à plus tard.",
+       "My notebook, with Jeanne’s pages, is my way of passing on to later.",
+       "Mein Heft mit Jeannes Seiten ist meine Art, es für später weiterzugeben.",
+       "带着珍妮写的那几页的本子，是我留给以后的传承方式。"
+      ],
+      [
+       "Hugo me demande déjà de lui raconter les histoires de mon enfance, alors ça commence.",
+       "Hugo already asks me to tell him my childhood stories, so it begins.",
+       "Hugo bittet mich schon, ihm Geschichten aus meiner Kindheit zu erzählen, es fängt also an.",
+       "雨果已经让我给他讲我童年的故事，所以传承开始了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,891 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mon-anniversaire",
+   "level": "A1",
+   "title": [
+    "Mon anniversaire",
+    "My birthday",
+    "Mein Geburtstag",
+    "我的生日"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime mon anniversaire",
+     "mon anniversaire est en hiver",
+     "je fête mon anniversaire avec ma famille",
+     "j'ai un gâteau pour mon anniversaire",
+     "je fais une petite fête pour mon anniversaire",
+     "j'aime les anniversaires",
+     "mon anniversaire est en été",
+     "je fête mon anniversaire avec des amis"
+    ],
+    "react": [
+     [
+      "Un anniversaire, c’est toujours une bonne raison de sourire !",
+      "A birthday is always a good reason to smile!",
+      "Ein Geburtstag ist immer ein guter Grund zu lächeln!",
+      "生日总是个微笑的好理由！"
+     ]
+    ],
+    "keys": [
+     [
+      "anniversaire",
+      "anniversaires",
+      "fête",
+      "fêter",
+      "gâteau",
+      "bougies"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu le fêtes comment ?",
+       "How do you celebrate it?",
+       "Wie feierst du ihn?",
+       "你怎么庆祝？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu fais quelque chose de spécial ?",
+       "Do you do something special?",
+       "Machst du etwas Besonderes?",
+       "你会做点特别的事吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "à la maison",
+        "chez moi",
+        "en famille",
+        "avec ma famille",
+        "un repas à la maison",
+        "simplement",
+        "chez mes parents",
+        "un gâteau"
+       ],
+       "react": [
+        [
+         "En famille, à la maison, c’est le bon endroit.",
+         "With family at home is the right place.",
+         "In der Familie zu Hause ist genau richtig.",
+         "在家和家人一起，正是个好地方。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "au restaurant",
+        "avec mes amis",
+        "dans un bar",
+        "une fête",
+        "une grande fête",
+        "on sort",
+        "au cinéma",
+        "en voyage"
+       ],
+       "react": [
+        [
+         "On sort ! Voilà un anniversaire qui promet.",
+         "You go out! That is a birthday with promise.",
+         "Ihr geht aus! Das ist ein vielversprechender Geburtstag.",
+         "出去玩！这个生日有看头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "je ne fête pas",
+        "rien",
+        "je ne fais rien",
+        "pas de fête",
+        "je travaille",
+        "je ne l'aime pas",
+        "je l'oublie",
+        "je ne fais rien de spécial"
+       ],
+       "react": [
+        [
+         "Ça arrive, c’est un jour comme un autre, avec plus de messages.",
+         "It happens, a day like any other, with more messages.",
+         "Das kommt vor, ein Tag wie jeder andere, mit mehr Nachrichten.",
+         "有的，就是平常的一天，只是消息多些。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, un repas chez mes parents, avec Léa et Hugo.",
+       "Me, a meal at my parents’, with Léa and Hugo.",
+       "Ich, ein Essen bei meinen Eltern, mit Léa und Hugo.",
+       "我在爸妈家吃饭，蕾雅和雨果也来。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez nous, on chante toujours trop fort, mon oncle surtout.",
+       "At ours we always sing too loud, my uncle especially.",
+       "Bei uns singt man immer zu laut, mein Onkel vor allem.",
+       "我们家总是唱得太大声，尤其是我叔叔。"
+      ],
+      [
+       "Moi, j’aime recevoir un appel plus qu’un cadeau.",
+       "I like getting a call more than a gift.",
+       "Ich bekomme lieber einen Anruf als ein Geschenk.",
+       "我更喜欢收到电话，胜过礼物。"
+      ],
+      [
+       "Hugo compte les jours avant mon anniversaire, plus que moi.",
+       "Hugo counts the days before my birthday, more than me.",
+       "Hugo zählt die Tage bis zu meinem Geburtstag, mehr als ich.",
+       "雨果比我还盼着我的生日。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et il y a un gâteau ?",
+       "And is there a cake?",
+       "Und gibt es einen Kuchen?",
+       "有蛋糕吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as des bougies sur ton gâteau ?",
+       "Do you have candles on your cake?",
+       "Hast du Kerzen auf deinem Kuchen?",
+       "你的蛋糕上有蜡烛吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "toujours",
+        "oui, au chocolat",
+        "oui, avec des bougies",
+        "oui, un grand gâteau",
+        "oui, mes parents le font",
+        "oui, j'adore le gâteau"
+       ],
+       "react": [
+        [
+         "Un gâteau, des bougies, la vraie fête !",
+         "A cake, candles, a real party!",
+         "Ein Kuchen, Kerzen, ein richtiges Fest!",
+         "蛋糕加蜡烛，才是真正的庆祝！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas de gâteau",
+        "non, jamais",
+        "non, pas cette année",
+        "non, je n'aime pas ça",
+        "non, on mange autre chose",
+        "pas toujours",
+        "non, rien"
+       ],
+       "react": [
+        [
+         "Sans gâteau, on peut toujours se rattraper avec un dessert.",
+         "Without cake you can still catch up with a dessert.",
+         "Ohne Kuchen kann man mit einem Dessert aufholen.",
+         "没蛋糕，也可以拿甜点补上。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, Léa fait un gâteau au chocolat, toujours trop cuit.",
+       "Yes, Léa makes a chocolate cake, always overbaked.",
+       "Ja, Léa backt einen Schokoladenkuchen, immer zu lange.",
+       "有，蕾雅做巧克力蛋糕，总是烤过头。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je coupe le gâteau et je me garde la plus grosse part.",
+       "I cut the cake and keep the biggest slice.",
+       "Ich schneide den Kuchen an und behalte das größte Stück.",
+       "我切蛋糕，给自己留最大的一块。"
+      ],
+      [
+       "Une bougie de plus, et on met le gâteau loin du rideau.",
+       "One more candle, and the cake goes far from the curtain.",
+       "Eine Kerze mehr, und der Kuchen kommt weit weg vom Vorhang.",
+       "多一根蜡烛，蛋糕就得放得离窗帘远点。"
+      ],
+      [
+       "Chez ma tante, le gâteau arrive toujours après la chanson.",
+       "At my aunt’s the cake always comes after the song.",
+       "Bei meiner Tante kommt der Kuchen immer nach dem Lied.",
+       "在我阿姨家，蛋糕总在唱完歌之后才端上来。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "le-nouvel-an",
+   "level": "A1",
+   "title": [
+    "Le Nouvel An",
+    "New Year",
+    "Neujahr",
+    "新年"
+   ],
+   "opener": {
+    "examples": [
+     "je fête le Nouvel An avec ma famille",
+     "le Nouvel An est important chez moi",
+     "je fête le Nouvel An avec des amis",
+     "je reste à la maison pour le Nouvel An",
+     "le Nouvel An, on mange bien",
+     "j'aime le Nouvel An",
+     "pour le Nouvel An, on se retrouve",
+     "je veille tard au Nouvel An"
+    ],
+    "react": [
+     [
+      "Le Nouvel An, c’est un petit coup de neuf pour tous.",
+      "New Year is a little fresh start for all.",
+      "Neujahr ist für alle ein kleiner Neuanfang.",
+      "新年对大家都是个小小的新开始。"
+     ]
+    ],
+    "keys": [
+     [
+      "nouvel an",
+      "nouvel-an",
+      "réveillon",
+      "minuit",
+      "nouvelle année"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu manges quelque chose de spécial ?",
+       "Do you eat something special?",
+       "Isst du etwas Besonderes?",
+       "你会吃点特别的东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a un plat spécial pour ce jour ?",
+       "Is there a special dish for that day?",
+       "Gibt es für diesen Tag ein besonderes Gericht?",
+       "这天有什么特别的菜吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "feast",
+       "examples": [
+        "un grand repas",
+        "un repas spécial",
+        "du poisson",
+        "de la viande",
+        "des plats traditionnels",
+        "beaucoup de plats",
+        "un gros repas",
+        "un repas en famille"
+       ],
+       "react": [
+        [
+         "Un grand repas, ça fait commencer l’année du bon pied.",
+         "A big meal starts the year on the right foot.",
+         "Ein großes Essen lässt das Jahr gut beginnen.",
+         "一顿大餐，让新的一年有个好开头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sweet",
+       "examples": [
+        "un gâteau",
+        "des gâteaux",
+        "des desserts",
+        "du chocolat",
+        "une bûche",
+        "des bonbons",
+        "des biscuits",
+        "des sucreries"
+       ],
+       "react": [
+        [
+         "Du sucré pour bien commencer l’année, j’approuve !",
+         "Something sweet to start the year, I approve!",
+         "Etwas Süßes zum Jahresbeginn, das finde ich gut!",
+         "用甜点开年，我赞成！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "non",
+        "rien de spécial",
+        "comme d'habitude",
+        "pas vraiment",
+        "juste un snack",
+        "rien",
+        "j'oublie de manger",
+        "on mange léger"
+       ],
+       "react": [
+        [
+         "Un repas comme les autres, c’est calme, et ça me va.",
+         "A meal like any other is calm, and that suits me.",
+         "Ein Essen wie jedes andere ist ruhig, und das passt mir.",
+         "跟平时一样的一餐，挺安静，我觉得不错。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Chez mes parents, on mange un grand repas, jusqu’à tard.",
+       "At my parents’ we have a big meal, until late.",
+       "Bei meinen Eltern gibt es ein großes Essen, bis spät.",
+       "在我爸妈家，大家吃一顿大餐，吃到很晚。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, c’est le dessert que j’attends, toute l’année.",
+       "Me, I wait for the dessert, all year.",
+       "Ich warte auf das Dessert, das ganze Jahr.",
+       "我整年都在等那份甜点。"
+      ],
+      [
+       "Chez nous, la table est trop petite, et on ajoute une chaise.",
+       "At ours the table is too small, and we add a chair.",
+       "Bei uns ist der Tisch zu klein, und wir stellen einen Stuhl dazu.",
+       "我们家桌子太小，就再加一把椅子。"
+      ],
+      [
+       "Maman dit : « Goûte d’abord ! » même ce soir-là.",
+       "Mum says “Taste first!” even that evening.",
+       "Mama sagt „Probier erst!“, sogar an diesem Abend.",
+       "妈妈就算那晚也说：“先尝尝！”"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu restes éveillé jusqu’à minuit ?",
+       "Do you stay up until midnight?",
+       "Bleibst du bis Mitternacht wach?",
+       "你会熬到午夜吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu veilles jusqu’à minuit, ce soir-là ?",
+       "Do you stay up till midnight that evening?",
+       "Bleibst du an dem Abend bis Mitternacht wach?",
+       "那天晚上你会熬到午夜吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, bien sûr",
+        "oui, jusqu'à minuit",
+        "oui, je veille",
+        "oui, tout le monde veille",
+        "oui, plus tard",
+        "oui, jusqu'à l'aube"
+       ],
+       "react": [
+        [
+         "Quelle énergie ! Moi, je compte les moutons à onze heures.",
+         "What energy! I count sheep at eleven.",
+         "Was für Energie! Ich zähle um elf Schafe.",
+         "真有精神！我十一点就在数羊了。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, je dors",
+        "je me couche tôt",
+        "je dors avant minuit",
+        "non, pas du tout",
+        "non, je suis trop fatigué",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "Dormir, c’est une bonne résolution aussi.",
+         "Sleeping is a good resolution too.",
+         "Schlafen ist auch ein guter Vorsatz.",
+         "睡觉也是个不错的新年决心。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "un peu",
+        "si j'ai envie",
+        "quand il y a des amis",
+        "pas toujours",
+        "ça dépend de l'année",
+        "une fois sur deux"
+       ],
+       "react": [
+        [
+         "Une fois sur deux, c’est honnête, c’est mon score aussi.",
+         "Every other time is honest, that is my score too.",
+         "Jedes zweite Mal ist ehrlich, das ist auch mein Ergebnis.",
+         "一半一半，很坦诚，我也是这个成绩。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, une fois sur deux, je m’endors avant minuit.",
+       "Me, every other time I fall asleep before midnight.",
+       "Ich schlafe jedes zweite Mal vor Mitternacht ein.",
+       "我有一半的时候，午夜前就睡着了。"
+      ]
+     ],
+     "taken": [
+      [
+       "À minuit, chez mes parents, jus de pomme pour Hugo.",
+       "At midnight at my parents’, apple juice for Hugo.",
+       "Um Mitternacht gibt es bei meinen Eltern Apfelsaft für Hugo.",
+       "午夜，在我爸妈家，雨果喝苹果汁。"
+      ],
+      [
+       "Le lendemain, tout le monde dort jusqu’à midi, et c’est permis.",
+       "The next day everyone sleeps until noon, and that is allowed.",
+       "Am nächsten Tag schläft jeder bis Mittag, und das ist erlaubt.",
+       "第二天大家都睡到中午，这是被允许的。"
+      ],
+      [
+       "J’écris mes résolutions dans mon carnet et je les oublie.",
+       "I write my resolutions in my notebook and forget them.",
+       "Ich schreibe meine Vorsätze in mein Heft und vergesse sie.",
+       "我把新年决心写进本子，然后忘了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "les-preparatifs",
+   "level": "A1",
+   "title": [
+    "Les préparatifs",
+    "The preparations",
+    "Die Vorbereitungen",
+    "准备工作"
+   ],
+   "opener": {
+    "examples": [
+     "je prépare un grand repas pour demain",
+     "je range la maison avant les invités",
+     "j'attends mes invités ce soir",
+     "on prépare la table",
+     "je fais les courses pour la fête",
+     "ce soir, on prépare la fête",
+     "j'invite des amis demain",
+     "je prépare une surprise"
+    ],
+    "react": [
+     [
+      "Les préparatifs, c’est déjà la moitié de la fête.",
+      "The preparations are already half the party.",
+      "Die Vorbereitungen sind schon das halbe Fest.",
+      "准备工作已经是半个派对了。"
+     ]
+    ],
+    "keys": [
+     [
+      "prépare",
+      "préparer",
+      "préparatifs",
+      "invités",
+      "inviter",
+      "invite",
+      "surprise"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu invites combien de personnes ?",
+       "How many people do you invite?",
+       "Wie viele Leute lädst du ein?",
+       "你邀请几个人？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y aura beaucoup de monde ?",
+       "Will there be many people?",
+       "Werden viele Leute da sein?",
+       "会有很多人吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "quatre",
+        "cinq personnes",
+        "trois amis",
+        "seulement ma famille",
+        "peu de monde",
+        "six",
+        "une dizaine",
+        "juste quelques amis"
+       ],
+       "react": [
+        [
+         "Un petit groupe, c’est idéal pour bien parler.",
+         "A small group is ideal for talking well.",
+         "Eine kleine Gruppe ist ideal, um gut zu reden.",
+         "小规模聚会，最适合好好聊天。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "vingt",
+        "beaucoup",
+        "trente personnes",
+        "toute la famille",
+        "une grande fête",
+        "tout le monde",
+        "quinze",
+        "plus de vingt"
+       ],
+       "react": [
+        [
+         "Vingt personnes ! Il faudra une très grande table.",
+         "Twenty people! You will need a very big table.",
+         "Zwanzig Leute! Da braucht man einen sehr großen Tisch.",
+         "二十个人！得要一张很大的桌子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "unknown",
+       "examples": [
+        "je ne sais pas",
+        "ça dépend",
+        "on verra",
+        "ça change",
+        "pas encore sûr",
+        "je ne sais pas encore",
+        "tout le monde peut venir",
+        "on verra demain"
+       ],
+       "react": [
+        [
+         "Sans compter, on a toujours de la place pour un de plus.",
+         "Without counting, there is always room for one more.",
+         "Ohne zu zählen, ist immer Platz für einen mehr.",
+         "不去数，总还有位置多容一个人。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, huit, pas plus, sinon ma table est trop petite.",
+       "Eight, no more, otherwise my table is too small.",
+       "Acht, nicht mehr, sonst ist mein Tisch zu klein.",
+       "最多八个，不然我的桌子太小。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez ma mère, on invite dix personnes et il en vient quinze.",
+       "At my mother’s we invite ten and fifteen come.",
+       "Bei meiner Mutter lädt man zehn ein, und es kommen fünfzehn.",
+       "在我妈妈家，邀请十个人，来了十五个。"
+      ],
+      [
+       "Une fête commence quand quelqu’un apporte une chaise de plus.",
+       "A party begins when someone brings one more chair.",
+       "Ein Fest beginnt, wenn jemand einen Stuhl mehr bringt.",
+       "有人多搬来一把椅子，聚会就开始了。"
+      ],
+      [
+       "Moi, je prépare toujours trop de gâteaux, et personne ne se plaint.",
+       "I always prepare too many cakes, and nobody complains.",
+       "Ich bereite immer zu viele Kuchen vor, und niemand beschwert sich.",
+       "我总是做太多蛋糕，也没人抱怨。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu cuisines tout seul ?",
+       "Do you cook everything alone?",
+       "Kochst du alles allein?",
+       "你一个人做所有的菜吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un t’aide dans la cuisine ?",
+       "Does someone help you in the kitchen?",
+       "Hilft dir jemand in der Küche?",
+       "有人在厨房里帮你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "tout seul",
+        "toute seule",
+        "je cuisine seul",
+        "personne",
+        "je fais tout",
+        "je m'en occupe seul",
+        "seule"
+       ],
+       "react": [
+        [
+         "Tout seul en cuisine, on a le temps d’écouter de la musique.",
+         "Alone in the kitchen you have time to listen to music.",
+         "Allein in der Küche hat man Zeit, Musik zu hören.",
+         "一个人在厨房，正好有时间听音乐。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "help",
+       "examples": [
+        "ma mère",
+        "mon père",
+        "mon frère",
+        "ma sœur",
+        "mes amis",
+        "mon mari",
+        "ma femme",
+        "un ami"
+       ],
+       "react": [
+        [
+         "À deux en cuisine, ça va plus vite, et on rit.",
+         "Two in the kitchen goes faster, and we laugh.",
+         "Zu zweit in der Küche geht es schneller, und man lacht.",
+         "两个人在厨房更快，还能说笑。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "tout le monde",
+        "toute la famille",
+        "tous ensemble",
+        "chacun apporte un plat",
+        "on partage",
+        "on cuisine ensemble",
+        "chaque invité",
+        "tous les invités"
+       ],
+       "react": [
+        [
+         "Chacun un plat, c’est le secret des grandes tables.",
+         "Everyone one dish is the secret of big tables.",
+         "Jeder ein Gericht ist das Geheimnis großer Tafeln.",
+         "每人带一道菜，是大桌聚餐的秘诀。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, Léa m’aide, et Hugo goûte tout.",
+       "Me, Léa helps, and Hugo tastes everything.",
+       "Ich: Léa hilft, und Hugo probiert alles.",
+       "蕾雅帮我，雨果负责尝每样东西。"
+      ]
+     ],
+     "taken": [
+      [
+       "Dans ma cuisine, deux personnes, c’est déjà trop, mais je les garde.",
+       "In my kitchen two people is already too many, but I keep them.",
+       "In meiner Küche sind zwei Leute schon zu viele, aber ich behalte sie.",
+       "我的厨房两个人就嫌挤，不过我还是留着他们。"
+      ],
+      [
+       "Odette apporte toujours un petit pot de confiture, sans prévenir.",
+       "Odette always brings a little pot of jam, without warning.",
+       "Odette bringt immer ein Töpfchen Marmelade mit, ohne Vorwarnung.",
+       "奥黛特总会不打招呼带一小罐果酱来。"
+      ],
+      [
+       "Je mets la musique avant l’arrivée du premier invité.",
+       "I put on music before the first guest arrives.",
+       "Ich mache Musik an, bevor der erste Gast kommt.",
+       "第一位客人到之前，我先放音乐。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
