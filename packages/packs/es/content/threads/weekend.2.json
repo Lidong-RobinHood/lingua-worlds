@@ -1,0 +1,1301 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "paseo",
+   "level": "A2",
+   "title": [
+    "Un paseo",
+    "A walk",
+    "Ein Spaziergang",
+    "散步"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta pasear los fines de semana",
+     "ayer fui a pasear",
+     "el domingo paseo por el parque",
+     "voy a dar un paseo",
+     "salgo a caminar los sábados",
+     "hoy he paseado por el río",
+     "paseo por mi barrio",
+     "doy un paseo cada domingo",
+     "me gusta caminar por la ciudad",
+     "fuimos a pasear por la playa",
+     "hoy he dado un paseo largo"
+    ],
+    "react": [
+     [
+      "Yo paseo por el antiguo cauce del Turia, que ahora es un parque.",
+      "I walk along the old Turia riverbed, which is now a park.",
+      "Ich spaziere durch das alte Turia-Flussbett, das jetzt ein Park ist.",
+      "我在图里亚旧河床散步，那里现在是公园。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "pasear",
+      "paseo",
+      "paseando",
+      "paseado",
+      "caminar",
+      "caminata",
+      "paseamos",
+      "paseos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Hay quien prefiere el sofá, y se entiende.",
+      "Some prefer the sofa, and that is understandable.",
+      "Manche ziehen das Sofa vor, und das ist verständlich.",
+      "有人更喜欢沙发，这也能理解。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Dónde sueles ir?",
+       "Where do you usually go?",
+       "Wohin gehst du normalerweise?",
+       "你通常去哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu camino de siempre?",
+       "What is your usual route?",
+       "Was ist deine Standardroute?",
+       "你常走哪条路？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "al parque",
+        "por el parque",
+        "el parque",
+        "en el parque",
+        "los jardines",
+        "por los jardines",
+        "cerca de mi casa",
+        "por mi barrio"
+       ],
+       "react": [
+        [
+         "Un parque cerca es el mejor vecino.",
+         "A park nearby is the best neighbour.",
+         "Ein Park in der Nähe ist der beste Nachbar.",
+         "附近有公园，就是最好的邻居。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "water",
+       "examples": [
+        "por la playa",
+        "por el río",
+        "junto al mar",
+        "la playa",
+        "el río",
+        "el paseo marítimo",
+        "por la orilla",
+        "al lado del agua"
+       ],
+       "react": [
+        [
+         "Con agua al lado, caminar es más fácil.",
+         "With water beside you, walking is easier.",
+         "Mit Wasser nebenan geht sich das Laufen leichter.",
+         "身旁有水，走路更轻松。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "por el centro",
+        "por la ciudad",
+        "por las calles",
+        "por el casco antiguo",
+        "por el barrio antiguo",
+        "por la plaza",
+        "por el centro histórico",
+        "mirando tiendas"
+       ],
+       "react": [
+        [
+         "Una ciudad se conoce mejor a pie.",
+         "A city is better known on foot.",
+         "Eine Stadt lernt man zu Fuß besser kennen.",
+         "走路才更了解一座城市。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "country",
+       "examples": [
+        "por el campo",
+        "por la montaña",
+        "por el bosque",
+        "al monte",
+        "por los caminos",
+        "por el campo, claro",
+        "fuera de la ciudad",
+        "por un sendero"
+       ],
+       "react": [
+        [
+         "Salir al campo es respirar de verdad.",
+         "Going out to the country is truly breathing.",
+         "Aufs Land hinauszugehen heißt wirklich zu atmen.",
+         "去郊外才是真正的呼吸。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Mi paseo de siempre es el jardín del río, hasta el mar.",
+       "My usual walk is the river garden, all the way to the sea.",
+       "Mein Standardspaziergang ist der Flussgarten, bis zum Meer.",
+       "我常走的路是河边花园，一直到海边。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Un camino conocido se disfruta más.",
+       "A known path is enjoyed more.",
+       "Einen bekannten Weg genießt man mehr.",
+       "熟悉的路走起来更享受。"
+      ],
+      [
+       "Siempre hay un paseo favorito.",
+       "There is always a favourite walk.",
+       "Es gibt immer einen Lieblingsspaziergang.",
+       "总有个最爱的散步路线。"
+      ],
+      [
+       "Ese lugar tendrá su encanto.",
+       "That place will have its charm.",
+       "Dieser Ort wird seinen Reiz haben.",
+       "那个地方一定有它的魅力。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Vas solo o con alguien?",
+       "Do you go alone or with someone?",
+       "Gehst du allein oder mit jemandem?",
+       "你一个人去，还是跟人一起？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con quién sales a pasear?",
+       "Who do you go for a walk with?",
+       "Mit wem gehst du spazieren?",
+       "你跟谁一起散步？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "sola",
+        "yo solo",
+        "yo sola",
+        "sola, tranquila",
+        "solo, para pensar",
+        "siempre solo",
+        "sola con mis cosas"
+       ],
+       "react": [
+        [
+         "Un paseo a solas ordena la cabeza.",
+         "A walk alone tidies the head.",
+         "Ein Spaziergang allein ordnet den Kopf.",
+         "独自散步能理清思绪。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "company",
+       "examples": [
+        "con mi pareja",
+        "con mis amigos",
+        "con mi familia",
+        "con mi madre",
+        "con una amiga",
+        "con mi hermano",
+        "con mi perro",
+        "con mis amigas"
+       ],
+       "react": [
+        [
+         "Un paseo en compañía se pasa volando.",
+         "A walk in company flies by.",
+         "Ein Spaziergang in Gesellschaft vergeht wie im Flug.",
+         "有人陪伴，散步一晃就过。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "depends",
+       "examples": [
+        "depende",
+        "a veces solo, a veces con alguien",
+        "según el día",
+        "las dos cosas",
+        "de todo",
+        "cuando puedo",
+        "casi siempre solo",
+        "unas veces sí, otras no"
+       ],
+       "react": [
+        [
+         "Un buen paseo se adapta al día.",
+         "A good walk adapts to the day.",
+         "Ein guter Spaziergang passt sich dem Tag an.",
+         "好的散步会适应当天的情况。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Yo voy sola, a mi ritmo, aunque a veces voy con mi hermana.",
+       "I go alone, at my pace, though sometimes with my sister.",
+       "Ich gehe allein, in meinem Tempo, manchmal mit meiner Schwester.",
+       "我一个人走，按自己的节奏，有时和姐姐一起。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Cada uno pasea como le sienta mejor.",
+       "Everyone walks as suits them best.",
+       "Jeder geht so spazieren, wie es ihm am besten tut.",
+       "每个人以最适合自己的方式散步。"
+      ],
+      [
+       "Los paseos cambian según la compañía.",
+       "Walks change depending on the company.",
+       "Spaziergänge verändern sich je nach Begleitung.",
+       "散步会随同伴而不同。"
+      ],
+      [
+       "Hay paseos para hablar y paseos para pensar.",
+       "There are walks for talking and walks for thinking.",
+       "Es gibt Spaziergänge zum Reden und welche zum Nachdenken.",
+       "有聊天的散步，也有思考的散步。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Te llevas algo para picar o beber?",
+       "Do you take something to snack on or drink?",
+       "Nimmst du etwas zum Knabbern oder Trinken mit?",
+       "你会带点吃的或喝的吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Llevas algo en la mochila?",
+       "Do you carry something in your backpack?",
+       "Hast du etwas im Rucksack dabei?",
+       "你背包里带点什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "water",
+       "examples": [
+        "agua",
+        "una botella de agua",
+        "solo agua",
+        "agua y fruta",
+        "mi botella",
+        "llevo agua",
+        "un poco de agua",
+        "una botella"
+       ],
+       "react": [
+        [
+         "El agua nunca sobra en un paseo.",
+         "Water is never too much on a walk.",
+         "Wasser ist beim Spazieren nie zu viel.",
+         "散步时水从不嫌多。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "snack",
+       "examples": [
+        "un bocadillo",
+        "fruta",
+        "algo de comer",
+        "galletas",
+        "un snack",
+        "chocolate",
+        "frutos secos",
+        "un bocata"
+       ],
+       "react": [
+        [
+         "Un bocadillo al aire libre sabe a premio.",
+         "A sandwich outdoors tastes like a reward.",
+         "Ein Sandwich im Freien schmeckt wie eine Belohnung.",
+         "户外吃三明治像是奖励。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no llevo nada",
+        "solo el móvil",
+        "no suelo",
+        "nada, voy ligero",
+        "no hace falta",
+        "solo las llaves",
+        "casi nada"
+       ],
+       "react": [
+        [
+         "Ir ligero también es una forma de pasear.",
+         "Going light is a way of walking too.",
+         "Leicht unterwegs zu sein ist auch eine Art zu spazieren.",
+         "轻装也是一种散步方式。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo llevo agua y una naranja de mi mercado.",
+       "I take water and an orange from my market.",
+       "Ich nehme Wasser und eine Orange von meinem Markt mit.",
+       "我带水和一个市场买的橙子。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Con un poco de picoteo, el paseo sabe mejor.",
+       "With a little snack, the walk tastes better.",
+       "Mit einem kleinen Snack schmeckt der Spaziergang besser.",
+       "带点零食，散步更有滋味。"
+      ],
+      [
+       "Cada uno tiene su provisión.",
+       "Everyone has their provisions.",
+       "Jeder hat seinen Proviant.",
+       "每个人有自己的补给。"
+      ],
+      [
+       "Siempre conviene llevar algo, aunque sea poco.",
+       "It is always good to take something, however little.",
+       "Es lohnt sich immer, etwas mitzunehmen, und sei es wenig.",
+       "总是该带点什么，哪怕不多。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quedar-amigos",
+   "level": "A2",
+   "title": [
+    "Quedar con amigos",
+    "Meeting friends",
+    "Freunde treffen",
+    "与朋友见面"
+   ],
+   "opener": {
+    "examples": [
+     "quedo con mis amigos el sábado",
+     "mañana voy a ver a unos amigos",
+     "este fin de semana veo a mis amigas",
+     "el sábado cenamos con amigos",
+     "vamos a quedar mis amigos y yo",
+     "he quedado con un amigo",
+     "voy a ver a mi mejor amigo",
+     "el domingo tengo comida con amigos",
+     "esta tarde quedo con mi amiga",
+     "hemos quedado unos cuantos amigos"
+    ],
+    "react": [
+     [
+      "Quedar con amigos es la mejor forma de descansar.",
+      "Meeting friends is the best way to rest.",
+      "Freunde zu treffen ist die beste Art, sich zu erholen.",
+      "和朋友见面是最好的休息。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "quedo",
+      "quedar",
+      "quedamos",
+      "quedado",
+      "quede",
+      "veo",
+      "ver",
+      "cenamos",
+      "comemos"
+     ],
+     [
+      "amigos",
+      "amiga",
+      "amigas",
+      "amigo"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué planes tenéis?",
+       "What plans do you have?",
+       "Welche Pläne habt ihr?",
+       "你们有什么计划？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué vais a hacer?",
+       "What are you going to do?",
+       "Was habt ihr vor?",
+       "你们打算做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "cenar",
+        "comer",
+        "tomar algo",
+        "ir de tapas",
+        "comer juntos",
+        "un restaurante",
+        "tomar unas cañas",
+        "tomar un café"
+       ],
+       "react": [
+        [
+         "Con comida, cualquier reunión sale bien.",
+         "With food, any gathering goes well.",
+         "Mit Essen gelingt jedes Treffen.",
+         "有吃的，任何聚会都会顺利。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "film",
+       "examples": [
+        "ver una película",
+        "ir al cine",
+        "una película",
+        "ir al teatro",
+        "una serie",
+        "ver una peli",
+        "un concierto",
+        "una exposición"
+       ],
+       "react": [
+        [
+         "Un plan cultural tiene tema de conversación incluido.",
+         "A cultural plan has the conversation topic included.",
+         "Ein Kulturprogramm hat den Gesprächsstoff gleich dabei.",
+         "文化活动自带聊天话题。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "pasear",
+        "dar una vuelta",
+        "caminar",
+        "jugar al fútbol",
+        "hacer deporte",
+        "ir a la playa",
+        "ir al parque",
+        "salir al campo"
+       ],
+       "react": [
+        [
+         "Moverse juntos hace que se hable mejor.",
+         "Moving together makes talking easier.",
+         "Gemeinsame Bewegung erleichtert das Reden.",
+         "一起活动，聊起来更顺畅。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "quedarnos en casa",
+        "en casa",
+        "jugar a las cartas",
+        "jugar a juegos de mesa",
+        "charlar",
+        "hablar",
+        "ver la tele",
+        "nada especial"
+       ],
+       "react": [
+        [
+         "Un plan en casa también es un plan de verdad.",
+         "A plan at home is a real plan too.",
+         "Ein Plan zu Hause ist auch ein richtiger Plan.",
+         "在家的计划也是正经计划。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo quedo con mis amigas para tomar algo y charlar.",
+       "I meet my friends to have a drink and chat.",
+       "Ich treffe meine Freundinnen, um etwas zu trinken und zu plaudern.",
+       "我约朋友们喝点东西，聊聊天。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Con buena compañía, cualquier plan sirve.",
+       "With good company, any plan works.",
+       "Mit guter Gesellschaft taugt jeder Plan.",
+       "有好伙伴在，什么计划都行。"
+      ],
+      [
+       "A veces el plan es solo estar juntos.",
+       "Sometimes the plan is just being together.",
+       "Manchmal ist der Plan nur, zusammen zu sein.",
+       "有时候计划就是待在一起。"
+      ],
+      [
+       "Lo importante es juntarse.",
+       "The important thing is getting together.",
+       "Wichtig ist, sich zu treffen.",
+       "重要的是聚在一起。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Dónde quedáis normalmente?",
+       "Where do you usually meet?",
+       "Wo trefft ihr euch normalerweise?",
+       "你们通常在哪儿见面？"
+      ]
+     ],
+     "again": [
+      [
+       "¿En qué sitio os encontráis?",
+       "In which place do you meet?",
+       "An welchem Ort trefft ihr euch?",
+       "你们在什么地方碰头？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "square",
+       "examples": [
+        "en la plaza",
+        "en el centro",
+        "en la estación",
+        "en una plaza",
+        "en la puerta del metro",
+        "junto a la fuente",
+        "en la calle",
+        "en el parque"
+       ],
+       "react": [
+        [
+         "Una plaza es el mejor punto de encuentro.",
+         "A square is the best meeting point.",
+         "Ein Platz ist der beste Treffpunkt.",
+         "广场是最好的见面地点。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "bar",
+       "examples": [
+        "en un bar",
+        "en una cafetería",
+        "en un café",
+        "en un restaurante",
+        "en el bar de siempre",
+        "en el bar",
+        "en una terraza",
+        "en la cervecería"
+       ],
+       "react": [
+        [
+         "Un bar de siempre es casi una segunda casa.",
+         "A regular bar is almost a second home.",
+         "Eine Stammkneipe ist fast ein zweites Zuhause.",
+         "常去的酒吧几乎是第二个家。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "en mi casa",
+        "en casa de un amigo",
+        "en casa de mi amiga",
+        "en el piso de un amigo",
+        "en casa de alguien",
+        "en mi piso",
+        "en mi salón"
+       ],
+       "react": [
+        [
+         "En casa de alguien se está como en casa.",
+         "At somebody's home you feel at home.",
+         "Bei jemandem zu Hause fühlt man sich wie zu Hause.",
+         "在谁家都像在自己家。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Nosotras quedamos siempre en la plaza, junto a la fuente.",
+       "We always meet in the square, next to the fountain.",
+       "Wir treffen uns immer auf dem Platz, neben dem Brunnen.",
+       "我们总在广场喷泉旁见面。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Siempre hay un punto de encuentro.",
+       "There is always a meeting point.",
+       "Es gibt immer einen Treffpunkt.",
+       "总有个碰头的地方。"
+      ],
+      [
+       "Con un sitio fijo, nadie se pierde.",
+       "With a fixed place, nobody gets lost.",
+       "Mit einem festen Ort verläuft sich niemand.",
+       "有固定的地点，谁也不会走丢。"
+      ],
+      [
+       "Cada grupo tiene su rincón.",
+       "Every group has its corner.",
+       "Jede Gruppe hat ihre Ecke.",
+       "每个小团体有自己的角落。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Quién llega siempre tarde?",
+       "Who is always late?",
+       "Wer kommt immer zu spät?",
+       "谁总是迟到？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay alguien que nunca llega a su hora?",
+       "Is there someone who never arrives on time?",
+       "Gibt es jemanden, der nie pünktlich ist?",
+       "有没有总是不准时的人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "yo, siempre",
+        "soy yo",
+        "yo, lo confieso",
+        "yo llego tarde",
+        "casi siempre yo",
+        "yo, ya lo sé",
+        "siempre llego tarde"
+       ],
+       "react": [
+        [
+         "Reconocerlo ya es medio perdón.",
+         "Admitting it is already half an apology.",
+         "Es zuzugeben ist schon eine halbe Entschuldigung.",
+         "承认就等于道了一半歉。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "mi amigo",
+        "mi amiga",
+        "un amigo",
+        "una amiga",
+        "mi mejor amigo",
+        "mi mejor amiga",
+        "mi amigo Juan",
+        "mi amiga Ana"
+       ],
+       "react": [
+        [
+         "Cada grupo tiene su impuntual de cabecera.",
+         "Every group has its resident latecomer.",
+         "Jede Gruppe hat ihren Stammzuspätkommer.",
+         "每个群体都有固定的迟到者。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "nadie",
+        "todos llegamos a la hora",
+        "todos somos puntuales",
+        "nadie llega tarde",
+        "todos llegan a su hora",
+        "ninguno",
+        "somos puntuales",
+        "siempre a la hora"
+       ],
+       "react": [
+        [
+         "Un grupo puntual, qué rareza bonita.",
+         "A punctual group, what a nice rarity.",
+         "Eine pünktliche Gruppe, was für eine schöne Seltenheit.",
+         "一群人都准时，真难得。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "En mi grupo llega tarde mi amiga Clara, siempre con una excusa nueva.",
+       "In my group my friend Clara is always late, always with a new excuse.",
+       "In meiner Gruppe kommt meine Freundin Clara immer zu spät, immer mit einer neuen Ausrede.",
+       "我们这群人里克拉拉总迟到，每次都有新借口。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "En cada grupo hay uno así.",
+       "There is one like that in every group.",
+       "In jeder Gruppe gibt es so jemanden.",
+       "每个群体都有这样一个人。"
+      ],
+      [
+       "Los demás ya saben contar con ello.",
+       "The others already know to count on it.",
+       "Die anderen wissen schon, damit zu rechnen.",
+       "其他人已经习惯了。"
+      ],
+      [
+       "Esperar también es parte del plan.",
+       "Waiting is part of the plan too.",
+       "Warten gehört auch zum Plan.",
+       "等待也是计划的一部分。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recados",
+   "level": "A2",
+   "title": [
+    "Los recados del fin de semana",
+    "Weekend errands",
+    "Besorgungen am Wochenende",
+    "周末的杂事"
+   ],
+   "opener": {
+    "examples": [
+     "los sábados hago la compra",
+     "tengo muchos recados este fin de semana",
+     "el sábado hago la colada",
+     "los fines de semana hago las tareas de casa",
+     "el sábado voy al supermercado",
+     "tengo que hacer la compra",
+     "mañana tengo que ir al banco",
+     "los domingos preparo la comida de la semana",
+     "el fin de semana hago recados",
+     "hoy toca hacer la compra"
+    ],
+    "react": [
+     [
+      "Yo hago la compra en el mercado, pero la colada la dejo para el domingo.",
+      "I do the shopping at the market, but leave the laundry for Sunday.",
+      "Ich kaufe auf dem Markt ein, aber die Wäsche lasse ich für den Sonntag.",
+      "我在市场买东西，不过衣服留到周日洗。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "compra",
+      "recados",
+      "colada",
+      "supermercado",
+      "tareas",
+      "mandados",
+      "banco"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué haces primero?",
+       "What do you do first?",
+       "Was machst du zuerst?",
+       "你先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con qué empiezas?",
+       "What do you start with?",
+       "Womit fängst du an?",
+       "你从什么开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shop",
+       "examples": [
+        "la compra",
+        "ir al supermercado",
+        "el supermercado",
+        "comprar comida",
+        "hacer la compra",
+        "ir de compras",
+        "el mercado",
+        "compro lo de la semana"
+       ],
+       "react": [
+        [
+         "Con la nevera llena, la semana empieza bien.",
+         "With a full fridge, the week starts well.",
+         "Mit gefülltem Kühlschrank beginnt die Woche gut.",
+         "冰箱满了，一周就开头顺利。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "clean",
+       "examples": [
+        "la colada",
+        "lavar la ropa",
+        "limpiar",
+        "la limpieza",
+        "planchar",
+        "poner la lavadora",
+        "la lavadora",
+        "recoger la casa"
+       ],
+       "react": [
+        [
+         "La colada acumulada pide atención enseguida.",
+         "Laundry piles up and asks for attention at once.",
+         "Aufgestaute Wäsche verlangt sofort Aufmerksamkeit.",
+         "堆积的衣服马上就要处理。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "errands",
+       "examples": [
+        "los recados",
+        "ir al banco",
+        "ir a correos",
+        "ir a la farmacia",
+        "los papeles",
+        "los trámites",
+        "el banco",
+        "recoger un paquete"
+       ],
+       "react": [
+        [
+         "Los recados pequeños se amontonan si no se hacen.",
+         "Small errands pile up if not done.",
+         "Kleine Besorgungen häufen sich, wenn man sie nicht erledigt.",
+         "小事不做就会堆起来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo empiezo por la compra, así tengo la nevera llena.",
+       "I start with shopping, so I have a full fridge.",
+       "Ich fange mit dem Einkauf an, so ist der Kühlschrank voll.",
+       "我先去买东西，这样冰箱就满了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Siempre conviene empezar por lo más pesado.",
+       "It is always better to start with the heaviest.",
+       "Es ist immer besser, mit dem Schwersten anzufangen.",
+       "最好先做最累人的事。"
+      ],
+      [
+       "Cada uno tiene su orden de recados.",
+       "Everyone has their order of errands.",
+       "Jeder hat seine Reihenfolge der Besorgungen.",
+       "每个人有自己做杂事的顺序。"
+      ],
+      [
+       "Con un buen orden se acaba antes.",
+       "With a good order you finish sooner.",
+       "Mit einer guten Reihenfolge ist man früher fertig.",
+       "有条理就完成得快。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cuánto tiempo te llevan todos?",
+       "How much time do they all take you?",
+       "Wie viel Zeit nehmen sie alle in Anspruch?",
+       "这些加起来要花你多久？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuánto tardas en acabar?",
+       "How long does it take you to finish?",
+       "Wie lange brauchst du, um fertig zu werden?",
+       "你多久能做完？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "poco",
+        "una hora",
+        "menos de una hora",
+        "un rato",
+        "muy poco",
+        "media hora",
+        "enseguida",
+        "me despacho rápido"
+       ],
+       "react": [
+        [
+         "Una hora y listo, así sí da gusto.",
+         "One hour and done, now that is nice.",
+         "Eine Stunde und fertig, so macht es Freude.",
+         "一小时搞定，这才叫舒服。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "toda la mañana",
+        "mucho",
+        "toda la tarde",
+        "medio día",
+        "todo el sábado",
+        "mucho tiempo",
+        "varias horas",
+        "me llevan horas"
+       ],
+       "react": [
+        [
+         "Con tantas horas, es casi un trabajo más.",
+         "With so many hours, it is almost another job.",
+         "Bei so vielen Stunden ist es fast ein zweiter Job.",
+         "这么多小时，几乎成了另一份工作。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Yo tardo toda la mañana, pero con calma.",
+       "I take all morning, but calmly.",
+       "Ich brauche den ganzen Vormittag, aber in Ruhe.",
+       "我要花一整个上午，但慢慢来。"
+      ]
+     ],
+     "then": "s3",
+     "taken": [
+      [
+       "Cada tarea ocupa su parte del día.",
+       "Each chore takes its part of the day.",
+       "Jede Aufgabe nimmt ihren Teil des Tages ein.",
+       "每件事占一天的一部分。"
+      ],
+      [
+       "Con eso se organiza el fin de semana.",
+       "With that the weekend gets organised.",
+       "Damit organisiert sich das Wochenende.",
+       "这样周末就安排好了。"
+      ],
+      [
+       "Mejor tenerlo claro desde el principio.",
+       "Better to have it clear from the start.",
+       "Besser, es von Anfang an klar zu haben.",
+       "一开始就弄清楚更好。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Te das algún premio cuando terminas?",
+       "Do you give yourself a reward when you finish?",
+       "Gönnst du dir eine Belohnung, wenn du fertig bist?",
+       "做完后你会给自己一点奖励吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Haces algo bonito al acabar?",
+       "Do you do something nice when you finish?",
+       "Machst du etwas Schönes, wenn du fertig bist?",
+       "做完后你会做点开心的事吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "claro",
+        "a veces",
+        "sí, un café",
+        "sí, descanso",
+        "sí, un helado",
+        "sí, me doy un capricho"
+       ],
+       "react": [
+        [
+         "Un premio pequeño y a tiempo vale mucho.",
+         "A small and timely reward is worth a lot.",
+         "Eine kleine, rechtzeitige Belohnung ist viel wert.",
+         "小而及时的奖励很有价值。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, nada",
+        "no, sigo con otras cosas",
+        "casi nunca",
+        "no, no suelo",
+        "nunca",
+        "no, para qué",
+        "no hace falta"
+       ],
+       "react": [
+        [
+         "Terminar ya es el premio, para algunos.",
+         "Finishing is the reward already, for some.",
+         "Fertigwerden ist für manche schon die Belohnung.",
+         "对有些人来说，做完本身就是奖励。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo me tomo un café en el balcón al acabar.",
+       "I have a coffee on the balcony when I finish.",
+       "Wenn ich fertig bin, trinke ich einen Kaffee auf dem Balkon.",
+       "做完后我在阳台喝杯咖啡。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Un pequeño premio da ganas de acabar.",
+       "A small reward makes you want to finish.",
+       "Eine kleine Belohnung macht Lust aufs Fertigwerden.",
+       "小小的奖励让人想早点做完。"
+      ],
+      [
+       "Después de trabajar, descansar sabe mejor.",
+       "After work, resting tastes better.",
+       "Nach der Arbeit schmeckt das Ausruhen besser.",
+       "做完活再休息更舒服。"
+      ],
+      [
+       "Es buena idea tener algo que esperar.",
+       "It is a good idea to have something to look forward to.",
+       "Es ist eine gute Idee, etwas zu haben, auf das man sich freut.",
+       "有点盼头是好主意。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
