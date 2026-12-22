@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
+import { packPortraitsPlugin } from './build/packPortraits';
 import { speechModelPlugin } from './build/speechModel';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
@@ -19,6 +20,7 @@ export default defineConfig({
   plugins: [
     react(),
     packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
+    packPortraitsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
     speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
@@ -54,14 +56,16 @@ export default defineConfig({
         // never precached (the app does not rely on the service worker for it).
         // ADR-0093/0098: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues and chat data stay out of the install precache
         // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner}-*.{js,css}', AI_CHUNKS_GLOB],
+        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,Call,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner,call,portrait,live,useChatTalk}-*.{js,css}', '**/assets/portrait-*.js', '**/portraits/**', AI_CHUNKS_GLOB],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
         runtimeCaching: [
           { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:dialogues|chat)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|HowDoISay|useTPartner|tutor|tutor\.de|tutor\.zh|partner)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+          { urlPattern: /\/assets\/(?:dialogues|chat|portrait)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
+          { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|Call|HowDoISay|useTPartner|useChatTalk|tutor|tutor\.de|tutor\.zh|partner|call|live)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
           { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
+          // ADR-0104: the guide's call pictures (a few hundred KB per guide) are kept after the first call, oldest dropped first
+          { urlPattern: /\/portraits\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
           { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },
         ],
       },

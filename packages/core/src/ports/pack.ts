@@ -411,6 +411,25 @@ export interface LanguagePack {
    *  sheet, about 15 topics with word forms and prepared lines, general meanings with example lines. Loaded on demand (a hosted
    *  static file, not precached). Optional; a pack without it has no built-in free chat. */
   chat?: { load(): Promise<PackChat> };
+  /** ADR-0104: the guide's picture for the call screen: a painted portrait with a depth map and, optionally, small mouth and blink layers
+   *  (a generic kit built by `tools/content-pipeline/py/portrait_kit.py`). The files are hosted outside the app (`portraits/<lang>/…`) and are
+   *  fetched when a call opens; the data here is only their names and face boxes. Optional: without it the call shows the drawn `GuidePortrait`. */
+  portrait?: { load(): Promise<PackPortrait> };
+}
+
+/** ADR-0104. Boxes are fractions of the base picture: `face` = [centre x, centre y, radius x, radius y] (depth boost and head turn),
+ *  `mouth` and `eyes` = [left, top, width, height] of the rectangle the layers are drawn into. */
+export interface PackPortrait {
+  version: 1;
+  /** hashed file names under `portraits/<lang>/` */
+  files: { base: string; depth: string; mouth1?: string; mouth2?: string; blink?: string };
+  /** width and height of the base picture */
+  size: [number, number];
+  face: [number, number, number, number];
+  mouth: [number, number, number, number];
+  eyes: [number, number, number, number];
+  /** words of a device voice name that fit the guide, best first ("female", a voice's own name); the recorded clips need none */
+  voiceHints?: string[];
 }
 
 /** A graded retelling "inspired by" a public-domain work (UI_SPEC §3.5 label); visibly unreviewed until checked. */

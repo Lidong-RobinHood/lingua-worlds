@@ -154,6 +154,21 @@ export interface ClipPlayer {
   stop(): void;
   /** Playable URL of a bundled clip (the episode playlist uses it). */
   url(lang: string, clipHash: string): string | undefined;
+  /** ADR-0104 (call screen): the loudness of a clip over time, 0..1 per 1/`CALL.envelopeFps` second, read from the recording itself (no audio graph
+   *  is attached to the one shared element, so playback, the lock screen and the iPhone behave as before). Null when it cannot be read
+   *  (offline without the clip, a codec the browser cannot decode): the caller then uses a plausible rhythm. */
+  envelope?(lang: string, clipHash: string): Promise<readonly number[] | null>;
+  /** Seconds played of the current clip; undefined when nothing plays. */
+  position?(): number | undefined;
+}
+
+/** ADR-0104: what a screen may ask of the page without touching it (providers answer; core and features stay free of browser globals). */
+export interface PagePort {
+  /** The page is in the background (tab hidden, screen locked). */
+  hidden(): boolean;
+  subscribe(cb: (hidden: boolean) => void): () => void;
+  /** A small device preference written by `Services.savePref` (undefined when never written or storage is blocked). */
+  readPref(key: string): string | undefined;
 }
 
 export interface EpisodeChapterAction {

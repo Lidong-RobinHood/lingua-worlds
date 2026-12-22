@@ -518,6 +518,10 @@ export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as co
  * partner did not understand, or when the learner asks (one step at a time, never straight to 3). `startWords` = how
  * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
 export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
+/** ADR-0104 call screen. `blinkEverySec` / `mouthSmooth` / `nodDecay`: the face; `idleAfterSec`: the drawing stops after this long without speech or touch;
+ *  `maxFps`: at most this many frames a second; `sendAfterMs`: a spoken line is sent this long after it was shown, unless the learner taps it to correct it;
+ *  `slowRate`: the speed of "she says it again more slowly" (help step 1); `keepMax`: lines kept at the end of a call. */
+export const CALL = { blinkEverySec: 4.3, idleAfterSec: 6, mouthSmooth: 0.4, nodDecay: 0.94, maxFps: 30, envelopeFps: 30, sendAfterMs: 2500, slowRate: 0.8, keepMax: 3 } as const;
 export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;
 
 /** ADR-0098 free chat ("Chat freely"): built-in small talk and the model chat. No engine default changed (ENGINE_PARAMS_VERSION stays).

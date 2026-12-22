@@ -1,6 +1,6 @@
 import { makeChecker } from '@lw/core';
 import type { LanguagePack, PackLibrary, PackCalendar, PackFun, PackJourney, PackJourneyPlot, PlaceFood, ScriptCourse } from '@lw/core';
-import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen, PackDialogues, PackChat } from '@lw/core';
+import type { PackGlossary, PackHook, PackTaskCues, PackPdText, PackScript, PackThemes, PreToken, PackCorner, PackQuiz, PackListen, PackDialogues, PackChat, PackPortrait } from '@lw/core';
 import funData from '../content/fun/fun.json';
 import { normalise, typography } from './capabilities/text';
 import { manifest } from './manifest';
@@ -64,6 +64,8 @@ export const pack: LanguagePack = {
   dialogues: { load: async () => (await import('../content/dialogue/dialogues.json')).default as PackDialogues },
   // ADR-0098 (LANGUAGE_PACK_SPEC §3.20): built-in free chat data, on demand
   chat: { load: async () => (await import('../content/chat/chat.json')).default as unknown as PackChat },
+  // ADR-0104: the guide's call portrait (names and face boxes of the hosted pictures under portraits/<lang>/), on demand
+  portrait: { load: async () => (await import('../portrait/portrait.json')).default as unknown as PackPortrait },
   corner: { sentenceSeparator: '', load: async () => (await import('../content/corner/corner.json')).default as PackCorner },
   // LANGUAGE_PACK_SPEC §3.1: build-time tokens of the reader texts (fugashi + UniDic: word, lemma, reading), on demand
   tokens: { load: async () => (await import('../content/lookup/tokens.json')).default as unknown as Record<string, PreToken[]> },
