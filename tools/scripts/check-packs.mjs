@@ -109,6 +109,9 @@ const { cornerChecks } = await import('./check-packs-corner.mjs');
 cornerChecks(dir, id, check);
 const { dialogueChecks } = await import('./check-packs-dialogues.mjs');
 dialogueChecks(dir, id, check);
+// ADR-0098: free chat data, when the pack ships it
+const { chatChecks } = await import('./check-packs-chat.mjs');
+chatChecks(dir, id, check);
 // ADR-0061: grammar quiz, when the pack ships it
 const { quizChecks } = await import('./check-packs-quiz.mjs');
 quizChecks(dir, id, check);
