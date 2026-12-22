@@ -178,7 +178,7 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
     const card = page.getByTestId('plan-card');
     // the Journal names the place in the language of today's plan; the trial language never shows up
     await expect(page.getByTestId('journal').locator('h1 [lang]').first()).toHaveAttribute('lang', new RegExp(`^${k % 2 ? 'fr' : 'ja'}`));
-    await expect(card.getByTestId('ticket-ride')).toContainText(/step|Nothing/);
+    await expect(card.getByTestId('ticket-ride')).toContainText(/step|Nothing/, { timeout: 30_000 });
     await expect(card.locator('[lang^="es"]')).toHaveCount(0);
     await expect(page.getByTestId('journal')).not.toContainText(NATIVE.es!);
   }

@@ -77,6 +77,8 @@ function JournalHome() {
   const goal = useDailyGoal();
   const [prefs, setPrefs] = useState<HomePrefs>(HOME_PREFS);
   const [plan, setPlan] = useState<{ steps: number; min: number; why: string[] } | undefined>();
+  /** the preview could not be made (offline before the first lesson was prepared, ADR-0097): the ticket says nothing instead of "…"; Board explains */
+  const [noPlan, setNoPlan] = useState(false);
   /** learner check round 6 (N6): with no steps today, when the next review is ready */
   const [next, setNext] = useState<ReturnType<typeof nextReady>>();
   const [resume, setResume] = useState<ResumePoint | undefined>();
@@ -129,7 +131,12 @@ function JournalHome() {
       const cards = tk.steps ? [] : await (await s.repos.lang(lang)).listCards(profile.id);
       if (!live) return;
       setNext(tk.steps ? undefined : nextReady(cards, s.clock.now().getTime(), (ts) => s.clock.localDayKey(new Date(ts))));
+      setNoPlan(false);
       setPlan({ ...tk, why: p.explanation ?? [] });
+    }).catch(() => {
+      if (!live) return;
+      setPlan(undefined);
+      setNoPlan(true);
     });
     return () => {
       live = false;
@@ -190,7 +197,7 @@ function JournalHome() {
     const out = await chest.open();
     if (out) setFound(out);
   };
-  const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? '…' : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
+  const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? (noPlan ? '' : '…') : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
   const rest = !resume && !audio && plan?.steps === 0;
   // ADR-0089 (Fable item 11): one estimate on the ticket — the time chip is the chosen length; "7 steps · about 2 min"
   // stays in the time sheet. The ticket's line only speaks when it says something else (resume, audio, nothing to do).
