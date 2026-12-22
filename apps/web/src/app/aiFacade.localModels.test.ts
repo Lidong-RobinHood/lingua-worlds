@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { GROQ, LOCAL_MODELS, PROVIDER_IDS, ProviderError, RateLimiter } from '@lw/core';
 import type { Clock, DeviceProfile, LLM, LocalModelBuild, LocalModelEntry, LocalModelHost, OnDeviceModelState, ProviderConfig } from '@lw/core';
-import { DexieRepos, FetchHttp, GroqLLM, WebCryptoKeyVault } from '@lw/providers';
+import { DexieRepos, FetchHttp } from '@lw/providers';
+import { GroqLLM, WebCryptoKeyVault } from '@lw/providers/cloud';
 import { BrowserOnDeviceModel, OnDeviceLLM } from '@lw/providers/ondevice';
 import type { LanguageModelApi } from '@lw/providers/ondevice';
 import { freshIdb } from '../../../../packages/providers/test/helpers';

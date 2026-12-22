@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { FREE_KEY_GUIDE, GROQ, MISTRAL, PROVIDER_IDS, RateLimiter } from '@lw/core';
 import type { Clock, LLM, OnDeviceModel, OnDeviceModelState, ProviderConfig } from '@lw/core';
-import { DexieRepos, FetchHttp, GroqLLM, MistralLLM, WebCryptoKeyVault } from '@lw/providers';
+import { DexieRepos, FetchHttp } from '@lw/providers';
+import { GroqLLM, MistralLLM, WebCryptoKeyVault } from '@lw/providers/cloud';
 import { BrowserOnDeviceModel, OnDeviceLLM } from '@lw/providers/ondevice';
 import type { LanguageModelApi } from '@lw/providers/ondevice';
 import { freshIdb } from '../../../../packages/providers/test/helpers';

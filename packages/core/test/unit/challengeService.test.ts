@@ -4,6 +4,7 @@ import {
   JUMP_AHEAD,
   buildChallenge,
   buildCleanRun,
+  contextsAboveBand,
   challengeOutcome,
   cleanRunEvaluation,
   deeperPassAllowed,
@@ -170,5 +171,19 @@ describe('clean run (§26.3)', () => {
     const c = cleanRunEvaluation(e);
     expect(c.rating).toBe(e.rating);
     expect(c.masteryEligible).toBe(false);
+  });
+});
+
+describe('contextsAboveBand (ADR-0101, a level test asks in sentences of its own level)', () => {
+  const diff = new Map([['easy', 3], ['mid', 20], ['hard', 70]]);
+  const ctx = [
+    { id: 'c1', unitIds: ['easy'] },
+    { id: 'c2', unitIds: ['easy', 'hard'] },
+    { id: 'c3', unitIds: ['mid', 'unknown'] },
+  ];
+  it('drops a sentence that features a unit above the band, keeps the rest', () => {
+    expect(contextsAboveBand(ctx, (id) => diff.get(id), 24)).toEqual(['c2']);
+    expect(contextsAboveBand(ctx, (id) => diff.get(id), 100)).toEqual([]);
+    expect(contextsAboveBand(ctx, (id) => diff.get(id), 2)).toEqual(['c1', 'c2', 'c3']);
   });
 });

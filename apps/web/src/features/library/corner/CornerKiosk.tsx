@@ -3,6 +3,7 @@
 import './corner-kiosk.css';
 import { useEffect, useState } from 'react';
 import { helpLangs, kioskPick, learnerLevelOf, pickText, tipsWithinReach, type KioskPick } from '@lw/core';
+import { useTReader } from '../../reader/useTReader';
 import { useI18n } from '../../../state/i18n';
 import { useProfile } from '../../../state/profile';
 import { useNav } from '../../../state/router';
@@ -31,7 +32,8 @@ export interface CornerKioskProps {
  */
 export function CornerKiosk({ lang, dayKey, learnerLevel, className }: CornerKioskProps) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTReader();
   const { profile, langs } = useProfile();
   const nav = useNav();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);

@@ -4,7 +4,7 @@
 // Saving after this disclosure is the provider's one-time consent (PROMPTS §0.1); nothing is sent on save.
 import { useCallback, useEffect, useState } from 'react';
 import { FREE_KEY_GUIDE, PROVIDERS } from '@lw/core';
-import { useI18n } from '../../state/i18n';
+import { useTAi } from './useTAi';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
 import { DataUse, UnlockPrompt } from './AiGate';
@@ -13,7 +13,7 @@ const cfg = PROVIDERS.find((p) => p.meta.id === FREE_KEY_GUIDE.providerId)!;
 
 export function FreeKeyGuide({ onClose, onSaved }: { onClose(): void; onSaved?(): void }) {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const { profile } = useProfile();
   const pid = profile?.id ?? '';
   const provider = cfg.meta.label;
@@ -102,7 +102,7 @@ export function FreeKeyGuide({ onClose, onSaved }: { onClose(): void; onSaved?()
 
 export function PassphraseSetup({ onDone }: { onDone(): void }) {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const [a, setA] = useState('');
   const [b, setB] = useState('');
   const [busy, setBusy] = useState(false);

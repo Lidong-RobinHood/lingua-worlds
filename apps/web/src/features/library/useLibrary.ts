@@ -80,8 +80,9 @@ export function useLibrary(s: Services, entry: PackEntry | undefined, profileId:
 }
 
 /** Practice contexts of a course unit: never the held-out ones (those are reserved for audits and transfer, §5). */
-export async function practiceContexts(s: Services, lang: string, unitId: string, max = 3): Promise<ContentContextRow[]> {
-  const rows = await (await s.repos.lang(lang)).contextsForUnit(unitId);
+export async function practiceContexts(s: Services, lang: string, unitId: string, max = 3, fetch = true): Promise<ContentContextRow[]> {
+  // ADR-0097: a list (fetch = false) only shows what the device holds; one opened entry fetches its sentences (none offline)
+  const rows = await (await s.repos.lang(lang)).contextsForUnit(unitId, { fetch }).catch(() => [] as ContentContextRow[]);
   return rows.filter((c) => !c.heldOut && !(c.heldOutFor && c.heldOutFor.length > 0)).slice(0, max);
 }
 

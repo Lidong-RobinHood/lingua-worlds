@@ -2,7 +2,7 @@
 // new units get a one-screen intro; feedback; session end with the floor report. 30/60-min screen sessions run the
 // §11 deep plan (DeepCards for the input/output/fluency/close blocks; soft break prompt at 25 min).
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor, cantListen, cantSpeak, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered, tipFits, learnerLevelOf } from '@lw/core';
+import { isContentUnavailable, REWARDS, comboAfter, comboOverride, emptyCombo, emptyLongTerm, longTermCount, longTermNote, pickPraise, rewardSoundAllowed, hookMoment, insertReask, introExample, introOf, openPlaces, overrideOffered, queueReask, reaskId, reaskOffset, sayItOffer, taskCueFor, todayPlace, uuidv7, helpLangs, varietyNotesFor, cantListen, cantSpeak, floorAfterSwitch, needsSound, needsSpeaking, quietClips, quietSfx, quietSwitchOffered, tipFits, learnerLevelOf } from '@lw/core';
 import type { Rng, CheckResult, PackTaskCues, PackVarietyNotes, OutputAttempt, BlockSummary, ContentContextRow, ContentUnitRow, DeepItem, FloorReport, MediaTip, MnemonicRow, PickerContext, PlanItem, SessionStep, SessionTheme, SubmitResult } from '@lw/core';
 import { VarietyNotes } from '../../ui/components/VarietyNote';
 import { Sheet, Skeleton } from '../../ui/components/Screen';
@@ -25,6 +25,7 @@ import { planSession } from './planSession';
 import { stingFor } from './sting';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
+import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { Icon } from '../../ui/components/Icon';
 import { ListenButtons } from '../../ui/components/Kit';
 import { ToolPill } from './CardBits';
@@ -115,6 +116,9 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   const [sheet, setSheet] = useState<'rescue' | 'leech' | 'saved' | 'done' | undefined>();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>('loading');
+  /** ADR-0097: the lesson's sentences are hosted and cannot be fetched (offline) */
+  const [needsNet, setNeedsNet] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [unit, setUnit] = useState<ContentUnitRow | undefined>();
   /** ADR-0091 (Fable item 12): the words met for the first time this lesson ("1 new word — forma" on the stamp) */
   const freshWords = useRef<{ text: string; lang?: string }[]>([]);
@@ -226,11 +230,14 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       setItems(list);
       setI(0);
       void enter(list, 0);
-    })();
+    })().catch((e) => {
+      if (!isContentUnavailable(e)) throw e;
+      if (live) setNeedsNet(true);
+    });
     return () => {
       live = false;
     };
-  }, [profile?.id, pl?.lang, sessionId.current]);
+  }, [profile?.id, pl?.lang, sessionId.current, retry]);
 
   async function enter(list: DeepItem[], idx: number) {
     const item = list[idx];
@@ -296,6 +303,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       // ADR-0083: the surprise chest is earned where the ring fills — right after the lesson is stored, so chaining
       // lessons through "Next stop" or closing at the stamp moment still earns it (idempotent per day / week)
       .then(() => syncChests(s, profile.id, langs))
+      // ADR-0097: the next lesson is prepared quietly now that this one is stored (while online)
+      .then(() => s.runner.prepareNext({ profileId: profile.id, lang, manifest: pack.manifest, fetch: s.online ? s.online.get() : true }))
       .catch(() => undefined);
   }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 
@@ -554,6 +563,17 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   const answered = phase === 'feedback' && !!result;
   const bar = barFill(items, i, answered);
   const shell = { i: prog.done, n: prog.total, pct: bar.pct, filled: bar.filled, answered: answered && !!result?.check.correct, combo: combo.current.run >= REWARDS.comboFirst, label: progress || t('common.loading'), closeLabel: close.label, onClose: close.onClick, overlay: leaveSheet, ...(frame ? { frame } : {}) };
+  if (needsNet)
+    return (
+      <LessonShell {...shell}>
+        <NeedsInternet
+          onRetry={() => {
+            setNeedsNet(false);
+            setRetry((n) => n + 1);
+          }}
+        />
+      </LessonShell>
+    );
   if (phase === 'loading')
     return (
       <LessonShell {...shell}>

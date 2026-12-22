@@ -2,11 +2,14 @@
 // English is the reference and the fallback and ships in the start-up bundle; the others load on demand (UI_SPEC §10).
 import { pickAppLanguage } from '@lw/core';
 import { en, type MessageKey } from './en';
+import type { AiKey } from './ai';
+import type { ReaderKey } from './reader';
 import type { JourneyKey } from './journey';
 import type { LibraryKey } from './library';
 import type { ModelsKey } from './models';
 import type { RewardsKey } from './rewards';
 import type { ReviseKey } from './revise';
+import type { ShelfKey } from './shelf';
 import type { SpeechKey } from './speech';
 import type { TutorKey } from './tutor';
 
@@ -56,11 +59,32 @@ export async function loadTutorCatalog(lang: string): Promise<Record<TutorKey, s
   return (await import('./tutor')).tutorEn;
 }
 
+/** ADR-0103: the Reader, word sheet, dictation and word-inbox strings, loaded with those screens. */
+export async function loadReaderCatalog(lang: string): Promise<Record<ReaderKey, string>> {
+  if (lang === 'de') return (await import('./reader.de')).readerDe;
+  if (lang === 'zh') return (await import('./reader.zh')).readerZh;
+  return (await import('./reader')).readerEn;
+}
+
+/** ADR-0103: the AI screens' strings (Settings → AI, consent, writing coach, conversation), loaded with them. */
+export async function loadAiCatalog(lang: string): Promise<Record<AiKey, string>> {
+  if (lang === 'de') return (await import('./ai.de')).aiDe;
+  if (lang === 'zh') return (await import('./ai.zh')).aiZh;
+  return (await import('./ai')).aiEn;
+}
+
 /** ADR-0095: the downloadable-model list's strings, loaded with that list (not part of the start-up catalog). */
 export async function loadModelsCatalog(lang: string): Promise<Record<ModelsKey, string>> {
   if (lang === 'de') return (await import('./models.de')).modelsDe;
   if (lang === 'zh') return (await import('./models.zh')).modelsZh;
   return (await import('./models')).modelsEn;
+}
+
+/** ADR-0101: the Practice and Library tabs' own strings, loaded with the tab. */
+export async function loadShelfCatalog(lang: string): Promise<Record<ShelfKey, string>> {
+  if (lang === 'de') return (await import('./shelf.de')).shelfDe;
+  if (lang === 'zh') return (await import('./shelf.zh')).shelfZh;
+  return (await import('./shelf')).shelfEn;
 }
 
 /** ADR-0081: the milestone and weekly-goal strings, loaded with the reward cards, Me and Settings. */
@@ -83,6 +107,6 @@ export async function loadReviseCatalog(lang: string): Promise<Record<ReviseKey,
  * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
  */
 export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
-  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined)]);
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadShelfCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined), loadAiCatalog(lang).catch(() => undefined), loadReaderCatalog(lang).catch(() => undefined)]);
   return main;
 }

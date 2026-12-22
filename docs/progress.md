@@ -855,6 +855,31 @@ Talk with your partner now starts with a new first card, "Chat freely", where yo
 ## 2026-12-22 — A small AI of our own
 You asked for a small AI model that writes its own sentences and is hosted on our own website. I tried it and it is not good enough yet, so nothing was added to the app and the built-in chat stays as it is. I cut the biggest open model that fits (Qwen3.5 0.8B, Apache-2.0) from 648 MB down to 348 MB by throwing away the words of languages we do not teach, and I judged it on 42 scripted chats each in Spanish, French and Japanese, next to the untouched model and the larger 2B model (about 1.5 GB). The cut model broke words and the plain ones were wrong or off the topic in roughly a third to a half of the replies, in all three languages; the 2B was better in French and Spanish but still invented prices, stations and counts. Training our own version does not fit on this computer (about 10 hours just to make the training sentences). I am not a native speaker, so a real check would need one. The tools for cutting, judging and splitting a model into 50 MB parts are kept in the repository; ADR-0099 has the numbers. If you still want it, the next step is the 2B model hosted the same way (about 1.1 GB, so roughly 90 downloads per month on your 100 GB), shown as optional and marked "may be wrong".
 
+## 2026-12-22 — Lighter start
+**What changed.** The app now loads less when it opens, to leave room for the call screen and new screens. The AI parts (the helper that talks to Mistral, Groq, OpenRouter and Gemini, the key vault, the model list) and the texts of the AI screens and of the Reader are fetched only when you first open something that uses them. Start-up JavaScript went from 150.9 KB to 137.6 KB (zipped) and the first install download from 2871 KB to 2711 KB. Lessons, Journal, Trip, Practice, Library and Me work offline as before, and no text changed. What you lose offline until you have opened it once online: Settings → AI, the model list, cloud or on-device AI answers, and the on-device speech recogniser (the writing and talk screens themselves still open). The word sheet shows its first words in English for an instant before German or Chinese text appears. `pnpm check:initial` (also in CI) now fails if AI code or those texts creep back into the start-up chunk or the install list; `docs/decisions/ADR-0103-lighter-start.md` has the details.
+**How to try it.** `pnpm build && pnpm check:bundle && pnpm check:initial`. In the app, open Settings → AI once online, go offline and open it again: it works from the cache.
+
+## 2026-12-22 — Practice and Library in the poster look (ADR-0101, feat/shelf-1222)
+**What changed.** Practice now opens straight on the first Revise card (a stack of cards that turns over, no keyboard popping up, nothing saved before your first answer). Under it: "Call <your guide>" (opens the talk list for now), "Listen", and one "More" row that holds everything the old Practice page had (stories, talks, how do I say, write, quiz, by level, mistakes, quests, script drills, exam, calendar, culture). The Library is now a shelf of books, one per topic (names in your app language, filled by the words you know) and one per grammar level; tap a book, then a word, to hear it in a sentence. One search covers words and grammar, including readings and meanings. The old Library list is one row away ("Levels, quiz and tests"). Also fixed: "Test this level" no longer opens a beginner level with a very hard sentence.
+**How to try it.** `pnpm dev`, open Practice and Library; try the search with "hol" (Spanish) or "benkyou" (Japanese). Not yet checked on real phones.
+- Next 3 tasks: the call screen behind "Call" (replace `CALL_ROUTE`), a length choice for "Listen", single-word recordings for the shelf.
+- Open questions: see the end of ADR-0101 (title, button layout, Listen length, how "Read something" counts).
+
+## 2026-12-22 — Light on the phone
+
+The app now keeps the course on the web and only the learner's own things on the phone. The sentences of a language are
+hosted as small files next to the app and fetched when a lesson needs them; the phone keeps the reviews due soon, the
+lesson in progress and a quietly prepared next lesson, plus everything of yours (answers, progress, journal, settings, keys,
+own words), which never leaves the device and is never touched by the clean-up. After a lesson and a few seconds of
+quiet, the next lesson is prepared; without internet the app opens, your data is there, a started lesson can be finished
+and a prepared next lesson works, while everything else (a first start of a language, "How do I say…?") says calmly in one
+line that it needs internet. The recordings cache is 150 clips instead of up to 3,000 and the old whole-sentence cache is
+removed on the next start, so a colleague's existing installation shrinks by itself without losing progress. Measured on a
+phone-sized Chromium after one lesson: Spanish 84 MB of storage down to 18, French 27 down to 6, Japanese 35 down to 10;
+Spanish memory 96 MB down to 36. How to try it: open the app, do a lesson, then switch to airplane mode and start the next
+lesson; open Practice, "How do I say…?" offline to see the calm line. Details and numbers: ADR-0097. Next: slim the unit
+index (4.5 MB for Spanish), decide whether to add a "Keep more for offline" switch.
+
 ## 2026-12-22 — Conversations inside the chat
 The built-in chat can now hold small conversations of three to six exchanges (threads), for example "I am making a paella" leads
 to what is in it, who eats it and where it is cooked, and the partner remembers the answers and picks them up later. They are

@@ -2,9 +2,6 @@
 // en/de/zh so `MessageKey` covers them; kept in one file so each catalog changes by one line.
 // Copy rules (UI_SPEC §11): say what is sent and where before it happens; "may"/"≈" for AI; no guilt copy.
 export const aiEn = {
-  'ai.settings.title': 'AI & speech providers',
-  'ai.settings.short': 'Optional helpers for writing feedback, conversation and speech input. On-device AI is on where your browser has it; cloud AI only with your own key.',
-  'ai.settings.open': 'Set up AI & speech',
   'ai.settings.intro': 'Everything in the app works without AI. On-device AI runs on this device and sends nothing. For a cloud provider, nothing is sent until you add your key, confirm what is sent, and press a button.',
   'ai.vault.title': 'Passphrase for your keys',
   'ai.vault.limits': 'Keys are stored encrypted on this device and never exported. Encryption protects them in files and from casual looks, not from harmful code running on this site.',
@@ -93,8 +90,6 @@ export const aiEn = {
   'stt.check.rejectWrong': 'Changed sentences caught: {pct} (of {n})',
   'stt.check.passedBody': 'Answers graded by speech recognition can now count towards mastery for this language.',
   'stt.check.notYetBody': 'Answers graded by speech recognition keep counting as practice only. You can run the check again at any time.',
-  'home.writeTalk': 'Write & talk',
-  'practice.none': 'No tasks for this language yet.',
   'write.title': 'Writing coach',
   'write.open': 'Writing tasks',
   'write.intro': 'Write a short text for a real situation. Feedback comes from an AI provider if you set one up; otherwise compare with a model answer.',
@@ -202,8 +197,6 @@ export const aiEn = {
   'ai.free.saved': 'Key saved. Cloud AI is on.',
   'ai.free.test': 'Test (one tiny request)',
   'ai.free.skip': 'Not now',
-  'onb.ai.title': 'AI helpers',
-  'onb.ai.body': 'Optional. AI can give feedback on your writing and talk with you. Everything else works without it.',
 } as const;
 
 export type AiKey = keyof typeof aiEn;

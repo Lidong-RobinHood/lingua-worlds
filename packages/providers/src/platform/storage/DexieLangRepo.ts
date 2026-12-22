@@ -1,6 +1,8 @@
 // LangRepo on Dexie (DATA_MODEL §3).
 import type Dexie from 'dexie';
-import { LANG_BACKUP_TABLES, base64ToBytes, bytesToBase64 } from '@lw/core';
+import { LANG_BACKUP_TABLES, base64ToBytes, bytesToBase64, unitOfContextId } from '@lw/core';
+import type { ContentRemote, SearchColumns, ShardIndex } from '@lw/core';
+import type { HostedSentences } from './hosted';
 import type { CornerArticleRow } from '@lw/core';
 import type { AuditRow, AuditStatus, CaptureRow, CardRow, ChallengeRow, KnowledgeRow, ContentContextRow, ContentUnitRow, ContextSeenRow, ConversationRow, ErrorBankRow, JournalEntryRow, JournalVoiceRow, LangRepo, MasteryRow, MnemonicRow, ReviewEvent, ReviewSideWrites, UserUnitRow, WritingRow, PlateauRow, SeenRow, StampRow } from '@lw/core';
 
@@ -12,17 +14,22 @@ export class DexieLangRepo implements LangRepo {
   constructor(
     readonly lang: string,
     readonly db: Dexie,
+    /** Where missing sentences come from (a hosted static piece); without it the device holds everything (tests, old builds). */
+    private readonly remote?: ContentRemote,
   ) {}
 
-  /** DATA_MODEL §5.3 step 2: one transaction clears the content tables and inserts the new content. */
-  async replaceContent(content: { units: ContentUnitRow[]; contexts: ContentContextRow[]; meta: Record<string, unknown> }): Promise<void> {
+  /** DATA_MODEL §5.3 step 2: one transaction clears the content tables and inserts the new content (ADR-0097: the sentences stay when asked to, e.g. the hosted pieces are unchanged). */
+  async replaceContent(content: { units: ContentUnitRow[]; contexts: ContentContextRow[]; meta: Record<string, unknown>; shards?: ShardIndex; keepContexts?: boolean }): Promise<void> {
     this.units = undefined;
+    const keep = content.keepContexts === true && content.contexts.length === 0;
     await this.db.transaction('rw', [...C_TABLES], async () => {
-      for (const t of C_TABLES) await this.db.table(t).clear();
+      const oldShards = keep && !content.shards ? await this.db.table<{ key: string; value: unknown }>('c_meta').get('shards') : undefined;
+      for (const t of C_TABLES) if (!(keep && t === 'c_contexts')) await this.db.table(t).clear();
       await this.db.table('c_units').bulkAdd(content.units);
-      await this.db.table('c_contexts').bulkAdd(content.contexts);
-      await this.db.table('c_meta').bulkPut(Object.entries(content.meta).map(([key, value]) => ({ key, value })));
+      if (!keep) await this.db.table('c_contexts').bulkAdd(content.contexts);
+      await this.db.table('c_meta').bulkPut(Object.entries({ ...content.meta, ...(content.shards ? { shards: content.shards } : oldShards ? { shards: oldShards.value } : {}) }).map(([key, value]) => ({ key, value })));
     });
+    if (this.hostedP) (await this.hosted()).reset(); // re-read the stored index
     this.units = undefined; // a read that started during the write may hold the old rows
   }
   async contentMeta(): Promise<Record<string, unknown> | undefined> {
@@ -42,15 +49,66 @@ export class DexieLangRepo implements LangRepo {
   getUnit(id: string): Promise<ContentUnitRow | undefined> {
     return this.db.table('c_units').get(id);
   }
-  contextsForUnit(unitId: string): Promise<ContentContextRow[]> {
+  private localFor(unitId: string): Promise<ContentContextRow[]> {
     return this.db.table<ContentContextRow>('c_contexts').where('unitIds').equals(unitId).toArray();
+  }
+  async contextsForUnit(unitId: string, opts?: { fetch?: boolean }): Promise<ContentContextRow[]> {
+    const rows = await this.localFor(unitId);
+    if (rows.length || !this.remote || opts?.fetch === false) return rows;
+    await this.warmUnits([unitId]); // every unit has sentences (QC Q22): none on the device means "not fetched yet"
+    return this.localFor(unitId);
   }
   async contextsPage(after: string | undefined, limit: number): Promise<ContentContextRow[]> {
     const t = this.db.table<ContentContextRow>('c_contexts');
     return (after === undefined ? t.limit(limit) : t.where(':id').above(after).limit(limit)).toArray();
   }
   async contextsByIds(ids: readonly string[]): Promise<ContentContextRow[]> {
-    return (await this.db.table<ContentContextRow>('c_contexts').bulkGet([...ids])).filter((r): r is ContentContextRow => r !== undefined);
+    const t = this.db.table<ContentContextRow>('c_contexts');
+    let rows = await t.bulkGet([...ids]);
+    const missing = [...new Set(ids.filter((_, k) => !rows[k]).map(unitOfContextId))];
+    if (missing.length && this.remote) {
+      await this.warmUnits(missing);
+      rows = await t.bulkGet([...ids]);
+    }
+    return rows.filter((r): r is ContentContextRow => r !== undefined);
+  }
+  async localUnitIds(): Promise<Set<string>> {
+    return new Set((await this.db.table('c_contexts').orderBy('unitIds').uniqueKeys()) as string[]);
+  }
+  contextsLocal(): Promise<ContentContextRow[]> {
+    return this.db.table<ContentContextRow>('c_contexts').toArray();
+  }
+  // ADR-0097 hosted sentences: the fetching, pruning and search live in one lazy module (initial JS budget)
+  private hostedP?: Promise<HostedSentences>;
+  private hosted(): Promise<HostedSentences> {
+    return (this.hostedP ??= import('./hosted').then((m) => new m.HostedSentences(this.lang, this.db, this.remote)));
+  }
+  async shardIndex(): Promise<ShardIndex | undefined> {
+    return (await this.hosted()).index();
+  }
+  async setShardIndex(index: ShardIndex): Promise<void> {
+    await (await this.hosted()).setIndex(index);
+  }
+  async warmUnits(unitIds: readonly string[]): Promise<void> {
+    if (this.remote) await (await this.hosted()).warm(unitIds);
+  }
+  async pruneContexts(keep: ReadonlySet<string>): Promise<number> {
+    return this.remote ? (await this.hosted()).prune(keep) : 0;
+  }
+  async readerContexts(opts: { upTo: number; through?: string }): Promise<{ rows: ContentContextRow[]; total: number }> {
+    if (this.remote) {
+      try {
+        const got = await (await this.hosted()).readerPages(opts);
+        if (got) return got;
+      } catch {
+        /* offline: the sentences on the device */
+      }
+    }
+    const rows = (await this.contextsLocal()).filter((c) => !c.heldOut);
+    return { rows, total: rows.length };
+  }
+  async searchColumns(glossLang: string): Promise<SearchColumns | undefined> {
+    return this.remote ? (await this.hosted()).search(glossLang) : undefined;
   }
 
   getCard(profileId: string, unitId: string, facet: string): Promise<CardRow | undefined> {

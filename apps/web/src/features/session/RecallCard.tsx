@@ -58,7 +58,7 @@ export function PatternLine({ pack, cue }: { pack: LanguagePack; cue: TaskCue & 
  * switches to the keyboard (and "Choose from pieces" back).
  * `cue` (ADR-0059): with a pattern, "Show the pattern" reveals it and reports a hint (`onHint`).
  */
-export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag, reask, aidsFrom }: { /** ADR-0088 addendum (item 7): the pack entry whose reading aids (furigana) go over the prompt, under the learner's mode */ aidsFrom?: PackEntry | undefined; /** ADR-0088: a re-ask of a missed item (marked for the walk-throughs) */ reask?: boolean; /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
+export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, onDontKnow, hook, onHint, testId, pieces, cue, intro, tag, reask, aidsFrom, noAutoFocus }: { /** ADR-0101: the embedded Revise deck does not open the phone keyboard on arrival */ noAutoFocus?: boolean; /** ADR-0088 addendum (item 7): the pack entry whose reading aids (furigana) go over the prompt, under the learner's mode */ aidsFrom?: PackEntry | undefined; /** ADR-0088: a re-ask of a missed item (marked for the walk-throughs) */ reask?: boolean; /** ADR-0082: a small chip in the card head ("Guess first") */ tag?: ReactNode; pack: LanguagePack; task: RecallTask; disabled: boolean; explicit?: boolean; onSubmit(answer: string, confidence: 'sure' | 'unsure', format?: 'typed' | 'pieces'): void; onDontKnow?: () => void; hook?: { text: string; hidden: boolean }; onHint?: () => void; testId?: string; pieces?: SessionStep['pieces']; cue?: TaskCue | undefined; /** a line above the title (the guess-first card says why it asks) */ intro?: string }) {
   const testIdent = testId ?? (onDontKnow ? 'pretest' : 'recall');
   const { t, lang: uiLang } = useI18n();
   const [value, setValue] = useState('');
@@ -83,7 +83,7 @@ export function RecallCard({ pack, task, onSubmit, disabled, explicit = false, o
     setMeaningShown(false);
     setPatternOpen(false);
     setUsePieces(!!pieces);
-    ref.current?.focus();
+    if (!noAutoFocus) ref.current?.focus();
   }, [task.contextId, task.facet]);
   const submit = (c: 'sure' | 'unsure') => {
     if (!disabled && value.trim()) onSubmit(value, c);

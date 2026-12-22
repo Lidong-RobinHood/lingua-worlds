@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Http, HttpRequest, HttpResponse, KeyVault } from '@lw/core';
 import { ProviderError, runJsonPrompt, whyGrade } from '@lw/core';
-import { DexieRepos, FetchHttp, GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, VaultLockedError, geminiUrl } from '../src';
+import { DexieRepos, FetchHttp } from '../src';
+import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, VaultLockedError, geminiUrl } from '../src/cloud';
 import { GroqWhisperSTT, WEB_SPEECH_LOG_ORIGIN, WebSpeechSTT, multipartBody, primaryLanguage } from '../src/speech';
 import type { SpeechRecognitionLike } from '../src/speech';
 import { freshIdb } from './helpers';

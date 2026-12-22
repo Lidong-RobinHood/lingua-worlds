@@ -193,6 +193,12 @@ export async function tab(page: Page, name: 'Journal' | 'Trip' | 'Practice' | 'L
   await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
+/** ADR-0101: the Practice tab's "More" row unfolds every other way to practise (nothing is removed, one tap further). */
+export async function openPracticeMore(page: Page): Promise<void> {
+  const t = page.getByTestId('practice-more');
+  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
+}
+
 /** ADR-0047/0058: cards start typed; when word pieces were opened, switch back to the typed input. */
 export async function ensureTyping(page: Page): Promise<void> {
   await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();

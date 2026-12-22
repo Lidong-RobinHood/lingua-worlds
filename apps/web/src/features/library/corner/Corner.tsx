@@ -12,6 +12,7 @@ import { Screen } from '../../../ui/components/Screen';
 import { useProfile } from '../../../state/profile';
 import { useNav } from '../../../state/router';
 import { useServices, type PackEntry } from '../../../state/services';
+import { useTReader } from '../../reader/useTReader';
 import { useI18n } from '../../../state/i18n';
 import { useAiGate } from '../../ai/AiGate';
 import { promptNames, supportLangFor } from '../../ai/context';
@@ -35,7 +36,7 @@ const TOPICS = new Set(['places', 'food', 'transport', 'everyday', 'technology',
 export default function Corner({ entry, rest, query, order, libraryPath }: CornerProps) {
   const s = useServices();
   const tLib = useTLib();
-  const { t } = useI18n();
+  const t = useTReader();
   const { profile } = useProfile();
   const nav = useNav();
   const lang = entry.pack.manifest.lang;
@@ -107,7 +108,7 @@ function NotFound({ back }: { back: { label: string; onClick(): void } }) {
 
 function CornerHome({ entry, corner, own, query, order, libraryPath, onOwnChanged }: { entry: PackEntry; corner: PackCorner; own: CornerArticleRow[]; query: Record<string, string>; order: string[]; libraryPath: string; onOwnChanged(): void }) {
   const tLib = useTLib();
-  const { t } = useI18n();
+  const t = useTReader();
   const nav = useNav();
   const lang = entry.pack.manifest.lang;
   const tabs = cornerTabs(corner, own.length);
