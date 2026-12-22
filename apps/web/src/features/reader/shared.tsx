@@ -14,7 +14,8 @@ export function useReaderLang(query?: string): string | undefined {
   return on.find((l) => l.lang === query)?.lang ?? currentLang ?? on[0]?.lang;
 }
 
-export function useReaderTexts(lang: string | undefined): { entry?: PackEntry; texts?: ReaderText[] } {
+/** `want`: an opened text's id; a course sentence that is not on the device is fetched for it (ADR-0097). */
+export function useReaderTexts(lang: string | undefined, want?: string): { entry?: PackEntry; texts?: ReaderText[] } {
   const s = useServices();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
   const [texts, setTexts] = useState<ReaderText[] | undefined>();
@@ -31,13 +32,14 @@ export function useReaderTexts(lang: string | undefined): { entry?: PackEntry; t
         lang,
         floor,
         pd && pdTexts ? { sentenceSeparator: pd.sentenceSeparator, texts: pdTexts.map((r) => ({ ...r, sentences: r.sentences.map(({ audio, ...x }) => (audio && known(audio.clipHash) ? { ...x, audio } : x)) })) } : undefined,
+        want,
       );
       if (live) setTexts(t);
     })();
     return () => {
       live = false;
     };
-  }, [s, entry, lang]);
+  }, [s, entry, lang, want]);
   return { ...(entry ? { entry } : {}), ...(texts ? { texts } : {}) };
 }
 

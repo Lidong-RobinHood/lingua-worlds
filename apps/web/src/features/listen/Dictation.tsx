@@ -19,7 +19,7 @@ export function Dictation({ textId, query }: { textId: string; query: Record<str
   const nav = useNav();
   const { profile } = useProfile();
   const lang = useReaderLang(query.lang);
-  const { entry, texts } = useReaderTexts(lang);
+  const { entry, texts } = useReaderTexts(lang, textId);
   const text = texts?.find((x) => x.id === textId);
   const player = usePlayer(lang, text);
   const [answer, setAnswer] = useState('');

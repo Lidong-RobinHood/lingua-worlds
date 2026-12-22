@@ -10,7 +10,7 @@ export function Reader({ textId, query }: { textId: string; query: Record<string
   const { t } = useI18n();
   const nav = useNav();
   const lang = useReaderLang(query.lang);
-  const { entry, texts } = useReaderTexts(lang);
+  const { entry, texts } = useReaderTexts(lang, textId);
   const text = texts?.find((x) => x.id === textId);
   const back = () => nav.go(`/read?lang=${encodeURIComponent(lang ?? '')}`);
   if (!entry || !texts) return <Skeleton label={t('common.loading')} />;

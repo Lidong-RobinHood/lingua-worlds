@@ -61,8 +61,14 @@ export class ReaderService {
     return (await this.repos.lang(lang)).contextsLocal();
   }
 
-  async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }): Promise<ReaderText[]> {
-    return readerTexts(floor, await this.contexts(lang), pd);
+  async texts(lang: string, floor: FloorContent, pd?: { sentenceSeparator: string; texts: readonly PackPdText[] }, want?: string): Promise<ReaderText[]> {
+    const local = await this.contexts(lang);
+    let extra: ContentContextRow[] = [];
+    if (want && want.includes('#') && !local.some((c) => c.id === want)) {
+      // a deep link to one course sentence that is not on the device: fetch just its piece; offline it is simply not there
+      extra = await (await this.repos.lang(lang)).contextsByIds([want]).catch(() => []);
+    }
+    return readerTexts(floor, [...local, ...extra], pd);
   }
 
   async lexicon(pack: LanguagePack): Promise<Lexicon> {
