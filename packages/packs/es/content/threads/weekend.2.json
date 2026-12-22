@@ -637,6 +637,28 @@
        ],
        "next": "s2",
        "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con los buenos amigos parece desde siempre.",
+         "With good friends it feels like for ever.",
+         "Bei guten Freunden fühlt es sich an wie immer schon.",
+         "跟好朋友在一起，总觉得认识了一辈子。"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -1310,6 +1332,28 @@
          "Well, that will not do! Today you have an ice cream at least.",
          "Das geht aber nicht! Heute isst du wenigstens ein Eis.",
          "这可不行！今天你至少得吃个冰淇淋。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues hoy empiezas. Yo recomiendo un helado.",
+         "Then start today. I recommend an ice cream.",
+         "Dann fang heute an. Ich empfehle ein Eis.",
+         "那就从今天开始，我推荐冰淇淋。"
         ]
        ],
        "next": "@end"

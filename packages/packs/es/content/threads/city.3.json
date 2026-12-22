@@ -1,0 +1,806 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "el-taxi",
+   "level": "B1",
+   "title": [
+    "En taxi",
+    "By taxi",
+    "Mit dem Taxi",
+    "坐出租车"
+   ],
+   "opener": {
+    "examples": [
+     "casi nunca cojo un taxi",
+     "ayer tomé un taxi",
+     "a veces voy en taxi",
+     "tomo un taxi cuando llueve",
+     "me gusta hablar con los taxistas",
+     "anoche volví a casa en taxi",
+     "prefiero el taxi por la noche",
+     "pedí un taxi para ir al aeropuerto",
+     "ayer el taxista era muy simpático",
+     "solo uso el taxi para ir a la estación",
+     "viajo mucho en taxi por trabajo"
+    ],
+    "react": [
+     [
+      "Yo solo lo cojo con cajas de libros. El taxista siempre pregunta si llevo piedras.",
+      "I only take one when I have boxes of books. The driver always asks if I am carrying stones.",
+      "Ich nehme nur eins, wenn ich Bücherkisten habe. Der Fahrer fragt immer, ob da Steine drin sind.",
+      "我只有搬书箱时才坐出租，司机总问我是不是装了石头。"
+     ],
+     [
+      "Un taxi de noche, con la ciudad vacía y la radio bajita, parece una película.",
+      "A taxi at night, with the city empty and the radio low, feels like a film.",
+      "Ein Taxi bei Nacht, die Stadt leer, das Radio leise, das ist wie im Film.",
+      "夜里坐出租，城市空荡荡，收音机低声放着，就像电影。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "taxi",
+      "taxis",
+      "taxista",
+      "uber"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tus pies trabajan más, pero ven más cosas.",
+      "Your feet work harder, but they see more things.",
+      "Deine Füße arbeiten mehr, sehen aber auch mehr.",
+      "你的脚辛苦些，但看到的更多。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Hablas con el taxista o vas en silencio?",
+       "Do you talk to the driver or go in silence?",
+       "Redest du mit dem Fahrer oder schweigst du?",
+       "你会跟司机聊天，还是一路安静？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te gusta charlar en el taxi?",
+       "Do you like to chat in the taxi?",
+       "Unterhältst du dich gern im Taxi?",
+       "你喜欢在出租车上聊天吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "hablo mucho",
+        "me gusta charlar",
+        "sí, cuentan historias",
+        "sí, del tiempo y del tráfico",
+        "sí, practico español",
+        "hablo con todos",
+        "sí, son muy simpáticos"
+       ],
+       "react": [
+        [
+         "Un taxista es la mejor guía de una ciudad, y además opina de fútbol.",
+         "A taxi driver is the best guide to a city, and also has opinions on football.",
+         "Ein Taxifahrer ist der beste Stadtführer und hat auch noch eine Meinung zu Fußball.",
+         "出租司机是最好的城市导游，还能给你评足球。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, prefiero el silencio",
+        "en silencio",
+        "no hablo",
+        "no, miro por la ventana",
+        "no, miro el móvil",
+        "no, estoy cansado",
+        "no, estoy cansada",
+        "no, me da vergüenza"
+       ],
+       "react": [
+        [
+         "También es un placer: la frente en el cristal y las luces pasando.",
+         "That is a pleasure too: your forehead on the glass and the lights going by.",
+         "Auch das ist schön: die Stirn an der Scheibe, und die Lichter ziehen vorbei.",
+         "这也是享受：额头贴着玻璃，灯光一盏盏掠过。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "depende",
+        "a veces",
+        "depende del taxista",
+        "si él empieza",
+        "un poco",
+        "depende de la hora",
+        "por la noche no",
+        "solo si me preguntan",
+        "solo lo necesario"
+       ],
+       "react": [
+        [
+         "Claro, eso se decide en el primer «buenas noches».",
+         "Of course, that is decided at the first \"good evening\".",
+         "Klar, das entscheidet sich beim ersten „Guten Abend“.",
+         "当然，这从第一声“晚上好”就定了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues nota la próxima vez quién habla primero. Casi siempre es la radio.",
+         "Next time notice who speaks first. It is nearly always the radio.",
+         "Achte nächstes Mal darauf, wer zuerst redet. Fast immer das Radio.",
+         "下次留意谁先开口，十有八九是收音机。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Hablo antes de cerrar la puerta. A la tercera calle ya sé los nombres de sus hijos.",
+       "I talk before I close the door. By the third street I know his children's names.",
+       "Ich rede, bevor die Tür zu ist. An der dritten Straße kenne ich die Namen seiner Kinder.",
+       "门还没关我就开聊，过了三条街已经知道他孩子叫什么了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Uno me recitó un poema entero en un atasco. Le regalé el libro.",
+       "One recited a whole poem to me in a traffic jam. I gave him the book.",
+       "Einer hat mir im Stau ein ganzes Gedicht aufgesagt. Ich habe ihm das Buch geschenkt.",
+       "有个司机堵车时给我背了一整首诗，我把那本书送给他了。"
+      ],
+      [
+       "Mi hermana sigue el camino en el mapa y corrige al conductor. Yo miro hacia otro lado.",
+       "My sister follows the route on the map and corrects the driver. I look away.",
+       "Meine Schwester verfolgt die Route auf der Karte und korrigiert den Fahrer. Ich schaue weg.",
+       "我姐盯着地图纠正司机，我就看向别处。"
+      ],
+      [
+       "En esos diez minutos cabe una vida entera, si hay tráfico.",
+       "A whole life fits into those ten minutes, if there is traffic.",
+       "In diese zehn Minuten passt ein ganzes Leben, wenn Verkehr ist.",
+       "要是堵车，那十分钟能装下一整段人生。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "En una ciudad nueva, ¿cómo prefieres moverte?",
+       "In a new city, how do you prefer to get around?",
+       "Wie bewegst du dich in einer neuen Stadt am liebsten?",
+       "到一座新城市，你喜欢怎么走？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Taxi, metro o a pie cuando no conoces el sitio?",
+       "Taxi, metro or on foot when you do not know the place?",
+       "Taxi, U-Bahn oder zu Fuß, wenn du den Ort nicht kennst?",
+       "人生地不熟时，你坐出租、地铁还是走路？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "walk",
+       "examples": [
+        "a pie",
+        "caminando",
+        "andando",
+        "prefiero caminar",
+        "a pie, siempre",
+        "caminar",
+        "perderme",
+        "caminar sin rumbo",
+        "a pie, para ver las calles"
+       ],
+       "react": [
+        [
+         "Es que las ciudades se entienden por las suelas de los zapatos.",
+         "You understand cities through the soles of your shoes.",
+         "Städte versteht man eben durch die Schuhsohlen.",
+         "城市要靠鞋底去读懂。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "metro",
+       "examples": [
+        "en metro",
+        "el metro",
+        "en autobús",
+        "en tranvía",
+        "el autobús",
+        "transporte público",
+        "en tren",
+        "en metro, es más fácil",
+        "el tranvía",
+        "en camión"
+       ],
+       "react": [
+        [
+         "Y con el mapa del metro doblado en el bolsillo, ya pareces de allí.",
+         "And with the metro map folded in your pocket, you already look like a local.",
+         "Und mit dem gefalteten U-Bahn-Plan in der Tasche wirkst du schon wie von dort.",
+         "兜里揣张折好的地铁图，你就像当地人了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "wheels",
+       "examples": [
+        "en taxi",
+        "en bici",
+        "en bicicleta",
+        "en coche",
+        "alquilo una bici",
+        "en moto",
+        "en patinete",
+        "en coche de alquiler",
+        "en uno de esos autobuses turísticos",
+        "en carro"
+       ],
+       "react": [
+        [
+         "Cómodo, y con aire en la cara o con asiento blando. Hay días para las dos cosas.",
+         "Comfortable, with wind in your face or a soft seat. There are days for both.",
+         "Bequem, mit Wind im Gesicht oder weichem Sitz. Für beides gibt es Tage.",
+         "舒服，要么迎着风，要么坐软椅，两种日子都有。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces pregunta a la primera señora con carrito. Ella lo arregla.",
+         "Then ask the first lady with a shopping trolley. She will sort it out.",
+         "Dann frag die erste Dame mit Einkaufswagen. Die regelt das.",
+         "那就问第一位拉小推车的太太，她准能搞定。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A pie, preguntando. Así conocí a media Sevilla y casi nunca el monumento que buscaba.",
+       "On foot, asking. That is how I met half of Seville and almost never the monument I was looking for.",
+       "Zu Fuß und mit Fragen. So lernte ich halb Sevilla kennen, aber selten das Denkmal, das ich suchte.",
+       "走路加问路。我就这样认识了半个塞维利亚，却几乎没找到要找的景点。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Marta tendría ya el billete de tres días en la mano.",
+       "Marta would already have the three-day ticket in her hand.",
+       "Marta hätte das Dreitagesticket schon in der Hand.",
+       "玛尔塔手里肯定已经有三日票了。"
+      ],
+      [
+       "La primera tarde siempre me equivoco de lado de la calle. Forma parte del viaje.",
+       "On the first afternoon I always go the wrong way. It is part of the trip.",
+       "Am ersten Nachmittag gehe ich immer in die falsche Richtung. Das gehört zur Reise.",
+       "头一个下午我总会走反方向，这也是旅行的一部分。"
+      ],
+      [
+       "Si me llevas contigo, yo pongo las preguntas y tú las piernas.",
+       "If you take me with you, I will do the asking and you the walking.",
+       "Wenn du mich mitnimmst, übernehme ich das Fragen und du das Laufen.",
+       "要是带上我，我负责问路，你负责走。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ciudad-o-campo",
+   "level": "B1",
+   "title": [
+    "Vivir en la ciudad o en el campo",
+    "Living in the city or the country",
+    "Leben in der Stadt oder auf dem Land",
+    "住城市还是住乡下"
+   ],
+   "opener": {
+    "examples": [
+     "prefiero vivir en la ciudad",
+     "me gustaría vivir en el campo",
+     "quiero vivir en un pueblo",
+     "vivir en la ciudad es estresante",
+     "no podría vivir en un pueblo",
+     "prefiero vivir en un pueblo pequeño",
+     "la vida en el campo es más tranquila",
+     "no me gusta vivir en una ciudad grande",
+     "vivo en una ciudad grande y me gusta",
+     "sueño con vivir en el campo",
+     "la vida en la ciudad es cara"
+    ],
+    "react": [
+     [
+      "Yo tengo un pie en cada lado: entre semana, motos, y los domingos, gallos.",
+      "I have a foot on each side: weekdays with scooters and Sundays with roosters.",
+      "Ich stehe mit einem Fuß auf jeder Seite: werktags Roller, sonntags Hähne.",
+      "我两边各站一只脚：平日有摩托车，星期天有公鸡。"
+     ],
+     [
+      "Esa discusión en mi familia dura desde que cerraron la mercería del pueblo.",
+      "That argument has been going on in my family since the village haberdashery closed.",
+      "Diese Diskussion läuft in meiner Familie, seit im Dorf der Kurzwarenladen zumachte.",
+      "自从村里的针线铺关了门，我家就一直在争这个。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "vivir",
+      "vivo",
+      "mudaria",
+      "vida"
+     ],
+     [
+      "campo",
+      "pueblo",
+      "ciudad",
+      "grande",
+      "aldea",
+      "rural"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Me río, porque mi madre diría justo lo contrario, con la sartén en la mano.",
+      "I laugh, because my mother would say the exact opposite, frying pan in hand.",
+      "Ich lache, denn meine Mutter würde genau das Gegenteil sagen, mit der Pfanne in der Hand.",
+      "我笑了，因为我妈会拿着平底锅说正好相反的话。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que más pesa para ti en esa decisión?",
+       "What weighs most for you in that decision?",
+       "Was wiegt für dich bei der Entscheidung am schwersten?",
+       "做这个决定时，你最看重什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué necesitas sí o sí cerca de casa?",
+       "What do you absolutely need near your home?",
+       "Was brauchst du unbedingt in der Nähe deiner Wohnung?",
+       "家附近你非有不可的是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "quiet",
+       "examples": [
+        "la tranquilidad",
+        "el silencio",
+        "el aire limpio",
+        "la naturaleza",
+        "dormir bien",
+        "la paz",
+        "los animales",
+        "tener jardín",
+        "ver las estrellas",
+        "el espacio"
+       ],
+       "react": [
+        [
+         "Eso lo entiendo cada domingo, cuando cierro los ojos bajo la higuera.",
+         "I understand that every Sunday, when I close my eyes under the fig tree.",
+         "Das verstehe ich jeden Sonntag, wenn ich unter dem Feigenbaum die Augen schließe.",
+         "每个星期天在无花果树下闭上眼，我就懂了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "life",
+       "examples": [
+        "las tiendas",
+        "los cines",
+        "los restaurantes",
+        "la vida cultural",
+        "tener todo cerca",
+        "el transporte",
+        "salir por la noche",
+        "los museos",
+        "el ambiente",
+        "los conciertos"
+       ],
+       "react": [
+        [
+         "Que haya luz en alguna ventana a cualquier hora también acompaña mucho.",
+         "A light in some window at any hour is good company too.",
+         "Dass zu jeder Stunde irgendwo ein Fenster leuchtet, leistet auch Gesellschaft.",
+         "不管几点都有窗户亮着灯，也很让人安心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "el trabajo",
+        "el dinero",
+        "los estudios",
+        "la escuela de mis hijos",
+        "el alquiler",
+        "las oportunidades",
+        "los hospitales",
+        "el internet",
+        "la universidad",
+        "el trabajo de mi pareja"
+       ],
+       "react": [
+        [
+         "Claro, los sueños están muy bien, pero alguien tiene que llegar a la oficina.",
+         "Of course, dreams are lovely, but somebody has to get to the office.",
+         "Klar, Träume sind schön, aber jemand muss ins Büro kommen.",
+         "当然，梦想很好，可总得有人去上班。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "mi familia",
+        "mis amigos",
+        "la gente",
+        "estar cerca de mis padres",
+        "los vecinos",
+        "mis hijos",
+        "tener gente cerca",
+        "conocer a mis vecinos",
+        "mi pareja"
+       ],
+       "react": [
+        [
+         "Entonces el sitio es casi lo de menos. Con los tuyos, cualquier calle vale.",
+         "Then the place hardly matters. With your people, any street will do.",
+         "Dann ist der Ort fast egal. Mit deinen Leuten passt jede Straße.",
+         "那地点几乎不重要了，有自己人在，哪条街都行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pasa un lunes en cada sitio. Los lunes no engañan a nadie.",
+         "Spend a Monday in each place. Mondays fool nobody.",
+         "Verbring an jedem Ort einen Montag. Montage täuschen keinen.",
+         "两边各过一个星期一吧，星期一骗不了人。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Poder bajar a por pan caliente y encontrarme a alguien que pregunte por mi madre.",
+       "Being able to go down for warm bread and meet someone who asks after my mother.",
+       "Runtergehen und warmes Brot holen, und jemanden treffen, der nach meiner Mutter fragt.",
+       "能下楼买热面包，还能碰上问候我妈的人。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi padre no cambia su silla por ningún ático, eso te lo firmo.",
+       "My father would not swap his chair for any penthouse, I guarantee it.",
+       "Mein Vater tauscht seinen Stuhl gegen kein Penthouse, das unterschreibe ich.",
+       "我爸的椅子拿什么顶楼豪宅都不换，我敢担保。"
+      ],
+      [
+       "Yo echo cuentas cada otoño y siempre gana mi balcón.",
+       "I do the sums every autumn and my balcony always wins.",
+       "Ich rechne das jeden Herbst durch, und immer gewinnt mein Balkon.",
+       "我每年秋天都盘算一遍，每次都是阳台获胜。"
+      ],
+      [
+       "Se piensa de una manera en agosto y de otra en noviembre.",
+       "You think one way in August and another in November.",
+       "Im August denkt man anders darüber als im November.",
+       "八月是一种想法，十一月又是另一种。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cómo sería tu casa ideal allí?",
+       "What would your ideal home there be like?",
+       "Wie wäre dein ideales Zuhause dort?",
+       "你理想中的家是什么样的？"
+      ]
+     ],
+     "again": [
+      [
+       "Si pudieras elegir, ¿qué tendría esa casa?",
+       "If you could choose, what would that home have?",
+       "Wenn du wählen könntest, was hätte dieses Zuhause?",
+       "如果可以选，那个家会有什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "garden",
+       "examples": [
+        "con jardín",
+        "una casa con jardín",
+        "con un huerto",
+        "con patio",
+        "una casa con huerto",
+        "con árboles",
+        "con gallinas",
+        "con piscina",
+        "con una terraza grande",
+        "una casa con terraza"
+       ],
+       "react": [
+        [
+         "¡Y tomates en agosto! Te cambio dos kilos por un libro.",
+         "And tomatoes in August! I will swap you two kilos for a book.",
+         "Und Tomaten im August! Ich tausche zwei Kilo gegen ein Buch.",
+         "八月还有番茄！两公斤换我一本书。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "pequeña",
+        "un piso pequeño",
+        "una casita",
+        "un apartamento en el centro",
+        "un ático",
+        "pequeña y con luz",
+        "un estudio",
+        "una cabaña",
+        "un departamento con balcón",
+        "un loft"
+       ],
+       "react": [
+        [
+         "Pocas habitaciones y mucha luz: se limpia en un disco y medio.",
+         "Few rooms and lots of light: cleaned in an album and a half.",
+         "Wenige Zimmer und viel Licht: in anderthalb Platten geputzt.",
+         "房间少、光线好，一张半唱片的工夫就打扫完了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "big",
+       "examples": [
+        "grande",
+        "una casa grande",
+        "con muchas habitaciones",
+        "una casa antigua",
+        "una casa de piedra",
+        "con una cocina enorme",
+        "con biblioteca",
+        "con chimenea",
+        "una casa de madera",
+        "con vistas al mar"
+       ],
+       "react": [
+        [
+         "En una casa así yo pasaría el invierno buscando las gafas de cuarto en cuarto.",
+         "In a home like that I would spend the winter looking for my glasses from room to room.",
+         "In so einem Haus würde ich den ganzen Winter meine Brille suchen, Zimmer für Zimmer.",
+         "在那样的房子里，我整个冬天都得一间间找眼镜。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "como la mía",
+        "la que tengo",
+        "mi casa actual",
+        "igual que ahora",
+        "ya la tengo",
+        "me gusta mi casa",
+        "no cambiaría nada",
+        "la casa de mis padres",
+        "no necesito más"
+       ],
+       "react": [
+        [
+         "¡Qué gusto! Así te ahorras las cajas, y te lo dice alguien que subió treinta.",
+         "How nice! You save yourself the boxes, says someone who carried up thirty.",
+         "Wie schön! So sparst du dir die Kisten, sagt eine, die dreißig hochgetragen hat.",
+         "真好！省得搬箱子了，这话是扛过三十箱的人说的。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces vete dibujándola en servilletas. Así empezó la mitad de mi pueblo.",
+         "Then start drawing it on napkins. That is how half my village began.",
+         "Dann zeichne es schon mal auf Servietten. So fing mein halbes Dorf an.",
+         "那就先画在餐巾纸上吧，我们村有一半房子就是这么来的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Una planta baja con patio, tres macetas grandes y una puerta por la que entre gente.",
+       "A ground floor with a patio, three big plant pots and a door people come through.",
+       "Ein Erdgeschoss mit Patio, drei große Töpfe und eine Tür, durch die Leute kommen.",
+       "一楼带院子，三个大花盆，还有一扇总有人进来的门。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Tú pon la mesa grande, que las visitas ya aparecerán.",
+       "You put in a big table and the visitors will turn up.",
+       "Stell einen großen Tisch rein, die Gäste kommen dann schon.",
+       "你只管摆张大桌子，客人自然会来。"
+      ],
+      [
+       "Clara querría una habitación allí, y llegaría una semana tarde.",
+       "Clara would want a room there, and would arrive a week late.",
+       "Clara würde dort ein Zimmer wollen und eine Woche zu spät kommen.",
+       "克拉拉会要一个房间，然后晚一个星期才到。"
+      ],
+      [
+       "Yo ya estoy eligiendo ventana.",
+       "I am already choosing my window.",
+       "Ich suche mir schon ein Fenster aus.",
+       "我已经在挑窗户了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

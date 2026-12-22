@@ -1,0 +1,1167 @@
+{
+ "version": 1,
+ "topic": "weather",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "calor-verano",
+   "level": "A2",
+   "title": [
+    "El calor del verano",
+    "Summer heat",
+    "Sommerhitze",
+    "夏天的炎热"
+   ],
+   "opener": {
+    "examples": [
+     "en verano hace muchísimo calor",
+     "no soporto el calor",
+     "el verano aquí es muy caluroso",
+     "en julio hace un calor horrible",
+     "en verano hace calor en mi ciudad",
+     "en agosto hace demasiado calor",
+     "me gusta el calor del verano",
+     "aguanto mal el calor",
+     "hace un calor insoportable",
+     "el calor es insoportable en verano"
+    ],
+    "react": [
+     [
+      "Aquí en agosto las calles se quedan vacías a mediodía. Solo sale el camión del helado.",
+      "Here in August the streets are empty at noon. Only the ice cream van goes out.",
+      "Hier sind im August die Straßen mittags leer. Nur der Eiswagen fährt.",
+      "我们这儿八月中午街上空无一人，只有冰淇淋车出来。"
+     ],
+     [
+      "¡Uf, te leo y ya busco el abanico!",
+      "Phew, I read you and I am already looking for my fan!",
+      "Uff, ich lese das und suche schon meinen Fächer!",
+      "哎哟，看你一说我就开始找扇子了！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "calor",
+      "caluroso"
+     ],
+     [
+      "verano",
+      "agosto",
+      "julio",
+      "soporto",
+      "aguanto",
+      "mucho",
+      "horrible",
+      "insoportable"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues cuídate en agosto, que aquí se fríen huevos en la acera.",
+      "Then take care in August, here you can fry eggs on the pavement.",
+      "Dann pass im August auf, hier kann man Eier auf dem Gehweg braten.",
+      "那八月可得当心，这儿人行道上都能煎鸡蛋。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué haces contra el calor?",
+       "And what do you do against the heat?",
+       "Und was machst du gegen die Hitze?",
+       "那你怎么对付炎热？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu truco para pasar menos calor?",
+       "What is your trick to feel less hot?",
+       "Was ist dein Trick gegen die Hitze?",
+       "你有什么避暑的小窍门？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "shower",
+       "examples": [
+        "me ducho",
+        "una ducha fría",
+        "me ducho con agua fría",
+        "me baño",
+        "voy a la piscina",
+        "voy a la playa",
+        "nado",
+        "voy a la alberca",
+        "me meto en el agua"
+       ],
+       "react": [
+        [
+         "¡El agua, siempre! Yo en agosto saldría de la ducha solo para comer.",
+         "Water, always! In August I would leave the shower only to eat.",
+         "Wasser, immer! Im August käme ich nur zum Essen aus der Dusche.",
+         "永远是水！八月里我只想为了吃饭才走出淋浴间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "bebo mucha agua",
+        "tomo helado",
+        "como helado",
+        "bebo cosas frías",
+        "tomo limonada",
+        "como sandía",
+        "bebo agua con hielo",
+        "tomo una raspadilla"
+       ],
+       "react": [
+        [
+         "¡Bien pensado! Mi cena de agosto es media sandía y una cuchara.",
+         "Good thinking! My August dinner is half a watermelon and a spoon.",
+         "Gut gedacht! Mein Abendessen im August ist eine halbe Wassermelone mit Löffel.",
+         "想得好！我八月的晚饭就是半个西瓜加一把勺。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "air",
+       "examples": [
+        "pongo el aire acondicionado",
+        "uso un ventilador",
+        "enciendo el ventilador",
+        "pongo el aire",
+        "abro las ventanas",
+        "cierro las persianas",
+        "prendo el ventilador",
+        "tengo aire acondicionado"
+       ],
+       "react": [
+        [
+         "Mi ventilador es de mi madre y suena como un avión. Pero funciona.",
+         "My fan is my mother's and sounds like a plane. But it works.",
+         "Mein Ventilator ist von meiner Mutter und klingt wie ein Flugzeug. Aber er läuft.",
+         "我的风扇是我妈给的，响得像飞机，不过还能用。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "still",
+       "examples": [
+        "no hago nada",
+        "me quedo en casa",
+        "no salgo",
+        "busco la sombra",
+        "duermo la siesta",
+        "me quedo a la sombra",
+        "no me muevo",
+        "me tumbo en el suelo"
+       ],
+       "react": [
+        [
+         "Eso hacen los gatos, y los gatos saben de esto.",
+         "That is what cats do, and cats know about this.",
+         "So machen es die Katzen, und die kennen sich damit aus.",
+         "猫就是这么做的，猫最懂这个。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues ya tienes tarea: buscar una buena sombra.",
+         "Then you have homework: find some good shade.",
+         "Dann hast du eine Aufgabe: guten Schatten suchen.",
+         "那给你个任务：找一处好树荫。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Yo bajo la persiana a las once y vivo a oscuras, como un murciélago.",
+       "I lower the blind at eleven and live in the dark, like a bat.",
+       "Ich lasse um elf den Rollladen runter und lebe im Dunkeln wie eine Fledermaus.",
+       "我十一点就放下百叶窗，像蝙蝠一样活在黑暗里。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi abuela ponía toallas mojadas en el balcón. Y funcionaba.",
+       "My grandmother hung wet towels on the balcony. And it worked.",
+       "Meine Oma hängte nasse Handtücher auf den Balkon. Und es half.",
+       "我奶奶会在阳台上挂湿毛巾，还真管用。"
+      ],
+      [
+       "Con ese sistema seguro que llegas bien a septiembre.",
+       "With that system I think you will make it to September.",
+       "Mit diesem System schaffst du es wohl bis September.",
+       "照这个办法，你应该能撑到九月。"
+      ],
+      [
+       "Mi jefe tiene otro: hablar solo de Noruega.",
+       "My boss has another one: talking only about Norway.",
+       "Mein Chef hat einen anderen: nur von Norwegen reden.",
+       "我老板有另一招：只聊挪威。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y duermes bien cuando hace tanto calor?",
+       "And do you sleep well when it is so hot?",
+       "Und schläfst du gut, wenn es so heiß ist?",
+       "这么热你睡得好吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Puedes dormir en esas noches?",
+       "Can you sleep on those nights?",
+       "Kannst du in solchen Nächten schlafen?",
+       "那样的夜里你睡得着吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, muy bien",
+        "duermo bien",
+        "sí, con el ventilador",
+        "sí, sin problema",
+        "duermo como siempre",
+        "sí, con la ventana abierta",
+        "duermo como un bebé",
+        "sí, con aire"
+       ],
+       "react": [
+        [
+         "¡Qué envidia me das! Yo doy vueltas como un pollo asado.",
+         "I envy you! I turn around like a roast chicken.",
+         "Da bin ich neidisch! Ich drehe mich wie ein Brathähnchen.",
+         "真羡慕你！我翻来覆去像只烤鸡。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, muy mal",
+        "duermo mal",
+        "duermo poco",
+        "no puedo dormir",
+        "me despierto mucho",
+        "casi no duermo",
+        "no, nada",
+        "duermo fatal"
+       ],
+       "react": [
+        [
+         "Ya. A las tres de la mañana hasta la almohada quema.",
+         "Right. At three in the morning even the pillow burns.",
+         "Ja. Um drei Uhr nachts glüht sogar das Kissen.",
+         "是啊，凌晨三点连枕头都烫。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "más o menos",
+        "regular",
+        "a veces",
+        "depende",
+        "depende de la noche",
+        "no siempre",
+        "así así",
+        "unas noches sí y otras no"
+       ],
+       "react": [
+        [
+         "Entonces unas noches cama y otras balcón.",
+         "So some nights the bed and some nights the balcony.",
+         "Also manche Nächte Bett und manche Balkon.",
+         "那就有时睡床，有时睡阳台。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Señal de que duermes, creo yo.",
+         "That is a sign that you do sleep, I think.",
+         "Ein Zeichen, dass du schläfst, glaube ich.",
+         "我觉得这说明你睡着了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo saco una silla al balcón, y a las dos me encuentro allí con Pilar.",
+       "I take a chair out to the balcony, and at two I meet Pilar there.",
+       "Ich stelle einen Stuhl auf den Balkon, und um zwei sehe ich dort Pilar.",
+       "我搬把椅子到阳台，凌晨两点在那儿碰见皮拉尔。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Por la noche aquí se oyen todas las teles del patio.",
+       "At night here you hear all the TVs in the courtyard.",
+       "Nachts hört man hier alle Fernseher im Innenhof.",
+       "夜里这儿能听见院子里所有人家的电视。"
+      ],
+      [
+       "En agosto la siesta no es un lujo, es un trabajo.",
+       "In August the nap is not a luxury, it is a job.",
+       "Im August ist die Siesta kein Luxus, sondern Arbeit.",
+       "八月里午睡不是享受，是工作。"
+      ],
+      [
+       "Menos mal que octubre siempre llega.",
+       "Luckily October always comes.",
+       "Zum Glück kommt der Oktober immer.",
+       "还好十月总会来。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ropa-tiempo",
+   "level": "A2",
+   "title": [
+    "Qué me pongo hoy",
+    "What I wear today",
+    "Was ich heute anziehe",
+    "今天穿什么"
+   ],
+   "opener": {
+    "examples": [
+     "hoy llevo un jersey",
+     "me pongo un abrigo cuando hace frío",
+     "cuando hace frío me pongo bufanda",
+     "en invierno llevo guantes",
+     "hoy me pongo una chaqueta",
+     "llevo botas cuando llueve",
+     "hoy llevo una chamarra",
+     "me pongo un suéter",
+     "en verano llevo sandalias",
+     "siempre llevo una bufanda",
+     "hoy me puse una campera",
+     "me pongo un gorro en invierno"
+    ],
+    "react": [
+     [
+      "Mi madre aún me escribe: «ponte la chaqueta». Tengo treinta y dos años.",
+      "My mother still writes to me: \"put your jacket on\". I am thirty-two.",
+      "Meine Mutter schreibt mir immer noch: „Zieh die Jacke an.“ Ich bin zweiunddreißig.",
+      "我妈还给我发消息：“把外套穿上。”我都三十二了。"
+     ],
+     [
+      "Mi madre estaría muy contenta contigo.",
+      "My mother would be very happy with you.",
+      "Meine Mutter wäre sehr zufrieden mit dir.",
+      "我妈会对你非常满意。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "abrigo",
+      "chaqueta",
+      "jersey",
+      "sueter",
+      "bufanda",
+      "botas",
+      "guantes",
+      "gorro",
+      "chamarra",
+      "campera",
+      "camiseta",
+      "sandalias",
+      "pongo",
+      "llevo",
+      "visto"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Eres valiente! Mi madre te perseguiría con una bufanda.",
+      "You are brave! My mother would chase you with a scarf.",
+      "Du bist mutig! Meine Mutter würde dich mit einem Schal verfolgen.",
+      "你真勇敢！我妈会拿着围巾追你。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y de qué color es?",
+       "And what colour is it?",
+       "Und welche Farbe hat das?",
+       "是什么颜色的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué color llevas?",
+       "What colour do you wear?",
+       "Welche Farbe trägst du?",
+       "你穿什么颜色？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dark",
+       "examples": [
+        "negro",
+        "es negro",
+        "gris",
+        "azul oscuro",
+        "negra",
+        "marrón",
+        "es gris",
+        "negras",
+        "café",
+        "oscuro"
+       ],
+       "react": [
+        [
+         "Elegante, y no se ven las manchas de café.",
+         "Elegant, and you cannot see the coffee stains.",
+         "Elegant, und man sieht die Kaffeeflecken nicht.",
+         "优雅，还看不出咖啡渍。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bright",
+       "examples": [
+        "rojo",
+        "amarillo",
+        "verde",
+        "es rojo",
+        "azul",
+        "naranja",
+        "rosa",
+        "morado",
+        "roja",
+        "de muchos colores"
+       ],
+       "react": [
+        [
+         "¡Con color! En un día gris se agradece.",
+         "With colour! On a grey day that is welcome.",
+         "Mit Farbe! An einem grauen Tag tut das gut.",
+         "有颜色！灰蒙蒙的日子里真让人高兴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "blanco",
+        "beige",
+        "es blanco",
+        "blanca",
+        "crema",
+        "gris claro",
+        "color crema",
+        "blancas"
+       ],
+       "react": [
+        [
+         "¡Y sigue limpio! A mí el blanco me dura una tostada con tomate.",
+         "And it stays clean! White lasts me one tomato toast.",
+         "Und es bleibt sauber! Bei mir hält Weiß genau ein Tomatenbrot lang.",
+         "还能保持干净！白色在我身上只能撑过一片番茄吐司。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces habrá que ir a mirar al armario.",
+         "Then we will have to go and look in the wardrobe.",
+         "Dann müssen wir wohl im Schrank nachsehen.",
+         "那得去衣柜里看看了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Mi abrigo es amarillo. Me encuentran en cualquier mercado.",
+       "My coat is yellow. People find me in any market.",
+       "Mein Mantel ist gelb. Man findet mich auf jedem Markt.",
+       "我的大衣是黄色的，在哪个市场都能一眼找到我。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi hermana ordena su armario por colores. Yo lo cierro rápido.",
+       "My sister sorts her wardrobe by colour. I close mine quickly.",
+       "Meine Schwester sortiert den Schrank nach Farben. Ich mache meinen schnell zu.",
+       "我姐按颜色整理衣柜，我是赶紧把柜门关上。"
+      ],
+      [
+       "Ya te veo por la calle, y con mucho estilo.",
+       "I can already see you in the street, with a lot of style.",
+       "Ich sehe dich schon auf der Straße, mit viel Stil.",
+       "我都能想象你走在街上，很有型。"
+      ],
+      [
+       "Pilar opina de mi ropa cada mañana. De la tuya diría algo bueno.",
+       "Pilar comments on my clothes every morning. About yours she would say something nice.",
+       "Pilar kommentiert jeden Morgen meine Kleidung. Über deine würde sie etwas Nettes sagen.",
+       "皮拉尔每天早上都点评我的衣服。对你的，她会说好话。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y a veces te equivocas de ropa?",
+       "And do you sometimes choose the wrong clothes?",
+       "Und ziehst du manchmal das Falsche an?",
+       "你有时会穿错衣服吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Sales alguna vez con demasiada ropa, o con muy poca?",
+       "Do you sometimes go out with too many clothes on, or too few?",
+       "Gehst du manchmal zu warm oder zu dünn angezogen raus?",
+       "你出门有时会穿太多或太少吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, a menudo",
+        "sí, muchas veces",
+        "a veces",
+        "sí, siempre",
+        "muchas veces paso frío",
+        "siempre paso calor",
+        "sí, ayer",
+        "de vez en cuando"
+       ],
+       "react": [
+        [
+         "¡Igual que yo! Lo nuestro es la ropa por capas, como las cebollas.",
+         "Just like me! Layers are our thing, like onions.",
+         "Genau wie ich! Wir brauchen Schichten, wie Zwiebeln.",
+         "又一个跟我一样的！我们得像洋葱一样一层层穿。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "casi nunca",
+        "miro el tiempo antes",
+        "no, miro la aplicación",
+        "siempre lo miro antes",
+        "no, soy muy organizado",
+        "no, soy organizada"
+       ],
+       "react": [
+        [
+         "¡Qué persona tan preparada! Mañana me escribes y me dices qué me pongo.",
+         "What a prepared person! Write to me tomorrow and tell me what to wear.",
+         "So gut vorbereitet! Schreib mir morgen, was ich anziehen soll.",
+         "准备得真周到！明天你给我发消息，告诉我穿什么。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Quien no se acuerda, es que iba bien.",
+         "If you do not remember, you were dressed fine.",
+         "Wer sich nicht erinnert, war richtig angezogen.",
+         "不记得就说明穿对了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo, siempre. Salgo con abrigo y vuelvo con el abrigo en la mano.",
+       "Me, always. I go out in a coat and come back with it in my hand.",
+       "Ich immer. Ich gehe im Mantel los und komme mit dem Mantel in der Hand zurück.",
+       "我老是。穿着大衣出门，拎着大衣回来。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "En la librería hace siempre frío. Julia trabaja con guantes sin dedos.",
+       "It is always cold in the bookshop. Julia works in fingerless gloves.",
+       "In der Buchhandlung ist es immer kalt. Julia arbeitet mit fingerlosen Handschuhen.",
+       "书店里总是冷。胡莉娅戴着露指手套上班。"
+      ],
+      [
+       "Marta mira tres aplicaciones y luego pregunta a mi padre.",
+       "Marta checks three apps and then asks my father.",
+       "Marta schaut in drei Apps und fragt dann meinen Vater.",
+       "玛尔塔看三个应用，然后还要问我爸。"
+      ],
+      [
+       "En marzo aquí nadie acierta: por la mañana invierno, por la tarde playa.",
+       "In March nobody gets it right here: winter in the morning, beach in the afternoon.",
+       "Im März liegt hier keiner richtig: morgens Winter, nachmittags Strand.",
+       "三月里这儿谁都穿不对：早上是冬天，下午像海滩。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nieve",
+   "level": "A2",
+   "title": [
+    "La nieve",
+    "Snow",
+    "Schnee",
+    "雪"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta la nieve",
+     "en mi país nieva mucho",
+     "está nevando",
+     "en invierno nieva aquí",
+     "me encanta la nieve",
+     "hoy hay nieve en la calle",
+     "nieva todos los inviernos",
+     "quiero ver la nieve",
+     "aquí nunca nieva",
+     "no me gusta la nieve",
+     "ayer nevó mucho"
+    ],
+    "react": [
+     [
+      "En Valencia, si caen tres copos, llamamos a toda la familia.",
+      "In Valencia, if three snowflakes fall, we call the whole family.",
+      "Wenn in Valencia drei Flocken fallen, rufen wir die ganze Familie an.",
+      "在瓦伦西亚，要是飘三片雪花，我们会给全家打电话。"
+     ],
+     [
+      "¡Nieve! Yo la he tocado cuatro veces en mi vida.",
+      "Snow! I have touched it four times in my life.",
+      "Schnee! Ich habe ihn viermal im Leben angefasst.",
+      "雪！我这辈子只摸过四次。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "nieve",
+      "nieva",
+      "nevar",
+      "nevo",
+      "nevando"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Yo tampoco la veo mucho. Aquí lo blanco es la sal.",
+      "I do not see it much either. The white stuff here is salt.",
+      "Ich sehe ihn auch kaum. Das Weiße hier ist Salz.",
+      "我也很少见。我们这儿白的是盐。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Un día con nieve, ¿qué es lo primero que haces?",
+       "On a snowy day, what is the first thing you do?",
+       "Was machst du an einem Schneetag als Erstes?",
+       "下雪天你第一件事做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te apetece hacer cuando hay nieve?",
+       "What do you feel like doing when there is snow?",
+       "Worauf hast du Lust, wenn Schnee liegt?",
+       "有雪的时候你想做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "play",
+       "examples": [
+        "un muñeco de nieve",
+        "hago un muñeco",
+        "tirar bolas de nieve",
+        "jugar con mis hijos",
+        "jugar en la nieve",
+        "una guerra de bolas",
+        "hago un mono de nieve",
+        "juego"
+       ],
+       "react": [
+        [
+         "¡Eso es! Y si tienes a mano una zanahoria, mejor.",
+         "That is it! And if you have a carrot at hand, even better.",
+         "Genau so! Und wenn du eine Karotte zur Hand hast, umso besser.",
+         "就该这样！手边要是有根胡萝卜就更好了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sport",
+       "examples": [
+        "esquiar",
+        "voy a esquiar",
+        "me gusta esquiar",
+        "bajar en trineo",
+        "hacer snowboard",
+        "el trineo",
+        "patinar",
+        "hago esquí"
+       ],
+       "react": [
+        [
+         "¡Qué estilo! Yo bajaría sentada, y sin querer.",
+         "What style! I would go down sitting, and not on purpose.",
+         "Mit Stil! Ich käme sitzend runter, und nicht mit Absicht.",
+         "真帅！我只会一屁股坐着滑下去，还不是故意的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "mirar por la ventana",
+        "hago fotos",
+        "saco fotos",
+        "pasear",
+        "caminar despacio",
+        "salgo a verla",
+        "doy un paseo",
+        "tomo fotos"
+       ],
+       "react": [
+        [
+         "Sí, porque de repente todo está en silencio, hasta los coches.",
+         "Yes, because suddenly everything is silent, even the cars.",
+         "Ja, denn plötzlich ist alles still, sogar die Autos.",
+         "对，因为忽然一切都安静了，连汽车也是。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "me quedo en casa",
+        "tomo chocolate caliente",
+        "quitar la nieve",
+        "limpio la entrada",
+        "nada, me quedo dentro",
+        "no salgo",
+        "limpio el coche",
+        "vuelvo a la cama"
+       ],
+       "react": [
+        [
+         "Se nota que tú conoces la nieve de verdad. Yo solo la romántica.",
+         "You can tell you know real snow. I only know the romantic kind.",
+         "Man merkt, du kennst den echten Schnee. Ich kenne nur den romantischen.",
+         "看得出你了解真正的雪，我只知道浪漫的那种。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Normal. Yo la primera vez me quedé quieta, con la boca abierta.",
+         "Natural. The first time I stood still, with my mouth open.",
+         "Kein Wunder. Ich stand beim ersten Mal still da, mit offenem Mund.",
+         "正常。我第一次看到雪，就张着嘴愣在那儿。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo hago un muñeco pequeñito y le pongo mis gafas de sol.",
+       "I make a tiny snowman and give him my sunglasses.",
+       "Ich baue einen winzigen Schneemann und setze ihm meine Sonnenbrille auf.",
+       "我堆个小小的雪人，给它戴上我的太阳镜。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi padre probaría la nieve con una cuchara, lo conozco.",
+       "My father would taste the snow with a spoon, I know him.",
+       "Mein Vater würde den Schnee mit dem Löffel probieren, ich kenne ihn.",
+       "我爸会用勺子尝尝雪，我了解他。"
+      ],
+      [
+       "Con nieve, todos volvemos a tener seis años.",
+       "With snow we are all six years old again.",
+       "Mit Schnee sind wir alle wieder sechs.",
+       "一下雪，我们又都变成六岁。"
+      ],
+      [
+       "¡Y yo aquí, con el ventilador todavía en el pasillo!",
+       "And here I am, with the fan still in the hallway!",
+       "Und bei mir steht noch der Ventilator im Flur!",
+       "我这儿走廊上还摆着风扇呢！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué bebes después para entrar en calor?",
+       "And what do you drink afterwards to warm up?",
+       "Und was trinkst du danach zum Aufwärmen?",
+       "之后你喝什么暖身子？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué tomas cuando vuelves con frío?",
+       "What do you have when you come back cold?",
+       "Was trinkst du, wenn du durchgefroren zurückkommst?",
+       "冻着回来后你喝点什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "choc",
+       "examples": [
+        "chocolate",
+        "chocolate caliente",
+        "un chocolate",
+        "un cacao",
+        "chocolate con leche",
+        "un chocolatito",
+        "chocolate con nata",
+        "cacao caliente"
+       ],
+       "react": [
+        [
+         "¡Ese es mi idioma! Aquí lo tomamos con churros.",
+         "That is my language! Here we have it with churros.",
+         "Das ist meine Sprache! Hier gibt es Churros dazu.",
+         "咱们说到一块儿了！我们这儿配油条吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "té",
+        "un té",
+        "té con limón",
+        "una infusión",
+        "té con miel",
+        "un mate",
+        "mate",
+        "una manzanilla"
+       ],
+       "react": [
+        [
+         "Mmm, las dos manos en la taza y a esperar.",
+         "Mmm, both hands around the cup and wait.",
+         "Mmm, beide Hände um die Tasse und warten.",
+         "嗯，两手捧着杯子，慢慢等。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "coffee",
+       "examples": [
+        "café",
+        "un café",
+        "café con leche",
+        "un café caliente",
+        "un cortado",
+        "un cafecito",
+        "café negro",
+        "un café solo"
+       ],
+       "react": [
+        [
+         "¡Como Julia! Ella lo bebe hasta en la nieve, sin azúcar.",
+         "Like Julia! She drinks it even in the snow, without sugar.",
+         "Wie Julia! Sie trinkt ihn sogar im Schnee, ohne Zucker.",
+         "跟胡莉娅一样！她在雪地里也喝，还不加糖。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "soup",
+       "examples": [
+        "sopa",
+        "una sopa",
+        "caldo",
+        "un caldo caliente",
+        "vino caliente",
+        "agua caliente",
+        "leche caliente",
+        "un ponche"
+       ],
+       "react": [
+        [
+         "Eso calienta hasta los calcetines.",
+         "That warms even your socks.",
+         "Das wärmt bis in die Socken.",
+         "连袜子都能暖热。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces una manta, que tampoco falla.",
+         "Then a blanket, that never fails either.",
+         "Dann eine Decke, die hilft auch immer.",
+         "那就来条毯子，也很管用。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Para mí, chocolate espeso, de los que sujetan la cuchara.",
+       "For me, thick chocolate, the kind that holds the spoon up.",
+       "Für mich dicke Schokolade, in der der Löffel stehen bleibt.",
+       "我喝浓浓的热巧克力，稠得勺子都能立住。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Y luego se te pone la nariz roja como un tomate.",
+       "And then your nose goes red as a tomato.",
+       "Und dann wird die Nase rot wie eine Tomate.",
+       "然后鼻子红得像番茄。"
+      ],
+      [
+       "El primer sorbo es siempre el mejor.",
+       "The first sip is always the best.",
+       "Der erste Schluck ist immer der beste.",
+       "第一口总是最好的。"
+      ],
+      [
+       "Y los guantes mojados, encima del radiador.",
+       "And the wet gloves on the radiator.",
+       "Und die nassen Handschuhe auf die Heizung.",
+       "湿手套就放在暖气上。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

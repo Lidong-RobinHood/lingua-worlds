@@ -1,0 +1,1184 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "estirarse",
+   "level": "A2",
+   "title": [
+    "Estirarse un poco",
+    "Stretching a little",
+    "Sich ein bisschen dehnen",
+    "伸展一下"
+   ],
+   "opener": {
+    "examples": [
+     "me estiro por la mañana",
+     "hago estiramientos",
+     "me gusta estirarme",
+     "hago estiramientos después de correr",
+     "me estiro después del trabajo",
+     "me estiro como un gato",
+     "hago estiramientos cada día",
+     "nunca me estiro",
+     "debería hacer estiramientos",
+     "me estiro antes de dormir"
+    ],
+    "react": [
+     [
+      "Bigotes se estira en mi balcón diez veces al día. ¡Tenéis el mismo método!",
+      "Bigotes stretches on my balcony ten times a day. You have the same method!",
+      "Bigotes streckt sich zehnmal am Tag auf meinem Balkon. Ihr habt dieselbe Methode!",
+      "“胡须”每天在我阳台上伸十次懒腰。你俩方法一样！"
+     ],
+     [
+      "Yo me estiro para coger los libros de arriba. Cuenta, creo.",
+      "I stretch to reach the books on the top shelf. That counts, I think.",
+      "Ich strecke mich nach den Büchern ganz oben. Das zählt, glaube ich.",
+      "我伸手拿最上层的书，我想这也算。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "estiro",
+      "estirar",
+      "estirarme",
+      "estiramientos",
+      "estirarse"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tranquilidad, los libros de arriba tampoco se bajan solos.",
+      "No worries, the books up there do not come down by themselves either.",
+      "Keine Sorge, die Bücher oben kommen auch nicht von allein runter.",
+      "没事，最上层的书也不会自己下来。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y cuánto rato lo haces?",
+       "And how long do you do it for?",
+       "Und wie lange machst du das?",
+       "你每次做多久？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Son dos minutos o media hora?",
+       "Is it two minutes or half an hour?",
+       "Sind das zwei Minuten oder eine halbe Stunde?",
+       "是两分钟还是半小时？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "cinco minutos",
+        "dos minutos",
+        "poco",
+        "un minuto",
+        "muy poco",
+        "unos minutos",
+        "un ratito",
+        "tres minutos",
+        "lo justo"
+       ],
+       "react": [
+        [
+         "Con eso ya se despierta hasta el dedo pequeño del pie.",
+         "That wakes up even your little toe.",
+         "Damit wacht sogar der kleine Zeh auf.",
+         "这样连小脚趾都醒了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "media hora",
+        "una hora",
+        "veinte minutos",
+        "quince minutos",
+        "bastante",
+        "mucho rato",
+        "cuarenta minutos",
+        "diez minutos largos"
+       ],
+       "react": [
+        [
+         "¡Eso es en serio! Tú sí que te tocas los pies. Yo los saludo de lejos.",
+         "That is serious! You really touch your toes. I wave at mine from afar.",
+         "Ganz ernsthaft! Du kommst sicher an deine Füße. Ich winke meinen aus der Ferne.",
+         "真认真！你肯定能摸到脚，我只能远远跟我的脚打招呼。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "varies",
+       "examples": [
+        "depende",
+        "depende del día",
+        "hasta que me aburro",
+        "cuando puedo",
+        "hasta que me siento bien",
+        "según el día",
+        "a veces más, a veces menos",
+        "lo que me pide el cuerpo"
+       ],
+       "react": [
+        [
+         "Sin reloj, mejor. Los gatos tampoco lo llevan.",
+         "Without a watch, better. Cats do not wear one either.",
+         "Ohne Uhr, umso besser. Katzen tragen auch keine.",
+         "不看表更好，猫也不戴表。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces te dejas llevar, y eso es lo bueno.",
+         "Then you just go with it, and that is the nice part.",
+         "Dann lässt du dich treiben, und genau das ist schön.",
+         "那就是随心来，这样才好。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "place"
+     ],
+     "back": [
+      [
+       "Yo, lo que tarda en subir el café.",
+       "As long as the coffee takes to come up.",
+       "So lange, wie der Kaffee braucht.",
+       "我就做煮咖啡的那会儿。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi padre se estira una vez al año, para coger higos.",
+       "My father stretches once a year, to pick figs.",
+       "Mein Vater streckt sich einmal im Jahr, um Feigen zu pflücken.",
+       "我爸一年伸展一次，为了摘无花果。"
+      ],
+      [
+       "Julia lo hace entre las estanterías, y los clientes la imitan.",
+       "Julia does it between the shelves, and the customers copy her.",
+       "Julia macht es zwischen den Regalen, und die Kunden machen mit.",
+       "胡莉娅在书架间做，客人们跟着学。"
+      ],
+      [
+       "Me siento más recta solo de leerte.",
+       "Just reading you makes me sit up straighter.",
+       "Allein vom Lesen sitze ich schon gerader.",
+       "光看你写，我就坐直了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué parte lo agradece más?",
+       "And which part is most thankful?",
+       "Und welcher Körperteil freut sich am meisten?",
+       "身体哪个部位最感激？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué estiras primero?",
+       "What do you stretch first?",
+       "Was dehnst du zuerst?",
+       "你先伸展哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "back",
+       "examples": [
+        "la espalda",
+        "el cuello",
+        "los hombros",
+        "la espalda, sin duda",
+        "la espalda y el cuello",
+        "los hombros, sobre todo",
+        "la nuca",
+        "toda la espalda"
+       ],
+       "react": [
+        [
+         "Claro, ahí se guardan todas las horas de silla.",
+         "Of course, all those hours in a chair are kept there.",
+         "Klar, da sitzen all die Stunden am Stuhl.",
+         "当然，坐了多少小时全存在那儿。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "legs",
+       "examples": [
+        "las piernas",
+        "los pies",
+        "las rodillas",
+        "las piernas, después de correr",
+        "los muslos",
+        "las piernas y los pies",
+        "los gemelos",
+        "los tobillos"
+       ],
+       "react": [
+        [
+         "Las que nos llevan a todas partes. Un aplauso para ellas.",
+         "They take us everywhere. A round of applause for them.",
+         "Die tragen uns überallhin. Applaus für sie.",
+         "它们带我们走遍各处，给它们鼓个掌。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "arms",
+       "examples": [
+        "los brazos",
+        "las manos",
+        "los dedos",
+        "los brazos y las manos",
+        "las muñecas",
+        "los brazos, primero",
+        "un brazo y luego otro",
+        "las manos, por el ordenador"
+       ],
+       "react": [
+        [
+         "Mucho teclado, me imagino. Mis manos se quejan los días de cajas.",
+         "A lot of typing, I imagine. My hands complain on box days.",
+         "Viel Tastatur, nehme ich an. Meine Hände meckern an Kistentagen.",
+         "打字太多了吧。我搬箱子的日子，手也会抱怨。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "todo",
+        "todo el cuerpo",
+        "todo un poco",
+        "de la cabeza a los pies",
+        "el cuerpo entero",
+        "la cabeza",
+        "un poco de todo",
+        "la mente"
+       ],
+       "react": [
+        [
+         "¡De arriba abajo, como los gatos!",
+         "From top to bottom, like cats!",
+         "Von oben bis unten, wie die Katzen!",
+         "从头到脚，跟猫一样！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues pregúntales a todas. Alguna contestará.",
+         "Then ask all of them. One will answer.",
+         "Dann frag sie alle. Einer antwortet bestimmt.",
+         "那就每个都问问，总有一个会回答。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "El cuello. Leo con la cabeza torcida, como un pájaro.",
+       "My neck. I read with my head to one side, like a bird.",
+       "Der Nacken. Ich lese mit schiefem Kopf, wie ein Vogel.",
+       "脖子。我看书老歪着头，像只鸟。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Uy, y ese «crac» del final que asusta a todos.",
+       "Oh, and that \"crack\" at the end that scares everyone.",
+       "Oh, und dieses „Knack“ am Ende, das alle erschreckt.",
+       "哎，还有最后那声“咔”，把大家都吓一跳。"
+      ],
+      [
+       "Pilar me ve por la ventana y cree que bailo.",
+       "Pilar sees me through the window and thinks I am dancing.",
+       "Pilar sieht mich durchs Fenster und denkt, ich tanze.",
+       "皮拉尔从窗户看见我，以为我在跳舞。"
+      ],
+      [
+       "Y después, un café. Eso también estira el día.",
+       "And then a coffee. That stretches the day too.",
+       "Und danach ein Kaffee. Der streckt auch den Tag.",
+       "然后来杯咖啡，也能把一天拉长一点。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peluqueria",
+   "level": "A2",
+   "title": [
+    "En la peluquería",
+    "At the hairdresser's",
+    "Beim Friseur",
+    "在理发店"
+   ],
+   "opener": {
+    "examples": [
+     "voy a la peluquería",
+     "me he cortado el pelo",
+     "tengo el pelo corto",
+     "tengo el pelo largo",
+     "quiero cortarme el pelo",
+     "ayer fui a la peluquería",
+     "tengo una cita en la peluquería",
+     "voy al barbero cada mes",
+     "quiero cambiar de peinado y de corte de pelo",
+     "me corto el pelo en casa"
+    ],
+    "react": [
+     [
+      "Yo pedí «solo las puntas» y salí con flequillo. Tardó un año en crecer.",
+      "I asked for \"just the ends\" and left with a fringe. It took a year to grow.",
+      "Ich wollte „nur die Spitzen“ und kam mit Pony raus. Das Wachsen dauerte ein Jahr.",
+      "我说“只修发尾”，结果出来时多了刘海，长了一年才长好。"
+     ],
+     [
+      "En mi barrio, la peluquería y el mercado son los dos periódicos.",
+      "In my neighbourhood, the hairdresser's and the market are the two newspapers.",
+      "In meinem Viertel sind Friseur und Markt die beiden Zeitungen.",
+      "在我们街区，理发店和市场就是两份报纸。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "peluqueria",
+      "peluquero",
+      "peluquera",
+      "pelo",
+      "corte",
+      "barberia",
+      "barbero",
+      "flequillo",
+      "cabello"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues con un sombrero de mi padre, solucionado.",
+      "Then with one of my father's hats, problem solved.",
+      "Dann hilft ein Hut von meinem Vater.",
+      "那戴顶我爸的帽子就解决了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Te gusta cambiar o siempre llevas el mismo peinado?",
+       "Do you like to change or do you always wear the same style?",
+       "Wechselst du gern oder hast du immer dieselbe Frisur?",
+       "你喜欢换发型，还是一直同一个？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Eres de cambios grandes o pequeños?",
+       "Are you one for big changes or small ones?",
+       "Bist du eher für große oder kleine Veränderungen?",
+       "你喜欢大变化还是小变化？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "same",
+       "examples": [
+        "siempre igual",
+        "el mismo",
+        "siempre el mismo",
+        "no me gusta cambiar",
+        "igual que siempre",
+        "solo las puntas",
+        "corto, como siempre",
+        "cambios pequeños"
+       ],
+       "react": [
+        [
+         "Así te reconocen de lejos en la calle.",
+         "That way people recognise you from afar in the street.",
+         "So erkennt man dich auf der Straße von Weitem.",
+         "这样在街上老远就能认出你。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "change",
+       "examples": [
+        "me gusta cambiar",
+        "cambio mucho",
+        "cambio cada año",
+        "me gusta probar",
+        "cambios grandes",
+        "me tiño el pelo",
+        "cada vez algo distinto",
+        "cambio de color"
+       ],
+       "react": [
+        [
+         "¡Qué valor! Tus fotos deben de parecer de cinco personas.",
+         "How brave! Your photos must look like five different people.",
+         "Mutig! Deine Fotos sehen sicher aus wie von fünf Leuten.",
+         "真有胆量！你的照片看起来得像五个人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "somet",
+       "examples": [
+        "a veces",
+        "depende",
+        "de vez en cuando",
+        "una vez al año",
+        "cuando me aburro",
+        "en verano, más corto",
+        "si me canso, cambio",
+        "cambio en verano"
+       ],
+       "react": [
+        [
+         "Un cambio de vez en cuando, y el espejo se sorprende.",
+         "A change now and then, and the mirror gets a surprise.",
+         "Ab und zu etwas Neues, und der Spiegel staunt.",
+         "偶尔变一变，镜子也会吃惊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Eso no se lo digas a nadie que tenga unas tijeras en la mano.",
+         "Do not say that to anyone holding scissors.",
+         "Sag das keinem, der eine Schere in der Hand hat.",
+         "这话可别对手里拿着剪刀的人说。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Siempre igual. Mi único cambio fue aquel flequillo.",
+       "Always the same. My only change was that fringe.",
+       "Immer gleich. Meine einzige Veränderung war dieser Pony.",
+       "一直一样，唯一的变化就是那次刘海。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi madre va cada viernes desde hace treinta años.",
+       "My mother has been going every Friday for thirty years.",
+       "Meine Mutter geht seit dreißig Jahren jeden Freitag hin.",
+       "我妈三十年来每周五都去。"
+      ],
+      [
+       "A mí el espejo de la peluquería me da un poco de risa.",
+       "The hairdresser's mirror makes me laugh a little.",
+       "Der Spiegel beim Friseur bringt mich ein bisschen zum Lachen.",
+       "理发店的镜子总让我有点想笑。"
+      ],
+      [
+       "Ya te imagino saliendo por la puerta como en un anuncio.",
+       "I can picture you walking out the door like in an advert.",
+       "Ich sehe dich schon wie in der Werbung aus der Tür kommen.",
+       "我都能想象你像拍广告一样走出门。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y hablas mucho mientras te cortan el pelo?",
+       "And do you talk a lot while they cut your hair?",
+       "Und redest du viel, während sie dir die Haare schneiden?",
+       "理发时你话多吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Prefieres charlar o estar en silencio allí?",
+       "Do you prefer to chat or be quiet there?",
+       "Redest du dort lieber oder bist du lieber still?",
+       "在那儿你喜欢聊天还是安静？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "hablo mucho",
+        "sí, de todo",
+        "charlo",
+        "prefiero charlar",
+        "sí, es mi amiga",
+        "nos conocemos hace años",
+        "siempre platicamos"
+       ],
+       "react": [
+        [
+         "Entonces tu peluquero sabe más de tu vida que yo.",
+         "Then your hairdresser knows more about your life than I do.",
+         "Dann weiß dein Friseur mehr über dein Leben als ich.",
+         "那你的理发师比我更了解你的生活。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, prefiero el silencio",
+        "en silencio",
+        "no, cierro los ojos",
+        "leo una revista",
+        "no, me duermo",
+        "no me gusta hablar allí",
+        "miro el móvil",
+        "no, soy tímido",
+        "no, soy tímida"
+       ],
+       "react": [
+        [
+         "Con las manos calientes en la cabeza, yo también me callaría.",
+         "With warm hands on my head, I would go quiet too.",
+         "Mit warmen Händen auf dem Kopf wäre ich auch still.",
+         "有双温暖的手按着头，我也会安静下来。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "un poco",
+        "depende",
+        "depende de la persona",
+        "lo normal",
+        "si me preguntan",
+        "solo del tiempo",
+        "al principio sí"
+       ],
+       "react": [
+        [
+         "El tiempo y las vacaciones: con dos temas se llega al final.",
+         "The weather and holidays: two topics will get you to the end.",
+         "Wetter und Urlaub: Zwei Themen reichen bis zum Schluss.",
+         "天气和假期，两个话题就能聊到最后。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con el ruido del secador, nadie lo sabe.",
+         "With the noise of the dryer, nobody knows.",
+         "Bei dem Föhnlärm weiß das keiner.",
+         "吹风机那么响，谁也说不清。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Yo hablo hasta con el secador encendido. No nos entendemos nada.",
+       "I talk even with the dryer on. We do not understand each other at all.",
+       "Ich rede sogar, wenn der Föhn läuft. Wir verstehen gar nichts.",
+       "吹风机开着我也聊，谁也听不清谁。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Allí me entero yo de todas las bodas del barrio.",
+       "That is where I hear about every wedding in the neighbourhood.",
+       "Dort erfahre ich von allen Hochzeiten im Viertel.",
+       "街区里谁要结婚，我都是在那儿听说的。"
+      ],
+      [
+       "Clara llega tarde hasta a la peluquería, claro.",
+       "Clara is late even for the hairdresser, of course.",
+       "Clara kommt sogar zum Friseur zu spät, klar.",
+       "克拉拉连理发都迟到，当然啦。"
+      ],
+      [
+       "Lo importante es no mover la cabeza. Difícil para mí.",
+       "The important thing is not to move your head. Hard for me.",
+       "Wichtig ist, den Kopf still zu halten. Schwer für mich.",
+       "关键是头别动，这对我很难。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bano-caliente",
+   "level": "A2",
+   "title": [
+    "Un baño caliente",
+    "A hot bath",
+    "Ein heißes Bad",
+    "泡个热水澡"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta darme un baño caliente",
+     "me doy un baño por la noche",
+     "me gustan las duchas largas",
+     "me doy una ducha larga",
+     "me relajo en la bañera",
+     "tomo un baño caliente",
+     "un baño caliente me relaja",
+     "voy a darme un baño",
+     "me gusta una ducha caliente",
+     "me doy un baño relajante los domingos"
+    ],
+    "react": [
+     [
+      "¡Oh, qué lujo! En mi baño solo cabe una ducha y media Carmen.",
+      "Oh, what luxury! My bathroom only fits a shower and half of Carmen.",
+      "Oh, was für ein Luxus! In mein Bad passen nur eine Dusche und eine halbe Carmen.",
+      "哇，真奢侈！我的浴室只装得下淋浴和半个卡门。"
+     ],
+     [
+      "Pilar sí tiene bañera, y canta dentro. Lo sabe todo el edificio.",
+      "Pilar does have a bathtub, and she sings in it. The whole building knows.",
+      "Pilar hat eine Badewanne, und sie singt darin. Das weiß das ganze Haus.",
+      "皮拉尔倒有浴缸，还在里面唱歌，整栋楼都知道。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "bano",
+      "banarme",
+      "banera",
+      "ducha",
+      "tina",
+      "bano"
+     ],
+     [
+      "caliente",
+      "larga",
+      "largo",
+      "relajante",
+      "espuma",
+      "gusta",
+      "noche",
+      "doy"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Claro, cinco minutos y a otra cosa.",
+      "Of course, five minutes and on to the next thing.",
+      "Klar, fünf Minuten und dann weiter.",
+      "当然，五分钟就完事。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué no puede faltar en ese momento?",
+       "What must not be missing at that moment?",
+       "Was darf dabei nicht fehlen?",
+       "那个时刻不能缺什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Con qué lo haces más especial?",
+       "What do you use to make it more special?",
+       "Womit machst du es noch schöner?",
+       "你用什么让它更特别？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "música",
+        "la música",
+        "un pódcast",
+        "música tranquila",
+        "mi lista de canciones",
+        "una canción",
+        "la radio",
+        "cantar"
+       ],
+       "react": [
+        [
+         "¡Concierto con vapor! Ahí todos cantamos bien.",
+         "A concert with steam! We all sing well in there.",
+         "Konzert mit Dampf! Da singen wir alle gut.",
+         "带蒸汽的演唱会！在那儿人人都唱得好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "smell",
+       "examples": [
+        "velas",
+        "una vela",
+        "sales de baño",
+        "jabón",
+        "un jabón bueno",
+        "aceite de lavanda",
+        "espuma",
+        "mucha espuma",
+        "aceites"
+       ],
+       "react": [
+        [
+         "Mmm, y luego huele así toda la casa.",
+         "Mmm, and then the whole flat smells like that.",
+         "Mmm, und dann riecht die ganze Wohnung so.",
+         "嗯，之后整个家都是这个香味。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "book",
+       "examples": [
+        "un libro",
+        "una revista",
+        "leer",
+        "un vaso de vino",
+        "una copa de vino",
+        "un té",
+        "una serie en el móvil",
+        "un cómic"
+       ],
+       "react": [
+        [
+         "Cuidado, que al agua se cae todo. En la tienda hemos visto cada libro…",
+         "Careful, everything falls into the water. The books we have seen in the shop…",
+         "Vorsicht, alles fällt ins Wasser. Was wir im Laden schon für Bücher gesehen haben…",
+         "小心，什么都会掉进水里。店里见过的那些泡过的书啊……"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "silencio",
+        "tranquilidad",
+        "nada",
+        "tiempo",
+        "agua muy caliente",
+        "agua caliente",
+        "estar solo",
+        "estar sola",
+        "que nadie me moleste",
+        "la puerta cerrada"
+       ],
+       "react": [
+        [
+         "Y un cartel en la puerta: «vuelvo mañana».",
+         "And a sign on the door: \"back tomorrow\".",
+         "Und ein Schild an der Tür: „Bin morgen wieder da.“",
+         "门上再挂个牌子：“明天回来。”"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces el agua ya hace todo el trabajo.",
+         "Then the water already does all the work.",
+         "Dann macht das Wasser schon die ganze Arbeit.",
+         "那水就把活儿全干了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Una toalla caliente. Eso es media felicidad.",
+       "A warm towel. That is half of happiness.",
+       "Ein warmes Handtuch. Das ist das halbe Glück.",
+       "一条暖和的毛巾，那就是一半的幸福。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Justo entonces llama siempre mi madre por teléfono.",
+       "That is exactly when my mother always calls.",
+       "Genau dann ruft immer meine Mutter an.",
+       "偏偏这时候我妈总会打电话来。"
+      ],
+      [
+       "Yo pondría un patito de goma. Sin vergüenza ninguna.",
+       "I would add a rubber duck. With no shame at all.",
+       "Ich würde eine Gummiente dazusetzen. Ganz ohne Scham.",
+       "我会放只橡皮鸭，一点都不害臊。"
+      ],
+      [
+       "Así sale una con cara de domingo.",
+       "You come out of it with a Sunday face.",
+       "Da kommt man mit einem Sonntagsgesicht raus.",
+       "出来时满脸都是星期天的样子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y después qué haces?",
+       "And what do you do afterwards?",
+       "Und was machst du danach?",
+       "之后你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Vas directo a la cama o al sofá?",
+       "Do you go straight to bed or to the sofa?",
+       "Gehst du direkt ins Bett oder aufs Sofa?",
+       "你直接上床还是去沙发？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bed",
+       "examples": [
+        "a la cama",
+        "dormir",
+        "me acuesto",
+        "me voy a dormir",
+        "directo a la cama",
+        "me duermo enseguida",
+        "duermo como un bebé",
+        "me meto en la cama"
+       ],
+       "react": [
+        [
+         "Limpio el cuerpo, limpia la cama. ¡Eso es vivir!",
+         "Clean body, clean bed. That is the life!",
+         "Sauberer Körper, sauberes Bett. So lässt es sich leben!",
+         "身子干净，床也干净，这才叫生活！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sofa",
+       "examples": [
+        "al sofá",
+        "me siento en el sofá",
+        "veo una serie",
+        "leo un rato",
+        "veo la tele",
+        "me pongo el pijama",
+        "leo en el sofá",
+        "me tumbo un rato"
+       ],
+       "react": [
+        [
+         "Con pelo mojado y pijama. ¡Que nadie llame al timbre!",
+         "With wet hair and pyjamas. Nobody ring the bell!",
+         "Mit nassen Haaren und Pyjama. Hoffentlich klingelt keiner!",
+         "头发湿着，穿着睡衣。谁都别按门铃！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "ceno",
+        "preparo la cena",
+        "como algo",
+        "bebo agua",
+        "me hago un té",
+        "tomo un vaso de leche",
+        "ceno algo ligero",
+        "cocino algo"
+       ],
+       "react": [
+        [
+         "Después del agua caliente, todo sabe mejor, hasta una sopa de sobre.",
+         "After hot water everything tastes better, even packet soup.",
+         "Nach heißem Wasser schmeckt alles besser, sogar Tütensuppe.",
+         "泡过热水，什么都更好吃，连速食汤也是。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "care",
+       "examples": [
+        "me pongo crema",
+        "me seco el pelo",
+        "me visto",
+        "salgo",
+        "me peino",
+        "me visto y salgo",
+        "me maquillo",
+        "llamo a mi madre",
+        "trabajo"
+       ],
+       "react": [
+        [
+         "¡Y sales brillando como una manzana!",
+         "And you come out shining like an apple!",
+         "Und du glänzt danach wie ein Apfel!",
+         "出来就像苹果一样亮闪闪的！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Sin plan, y con olor a jabón. Me gusta.",
+         "No plan, and smelling of soap. I like it.",
+         "Ohne Plan und mit Seifenduft. Gefällt mir.",
+         "没计划，带着肥皂香，我喜欢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo busco los calcetines gordos y nadie me mueve ya.",
+       "I look for my thick socks and nobody moves me after that.",
+       "Ich suche meine dicken Socken, und dann bewegt mich keiner mehr.",
+       "我找出厚袜子，然后谁也别想让我动。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Lo peor es el paso del baño al pasillo. ¡Qué frío!",
+       "The worst part is the step from the bathroom to the hallway. So cold!",
+       "Am schlimmsten ist der Schritt vom Bad in den Flur. So kalt!",
+       "最难受的是从浴室走到走廊那一步，好冷！"
+      ],
+      [
+       "Mi hermana, a esa hora, prepara la ropa de mañana. Yo ni la de hoy.",
+       "At that time my sister gets tomorrow's clothes ready. I do not even manage today's.",
+       "Meine Schwester legt dann die Kleidung für morgen raus. Ich nicht mal die für heute.",
+       "那时候我姐在准备明天的衣服，我连今天的都没弄好。"
+      ],
+      [
+       "Que dure, que esos ratos se acaban pronto.",
+       "May it last, those moments are over quickly.",
+       "Möge es dauern, solche Momente sind schnell vorbei.",
+       "但愿能久一点，这种时刻总是很快就过去。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
