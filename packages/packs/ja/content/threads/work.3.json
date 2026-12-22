@@ -1,0 +1,927 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "purojekuto",
+   "level": "B1",
+   "title": [
+    "新しい企画",
+    "A new project",
+    "Ein neues Projekt",
+    "新的企划"
+   ],
+   "opener": {
+    "examples": [
+     "今、新しいプロジェクトをしています",
+     "大きな仕事を始めました",
+     "新しい企画を考えています",
+     "来月、新しい仕事が始まります",
+     "チームで仕事をしています",
+     "新しい計画があります",
+     "大事な仕事が終わりました",
+     "あたらしいけいかくがあります",
+     "プロジェクトの準備をしています"
+    ],
+    "react": [
+     [
+      "新しい仕事ですか。少しどきどきしますね。",
+      "Something new at work? That is a bit exciting.",
+      "Etwas Neues bei der Arbeit? Das ist aufregend.",
+      "新的工作啊。有点让人心跳呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "プロジェクト",
+      "企画",
+      "計画",
+      "仕事",
+      "きかく",
+      "チーム",
+      "けいかく"
+     ],
+     [
+      "新しい",
+      "大きな",
+      "大事",
+      "始",
+      "準備",
+      "考え",
+      "チーム",
+      "あたらしい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは、どんな内容ですか？",
+       "What is it about?",
+       "Worum geht es dabei?",
+       "那是关于什么的？"
+      ]
+     ],
+     "again": [
+      [
+       "内容を、少し教えてくれますか？",
+       "Could you tell me a little about it?",
+       "Erzählst du mir ein wenig davon?",
+       "能简单说说内容吗？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "product",
+       "examples": [
+        "新しい商品です",
+        "新しいサービスです",
+        "新しい店を作る仕事です",
+        "新しい企画です",
+        "新しい商品を作ります",
+        "新しいものを作ります",
+        "あたらしいしょうひんです",
+        "新しい商品",
+        "新しいサービス",
+        "新しい店を作る仕事",
+        "新しい企画",
+        "あたらしいしょうひん"
+       ],
+       "react": [
+        [
+         "わあ、できあがるのが楽しみですね。",
+         "Oh, I look forward to seeing it finished.",
+         "Oh, da bin ich aufs Ergebnis gespannt.",
+         "哇，真期待完成的样子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "data",
+       "examples": [
+        "調査です",
+        "報告書です",
+        "研究です",
+        "資料を作る仕事です",
+        "データをまとめます",
+        "計画書です",
+        "ほうこくしょです",
+        "報告書",
+        "資料を作る仕事",
+        "計画書",
+        "ほうこくしょ"
+       ],
+       "react": [
+        [
+         "地味に見えて、大事な仕事ですよね。",
+         "It looks plain, but it matters a lot.",
+         "Sieht unscheinbar aus, ist aber wichtig.",
+         "看着不起眼，其实很重要。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "event",
+       "examples": [
+        "イベントです",
+        "お客さんのための企画です",
+        "会議です",
+        "発表です",
+        "お客さんに見せる仕事です",
+        "展示です",
+        "はっぴょうです",
+        "イベント",
+        "お客さんのための企画",
+        "お客さんに見せる仕事",
+        "はっぴょう"
+       ],
+       "react": [
+        [
+         "当日まで、落ち着かない日が続きそうですね。",
+         "You will be restless until the day itself.",
+         "Bis zum großen Tag kommt man wohl kaum zur Ruhe.",
+         "到那天之前，心都静不下来吧。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "今、冬のお茶を三種類組み合わせて、新しい味を作っています。",
+       "I am making a new set by combining three winter teas.",
+       "Ich stelle aus drei Wintertees eine neue Mischung zusammen.",
+       "我在把三种冬天的茶搭配起来，做一个新的组合。"
+      ]
+     ],
+     "taken": [
+      [
+       "私も、冬のお茶を三種類考えているところです。",
+       "I am working on three winter teas myself.",
+       "Ich denke mir gerade selbst drei Wintertees aus.",
+       "我也正在构思三种冬天的茶。"
+      ],
+      [
+       "始まったばかりが、いちばん忙しいですよね。",
+       "The beginning is always the busiest.",
+       "Am Anfang ist immer am meisten los.",
+       "刚开始的时候最忙了。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いちばん苦労するのは、何ですか？",
+       "What takes the most effort?",
+       "Was ist am schwierigsten?",
+       "最难的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どこがいちばん大変ですか？",
+       "Which part is the most demanding?",
+       "Welcher Teil ist am anstrengendsten?",
+       "哪一部分最辛苦？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "time",
+       "examples": [
+        "時間です",
+        "時間が足りません",
+        "期限です",
+        "スケジュールです",
+        "間に合うかどうかです",
+        "じかんです",
+        "時間が少ないです",
+        "スケジュール",
+        "間に合うかどうか",
+        "じかん",
+        "時間が少ない"
+       ],
+       "react": [
+        [
+         "分かります。一日があと三時間ほしいですよね。",
+         "I know. You wish the day had three more hours.",
+         "Verstehe. Man wünscht sich drei Stunden mehr am Tag.",
+         "我懂。真希望一天多三个小时。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人と話し合うことです",
+        "みんなの意見をまとめることです",
+        "チームです",
+        "連絡です",
+        "相談することです",
+        "意見が合わないことです",
+        "ひとです",
+        "人と話し合うこと",
+        "みんなの意見をまとめること",
+        "チーム",
+        "相談すること",
+        "意見が合わないこと"
+       ],
+       "react": [
+        [
+         "全員が「はい」と言う案は、なかなかないですよね。",
+         "A plan everyone says yes to is rare.",
+         "Einen Plan, dem alle zustimmen, gibt es selten.",
+         "让所有人都点头的方案，很少有呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "idea",
+       "examples": [
+        "アイデアです",
+        "考えることです",
+        "新しいものを作ることです",
+        "決めることです",
+        "形にすることです",
+        "最初の一歩です",
+        "あいであです",
+        "アイデア",
+        "考えること",
+        "新しいものを作ること",
+        "決めること",
+        "形にすること",
+        "最初の一歩",
+        "あいであ"
+       ],
+       "react": [
+        [
+         "頭の中では、もうできているんですよね。",
+         "In your head it is already finished, though.",
+         "Im Kopf ist es ja schon fertig.",
+         "在脑子里明明已经完成了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "味と見た目の、両方を決めるのが難しいです。",
+       "For me, deciding both taste and look is difficult.",
+       "Für mich ist es schwer, Geschmack und Aussehen zugleich zu bestimmen.",
+       "我觉得味道和外观两方面都要定下来很难。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、味見をしすぎて、おなかがいっぱいになります。",
+       "I taste so much that I am full by the end.",
+       "Ich probiere so viel, dass ich am Ende satt bin.",
+       "我试味试得太多，肚子都饱了。"
+      ],
+      [
+       "そこを越えたら、きっと少し楽になりますね。",
+       "Once you are past that, it should get easier.",
+       "Wenn das geschafft ist, wird es sicher leichter.",
+       "过了这一关，应该会轻松些。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "うまくいったら、何をしたいですか？",
+       "If it goes well, what would you like to do?",
+       "Wenn es gut läuft, was möchtest du dann tun?",
+       "如果顺利，你想做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "終わったら、どうしたいですか？",
+       "When it is done, what would you like?",
+       "Was möchtest du, wenn es fertig ist?",
+       "结束后想怎么样？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "celebrate",
+       "examples": [
+        "お祝いをします",
+        "みんなで食べに行きます",
+        "パーティーをします",
+        "ごちそうを食べます",
+        "みんなで祝います",
+        "乾杯します",
+        "おいわいです",
+        "おいわい"
+       ],
+       "react": [
+        [
+         "そのときは、お茶でこっそり乾杯します。",
+         "Then I will secretly raise my teacup to you.",
+         "Dann stoße ich heimlich mit Tee auf dich an.",
+         "到时候我会悄悄以茶代酒，敬你一杯。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "ゆっくり休みます",
+        "寝ます",
+        "旅行に行きます",
+        "何もしません",
+        "しばらく休みます",
+        "のんびりします",
+        "やすみます"
+       ],
+       "react": [
+        [
+         "ぜひ、ゆっくりしてください。",
+         "Please do have a good rest.",
+         "Ruh dich dann bitte richtig aus.",
+         "到时候一定好好休息。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "next",
+       "examples": [
+        "次の仕事をします",
+        "すぐ次を考えます",
+        "次の計画を立てます",
+        "もっと大きくします",
+        "続けます",
+        "新しいことをします",
+        "つぎです"
+       ],
+       "react": [
+        [
+         "もう次ですか。元気ですねえ。",
+         "On to the next one already? What energy.",
+         "Schon das Nächste? Was für eine Energie.",
+         "已经想下一个了？真有精神。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "うまくいったら、お客さんとお茶会をしたいです。",
+       "If it goes well, I would like to hold a tea gathering with my customers.",
+       "Wenn es gut läuft, möchte ich mit Kunden eine Teerunde veranstalten.",
+       "如果顺利，我想和客人一起办个茶会。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、できあがったお茶を、まず近所の人に出します。",
+       "I will serve my finished tea to the neighbours first.",
+       "Meinen fertigen Tee bekommen zuerst die Nachbarn.",
+       "茶做好了，我要先请邻居喝。"
+      ],
+      [
+       "その日が来るのを、私も楽しみにしています。",
+       "I look forward to that day too.",
+       "Ich freue mich auch schon auf den Tag.",
+       "我也期待那一天。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zaitaku",
+   "level": "B1",
+   "title": [
+    "家で働く",
+    "Working from home",
+    "Arbeiten von zu Hause",
+    "在家工作"
+   ],
+   "opener": {
+    "examples": [
+     "家で仕事をしています",
+     "在宅勤務です",
+     "週に二回、家で働きます",
+     "リモートで仕事をしています",
+     "在宅で働いています",
+     "家で仕事をするのが好きです",
+     "テレワークです",
+     "家で働くことが多いです",
+     "いえでしごとをしている"
+    ],
+    "react": [
+     [
+      "家でお仕事ですか。通勤は、廊下だけですね。",
+      "You work at home? So your commute is the hallway.",
+      "Du arbeitest zu Hause? Dein Arbeitsweg ist also der Flur.",
+      "在家工作啊。通勤就是走廊那一段呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "家で",
+      "在宅",
+      "リモート",
+      "テレワーク",
+      "自宅",
+      "いえで"
+     ],
+     [
+      "仕事",
+      "働",
+      "勤務",
+      "しごと",
+      "はたら"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "家のどこで仕事をしますか？",
+       "Where at home do you work?",
+       "Wo im Haus arbeitest du?",
+       "在家里的哪里工作？"
+      ]
+     ],
+     "again": [
+      [
+       "どの場所で働きますか？",
+       "At which spot do you work?",
+       "An welchem Platz arbeitest du?",
+       "在哪个位置工作？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "desk",
+       "examples": [
+        "机です",
+        "自分の部屋です",
+        "書斎です",
+        "仕事用の机です",
+        "部屋です",
+        "つくえです",
+        "専用の部屋です",
+        "自分の部屋",
+        "仕事用の机",
+        "つくえ",
+        "専用の部屋"
+       ],
+       "react": [
+        [
+         "専用の場所があると、気持ちが入りますね。",
+         "Your own workplace helps you get going.",
+         "Mit eigenem Arbeitsplatz kommt man gut rein.",
+         "有专门的地方，就能进入状态。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "table",
+       "examples": [
+        "食卓です",
+        "ダイニングです",
+        "リビングです",
+        "テーブルです",
+        "台所です",
+        "しょくたくです",
+        "居間です",
+        "ダイニング",
+        "リビング",
+        "テーブル",
+        "しょくたく"
+       ],
+       "react": [
+        [
+         "私もです。食事のたびに、帳簿を片づけます。",
+         "Me too. I clear away my accounts for every meal.",
+         "Ich auch. Zu jedem Essen räume ich die Bücher weg.",
+         "我也是。每次吃饭都得把账本收起来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sofa",
+       "examples": [
+        "ソファです",
+        "ベッドです",
+        "どこでもです",
+        "カフェです",
+        "その日によります",
+        "床です",
+        "ひるまはリビングです",
+        "ソファ",
+        "ベッド",
+        "どこでも",
+        "カフェ",
+        "ひるまはリビング"
+       ],
+       "react": [
+        [
+         "ふふ、そのまま寝てしまいそうです。",
+         "Hehe, I would fall asleep right there.",
+         "Hihi, ich würde da glatt einschlafen.",
+         "呵呵，换我会就这么睡着的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、台所の食卓で帳簿を書きます。",
+       "I write my accounts at the kitchen table.",
+       "Ich schreibe meine Buchhaltung am Küchentisch.",
+       "我在厨房的餐桌上记账。"
+      ]
+     ],
+     "taken": [
+      [
+       "私の帳簿は、いつも台所の食卓にあります。",
+       "My account books always live on the kitchen table.",
+       "Meine Bücher liegen immer auf dem Küchentisch.",
+       "我的账本总放在厨房的餐桌上。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "家で働くと、いい点は何ですか？",
+       "What is good about working at home?",
+       "Was ist gut daran, zu Hause zu arbeiten?",
+       "在家工作有什么好处？"
+      ]
+     ],
+     "again": [
+      [
+       "家で働いて、よかったことはありますか？",
+       "Has anything been good about it?",
+       "Gibt es etwas Gutes daran?",
+       "在家工作有什么好事吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "expects": [
+      {
+       "id": "time",
+       "examples": [
+        "通勤がないことです",
+        "時間が自由です",
+        "朝ゆっくりできます",
+        "時間が使えます",
+        "移動がありません",
+        "通勤の時間が減りました",
+        "つうきんがないです",
+        "通勤がないこと",
+        "時間が自由",
+        "つうきんがない"
+       ],
+       "react": [
+        [
+         "その時間で、もう一杯お茶が飲めますね。",
+         "That is time for one more cup of tea.",
+         "Das reicht für eine Tasse Tee mehr.",
+         "省下的时间，又能多喝一杯茶了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かなことです",
+        "集中できます",
+        "落ち着きます",
+        "自分のペースです",
+        "静かです",
+        "しずかです",
+        "誰にも話しかけられません",
+        "静かなこと",
+        "自分のペース",
+        "しずか"
+       ],
+       "react": [
+        [
+         "話しかけられないだけで、ずいぶん進みますよね。",
+         "You get so much done when nobody talks to you.",
+         "Wenn keiner einen anspricht, schafft man viel.",
+         "光是没人来搭话，进度就快多了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "comfy",
+       "examples": [
+        "楽な服です",
+        "好きな音楽が聞けます",
+        "お茶が飲めます",
+        "猫がいます",
+        "ごはんが作れます",
+        "自由です",
+        "らくです",
+        "楽な服"
+       ],
+       "react": [
+        [
+         "それは、家ならではですね。いいなあ！",
+         "Only at home can you do that. How nice!",
+         "Das geht nur zu Hause. Wie schön!",
+         "这只有在家才行。真好！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "帳簿の間に、すぐお茶をいれられるのがいいです。",
+       "What I like is that I can brew tea right between the accounts.",
+       "Mir gefällt, dass ich zwischen der Buchhaltung gleich Tee aufbrühen kann.",
+       "我喜欢记账间隙，马上就能泡茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、疲れたらすぐお茶をいれられるのが好きです。",
+       "I like that I can make tea whenever I get tired.",
+       "Ich mag, dass ich mir jederzeit Tee machen kann.",
+       "我喜欢累了随时能泡茶。"
+      ],
+      [
+       "聞いていると、家で働くのも悪くないですね。",
+       "Listening to you, working at home is not bad.",
+       "Wenn ich dich so höre, ist Arbeiten zu Hause nicht übel.",
+       "听你这么说，在家工作也不坏。"
+      ],
+      [
+       "読みながら、うなずいています。",
+       "I am nodding as I read.",
+       "Ich nicke beim Lesen.",
+       "我一边看一边点头。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "難しいところは、ありますか？",
+       "Is there anything difficult?",
+       "Gibt es etwas Schwieriges?",
+       "有难处吗？"
+      ]
+     ],
+     "again": [
+      [
+       "逆に、大変なことはありますか？",
+       "On the other hand, is anything hard?",
+       "Und gibt es auch Mühsames?",
+       "反过来，有什么辛苦的吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "あります",
+        "はい",
+        "少しあります",
+        "もちろんです",
+        "ときどきあります",
+        "もちろん"
+       ],
+       "react": [
+        [
+         "やっぱり、いいことばかりではないですよね。",
+         "Of course, it is not all good.",
+         "Klar, es ist nicht alles nur schön.",
+         "果然也不全是好处呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "line",
+       "examples": [
+        "仕事と休みの区別です",
+        "区切りがつきません",
+        "仕事が終わりません",
+        "終わりの時間が分かりません",
+        "オンとオフです",
+        "区切りです",
+        "くぎりです",
+        "仕事と休みの区別",
+        "オンとオフ",
+        "区切り",
+        "くぎり"
+       ],
+       "react": [
+        [
+         "分かります。「あと少し」で夜になりますよね。",
+         "I know. \"Just a little more\", and it is night.",
+         "Verstehe. „Nur noch kurz“, und schon ist es Nacht.",
+         "我懂。说着“再一会儿”，天就黑了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "lonely",
+       "examples": [
+        "話す人がいません",
+        "ひとりで働きます",
+        "人に会えません",
+        "会話が少ないです",
+        "集中できません",
+        "ひとりです",
+        "休みがありません",
+        "会話が少ない",
+        "ひとり"
+       ],
+       "react": [
+        [
+         "そんな日は、ここで話してくださいね。",
+         "On days like that, come and talk to me.",
+         "An solchen Tagen kannst du gern mit mir reden.",
+         "那样的日子，就来这里跟我聊吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "特にありません",
+        "ありません",
+        "ほとんどありません",
+        "問題ありません",
+        "ないです"
+       ],
+       "react": [
+        [
+         "それは、向いているんですね。うらやましいです。",
+         "Then it suits you. I envy you.",
+         "Dann passt es zu dir. Beneidenswert.",
+         "那说明很适合你。真羡慕。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、仕事と休みの区切りがあいまいになります。",
+       "For me, the line between work and rest gets blurry.",
+       "Bei mir verschwimmt die Grenze zwischen Arbeit und Pause.",
+       "我觉得工作和休息的界线会变得模糊。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、夕方の鐘が鳴ったら、帳簿を閉じます。",
+       "When the evening bell rings, I close my books.",
+       "Wenn die Abendglocke läutet, klappe ich die Bücher zu.",
+       "傍晚钟声一响，我就合上账本。"
+      ],
+      [
+       "慣れるまで、時間がかかりますよね。",
+       "It takes time to get used to.",
+       "Man braucht Zeit, um sich daran zu gewöhnen.",
+       "要花点时间才能习惯呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

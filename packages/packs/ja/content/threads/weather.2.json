@@ -1,0 +1,1252 @@
+{
+ "version": 1,
+ "topic": "weather",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "natsu-no-atsusa",
+   "level": "A2",
+   "title": [
+    "夏の暑さ",
+    "Summer heat",
+    "Die Sommerhitze",
+    "夏天的炎热"
+   ],
+   "opener": {
+    "examples": [
+     "夏は暑いです",
+     "今年の夏は暑かったです",
+     "夏はとても暑くなります",
+     "暑い日が続いています",
+     "夏の暑さが苦手です",
+     "なつはあついです",
+     "最近、暑いです",
+     "夏はエアコンが必要です"
+    ],
+    "react": [
+     [
+      "京都の夏も、おなべの中みたいです。",
+      "Summer in Kyoto is like sitting in a pot, too.",
+      "Auch in Kyoto ist der Sommer wie im Kochtopf.",
+      "京都的夏天也像在锅里一样。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "暑",
+      "あつ",
+      "夏",
+      "なつ",
+      "熱帯夜",
+      "エアコン"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "暑い日は、どう過ごしますか？",
+       "How do you spend hot days?",
+       "Wie verbringst du heiße Tage?",
+       "炎热的日子怎么过？"
+      ]
+     ],
+     "again": [
+      [
+       "暑い日は、何をして過ごしますか？",
+       "What do you do on hot days?",
+       "Was machst du an heißen Tagen?",
+       "炎热的日子做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "cool",
+       "examples": [
+        "エアコンをつけます",
+        "冷たいものを飲みます",
+        "アイスを食べます",
+        "シャワーを浴びます",
+        "扇風機を使います",
+        "部屋を涼しくします",
+        "えあこんです",
+        "えあこん"
+       ],
+       "react": [
+        [
+         "ああ、生き返りますよね。",
+         "Ah, that brings you back to life.",
+         "Ah, da lebt man wieder auf.",
+         "啊，像活过来了一样呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shade",
+       "examples": [
+        "日陰にいます",
+        "家にいます",
+        "早く帰ります",
+        "外に出ません",
+        "涼しい場所に行きます",
+        "図書館に行きます",
+        "うちにいます"
+       ],
+       "react": [
+        [
+         "太陽とは、少し距離を置きましょうね。",
+         "Let us keep our distance from the sun.",
+         "Halten wir etwas Abstand zur Sonne.",
+         "跟太阳保持点距离吧。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "go",
+       "examples": [
+        "海に行きます",
+        "プールに行きます",
+        "水遊びをします",
+        "川に行きます",
+        "かき氷を食べます",
+        "夜に出かけます",
+        "うみです"
+       ],
+       "react": [
+        [
+         "わあ、聞いただけで涼しいです。",
+         "Oh, I feel cooler just hearing it.",
+         "Oh, mir wird schon beim Hören kühler.",
+         "哇，光听着就凉快了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は夕方、縁側の前に水をまきます。風が少し涼しくなります。",
+       "In the evening I sprinkle water by the veranda. The breeze gets cooler.",
+       "Abends sprenge ich Wasser vor der Veranda. Dann wird der Wind kühler.",
+       "傍晚我在檐廊前洒水，风会凉快一点。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、夏は猫のいる所を探します。いちばん涼しいんです。",
+       "In summer I look for where the cat is. It is the coolest spot.",
+       "Im Sommer suche ich den Platz der Katze. Dort ist es am kühlsten.",
+       "夏天我会找猫待的地方，那里最凉快。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "暑い日の飲み物は、何ですか？",
+       "What do you drink on hot days?",
+       "Was trinkst du an heißen Tagen?",
+       "炎热的日子喝什么？"
+      ]
+     ],
+     "again": [
+      [
+       "暑い日には、何を飲みますか？",
+       "What do you drink when it is hot?",
+       "Was trinkst du bei Hitze?",
+       "热的时候喝什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "water",
+       "examples": [
+        "水です",
+        "お水です",
+        "麦茶です",
+        "冷たい水です",
+        "氷水です",
+        "みずです",
+        "スポーツ飲料です",
+        "冷たい水",
+        "スポーツ飲料"
+       ],
+       "react": [
+        [
+         "一気に飲んでしまいますよね。",
+         "You drink it in one go.",
+         "Das trinkt man in einem Zug.",
+         "会一口气喝完呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "冷たいお茶です",
+        "冷茶です",
+        "緑茶です",
+        "アイスティーです",
+        "お茶です",
+        "ウーロン茶です",
+        "れいちゃです",
+        "冷たいお茶",
+        "アイスティー",
+        "ウーロン茶",
+        "れいちゃ"
+       ],
+       "react": [
+        [
+         "氷の音も、ごちそうですね。",
+         "Even the clink of the ice is a treat.",
+         "Schon das Klirren vom Eis ist ein Genuss.",
+         "冰块的声音也是享受呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "sweet",
+       "examples": [
+        "ジュースです",
+        "アイスコーヒーです",
+        "炭酸です",
+        "コーラです",
+        "かき氷です",
+        "ビールです",
+        "ソーダです",
+        "ジュース",
+        "アイスコーヒー",
+        "コーラ",
+        "かき氷",
+        "ビール",
+        "ソーダ"
+       ],
+       "react": [
+        [
+         "夏の分のごほうびですね。",
+         "A reward for the summer heat.",
+         "Eine Belohnung für die Hitze.",
+         "是给夏天的奖励呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、前の晩にお茶の葉を水に入れておきます。朝にはできています。",
+       "I put tea leaves in water the night before. By morning it is ready.",
+       "Ich lege abends Teeblätter ins Wasser. Morgens ist er fertig.",
+       "我前一晚把茶叶泡在水里，早上就好了。"
+      ]
+     ],
+     "taken": [
+      [
+       "夏は、冷蔵庫を開ける回数が増えますよね。",
+       "In summer you open the fridge more often.",
+       "Im Sommer macht man öfter den Kühlschrank auf.",
+       "夏天开冰箱的次数会变多呢。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "夏の夜は、よく眠れますか？",
+       "Do you sleep well on summer nights?",
+       "Schläfst du in Sommernächten gut?",
+       "夏天晚上睡得好吗？"
+      ]
+     ],
+     "again": [
+      [
+       "暑い夜でも、眠れますか？",
+       "Can you sleep even on hot nights?",
+       "Kannst du auch in heißen Nächten schlafen?",
+       "热的晚上也睡得着吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、眠れます",
+        "はい",
+        "よく眠れます",
+        "眠れます",
+        "大丈夫です",
+        "ぐっすり眠れます",
+        "ねむれます",
+        "大丈夫"
+       ],
+       "react": [
+        [
+         "うらやましいです。夏に強いんですね。",
+         "I envy you. You are made for summer.",
+         "Beneidenswert. Der Sommer macht dir nichts.",
+         "真羡慕。你很耐热呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "眠れません",
+        "暑くて眠れません",
+        "あまり眠れません",
+        "眠りにくいです",
+        "寝苦しいです",
+        "ねむれません",
+        "眠りにくい",
+        "寝苦しい"
+       ],
+       "react": [
+        [
+         "枕の冷たいところを、探しますよね。",
+         "You keep looking for the cool side of the pillow.",
+         "Man sucht immer die kühle Seite vom Kissen.",
+         "会一直找枕头凉的那面呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、うちわであおぎながら寝ます。途中で手が止まります。",
+       "I fan myself to sleep. At some point my hand stops.",
+       "Ich fächle mich in den Schlaf. Irgendwann bleibt die Hand stehen.",
+       "我边扇扇子边睡，扇着扇着手就停了。"
+      ]
+     ],
+     "taken": [
+      [
+       "夏の夜は、虫もにぎやかですよね。",
+       "On summer nights the insects are lively too.",
+       "In Sommernächten sind auch die Grillen munter.",
+       "夏夜里虫子也很热闹呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "読みながら、うなずいています。",
+       "I am nodding as I read.",
+       "Ich nicke beim Lesen.",
+       "我一边看一边点头。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuku-tenki",
+   "level": "A2",
+   "title": [
+    "天気と服",
+    "Weather and clothes",
+    "Wetter und Kleidung",
+    "天气与衣服"
+   ],
+   "opener": {
+    "examples": [
+     "天気で服を選びます",
+     "今日は何を着ようか考えています",
+     "寒いので上着を着ました",
+     "暑いので薄着です",
+     "天気予報を見て服を決めます",
+     "てんきでふくをえらびます",
+     "朝、空を見て服を決めます",
+     "雨の日は着る服に困ります"
+    ],
+    "react": [
+     [
+      "出かける前の服選び、毎日のクイズですよね。",
+      "What to wear is a quiz every morning.",
+      "Was ziehe ich an, das ist jeden Tag ein Quiz.",
+      "出门前选衣服，就像每天的小测验呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "服",
+      "着",
+      "上着",
+      "薄着",
+      "コート",
+      "ふく",
+      "きる",
+      "着て"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "朝、何を見て服を決めますか？",
+       "What do you look at in the morning to choose clothes?",
+       "Woran entscheidest du morgens, was du anziehst?",
+       "早上看什么来决定穿什么？"
+      ]
+     ],
+     "again": [
+      [
+       "服は、何を見て決めますか？",
+       "What do you check to choose clothes?",
+       "Wonach wählst du deine Kleidung?",
+       "你根据什么选衣服？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "forecast",
+       "examples": [
+        "天気予報です",
+        "スマホです",
+        "アプリです",
+        "ニュースです",
+        "テレビです",
+        "てんきよほうです",
+        "予報を見ます",
+        "天気予報",
+        "スマホ",
+        "アプリ",
+        "ニュース",
+        "テレビ",
+        "てんきよほう"
+       ],
+       "react": [
+        [
+         "それでも、外れる日がありますよね。",
+         "And still it is wrong some days.",
+         "Und trotzdem stimmt er manchmal nicht.",
+         "就算这样，也有不准的日子呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "window",
+       "examples": [
+        "窓の外です",
+        "空です",
+        "外を見ます",
+        "窓です",
+        "空を見ます",
+        "外の人の服です",
+        "まどです",
+        "窓の外",
+        "外の人の服"
+       ],
+       "react": [
+        [
+         "ふふ、私と同じやり方です。",
+         "Hehe, that is my way too.",
+         "Hihi, so mache ich es auch.",
+         "呵呵，跟我的方法一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "feel",
+       "examples": [
+        "気分です",
+        "着たい服です",
+        "その日の気分です",
+        "昨日と同じです",
+        "決まっています",
+        "なんとなくです",
+        "きぶんです",
+        "着たい服",
+        "その日の気分",
+        "昨日と同じ",
+        "なんとなく",
+        "きぶん"
+       ],
+       "react": [
+        [
+         "着たい服を着ると、足が軽いです。",
+         "In clothes you like, you walk more lightly.",
+         "In Lieblingskleidung geht man leichter.",
+         "穿喜欢的衣服，脚步都轻了呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は窓を開けて、風で決めます。ときどき外れます。",
+       "I open the window and let the wind decide. Sometimes I am wrong.",
+       "Ich öffne das Fenster und entscheide nach dem Wind. Manchmal liege ich falsch.",
+       "我开窗吹吹风再决定，有时会猜错。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、着てからもう一度着替えます。",
+       "I get dressed and then change again.",
+       "Ich ziehe mich an und dann noch mal um.",
+       "我穿好了还会再换一次。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "上着は、いつも持ち歩きますか？",
+       "Do you always carry a jacket?",
+       "Trägst du immer eine Jacke bei dir?",
+       "总是带着外套吗？"
+      ]
+     ],
+     "again": [
+      [
+       "上着は、持っていきますか？",
+       "Do you take a jacket?",
+       "Nimmst du eine Jacke mit?",
+       "你会带外套吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、持っていきます",
+        "はい",
+        "いつも持っています",
+        "かばんに入れます",
+        "必ず持ちます",
+        "持ち歩きます",
+        "もっていきます"
+       ],
+       "react": [
+        [
+         "準備がいいですね。電車の中は寒いんです。",
+         "Good thinking. Trains can be so cold.",
+         "Klug. Im Zug ist es oft so kalt.",
+         "准备得真好。电车里很冷呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "持ちません",
+        "着て行きます",
+        "いらないです",
+        "あまり持ちません",
+        "暑いからいりません",
+        "もたないです",
+        "いらない",
+        "もたない"
+       ],
+       "react": [
+        [
+         "わあ、寒さに強いんですね。",
+         "Wow, the cold does not bother you.",
+         "Oh, dir macht Kälte nichts aus.",
+         "哇，你不怕冷呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は薄い上着を一枚、いつもかばんに入れています。",
+       "I always carry a thin jacket in my bag.",
+       "Ich habe immer eine dünne Jacke in der Tasche.",
+       "我包里总放着一件薄外套。"
+      ]
+     ],
+     "taken": [
+      [
+       "上着は、置いてきた日に必要になりますよね。",
+       "You need a jacket on the day you left it at home.",
+       "Die Jacke braucht man, wenn sie daheim hängt.",
+       "外套总在没带的那天才需要呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "よく着る服は、何ですか？",
+       "What do you wear most?",
+       "Was trägst du am meisten?",
+       "最常穿的衣服是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "お気に入りの服は、何ですか？",
+       "What is your favourite item of clothing?",
+       "Was ist dein Lieblingsstück?",
+       "你最爱的衣服是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "jacket",
+       "examples": [
+        "上着です",
+        "ジャケットです",
+        "コートです",
+        "セーターです",
+        "羽織りものです",
+        "うわぎです",
+        "パーカーです",
+        "ジャケット",
+        "コート",
+        "セーター",
+        "羽織りもの",
+        "うわぎ",
+        "パーカー"
+       ],
+       "react": [
+        [
+         "袖を通すと、「よし」と思いますね。",
+         "You slip it on and think \"right, let us go\".",
+         "Man schlüpft hinein und denkt „los geht’s“.",
+         "一穿上就觉得“好，出发”呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "shoes",
+       "examples": [
+        "くつです",
+        "靴です",
+        "スニーカーです",
+        "ブーツです",
+        "サンダルです",
+        "歩きやすい靴です",
+        "くつしたです",
+        "スニーカー",
+        "ブーツ",
+        "サンダル",
+        "歩きやすい靴",
+        "くつした"
+       ],
+       "react": [
+        [
+         "足が、その靴を選んでしまうんですね。",
+         "Your feet just choose that pair.",
+         "Die Füße suchen sich einfach dieses Paar aus.",
+         "脚自己就会选那双呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "ワンピースです",
+        "シャツです",
+        "Tシャツです",
+        "ズボンです",
+        "着物です",
+        "スカートです",
+        "帽子です",
+        "ワンピース",
+        "シャツ",
+        "Tシャツ",
+        "ズボン",
+        "スカート"
+       ],
+       "react": [
+        [
+         "似合っていそうです。見てみたいです。",
+         "I bet it suits you. I would like to see.",
+         "Das steht dir sicher. Ich würde es gern sehen.",
+         "一定很适合你。真想看看。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は母がくれたスカーフです。風の日に助かります。",
+       "The scarf my mother gave me. It is great on windy days.",
+       "Der Schal von meiner Mutter. An windigen Tagen hilft er.",
+       "妈妈送我的围巾，刮风天很有用。"
+      ]
+     ],
+     "taken": [
+      [
+       "気に入った服ほど、洗濯が待てませんよね。",
+       "You cannot wait for your favourites to dry.",
+       "Bei Lieblingssachen kann man das Trocknen kaum erwarten.",
+       "越喜欢的衣服，越等不及晾干呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuyu-no-asa",
+   "level": "A2",
+   "title": [
+    "冬の朝",
+    "Winter mornings",
+    "Wintermorgen",
+    "冬天的早晨"
+   ],
+   "opener": {
+    "examples": [
+     "冬の朝は寒いです",
+     "冬は朝が眠いです",
+     "冬の朝が好きです",
+     "冬は起きるのが大変です",
+     "雪が降りました",
+     "ふゆのあさはさむいです",
+     "朝、息が白いです",
+     "冬は布団から出られません"
+    ],
+    "react": [
+     [
+      "息が白くなると、冬が来たと思いますよね。",
+      "When you can see your breath, winter is here.",
+      "Wenn man den Atem sieht, ist der Winter da.",
+      "呼出白气时，就觉得冬天来了呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "冬",
+      "ふゆ",
+      "寒",
+      "さむ",
+      "雪",
+      "ゆき",
+      "息が白"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "朝、起きたらすぐ何をしますか？",
+       "What do you do right after getting up?",
+       "Was machst du morgens als Erstes?",
+       "早上最先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "寒い朝、まず何をしますか？",
+       "What do you do first on a cold morning?",
+       "Was tust du an einem kalten Morgen zuerst?",
+       "冷的早晨先做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "warm",
+       "examples": [
+        "暖房をつけます",
+        "ストーブをつけます",
+        "服を着ます",
+        "靴下をはきます",
+        "毛布にくるまります",
+        "暖かくします",
+        "だんぼうです",
+        "だんぼう"
+       ],
+       "react": [
+        [
+         "靴下までの一歩が、冷たいですよね。",
+         "The step to your socks is icy.",
+         "Der Schritt bis zu den Socken ist eisig.",
+         "走到袜子那一步，真冰脚呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "温かいものを飲みます",
+        "お茶を飲みます",
+        "コーヒーを飲みます",
+        "お湯を飲みます",
+        "スープを飲みます",
+        "ココアを飲みます",
+        "おちゃです",
+        "おちゃ"
+       ],
+       "react": [
+        [
+         "カップで手を温めますよね。私もです。",
+         "You warm your hands on the cup. Me too.",
+         "Man wärmt sich die Hände an der Tasse. Ich auch.",
+         "会用杯子暖手呢。我也是。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "stay",
+       "examples": [
+        "布団の中にいます",
+        "なかなか起きられません",
+        "二度寝します",
+        "ふとんから出ません",
+        "少しぐずぐずします",
+        "もう少し寝ます",
+        "ねます"
+       ],
+       "react": [
+        [
+         "冬の布団は、離してくれませんね。",
+         "A winter bed will not let you go.",
+         "Ein Winterbett lässt einen nicht los.",
+         "冬天的被窝不肯放人呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、まずお湯をわかします。その前に五分、布団で相談します。",
+       "First I boil water. Before that I debate for five minutes in bed.",
+       "Zuerst koche ich Wasser. Davor berate ich mich fünf Minuten im Bett.",
+       "我先烧水，不过在那之前会在被窝里跟自己商量五分钟。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、朝のやかんの音が好きです。",
+       "I like the sound of the kettle in the morning.",
+       "Ich mag morgens das Geräusch vom Kessel.",
+       "我喜欢早上水壶的声音。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "家の中は、暖かいですか？",
+       "Is it warm inside your home?",
+       "Ist es in deinem Haus warm?",
+       "家里暖和吗？"
+      ]
+     ],
+     "again": [
+      [
+       "部屋は、暖かくなりますか？",
+       "Does your room get warm?",
+       "Wird dein Zimmer warm?",
+       "房间会暖和起来吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、暖かいです",
+        "はい",
+        "暖かいです",
+        "あたたかいです",
+        "すぐ暖かくなります",
+        "ぽかぽかです",
+        "大丈夫です",
+        "暖かい",
+        "あたたかい",
+        "ぽかぽか",
+        "大丈夫"
+       ],
+       "react": [
+        [
+         "わあ、アイスまで食べられますね。",
+         "Oh, you could even eat ice cream.",
+         "Oh, da geht sogar Eis.",
+         "哇，连冰淇淋都能吃了呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "寒いです",
+        "さむいです",
+        "あまり暖かくないです",
+        "なかなか暖まりません",
+        "古い家なので寒いです",
+        "すきま風があります",
+        "さむい",
+        "あまり暖かくない",
+        "古い家なので寒い"
+       ],
+       "react": [
+        [
+         "分かります。家の中でも、上着です。",
+         "I know. You wear a jacket indoors.",
+         "Verstehe. Da trägt man auch drinnen eine Jacke.",
+         "我懂。在家里也穿着外套呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "うちは古い家なので、廊下が外みたいです。",
+       "My house is old, and the hall is like outdoors.",
+       "Mein Haus ist alt, der Flur ist wie draußen.",
+       "我家是老房子，走廊像在外面一样。"
+      ]
+     ],
+     "taken": [
+      [
+       "冬は、台所にいるのがいちばんですよね。",
+       "In winter the kitchen is the best place.",
+       "Im Winter ist es in der Küche am schönsten.",
+       "冬天待在厨房最好了呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "冬に、楽しみなことは、何ですか？",
+       "What do you look forward to in winter?",
+       "Worauf freust du dich im Winter?",
+       "冬天期待什么？"
+      ]
+     ],
+     "again": [
+      [
+       "冬の楽しみは、何ですか？",
+       "What is your winter pleasure?",
+       "Was ist deine Winterfreude?",
+       "你的冬日乐趣是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "鍋です",
+        "おでんです",
+        "温かい食べ物です",
+        "スープです",
+        "みかんです",
+        "おもちです",
+        "ラーメンです",
+        "おでん",
+        "温かい食べ物",
+        "スープ",
+        "みかん",
+        "おもち",
+        "ラーメン"
+       ],
+       "react": [
+        [
+         "湯気で、眼鏡も窓も真っ白ですね。",
+         "The steam turns glasses and windows white.",
+         "Der Dampf macht Brillen und Fenster weiß.",
+         "热气把眼镜和窗户都蒙白了呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "snow",
+       "examples": [
+        "雪です",
+        "雪が見られることです",
+        "スキーです",
+        "雪だるまです",
+        "きれいな景色です",
+        "雪遊びです",
+        "ゆきです",
+        "雪が見られること",
+        "スキー",
+        "雪だるま",
+        "きれいな景色",
+        "雪遊び"
+       ],
+       "react": [
+        [
+         "朝、外が静かだと「雪だ」と思います。",
+         "A quiet morning makes you think \"snow\".",
+         "Ist es morgens still, denkt man „Schnee“.",
+         "早上外面静静的，就会想“下雪了”呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "こたつです",
+        "家でゆっくりすることです",
+        "お風呂です",
+        "温泉です",
+        "本を読むことです",
+        "毛布です",
+        "おふろです",
+        "こたつ",
+        "家でゆっくりすること",
+        "お風呂",
+        "本を読むこと",
+        "おふろ"
+       ],
+       "react": [
+        [
+         "それは、春まで出てこられませんね。",
+         "Then you will not come out until spring.",
+         "Dann kommst du bis zum Frühling nicht raus.",
+         "那到春天都不出来了呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私はおでんです。大根に味がしみるまで、待てません。",
+       "Oden for me. I can hardly wait until the radish is ready.",
+       "Bei mir Oden. Ich kann kaum warten, bis der Rettich durchgezogen ist.",
+       "我盼着关东煮，等不及萝卜入味。"
+      ]
+     ],
+     "taken": [
+      [
+       "冬は、温かいというだけでうれしいですよね。",
+       "In winter just being warm is a joy.",
+       "Im Winter freut man sich schon über Wärme.",
+       "冬天，光是暖和就很开心呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

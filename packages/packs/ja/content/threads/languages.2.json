@@ -1,0 +1,1674 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "eiga-de-manabu",
+   "level": "A2",
+   "title": [
+    "映画で言葉を学ぶ",
+    "Learning from films",
+    "Mit Filmen lernen",
+    "通过电影学语言"
+   ],
+   "opener": {
+    "examples": [
+     "日本語の映画を見ます",
+     "日本語のドラマを見ています",
+     "アニメで日本語を勉強します",
+     "字幕なしで見ます",
+     "日本語の歌を聞きます",
+     "にほんごのえいがをみます",
+     "日本語のドラマが好きです",
+     "映画で日本語を覚えます"
+    ],
+    "react": [
+     [
+      "楽しそうな勉強ですね。私も混ざりたいです。",
+      "That is a fun way to learn. I would like to join in.",
+      "So lernt man gern. Da würde ich mitmachen.",
+      "这样学真有意思。我也想加入。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "日本語の映画",
+      "日本語のドラマ",
+      "アニメで",
+      "字幕",
+      "歌を聞",
+      "えいがをみ",
+      "映画で日本語"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "字幕は、使いますか？",
+       "Do you use subtitles?",
+       "Nutzt du Untertitel?",
+       "用字幕吗？"
+      ]
+     ],
+     "again": [
+      [
+       "字幕は、見ますか？",
+       "Do you read subtitles?",
+       "Liest du Untertitel?",
+       "会看字幕吗？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "own",
+       "examples": [
+        "自分の国の字幕です",
+        "母語の字幕です",
+        "英語の字幕です",
+        "字幕を見ます",
+        "字幕を使います",
+        "ドイツ語の字幕です",
+        "字幕があります",
+        "自分の国の字幕",
+        "母語の字幕",
+        "英語の字幕",
+        "ドイツ語の字幕"
+       ],
+       "react": [
+        [
+         "話が分かると、泣いたり笑ったりできますよね。",
+         "When you follow the story, you can laugh and cry.",
+         "Wenn man alles versteht, kann man lachen und weinen.",
+         "看懂了剧情，才能又哭又笑呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "jp",
+       "examples": [
+        "日本語の字幕です",
+        "日本語で見ます",
+        "日本語の字幕を使います",
+        "日本語字幕です",
+        "ひらがなの字幕です",
+        "にほんごです",
+        "日本語だけです",
+        "日本語の字幕",
+        "日本語字幕",
+        "ひらがなの字幕",
+        "にほんご",
+        "日本語だけ"
+       ],
+       "react": [
+        [
+         "目も耳も、いそがしいですね。",
+         "Your eyes and ears are both busy.",
+         "Da haben Augen und Ohren zu tun.",
+         "眼睛和耳朵都忙起来了呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "字幕なしです",
+        "見ません",
+        "使いません",
+        "字幕はありません",
+        "音だけです",
+        "なしです",
+        "字幕は見ません",
+        "字幕なし",
+        "音だけ"
+       ],
+       "react": [
+        [
+         "わあ、かっこいいです。私は洋画だと字幕が必要です。",
+         "Wow, cool. For foreign films I need subtitles.",
+         "Oh, cool. Bei fremden Filmen brauche ich Untertitel.",
+         "哇，好厉害。我看外国片得有字幕。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は字幕を読んでいると、お茶がさめます。",
+       "When I read subtitles, my tea goes cold.",
+       "Wenn ich Untertitel lese, wird mein Tee kalt.",
+       "我一看字幕，茶就凉了。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、いい場面だと字幕を忘れて顔を見ます。",
+       "In a good scene I forget the text and watch the faces.",
+       "Bei guten Szenen vergesse ich den Text und schaue in die Gesichter.",
+       "看到精彩处，我就忘了字幕，只看表情。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "何を見ますか？",
+       "What do you watch?",
+       "Was schaust du?",
+       "看什么？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなジャンルが好きですか？",
+       "What genre do you like?",
+       "Welches Genre magst du?",
+       "喜欢什么类型？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "anime",
+       "examples": [
+        "アニメです",
+        "漫画のアニメです",
+        "ジブリです",
+        "アニメ映画です",
+        "あにめです",
+        "日本のアニメです",
+        "アニメ",
+        "漫画のアニメ",
+        "ジブリ",
+        "アニメ映画",
+        "あにめ",
+        "日本のアニメ"
+       ],
+       "react": [
+        [
+         "出てくるごはんが、いつもおいしそうですよね。",
+         "The food in them always looks delicious.",
+         "Das Essen darin sieht immer so lecker aus.",
+         "里面的饭菜总是看起来很好吃呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "drama",
+       "examples": [
+        "ドラマです",
+        "恋愛ドラマです",
+        "刑事ドラマです",
+        "家族ドラマです",
+        "どらまです",
+        "日本のドラマです",
+        "ドラマ",
+        "恋愛ドラマ",
+        "刑事ドラマ",
+        "家族ドラマ",
+        "どらま",
+        "日本のドラマ"
+       ],
+       "react": [
+        [
+         "「続きは来週」と出ると、声が出ます。",
+         "When it says \"to be continued\", I groan out loud.",
+         "Bei „Fortsetzung folgt“ stöhne ich laut.",
+         "一出现“下周继续”，我就叫出声来。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "映画です",
+        "コメディです",
+        "ドキュメンタリーです",
+        "時代劇です",
+        "バラエティです",
+        "ニュースです",
+        "いろいろです",
+        "コメディ",
+        "ドキュメンタリー",
+        "時代劇",
+        "バラエティ",
+        "ニュース",
+        "いろいろ"
+       ],
+       "react": [
+        [
+         "いい趣味ですね。私も見てみたくなりました。",
+         "Good taste. Now I want to watch some too.",
+         "Guter Geschmack. Jetzt möchte ich auch schauen.",
+         "品味真好。我也想看看了。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、台所や食卓が出てくる映画に弱いです。",
+       "I have a weakness for films with kitchens and dinner tables.",
+       "Ich habe eine Schwäche für Filme mit Küche und Esstisch.",
+       "我对有厨房和饭桌的电影没有抵抗力。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、見る前におせんべいを用意します。",
+       "Before a film I get my rice crackers ready.",
+       "Vor dem Film stelle ich mir Reiscracker hin.",
+       "看之前，我会先准备好仙贝。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "聞き取れますか？",
+       "Can you catch it?",
+       "Verstehst du es?",
+       "听得懂吗？"
+      ]
+     ],
+     "again": [
+      [
+       "聞いて、分かりますか？",
+       "Do you understand when you listen?",
+       "Verstehst du beim Zuhören?",
+       "听了能懂吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、分かります",
+        "はい",
+        "だいたい分かります",
+        "少し分かります",
+        "分かります",
+        "よく分かります",
+        "わかります"
+       ],
+       "react": [
+        [
+         "わあ、耳がもう日本に住んでいますね。",
+         "Wow, your ears already live in Japan.",
+         "Oh, deine Ohren wohnen schon in Japan.",
+         "哇，你的耳朵已经住在日本了呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "難しいです",
+        "速くて分かりません",
+        "あまり分かりません",
+        "聞き取れません",
+        "わかりません",
+        "ほとんど分かりません",
+        "難しい"
+       ],
+       "react": [
+        [
+         "みんな早口ですよね。私も聞き返したくなります。",
+         "They all talk so fast. I would ask again too.",
+         "Alle reden so schnell. Ich würde auch nachfragen.",
+         "大家都说得好快呢。我也想让他们再说一遍。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "正直に言うと、早口の刑事さんは私も聞き取れません。",
+       "Honestly, I cannot follow fast-talking detectives either.",
+       "Ehrlich gesagt, schnelle Kommissare verstehe ich auch nicht.",
+       "说实话，语速快的刑警我也听不清。"
+      ]
+     ],
+     "taken": [
+      [
+       "二回目に見ると、違うことばが聞こえますよね。",
+       "The second time you hear different words.",
+       "Beim zweiten Mal hört man andere Wörter.",
+       "看第二遍，会听到不一样的词呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "お話を聞くの、楽しいです。",
+       "I enjoy hearing about it.",
+       "Es macht mir Spaß, dir zuzuhören.",
+       "听你说这些很开心。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nihongo-no-tomodachi",
+   "level": "A2",
+   "title": [
+    "日本語の友だち",
+    "A friend who speaks Japanese",
+    "Ein japanisch sprechender Freund",
+    "会日语的朋友"
+   ],
+   "opener": {
+    "examples": [
+     "日本人の友だちがいます",
+     "日本語で話す友だちがいます",
+     "日本人の友だちができました",
+     "日本語の友だちと話します",
+     "友だちに日本語を教えてもらいます",
+     "にほんごのともだちがいます",
+     "日本に友だちがいます",
+     "メッセージで日本語を使います"
+    ],
+    "react": [
+     [
+      "わあ、いいご縁ですね。",
+      "Oh, what a lovely connection.",
+      "Oh, was für eine schöne Verbindung.",
+      "哇，真是好缘分。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "日本人の友だち",
+      "日本語の友だち",
+      "日本語で話す",
+      "日本に友だち",
+      "友だちに日本語",
+      "にほんごのとも"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どうやって、知り合いましたか？",
+       "How did you meet?",
+       "Wie habt ihr euch kennengelernt?",
+       "怎么认识的？"
+      ]
+     ],
+     "again": [
+      [
+       "その友だちとは、どこで知り合いましたか？",
+       "Where did you meet that friend?",
+       "Wo habt ihr euch kennengelernt?",
+       "在哪里认识的？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "school",
+       "examples": [
+        "学校です",
+        "授業です",
+        "日本語クラスです",
+        "大学です",
+        "語学学校です",
+        "がっこうです",
+        "サークルです",
+        "日本語クラス",
+        "語学学校",
+        "がっこう",
+        "サークル"
+       ],
+       "react": [
+        [
+         "同じ宿題で困った仲間ですね。",
+         "You suffered over the same homework.",
+         "Ihr habt über denselben Hausaufgaben gebrütet.",
+         "是一起为作业发愁的伙伴呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "net",
+       "examples": [
+        "インターネットです",
+        "ネットです",
+        "アプリです",
+        "オンラインです",
+        "SNSです",
+        "言語交換です",
+        "メッセージです",
+        "インターネット",
+        "ネット",
+        "アプリ",
+        "オンライン",
+        "SNS",
+        "言語交換",
+        "メッセージ"
+       ],
+       "react": [
+        [
+         "会う前から友だちなんて、すてきな時代ですね。",
+         "Friends before you even meet, what lovely times.",
+         "Befreundet, bevor man sich trifft, schöne Zeiten.",
+         "还没见面就成了朋友，真是美好的时代。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "旅行です",
+        "仕事です",
+        "近所です",
+        "日本です",
+        "友だちの紹介です",
+        "お店です",
+        "イベントです",
+        "友だちの紹介",
+        "イベント"
+       ],
+       "react": [
+        [
+         "出会いは、思わぬところにありますよね。",
+         "You meet people where you least expect it.",
+         "Man trifft sich, wo man es nie erwartet.",
+         "缘分总在意想不到的地方呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、道を聞かれたお客さんと友だちになったことがあります。",
+       "I once became friends with a visitor who asked me the way.",
+       "Ich habe mich mal mit einem Gast angefreundet, der nach dem Weg fragte.",
+       "我曾和一位问路的客人成了朋友。"
+      ]
+     ],
+     "taken": [
+      [
+       "私の友だちは、だいたいお茶がきっかけです。",
+       "Most of my friends I met over tea.",
+       "Meine Freunde habe ich meist beim Tee gefunden.",
+       "我的朋友大多是因茶结识的。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どのくらい、話しますか？",
+       "How often do you talk?",
+       "Wie oft sprecht ihr?",
+       "多久聊一次？"
+      ]
+     ],
+     "again": [
+      [
+       "その友だちとは、どのくらい連絡しますか？",
+       "How often do you contact that friend?",
+       "Wie oft meldest du dich bei dem Freund?",
+       "和那个朋友多久联系一次？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "毎日です",
+        "ほとんど毎日です",
+        "よくです",
+        "毎日連絡します",
+        "いつもです",
+        "まいにちです",
+        "毎日メッセージします",
+        "ほとんど毎日",
+        "いつも",
+        "まいにち"
+       ],
+       "react": [
+        [
+         "わあ、もう家族みたいですね。",
+         "Oh, almost like family.",
+         "Oh, fast wie Familie.",
+         "哇，已经像家人一样了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "weekly",
+       "examples": [
+        "週に一回です",
+        "毎週です",
+        "週末です",
+        "時々です",
+        "月に数回です",
+        "しゅうにいちどです",
+        "一週間に一度です",
+        "週に一回",
+        "月に数回",
+        "しゅうにいちど",
+        "一週間に一度"
+       ],
+       "react": [
+        [
+         "話すことが、ちょうどたまるころですね。",
+         "Just enough time to have things to tell.",
+         "Da hat sich gerade genug zum Erzählen gesammelt.",
+         "正好攒了些话题呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "たまにです",
+        "めったにありません",
+        "時間があるときです",
+        "年に数回です",
+        "あまり話しません",
+        "まれにです",
+        "月に一度です",
+        "たまに",
+        "時間があるとき",
+        "年に数回",
+        "まれに",
+        "月に一度"
+       ],
+       "react": [
+        [
+         "久しぶりでも、すぐ元にもどれますよね。",
+         "Even after a long time it feels the same.",
+         "Auch nach langer Zeit ist es gleich wie früher.",
+         "隔了很久，一聊又像从前呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "その友だちとは手紙です。返事を書くのに、一週間かかります。",
+       "We write letters. It takes me a week to answer.",
+       "Wir schreiben Briefe. Für die Antwort brauche ich eine Woche.",
+       "我和那位朋友写信，回一封要一个星期。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、友だちと話すとお茶を三杯飲みます。",
+       "When I talk to a friend, I drink three cups of tea.",
+       "Wenn ich mit Freunden rede, trinke ich drei Tassen Tee.",
+       "我跟朋友聊起来，能喝三杯茶。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "会って、話したいですか？",
+       "Do you want to meet and talk?",
+       "Möchtest du euch treffen und sprechen?",
+       "想见面聊聊吗？"
+      ]
+     ],
+     "again": [
+      [
+       "いつか、会いたいですか？",
+       "Would you like to meet someday?",
+       "Möchtest du euch irgendwann treffen?",
+       "想什么时候见面吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、会いたいです",
+        "はい",
+        "会いたいです",
+        "ぜひ会いたいです",
+        "いつか会います",
+        "会う予定です",
+        "あいたいです",
+        "会いたい",
+        "ぜひ会いたい",
+        "会う予定",
+        "あいたい"
+       ],
+       "react": [
+        [
+         "その日は、きっと話が止まりませんね。",
+         "That day you will never stop talking.",
+         "An dem Tag redet ihr sicher ohne Pause.",
+         "那天一定会聊个不停吧。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "もう会いました",
+        "会っています",
+        "会えません",
+        "遠いです",
+        "会う予定はありません",
+        "このままでいいです",
+        "このままでいい"
+       ],
+       "react": [
+        [
+         "今のままで、いい仲なんですね。",
+         "You are good friends just as you are.",
+         "Ihr seid auch so gut befreundet.",
+         "现在这样就很要好了呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私は、その友だちがまた京都に来るのを待っています。",
+       "I am waiting for my friend to come back to Kyoto.",
+       "Ich warte darauf, dass die Person wieder nach Kyoto kommt.",
+       "我在等那位朋友再来京都。"
+      ]
+     ],
+     "taken": [
+      [
+       "その人にも、おいしいお茶をいれてあげたいです。",
+       "I would love to make tea for your friend too.",
+       "Der Person würde ich auch gern Tee machen.",
+       "我也想给那个人泡杯好茶。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bogo",
+   "level": "B1",
+   "title": [
+    "私の母語",
+    "My first language",
+    "Meine Muttersprache",
+    "我的母语"
+   ],
+   "opener": {
+    "examples": [
+     "私の母語は日本語ではありません",
+     "母語は英語です",
+     "母語はドイツ語です",
+     "私は二つの言語を話します",
+     "家では別の言葉を話します",
+     "ぼごはべつのことばです",
+     "母語を話す機会が少ないです",
+     "母語と日本語を比べます"
+    ],
+    "react": [
+     [
+      "ことばが二つあると、心の部屋も二つありそうですね。",
+      "With two languages you must have two rooms in your heart.",
+      "Mit zwei Sprachen hat man wohl zwei Zimmer im Herzen.",
+      "会两种语言，心里好像也有两个房间呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "母語",
+      "ぼご",
+      "母国語",
+      "家では",
+      "二つの言語",
+      "二つの言葉",
+      "別の言葉",
+      "ふるさとのことば"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "母語と日本語には、似たところがありますか？",
+       "Do your language and Japanese have similar parts?",
+       "Haben deine Sprache und Japanisch Ähnlichkeiten?",
+       "母语和日语有相似的地方吗？"
+      ]
+     ],
+     "again": [
+      [
+       "日本語と母語は、似ていますか？",
+       "Are Japanese and your first language similar?",
+       "Ähneln sich Japanisch und deine Muttersprache?",
+       "日语和母语像吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、似ています",
+        "はい",
+        "似ているところがあります",
+        "少し似ています",
+        "漢字が似ています",
+        "語順が似ています",
+        "にています"
+       ],
+       "react": [
+        [
+         "知らない町で、知り合いに会ったみたいですね。",
+         "Like meeting a friend in a strange town.",
+         "Wie ein bekanntes Gesicht in einer fremden Stadt.",
+         "就像在陌生的城市遇到熟人呢。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "全然違います",
+        "まったく違います",
+        "あまり似ていません",
+        "ぜんぜん違います",
+        "違うところが多いです",
+        "ちがいます",
+        "違うところが多い"
+       ],
+       "react": [
+        [
+         "それは大変ですね。でも、毎日が発見ですね。",
+         "That is a lot of work, but every day you discover something.",
+         "Das ist mühsam, aber jeden Tag entdeckt man etwas.",
+         "那真不容易。不过每天都有新发现呢。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "京都のことばも、東京の人には外国語みたいに聞こえるそうです。",
+       "They say Kyoto speech sounds foreign to people from Tokyo.",
+       "Für Leute aus Tokio klingt Kyoto-Dialekt angeblich wie eine Fremdsprache.",
+       "听说京都话在东京人听来也像外语。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、大阪の姉と話すだけでも、ことばが違って笑います。",
+       "Even with my sister in Osaka the words differ, and we laugh.",
+       "Schon mit meiner Schwester in Osaka sind die Wörter anders, da lachen wir.",
+       "光是和大阪的姐姐说话，用词就不同，常常笑起来。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "母語に、日本語にはない言葉がありますか？",
+       "Does your language have words that Japanese lacks?",
+       "Hat deine Sprache Wörter, die es im Japanischen nicht gibt?",
+       "你的母语里有日语没有的词吗？"
+      ]
+     ],
+     "again": [
+      [
+       "日本語に訳しにくい言葉は、ありますか？",
+       "Are there words that are hard to put into Japanese?",
+       "Gibt es Wörter, die man schwer ins Japanische übersetzt?",
+       "有没有很难翻成日语的词？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、あります",
+        "はい",
+        "あります",
+        "いくつかあります",
+        "たくさんあります",
+        "一つあります",
+        "あるとおもいます"
+       ],
+       "react": [
+        [
+         "訳せない言葉ほど、大事なものが入っていますよね。",
+         "The words you cannot translate hold the most.",
+         "Gerade in unübersetzbaren Wörtern steckt viel.",
+         "越是翻译不了的词，里面越有珍贵的东西呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ありません",
+        "思いつきません",
+        "分かりません",
+        "特にありません",
+        "考えたことがありません",
+        "ないです"
+       ],
+       "react": [
+        [
+         "夜、布団の中で急に思い出すかもしれませんよ。",
+         "One may come to you suddenly in bed tonight.",
+         "Vielleicht fällt dir nachts im Bett eins ein.",
+         "说不定晚上躺在被窝里就突然想起来了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "京都には「はんなり」という言葉があります。訳すのは難しいです。",
+       "In Kyoto we say \"hannari\". It is hard to translate.",
+       "In Kyoto sagt man „hannari“. Das ist schwer zu übersetzen.",
+       "京都有个词叫“はんなり”，很难翻译。"
+      ]
+     ],
+     "taken": [
+      [
+       "祖母の言葉にも、うまく説明できないものがあります。",
+       "My grandmother had words I cannot explain either.",
+       "Auch meine Oma hatte Wörter, die ich nicht erklären kann.",
+       "奶奶的话里，也有我解释不清的词。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ],
+      [
+       "またひとつ、あなたのことが分かりました。",
+       "Now I know one more thing about you.",
+       "Jetzt weiß ich wieder etwas mehr über dich.",
+       "我又多了解你一点了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "母語を話す機会は、ありますか？",
+       "Do you get to speak it?",
+       "Hast du Gelegenheit, sie zu sprechen?",
+       "有机会说母语吗？"
+      ]
+     ],
+     "again": [
+      [
+       "母語は、ふだん、だれと話しますか？",
+       "With whom do you usually speak it?",
+       "Mit wem sprichst du sie normalerweise?",
+       "平时和谁说母语？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "家族です",
+        "親です",
+        "兄弟です",
+        "両親です",
+        "妻です",
+        "夫です",
+        "かぞくです",
+        "かぞく"
+       ],
+       "react": [
+        [
+         "家のことばは、着なれた服みたいですよね。",
+         "The language of home is like old, soft clothes.",
+         "Die Sprache von daheim ist wie bequeme alte Kleidung.",
+         "家里的话，就像穿惯的衣服呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "同じ国の友だちです",
+        "電話で話します",
+        "オンラインです",
+        "ビデオ通話です",
+        "ともだちです",
+        "メッセージで使います",
+        "友だち",
+        "同じ国の友だち",
+        "オンライン",
+        "ビデオ通話",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "冗談が、そのまま通じるのがいいですね。",
+         "It is nice when jokes work right away.",
+         "Schön, wenn Witze sofort ankommen.",
+         "开玩笑对方马上就懂，真好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "あまり話しません",
+        "話す相手がいません",
+        "ひとりごとです",
+        "たまにです",
+        "ほとんど話しません",
+        "ありません",
+        "ひとりのときです",
+        "ひとりごと",
+        "たまに",
+        "ひとりのとき"
+       ],
+       "react": [
+        [
+         "数を数えるときに、ふと出てきそうですね。",
+         "It probably slips out when you count.",
+         "Beim Zählen rutscht sie sicher heraus.",
+         "数数的时候大概会不自觉冒出来吧。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は東京の弟と電話すると、急に京都のことばに戻ります。",
+       "On the phone with my brother in Tokyo I slip back into Kyoto speech.",
+       "Wenn ich mit meinem Bruder in Tokio telefoniere, rede ich sofort wieder Kyoto-Dialekt.",
+       "我和东京的弟弟打电话时，一下就变回京都话。"
+      ]
+     ],
+     "taken": [
+      [
+       "びっくりしたとき、口から出るのは母語ですよね。",
+       "When you are startled, out comes your first language.",
+       "Wenn man erschrickt, kommt die Muttersprache heraus.",
+       "吓一跳时，脱口而出的总是母语呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "またひとつ、あなたのことが分かりました。",
+       "Now I know one more thing about you.",
+       "Jetzt weiß ich wieder etwas mehr über dich.",
+       "我又多了解你一点了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsugi-no-mokuhyou",
+   "level": "B1",
+   "title": [
+    "次の目標",
+    "My next goal",
+    "Mein nächstes Ziel",
+    "下一个目标"
+   ],
+   "opener": {
+    "examples": [
+     "次の目標は日本語で話すことです",
+     "次の目標があります",
+     "日本語を上手になりたいです",
+     "日本語で手紙を書きたいです",
+     "日本語の本を読みたいです",
+     "つぎのもくひょうがあります",
+     "日本語の試験に合格したいです",
+     "日本語で友だちと話したいです"
+    ],
+    "react": [
+     [
+      "聞いているだけで、私まで背筋が伸びます。",
+      "How nice. Just hearing it makes me sit up straight.",
+      "Wie schön. Da setze ich mich gleich gerade hin.",
+      "真好啊，光听着我都挺直了腰。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "次の目標",
+      "つぎのもくひょう",
+      "上手になりたい",
+      "合格したい",
+      "読みたい",
+      "書きたい",
+      "話したい"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "それは、いつまでに達成したいですか？",
+       "By when do you want to reach it?",
+       "Bis wann möchtest du es erreichen?",
+       "想在什么时候之前达成？"
+      ]
+     ],
+     "again": [
+      [
+       "いつごろまでに、できるようになりたいですか？",
+       "By when would you like to manage?",
+       "Bis wann möchtest du es können?",
+       "想在什么时候之前做到？"
+      ]
+     ],
+     "takes": [
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "来月までです",
+        "今年中です",
+        "すぐです",
+        "もうすぐです",
+        "三か月以内です",
+        "らいげつです",
+        "春までです",
+        "来月まで",
+        "今年中",
+        "もうすぐ",
+        "三か月以内",
+        "らいげつ",
+        "春まで"
+       ],
+       "react": [
+        [
+         "わあ、もうすぐですね。私までどきどきします。",
+         "Oh, that is soon. Now I am excited too.",
+         "Oh, das ist bald. Da werde ich auch aufgeregt.",
+         "哇，很快了呢。连我都紧张起来了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "来年です",
+        "二年後です",
+        "五年後です",
+        "いつかです",
+        "まだ先です",
+        "ゆっくりです",
+        "長い目で見ています",
+        "二年後",
+        "五年後",
+        "いつか",
+        "まだ先",
+        "ゆっくり"
+       ],
+       "react": [
+        [
+         "梅の木みたいですね。ゆっくり、でも必ず咲きます。",
+         "Like a plum tree: slow, but it always blooms.",
+         "Wie ein Pflaumenbaum: langsam, aber er blüht bestimmt.",
+         "像梅树一样，慢慢地，但一定会开花。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "決めていません",
+        "特にありません",
+        "分かりません",
+        "期限はありません",
+        "自分のペースです",
+        "きめていません",
+        "なりゆきです",
+        "自分のペース",
+        "なりゆき"
+       ],
+       "react": [
+        [
+         "締め切りがないと、のびのびできますよね。",
+         "Without a deadline you can breathe.",
+         "Ohne Frist kann man durchatmen.",
+         "没有期限，就能自在些呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私の目標は小さいです。毎日、日記を三行書くことです。",
+       "My goal is small: three lines in my diary a day.",
+       "Mein Ziel ist klein: jeden Tag drei Zeilen Tagebuch.",
+       "我的目标很小，就是每天写三行日记。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、よく「明日から」と言ってしまいます。",
+       "I tend to say \"I will start tomorrow\".",
+       "Ich sage gern „ab morgen“.",
+       "我老是说“从明天开始”。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "そのために、何をしますか？",
+       "What will you do for it?",
+       "Was tust du dafür?",
+       "为此做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "目標のために、何をしていますか？",
+       "What are you doing for the goal?",
+       "Was tust du für das Ziel?",
+       "为了目标，在做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "study",
+       "examples": [
+        "毎日勉強します",
+        "本を読みます",
+        "単語を覚えます",
+        "問題を解きます",
+        "文法をします",
+        "まいにちべんきょうします",
+        "教科書を使います"
+       ],
+       "react": [
+        [
+         "こつこつ型ですね。私は三日で休みたくなります。",
+         "You are the steady type. I want a break after three days.",
+         "Du bist der stetige Typ. Ich will nach drei Tagen Pause.",
+         "你是踏实型的。我三天就想休息了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "speak",
+       "examples": [
+        "話す練習をします",
+        "友だちと話します",
+        "先生と話します",
+        "声に出します",
+        "会話をします",
+        "はなします",
+        "毎日話します"
+       ],
+       "react": [
+        [
+         "こうして話しているのも、もうその一歩ですね。",
+         "Chatting like this is already a step.",
+         "So zu plaudern, ist schon ein Schritt.",
+         "像这样聊天，就已经是一步了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "listen",
+       "examples": [
+        "聞きます",
+        "ラジオを聞きます",
+        "ドラマを見ます",
+        "歌を聞きます",
+        "動画を見ます",
+        "ききます",
+        "耳で覚えます"
+       ],
+       "react": [
+        [
+         "家のことをしながらできるのが、いいですよね。",
+         "You can do it alongside the housework.",
+         "Schön, dass das neben der Hausarbeit geht.",
+         "能边做家务边听，真好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "私は、日記の横にお茶を置きます。飲みたいので、書きます。",
+       "I put tea beside my diary. I want the tea, so I write.",
+       "Neben mein Tagebuch stelle ich Tee. Weil ich ihn will, schreibe ich.",
+       "我在日记旁放杯茶，想喝，就会写。"
+      ]
+     ],
+     "taken": [
+      [
+       "続けるこつは、少しさぼることだと思っています。",
+       "I think the trick is to be a little lazy now and then.",
+       "Ich glaube, der Trick ist, ab und zu faul zu sein.",
+       "我觉得坚持的诀窍，就是偶尔偷个懒。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "できたら、何をしたいですか？",
+       "What do you want to do once you can?",
+       "Was möchtest du tun, wenn du es kannst?",
+       "做到后想做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "目標が達成できたら、何をしたいですか？",
+       "What would you like to do when you reach it?",
+       "Was möchtest du tun, wenn du es erreicht hast?",
+       "达成目标后想做什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "trip",
+       "examples": [
+        "日本に行きたいです",
+        "旅行したいです",
+        "日本で話したいです",
+        "京都に行きたいです",
+        "日本に住みたいです",
+        "にほんです",
+        "日本を旅したいです",
+        "日本に行きたい",
+        "旅行したい",
+        "日本で話したい",
+        "京都に行きたい",
+        "日本に住みたい",
+        "にほん",
+        "日本を旅したい"
+       ],
+       "react": [
+        [
+         "そのときは、京都でお茶をごちそうさせてください。",
+         "When that day comes, let me treat you to tea in Kyoto.",
+         "Dann lade ich dich in Kyoto auf einen Tee ein.",
+         "到时候，请让我在京都请你喝茶。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "日本語で働きたいです",
+        "仕事で使いたいです",
+        "通訳をしたいです",
+        "日本語を教えたいです",
+        "日本の会社で働きたいです",
+        "しごとです",
+        "就職したいです",
+        "日本語で働きたい",
+        "仕事で使いたい",
+        "通訳をしたい",
+        "日本語を教えたい",
+        "日本の会社で働きたい",
+        "しごと",
+        "就職したい"
+       ],
+       "react": [
+        [
+         "わあ、名刺をもらうのが楽しみです。",
+         "Oh, I look forward to getting your business card.",
+         "Oh, ich freue mich auf deine Visitenkarte.",
+         "哇，期待收到你的名片。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "映画を見たいです",
+        "本を読みたいです",
+        "友だちと話したいです",
+        "手紙を書きたいです",
+        "歌いたいです",
+        "アニメを見たいです",
+        "楽しみたいです",
+        "映画を見たい",
+        "本を読みたい",
+        "友だちと話したい",
+        "手紙を書きたい",
+        "歌いたい",
+        "アニメを見たい",
+        "楽しみたい"
+       ],
+       "react": [
+        [
+         "それを思うと、今日の一ページも楽しいですね。",
+         "With that in mind even today's page is fun.",
+         "Mit dem Gedanken macht auch die heutige Seite Spaß.",
+         "想到这些，今天这一页也变得有趣了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "私は、日記が一冊終わったら、いいお菓子を買います。",
+       "When a diary is full, I buy myself a fine sweet.",
+       "Wenn ein Tagebuch voll ist, kaufe ich mir etwas Feines.",
+       "日记写满一本，我就买份好点心。"
+      ]
+     ],
+     "taken": [
+      [
+       "その日が来たら、私にも教えてくださいね。",
+       "When the day comes, do tell me too.",
+       "Wenn der Tag da ist, sag mir bitte Bescheid.",
+       "那一天到来时，也告诉我一声哦。"
+      ],
+      [
+       "どうなったか、また教えてくださいね。",
+       "Let me know how it turns out.",
+       "Erzähl mir dann, wie es geworden ist.",
+       "到时候告诉我结果怎么样吧。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ],
+   "when": "any"
+  }
+ ]
+}
