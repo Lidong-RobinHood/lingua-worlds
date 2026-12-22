@@ -26,19 +26,19 @@
     ],
     "react": [
      [
-      "Ah, le train !",
-      "Ah, the train!",
-      "Ah, der Zug!",
-      "啊，火车！"
+      "Moi, j’adore le train, même en retard !",
+      "I love trains, even late ones!",
+      "Ich liebe Züge, sogar verspätete!",
+      "我喜欢火车，晚点也喜欢！"
      ]
     ],
     "next": "s1",
     "reactNeg": [
      [
-      "Un train qui traîne, ça apprend la patience.",
-      "A train that drags teaches patience.",
-      "Ein Zug, der trödelt, lehrt Geduld.",
-      "火车晚点，也是在练耐心。"
+      "Ah, moi, dans le train, je suis comme à la maison !",
+      "Ah, on the train I feel at home!",
+      "Ah, ich fühle mich im Zug wie zu Hause!",
+      "啊，我在火车上就像在家里！"
      ]
     ],
     "keys": [
@@ -75,123 +75,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu prends le train souvent ?",
-       "Do you take the train often?",
-       "Fährst du oft mit dem Zug?",
-       "你常坐火车吗？"
-      ]
-     ],
-     "again": [
-      [
-       "Le train, c’est pour toi tous les jours, ou parfois ?",
-       "The train, is it every day for you, or sometimes?",
-       "Der Zug, ist er für dich täglich oder manchmal?",
-       "火车对你来说是每天，还是偶尔？"
-      ]
-     ],
-     "expects": [
-      {
-       "id": "often",
-       "examples": [
-        "oui",
-        "souvent",
-        "tous les jours",
-        "chaque jour",
-        "très souvent",
-        "oui, tous les jours",
-        "presque tous les jours",
-        "oui, souvent",
-        "chaque semaine",
-        "oui, chaque matin"
-       ],
-       "react": [
-        [
-         "Alors tu connais les gares !",
-         "Then you know the stations!",
-         "Dann kennst du die Bahnhöfe!",
-         "那你对车站很熟了！"
-        ]
-       ],
-       "next": "s2",
-       "answer": "yes"
-      },
-      {
-       "id": "seldom",
-       "examples": [
-        "non",
-        "rarement",
-        "parfois",
-        "de temps en temps",
-        "pas souvent",
-        "une fois par an",
-        "peu",
-        "pour les vacances",
-        "seulement en vacances",
-        "presque jamais",
-        "jamais",
-        "un peu"
-       ],
-       "react": [
-        [
-         "Un événement !",
-         "An event!",
-         "Ein Ereignis!",
-         "一件大事！"
-        ]
-       ],
-       "next": "s2",
-       "answer": "no"
-      }
-     ],
-     "takes": [
-      "time",
-      "yesno"
-     ],
-     "back": [
-      [
-       "Moi, le train, c’est surtout pour les week-ends et les vacances.",
-       "For me the train is mostly for weekends and holidays.",
-       "Für mich ist der Zug vor allem für Wochenenden und Ferien.",
-       "对我来说，火车主要是周末和假期用。"
-      ]
-     ],
-     "taken": [
-      [
-       "Moi, le train, c’est Lyon-Grenoble pour voir Léa.",
-       "For me, the train is Lyon-Grenoble to see Léa.",
-       "Für mich ist der Zug Lyon-Grenoble, um Léa zu sehen.",
-       "我坐火车是里昂到格勒诺布尔，去看蕾雅。"
-      ],
-      [
-       "Je note, ça dit comment tu te déplaces.",
-       "I note it, it says how you get around.",
-       "Das merke ich mir, es sagt, wie du dich fortbewegst.",
-       "我记下了，这说明你怎么出行。"
-      ],
-      [
-       "Moi, dans le train, je m’endors au bout de dix minutes.",
-       "On the train I fall asleep after ten minutes.",
-       "Im Zug schlafe ich nach zehn Minuten ein.",
-       "我在火车上十分钟就睡着。"
-      ]
-     ]
-    },
-    {
-     "id": "s2",
-     "say": [
-      [
-       "Tu regardes par la fenêtre, ou tu lis ?",
-       "Do you look out of the window, or read?",
-       "Schaust du aus dem Fenster, oder liest du?",
-       "你是看窗外，还是看书？"
-      ]
-     ],
-     "again": [
-      [
-       "Dans le train, tu fais quoi ?",
-       "In the train, what do you do?",
+       "Tu fais quoi, dans le train ?",
+       "What do you do on the train?",
        "Was machst du im Zug?",
-       "在火车上你做什么？"
+       "你在火车上做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes dehors, ou tu lis ?",
+       "Do you look outside, or do you read?",
+       "Schaust du raus oder liest du?",
+       "你看窗外还是看书？"
       ]
      ],
      "expects": [
@@ -203,23 +98,20 @@
         "je regarde dehors",
         "le paysage",
         "je regarde le paysage",
-        "dehors",
-        "par la fenêtre",
         "je regarde les champs",
         "je regarde les gens",
-        "les montagnes",
-        "la campagne",
-        "je rêve"
+        "je rêve",
+        "les montagnes"
        ],
        "react": [
         [
-         "Ça défile, oui.",
-         "It rolls by, yes.",
-         "Es zieht vorbei, ja.",
-         "风景一路掠过。"
+         "C’est mieux que la télé !",
+         "It is better than TV!",
+         "Das ist besser als Fernsehen!",
+         "比看电视强！"
         ]
        ],
-       "next": "@end"
+       "next": "s2"
       },
       {
        "id": "read",
@@ -227,51 +119,66 @@
         "je lis",
         "un livre",
         "je lis un livre",
-        "un magazine",
         "le journal",
-        "un roman",
-        "je lis un journal",
-        "je lis mon livre",
-        "un livre audio",
-        "je lis des articles",
-        "ma tablette",
-        "un livre électronique"
+        "j'écoute de la musique",
+        "un podcast",
+        "je regarde un film",
+        "je regarde mon téléphone",
+        "je joue"
        ],
        "react": [
         [
-         "Un livre ou un journal, ça passe.",
-         "A book or newspaper, it passes.",
-         "Ein Buch oder eine Zeitung, das vergeht.",
-         "书或报纸，时间就过了。"
+         "Avec ça, le voyage passe trop vite !",
+         "With that, the trip goes by too fast!",
+         "Damit geht die Fahrt viel zu schnell vorbei!",
+         "这样路上时间过得太快了！"
         ]
        ],
-       "next": "@end"
+       "next": "s2"
       },
       {
-       "id": "other",
+       "id": "sleep",
        "examples": [
         "je dors",
-        "j'écoute de la musique",
-        "je travaille",
-        "je parle",
-        "je regarde mon téléphone",
-        "je mange",
-        "je joue",
-        "je regarde un film",
-        "je me repose",
-        "j'écoute un podcast",
+        "rien",
         "je fais une sieste",
-        "j'écris"
+        "je me repose",
+        "je ne fais rien",
+        "dormir",
+        "je dors toujours"
        ],
        "react": [
         [
-         "C’est le train aussi.",
-         "That is the train too.",
-         "Das gehört dazu.",
-         "这也是坐火车。"
+         "Attention à ne pas rater ta gare !",
+         "Careful not to miss your station!",
+         "Pass auf, dass du deinen Bahnhof nicht verpasst!",
+         "小心别坐过站！"
         ]
        ],
-       "next": "@end"
+       "next": "s2"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "je travaille",
+        "je mange",
+        "je parle",
+        "j'étudie",
+        "je parle avec les gens",
+        "j'écris",
+        "j'apprends le français",
+        "je mange un sandwich",
+        "je téléphone"
+       ],
+       "react": [
+        [
+         "Tu ne perds pas une minute, toi !",
+         "You do not waste a minute!",
+         "Du verlierst ja keine Minute!",
+         "你可一分钟都不浪费！"
+        ]
+       ],
+       "next": "s2"
       }
      ],
      "takes": [
@@ -280,30 +187,176 @@
      ],
      "back": [
       [
-       "Moi, je regarde par la fenêtre, puis je lis un peu.",
-       "I look out of the window, then read a little.",
-       "Ich schaue aus dem Fenster, dann lese ich ein bisschen.",
-       "我先看窗外，然后看一会儿书。"
+       "Moi, je regarde les vaches, et puis je m’endors !",
+       "I look at the cows, and then I fall asleep!",
+       "Ich schaue mir die Kühe an, und dann schlafe ich ein!",
+       "我看着牛，然后就睡着了！"
       ]
      ],
      "taken": [
       [
-       "Le trajet laisse le temps de tout faire, ou de rien.",
-       "The journey leaves time for everything, or nothing.",
-       "Die Fahrt lässt Zeit für alles oder nichts.",
-       "旅程里有时间做什么都行，或什么都不做。"
+       "On est bien, assis, pendant que tout bouge !",
+       "It is nice to sit while everything moves!",
+       "Schön, man sitzt, und alles bewegt sich!",
+       "坐着看一切在动，真舒服！"
       ],
       [
-       "Je vois ça très bien, assise à côté de toi.",
-       "I see that very well, sitting next to you.",
-       "Ich sehe das sehr gut, neben dir sitzend.",
-       "我坐在你旁边，看得很清楚。"
+       "Moi, j’oublie toujours de prendre un sandwich.",
+       "I always forget to bring a sandwich.",
+       "Ich vergesse immer, ein Sandwich mitzunehmen.",
+       "我总忘了带三明治。"
       ],
       [
-       "Moi, la fenêtre, et j’oublie de lire.",
-       "Me, the window, and I forget to read.",
-       "Ich: das Fenster, und ich vergesse zu lesen.",
-       "我看窗外，就忘了看书。"
+       "Ah, j’aimerais bien être assise à côté !",
+       "Ah, I would like to sit next to you!",
+       "Ah, da würde ich gern daneben sitzen!",
+       "啊，真想坐在你旁边！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ton prochain voyage, c’est où ?",
+       "And where is your next trip?",
+       "Und wohin geht deine nächste Reise?",
+       "你下次旅行去哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu vas où, la prochaine fois ?",
+       "Where are you going next time?",
+       "Wohin fährst du nächstes Mal?",
+       "下次你去哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "city",
+       "examples": [
+        "à Paris",
+        "Paris",
+        "à Lyon",
+        "à Marseille",
+        "dans une grande ville",
+        "en Italie",
+        "en Espagne",
+        "au Japon",
+        "à Berlin",
+        "à Rome",
+        "en France"
+       ],
+       "react": [
+        [
+         "Oh, bon voyage !",
+         "Oh, have a good trip!",
+         "Oh, gute Reise!",
+         "哦，一路顺风！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "à la mer",
+        "à la montagne",
+        "à la plage",
+        "à la campagne",
+        "au bord de la mer",
+        "dans les montagnes",
+        "au lac",
+        "la mer"
+       ],
+       "react": [
+        [
+         "Le bon air, quelle chance !",
+         "Fresh air, lucky you!",
+         "Gute Luft, was für ein Glück!",
+         "空气清新，真好！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "chez mes parents",
+        "chez ma mère",
+        "voir ma famille",
+        "chez moi",
+        "chez un ami",
+        "voir mes amis",
+        "je rentre chez moi",
+        "chez ma grand-mère"
+       ],
+       "react": [
+        [
+         "Oh, quelqu’un va être content !",
+         "Oh, somebody is going to be happy!",
+         "Oh, da freut sich jemand!",
+         "哦，有人要高兴了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "je ne sais pas",
+        "nulle part",
+        "au travail",
+        "je vais au travail",
+        "pas de voyage",
+        "aucun",
+        "rien de prévu",
+        "je ne sais pas encore",
+        "bientôt",
+        "au bureau"
+       ],
+       "react": [
+        [
+         "Le voyage viendra, ne t’en fais pas !",
+         "The trip will come, do not worry!",
+         "Die Reise kommt schon noch, keine Sorge!",
+         "旅行会有的，别担心！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, c’est Grenoble, pour voir ma sœur Léa.",
+       "Grenoble for me, to see my sister Léa.",
+       "Bei mir Grenoble, zu meiner Schwester Léa.",
+       "我去格勒诺布尔，看妹妹蕾雅。"
+      ]
+     ],
+     "taken": [
+      [
+       "N’oublie pas ton billet !",
+       "Do not forget your ticket!",
+       "Vergiss deine Fahrkarte nicht!",
+       "别忘了车票！"
+      ],
+      [
+       "Je viens te dire au revoir à la gare !",
+       "I will come to the station to wave goodbye!",
+       "Ich komme zum Bahnhof und winke dir!",
+       "我去车站跟你挥手告别！"
+      ],
+      [
+       "Ah, ça donne envie de partir !",
+       "Ah, that makes me want to leave!",
+       "Ah, da bekommt man Lust, loszufahren!",
+       "啊，听得我也想出发了！"
       ]
      ]
     }
@@ -322,20 +375,18 @@
     "examples": [
      "je prépare ma valise",
      "ma valise est trop lourde",
-     "j'ai oublié quelque chose dans ma valise",
      "je voyage avec un petit sac",
      "je fais mes valises",
-     "ma valise est prête",
      "je prends beaucoup de choses en voyage",
      "je voyage léger",
      "j'ai trop de choses dans mon sac"
     ],
     "react": [
      [
-      "Ah, les valises !",
-      "Ah, suitcases!",
-      "Ah, die Koffer!",
-      "啊，行李箱！"
+      "Oh là là, les valises, c’est toujours compliqué !",
+      "Goodness, suitcases are always tricky!",
+      "Oh je, Koffer packen ist immer kompliziert!",
+      "哎呀，收拾行李总是很麻烦！"
      ]
     ],
     "next": "s1",
@@ -375,70 +426,65 @@
      "id": "s1",
      "say": [
       [
-       "Tu emportes beaucoup de choses ?",
-       "Do you take many things?",
-       "Nimmst du viele Sachen mit?",
-       "你带的东西多吗？"
+       "Tu la fais au dernier moment ?",
+       "Do you pack at the last minute?",
+       "Packst du auf den letzten Drücker?",
+       "你总是最后一刻才收拾吗？"
       ]
      ],
      "again": [
       [
-       "Tu pars léger, ou avec beaucoup d’affaires ?",
-       "Do you leave light, or with many things?",
-       "Reist du leicht, oder mit vielen Sachen?",
-       "你轻装出行，还是带很多东西？"
+       "Tu prépares tes affaires avant, ou le matin même ?",
+       "Do you pack before, or that same morning?",
+       "Packst du vorher oder erst am selben Morgen?",
+       "你提前收拾，还是当天早上才弄？"
       ]
      ],
      "expects": [
       {
-       "id": "many",
+       "id": "late",
        "examples": [
         "oui",
-        "beaucoup",
-        "oui, beaucoup",
-        "trop",
-        "trop de choses",
-        "beaucoup d'affaires",
-        "une grande valise",
-        "plein de choses",
-        "je prends tout",
-        "deux valises",
-        "oui, trop",
-        "je prends beaucoup"
+        "oui, toujours",
+        "le matin même",
+        "au dernier moment",
+        "la nuit avant",
+        "oui, le matin",
+        "cinq minutes avant",
+        "oui, comme toujours",
+        "dix minutes avant"
        ],
        "react": [
         [
-         "Ça pèse !",
-         "Heavy!",
-         "Das wiegt!",
-         "好重！"
+         "Comme moi ! On court, on cherche, on oublie…",
+         "Like me! We run, we search, we forget...",
+         "Wie ich! Man rennt, man sucht, man vergisst …",
+         "跟我一样！跑来跑去，找来找去，还会忘……"
         ]
        ],
        "next": "s2",
        "answer": "yes"
       },
       {
-       "id": "few",
+       "id": "early",
        "examples": [
         "non",
-        "peu",
-        "très peu",
-        "pas beaucoup",
-        "le minimum",
-        "un petit sac",
-        "juste l'essentiel",
-        "l'essentiel",
-        "je voyage léger",
-        "un sac à dos",
-        "un bagage à main",
-        "seulement quelques affaires"
+        "la veille",
+        "une semaine avant",
+        "deux jours avant",
+        "non, avant",
+        "non, jamais",
+        "non, je fais une liste",
+        "trois jours avant",
+        "je prépare tout avant",
+        "avec une liste"
        ],
        "react": [
         [
-         "Léger, comme moi.",
-         "Light, like me.",
-         "Leicht, wie ich.",
-         "轻装，跟我一样。"
+         "Quel calme ! Tu peux faire la mienne aussi.",
+         "So calm! You can pack mine too.",
+         "So gelassen! Du kannst meinen auch packen.",
+         "真从容！也帮我收拾一下吧。"
         ]
        ],
        "next": "s2",
@@ -447,34 +493,34 @@
      ],
      "takes": [
       "yesno",
-      "amount"
+      "time"
      ],
      "back": [
       [
-       "Moi, un petit sac, c’est tout.",
-       "Me, a small bag, that is all.",
-       "Ich, eine kleine Tasche, das ist alles.",
-       "我就一个小包，仅此而已。"
+       "Oui ! Et mon sac est toujours trop petit.",
+       "Yes! And my bag is always too small.",
+       "Ja! Und meine Tasche ist immer zu klein.",
+       "对！而且我的包总是太小。"
       ]
      ],
      "taken": [
       [
-       "Moi, la valise, je la fais la veille avec une liste.",
-       "I pack the night before with a list.",
-       "Ich packe am Vorabend mit Liste.",
-       "我前一晚照清单收拾行李。"
+       "Et après, il faut fermer la valise !",
+       "And then you have to close the suitcase!",
+       "Und dann muss man den Koffer noch zukriegen!",
+       "然后还得把箱子合上！"
       ],
       [
-       "Moi, un petit sac me suffit, trois jours, pas plus.",
-       "A small bag is enough for me, three days, no more.",
-       "Mir genügt eine kleine Tasche, drei Tage, nicht mehr.",
-       "我一个小包就够，三天，不多。"
+       "Moi, je m’assois dessus, ça marche !",
+       "I sit on it, that works!",
+       "Ich setze mich drauf, das klappt!",
+       "我直接坐上去，管用！"
       ],
       [
-       "Moi, je roule mes pulls pour gagner de la place.",
-       "I roll my jumpers to save space.",
-       "Ich rolle meine Pullover, um Platz zu sparen.",
-       "我把毛衣卷起来省地方。"
+       "Oui, ça dépend du voyage.",
+       "Yes, it depends on the trip.",
+       "Ja, das kommt auf die Reise an.",
+       "是啊，要看是什么旅行。"
       ]
      ]
     },
@@ -482,18 +528,18 @@
      "id": "s2",
      "say": [
       [
-       "Il y a un objet que tu oublies toujours ?",
-       "Is there an object you always forget?",
-       "Gibt es einen Gegenstand, den du immer vergisst?",
-       "有没有一样东西你总是忘带？"
+       "Et qu’est-ce que tu oublies toujours ?",
+       "And what do you always forget?",
+       "Und was vergisst du immer?",
+       "你总会忘带什么？"
       ]
      ],
      "again": [
       [
-       "Tu oublies quoi, d’habitude ?",
-       "What do you usually forget?",
-       "Was vergisst du normalerweise?",
-       "你通常忘带什么？"
+       "Il manque quoi, quand tu arrives ?",
+       "What is missing when you arrive?",
+       "Was fehlt, wenn du ankommst?",
+       "到了以后发现少了什么？"
       ]
      ],
      "expects": [
@@ -502,23 +548,18 @@
        "examples": [
         "mon chargeur",
         "le chargeur",
-        "le téléphone",
-        "mon téléphone",
-        "mes lunettes",
         "mon adaptateur",
-        "mes clés",
-        "mon passeport",
-        "mes papiers",
         "les écouteurs",
-        "mon livre",
-        "la batterie"
+        "la batterie",
+        "mes écouteurs",
+        "le câble"
        ],
        "react": [
         [
-         "Le chargeur, grand classique.",
-         "The charger, great classic.",
-         "Das Ladegerät, ein Klassiker.",
-         "充电器，经典款。"
+         "Haha, tout le monde oublie ça !",
+         "Haha, everybody forgets that!",
+         "Haha, das vergisst jeder!",
+         "哈哈，大家都忘这个！"
         ]
        ],
        "next": "@end"
@@ -541,10 +582,10 @@
        ],
        "react": [
         [
-         "Ça se rachète.",
-         "You can rebuy it.",
-         "Kann man nachkaufen.",
-         "可以再买。"
+         "Bon, une petite excuse pour aller dans les magasins !",
+         "Well, a little excuse to go shopping!",
+         "Na, eine kleine Ausrede zum Einkaufen!",
+         "好吧，正好有借口去逛商店！"
         ]
        ],
        "next": "@end"
@@ -565,10 +606,32 @@
        ],
        "react": [
         [
-         "Malin !",
-         "Clever!",
-         "Schlau!",
-         "聪明！"
+         "Alors là, bravo !",
+         "Well done, really!",
+         "Na dann, bravo!",
+         "那可真厉害！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "papers",
+       "examples": [
+        "mon passeport",
+        "mes papiers",
+        "mes clés",
+        "mes lunettes",
+        "mon téléphone",
+        "mon argent",
+        "mes médicaments",
+        "mon billet"
+       ],
+       "react": [
+        [
+         "Aïe, ça, c’est la panique !",
+         "Ouch, that means panic!",
+         "Autsch, da bricht Panik aus!",
+         "哎呀，那可要慌了！"
         ]
        ],
        "next": "@end"
@@ -580,30 +643,30 @@
      ],
      "back": [
       [
-       "Mon parapluie, toujours.",
-       "My umbrella, always.",
-       "Meinen Regenschirm, immer.",
-       "我的雨伞，总是忘。"
+       "Mon parapluie ! Et il pleut, bien sûr.",
+       "My umbrella! And it rains, of course.",
+       "Meinen Schirm! Und es regnet natürlich.",
+       "雨伞！然后当然就下雨了。"
       ]
      ],
      "taken": [
       [
-       "Moi, j’oublie mon parapluie à chaque voyage.",
-       "I forget my umbrella on every trip.",
-       "Ich vergesse auf jeder Reise meinen Schirm.",
-       "每次旅行我都忘了带伞。"
+       "On peut toujours l’acheter là-bas !",
+       "You can always buy it there!",
+       "Man kann es immer noch dort kaufen!",
+       "到了再买也行！"
       ],
       [
-       "Une fois, j’ai oublié mes chaussures dans un train.",
-       "Once I left my shoes on a train.",
-       "Einmal habe ich meine Schuhe im Zug vergessen.",
-       "有一回我把鞋落在火车上。"
+       "C’est quand on arrive qu’on y pense !",
+       "You only think of it when you arrive!",
+       "Man denkt erst daran, wenn man ankommt!",
+       "总是到了才想起来！"
       ],
       [
-       "Moi, c’est le parapluie, je n’y peux rien.",
-       "Mine is the umbrella, I cannot help it.",
-       "Bei mir ist es der Schirm, ich kann nichts dafür.",
-       "我就是忘伞，没办法。"
+       "La prochaine fois, fais une liste !",
+       "Make a list next time!",
+       "Mach nächstes Mal eine Liste!",
+       "下次列个清单吧！"
       ]
      ]
     }
@@ -632,10 +695,10 @@
     ],
     "react": [
      [
-      "Ah, on dort ailleurs !",
-      "Ah, sleeping elsewhere!",
-      "Ah, man schläft woanders!",
-      "啊，要睡在别处！"
+      "Oh, dormir ailleurs, ça sent les vacances !",
+      "Oh, sleeping somewhere else, that smells of holidays!",
+      "Oh, woanders schlafen, das riecht nach Urlaub!",
+      "哦，在外面过夜，有度假的味道！"
      ]
     ],
     "next": "s1",
@@ -680,18 +743,18 @@
      "id": "s1",
      "say": [
       [
-       "Tu fais quoi en arrivant ?",
-       "What do you do on arriving?",
-       "Was machst du bei der Ankunft?",
-       "到了以后你先做什么？"
+       "C’est quoi, ta première envie en arrivant ?",
+       "What is the first thing you want when you arrive?",
+       "Worauf hast du als Erstes Lust, wenn du ankommst?",
+       "一到那儿，你最先想做什么？"
       ]
      ],
      "again": [
       [
-       "Quand tu arrives, tu commences par quoi ?",
-       "When you arrive, what do you start with?",
-       "Wenn du ankommst, womit fängst du an?",
-       "到了以后你从什么开始？"
+       "Tu poses ta valise, et après ?",
+       "You put down your suitcase, and then?",
+       "Du stellst den Koffer ab, und dann?",
+       "放下行李之后呢？"
       ]
      ],
      "expects": [
@@ -711,10 +774,10 @@
        ],
        "react": [
         [
-         "Tout ranger d’abord.",
-         "Unpack first.",
-         "Erst alles einräumen.",
-         "先收拾东西。"
+         "Oh, tu es quelqu’un de bien organisé !",
+         "Oh, you are an organised person!",
+         "Oh, du bist gut organisiert!",
+         "哦，你真是个有条理的人！"
         ]
        ],
        "next": "s2"
@@ -730,17 +793,14 @@
         "je fais un tour",
         "je sors me promener",
         "je vais voir la ville",
-        "je cherche un café",
-        "je vais manger",
-        "je sors dehors",
         "j'explore"
        ],
        "react": [
         [
-         "Dehors, bravo.",
-         "Out, well done.",
-         "Raus, Bravo.",
-         "出门，好样的。"
+         "Oui ! On dormira plus tard.",
+         "Yes! We can sleep later.",
+         "Ja! Schlafen kann man später.",
+         "对！晚点再睡。"
         ]
        ],
        "next": "s2"
@@ -762,10 +822,32 @@
        ],
        "react": [
         [
-         "On se pose d’abord.",
-         "You settle first.",
-         "Man ruht sich zuerst aus.",
-         "先歇一下。"
+         "Après la route, ça fait tellement de bien.",
+         "After the journey that feels so good.",
+         "Nach der Fahrt tut das so gut.",
+         "赶完路，这样太舒服了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "je vais manger",
+        "je cherche un café",
+        "manger",
+        "j'ai faim",
+        "boire un café",
+        "je cherche un restaurant",
+        "je vais au restaurant",
+        "un bon repas"
+       ],
+       "react": [
+        [
+         "Le ventre d’abord, tu as tout compris !",
+         "The stomach first, you have got it right!",
+         "Erst der Bauch, du hast es verstanden!",
+         "先填肚子，你太懂了！"
         ]
        ],
        "next": "s2"
@@ -776,30 +858,30 @@
      ],
      "back": [
       [
-       "Moi, d’abord, je regarde par la fenêtre pour voir la vue.",
-       "First, I look out of the window to see the view.",
-       "Zuerst schaue ich aus dem Fenster, um die Aussicht zu sehen.",
-       "我先看窗外，看看景色。"
+       "Moi, je cours à la fenêtre pour voir la vue. Et j’essaie le lit !",
+       "I run to the window to see the view. And I try out the bed!",
+       "Ich laufe zum Fenster und schaue mir die Aussicht an. Und dann teste ich das Bett!",
+       "我会跑到窗边看风景，然后试试床！"
       ]
      ],
      "taken": [
       [
-       "Les premières minutes donnent le ton du séjour.",
-       "The first minutes set the tone of the stay.",
-       "Die ersten Minuten geben dem Aufenthalt den Ton.",
-       "刚到的头几分钟，决定了整个停留的基调。"
+       "C’est le meilleur moment, juste quand on arrive !",
+       "That is the best moment, right when you arrive!",
+       "Das ist der schönste Moment, gleich nach der Ankunft!",
+       "刚到的那一刻最棒了！"
       ],
       [
-       "Moi, à l’hôtel, je regarde d’abord par la fenêtre.",
-       "At a hotel I first look out of the window.",
-       "Im Hotel schaue ich zuerst aus dem Fenster.",
-       "住酒店，我先看窗外。"
+       "Moi, à Turin, j’ai mis dix minutes à trouver la lumière.",
+       "In Turin it took me ten minutes to find the light.",
+       "In Turin habe ich zehn Minuten nach dem Lichtschalter gesucht.",
+       "在都灵，我花了十分钟才找到灯的开关。"
       ],
       [
-       "Moi, je défais mon petit sac en dix minutes.",
-       "I unpack my small bag in ten minutes.",
-       "Ich packe meine kleine Tasche in zehn Minuten aus.",
-       "我十分钟就把小包整理好。"
+       "Et on prend le petit-déjeuner au lit, si on peut !",
+       "And breakfast in bed, if you can!",
+       "Und Frühstück im Bett, wenn es geht!",
+       "能的话，还要在床上吃早餐！"
       ]
      ]
     },
@@ -807,18 +889,18 @@
      "id": "s2",
      "say": [
       [
-       "Tu dors bien en voyage ?",
-       "Do you sleep well when travelling?",
-       "Schläfst du gut auf Reisen?",
-       "旅行时你睡得好吗？"
+       "Tu dors bien, quand tu n’es pas chez toi ?",
+       "Do you sleep well when you are not at home?",
+       "Schläfst du gut, wenn du nicht zu Hause bist?",
+       "不在家的时候你睡得好吗？"
       ]
      ],
      "again": [
       [
-       "La première nuit, ça se passe comment ?",
-       "The first night, how does it go?",
-       "Wie ist die erste Nacht?",
-       "第一个晚上过得怎么样？"
+       "La première nuit, tu arrives à dormir ?",
+       "Can you sleep on the first night?",
+       "Kannst du in der ersten Nacht schlafen?",
+       "第一晚你睡得着吗？"
       ]
      ],
      "expects": [
@@ -840,10 +922,10 @@
        ],
        "react": [
         [
-         "Tu dors partout, tu as de la chance.",
-         "You sleep anywhere, lucky you.",
-         "Du schläfst überall, Glückspilz.",
-         "到哪都睡得着，你真幸运。"
+         "Tu as de la chance, garde ce talent !",
+         "You are lucky, hold on to that talent!",
+         "Du hast Glück, behalt dieses Talent!",
+         "你真幸运，这可是天赋！"
         ]
        ],
        "next": "@end",
@@ -866,10 +948,10 @@
        ],
        "react": [
         [
-         "Un nouveau lit, ça prend du temps.",
-         "A new bed takes time.",
-         "Ein neues Bett braucht Zeit.",
-         "陌生的床，要点时间。"
+         "Pareil, mon oreiller me manque tout de suite.",
+         "Same here, I miss my pillow at once.",
+         "Geht mir auch so, mir fehlt sofort mein Kissen.",
+         "一样，我马上就想念自己的枕头。"
         ]
        ],
        "next": "@end",
@@ -882,30 +964,30 @@
      ],
      "back": [
       [
-       "Oui, mais jamais la première nuit.",
-       "Yes, but never the first night.",
-       "Ja, aber nie in der ersten Nacht.",
-       "睡得好，不过头一晚除外。"
+       "La première nuit, j’écoute tous les bruits. Après, ça va !",
+       "On the first night I listen to every noise. After that I am fine!",
+       "In der ersten Nacht höre ich jedes Geräusch. Danach geht es!",
+       "第一晚我会听着每个声响。之后就好了！"
       ]
      ],
      "taken": [
       [
-       "Moi, la première nuit, je dors mal, partout.",
-       "The first night I sleep badly, anywhere.",
-       "In der ersten Nacht schlafe ich überall schlecht.",
-       "第一晚我到哪都睡不好。"
+       "Il y a des lits mous, des lits durs, c’est la loterie !",
+       "There are soft beds, hard beds, it is a lottery!",
+       "Es gibt weiche Betten und harte Betten, das ist eine Lotterie!",
+       "床有软有硬，全靠运气！"
       ],
       [
-       "Moi, à l’hôtel, je cherche d’abord la prise près du lit.",
-       "At a hotel I first look for the plug by the bed.",
-       "Im Hotel suche ich zuerst die Steckdose am Bett.",
-       "住酒店，我先找床边的插座。"
+       "L’important, c’est d’être en forme pour visiter !",
+       "The main thing is to be fit for sightseeing!",
+       "Hauptsache, du bist fit fürs Sightseeing!",
+       "重要的是有精神去逛！"
       ],
       [
-       "On s’habitue vite quand on est fatigué.",
-       "One gets used to it fast when tired.",
-       "Man gewöhnt sich schnell, wenn man müde ist.",
-       "累了的时候，很快就习惯了。"
+       "Prends des bouchons d’oreilles, on ne sait jamais.",
+       "Take earplugs, you never know.",
+       "Nimm Ohrstöpsel mit, man weiß ja nie.",
+       "带副耳塞吧，以防万一。"
       ]
      ]
     }
