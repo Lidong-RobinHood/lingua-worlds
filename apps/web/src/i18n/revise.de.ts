@@ -8,6 +8,7 @@ export const reviseDe: Record<ReviseKey, string> = {
   'revise.progress': '{n} von {total} geschafft',
   'revise.fromMemory': 'Aus dem Gedächtnis',
   'revise.comesBack': 'Kommt bald wieder',
+  'revise.rightSoon': 'Richtig. Kommt bald wieder',
   'revise.hear': 'Nochmal hören',
   'revise.once': 'Noch einmal',
   'revise.result': '{n} von {total} aus dem Gedächtnis',

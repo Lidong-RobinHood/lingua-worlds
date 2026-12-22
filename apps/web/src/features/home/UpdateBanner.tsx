@@ -12,8 +12,11 @@ export function UpdateBanner() {
   const s = useServices();
   const { t } = useI18n();
   const [ready, setReady] = useState(false);
+  // offered only while online: right after an update the app fetches the new version's language files (ADR-0097)
+  const [online, setOnline] = useState(s.online?.get() ?? true);
   useEffect(() => s.updateReady.subscribe(setReady), [s]);
-  if (!ready) return null;
+  useEffect(() => s.online?.subscribe(setOnline), [s]);
+  if (!ready || !online) return null;
   return (
     <div className="card row update-banner" role="status" data-testid="update-banner">
       <Icon name="sparkle" size={20} />

@@ -14,6 +14,8 @@ import { Skeleton } from '../ui/components/Screen';
 const NeedsInternet = lazy(() => import('../ui/components/NeedsInternet').then((m) => ({ default: m.NeedsInternet })));
 import { ModeToggle } from '../ui/components/ModeToggle';
 import { FREE_TALK } from '../state/releaseFlags';
+import { ScreenBoundary } from '../ui/components/ScreenBoundary';
+import { warmTalks } from './warmTalks';
 
 // UI_SPEC §10: every screen is its own chunk, loaded when first opened.
 const Onboarding = lazy(() => import('../features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
@@ -153,6 +155,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   const profileId = profile.profile?.id;
   const pathNow = useRef(s.path);
   pathNow.current = s.path;
+  const uiLangNow = useRef(uiLang);
+  uiLangNow.current = uiLang;
   useEffect(() => {
     if (!contentReady || !profileId) return;
     let live = true;
@@ -165,6 +169,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
           const onTab = ['', 'learn', 'progress', 'settings'].includes(parsePath(pathNow.current).segments[0] ?? '');
           await s.services.runner.prepareNext({ profileId, lang, drop: onTab, ...(manifest ? { manifest } : {}), fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
         }
+        if (live && (s.services.online?.get() ?? true)) void warmTalks(s.services.packs.filter((p) => langKey.split(',').includes(p.pack.manifest.lang)), uiLangNow.current);
       })();
     }, 3000);
     return () => {
@@ -284,7 +289,9 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
           <ToastHost>
             <Suspense fallback={null}>
               <JourneyShell tab={tab} uiLang={uiLang} lang={current}>
-                <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                <ScreenBoundary at={s.path} online={() => s.services.online?.get() ?? true} onRetry={s.services.reload}>
+                  <Suspense fallback={<Skeleton label={i18n.t('common.loading')} />}>{screen}</Suspense>
+                </ScreenBoundary>
               </JourneyShell>
             </Suspense>
           </ToastHost>

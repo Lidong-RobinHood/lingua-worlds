@@ -3,11 +3,11 @@
 import { EmptyState } from './EmptyState';
 import { useI18n } from '../../state/i18n';
 
-export function NeedsInternet({ onRetry }: { onRetry?: () => void }) {
+export function NeedsInternet({ onRetry, failed = false }: { onRetry?: () => void; /** there is a connection, the page itself failed */ failed?: boolean }) {
   const { t } = useI18n();
   return (
     <div role="status" data-testid="needs-internet">
-      <EmptyState>{t('offline.needs')}</EmptyState>
+      <EmptyState>{t(failed ? 'offline.failed' : 'offline.needs')}</EmptyState>
       {onRetry && (
         <p style={{ textAlign: 'center' }}>
           <button type="button" className="btn btn-secondary" onClick={onRetry} data-testid="needs-internet-retry">

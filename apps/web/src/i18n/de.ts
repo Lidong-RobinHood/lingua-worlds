@@ -47,6 +47,7 @@ export const de: Record<MessageKey, string> = {
   'tile.exam': "Prüfung",
   'common.close': 'Schließen',
   'offline.needs': 'Dafür brauchst du eine Internetverbindung. Dein Fortschritt und alles, was du begonnen hast, bleiben sicher auf diesem Gerät.',
+  'offline.failed': 'Diese Seite konnte nicht geöffnet werden. Dein Fortschritt ist sicher auf diesem Gerät.',
   'offline.retry': 'Nochmal versuchen',
   'common.loading': 'Lädt …',
   "common.unreviewed": "Von KI geschrieben · noch nicht geprüft",

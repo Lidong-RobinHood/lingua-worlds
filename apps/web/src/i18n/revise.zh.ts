@@ -8,6 +8,7 @@ export const reviseZh: Record<ReviseKey, string> = {
   'revise.progress': '已完成 {n}/{total}',
   'revise.fromMemory': '凭记忆答对',
   'revise.comesBack': '很快会再出现',
+  'revise.rightSoon': '答对了，很快会再出现',
   'revise.hear': '再听一遍',
   'revise.once': '再来一次',
   'revise.result': '{total} 个中有 {n} 个凭记忆答对',

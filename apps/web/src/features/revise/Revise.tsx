@@ -378,7 +378,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
           <div className="rv-back card stack" data-testid="revise-back" data-ok={shown.fromMemory ? '1' : '0'}>
             <p className="rv-chip" data-tone={shown.fromMemory ? 'ok' : 'soon'} role="status">
               <Icon name={shown.fromMemory ? 'check' : 'sparkle'} size={20} />
-              {tr(shown.fromMemory ? 'revise.fromMemory' : 'revise.comesBack')}
+              {tr(shown.fromMemory ? 'revise.fromMemory' : ok ? 'revise.rightSoon' : 'revise.comesBack')}
             </p>
             <div className="rv-sentence">
               {/* the answer is given now: the whole sentence with reading aids, under the learner's mode */}

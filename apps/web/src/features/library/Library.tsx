@@ -87,7 +87,7 @@ export function Library({ lang, rest, query }: { lang: string; rest: string[]; q
   else if (state.status === 'failed')
     body = (
       <div className="card stack" data-testid="lib-failed">
-        <p>{tLib('library.failed')}</p>
+        <p>{s.online?.get() === false ? t('offline.needs') : tLib('library.failed')}</p>
         <button type="button" className="btn" onClick={state.retry}>
           {tLib('library.retry')}
         </button>

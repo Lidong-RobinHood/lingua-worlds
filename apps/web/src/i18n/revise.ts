@@ -8,6 +8,7 @@ export const reviseEn = {
   'revise.progress': '{n} of {total} done',
   'revise.fromMemory': 'From memory',
   'revise.comesBack': 'It comes back soon',
+  'revise.rightSoon': 'Right. It comes back soon',
   'revise.hear': 'Hear it again',
   'revise.once': 'Once more',
   'revise.result': '{n} of {total} from memory',

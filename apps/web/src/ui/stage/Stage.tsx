@@ -136,7 +136,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     const io = new IntersectionObserver((e) => {
       visible.current = !!e[e.length - 1]?.isIntersecting;
       if (visible.current) draw();
-    });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }); // drawn again while it scrolls in and out (release check S3)
     io.observe(box);
     const lose = (e: Event) => {
       e.preventDefault();
