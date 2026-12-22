@@ -48,6 +48,7 @@ function linesOf(t: Thread): PLine[] {
       out.push({ line, kind, thread: t });
     });
   add(t.opener.react, 'open');
+  add(t.start, 'open');
   for (const s of t.steps.values()) {
     add(s.say, 'say');
     add(s.again, 'again');

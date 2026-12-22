@@ -137,13 +137,21 @@
    "ですか",
    "ますか",
    "でしょうか",
-   "何",
    "どこ",
    "誰",
    "どんな",
    "いくつ",
    "なぜ",
-   "どうして"
+   "どうして",
+   "何が",
+   "何を",
+   "何の",
+   "何で",
+   "何時",
+   "何歳",
+   "何人",
+   "何色",
+   "何か"
   ],
   "back": [
    "あなたは",
@@ -224,6 +232,14 @@
    "ないですか",
    "ないでください",
    "いただきません"
+  ],
+  "change": [
+   "ほかの話",
+   "別の話",
+   "他の話",
+   "話を変え",
+   "話題を変え",
+   "ほかのこと"
   ]
  },
  "about": {
@@ -4832,6 +4848,112 @@
      }
     }
    ]
+  },
+  {
+   "id": "hungry",
+   "examples": [
+    "おなかがすきました",
+    "おなかがすいています",
+    "とてもおなかがすきました",
+    "おなかぺこぺこです",
+    "お腹がすいた",
+    "おなかがすいてきました",
+    "少しおなかがすいています",
+    "ちょっとおなかがすいてきました",
+    "おなかがすいたので"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.hungry.react.1",
+     "text": "では、おいしいものを食べましょう。",
+     "gloss": {
+      "en": "Then let us eat something tasty.",
+      "de": "Dann iss etwas Leckeres.",
+      "zh": "那就去吃点好吃的吧。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.hungry.react.2",
+     "text": "聞いているだけで、おなかがすきますね。",
+     "gloss": {
+      "en": "Just hearing it makes me hungry.",
+      "de": "Schon beim Zuhören bekomme ich Hunger.",
+      "zh": "光听着就饿了呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.hungry.ask.1",
+     "text": "何が食べたいですか？",
+     "gloss": {
+      "en": "What would you like to eat?",
+      "de": "Was möchtest du essen?",
+      "zh": "你想吃什么？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.hungry.ask.2",
+     "text": "家に、何かおいしいものがありますか？",
+     "gloss": {
+      "en": "Is there something tasty at home?",
+      "de": "Gibt es zu Hause etwas Leckeres?",
+      "zh": "家里有什么好吃的吗？"
+     }
+    }
+   ]
+  },
+  {
+   "id": "noAppetite",
+   "examples": [
+    "食べたくないです",
+    "食欲がありません",
+    "今日は食べられません",
+    "おなかがすいていません",
+    "今日は何も食べていません",
+    "食欲がないです",
+    "食べる気がしません"
+   ],
+   "react": [
+    {
+     "id": "ja.chat.meaning.noAppetite.react.1",
+     "text": "今日は、無理しなくていいですよ。ゆっくりしましょう。",
+     "gloss": {
+      "en": "Today you need not force yourself. Let us take it slow.",
+      "de": "Heute musst du dich nicht zwingen. Lass es ruhig angehen.",
+      "zh": "今天不用勉强，慢慢来。"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noAppetite.react.2",
+     "text": "そういう日もありますよね。",
+     "gloss": {
+      "en": "There are such days.",
+      "de": "Solche Tage gibt es.",
+      "zh": "有这样的日子呢。"
+     }
+    }
+   ],
+   "ask": [
+    {
+     "id": "ja.chat.meaning.noAppetite.ask.1",
+     "text": "大丈夫ですか？",
+     "gloss": {
+      "en": "Are you all right?",
+      "de": "Geht es dir gut?",
+      "zh": "你还好吗？"
+     }
+    },
+    {
+     "id": "ja.chat.meaning.noAppetite.ask.2",
+     "text": "今日は、何かありましたか？",
+     "gloss": {
+      "en": "Did something happen today?",
+      "de": "Ist heute etwas passiert?",
+      "zh": "今天发生什么事了吗？"
+     }
+    }
+   ]
   }
  ],
  "care": [
@@ -5436,7 +5558,11 @@
    "うまくいっていません",
    "うまくいかなくて",
    "上手くいきません",
-   "うまく行きません"
+   "うまく行きません",
+   "しなくなり",
+   "食べなくなり",
+   "行かなくなり",
+   "できなくなり"
   ],
   "story": [
    "映画",

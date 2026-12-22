@@ -1,11 +1,17 @@
 // ADR-0102: the hosted conversation threads of this pack pass the validator in its fast form (schema, graph, length, register,
 // facts, landing of every example). The full form (near duplicates) is `pnpm chat:check ja`.
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkThreads, type RawThreadFile } from '@lw/core/tutor';
 import { threadFileSchema } from '@lw/core/tutor-schema';
 import { pack } from '../src/index';
 
-const raw = import.meta.glob('../content/threads/[!_]*.json', { eager: true, import: 'default' }) as Record<string, RawThreadFile>;
+const dir = new URL('../content/threads/', import.meta.url);
+const raw: Record<string, RawThreadFile> = Object.fromEntries(
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as RawThreadFile]),
+);
 
 describe('ja threads', () => {
   const files = Object.entries(raw).map(([k, v]) => ({ file: k.split('/').pop()!, raw: v, bytes: JSON.stringify(v).length }));

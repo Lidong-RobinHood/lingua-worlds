@@ -47,6 +47,7 @@ export const packChatSchema = z
         dunno: phrases,
         neg: phrases,
         negOk: z.array(z.string().min(1)),
+        change: phrases.optional(),
         name: z.array(pattern).min(1),
         place: z.array(pattern).min(1),
       })

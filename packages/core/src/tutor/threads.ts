@@ -49,6 +49,8 @@ export interface RawThread {
   /** the learner starts the thread with a statement */
   opener: { examples: string[]; keys?: string[][]; react: RawLine[]; next: string };
   first: string;
+  /** only a thread with `start` can be begun by the partner: one statement of its own (no question) said before the first step's question */
+  start?: RawLine[];
   /** "anything else" lines for every step of the thread that has no `other` of its own (at least 3) */
   other?: RawLine[];
   steps: RawStep[];
@@ -88,6 +90,7 @@ export interface Thread {
   title: Record<string, string>;
   opener: { examples: string[]; keys?: string[][]; react: ChatLine[]; next: string };
   first: string;
+  start: ChatLine[];
   steps: Map<string, Step>;
   recall: { fact: string; line: ChatLine }[];
 }
@@ -139,6 +142,7 @@ export function expandThreadFile(raw: RawThreadFile, file: string, lang: string,
       title,
       opener: { examples: t.opener.examples, ...(t.opener.keys ? { keys: t.opener.keys } : {}), react: lines(t.opener.react, 'open'), next: t.opener.next },
       first: t.first,
+      start: lines(t.start ?? [], 'start'),
       steps,
       recall: (t.recall ?? []).map((r, i) => ({ fact: r[0], line: expandLine(r.slice(1), `${base}.recall.${i + 1}`, support) })),
     };

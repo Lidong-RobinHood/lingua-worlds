@@ -4,19 +4,10 @@
 // `*` makes a stem. Harmless idioms ("me muero de hambre", "死ぬほど眠い") are blanked out first (`benign`); a line that talks about
 // a film or a book without a first-person word is a story, not the learner (`story` / `self`). When in doubt the answer is
 // danger: the caller shows the calm danger line. Pure; no language literals here, all words are pack data.
+import type { DangerParts } from './chatTypes';
 import { NO_SPACE_SCRIPT, slipDistance, type Prepared } from './textTools';
 
-export interface DangerParts {
-  parts: Record<string, string[]>;
-  /** each rule: the part names that must ALL be present within `window` words (characters without spaces ×2) */
-  rules: string[][];
-  window: number;
-  /** harmless phrases blanked out before reading */
-  benign: string[];
-  /** words that make a line a story about somebody else when no `self` word is there */
-  story: string[];
-  self: string[];
-}
+export type { DangerParts } from './chatTypes';
 
 type Prep = (text: string) => Prepared;
 

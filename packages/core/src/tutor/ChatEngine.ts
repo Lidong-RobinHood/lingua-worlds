@@ -161,7 +161,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
         for (let k = line.dense.indexOf(q.dense); k >= 0; k = line.dense.indexOf(q.dense, k + 1)) if (k >= lo && k <= hi) return true;
       } else {
         const k = this.phraseAt(line, ng, false, 99);
-        if (k >= lo && k < hi) return true;
+        if (k >= 0 && k >= lo && k < hi) return true;
       }
     }
     return false;
@@ -301,6 +301,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return undefined;
   }
 
+  private endedAt = -9;
   private knownWords?: Set<string>;
   /** A one-word cue that matches only through a one-letter slip, where the learner's word is itself a word of a topic ("salade" for "malade"): no news. */
   private slipOfKnownWord(line: Prepared, ph: string): boolean {
@@ -311,12 +312,15 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return at >= 0 && this.knownWords.has(line.tokens[at]!);
   }
 
+  /** the last line is (nearly) word for word one of the meaning's example lines */
+  private meaningSure = false;
   private meaningIntents?: DialogueIntent[];
   /** The general meaning whose example lines the learner's line matches (fuzzy, the same matcher as the dialogues). */
   private meaningOf(raw: string): string | undefined {
     this.meaningIntents ??= this.data.meanings.filter((m) => m.examples.length).map((m) => ({ id: m.id, meaning: {}, accepts: m.examples, next: '', model: { text: '', gloss: {} } }));
     if (!this.meaningIntents.length) return undefined;
     const r = this.matcher.match(raw, this.meaningIntents);
+    this.meaningSure = r.verdict === 'match' && !!r.best && r.best.confidence >= 0.97;
     return r.verdict === 'match' && r.best ? r.best.id : undefined;
   }
 
@@ -344,7 +348,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   private newTopic(): TutorText | undefined {
     const pool = this.data.topics.filter((t) => !this.opened.has(t.id) && !this.disliked.has(t.id) && t.open.some((l) => !this.used.has(l.id)));
     // topics that exist only as threads (their files are in memory): the partner starts one of their threads
-    const only = this.lib ? this.lib.topics.filter((id) => !this.topics.has(id) && !this.opened.has(id) && !this.disliked.has(id) && this.freeThreads(id).length) : [];
+    const only = this.lib ? this.lib.topics.filter((id) => !this.topics.has(id) && !this.opened.has(id) && !this.disliked.has(id) && this.freeThreads(id, true).length) : [];
     const n = pool.length + only.length;
     if (!n) return undefined;
     const k = Math.min(n - 1, Math.floor(this.rng.next() * n));
@@ -524,6 +528,16 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (topic && r.mood === 'dislike') this.disliked.add(topic.id);
     if (topic && r.mood === 'like') if (!this.liked.has(topic.id)) this.liked.set(topic.id, false);
 
+    // "let us talk about something else": any thread ends, the partner opens another subject
+    const c0 = this.data.cues.change;
+    const l0 = this.prep(raw);
+    if (c0?.length && (l0.chars || NO_SPACE_SCRIPT.test(l0.dense) ? Array.from(l0.dense).length <= 20 : l0.tokens.length <= 8) && c0.some((ph) => this.phrase(l0, ph, false, 6))) {
+      this.act = undefined;
+      this.misses = 0;
+      const b = this.general('bridge', slots());
+      const open = this.newTopic();
+      if (open) return done('start', [b, open].filter((l): l is TutorText => !!l));
+    }
     const th = this.lib && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
     if (th) {
@@ -568,12 +582,13 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     } else if (r.greet && r.mood === 'mention' && !r.feel && this.learnerTurns <= 2 && this.shortLine(raw)) {
       first = this.general('greet', slots());
       kind = 'greet';
+    } else if (r.meaning && this.meaningLine(r.meaning, slots()) && (this.short(this.prep(raw)) || r.mood === 'mention' || this.meaningSure)) {
+      // a meaning the pack describes ("tengo hambre", "perdí el autobús") is more exact than the general feeling words
+      first = this.meaningLine(r.meaning, slots(), true);
+      kind = 'meaning';
     } else if (r.feel && (r.mood === 'mention' || (r.mood === 'past' && this.short(this.prep(raw))))) {
       first = this.general(r.feel === 'good' ? 'feelGood' : 'feelBad', slots());
       kind = 'feel';
-    } else if (r.meaning && this.meaningLine(r.meaning, slots()) && (this.short(this.prep(raw)) || r.mood === 'mention')) {
-      first = this.meaningLine(r.meaning, slots(), true);
-      kind = 'meaning';
     } else if (topic && r.neg && r.mood !== 'dislike') {
       // a negative statement about a topic: understood, never cheered, and the next question is not about what was just said
       first = this.general('negAck', slots());
@@ -686,7 +701,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   /** Every `recallEvery`-th turn: remember a like from earlier in this chat (once per topic). */
   private recallTurn(now: string | undefined): TutorText | undefined {
     if (this.learnerTurns % CHAT.recallEvery !== 0) return undefined;
-    const fact = this.threadRecall();
+    const fact = this.learnerTurns - this.endedAt >= 3 ? this.threadRecall() : undefined;
     if (fact) return fact;
     for (const [id, recalled] of this.liked) {
       if (recalled || id === now) continue;
@@ -717,8 +732,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   get threadFacts(): string[] {
     return [...this.facts];
   }
-  private freeThreads(topic: string): Thread[] {
-    return (this.lib?.threadsOf(topic) ?? []).filter((t) => !this.threadsDone.has(t.id) && levelRank(t.level) <= levelRank(this.level));
+  /** `starting`: only the threads the partner can begin by itself (they have a `start` line of their own). */
+  private freeThreads(topic: string, starting = false): Thread[] {
+    return (this.lib?.threadsOf(topic) ?? []).filter((t) => !this.threadsDone.has(t.id) && levelRank(t.level) <= levelRank(this.level) && (!starting || t.start.length > 0));
   }
   /** Files to load BEFORE this line is read: the thread the line opens, the topics it names. */
   filesFor(text: string): string[] {
@@ -806,17 +822,24 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     return this.sayStep(thread, from);
   }
   private endThread(thread: Thread): void {
+    this.endedAt = this.learnerTurns;
     this.threadsDone.add(thread.id);
     this.act = undefined;
   }
   /** The partner starts one of the topic's threads (level at most `level`), instead of a plain follow-up question. */
   private startPartnerThread(topic: string | undefined): TutorText | undefined {
     if (!this.lib || !topic) return undefined;
-    const free = this.freeThreads(topic);
+    const free = this.freeThreads(topic, true);
     if (!free.length) return undefined;
     const t = free[Math.min(free.length - 1, Math.floor(this.rng.next() * free.length))]!;
     if (this.topics.has(topic)) this.current = topic;
-    return this.beginThread(t, t.first);
+    const lead = this.pick(t.start);
+    const q = this.beginThread(t, t.first);
+    if (!q || !lead) return q;
+    // one turn line: the partner's own sentence, then the question of the first step
+    const gloss: Record<string, string> = {};
+    for (const k of Object.keys(q.gloss)) gloss[k] = `${lead.gloss[k] ?? ''} ${q.gloss[k]}`.trim();
+    return { text: `${lead.text} ${q.text}`, gloss };
   }
   private threadRecall(): TutorText | undefined {
     const lib = this.lib;
@@ -839,7 +862,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
         return undefined;
       }
       // "and you?": the partner's own answer, the step stays
-      if (r.back && this.short(line) && step.back.length) {
+      if (r.back && this.short(line) && (!(line.chars || NO_SPACE_SCRIPT.test(line.dense)) || Array.from(line.dense).length <= 9) && step.back.length) {
         const b = this.again(step.back, slots);
         if (b) return { first: b, second: undefined };
       }

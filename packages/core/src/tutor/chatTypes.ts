@@ -3,7 +3,6 @@
 // in every language: `{name}` (a name), `{place}` (a place name) and `{word}` (the learner's own word, quoted). The engine
 // never writes target-language text of its own.
 import type { TutorText } from './types';
-import type { DangerParts } from './chatDanger';
 
 export interface ChatLine extends TutorText {
   /** `<lang>.chat.<scope>.<field>.<n>`: used for "never repeat a line" and in reports */
@@ -69,6 +68,8 @@ export interface ChatCues {
   neg: string[];
   /** phrases that contain a negation word but are not negative ("pas mal") */
   negOk: string[];
+  /** "let us talk about something else": asks for another subject (a short line with one of these changes the topic) */
+  change?: string[];
   name: ChatPattern[];
   place: ChatPattern[];
 }
@@ -204,4 +205,17 @@ export interface ThreadRules {
   facts: string[];
   /** formula openings of a reaction that sound like a script ("Qué interesante") */
   formula: string[];
+}
+
+/** Danger recognised from parts (chatDanger.ts): word groups and the rules that combine them. */
+export interface DangerParts {
+  parts: Record<string, string[]>;
+  /** each rule: the part names that must ALL be present within `window` words (characters without spaces ×2) */
+  rules: string[][];
+  window: number;
+  /** harmless phrases blanked out before reading */
+  benign: string[];
+  /** words that make a line a story about somebody else when no `self` word is there */
+  story: string[];
+  self: string[];
 }

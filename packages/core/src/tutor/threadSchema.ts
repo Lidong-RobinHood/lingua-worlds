@@ -35,6 +35,7 @@ const threadSchema = z
     title: line,
     opener: z.object({ examples: z.array(z.string().min(1).max(160)).min(5), keys: keys.optional(), react: lines(1), next: z.string().regex(/^[a-z0-9-]+$/) }).strict(),
     first: slug,
+    start: lines(1).max(2).optional(),
     other: lines(3).optional(),
     steps: z.array(stepSchema).min(2).max(7),
     recall: z.array(z.tuple([slug]).rest(z.string().min(1).max(260))).optional(),
