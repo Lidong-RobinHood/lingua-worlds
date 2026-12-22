@@ -77,14 +77,29 @@ for (const [lang, level] of [['es', 'beginner'], ['fr', 'beginner'], ['ja', 'beg
     await startSession(page, 5);
     // one lesson, at most 60 s (JA beginner steps differ per card type: the numbers do not depend on finishing)
     await Promise.race([runSession(page, lang).catch(() => undefined), new Promise((r) => setTimeout(r, 60_000))]);
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(6000); // the next lesson is prepared quietly a few seconds after start
     const cdp = await context.newCDPSession(page);
     await cdp.send('Performance.enable');
     await cdp.send('HeapProfiler.collectGarbage');
     const m = (await cdp.send('Performance.getMetrics')).metrics;
     const heap = m.find((x) => x.name === 'JSHeapUsedSize')!.value;
     const afterLesson = await snapshot(page);
-    const row = { lang, afterStart, afterLesson, heapBytes: heap, transferStart, transferTotal: transfer, byKind };
+    // "How do I say…?" (ADR-0093): open it, wait for the index, then close it again
+    const t0 = Date.now();
+    const net0 = transfer;
+    await page.evaluate(() => (location.hash = '#/phrase'));
+    await page.getByTestId('find-go').waitFor();
+    await page.getByTestId('find-input').fill('where is the station');
+    await page.waitForFunction(() => !document.querySelector('[data-testid=find-preparing]'), undefined, { timeout: 60_000 });
+    const phraseMs = Date.now() - t0;
+    await cdp.send('HeapProfiler.collectGarbage');
+    const phraseHeap = (await cdp.send('Performance.getMetrics')).metrics.find((x) => x.name === 'JSHeapUsedSize')!.value;
+    const phraseTransfer = transfer - net0;
+    await page.evaluate(() => (location.hash = '#/'));
+    await page.waitForTimeout(1500);
+    await cdp.send('HeapProfiler.collectGarbage');
+    const afterPhraseHeap = (await cdp.send('Performance.getMetrics')).metrics.find((x) => x.name === 'JSHeapUsedSize')!.value;
+    const row = { lang, afterStart, afterLesson, heapBytes: heap, transferStart, transferTotal: transfer, byKind, phrase: { ms: phraseMs, heapOpen: phraseHeap, heapClosed: afterPhraseHeap, transfer: phraseTransfer } };
     const all = existsSync(OUT!) ? (JSON.parse(readFileSync(OUT!, 'utf8')) as unknown[]) : [];
     writeFileSync(OUT!, JSON.stringify([...all.filter((x) => (x as { lang: string }).lang !== lang), row], null, 1));
   });

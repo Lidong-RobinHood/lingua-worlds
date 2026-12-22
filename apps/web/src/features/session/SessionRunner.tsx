@@ -303,6 +303,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
       // ADR-0083: the surprise chest is earned where the ring fills — right after the lesson is stored, so chaining
       // lessons through "Next stop" or closing at the stamp moment still earns it (idempotent per day / week)
       .then(() => syncChests(s, profile.id, langs))
+      // ADR-0097: the next lesson is prepared quietly now that this one is stored (while online)
+      .then(() => s.runner.prepareNext({ profileId: profile.id, lang, manifest: pack.manifest, fetch: s.online ? s.online.get() : true }))
       .catch(() => undefined);
   }, [phase, profile, s, lang, minutes, query.context, query.sound, stats.retrievals, floorReport]);
 

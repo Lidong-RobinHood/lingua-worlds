@@ -11,7 +11,7 @@ import { WorldProvider } from '../state/world';
 import { ToastHost } from '../state/toast';
 import { tabOf } from '../ui/components/TabBar';
 import { Skeleton } from '../ui/components/Screen';
-import { NeedsInternet } from '../ui/components/NeedsInternet';
+const NeedsInternet = lazy(() => import('../ui/components/NeedsInternet').then((m) => ({ default: m.NeedsInternet })));
 import { ModeToggle } from '../ui/components/ModeToggle';
 
 // UI_SPEC §10: every screen is its own chunk, loaded when first opened.
@@ -154,7 +154,8 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
       void (async () => {
         for (const lang of langKey.split(',').filter(Boolean)) {
           if (!live) return;
-          await s.services.runner.prepareNext({ profileId, lang, fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
+          const manifest = s.services.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest;
+          await s.services.runner.prepareNext({ profileId, lang, ...(manifest ? { manifest } : {}), fetch: s.services.online ? s.services.online.get() : true }).catch(() => undefined);
         }
       })();
     }, 3000);

@@ -10,8 +10,8 @@ export const LIGHT = {
   /** Sentences kept on the device: units whose review falls due within this many days, or that were practised within this many days. */
   keepDueDays: 2,
   keepRecentDays: 2,
-  /** The next lesson is prepared quietly: this many unmet units at the frontier (plus the reviews due soon). */
-  prefetchFrontier: 12,
+  /** The next lesson is prepared quietly: the planner's frontier asked for this many units (plus the reviews due soon). */
+  prefetchFrontier: 30,
   /** Mock exam: at most this many met units fetch their sentences on top of what the device already holds. */
   mockFetchUnits: 24,
   /** Build time: a hosted sentence piece holds whole units up to about this many bytes of JSON. */
@@ -22,6 +22,7 @@ export const LIGHT = {
 export const LIGHT_CACHES = {
   clips: 'lingua-worlds-clips',
   packCode: 'lingua-worlds-pack-code',
+  clipLists: 'lingua-worlds-clip-lists',
   /** Retired by ADR-0097: whole sentence files cached next to their copy in IndexedDB. */
   legacySentences: 'lingua-worlds-pack-content',
 } as const;

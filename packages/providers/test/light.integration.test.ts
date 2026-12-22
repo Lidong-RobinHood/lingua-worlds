@@ -7,7 +7,8 @@ import type Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
 import { ContentUnavailable, LANG_BACKUP_TABLES, LIGHT, LIGHT_CACHES, SchedulerService, SeedRunner, buildShards, isContentUnavailable, seededRng } from '@lw/core';
 import type { Clock, ContentContextRow, ContentRemote, ContentUnitRow } from '@lw/core';
-import { DexieRepos, trimLightCaches, type CacheStorageLike } from '../src';
+import { DexieRepos } from '../src';
+import { trimLightCaches, type CacheStorageLike } from '../src/light';
 import { freshIdb } from './helpers';
 
 const dir = resolve(__dirname, '../../packs/fr/content/seed');

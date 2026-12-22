@@ -12,7 +12,10 @@ const BUDGET = {
   html: 14 * KB, // HTML + critical CSS (gz)
   initialJs: 150 * KB, // gz
   fonts: 150 * KB, // WOFF2 on first load
-  precache: 1650 * KB, // install without packs (owner decisions 9 Dec 2026: 1536 → 1600 → 1650 KB)
+  // install without packs. ADR-0097 (owner decision 22 Dec 2026, content stays on the web): the clip lists and the pack code
+  // chunks leave the precache (they are fetched with the language a learner opens and kept), so the whole install is the app
+  // alone: 1650 KB + the 400 KB/list allowance below was 2850 KB; the app itself is ~1760 KB, budget 1800 KB.
+  precache: 1800 * KB,
   // + this per bundled language for its clip list clips/<lang>/index.json (owner decisions 10 Dec 2026: 160 KB;
   // 16 Dec 2026: 400 KB, lists stay precached). The allowance is SUMMED across the bundled languages and checked as one
   // total, not per list: the es list (25k clips ≈ 870 KB) is larger than 400 KB on its own and fits because the ja and

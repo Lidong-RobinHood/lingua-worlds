@@ -14,7 +14,6 @@ export * from './platform/web/hashNav';
 export * from './platform/web/deleteAllData';
 export * from './platform/web/locale';
 export * from './platform/web/WebClipPlayer';
-export * from './platform/web/StaticContentRemote';
 export * from './platform/web/sharedAudio';
 export * from './platform/web/WebEpisodePlayer';
 export * from './platform/web/WebRecorder';

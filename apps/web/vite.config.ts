@@ -14,9 +14,11 @@ const base = process.env.VITE_BASE ?? './';
 const packsDir = fileURLToPath(new URL('../../packages/packs', import.meta.url));
 
 // ADR-0097: filled by packChunksPlugin while the bundle is generated, read when the service worker is written
-const packChunkIgnores: string[] = [];
-const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst'; options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds: number } } }[] = [
+const packChunkIgnores: string[] = ['content/**', 'clips/*/index.json'];
+const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate'; options: { cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
+  // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
+  { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
   { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
 ];
 
@@ -58,7 +60,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // ADR-0097: a language's code chunks are cached after first use (packChunksPlugin), not precached; its sentences are
         // hosted in pieces and kept in IndexedDB only (never cached a second time here); recordings: small cache below.
-        globIgnores: packChunkIgnores,
+        globIgnores: packChunkIgnores, // + the hosted sentence pieces (content/…): fetched on demand, never precached
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         runtimeCaching: runtimeRules,
       },
