@@ -1,0 +1,875 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "hermanos",
+   "level": "A1",
+   "title": [
+    "Mis hermanos",
+    "My siblings",
+    "Meine Geschwister",
+    "我的兄弟姐妹"
+   ],
+   "opener": {
+    "examples": [
+     "tengo una hermana",
+     "tengo un hermano",
+     "tengo dos hermanos",
+     "tengo hermanos",
+     "soy hija única",
+     "soy hijo único",
+     "no tengo hermanos",
+     "mi hermana vive lejos",
+     "tengo un hermano mayor",
+     "mi hermano es pequeño",
+     "tengo tres hermanas",
+     "tengo una hermana gemela",
+     "mi hermano se llama Juan",
+     "no tengo hermanos ni hermanas"
+    ],
+    "react": [
+     [
+      "Yo tengo una hermana mayor, Marta.",
+      "I have an older sister, Marta.",
+      "Ich habe eine ältere Schwester, Marta.",
+      "我有一个姐姐，叫玛尔塔。"
+     ],
+     [
+      "Una hermana mayor sabe siempre más que tú.",
+      "An older sister always knows more than you.",
+      "Eine ältere Schwester weiß immer mehr als du.",
+      "姐姐总是比你懂得多。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "hermano",
+      "hermana",
+      "hermanos",
+      "hermanas",
+      "unica",
+      "unico",
+      "gemela",
+      "gemelo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces la casa era solo tuya.",
+      "Then the house was all yours.",
+      "Dann gehörte das Haus ganz dir.",
+      "那房子就全是你的了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Con quién de tu familia hablas más?",
+       "Who in your family do you talk to most?",
+       "Mit wem aus deiner Familie sprichst du am meisten?",
+       "你家里跟谁说话最多？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién te llama más, o a quién llamas más?",
+       "Who calls you most, or whom do you call most?",
+       "Wer ruft dich am meisten an, oder wen rufst du am meisten an?",
+       "谁给你打电话最多，或者你给谁打得最多？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "mother",
+       "examples": [
+        "mi madre",
+        "mi mamá",
+        "con mi madre",
+        "mi mama",
+        "mis padres",
+        "mi padre",
+        "mi papá",
+        "con mi padre"
+       ],
+       "react": [
+        [
+         "Una madre siempre quiere saber qué has comido.",
+         "A mother always wants to know what you have eaten.",
+         "Eine Mutter will immer wissen, was du gegessen hast.",
+         "妈妈总想知道你吃了什么。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sibling",
+       "examples": [
+        "mi hermana",
+        "mi hermano",
+        "con mi hermana",
+        "con mi hermano",
+        "mis hermanos",
+        "mi hermana, claro",
+        "mi hermano mayor"
+       ],
+       "react": [
+        [
+         "Entre hermanos siempre hay algo que contar.",
+         "Between siblings there is always something to tell.",
+         "Unter Geschwistern gibt es immer etwas zu erzählen.",
+         "兄弟姐妹之间总有话可说。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "mis amigos",
+        "un amigo",
+        "con mi amiga",
+        "mi abuela",
+        "mi abuelo",
+        "mi tía",
+        "mi primo",
+        "con mi pareja"
+       ],
+       "react": [
+        [
+         "Esa persona cuenta casi como de la familia.",
+         "That person counts almost as family.",
+         "Diese Person zählt fast zur Familie.",
+         "那个人几乎算是一家人了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Yo hablo mucho con Marta, casi cada día.",
+       "I talk a lot with Marta, almost every day.",
+       "Ich spreche viel mit Marta, fast jeden Tag.",
+       "我常跟玛尔塔说话，几乎每天。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Cada casa tiene su manera de hablarse.",
+       "Every home has its own way of talking.",
+       "Jedes Zuhause hat seine eigene Art zu reden.",
+       "每个家都有自己说话的方式。"
+      ],
+      [
+       "Siempre hay alguien que llama más que los demás.",
+       "There is always someone who calls more than the others.",
+       "Es gibt immer jemanden, der öfter anruft als die anderen.",
+       "总有一个人比别人打得多。"
+      ],
+      [
+       "Así se queda uno cerca aunque haya distancia.",
+       "That is how you stay close even when far away.",
+       "So bleibt man sich nah, auch wenn man weit weg ist.",
+       "这样即使离得远也觉得很近。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Vive cerca de ti?",
+       "Does that person live near you?",
+       "Wohnt diese Person in deiner Nähe?",
+       "那个人住得离你近吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Os veis a menudo?",
+       "Do you see each other often?",
+       "Seht ihr euch oft?",
+       "你们常见面吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, cerca",
+        "en la misma ciudad",
+        "vive aquí",
+        "muy cerca",
+        "vivimos juntos",
+        "en mi barrio"
+       ],
+       "react": [
+        [
+         "Cerca se puede ir a comer sin avisar.",
+         "Close by, you can drop in for lunch without warning.",
+         "Wenn man nah wohnt, kann man ohne Anmeldung zum Essen vorbeigehen.",
+         "住得近，就能不打招呼去吃饭。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "far",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no, lejos",
+        "vive en otro país",
+        "muy lejos",
+        "en otra ciudad",
+        "no, está lejos",
+        "vive fuera"
+       ],
+       "react": [
+        [
+         "Lejos se echa de menos, pero hay videollamadas.",
+         "Far away you miss each other, but there are video calls.",
+         "Weit weg vermisst man sich, aber es gibt Videoanrufe.",
+         "离得远会想念，不过还有视频通话。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "place"
+     ],
+     "back": [
+      [
+       "Marta vive a media hora de mí, en tren.",
+       "Marta lives half an hour from me, by train.",
+       "Marta wohnt eine halbe Stunde von mir entfernt, mit dem Zug.",
+       "玛尔塔住的地方离我坐火车半小时。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Cerca o lejos, la familia siempre queda a mano.",
+       "Near or far, family is always within reach.",
+       "Nah oder fern, die Familie ist immer erreichbar.",
+       "无论远近，家人总在身边。"
+      ],
+      [
+       "Se nota que le tienes cariño.",
+       "You can tell you are fond of that person.",
+       "Man merkt, dass du diese Person gern hast.",
+       "看得出你很喜欢那个人。"
+      ],
+      [
+       "Así da gusto organizar una visita.",
+       "That makes a visit nice to plan.",
+       "So plant man gern einen Besuch.",
+       "这样安排一次拜访就很愉快。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "me-parezco",
+   "level": "A1",
+   "title": [
+    "Me parezco a...",
+    "I look like...",
+    "Ich sehe aus wie...",
+    "我像谁"
+   ],
+   "opener": {
+    "examples": [
+     "me parezco a mi padre",
+     "me parezco a mi madre",
+     "soy como mi abuela",
+     "tengo los ojos de mi madre",
+     "tengo el pelo de mi madre",
+     "tengo la nariz de mi padre",
+     "dicen que soy igual que mi madre",
+     "me parezco a mi hermano",
+     "tengo la sonrisa de mi abuelo",
+     "me parezco a mi tía"
+    ],
+    "react": [
+     [
+      "Yo tengo la risa de mi abuela Lola.",
+      "I have my grandmother Lola's laugh.",
+      "Ich habe das Lachen meiner Oma Lola.",
+      "我有奶奶洛拉的笑声。"
+     ],
+     [
+      "A mí me dicen que tengo la nariz de mi padre.",
+      "They tell me I have my father's nose.",
+      "Man sagt mir, ich hätte die Nase meines Vaters.",
+      "人家说我有爸爸的鼻子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "parezco",
+      "parezca",
+      "como",
+      "igual",
+      "tengo",
+      "ojos",
+      "nariz",
+      "sonrisa",
+      "pelo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues no te pareces a nadie, eso también tiene mérito.",
+      "Then you look like nobody, that is an achievement too.",
+      "Dann siehst du niemandem ähnlich, auch das ist eine Leistung.",
+      "那你谁也不像，这也算本事。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿En qué os parecéis?",
+       "In what do you look alike?",
+       "Worin ähnelt ihr euch?",
+       "你们哪里像？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué tenéis igual?",
+       "What do you have in common?",
+       "Was habt ihr gemeinsam?",
+       "你们有什么一样的地方？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "face",
+       "examples": [
+        "los ojos",
+        "el pelo",
+        "la nariz",
+        "la cara",
+        "la sonrisa",
+        "somos altos",
+        "el color del pelo",
+        "los dos tenemos los ojos azules"
+       ],
+       "react": [
+        [
+         "Con los ojos se reconoce a una familia entera.",
+         "With the eyes you can recognise a whole family.",
+         "An den Augen erkennt man eine ganze Familie.",
+         "看眼睛就能认出一家人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "character",
+       "examples": [
+        "el carácter",
+        "somos muy tranquilos",
+        "somos iguales",
+        "la forma de ser",
+        "los dos hablamos mucho",
+        "la risa",
+        "somos muy simpáticos",
+        "en todo"
+       ],
+       "react": [
+        [
+         "El carácter se hereda más de lo que se cree.",
+         "Character is inherited more than people think.",
+         "Der Charakter wird mehr vererbt, als man denkt.",
+         "性格遗传的比人们想的更多。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Mi abuela y yo tenemos la misma risa.",
+       "My grandmother and I have the same laugh.",
+       "Meine Oma und ich haben dasselbe Lachen.",
+       "我和奶奶笑起来一模一样。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Siempre hay un detalle que lo delata.",
+       "There is always one detail that gives it away.",
+       "Es gibt immer ein Detail, das es verrät.",
+       "总有个小细节露了馅。"
+      ],
+      [
+       "Eso se ve mejor en una foto de familia.",
+       "That shows best in a family photo.",
+       "Das sieht man am besten auf einem Familienfoto.",
+       "这在全家福里看得最清楚。"
+      ],
+      [
+       "Cada uno lleva algo de los demás.",
+       "Everyone carries something of the others.",
+       "Jeder trägt etwas von den anderen in sich.",
+       "每个人身上都带着别人的影子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Lo dice la gente o lo piensas tú?",
+       "Do people say so, or do you think so?",
+       "Sagen das die Leute, oder denkst du das selbst?",
+       "是别人这么说，还是你自己这么想？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te lo dicen los demás?",
+       "Do others tell you so?",
+       "Sagen dir das andere?",
+       "别人这样说你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "me lo dicen",
+        "lo dice la gente",
+        "todos lo dicen",
+        "mi madre lo dice",
+        "mis amigos lo dicen",
+        "sí, siempre"
+       ],
+       "react": [
+        [
+         "Si lo dice todo el mundo, tendrán razón.",
+         "If everyone says so, they must be right.",
+         "Wenn es alle sagen, werden sie recht haben.",
+         "大家都这么说，那应该没错。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "me",
+       "answer": "no",
+       "examples": [
+        "no",
+        "lo pienso yo",
+        "yo creo",
+        "no, solo yo",
+        "yo lo veo",
+        "nadie lo dice",
+        "no sé"
+       ],
+       "react": [
+        [
+         "Tú te conoces mejor que nadie, entonces.",
+         "Then you know yourself best.",
+         "Dann kennst du dich selbst am besten.",
+         "那你自己最了解自己。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me lo dicen siempre en las comidas de familia.",
+       "They always tell me at family meals.",
+       "Das sagt man mir immer bei Familienessen.",
+       "家庭聚餐的时候总有人这么说我。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Una opinión de fuera siempre ayuda a mirarse.",
+       "An outside opinion always helps you look at yourself.",
+       "Eine Meinung von außen hilft immer, sich selbst zu sehen.",
+       "外人的看法总能帮你看清自己。"
+      ],
+      [
+       "Eso da para una buena sobremesa.",
+       "That makes for a good chat after the meal.",
+       "Das gibt Stoff für ein gutes Gespräch nach dem Essen.",
+       "这能聊上一顿饭后闲谈。"
+      ],
+      [
+       "Mirarse en la familia es divertido.",
+       "Seeing yourself in your family is fun.",
+       "Sich in der Familie wiederzufinden macht Spaß.",
+       "在家人身上看到自己很有趣。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "familia-grande",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "Familia grande o pequeña",
+    "Big or small family",
+    "Große oder kleine Familie",
+    "大家庭还是小家庭"
+   ],
+   "opener": {
+    "examples": [
+     "mi familia es grande",
+     "mi familia es pequeña",
+     "somos cinco en mi familia",
+     "somos muchos en casa",
+     "en mi casa somos cuatro",
+     "vivo con mi familia",
+     "somos seis en casa",
+     "mi familia es muy grande",
+     "tenemos una familia pequeña",
+     "somos tres"
+    ],
+    "react": [
+     [
+      "En mi familia hay mucho ruido a la hora de comer.",
+      "In my family there is a lot of noise at mealtimes.",
+      "In meiner Familie ist es beim Essen sehr laut.",
+      "我家吃饭的时候很吵。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "familia",
+      "somos",
+      "casa"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Una casa tranquila también tiene sus ventajas.",
+      "A quiet house has its advantages too.",
+      "Ein ruhiges Haus hat auch seine Vorteile.",
+      "安静的家也有它的好处。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuántos sois en casa?",
+       "How many of you are at home?",
+       "Wie viele seid ihr zu Hause?",
+       "你们家有几口人？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quiénes sois en casa?",
+       "Who is in your household?",
+       "Wer gehört zu deinem Haushalt?",
+       "你们家都有谁？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "dos",
+        "tres",
+        "somos tres",
+        "mis padres y yo",
+        "vivo con mi madre",
+        "mi pareja y yo",
+        "vivo con mi hermana",
+        "solo yo"
+       ],
+       "react": [
+        [
+         "Pocos, pero seguro que se oyen.",
+         "Few, but surely you can hear them.",
+         "Wenige, aber bestimmt hört man euch.",
+         "人不多，不过肯定很热闹。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "cinco",
+        "seis",
+        "siete",
+        "muchos",
+        "somos muchos",
+        "seis personas",
+        "ocho o nueve",
+        "toda la familia"
+       ],
+       "react": [
+        [
+         "Con tanta gente, la cola del baño debe de ser larga.",
+         "With that many people, the bathroom queue must be long.",
+         "Bei so vielen Leuten ist die Schlange vor dem Bad bestimmt lang.",
+         "人那么多，浴室门口一定要排长队。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "back": [
+      [
+       "Vivo sola, pero los domingos somos muchos en casa de mis padres.",
+       "I live alone, but on Sundays there are many of us at my parents' place.",
+       "Ich wohne allein, aber sonntags sind wir viele bei meinen Eltern.",
+       "我一个人住，但周日在我父母家人很多。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Cuanta más gente, más historias.",
+       "The more people, the more stories.",
+       "Je mehr Leute, desto mehr Geschichten.",
+       "人越多，故事越多。"
+      ],
+      [
+       "Cada casa tiene su propio ritmo.",
+       "Every home has its own rhythm.",
+       "Jedes Zuhause hat seinen eigenen Rhythmus.",
+       "每个家都有自己的节奏。"
+      ],
+      [
+       "Así se entiende cómo es el día a día.",
+       "That shows what daily life is like.",
+       "So versteht man, wie der Alltag aussieht.",
+       "这样就明白日常是什么样了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Quién llega primero a la mesa?",
+       "Who gets to the table first?",
+       "Wer sitzt als Erstes am Tisch?",
+       "谁最先坐到桌边？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién se sienta primero a comer?",
+       "Who sits down to eat first?",
+       "Wer setzt sich als Erstes zum Essen?",
+       "谁最先坐下吃饭？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "me",
+       "examples": [
+        "yo",
+        "yo llego primero",
+        "yo siempre",
+        "soy yo",
+        "yo, claro",
+        "siempre yo",
+        "yo me siento primero"
+       ],
+       "react": [
+        [
+         "Quien llega primero se queda con el mejor sitio.",
+         "Whoever arrives first gets the best seat.",
+         "Wer zuerst kommt, bekommt den besten Platz.",
+         "先到的人占最好的位子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "parent",
+       "examples": [
+        "mi padre",
+        "mi madre",
+        "mi mamá",
+        "mi papá",
+        "mis padres",
+        "mi abuelo",
+        "mi abuela",
+        "mis hermanos",
+        "mi hermano",
+        "mi hermana"
+       ],
+       "react": [
+        [
+         "Cada casa tiene a alguien que no espera.",
+         "Every home has someone who does not wait.",
+         "In jedem Zuhause gibt es jemanden, der nicht wartet.",
+         "每个家都有一个等不及的人。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "nadie",
+        "todos a la vez",
+        "todos juntos",
+        "no hay orden",
+        "cada uno cuando puede",
+        "no tenemos mesa",
+        "depende"
+       ],
+       "react": [
+        [
+         "Sin orden también se come, y más relajado.",
+         "You can eat without order too, and more relaxed.",
+         "Man isst auch ohne Ordnung, und entspannter.",
+         "没有次序也能吃，反而更轻松。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "En mi familia llega primero mi padre, siempre con hambre.",
+       "In my family my father gets there first, always hungry.",
+       "Bei uns ist mein Vater als Erster da, immer hungrig.",
+       "我家总是爸爸先到，总是饿着肚子。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Seguro que hay uno que siempre llega tarde.",
+       "Surely there is one who is always late.",
+       "Bestimmt gibt es einen, der immer zu spät kommt.",
+       "肯定有一个人总是迟到。"
+      ],
+      [
+       "Cada mesa tiene su orden.",
+       "Every table has its order.",
+       "Jeder Tisch hat seine Ordnung.",
+       "每张饭桌都有自己的次序。"
+      ],
+      [
+       "Eso dice mucho de una casa.",
+       "That says a lot about a home.",
+       "Das sagt viel über ein Zuhause.",
+       "这很能说明一个家。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

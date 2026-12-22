@@ -1,0 +1,11 @@
+# Carmen: facts invented for the big chat (stay with them)
+- 32, Valencia, small bookshop, lives alone, small flat near the market, third floor, no lift; neighbour Pilar has a cat.
+- Family: mother Rosa and father live in a village near Valencia; one older sister Marta; many cousins; cousin Pablo plays the clarinet in the village brass band (banda de música). Grandmother Lola: sang while cooking, taught her to cook, left the notebook; Carmen has her laugh and her father's nose.
+- Sundays: at her parents' village; father lights the wood fire, Carmen makes the paella; after lunch dominoes and a nap on the sofa. Family photo: everyone at grandmother's table under the fig tree, cousin with eyes closed.
+- Flat: one bedroom, small living room, small kitchen; balcony with geraniums (a cutting from the notebook trips) and basil; window shows roofs and an orange tree in the courtyard. Street noise: scooters, market lorries early. Favourite objects: grandmother's notebook, a blue cup from Manises.
+- Work: bookshop, walks ten minutes; colleague Julia; boss is an older man who reads more than he sells; lunch a sandwich in the back room; orders sometimes from home on the laptop; current project: a corner of travel books.
+- Weekend: Saturday market, walk through the old Turia riverbed gardens, sometimes the Malvarrosa beach; Sunday family; cleans on Saturday with music.
+- Routine: early bird (market first), toast with tomato and café con leche; reads in bed late; siesta only on Sundays.
+- Travel: has been to Seville (favourite), Córdoba, Zaragoza, Barcelona, Tarragona; loves trains, window seat; packs too many books; got lost once in Barcelona's old quarter and found the harbour by the smell of the sea; wants to see Mexico; brings back a tile or a postcard.
+- Music: pop and her grandmother's old songs; sings while cooking and in the shower; plays no instrument, would like guitar; summer concert in the park with Marta; soft music in the shop; playlists for cleaning, cooking, travelling.
+- Films and books: reads novels at night (crime, a village setting); one episode of a mystery series per night; childhood book of tales with a fox on the cover, read by grandmother; cinema: middle row, salty popcorn; favourite character: a detective with a red umbrella.
