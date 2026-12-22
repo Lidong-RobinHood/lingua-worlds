@@ -954,7 +954,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       // a new wish or plan ("quiero aprender a…", "来週すしを作りたいです") may open another thread; a plain statement that goes on with this step is not stolen
       const c0 = this.data.cues;
       const newWish = !r.yes && !r.no && (this.any(line, c0.plan, 8) || r.mood === 'plan' || r.mood === 'dislike' || (r.mood === 'like' && !kinds0.length));
-      const fragment = line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 12 : line.tokens.length <= 5;
+      const fragment = (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? Array.from(line.dense).length <= 12 : line.tokens.length <= 5) && !this.any(line, c0.past, 8);
       const o = newWish || (!kinds0.length && !fragment) ? this.openerMatch(raw, { except: thread.id }) : undefined;
       if (o?.verdict === 'match') {
         const t = lib.thread(o.id);
