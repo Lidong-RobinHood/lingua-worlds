@@ -61,9 +61,12 @@ export function packContentPlugin(packsDir: string): Plugin {
     },
     // The built app reads sentences from the hosted pieces and never from the whole file (this plugin writes the pieces from
     // it directly), so the whole file is not bundled: no 20 MB chunk nobody loads. Dev and tests keep the real import.
-    load(id) {
-      if (production && /\/packages\/packs\/[^/]+\/content\/seed\/contexts\.json$/.test(id.replace(/\\/g, '/'))) return 'export default [];';
+    resolveId(source, importer) {
+      if (production && importer && /\/content\/seed\/contexts\.json$/.test(source) && /\/packages\/packs\//.test(importer.replace(/\\/g, '/'))) return '\0lw-no-whole-contexts';
       return null;
+    },
+    load(id) {
+      return id === '\0lw-no-whole-contexts' ? 'export default [];' : null;
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
