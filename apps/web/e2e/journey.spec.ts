@@ -6,7 +6,7 @@
 // Screenshots for docs/screenshots/journey: SHOTS=1 E2E_PORT=4190 pnpm exec playwright test journey --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, dump, onboard, pickMinutes, runSession, startSession, toFirstRecall, trackForeignRequests, typeAnswer } from './helpers';
+import { closeStamp, dump, onboard, pickMinutes, runSession, startSession, toFirstRecall, trackForeignRequests, typeAnswer, openMeRows } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 /** Whole-page picture with the tab bar at the bottom: the viewport grows to the page for the shot. */
@@ -282,6 +282,7 @@ test('ES proof: Journal home → board → mixed session → stamp moment → pa
   await page.getByTestId('path').waitFor();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await bar.getByRole('button', { name: 'Me', exact: true }).click();
+  await openMeRows(page);
   await expect(page).toHaveURL(/#\/progress/);
   await bothModes(page);
   expect(foreign).toEqual([]);

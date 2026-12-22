@@ -1,0 +1,17 @@
+/* ADR-0100: the Me tab — a growing 3D town, one big number with the next badge, and quiet rows. Poster look like the Trip. */
+.me-stage-wrap { position: relative; border: 2px solid var(--c-text); border-radius: var(--r-card); overflow: hidden; height: clamp(250px, 40dvh, 480px); background: var(--c-surface-2); }
+.me-stage-wrap .stage, .me-stage { height: 100%; }
+.me-whole { position: absolute; left: 10px; bottom: 10px; min-height: 44px; padding: 0 var(--s-3); border: 2px solid #fff8ea; border-radius: 999px; background: rgba(28, 19, 48, 0.85); color: #fff8ea; font: 600 var(--t-sm)/1 var(--font-text); cursor: pointer; }
+.me-whole[aria-pressed='true'] { background: var(--c-cta); color: var(--c-on-cta); border-color: var(--c-text); }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.st-sr[open] { position: static; width: auto; height: auto; clip-path: none; }
+.me-hero { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.me-num { font: 800 var(--t-hero)/1 var(--font-display); }
+.me-hero-text { flex: 1; min-width: 12ch; margin: 0; color: var(--c-text-muted); font-size: var(--t-sm); display: inline-flex; align-items: center; gap: var(--s-1); }
+.me-rows { display: grid; }
+.me-rows > details, .me-rows > .poster-row { border-top: 1px solid var(--c-line); }
+.me-rows summary, .me-rowbtn { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; font: 700 var(--t-md)/1.3 var(--font-text); cursor: pointer; list-style: none; text-align: left; }
+.me-rows summary::-webkit-details-marker { display: none; }
+.me-rows .st-val { margin-left: auto; color: var(--c-text-muted); font-weight: 400; font-size: var(--t-sm); text-align: right; }
+.me-rows details[open] > summary svg { rotate: 90deg; }
+.me-fold { display: grid; gap: var(--s-4); padding: var(--s-2) 0 var(--s-4); }

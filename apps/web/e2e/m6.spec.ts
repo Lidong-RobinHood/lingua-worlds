@@ -2,7 +2,7 @@
 // message, quests and collectibles (step 1); calendar (step 2), culture shelf (step 3) and the practice mock (step 4).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, dump, onboard, openMore, runSession, startSession, switchLang, tab } from './helpers';
+import { closeStamp, dump, onboard, openMore, runSession, startSession, switchLang, tab, openMeRows } from './helpers';
 
 const LANG = 'es';
 
@@ -77,6 +77,7 @@ test('M6 Home: quests for the study pack, plateau message with ≤ 2 actions, co
 
   // collectibles page (Progress): the mosaic piece with its micro-lesson
   await tab(page, 'Me');
+  await openMeRows(page);
   // one collectible source (the world's drawn pieces): exactly one mosaic tile is earned
   await expect(page.getByTestId('metaphor').locator('.metaphor-slot[data-earned="true"]')).toHaveCount(1);
   await axe(page);

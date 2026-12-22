@@ -1,0 +1,75 @@
+// ADR-0100: the town's layout is stable (a place depends only on its index), never overlaps, and its islands never touch.
+import { describe, expect, it } from 'vitest';
+import { DISTRICT, ISLAND_R, districtCentre, districtsFor, kindOf, localSpot, overview, spotOf } from './town';
+
+describe('town layout', () => {
+  it('a word keeps its place when more words come', () => {
+    const before = Array.from({ length: 300 }, (_, i) => spotOf(i, `w${i}`));
+    const after = Array.from({ length: 4000 }, (_, i) => spotOf(i, `w${i}`)).slice(0, 300);
+    expect(after).toEqual(before);
+  });
+  it('the same word is always the same kind of object, and all three kinds occur', () => {
+    expect(kindOf('es.unit.hola')).toBe(kindOf('es.unit.hola'));
+    const kinds = new Set(Array.from({ length: 200 }, (_, i) => kindOf(`u${i}`)));
+    expect(kinds.size).toBe(3);
+  });
+  it('no two places in a district are closer than a house is wide, and all lie on the island', () => {
+    const p = Array.from({ length: DISTRICT }, (_, k) => localSpot(k));
+    for (let i = 0; i < p.length; i++) {
+      expect(Math.hypot(...p[i]!)).toBeLessThan(ISLAND_R - 0.6);
+      for (let j = i + 1; j < p.length; j++) expect(Math.hypot(p[i]![0] - p[j]![0], p[i]![1] - p[j]![1])).toBeGreaterThan(1.05);
+    }
+  });
+  it('the districts are far enough apart that islands never touch (4,000 words = 100 districts)', () => {
+    const c = Array.from({ length: districtsFor(4000) }, (_, d) => districtCentre(d));
+    expect(c).toHaveLength(100);
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) expect(Math.hypot(c[i]![0] - c[j]![0], c[i]![1] - c[j]![1])).toBeGreaterThan(2 * ISLAND_R + 1.5);
+  });
+  it('the overview always contains every district', () => {
+    for (const n of [0, 12, 300, 4000]) {
+      const o = overview(n);
+      for (let d = 0; d < districtsFor(n); d++) {
+        const [x, z] = districtCentre(d);
+        expect(Math.hypot(x - o.cen[0], z - o.cen[2])).toBeLessThanOrEqual(o.dist);
+      }
+    }
+  });
+});
+
+import { paletteOf } from '../../ui/stage/palette';
+import { townMesh } from './townWorld';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { PackJourney } from '@lw/core';
+
+describe('town geometry', () => {
+  const j = JSON.parse(readFileSync(join(__dirname, '../../../../../packages/packs/es/content/journey/journey.json'), 'utf8')) as PackJourney;
+  const pal = paletteOf(j.scenePalettes.day, false);
+  it('0, 12, 300 and 4,000 words: finite, growing with the count, within memory (measured)', () => {
+    const rows: string[] = [];
+    let last = 0;
+    for (const n of [0, 12, 300, 4000]) {
+      const t0 = performance.now();
+      const p = townMesh(pal, Array.from({ length: n }, (_, i) => `w${i}`), 0).pack();
+      const ms = Math.round(performance.now() - t0);
+      rows.push(`${n} words: ${p.total / 3} triangles, ${(p.data.byteLength / 1048576).toFixed(2)} MB, build ${ms} ms`);
+      expect(p.data.every((v, i) => i % 4 === 3 || Number.isFinite(v))).toBe(true);
+      expect(p.total).toBeGreaterThan(last);
+      last = p.total;
+      if (n === 4000) expect(p.data.byteLength).toBeLessThan(20 * 1048576);
+    }
+    console.log(rows.join('\n'));
+  });
+  it('flags only the new words so only they rise', () => {
+    const ids = Array.from({ length: 50 }, (_, i) => `w${i}`);
+    const flagged = (seen: number) => {
+      const p = townMesh(pal, ids, seen).pack();
+      const w = new Uint32Array(p.data.buffer);
+      let c = 0;
+      for (let i = 0; i < p.total; i++) if ((w[i * 4 + 3]! >>> 24) >= 128) c++;
+      return c;
+    };
+    expect(flagged(50)).toBe(0);
+    expect(flagged(0)).toBeGreaterThan(flagged(40));
+  });
+});

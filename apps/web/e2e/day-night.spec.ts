@@ -5,7 +5,7 @@
 // Screenshots: DAY_SHOTS=<dir> E2E_PORT=4530 npx playwright test e2e/day-night.spec.ts --project=chromium
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, endLesson, onboard, pickPlace, runSession, startSession, tab } from './helpers';
+import { closeStamp, endLesson, onboard, pickPlace, runSession, startSession, tab, openMeRows } from './helpers';
 
 test.use({ serviceWorkers: 'block', viewport: { width: 412, height: 839 }, deviceScaleFactor: 2 });
 
@@ -101,6 +101,7 @@ test('ES: axe passes by day and by night on the Journal, a lesson card, Me and S
     await endLesson(page);
     await page.getByTestId('journal').waitFor();
     await tab(page, 'Me');
+    await openMeRows(page);
     await page.waitForTimeout(300);
     await axe(page, `me ${mode}`);
   }

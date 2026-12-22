@@ -287,6 +287,9 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 
 ### 3.11 Progress (world-skinned, same data in every world)
 
+> **ADR-0100 (22 Dec 2026) supersedes the layout below:** Me is (1) a 3D town, one house, tree or lamp per word or pattern met, stable places, tap to see and hear the word, new ones rise once, a list of the words for screen readers; (2) the big number, the next badge and a bar; (3) rows Collection (badges, passport, finds, picture tiles), Level (days, rulers, counts, focus, "Test me out"), Languages (more than one only) and Settings. Content of the cards below is unchanged, only folded.
+
+
 *ADR-0089:* one "Test me out" (the next level) folded under More; no internal codes in the focus list; one heading style.
 - **Skill rulers**: the frontier position per skill (θ − skill offset, ALGORITHMS §6.5) on the 0–100 scale with milestone ticks from the pack carrying the official CEFR range ("≈ N2 (B1–B2)", "≈ N3 (A2–B1)", "≈ B1"), uncertainty band, and the expected-hours range to the next milestone (transfer profile; "estimate").
 - **Mastered** (productive) and **mastered for reading/listening**, with "needs refresh: n" beside them; **Speaking** as a separate track ("self-checked" / "verified"); honest-mastery audit rate (with n); learning (incl. "needs more example sentences"), known (unverified); calibration line ("When you say *sure*, you are right 93 % of the time").
@@ -328,6 +331,8 @@ Sections: Profile & languages (repertoire, support languages, packs with **study
 App version, pack versions, provenance summary per pack ("AI-assisted, reviewed: 12 %; AI-drafted, unreviewed: 88 %"), the content ceiling per pack ("≈ B2 now"), CREDITS and NOTICE rendered, JMdict/EDRDG and other required attributions, VOICEVOX character credits, licence texts, DESIGN_PROVENANCE link.
 
 ### 3.18 Trip (`#/learn/:lang`, ADR-0056 phase 4; replaces the ADR-0048 Path map)
+
+> **ADR-0100 (22 Dec 2026) supersedes the map below:** the Trip is a 3D window (this city and the next, the train on the bridge at its true place, "in 30" on the next city), "To {city} · n of 30 words", a bar, the one gold Board button, and one folded row "All stops" holding the city list, the second line, the course steps, the chapter and the bookshop. Tapping an island opens that place. Without WebGL the isometric picture stands in.
 A tab screen: the title ("Your trip") and one line naming the pack's rail line ("Places along the … Nothing is locked."). Then:
 1. **The trip map** in the window frame: one rail line from the pack's departure station through its places in pack order, drawn with the isometric kit (a station per stop, the train at today's stop, a few trees; no image files; the layout is generic, packs give no coordinates). The stop names in the target language sit over the picture; for screen readers the map is one image whose label lists the stops and their states.
 2. **The stops** as a list on one line: the departure (label "Departure"), then each place as a button — city (reader's language, header type), city and place in the target language, "Visits: n" once visited, and its state in words: **Today's trip** (the Journal's rule for today's place), **Visited**, **Open — go any time**. **Nothing is locked**; there is no locked or "missed" state. A place opens its place screen (§3.2) with the Journal's remembered time and sound.

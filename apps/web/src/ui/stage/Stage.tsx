@@ -203,7 +203,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
           {labels.map((l) => {
             const Tag = l.onClick ? 'button' : 'span';
             return (
-              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label" data-tone={l.tone ?? 'plain'} {...(l.onClick ? { type: 'button', onClick: l.onClick, 'aria-label': l.name } : {})}>
+              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label" data-tone={l.tone ?? 'plain'} {...(l.onClick ? { type: 'button', onClick: l.onClick, ...(l.name ? { 'aria-label': l.name } : {}) } : {})}>
                 {l.node}
               </Tag>
             );

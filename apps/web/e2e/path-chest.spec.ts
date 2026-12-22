@@ -6,7 +6,7 @@
 // lands in the album on Me. Axe in light and dark; nothing leaves the device.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, pickPlace, runSession, startSession, trackForeignRequests } from './helpers';
+import { dump, onboard, pickPlace, runSession, startSession, trackForeignRequests, openMeRows } from './helpers';
 
 async function axeBoth(page: Page) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -232,6 +232,7 @@ test('ES: a surprise chest waits on the rail, opens to a find, and the find is i
   expect(row.value.earns[0]!.openedAt).toBeGreaterThan(1);
   // the album on Me
   await page.getByTestId('tabbar').getByRole('button', { name: 'Me', exact: true }).click();
+  await openMeRows(page);
   const album = page.getByTestId('chest-album');
   await expect(album.getByTestId('chest-find')).toHaveCount(1);
   await axeBoth(page);

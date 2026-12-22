@@ -121,8 +121,8 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
       );
     };
     return [
-      { id: 'from', at: [0, 4.3, 0], node: name(view.from), onClick: () => onVisit(view.from.id), name: `${g(view.from.city)} · ${view.from.name.text}` },
-      ...(view.to ? [{ id: 'to', at: [14, 3.6, -7.5] as const, tone: 'next' as const, node: <>{name(view.to)}<small>{tj('journey.stage.in', { n: Math.max(1, view.total - view.learned) })}</small></>, onClick: () => onVisit(view.to!.id), name: `${g(view.to.city)} · ${view.to.name.text}` }] : []),
+      { id: 'from', at: [0, 4.3, 0], node: name(view.from), onClick: () => onVisit(view.from.id) },
+      ...(view.to ? [{ id: 'to', at: [14, 3.6, -7.5] as const, tone: 'next' as const, node: <>{name(view.to)}<small>{tj('journey.stage.in', { n: Math.max(1, view.total - view.learned) })}</small></>, onClick: () => onVisit(view.to!.id) }] : []),
     ];
   }, [view, g, tl, tj, onVisit]);
 
