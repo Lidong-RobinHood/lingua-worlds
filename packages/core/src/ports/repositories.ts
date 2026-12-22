@@ -89,6 +89,9 @@ export interface LangRepo {
   listUnits(): Promise<ContentUnitRow[]>;
   getUnit(id: string): Promise<ContentUnitRow | undefined>;
   contextsForUnit(unitId: string): Promise<ContentContextRow[]>;
+  /** ADR-0093 PhraseFinder: rows in id order after `after` (undefined = from the start), at most `limit`; no whole-table read. */
+  contextsPage(after: string | undefined, limit: number): Promise<ContentContextRow[]>;
+  contextsByIds(ids: readonly string[]): Promise<ContentContextRow[]>;
 
   // user state
   getCard(profileId: string, unitId: string, facet: string): Promise<CardRow | undefined>;

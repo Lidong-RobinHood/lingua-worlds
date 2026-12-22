@@ -1,0 +1,27 @@
+/* ADR-0093 built-in partner. Tokens from the app; the avatar background follows day/night. */
+.partner-stage { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); touch-action: pan-y; }
+.partner-stage { --partner-glow: #f6efe2; --partner-bg: #e4d9c4; }
+:root[data-theme='dark'] .partner-stage { --partner-glow: #3a3f4d; --partner-bg: #23262f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .partner-stage { --partner-glow: #3a3f4d; --partner-bg: #23262f; } }
+.partner-avatar { display: block; max-width: 100%; color: var(--c-text); }
+.partner-head { transform-origin: 100px 140px; transform: rotate(calc(var(--turn, 0) * 3deg)) translateX(calc(var(--turn, 0) * 2px)); transition: transform 0.25s ease-out; }
+.partner-eyes { transform-origin: 100px 90px; animation: partner-blink 5s infinite; }
+.partner-avatar .mouth-open { opacity: 0; transform-origin: 100px 123px; }
+.partner-avatar[data-speaking='true'] .mouth-open { animation: partner-talk 0.32s ease-in-out infinite alternate; }
+.partner-avatar[data-speaking='true'] .mouth-smile { opacity: 0; }
+@keyframes partner-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes partner-talk { from { opacity: 1; transform: scaleY(0.35); } to { opacity: 1; transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .partner-head, .partner-eyes, .partner-avatar .mouth-open { animation: none !important; transition: none !important; }
+  .partner-avatar[data-speaking='true'] .mouth-open { opacity: 1; transform: none; }
+}
+.partner-bubble { border-radius: 16px; padding: var(--s-3) var(--s-4); background: var(--c-surface-2); max-width: 100%; }
+.partner-bubble .tl { font-size: 1.15rem; }
+.partner-help { border-left: 4px solid var(--c-primary); padding-left: var(--s-3); }
+.partner-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.partner-row .btn, .partner-row .linkbtn, .partner-find button { min-height: 44px; min-width: 44px; }
+.partner-history { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.partner-history li[data-speaker='learner'] { align-self: flex-end; background: var(--c-primary-soft); border-radius: 14px; padding: 8px 12px; max-width: 92%; }
+.partner-history li[data-speaker='partner'] { align-self: flex-start; max-width: 92%; }
+.partner-find { display: flex; flex-direction: column; gap: var(--s-2); }
+.partner-find input { min-height: 44px; font: inherit; }

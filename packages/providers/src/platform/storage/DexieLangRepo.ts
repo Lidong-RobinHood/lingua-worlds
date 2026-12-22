@@ -45,6 +45,13 @@ export class DexieLangRepo implements LangRepo {
   contextsForUnit(unitId: string): Promise<ContentContextRow[]> {
     return this.db.table<ContentContextRow>('c_contexts').where('unitIds').equals(unitId).toArray();
   }
+  async contextsPage(after: string | undefined, limit: number): Promise<ContentContextRow[]> {
+    const t = this.db.table<ContentContextRow>('c_contexts');
+    return (after === undefined ? t.limit(limit) : t.where(':id').above(after).limit(limit)).toArray();
+  }
+  async contextsByIds(ids: readonly string[]): Promise<ContentContextRow[]> {
+    return (await this.db.table<ContentContextRow>('c_contexts').bulkGet([...ids])).filter((r): r is ContentContextRow => r !== undefined);
+  }
 
   getCard(profileId: string, unitId: string, facet: string): Promise<CardRow | undefined> {
     return this.db.table('cards').get([profileId, unitId, facet]);

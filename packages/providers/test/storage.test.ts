@@ -87,6 +87,10 @@ describe('LangRepo', () => {
     const ctx = (id: string, unitIds: string[]) => ({ id, unitIds, text: 't', register: 'neutral', situation: 's', medium: 'speech' as const, heldOut: false, gloss: {}, review: 'unreviewed' as const, json: {} });
     await l.replaceContent({ units: [{ id: 'xx.u1', kind: 'grammar', difficulty: 10, json: {} }], contexts: [ctx('c1', ['xx.u1']), ctx('c2', ['xx.u2', 'xx.u1'])], meta: { packVersion: '0.1.0' } });
     expect((await l.contextsForUnit('xx.u1')).map((c) => c.id).sort()).toEqual(['c1', 'c2']);
+    // ADR-0093: paging and lookup by id for the PhraseFinder index
+    expect((await l.contextsPage(undefined, 1)).map((c) => c.id)).toEqual(['c1']);
+    expect((await l.contextsPage('c1', 5)).map((c) => c.id)).toEqual(['c2']);
+    expect((await l.contextsByIds(['c2', 'nope'])).map((c) => c.id)).toEqual(['c2']);
     await l.replaceContent({ units: [{ id: 'xx.u9', kind: 'lexeme', difficulty: 1, json: {} }], contexts: [], meta: { packVersion: '0.2.0' } });
     expect((await l.listUnits()).map((u) => u.id)).toEqual(['xx.u9']);
     expect(await l.contentMeta()).toEqual({ packVersion: '0.2.0' });
