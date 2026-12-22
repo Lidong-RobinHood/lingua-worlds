@@ -48,3 +48,4 @@ export const dialogueSchema = z
 
 export const packDialoguesSchema = z.object({ version: z.literal(1), dialogues: z.array(dialogueSchema).min(1) }).strict();
 export * from './chatSchema';
+export { threadFileSchema } from './threadSchema';

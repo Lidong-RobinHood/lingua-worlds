@@ -6,6 +6,8 @@ import { createElement, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { DexieRepos, FetchHttp, WebClipPlayer, WebEpisodePlayer, WebFilePort, WebRecorder, WebStoragePersistence, deleteAllData, deviceUiLanguages, localPrefs, nativePlatform, trackInputKind, trackKeyboardInset, webOnline, sha256Hex, staticClipSource, systemClock, systemRng, webHashNav, deviceRegion, WebAppearance, WebSfx, sharedVoiceGate, webPage } from '@lw/providers';
+import type { ContentRemote } from '@lw/core';
+import type { CacheStorageLike } from '@lw/providers/light';
 import { pickUiLang } from '../i18n';
 import { App } from './App';
 import { compose } from './compose';
@@ -47,7 +49,16 @@ async function main() {
   // UI_SPEC §4.1: public/boot-world.js set the root attributes before first paint; the world's token CSS loads in
   // parallel with the database so the first render already has it.
   const appearance = new WebAppearance();
-  const repos = await DexieRepos.open();
+  // ADR-0097: hosted course sentences; the reader of those static files loads with its first use
+  const light = () => import('@lw/providers/light');
+  const hostedBase = `${import.meta.env.BASE_URL}content/`;
+  const content: ContentRemote = {
+    index: async (l, v) => (await light()).staticContentRemote(hostedBase).index(l, v),
+    shard: async (l, v, n) => (await light()).staticContentRemote(hostedBase).shard(l, v, n),
+    reader: async (l, v, k) => (await light()).staticContentRemote(hostedBase).reader!(l, v, k),
+    search: async (l, v, g) => (await light()).staticContentRemote(hostedBase).search(l, v, g),
+  };
+  const repos = await DexieRepos.open(undefined, content);
   const hash = webHashNav();
   const webFiles = new WebFilePort();
   const files = native ? (await import('@lw/providers/native')).nativeAdapters({ files: webFiles }).files : webFiles;
@@ -57,6 +68,7 @@ async function main() {
     rng: systemRng(),
     sha: sha256Hex,
     files,
+    content,
     clips: new WebClipPlayer(staticClipSource(`${import.meta.env.BASE_URL}clips/`)),
     episodePlayer: new WebEpisodePlayer(),
     persistence: new WebStoragePersistence(),
@@ -85,6 +97,8 @@ async function main() {
       apply: () => void updateSW(true),
     },
   });
+  // ADR-0097: an installed app drops what it no longer keeps (the old whole-sentence cache; recordings beyond their limit)
+  if (!native && typeof caches !== 'undefined') void light().then((m) => m.trimLightCaches(caches as unknown as CacheStorageLike)).catch(() => undefined);
   // UI_SPEC §10: only the starting UI language's catalog is loaded before the first render
   await services.loadCatalog(uiLang ?? pickUiLang(deviceUiLanguages()));
   // PRIVACY §4: the passphrase vault locks when the app is closed or hidden away (page hide).

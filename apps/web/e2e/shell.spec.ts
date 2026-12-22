@@ -2,7 +2,7 @@
 // stop studying). Axe in light and dark on the new screens. ES is the proof pack (golden rule 2).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, pickMinutes, runSession, startSession, tab, passOpener } from './helpers';
+import { dump, onboard, pickMinutes, runSession, startSession, tab, passOpener, openAllStops, openMeRows, openPracticeMore } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -101,11 +101,13 @@ test('tab bar: Journal · Trip · Practice · Library · Me; Library links to #/
   await expect(bar.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute('data-href', '#/library/es');
   await axeBoth(page);
   await tab(page, 'Practice');
-  await page.getByRole('heading', { name: 'Practice', level: 1 }).waitFor();
+  await openPracticeMore(page);
+  await page.getByRole('heading', { name: 'Revise', level: 1 }).waitFor();
   await expect(bar.getByRole('button', { name: 'Practice', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('button', { name: 'Read & listen' })).toBeVisible();
   await axeBoth(page);
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.getByTestId('progress-es').waitFor();
   await axeBoth(page);
   await tab(page, 'Journal');
@@ -151,6 +153,7 @@ test('Trip tab course steps (ES, ADR-0056 phase 4): honest step states, nothing 
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Trip');
   await page.getByRole('heading', { name: 'Your trip' }).waitFor();
+  await openAllStops(page);
   const nodes = page.getByTestId('path-node');
   await expect(nodes.first()).toBeVisible();
   expect(await nodes.count()).toBeGreaterThan(1);
@@ -164,7 +167,7 @@ test('Trip tab course steps (ES, ADR-0056 phase 4): honest step states, nothing 
   await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeVisible();
   // a real bottom sheet (finding 4): pinned to the bottom edge, actions on screen without scrolling, a close button,
   // the backdrop covers the full width and closes it, Escape closes it
-  await expect(sheet.getByRole('button', { name: /Practise/ })).toBeInViewport({ ratio: 1 });
+  await expect(sheet.getByRole('button', { name: /Board/ })).toBeInViewport({ ratio: 1 });
   await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeInViewport({ ratio: 1 });
   await expect.poll(() => sheet.evaluate((el) => Math.round(window.innerHeight - el.getBoundingClientRect().bottom))).toBe(0);
   const bd = (await page.getByTestId('sheet-backdrop').boundingBox())!;
@@ -181,7 +184,7 @@ test('Trip tab course steps (ES, ADR-0056 phase 4): honest step states, nothing 
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   await nodes.nth(1).click();
-  await sheet.getByRole('button', { name: /Practise/ }).click();
+  await sheet.getByRole('button', { name: /Board/ }).click();
   await page.getByTestId('floor-opener').waitFor(); // a normal mixed session (floor intact)
 });
 

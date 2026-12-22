@@ -9,6 +9,7 @@ import type { LibraryKey } from './library';
 import type { ModelsKey } from './models';
 import type { RewardsKey } from './rewards';
 import type { ReviseKey } from './revise';
+import type { ShelfKey } from './shelf';
 import type { SpeechKey } from './speech';
 import type { TutorKey } from './tutor';
 
@@ -79,6 +80,13 @@ export async function loadModelsCatalog(lang: string): Promise<Record<ModelsKey,
   return (await import('./models')).modelsEn;
 }
 
+/** ADR-0101: the Practice and Library tabs' own strings, loaded with the tab. */
+export async function loadShelfCatalog(lang: string): Promise<Record<ShelfKey, string>> {
+  if (lang === 'de') return (await import('./shelf.de')).shelfDe;
+  if (lang === 'zh') return (await import('./shelf.zh')).shelfZh;
+  return (await import('./shelf')).shelfEn;
+}
+
 /** ADR-0081: the milestone and weekly-goal strings, loaded with the reward cards, Me and Settings. */
 export async function loadRewardsCatalog(lang: string): Promise<Record<RewardsKey, string>> {
   if (lang === 'de') return (await import('./rewards.de')).rewardsDe;
@@ -99,6 +107,6 @@ export async function loadReviseCatalog(lang: string): Promise<Record<ReviseKey,
  * A part that cannot load (offline chunk) is skipped: its screen keeps English until it loads.
  */
 export async function loadAllCatalogParts(lang: string): Promise<Catalog> {
-  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined), loadAiCatalog(lang).catch(() => undefined), loadReaderCatalog(lang).catch(() => undefined)]);
+  const [main] = await Promise.all([loadCatalog(lang), loadJourneyCatalog(lang).catch(() => undefined), loadLibraryCatalog(lang).catch(() => undefined), loadSpeechCatalog(lang).catch(() => undefined), loadRewardsCatalog(lang).catch(() => undefined), loadTutorCatalog(lang).catch(() => undefined), loadReviseCatalog(lang).catch(() => undefined), loadShelfCatalog(lang).catch(() => undefined), loadModelsCatalog(lang).catch(() => undefined), loadAiCatalog(lang).catch(() => undefined), loadReaderCatalog(lang).catch(() => undefined)]);
   return main;
 }

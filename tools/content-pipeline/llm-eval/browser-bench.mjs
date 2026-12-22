@@ -50,7 +50,7 @@ await p.goto('http://localhost:4781/');
 const rss = () => Number(execSync(`ps -eo rss,comm | awk '/chrom/ {s+=$1} END {print s}'`).toString().trim()) / 1024;
 let peak = 0;
 const timer = setInterval(() => (peak = Math.max(peak, rss())), 500);
-const out = await p.evaluate((n) => window.run(n), name);
+const out = await p.evaluate((n) => globalThis.run(n), name);
 clearInterval(timer);
 peak = Math.max(peak, rss());
 console.log(JSON.stringify({ ...out, peakChromeRssMb: Math.round(peak) }, null, 1));

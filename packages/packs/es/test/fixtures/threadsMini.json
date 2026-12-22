@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "topic": "mini",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "bus", "level": "A2",
+   "title": ["Perder el autobús", "Missing the bus", "Den Bus verpassen", "错过公交车"],
+   "opener": {
+    "examples": ["hoy perdí el autobús", "perdi el bus esta mañana", "se me fue el autobus", "he perdido el autobús"],
+    "react": [["Vaya, qué rollo perder el autobús.", "Oh, what a pain to miss the bus.", "Oje, so ein Ärger, den Bus zu verpassen.", "哎呀，错过公交车真烦。"]],
+    "next": "wait"
+   },
+   "first": "wait",
+   "steps": [
+    {
+     "id": "wait",
+     "say": [["¿Tuviste que esperar mucho al siguiente?", "Did you have to wait long for the next one?", "Musstest du lange auf den nächsten warten?", "你等下一班等了很久吗？"]],
+     "again": [["Dime, ¿esperaste mucho rato?", "Tell me, did you wait a long time?", "Sag, hast du lange gewartet?", "说说，你等了很久吗？"]],
+     "other": [["Mm, no sé si te he entendido bien.", "Mm, I am not sure I understood you.", "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.", "嗯，我不确定我听懂了。"], ["Ah, «{word}». Vaya.", "Ah, \"{word}\". Oh.", "Ah, „{word}“. Oje.", "啊，“{word}”。哎呀。"]],
+     "back": [["Yo casi siempre voy andando, así no los pierdo. ¿Y tú, esperaste mucho?", "I almost always walk, so I never miss them. And you, did you wait long?", "Ich gehe fast immer zu Fuß, da verpasse ich keinen. Und du, hast du lange gewartet?", "我几乎总是走路，所以不会错过。你呢，等了很久吗？"]],
+     "expects": [
+      {"id": "long", "answer": "yes", "examples": ["sí, mucho", "mucho rato", "casi media hora", "esperé veinte minutos"], "react": [["Qué pesadez, esperar tanto con prisa.", "How annoying, waiting so long in a hurry.", "Wie nervig, so lange in Eile zu warten.", "赶时间还等那么久，真烦。"]], "next": "late", "facts": ["bus-late"]},
+      {"id": "short", "answer": "no", "examples": ["no, poco", "no, vino enseguida", "solo cinco minutos"], "react": [["Menos mal, entonces.", "Good, then.", "Zum Glück, dann.", "那还好。"]], "next": "late"}
+     ]
+    },
+    {
+     "id": "late",
+     "say": [["¿Y llegaste tarde al trabajo?", "And did you get to work late?", "Und bist du zu spät zur Arbeit gekommen?", "那你上班迟到了吗？"]],
+     "again": [["¿Llegaste tarde o no?", "Were you late or not?", "Warst du zu spät oder nicht?", "你迟到了还是没有？"]],
+     "other": [["Hm, eso no lo he entendido del todo.", "Hm, I did not quite get that.", "Hm, das habe ich nicht ganz verstanden.", "嗯，这个我没完全听懂。"]],
+     "expects": [
+      {"id": "late", "answer": "yes", "examples": ["sí, llegué tarde", "llegue tarde", "tarde"], "react": [["Seguro que tu jefe lo entendió.", "I am sure your boss understood.", "Dein Chef hat es sicher verstanden.", "你老板肯定理解。"]], "next": "@thread:film"},
+      {"id": "ontime", "answer": "no", "examples": ["no, llegué a tiempo", "justo a tiempo"], "react": [["Qué bien, al final no pasó nada.", "Good, in the end nothing happened.", "Gut, am Ende ist nichts passiert.", "还好，最后没事。"]], "next": "@end"}
+     ]
+    }
+   ],
+   "recall": [["bus-late", "Oye, ¿al final tu jefe se enfadó por el autobús?", "Hey, did your boss get angry about the bus in the end?", "Hey, war dein Chef am Ende wegen des Busses sauer?", "对了，你老板最后因为公交车生气了吗？"]]
+  },
+  {
+   "id": "film", "level": "A2",
+   "title": ["Una película", "A film", "Ein Film", "一部电影"],
+   "opener": {
+    "examples": ["ayer vi una película", "vi una peli muy buena", "fui al cine ayer"],
+    "react": [["¡Una peli! Me encanta el cine.", "A film! I love the cinema.", "Ein Film! Ich liebe das Kino.", "电影！我喜欢看电影。"]],
+    "next": "which"
+   },
+   "first": "which",
+   "steps": [
+    {
+     "id": "which",
+     "say": [["¿Y cómo se llamaba la película?", "And what was the film called?", "Und wie hieß der Film?", "那部电影叫什么名字？"]],
+     "again": [["¿Te acuerdas del título?", "Do you remember the title?", "Erinnerst du dich an den Titel?", "你还记得片名吗？"]],
+     "other": [["Ajá.", "Aha.", "Aha.", "啊哈。"]],
+     "expects": [
+      {"id": "title", "examples": ["se llama Coco", "no me acuerdo", "una de risa"], "react": [["Pues me la apunto.", "Then I will note it down.", "Dann schreibe ich sie mir auf.", "那我记下来。"]], "next": "@end"}
+     ]
+    }
+   ]
+  }
+ ]
+}

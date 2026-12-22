@@ -32,7 +32,7 @@ async function setup() {
 describe('ReaderService (ES seed content)', { timeout: 30_000 }, () => {
   it('lists floor passages and seed contexts, never held-outs', async () => {
     const { svc } = await setup();
-    const texts = await svc.texts(LANG, floor);
+    const texts = await svc.texts(LANG, floor, undefined, { upTo: 1e9 });
     expect(texts.filter((x) => x.source === 'natural')).toHaveLength(floor.natural.length);
     expect(texts.filter((x) => x.source === 'context').length).toBe(contexts.filter((c) => !c.heldOut).length);
     expect(texts.some((x) => contexts.find((c) => c.id === x.id)?.heldOut)).toBe(false);
@@ -40,7 +40,7 @@ describe('ReaderService (ES seed content)', { timeout: 30_000 }, () => {
 
   it('coverage rises when the learner holds strong R cards for the text units', async () => {
     const { svc, repo } = await setup();
-    const texts = await svc.texts(LANG, floor);
+    const texts = await svc.texts(LANG, floor, undefined, { upTo: 1e9 });
     const target = texts.find((x) => x.source === 'context' && x.text.toLowerCase().includes('agua'))!;
     const before = (await svc.coverageFor('p1', pack, [target]))[target.id]!;
     const now = clock.now();
@@ -57,7 +57,7 @@ describe('ReaderService (ES seed content)', { timeout: 30_000 }, () => {
   it('a self-rated level gives a prior for units below it (no evidence yet): coverage rises, the cache keeps profiles apart', async () => {
     const { svc, repos } = await setup();
     const leveled = { ...pack, manifest: { ...pack.manifest, levels: [{ label: 'low', cefrApprox: 'A1', d0: 0 }, { label: 'top', cefrApprox: 'C2', d0: 1000 }] } } as unknown as LanguagePack;
-    const texts = await svc.texts(LANG, floor);
+    const texts = await svc.texts(LANG, floor, undefined, { upTo: 1e9 });
     const target = texts.find((x) => x.source === 'context' && x.text.toLowerCase().includes('agua'))!;
     const before = (await svc.coverageFor('p1', leveled, [target]))[target.id]!;
     await repos.core.putProfileLang({ profileId: 'p2', lang: LANG, role: 'study', enabled: true, profile: 'grow', weeklyMinutesTarget: 70, selfRatedLevel: 'top' } as never);
@@ -96,7 +96,7 @@ describe('ReaderService (ES seed content)', { timeout: 30_000 }, () => {
 
   it('dictation logs one exposure per unit (L, weight 0.15, no rating, never mastery); floor passages log none', async () => {
     const { svc, repo } = await setup();
-    const texts = await svc.texts(LANG, floor);
+    const texts = await svc.texts(LANG, floor, undefined, { upTo: 1e9 });
     const ctx = texts.find((x) => x.source === 'context')!;
     expect(await svc.dictationExposure({ profileId: 'p1', lang: LANG, text: ctx, correct: true, response: ctx.text, rtMs: 9000 })).toBe(ctx.unitIds.length);
     const nat = texts.find((x) => x.source === 'natural')!;

@@ -42,7 +42,7 @@ export interface ChatPattern {
 
 /** One kind of sad news: cue phrases and the warm, short lines that answer it (no topic jump). `danger` answers self-harm or danger. */
 export interface ChatCare {
-  id: 'danger' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
+  id: 'danger' | 'despair' | 'upset' | 'loss' | 'illness' | 'accident' | 'breakup' | 'fear';
   cues: string[];
   lines: ChatLine[];
 }
@@ -68,14 +68,16 @@ export interface ChatCues {
   neg: string[];
   /** phrases that contain a negation word but are not negative ("pas mal") */
   negOk: string[];
+  /** "let us talk about something else": asks for another subject (a short line with one of these changes the topic) */
+  change?: string[];
   name: ChatPattern[];
   place: ChatPattern[];
 }
 
-export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language'] as const;
+export const ABOUT_KEYS = ['real', 'breakfast', 'cook', 'alone', 'since', 'name', 'age', 'from', 'live', 'how', 'job', 'like', 'family', 'pet', 'hobby', 'food', 'weekend', 'language', 'tipFood', 'tipSee', 'secret', 'others'] as const;
 export type AboutKey = (typeof ABOUT_KEYS)[number];
 
-export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel'] as const;
+export const GENERAL_KEYS = ['start', 'greet', 'thanks', 'bye', 'feelGood', 'feelBad', 'yes', 'no', 'nameKnown', 'placeKnown', 'unclear', 'deflect', 'dunno', 'bridge', 'bridgeName', 'close', 'already', 'ack', 'echo', 'tries', 'negAck', 'likeAny', 'dislikeAny', 'planAny', 'pastAny', 'detailPast', 'detailPlan', 'detailLike', 'choice', 'wordAsk', 'switch', 'realModel', 'othersModel'] as const;
 export type GeneralKey = (typeof GENERAL_KEYS)[number];
 
 export interface ChatPersona {
@@ -91,6 +93,8 @@ export interface ChatMeaning {
   /** example learner lines (target language, no gloss needed) */
   examples: string[];
   react: ChatLine[];
+  /** optional questions that follow this meaning (a question that fits it, instead of a question of the current topic) */
+  ask?: ChatLine[];
 }
 
 export interface PackChat {
@@ -106,6 +110,12 @@ export interface PackChat {
   meanings: ChatMeaning[];
   /** sad or dangerous news, recognised before any topic reaction (death, illness, accident, break-up, fear, danger); `danger` first */
   care: ChatCare[];
+  /** ADR-0102: what the thread lines of this guide must keep (register, no changing facts, no formula openings) */
+  threadRules?: ThreadRules;
+  /** safety: danger recognised from word parts and rules, not only from whole phrases (`chatDanger.ts`) */
+  danger?: DangerParts;
+  /** ADR-0102: answers a thread step takes: words per kind of answer, the neutral reactions per kind, and sample answers the validator runs through every step */
+  takes?: ChatTakes;
   /** everyday spellings read as another form before matching ("q" → "que"), `[from, to]` */
   rewrites: [string, string][];
   review: 'unreviewed' | 'approved';
@@ -135,7 +145,7 @@ export interface ChatReading {
   meaning?: string;
 }
 
-export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo' | 'care' | 'danger';
+export type ChatKind = 'meaning' | 'answer' | 'react' | 'name' | 'place' | 'greet' | 'thanks' | 'feel' | 'yesno' | 'deflect' | 'unclear' | 'bye' | 'start' | 'close' | 'recall' | 'echo' | 'care' | 'danger' | 'thread';
 
 /** One partner turn: one or two complete lines. */
 export interface PartnerTurn {
@@ -147,9 +157,13 @@ export interface PartnerTurn {
   ended: boolean;
   /** a danger line: the view shows its meaning in the app language at once */
   danger?: true;
+  /** the care entry that answered (danger, despair, upset, loss …) */
+  careId?: ChatCare["id"];
   /** the partner did not understand the learner (honest line) */
   unclear?: boolean;
   source: 'prepared' | 'model';
+  /** the thread (and step) this turn belongs to, while one is running (ADR-0102) */
+  thread?: { id: string; step: string };
   /** a model chat only: why the built-in small talk answered this turn instead of the model */
   fallback?: ModelFallback;
 }
@@ -181,4 +195,54 @@ export interface ChatReport {
   helped: number;
   /** the whole chat, to read */
   transcript: ChatEntry[];
+}
+
+/** Rules a pack's thread lines must keep (checked by `checkThreads`; every entry is a regular expression, case-insensitive). */
+export interface ThreadRules {
+  /** forms that break the guide's register ("usted" for Carmen, "vous" for Margaux) */
+  forbid: string[];
+  /** every sentence of a partner line must end like one of these (Haruko: です/ます); empty = no check */
+  requireEnd: string[];
+  /** sentences exempt from `requireEnd` (short interjections) */
+  allowEnd: string[];
+  /** wording that would state a changing real-world fact (opening times, prices) */
+  facts: string[];
+  /** formula openings of a reaction that sound like a script ("Qué interesante") */
+  formula: string[];
+}
+
+/** Danger recognised from parts (chatDanger.ts): word groups and the rules that combine them. */
+export interface DangerParts {
+  parts: Record<string, string[]>;
+  /** each rule: the part names that must ALL be present within `window` words (characters without spaces ×2) */
+  rules: string[][];
+  window: number;
+  /** harmless phrases blanked out before reading */
+  benign: string[];
+  /** words that make a line a story about somebody else when no `self` word is there */
+  story: string[];
+  self: string[];
+  /** regular expressions on the folded line for harmless "end / finish + a named thing" ("en finir avec ce travail") */
+  benignRe?: string[];
+  /** objects that can "die" (phone, battery): a death word with one of them is no news of a person */
+  things?: string[];
+  /** the softer layer: despair (hopeless, cannot go on, empty …) → a warm line that names help; same part/rule form, may use the parts above */
+  despair?: { parts: Record<string, string[]>; rules: string[][] };
+  /** words of death, violence, illness: a line with one (after harmless idioms are blanked) never gets a cheerful reaction */
+  heavy?: string[];
+  /** last layer: a first-person word and a strongly negative word that no rule understood → a neutral caring line */
+  fallback?: { self: string[]; bad: string[] };
+}
+
+export const TAKE_KINDS = ['thing', 'person', 'place', 'time', 'amount', 'reason', 'feeling', 'yesno', 'any'] as const;
+export type TakeKind = (typeof TAKE_KINDS)[number];
+export interface ChatTakes {
+  /** words that make a line this kind of answer (a thing, a person, a place, a time word, an amount, a reason marker, an evaluation) */
+  words: Record<string, string[]>;
+  /** neutral reactions that refer to nothing specific, per kind (at least 3 each); `{word}` is never used */
+  taken: Record<string, ChatLine[]>;
+  /** short generic answers per kind that must be taken by every step of that kind (validator) */
+  samples: Record<string, string[]>;
+  /** frames the validator puts the samples in ("{}", "pues {}", "{}, la verdad"): each sample runs in every frame */
+  frames?: string[];
 }

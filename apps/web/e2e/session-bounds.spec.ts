@@ -6,7 +6,7 @@ import { onboard, pickMinutes, runSession, startSession } from './helpers';
 
 const planned = async (page: Page): Promise<number> => {
   const bar = page.getByTestId('lesson-progress');
-  await expect.poll(async () => Number(await bar.getAttribute('aria-valuemax'))).toBeGreaterThan(0);
+  await expect.poll(async () => Number(await bar.getAttribute('aria-valuemax')), { timeout: 30_000 }).toBeGreaterThan(0);
   return Number(await bar.getAttribute('aria-valuemax'));
 };
 

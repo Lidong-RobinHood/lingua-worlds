@@ -46,6 +46,8 @@ export const de: Record<MessageKey, string> = {
   'tile.quiz': "Quiz",
   'tile.exam': "Prüfung",
   'common.close': 'Schließen',
+  'offline.needs': 'Dafür brauchst du eine Internetverbindung. Dein Fortschritt und alles, was du begonnen hast, bleiben sicher auf diesem Gerät.',
+  'offline.retry': 'Nochmal versuchen',
   'common.loading': 'Lädt …',
   "common.unreviewed": "Von KI geschrieben · noch nicht geprüft",
 

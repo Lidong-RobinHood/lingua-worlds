@@ -8,6 +8,7 @@ import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { supportLangFor } from '../ai/context';
 import { useTPartner } from './useTPartner';
+import { FREE_TALK } from '../../state/releaseFlags';
 
 export function PartnerList() {
   const s = useServices();
@@ -30,7 +31,7 @@ export function PartnerList() {
   const tl = entry?.pack.input?.inputAttrs.lang ?? entry?.pack.manifest.bcp47;
   const sl = entry ? supportLangFor(entry.pack, uiLang) : uiLang;
   return (
-    <Screen title={tp('partner.open')} back={{ label: tp('partner.title'), onClick: () => nav.go('/partner') }} info={<p>{tp('partner.openSub')}</p>}>
+    <Screen title={tp('partner.open')} back={{ label: tp('partner.title'), onClick: () => nav.go(FREE_TALK ? '/partner' : '/talk') }} info={<p>{tp('partner.openSub')}</p>}>
       {list === undefined && <p role="status">{tp('partner.loading')}</p>}
       {list?.length === 0 && <p>{tp('partner.none')}</p>}
       {list?.map((d) => (

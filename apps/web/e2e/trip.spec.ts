@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, tab } from './helpers';
+import { onboard, runSession, tab, openAllStops, openMeRows } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 const DIR = process.env.SHOT_DIR ?? '../../docs/screenshots/journey';
@@ -48,16 +48,20 @@ for (const height of [839, 500]) {
     await page.setViewportSize({ width: 412, height });
     await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
     await tab(page, 'Trip');
+    await openAllStops(page);
     await expect(page).toHaveURL(/#\/learn\/es$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Your trip' })).toBeVisible();
     await expect(page.getByTestId('tabbar').getByRole('button', { name: 'Trip', exact: true })).toHaveAttribute('aria-current', 'page');
     // the map: one labelled picture with the departure and the place, drawn from the pack's own data
-    const map = page.getByTestId('trip-map');
+    // ADR-0100: the picture is the 3D window (two islands and the train); the city list is folded under "All stops"
+    const map = page.getByTestId('trip-stage');
     await expect(map).toBeVisible();
-    await expect(map).toHaveAttribute('aria-label', /Madrid, Valencia \(Today’s trip\), Tarragona \(30 more words & patterns\), Barcelona \(60 more words & patterns\), Zaragoza \(90 more words & patterns\), Córdoba \(120 more words & patterns\), Seville \(150 more words & patterns\)$/);
-    await expect(map).not.toHaveAttribute('data-fade'); // every city is written: nothing faded
+    await expect(map).toHaveAttribute('data-to', /tarragona/);
     const mapBox = (await map.boundingBox())!;
     expect(mapBox.x + mapBox.width).toBeLessThanOrEqual(412);
+    await expect(page.getByTestId('trip-card')).toContainText('To Tarragona');
+    await expect(page.getByTestId('trip-count')).toContainText('0 of 30 words');
+    await openAllStops(page);
     // the stops: departure first, then today's place; no stop is locked or disabled
     const stops = page.getByTestId('trip-stops');
     await expect(stops.getByRole('listitem').first()).toContainText('Madrid');
@@ -87,9 +91,7 @@ for (const height of [839, 500]) {
     await mx.getByTestId('trip-line-info').click();
     await expect(page.getByTestId('trip-line-info-sheet')).toContainText('A separate line, not joined to this one.');
     await page.getByTestId('trip-line-info-sheet').getByTestId('sheet-close').click();
-    await expect(mx.getByRole('img')).toHaveAttribute('aria-label', /Cancún \(30 more words & patterns\), Valladolid \(Yucatán\) \(60 more words & patterns\), Chichén Itzá \(90 more words & patterns\), Izamal \(120 more words & patterns\), Mérida \(Yucatán\) \(150 more words & patterns\)$/);
     await expect(mx.getByTestId('trip-opens')).toHaveCount(5);
-    await expect(map).not.toContainText(/Cancún|Mérida/);
     await expect(page.locator('main')).not.toContainText(/locked —|overdue|streak/i);
     // everything the Path map offered is still here and reachable at this height (nothing hidden under the tab bar)
     for (const id of ['trip-stop', 'trip-opens', 'path-continue', 'trip-bookshop', 'trip-line', 'path-node']) expect(await reachable(page, id), id).toBe(true);
@@ -98,11 +100,11 @@ for (const height of [839, 500]) {
     for (const st of await nodes.evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))) expect(['new', 'learning', 'mastered', 'needs-refresh']).toContain(st);
     await page.evaluate(() => window.scrollTo(0, 0));
     await bothModes(page, `trip-${height}`);
-    // a step opens its sheet: units, Practise (mixed) and Test me out of this
+    // a step opens its sheet: units, Board (mixed) and Test me out of this
     await nodes.first().click();
     const sheet = page.getByTestId('path-sheet');
     await expect(sheet.getByRole('listitem').first()).toBeVisible();
-    await expect(sheet.getByRole('button', { name: /Practise/ })).toBeInViewport({ ratio: 1 });
+    await expect(sheet.getByRole('button', { name: /Board/ })).toBeInViewport({ ratio: 1 });
     await expect(sheet.getByRole('button', { name: 'Test me out of this' })).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
     await expect(sheet).toHaveCount(0);
@@ -111,6 +113,7 @@ for (const height of [839, 500]) {
     await expect(page).toHaveURL(/#\/library\/es/);
     // a stop opens its place screen
     await tab(page, 'Trip');
+    await openAllStops(page);
     await page.getByTestId('trip-stop').click();
     await expect(page.getByTestId('place')).toHaveAttribute('data-place', 'es.place.valencia-mercado');
     await expect(page.getByTestId('place-go')).toBeInViewport();
@@ -121,8 +124,10 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
   test.setTimeout(180_000);
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Me');
+  await openMeRows(page);
   await expect(page.getByTestId('me-passport')).toContainText('Your first stamp comes with your first lesson.');
   await tab(page, 'Trip');
+  await openAllStops(page);
   await page.getByTestId('trip-stop').click();
   await page.getByTestId('place-go').click();
   await runSession(page, 'es');
@@ -132,10 +137,12 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
   await page.getByTestId('journal').waitFor();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await tab(page, 'Trip');
+  await openAllStops(page);
   const stop = page.getByTestId('trip-stop');
   await expect(stop).toContainText('Visits: 1');
   await expect(stop).toHaveAttribute('data-state', 'today'); // visited today: still today's trip (the Journal's rule)
   await tab(page, 'Me');
+  await openMeRows(page);
   const pass = page.getByTestId('me-passport');
   await expect(pass.getByTestId('me-passport-place')).toHaveCount(1);
   await expect(pass.getByTestId('me-passport-place')).toContainText('Valencia');
@@ -150,10 +157,10 @@ for (const lang of ['ja', 'fr'] as const) {
     const journey = JSON.parse(readFileSync(new URL(`../../../packages/packs/${lang}/content/journey/journey.json`, import.meta.url), 'utf8')) as { places: { city: { text: string; gloss: { en: string } }; line?: number }[] };
     const laterPlaces = journey.places.filter((p, i) => i > 0 && p.line === undefined);
     const later = laterPlaces.map((p) => p.city.text); // the target-language name is the big one (owner 11 Dec 2026)
-    const laterEn = laterPlaces.map((p) => p.city.gloss.en); // the map's spoken label stays in the reader's language
     await page.setViewportSize({ width: 412, height: 839 });
     await onboard(page, { packs: [{ id: lang, role: 'study', level: 'beginner' }] });
     await tab(page, 'Trip');
+    await openAllStops(page);
     await expect(page.getByTestId('trip-stop')).toHaveCount(1);
     await expect(page.getByTestId('trip-stop')).toHaveAttribute('data-state', 'today');
     const opens = page.getByTestId('trip-opens');
@@ -165,7 +172,6 @@ for (const lang of ['ja', 'fr'] as const) {
     await expect(page.locator('[data-testid="trip-opens"] button')).toHaveCount(0);
     await expect(page.getByTestId('trip-upcoming')).toHaveCount(0);
     await expect(page.getByTestId('trip-line')).toHaveCount(0);
-    await expect(page.getByTestId('trip-map')).toHaveAttribute('aria-label', new RegExp(`${laterEn.map((c) => `${c} \\(\\d+ more words & patterns\\)`).join(', ')}$`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
     await bothModes(page, `${lang}-trip-839`);
@@ -184,6 +190,7 @@ test('count + visits (ES): a city not open yet shows how many words & patterns a
   await page.setViewportSize({ width: 412, height: 839 });
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await tab(page, 'Trip');
+  await openAllStops(page);
   const row = page.locator(`[data-testid="trip-opens"][data-place="${later!.id}"]`);
   await expect(row).toBeVisible();
   await expect(row).toContainText('60 more words & patterns');

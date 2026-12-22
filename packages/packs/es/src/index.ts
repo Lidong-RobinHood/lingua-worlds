@@ -44,8 +44,8 @@ export const pack: LanguagePack = {
   // UI_SPEC §3.17a Library (ADR-0049 Proposed): trimmed curriculum reference, loaded only when the Library opens
   library: {
     load: async () => {
-      const [meta, grammar, words] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json')]);
-      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
+      const [meta, grammar, words, domains] = await Promise.all([import('../content/library/meta.json'), import('../content/library/grammar.json'), import('../content/library/words.json'), import('../content/library/domains.json')]);
+      return { ...(meta.default as Omit<PackLibrary, 'grammar' | 'words'>), domainGloss: (domains.default as { gloss: PackLibrary['domainGloss'] }).gloss, domainRank: (domains.default as { rank: PackLibrary['domainRank'] }).rank, grammar: grammar.default as PackLibrary['grammar'], words: words.default as PackLibrary['words'] };
     },
     // ADR-0062 §5 (level + visits): only the level bands, for "opens at <level>" on the trip
     levels: async () => ((await import('../content/library/meta.json')).default as Omit<PackLibrary, 'grammar' | 'words'>).levels,

@@ -4,23 +4,56 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 import { packClipsPlugin } from './build/packClips';
+import { packThreadsPlugin } from './build/packThreads';
 import { packPortraitsPlugin } from './build/packPortraits';
 import { speechModelPlugin } from './build/speechModel';
+import { packChunksPlugin } from './build/packChunks';
+import { hostedVersions, packContentPlugin } from './build/packContent';
+import { LIGHT, LIGHT_CACHES } from '../../packages/core/src/config/lightCache';
 
 // Base path from env (ARCHITECTURE §9 rule 2; ADR-0035): CI sets VITE_BASE=/lingua-worlds/.
 const base = process.env.VITE_BASE ?? './';
+const packsDir = fileURLToPath(new URL('../../packages/packs', import.meta.url));
 
-// ADR-0103: chunk names that are cached on first use, not precached (see the comment in `workbox` below)
+// ADR-0097: filled by packChunksPlugin while the bundle is generated, read when the service worker is written
+// ADR-0103: chunk names that are cached on first use, not precached (AI, speech models, local models)
 const AI_CHUNKS = 'aiCompose|aiRuntime|speechFacade|speechAdapters|AiSettings|LocalModels|models|models\\.de|models\\.zh|localllm|worker';
 const AI_CHUNKS_GLOB = `**/assets/{${AI_CHUNKS.replace(/\\/g, '').replace(/\|/g, ',')}}-*.{js,css}`;
-
+const packChunkIgnores: string[] = [
+  AI_CHUNKS_GLOB,
+  'content/**',
+  'clips/*/index.json',
+  // ADR-0095: the language-model worker is loaded only when a downloaded model is used; ADR-0093/0098: the partner's chunks
+  '**/chat/**', // ADR-0102: the conversation threads are hosted files fetched when a topic comes near
+  '**/assets/llmWorker-*.js',
+  '**/assets/{Partner,PartnerList,Call,HowDoISay,useTPartner,useChatTalk,tutor,tutor.de,tutor.zh,partner,call,live}-*.{js,css}',
+  '**/assets/portrait-*.js', // ADR-0104: the call's picture list and the pictures themselves are fetched when a call opens
+  '**/portraits/**',
+]; // the same array object is handed to Workbox: packChunksPlugin adds the language chunks to it later
+const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRevalidate' | 'NetworkFirst'; options: { networkTimeoutSeconds?: number; cacheName: string; expiration: { maxEntries: number; maxAgeSeconds?: number } } }[] = [
+  // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
+  // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
+  { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
+  { urlPattern: /\/assets\/(?:Partner|PartnerList|Call|HowDoISay|useTPartner|useChatTalk|tutor|tutor\.de|tutor\.zh|partner|call|live)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+  // ADR-0102: the conversation threads (index: network first so a new version arrives; topic files carry a content hash in their name)
+  { urlPattern: /\/chat\/[^/]+\/index\.json$/, handler: 'NetworkFirst', options: { cacheName: 'lingua-worlds-threads', networkTimeoutSeconds: 3, expiration: { maxEntries: 4 } } },
+  { urlPattern: /\/chat\/[^/]+\/[^/]+\.[0-9a-f]{10}\.json$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-threads', expiration: { maxEntries: 12 } } },
+  { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
+  // ADR-0104: the guide's call pictures (a few hundred KB per guide), kept after the first call, oldest dropped first
+  { urlPattern: /\/assets\/portrait-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
+  { urlPattern: /\/portraits\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
+  { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: LIGHT_CACHES.clips, expiration: { maxEntries: LIGHT.clipMaxEntries, maxAgeSeconds: LIGHT.clipMaxAgeDays * 86400 } } },
+];
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: { __APP_VERSION__: JSON.stringify(pkg.version), __HOSTED_CONTENT__: JSON.stringify(hostedVersions(packsDir)) }, // ADR-0097
   plugins: [
     react(),
-    packClipsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
-    packPortraitsPlugin(fileURLToPath(new URL('../../packages/packs', import.meta.url))),
+    packChunksPlugin(packChunkIgnores, runtimeRules),
+    packContentPlugin(packsDir),
+    packClipsPlugin(packsDir),
+    packThreadsPlugin(packsDir), // ADR-0102
+    packPortraitsPlugin(packsDir), // ADR-0104
     speechModelPlugin(fileURLToPath(new URL('../../packs-dist/speech', import.meta.url))),
     VitePWA({
       registerType: 'prompt', // never reload mid-session (CLAUDE.md known traps)
@@ -49,25 +82,14 @@ export default defineConfig({
         // The spike and the packs folder are separate sites under the same origin.
         navigateFallbackDenylist: [/\/spike\//, /\/packs\//],
         cleanupOutdatedCaches: true,
-        // A pack's sentence file is large (es words 1–4,000: 18 MB). It is not precached (every learner would download
-        // every pack): it is fetched when its pack installs, stored in the pack DB (works offline from there) and kept
-        // in a runtime cache. Pack content is outside the install budget (check:bundle).
-        // ADR-0095: the language-model worker (transformers.js, ~0.5 MB) is loaded only when a downloaded model is used; it is
-        // never precached (the app does not rely on the service worker for it).
-        // ADR-0093/0098: the built-in partner's chunks (screens, engine, strings) and a pack's dialogues and chat data stay out of the install precache
-        // (budget); the Talk list fetches them when it opens, so they are cached for offline use from then on.
-        globIgnores: ['**/assets/contexts-*.js', '**/assets/dialogues-*.js', '**/assets/chat-*.js', '**/assets/llmWorker-*.js', '**/assets/{Partner,PartnerList,Chat,Call,HowDoISay,useTPartner,tutor,tutor.de,tutor.zh,partner,call,portrait,live,useChatTalk}-*.{js,css}', '**/assets/portrait-*.js', '**/portraits/**', AI_CHUNKS_GLOB],
+        // ADR-0097: a language's code chunks are cached after first use (packChunksPlugin), not precached; its sentences are
+        // hosted in pieces and kept in IndexedDB only (never cached a second time here); recordings: small cache below.
+        // ADR-0095: the language-model worker (transformers.js, ~0.5 MB) is loaded only when a downloaded model is used; never precached.
+        // ADR-0093/0098: the partner's chunks (screens, engine, strings) stay out of the install precache (budget); the Talk list
+        // fetches them when it opens, so they are cached (small cache) for offline use from then on.
+        globIgnores: packChunkIgnores, // (the very array packChunksPlugin fills, so no spread)
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        // Seed clips (~40 MB) are not precached; each is cached on first play so it works offline afterwards.
-        runtimeCaching: [
-          { urlPattern: /\/assets\/contexts-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:dialogues|chat|portrait)-[^/]+\.js$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-pack-content', expiration: { maxEntries: 12 } } },
-          { urlPattern: /\/assets\/(?:Partner|PartnerList|Chat|Call|HowDoISay|useTPartner|useChatTalk|tutor|tutor\.de|tutor\.zh|partner|call|live)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
-          { urlPattern: new RegExp(`/assets/(?:${AI_CHUNKS})-[^/]+\\.(?:js|css)$`), handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-ai', expiration: { maxEntries: 30 } } },
-          // ADR-0104: the guide's call pictures (a few hundred KB per guide) are kept after the first call, oldest dropped first
-          { urlPattern: /\/portraits\/[^/]+\/[^/]+\.webp$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-portraits', expiration: { maxEntries: 16 } } },
-          { urlPattern: /\.m4a$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-clips', expiration: { maxEntries: 3000 } } },
-        ],
+        runtimeCaching: runtimeRules,
       },
     }),
   ],

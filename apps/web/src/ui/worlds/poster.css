@@ -1,0 +1,20 @@
+/* ADR-0101 poster look (owner 22 Dec 2026: "the whole UI should be the same style like Carmen"): a 1960s travel poster
+   in plain CSS: fine ink outlines, flat planes, one faint paper grain, the one gold button. Semantic tokens only, so
+   every world, day and night and every language restyles it. Shared by Practice, Library, Trip and Me (class names
+   fixed by the screens brief); no image file. Text never sits on the grain with less than AA (it is ~4 % alpha). */
+:root { --poster-ink: color-mix(in srgb, var(--c-text) 82%, var(--c-bg)); --poster-bw: 2px; --poster-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body:has(.poster-page) { background-image: var(--poster-grain); background-size: 90px 90px; }
+.poster-page { display: grid; gap: var(--s-3); align-content: start; }
+.poster-page > * { min-width: 0; margin-top: 0; }
+.poster-card { background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); padding: var(--s-4); box-shadow: 0 3px 0 var(--poster-ink); }
+.poster-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-2) 0; border: 0; border-top: 1px solid var(--c-line); background: none; color: var(--c-text); font: inherit; font-weight: var(--fw-bold); text-align: left; cursor: pointer; }
+.poster-row > span { color: var(--c-text-muted); font-weight: 500; font-size: var(--t-sm); text-align: right; overflow-wrap: anywhere; }
+.poster-row:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.poster-meter { display: block; height: 14px; border-radius: var(--r-pill); background: var(--c-surface-2); border: 1px solid var(--poster-ink); overflow: hidden; }
+.poster-meter > i { display: block; height: 100%; background: var(--c-cta-edge, var(--c-ornament)); border-radius: var(--r-pill); transition: width var(--d-reward) var(--ease-world); }
+.poster-gold { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 52px; padding: 0 var(--s-5); width: 100%; border-radius: var(--r-btn); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-cta); color: var(--c-on-cta); font: inherit; font-size: var(--t-lg); font-weight: var(--fw-black); cursor: pointer; box-shadow: 0 var(--depth) 0 var(--poster-ink); margin-bottom: var(--depth); }
+.poster-gold:active { transform: translateY(var(--depth)); box-shadow: none; }
+.poster-gold:disabled { opacity: 0.55; cursor: default; }
+.poster-quiet { color: var(--c-text-muted); font-size: var(--t-sm); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .poster-meter > i { transition: none; } .poster-gold:active { transform: none; } }
+:root[data-motion='reduced'] .poster-meter > i { transition: none; }

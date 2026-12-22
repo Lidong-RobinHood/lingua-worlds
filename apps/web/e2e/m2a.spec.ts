@@ -1,7 +1,7 @@
 // TEST_PLAN §7 for M2a: the §9 immersion floor in the app (voice-first opener with bundled clips) + axe.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen, echoInput } from './helpers';
+import { correctAnswer, dump, onboard, startSession, switchLang, tab, typeAnswer, answerListen, echoInput, openMeRows } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -155,6 +155,7 @@ test('E19 (M2a): owner profile → "Check my level" → JA answered correctly an
 test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈ N2 (B1–B2)" for JA reading, counters at 0, axe clean', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'ja', role: 'study', level: 'N2 (≈ B1–B2)' }, { id: 'fr', role: 'study', level: 'B1' }, { id: 'es', role: 'trial' }] });
   await tab(page, 'Me');
+  await openMeRows(page);
   const ja = page.getByTestId('progress-ja');
   await ja.getByTestId('mastery').waitFor();
   await expect(ja.getByRole('img', { name: 'Reading: ≈ N2 (B1–B2)' })).toBeVisible();
@@ -163,6 +164,7 @@ test('Progress v1 (M2a): owner profile ja + fr → rulers with level ticks, "≈
   // Me shows the current language only (ADR-0048 addendum 2); the other study language after a switch
   await expect(page.getByTestId('progress-fr')).toHaveCount(0);
   await switchLang(page, 'fr');
+  await openMeRows(page);
   await expect(page.getByTestId('progress-fr').getByTestId('mastery')).toBeVisible();
   await expect(page.getByTestId('progress-ja')).toHaveCount(0);
   await expect(page.getByTestId('progress-es')).toHaveCount(0); // trial packs stay out (ADR-0029)

@@ -40,3 +40,6 @@
   cannot answer open factual questions (it says so), and its memory is only the current chat.
 - New constants live in `CHAT` (`packages/core/src/config/defaults.ts`); `ENGINE_PARAMS_VERSION` is unchanged (no scheduler default changed).
 - `OnDeviceModel.sizeMb` (optional) lets an adapter state its download size.
+
+## Addendum (22 Dec 2026, ADR-0102)
+The built-in small talk now has conversation threads, hosted as small files of our own site (ADR-0102). Danger is recognised from word parts, not from whole phrases (ADR-0102 §6); a line asking for another subject (`cues.change`) ends any thread and opens a new topic.

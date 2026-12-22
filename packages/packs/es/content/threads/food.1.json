@@ -1,0 +1,1187 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "paella-domingo",
+   "level": "A2",
+   "title": [
+    "Una paella",
+    "A paella",
+    "Eine Paella",
+    "一锅海鲜饭"
+   ],
+   "opener": {
+    "examples": [
+     "voy a hacer una paella",
+     "hoy hago paella",
+     "el domingo cocino paella",
+     "quiero aprender a hacer paella",
+     "hice una paella ayer",
+     "me encanta hacer paella",
+     "mañana preparo una paella"
+    ],
+    "react": [
+     [
+      "¡Una paella! Eso pide tiempo y buena compañía.",
+      "A paella! That takes time and good company.",
+      "Eine Paella! Die braucht Zeit und gute Gesellschaft.",
+      "西班牙海鲜饭！这需要时间和好伙伴。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "paella",
+      "paellas"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿La haces con pollo y conejo, o de marisco?",
+       "Do you make it with chicken and rabbit, or with seafood?",
+       "Machst du sie mit Huhn und Kaninchen oder mit Meeresfrüchten?",
+       "你用鸡肉和兔肉做，还是做海鲜的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo la haces, de carne, de marisco o de verduras?",
+       "How do you make it, with meat, seafood or vegetables?",
+       "Wie machst du sie, mit Fleisch, Meeresfrüchten oder Gemüse?",
+       "你怎么做，肉的、海鲜的还是蔬菜的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "meat",
+       "examples": [
+        "con pollo",
+        "pollo y conejo",
+        "de carne",
+        "con carne",
+        "con conejo",
+        "la hago con pollo"
+       ],
+       "react": [
+        [
+         "Como manda la receta de aquí: así sabe a Valencia.",
+         "Just as the local recipe says: that tastes like Valencia.",
+         "So wie das Rezept von hier es will: so schmeckt es nach Valencia.",
+         "就像这里的做法：这才是瓦伦西亚的味道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sea",
+       "examples": [
+        "de marisco",
+        "con gambas",
+        "con pescado",
+        "con marisco",
+        "de mariscos",
+        "la hago de marisco"
+       ],
+       "react": [
+        [
+         "Una de marisco huele a mar desde la cocina.",
+         "One with seafood smells of the sea all through the kitchen.",
+         "Eine mit Meeresfrüchten riecht in der ganzen Küche nach Meer.",
+         "海鲜的，整个厨房都有海的味道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "de verduras",
+        "vegetariana",
+        "sin carne",
+        "solo con verduras",
+        "con verduras",
+        "la hago vegetariana"
+       ],
+       "react": [
+        [
+         "Con buenas verduras también sale una paella riquísima.",
+         "With good vegetables you can also make a delicious paella.",
+         "Mit gutem Gemüse wird auch eine Paella köstlich.",
+         "用好蔬菜也能做出非常好吃的海鲜饭。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "todavía no sé cómo se hace",
+        "no tengo receta",
+        "no sé hacerla",
+        "aún no sé"
+       ],
+       "react": [
+        [
+         "Pues se aprende haciéndola, sin prisa.",
+         "Well, you learn by making it, without hurry.",
+         "Nun, man lernt sie beim Kochen, ohne Eile.",
+         "那就边做边学，不用着急。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Yo la hago con pollo y conejo, como en casa.",
+       "I make it with chicken and rabbit, like at home.",
+       "Ich mache sie mit Huhn und Kaninchen, wie bei uns zu Hause.",
+       "我用鸡肉和兔肉做，和我家里一样。"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y con quién te la vas a comer?",
+       "And who are you going to eat it with?",
+       "Und mit wem wirst du sie essen?",
+       "你打算和谁一起吃？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Comes con alguien o solo?",
+       "Do you eat with someone or alone?",
+       "Isst du mit jemandem oder allein?",
+       "你和别人一起吃还是一个人吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "group",
+       "examples": [
+        "con mis amigos",
+        "con mi familia",
+        "con mis padres",
+        "con unos amigos",
+        "con mi pareja",
+        "con mis compañeros",
+        "vienen unos amigos"
+       ],
+       "react": [
+        [
+         "Una paella siempre sabe mejor entre varios.",
+         "A paella always tastes better with several people.",
+         "Eine Paella schmeckt zu mehreren immer besser.",
+         "海鲜饭人多吃才香。"
+        ]
+       ],
+       "next": "s3",
+       "facts": [
+        "paella-company"
+       ]
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "yo solo",
+        "sola",
+        "para mí solo",
+        "para mí sola",
+        "solo para mí"
+       ],
+       "react": [
+        [
+         "También se disfruta a solas, y mañana hay sobras.",
+         "You can enjoy it alone too, and tomorrow there are leftovers.",
+         "Man genießt sie auch allein, und morgen gibt es Reste.",
+         "一个人也能享受，明天还有剩的。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "guest",
+       "examples": [
+        "viene mi jefe",
+        "viene mi suegra",
+        "viene mi tía",
+        "viene mi hermano",
+        "invito a mis vecinos"
+       ],
+       "react": [
+        [
+         "¡Vaya compromiso! Pero seguro que sale bien.",
+         "What an occasion! But I am sure it will turn out well.",
+         "Was für ein Anlass! Aber es klappt bestimmt.",
+         "场面不小！不过肯定能做好。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo la como con mi familia, siempre se pica de todo.",
+       "I eat it with my family, everyone picks from the pan.",
+       "Ich esse sie mit meiner Familie, jeder nimmt aus der Pfanne.",
+       "我和家人一起吃，大家一起从锅里夹。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "En Valencia la hacemos con fuego de leña. ¿Y tú, en la cocina o fuera?",
+       "In Valencia we make it over a wood fire. And you, in the kitchen or outside?",
+       "In Valencia machen wir sie über Holzfeuer. Und du, in der Küche oder draußen?",
+       "在瓦伦西亚我们用柴火做。你呢，在厨房还是在外面？"
+      ]
+     ],
+     "again": [
+      [
+       "¿La haces en la cocina o al aire libre?",
+       "Do you make it in the kitchen or outdoors?",
+       "Machst du sie in der Küche oder im Freien?",
+       "你在厨房做还是在户外做？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "kitchen",
+       "examples": [
+        "en la cocina",
+        "en casa",
+        "con gas",
+        "en la vitrocerámica",
+        "en la cocina de casa"
+       ],
+       "react": [
+        [
+         "Con una buena paellera, la cocina de casa también funciona.",
+         "With a good paella pan, a home stove works too.",
+         "Mit einer guten Paellapfanne geht auch der Herd zu Hause.",
+         "有一口好的海鲜饭锅，家里的灶也行。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "outside",
+       "examples": [
+        "fuera",
+        "en el campo",
+        "en el jardín",
+        "en una barbacoa",
+        "en el patio",
+        "en la terraza",
+        "al aire libre"
+       ],
+       "react": [
+        [
+         "¡Eso sí que es una paella de domingo!",
+         "Now that is a proper Sunday paella!",
+         "Das ist eine echte Sonntagspaella!",
+         "这才是正宗的周日海鲜饭！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "never",
+       "examples": [
+        "no la he hecho nunca",
+        "nunca la hice",
+        "todavía no la he hecho",
+        "es la primera vez"
+       ],
+       "react": [
+        [
+         "¡Pues qué ilusión, tu primera paella!",
+         "Well, how exciting, your first paella!",
+         "Na, wie schön, deine erste Paella!",
+         "那太令人期待了，你的第一锅海鲜饭！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo la hago fuera, con leña, si hace buen tiempo.",
+       "I make it outside over wood, if the weather is good.",
+       "Ich mache sie draußen über Holz, wenn das Wetter gut ist.",
+       "天气好的话我在外面用木柴做。"
+      ]
+     ]
+    }
+   ],
+   "recall": [
+    [
+     "paella-company",
+     "Oye, ¿al final cómo salió la paella con tus invitados?",
+     "Hey, how did the paella turn out with your guests in the end?",
+     "Hey, wie ist die Paella mit deinen Gästen am Ende geworden?",
+     "对了，海鲜饭和你的客人们最后怎么样了？"
+    ]
+   ]
+  },
+  {
+   "id": "restaurante-ayer",
+   "level": "A2",
+   "title": [
+    "Comer fuera",
+    "Eating out",
+    "Essen gehen",
+    "外出就餐"
+   ],
+   "opener": {
+    "examples": [
+     "ayer cené en un restaurante",
+     "ayer comimos fuera",
+     "fui a un restaurante nuevo",
+     "ayer comí en un bar",
+     "salimos a cenar anoche",
+     "hoy comí en un restaurante con mis amigos",
+     "anoche cenamos en un restaurante"
+    ],
+    "react": [
+     [
+      "Salir a cenar siempre es un buen plan.",
+      "Going out for dinner is always a good plan.",
+      "Essen zu gehen ist immer ein guter Plan.",
+      "出去吃饭总是个好主意。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "restaurante",
+      "bar",
+      "cenar",
+      "cenamos",
+      "cene",
+      "comimos",
+      "comi",
+      "salimos",
+      "restaurantes"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué pediste?",
+       "What did you order?",
+       "Was hast du bestellt?",
+       "你点了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué comiste allí?",
+       "What did you eat there?",
+       "Was hast du dort gegessen?",
+       "你在那里吃了什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "meat",
+       "examples": [
+        "carne",
+        "un filete",
+        "pollo",
+        "hamburguesa",
+        "un chuletón",
+        "pedí carne"
+       ],
+       "react": [
+        [
+         "Una buena carne bien hecha lo arregla todo.",
+         "A good piece of well-cooked meat fixes everything.",
+         "Gutes, richtig gebratenes Fleisch macht alles gut.",
+         "一块做得好的肉能解决一切。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fish",
+       "examples": [
+        "pescado",
+        "pedí pescado",
+        "merluza",
+        "salmón",
+        "gambas",
+        "calamares"
+       ],
+       "react": [
+        [
+         "En un buen sitio el pescado se nota enseguida.",
+         "In a good place you notice the fish straight away.",
+         "An einem guten Ort merkt man den Fisch sofort.",
+         "在好店里，鱼一尝就知道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pasta",
+       "examples": [
+        "pasta",
+        "pizza",
+        "una ensalada",
+        "verduras",
+        "arroz",
+        "pedí pasta"
+       ],
+       "react": [
+        [
+         "Algo sencillo y bien hecho, buena elección.",
+         "Something simple and well made, a good choice.",
+         "Etwas Einfaches und gut Gemachtes, eine gute Wahl.",
+         "简单又做得好，不错的选择。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Yo suelo pedir el menú del día.",
+       "I usually order the set menu.",
+       "Ich bestelle meist das Tagesmenü.",
+       "我常点当日套餐。"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y estaba rico?",
+       "And was it good?",
+       "Und war es lecker?",
+       "好吃吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te gustó la comida?",
+       "Did you like the food?",
+       "Hat dir das Essen geschmeckt?",
+       "你喜欢那顿饭吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí, mucho",
+        "muy rico",
+        "buenísimo",
+        "estaba delicioso",
+        "estaba muy bueno"
+       ],
+       "react": [
+        [
+         "Entonces ya sabes adónde volver.",
+         "Then you know where to go back to.",
+         "Dann weißt du ja, wohin du zurückgehst.",
+         "那你就知道该回哪儿了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no mucho",
+        "regular",
+        "estaba frío",
+        "no me gustó",
+        "un poco soso",
+        "no estaba bueno"
+       ],
+       "react": [
+        [
+         "Vaya, es una pena. A todos nos pasa alguna vez.",
+         "Oh, a pity. It happens to all of us sometimes.",
+         "Schade. Das passiert uns allen mal.",
+         "唉，真可惜。谁都会遇到。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo casi siempre salgo contenta del restaurante.",
+       "I nearly always leave the restaurant happy.",
+       "Ich verlasse das Restaurant fast immer zufrieden.",
+       "我几乎总是高兴地离开餐厅。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "¿Vas a volver?",
+       "Are you going to go back?",
+       "Gehst du wieder hin?",
+       "你还会再去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Volverías a ese sitio?",
+       "Would you go back to that place?",
+       "Würdest du wieder dorthin gehen?",
+       "你会再去那个地方吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí, seguro",
+        "claro que sí",
+        "seguro que vuelvo",
+        "sí, con mi familia"
+       ],
+       "react": [
+        [
+         "Pues apunta el nombre, por si acaso.",
+         "Then write down the name, just in case.",
+         "Dann schreib dir den Namen auf, für alle Fälle.",
+         "那就记下名字，以防万一。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "puede ser",
+        "no sé",
+        "quizá",
+        "a lo mejor",
+        "tal vez",
+        "no creo"
+       ],
+       "react": [
+        [
+         "Ya veremos, hay muchos sitios por probar.",
+         "We will see, there are many places to try.",
+         "Mal sehen, es gibt viele Orte zum Ausprobieren.",
+         "走着瞧吧，还有很多地方可以试。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Yo vuelvo si el postre es bueno.",
+       "I go back if the dessert is good.",
+       "Ich gehe wieder hin, wenn der Nachtisch gut ist.",
+       "如果甜点好吃，我就会再去。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "desayuno",
+   "level": "A1",
+   "title": [
+    "El desayuno",
+    "Breakfast",
+    "Das Frühstück",
+    "早餐"
+   ],
+   "opener": {
+    "examples": [
+     "desayuno café y tostada",
+     "por la mañana desayuno cereales",
+     "hoy no he desayunado",
+     "desayuno todos los días",
+     "siempre desayuno leche con galletas",
+     "desayuno muy poco",
+     "desayuno un café",
+     "por la mañana tomo un café",
+     "solo tomo un café por la mañana",
+     "por las mañanas solo café",
+     "tomo un café y ya",
+     "a primera hora un café"
+    ],
+    "react": [
+     [
+      "Un buen desayuno ayuda a empezar la mañana.",
+      "A good breakfast helps start the morning.",
+      "Ein gutes Frühstück hilft beim Start in den Morgen.",
+      "一顿好早餐有助于开启早晨。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "desayuno",
+      "desayunar",
+      "desayunado",
+      "desayunamos"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vale, hay quien no desayuna.",
+      "Okay, some people skip breakfast.",
+      "Okay, manche frühstücken nicht.",
+      "好的，有些人不吃早饭。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Lo tomas en casa o fuera?",
+       "Do you have it at home or out?",
+       "Isst du es zu Hause oder unterwegs?",
+       "你在家吃还是在外面吃？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Desayunas en casa o en un bar?",
+       "Do you have breakfast at home or in a café?",
+       "Frühstückst du zu Hause oder im Café?",
+       "你在家吃早餐还是在咖啡馆吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "en casa",
+        "en mi casa",
+        "en la cocina",
+        "en casa con mi familia",
+        "siempre en casa"
+       ],
+       "react": [
+        [
+         "En casa se desayuna sin prisas, qué lujo.",
+         "Having breakfast at home without hurry, what luxury.",
+         "Zu Hause ohne Eile zu frühstücken, ein Luxus.",
+         "在家吃早餐不用赶，真奢侈。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "en un bar",
+        "fuera",
+        "en la cafetería",
+        "en el trabajo",
+        "en la oficina",
+        "por la calle",
+        "en el tren"
+       ],
+       "react": [
+        [
+         "Un café en la barra también tiene su encanto.",
+         "A coffee at the bar has its charm too.",
+         "Ein Kaffee an der Theke hat auch seinen Charme.",
+         "在吧台喝杯咖啡也别有风味。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "no desayuno",
+        "casi nunca",
+        "no tengo tiempo",
+        "no desayuno nunca"
+       ],
+       "react": [
+        [
+         "Hay mañanas con prisa, lo entiendo.",
+         "There are mornings in a hurry, I get it.",
+         "Es gibt eilige Morgen, das kenne ich.",
+         "有些早晨很赶，我明白。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Yo lo tomo en el mercado, de pie.",
+       "I have mine at the market, standing.",
+       "Ich frühstücke auf dem Markt, im Stehen.",
+       "我在市场上站着吃。"
+      ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Siempre desayunas lo mismo?",
+       "Do you always have the same breakfast?",
+       "Frühstückst du immer dasselbe?",
+       "你总是吃一样的早餐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es siempre igual tu desayuno?",
+       "Is your breakfast always the same?",
+       "Ist dein Frühstück immer gleich?",
+       "你的早餐总是一样吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí, siempre",
+        "casi siempre lo mismo",
+        "sí, todos los días",
+        "siempre igual"
+       ],
+       "react": [
+        [
+         "A mí también me gusta la rutina de la mañana.",
+         "I like the morning routine too.",
+         "Ich mag die Morgenroutine auch.",
+         "我也喜欢早晨的惯例。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "no, cambio",
+        "depende del día",
+        "a veces diferente",
+        "cada día algo distinto",
+        "los fines de semana más"
+       ],
+       "react": [
+        [
+         "Cambiar le da gracia a la mañana.",
+         "Changing things gives the morning some spice.",
+         "Abwechslung macht den Morgen interessant.",
+         "换换花样让早晨更有趣。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo cambio los fines de semana: churros.",
+       "I change at the weekend: churros.",
+       "Am Wochenende wechsle ich: Churros.",
+       "周末我会换：吃吉事果。"
+      ]
+     ]
+    }
+   ],
+   "start": [
+    [
+     "A mí me gusta desayunar con calma.",
+     "I like to have breakfast in peace.",
+     "Ich frühstücke gern in Ruhe.",
+     "我喜欢慢慢吃早餐。"
+    ]
+   ]
+  },
+  {
+   "id": "cocinar-en-casa",
+   "level": "A1",
+   "title": [
+    "Cocinar en casa",
+    "Cooking at home",
+    "Zu Hause kochen",
+    "在家做饭"
+   ],
+   "opener": {
+    "examples": [
+     "cocino en casa casi todos los días",
+     "me gusta cocinar",
+     "hoy he cocinado yo",
+     "yo cocino la cena",
+     "cocino para mi familia",
+     "no sé cocinar",
+     "cocino poco"
+    ],
+    "react": [
+     [
+      "Cocinar tiene su ciencia y mucha práctica.",
+      "Cooking has its science and a lot of practice.",
+      "Kochen hat seine Wissenschaft und braucht viel Übung.",
+      "做饭有门道，也要多练习。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "cocino",
+      "cocinar",
+      "cocinado",
+      "cocina",
+      "cocinamos",
+      "cocinas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vale, no hace falta cocinar mucho para comer bien.",
+      "Fine, you do not need to cook much to eat well.",
+      "Gut, man muss nicht viel kochen, um gut zu essen.",
+      "好的，不用常做饭也能吃好。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué plato te sale mejor?",
+       "Which dish turns out best for you?",
+       "Welches Gericht gelingt dir am besten?",
+       "你哪道菜做得最好？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que mejor haces?",
+       "What do you make best?",
+       "Was machst du am besten?",
+       "你最拿手做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dish",
+       "examples": [
+        "la pasta",
+        "una tortilla",
+        "el arroz",
+        "la sopa",
+        "una ensalada",
+        "pizza",
+        "pollo con patatas",
+        "la tortilla de patatas"
+       ],
+       "react": [
+        [
+         "Ese plato suena bien, seguro que lo has repetido mucho.",
+         "That dish sounds good, you have surely made it a lot.",
+         "Das klingt gut, das hast du sicher oft gemacht.",
+         "这道菜听起来不错，你肯定做过很多次。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no me sale nada bien",
+        "soy un desastre",
+        "poco",
+        "casi nada"
+       ],
+       "react": [
+        [
+         "Con práctica todo mejora, no te preocupes.",
+         "Everything improves with practice, do not worry.",
+         "Mit Übung wird alles besser, keine Sorge.",
+         "多练习就会进步，别担心。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "de todo",
+        "muchas cosas",
+        "depende",
+        "casi todo"
+       ],
+       "react": [
+        [
+         "¡Qué buena señal, saber hacer de todo!",
+         "What a good sign, knowing how to make everything!",
+         "Ein gutes Zeichen, alles zubereiten zu können!",
+         "什么都会做，太好了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Yo hago una buena tortilla.",
+       "I make a good potato omelette.",
+       "Ich mache eine gute Tortilla.",
+       "我的土豆饼做得不错。"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Quién te enseñó a cocinar?",
+       "Who taught you to cook?",
+       "Wer hat dir das Kochen beigebracht?",
+       "谁教你做饭的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Aprendiste con alguien?",
+       "Did you learn with someone?",
+       "Hast du es mit jemandem gelernt?",
+       "你是跟谁学的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "mi madre",
+        "mi abuela",
+        "mi padre",
+        "mi familia",
+        "mi abuelo",
+        "mi madre me enseñó"
+       ],
+       "react": [
+        [
+         "Las recetas de familia son las mejores.",
+         "Family recipes are the best.",
+         "Familienrezepte sind die besten.",
+         "家传的食谱最好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "yo solo",
+        "con vídeos",
+        "por internet",
+        "con libros",
+        "aprendí sola",
+        "con recetas de internet"
+       ],
+       "react": [
+        [
+         "Aprender por cuenta propia tiene mucho mérito.",
+         "Learning on your own takes real effort.",
+         "Allein zu lernen verdient Anerkennung.",
+         "自学很不容易。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "nadie",
+        "todavía estoy aprendiendo",
+        "estoy empezando",
+        "no me enseñó nadie"
+       ],
+       "react": [
+        [
+         "Para eso estamos todos, para ir aprendiendo.",
+         "That is what we are all here for, to keep learning.",
+         "Dafür sind wir alle da, um nach und nach zu lernen.",
+         "我们都是边做边学的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A mí me enseñó mi abuela, con paciencia.",
+       "My grandmother taught me, with patience.",
+       "Mir hat es meine Großmutter beigebracht, mit Geduld.",
+       "是我奶奶教我的，很有耐心。"
+      ]
+     ]
+    }
+   ],
+   "start": [
+    [
+     "Yo cocino casi todos los días.",
+     "I cook almost every day.",
+     "Ich koche fast jeden Tag.",
+     "我几乎每天都做饭。"
+    ]
+   ],
+   "when": "habit"
+  }
+ ]
+}

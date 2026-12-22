@@ -1,7 +1,7 @@
 // TEST_PLAN §7 E-scenarios of the M2a acceptance list (ROADMAP M2a): E3, E4, E11, E16, E17, E20 (E2, E5, E19 elsewhere).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen, echoInput } from './helpers';
+import { closeStamp, correctAnswer, dump, ensureTyping, onboard, pickMinutes, pickPlace, runSession, startSession, switchLang, tab, typeAnswer, passOpener, answerListen, echoInput, openMeRows } from './helpers';
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).analyze();
@@ -180,6 +180,7 @@ test('E16: owner + ES trial → ES never in Home plans (50 checks) or Progress; 
   }
   await switchLang(page, 'ja');
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.getByTestId('progress-ja').getByTestId('mastery').waitFor();
   await expect(page.getByTestId('progress-es')).toHaveCount(0);
   await tab(page, 'Journal');

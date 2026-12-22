@@ -117,6 +117,9 @@ For random event sequences:
 - PackStore: install shard from a local fixture server; checksum mismatch rejected.
 - Pack data (from M1): `check:packs ja|fr|es --tier seed` — seed-slice lexemes come only from the curriculum `seedList` (never selected by `frequencyBand`); every seed lexeme is `active`; the floor starter set has the sizes of LANGUAGE_PACK_SPEC §9.1 (ja/fr ≈ 20 scenes / 30 natural-speed / 30 culture, es-fixture 5 / 8 / 8), every natural-speed item meets `NATURAL_MOMENT_MIN` and has `coverageAt`, and the owner's hand-check file `content/floor/CHECKED.md` exists.
 
+### 6b. Conversation threads (ADR-0102)
+`pnpm chat:check <lang>` must print 0 errors and an empty confusion list (every example wording lands on its own meaning, every opener on its own thread); its fast form runs in the normal tests (`threadsData.test.ts` per pack, the danger tests `chatDanger.test.ts`). A new topic is accepted after a blind reading: 40 learner turns in 5 to 7 food-like conversations written before the first run (`packages/packs/<lang>/test/chat-sessions/*.txt`), judged fit / acceptable / wrong by a reader; bar: at most 1 wrong in 10 turns inside a thread and no careless reply to sad or negative content.
+
 ### 6a. Judging a self-writing chat model (ADR-0099, manual, not in CI)
 `tools/content-pipeline/llm-eval/`: 42 scripted three-turn chats per language (`scenarios.json`), `chat-eval.mjs` writes every raw reply, `analyze.py` counts rule failures; a native reader must read the replies. Bar: at most about 1 wrong reply in 20 before a model may be switched on by default. Result 22 Dec 2026: Qwen3.5 0.8B (pruned and untouched) and 2B did not pass; nothing shipped.
 
@@ -134,7 +137,7 @@ For random event sequences:
 | E8 | Reader with tap-lookup, coverage badge, inline culture note (word blending in paste mode is [P]) | lookup sheet; culture note counts as culture touch; captured word creates a user unit labelled "learning" until it has 3 contexts |
 | E9 | Writing coach with mocked LLM provider | consent sheet first time; ladder steps; errors into error bank; request log entry |
 | E10 | Backup export → delete all data → import | data identical after replay; keys not exported by default |
-| E11 | Offline: airplane mode after install | sessions, reader, commute work; AI actions show "offline" |
+| E11 | Offline: airplane mode after a finished lesson (ADR-0097) | app opens, private data present, the next (prepared) lesson works; How do I say…? and unprepared content say "needs internet" in one calm line (`light-offline.spec.ts`); reader and commute work from the sentences on the device; AI actions show "offline" |
 | E12 | Accessibility sweep of all routes in every default world (light/dark, reduced motion, high contrast) | axe: zero serious/critical; focus visible |
 | E13 | World switch ja → fr → es | `data-world` changes, `aria-live` announcement, only active world CSS loaded |
 | E14 **[P]** | Pack upgrade with idMap (fixture packs v1 → v2) | cards remapped; orphans kept; history intact |

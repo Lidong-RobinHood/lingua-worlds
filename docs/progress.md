@@ -849,6 +849,8 @@ your text" note appears once per provider you turn on instead of seven times. Ho
 row (nothing is requested until you confirm the sheet). Not checked on real phones; see the open items in ADR-0095 and
 the pitfalls entry of the same date.
 
+**22 Dec 2026 - Trip and Me in 3D (ADR-0100).** The Trip tab is now a small 3D window: the city you are in, the next city, a bridge with the train at the exact place you have reached (one sleeper per word or pattern), then "To Tarragona - 12 of 30 words", a bar and the one gold Board button; the city list, the second line, the steps and the chapter are folded under "All stops". The Me tab shows a town that grows, one house, tree or lamp for every word you have learned (they never move; new ones rise once; tap one to see and hear the word), then the big number with the next badge, and four quiet rows (Collection, Level, Languages, Settings). Drag or use the arrow keys to turn either picture; without WebGL the old flat picture is shown. How to try it: open Trip, then Me, in light and dark; 4,000 words were tested for speed in the unit tests. Not yet checked on real phones.
+
 ## 2026-12-22 — Chat freely
 Talk with your partner now starts with a new first card, "Chat freely", where you chat with your story guide (Carmen in Spanish, Margaux in French, Haruko in Japanese) about anything: food, music, family, work, travel, your day. It works at once for everyone, offline and without any key, using prepared small talk: about 280 complete, checked-by-reading lines per language that follow what you write (likes, plans, your name and city, questions to her, feelings, good or bad news), remember what you said earlier in the chat and never repeat a line. It cannot follow long or complicated sentences and says honestly when it did not understand. If you already have a ready on-device model or your own key with consent, that model writes her sentences instead (labelled "AI, may be wrong") and the prepared small talk takes over for any turn where the model is slow, offline, missing or answers badly; if the on-device model could be downloaded, one quiet line says so and states its size. Nothing is suggested up front: help comes in steps only when you are stuck. Nothing is scored or saved; the chat is gone when you close it. **How to try it:** Español → Practice → Write & talk → Conversation practice → Talk with your partner → "Chat freely". Not yet done: the audio clips of the prepared lines are not rendered (they show as text, and the browser voice reads them), and the painted travel-poster portraits come later.
 
@@ -863,3 +865,38 @@ You asked for a small AI model that writes its own sentences and is hosted on ou
 ## 2026-12-22 — The call screen
 **What changed.** Talking to your story guide is now a call. Open the partner (Practice › call button, or Talk) and you see Carmen, Margaux or Haruko as an illustrated poster figure filling the top of the screen, with her name and, during the call, the call time. One gold button calls her; one quiet row "Situations" opens the prepared dialogues; one quiet row "How Carmen answers" holds the old details (what answers, the on-device model, the link to Settings › AI). The first time, one short line says she is a character with prepared lines. In the call you press Speak (or Type for the text version with the message list), Subtitles are off at first (tap: what she said, tap again: what it means; with no sound they come on by themselves with one calm line), and Hang up ends it. Nothing is suggested up front: after about 10 seconds of silence she says it again more slowly, then gives the first words, then a whole line, one step at a time; typing or speaking starts the wait again. A danger line is always shown as text with its meaning. After the call: what you talked about, up to three of her lines worth keeping, one button to call again. No score, nothing saved, no mastery change. The portrait turns a little in 3D, breathes, blinks and moves its mouth with the voice; reduced motion gives a still picture, and without WebGL or without the picture (offline before the first call) a flat or drawn portrait is shown and the talk still works. The pictures are hosted outside the app start-up and install download. Margaux and Haruko get mouth and blink frames when those are painted (their kits start without them).
 **How to try it.** `pnpm dev`, go to `#/partner`. `pnpm e2e -- call.spec.ts` (CALL_SHOTS=dir for screenshots). Build a kit: `tools/content-pipeline/py/portrait_kit.py` (ADR-0104). **Open:** the licence of the depth network used for the depth maps (see ledger row `portrait-depth-network`).
+
+## 2026-12-22 — Practice and Library in the poster look (ADR-0101, feat/shelf-1222)
+**What changed.** Practice now opens straight on the first Revise card (a stack of cards that turns over, no keyboard popping up, nothing saved before your first answer). Under it: "Call <your guide>" (opens the talk list for now), "Listen", and one "More" row that holds everything the old Practice page had (stories, talks, how do I say, write, quiz, by level, mistakes, quests, script drills, exam, calendar, culture). The Library is now a shelf of books, one per topic (names in your app language, filled by the words you know) and one per grammar level; tap a book, then a word, to hear it in a sentence. One search covers words and grammar, including readings and meanings. The old Library list is one row away ("Levels, quiz and tests"). Also fixed: "Test this level" no longer opens a beginner level with a very hard sentence.
+**How to try it.** `pnpm dev`, open Practice and Library; try the search with "hol" (Spanish) or "benkyou" (Japanese). Not yet checked on real phones.
+- Next 3 tasks: the call screen behind "Call" (replace `CALL_ROUTE`), a length choice for "Listen", single-word recordings for the shelf.
+- Open questions: see the end of ADR-0101 (title, button layout, Listen length, how "Read something" counts).
+
+## 2026-12-22 — Light on the phone
+
+The app now keeps the course on the web and only the learner's own things on the phone. The sentences of a language are
+hosted as small files next to the app and fetched when a lesson needs them; the phone keeps the reviews due soon, the
+lesson in progress and a quietly prepared next lesson, plus everything of yours (answers, progress, journal, settings, keys,
+own words), which never leaves the device and is never touched by the clean-up. After a lesson and a few seconds of
+quiet, the next lesson is prepared; without internet the app opens, your data is there, a started lesson can be finished
+and a prepared next lesson works, while everything else (a first start of a language, "How do I say…?") says calmly in one
+line that it needs internet. The recordings cache is 150 clips instead of up to 3,000 and the old whole-sentence cache is
+removed on the next start, so a colleague's existing installation shrinks by itself without losing progress. Measured on a
+phone-sized Chromium after one lesson: Spanish 84 MB of storage down to 18, French 27 down to 6, Japanese 35 down to 10;
+Spanish memory 96 MB down to 36. How to try it: open the app, do a lesson, then switch to airplane mode and start the next
+lesson; open Practice, "How do I say…?" offline to see the calm line. Details and numbers: ADR-0097. Next: slim the unit
+index (4.5 MB for Spanish), decide whether to add a "Keep more for offline" switch.
+
+## 2026-12-22 — Conversations inside the chat
+The built-in chat can now hold small conversations of three to six exchanges (threads), for example "I am making a paella" leads
+to what is in it, who eats it and where it is cooked, and the partner remembers the answers and picks them up later. They are
+hosted as small files on our own site (60 KB or less each), fetched only when a topic comes near, kept in memory and in one small
+cache, so the phone stores almost nothing and the app size does not change; offline the old small talk goes on. One complete
+topic, food, is written in Spanish, French and Japanese (ten threads each, unreviewed by a native reader). Safety was reworked:
+danger is recognised from word parts (more than 80 wordings and 40 harmless near misses per language) and the chat now ends a
+thread when you ask for another subject. How to try: open Talk, "Chat freely", write "hoy voy a hacer una paella" (Spanish),
+"hier j'ai mangé au restaurant" (French) or "きのうレストランで晩ごはんを食べました" (Japanese). For writers: `pnpm chat:check es`
+(validator), `pnpm chat:try es <file>` (play a conversation); the authoring guide is LANGUAGE_PACK_SPEC §10 and ADR-0102.
+
+## 2026-12-22 — Chat: safer and more coherent
+The chat now catches talk of suicide, self-harm and hopelessness in layers (clear danger gets the care line, softer despair gets a warm line that also names help, and for two turns afterwards there are no questions about towns or food); a first-person strongly negative line that no rule understood gets a neutral caring line, and heavy words (death, killing, illness) never get a cheerful reply. Threads skip a question the learner already answered, treat a short fragment as an answer, no longer read "no, not too expensive" as a plain no, end a negated opening without the positive question, and bridge before the next thread; neutral replies are now very short and natural. How to try: `pnpm chat:try <lang> <file>`; details in ADR-0098 and ADR-0102 item 9. Unreviewed by a native reader.

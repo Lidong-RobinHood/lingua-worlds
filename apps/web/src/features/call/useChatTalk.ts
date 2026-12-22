@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CALL } from '@lw/core';
 import type { LLM, PackPortrait } from '@lw/core';
-import type { ChatEngine, ChatHelp, ChatModel, ChatReply, ChatReport, PackChat, PartnerTurn, TutorText } from '@lw/core/tutor';
+import type { ThreadLibrary, ChatEngine, ChatHelp, ChatModel, ChatReply, ChatReport, PackChat, PartnerTurn, TutorText } from '@lw/core/tutor';
 import type * as TutorModule from '@lw/core/tutor';
 import type { HelpState, HelpStep } from '@lw/core/tutor';
 import { useI18n } from '../../state/i18n';
@@ -45,6 +45,7 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
 
   const [tutor, setTutor] = useState<Tutor | undefined>();
   const eng = useRef<ChatEngine | null>(null);
+  const threads = useRef<ThreadLibrary | undefined>(undefined);
   const model = useRef<ChatModel | null>(null);
   const chain = useRef<readonly LLM[]>([]);
   const helpState = useRef<HelpState | null>(null);
@@ -70,7 +71,14 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
 
   useEffect(() => {
     let live = true;
-    void Promise.all([import('@lw/core/tutor'), s.clips.prepare?.(lang), s.tts?.listVoices(tl).catch(() => [])]).then(([m, , v]) => {
+    void Promise.all([import('@lw/core/tutor'), s.clips.prepare?.(lang), s.tts?.listVoices(tl).catch(() => [])]).then(async ([m, , v]) => {
+      // ADR-0102: the language's small thread index (our own site, memory only); without it the small talk goes on as before
+      try {
+        const src = await s.threads?.();
+        threads.current = src ? await m.openThreadLibrary(src, lang) : undefined;
+      } catch {
+        threads.current = undefined;
+      }
       if (!live) return;
       setTutor(m);
       setClipsReady(true);
@@ -200,11 +208,13 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
   const start = useCallback(() => {
     if (!tutor) return;
     const c = new tutor.ChatEngine(data, pack.text, s.rng.fork('chat'));
+    if (threads.current) c.attachThreads(threads.current);
     eng.current = c;
     model.current = source === 'prepared' ? null : makeRunner(tutor, c);
     setStarted(true);
     setReport(undefined);
     setSoundFailed(false);
+    if (threads.current) void threads.current.loadMany(c.nearFiles());
     const first = c.turn;
     setLog(first.lines.map((line) => ({ speaker: 'partner' as const, line })));
     beginTurn(tutor, first);
@@ -270,8 +280,11 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
     hush();
     setPending(true);
     try {
+      // the thread this line may start is fetched first (at most 2.5 s; offline or slow: the small talk answers as before)
+      if (threads.current) await Promise.race([c.prepare(t), new Promise<void>((done) => setTimeout(done, 2500))]);
       const r = await (model.current ?? c).hear(t);
       take(t, r);
+      if (threads.current) void threads.current.loadMany(c.nearFiles());
       return r.kind === 'said';
     } finally {
       setPending(false);
@@ -281,6 +294,7 @@ export function useChatTalk(entry: PackEntry, data: PackChat, kit: PackPortrait 
     const c = eng.current;
     if (!tutor || !c || pending) return;
     const turn = c.changeTopic();
+    if (threads.current) void threads.current.loadMany(c.nearFiles());
     setLog((l) => [...l, ...turn.lines.map((line) => ({ speaker: 'partner' as const, line }))]);
     if (turn.ended) {
       setCurrent(turn);

@@ -18,10 +18,15 @@ export class MockExamService {
     const repo = await this.repos.lang(args.lang);
     const [units, cards] = await Promise.all([repo.listUnits(), repo.listCards(args.profileId)]);
     const met = new Set(cards.map((c) => c.unitId));
-    const contexts = (await Promise.all([...met].map((id) => repo.contextsForUnit(id)))).flat();
-    // distractors may come from any unit's practice contexts, so load the whole pool once
-    const all = new Map(contexts.map((c) => [c.id, c]));
-    for (const u of units) if (!met.has(u.id)) for (const c of await repo.contextsForUnit(u.id)) all.set(c.id, c);
+    // ADR-0097: the questions come from the sentences of the met units (all of them, so the same questions as with every
+    // sentence on the device): their pieces are fetched in one batch, quietly; the wrong options come from the sentences on
+    // the device. Offline the exam is built from what the device holds.
+    try {
+      await repo.warmUnits([...met]);
+    } catch {
+      /* offline */
+    }
+    const all = new Map((await repo.contextsLocal()).map((c) => [c.id, c]));
     const items = buildPracticeMock({ units, contexts: [...all.values()], metUnitIds: met, rng: this.rng.fork('mock'), ...(args.n ? { n: args.n } : {}) });
     return { sessionId: uuidv7(this.clock, this.rng), items };
   }

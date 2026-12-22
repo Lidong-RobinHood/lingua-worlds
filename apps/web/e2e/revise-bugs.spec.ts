@@ -1,6 +1,6 @@
 // ADR-0096 bugs from the Practice review (22 Dec 2026): each asserts the FIXED behaviour; each was seen failing first.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, tab } from './helpers';
+import { onboard, openPracticeMore, tab } from './helpers';
 import { seedMet } from './seedMet';
 
 const base = (page: Page) => new URL(page.url()).hash;
@@ -10,6 +10,7 @@ test('B1 a level round started from Practice closes back to the levels page, not
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await seedMet(page, 'es');
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByTestId('practice-levels').click();
   await page.getByTestId('level-words').first().click();
   await page.getByTestId('drill').waitFor();
@@ -64,7 +65,7 @@ test('B3 the kana practice input is a styled field (full width, 44 px, a border)
 test('B4 in the write list the prompt and its gloss are on separate lines', async ({ page }) => {
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await page.goto('./#/write');
-  const card = page.locator('button.card').first();
+  const card = page.locator('section button.card').first(); // a writing task (the "find a phrase" card comes before them)
   await expect(card).toBeVisible();
   const spans = card.locator('span');
   const a = (await spans.nth(0).boundingBox())!;

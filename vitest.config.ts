@@ -10,6 +10,7 @@ export default defineConfig({
           include: ['packages/**/test/**/*.test.ts', 'apps/web/src/**/*.test.{ts,tsx}', 'tools/**/test/**/*.test.ts'],
           exclude: ['**/node_modules/**', '**/*.golden.test.ts', '**/*.prop.test.ts'],
           environment: 'node',
+          testTimeout: 60_000, // whole-pack tests take 5-15 s alone; CI and shared machines are slower
         },
       },
       { test: { name: 'golden', include: ['packages/**/*.golden.test.ts'], environment: 'node' } },

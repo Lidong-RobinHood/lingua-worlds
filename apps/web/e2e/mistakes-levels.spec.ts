@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, tab } from './helpers';
+import { correctAnswer, dump, onboard, tab, openPracticeMore } from './helpers';
 
 const PACKS = [
   { lang: 'es', level: 'beginner', name: 'español' },
@@ -52,6 +52,17 @@ async function seed(page: Page, lang: string): Promise<{ missed: Map<string, str
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
   await expect.poll(async () => (await dump(page, db, 'c_units')).length, { timeout: 15_000 }).toBeGreaterThan(0);
   const units = (await dump(page, db, 'c_units')) as Unit[];
+  // ADR-0097: the device keeps few sentences; fetch the hosted pieces of the first grammar units of each cluster, as a lesson would
+  const hosted = ((await dump(page, db, 'c_meta')) as { key: string; value?: { ver: string; unit: Record<string, number> } }[]).find((m) => m.key === 'shards')?.value;
+  if (hosted) {
+    const firstOfCluster = new Map<string, string>();
+    for (const u of units) if (u.kind === 'grammar' && u.clusterId && !firstOfCluster.has(u.clusterId)) firstOfCluster.set(u.clusterId, u.id);
+    const pieces = [...new Set([...firstOfCluster.values()].slice(0, 12).map((id) => hosted.unit[id]).filter((n): n is number => n !== undefined))];
+    for (const n of pieces) {
+      const rows = await page.evaluate(async ([l, v, k]) => (await fetch(`./content/${l}/${v}/s${k}.json`)).json(), [lang, hosted.ver, n] as const);
+      await put(page, db, 'c_contexts', rows as unknown[]);
+    }
+  }
   const contexts = (await dump(page, db, 'c_contexts')) as Ctx[];
   const now = Date.now();
   const card = (u: Unit) => ({ profileId, unitId: u.id, facet: u.kind === 'grammar' ? 'W' : 'R', status: 'active', state: 2, due: now + 5 * DAY, stability: 5, difficulty: 5, elapsedDays: 1, scheduledDays: 5, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - DAY, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now });
@@ -101,11 +112,13 @@ for (const height of [839, 500])
       await page.setViewportSize({ width: 412, height });
       await onboard(page, { packs: [{ id: p.lang, role: 'study', level: p.level }] });
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-mistakes').click();
       await expect(page.getByTestId('mistakes-empty')).toBeVisible();
       await axe(page);
       const { missed, units } = await seed(page, p.lang);
       await page.getByRole('button', { name: 'Back', exact: true }).click();
+      await openPracticeMore(page);
       await page.getByRole('button', { name: `Your mistakes · ${p.name}` }).click();
       const groups = page.getByTestId('mistake-group');
       await expect(groups).toHaveCount(3);
@@ -145,6 +158,7 @@ for (const height of [839, 500])
       const levels = levelsOf(p.lang);
       const label = levels.find((l) => units.some((u) => u.kind === 'grammar' && levelOf(u.difficulty, levels) === l.label))!.label;
       await tab(page, 'Library');
+      await page.getByTestId('shelf-levels').click();
       await page.getByTestId(`lib-level-${label}`).click();
       const actions = page.getByTestId('level-actions');
       await expect(actions).toHaveAttribute('data-level', label);
@@ -172,6 +186,7 @@ for (const height of [839, 500])
 
       // Practice → Practise by level reaches the same actions for every level
       await tab(page, 'Practice');
+  await openPracticeMore(page);
       await page.getByTestId('practice-levels').click();
       await expect(page.getByTestId('level-actions')).toHaveCount(levels.length);
       await axe(page);

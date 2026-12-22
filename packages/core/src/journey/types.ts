@@ -52,10 +52,32 @@ export const SCENE_PART_KINDS: readonly ScenePartKind[] = ['house', 'shop', 'sta
 export const GROUND_TILES = ['g', 'r', 'p', 'w', 't'] as const;
 export type GroundTile = (typeof GROUND_TILES)[number];
 
+/**
+ * A landmark is the one recognisable thing a place is known for, drawn in 3D as a generic shape (ADR-0100): dome hall, amphitheatre,
+ * lighthouse, cathedral, arches, tower, cenote, stepped pyramid, lattice tower, castle, fountain, masts, gateway, wheel, pagoda.
+ * `x`, `y` are the centre on the ground grid, `s` a scale (1 = about 2.6 tiles across); `over` is the index of a part it stands in place
+ * of in 3D (the isometric drawing keeps that part). A place that has none draws as before.
+ */
+export const LANDMARK_SHAPES = [
+  'dome', 'amphitheatre', 'lighthouse', 'cathedral', 'arches', 'tower', 'cenote', 'pyramid', 'fountain', 'gateway',
+  'keepWhite', 'keepBlack', 'keepGreen', 'portTower', 'seaGate', 'glassTower', 'basilica', 'bandstand', 'palace', 'sailboats',
+  'stripeChurch', 'ship', 'beach', 'hotelDome', 'spires', 'arcade',
+] as const;
+export type LandmarkShape = (typeof LANDMARK_SHAPES)[number];
+export interface SceneLandmark {
+  shape: LandmarkShape;
+  x: number;
+  y: number;
+  s?: number;
+  over?: number;
+}
+
 export interface PackScene {
   /** Rows of the ground grid (all the same length), far row first. */
   ground: string[];
   parts: ScenePart[];
+  /** The one or two things the place is known for (optional; see SceneLandmark). */
+  landmarks?: SceneLandmark[];
   /** The distant layer behind the scene in the window view (heights 0–1 across the window, left to right). */
   far: { kind: 'hills' | 'skyline' | 'coast'; profile: number[] };
 }

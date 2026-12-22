@@ -19,7 +19,7 @@ export function Shadowing({ textId, query }: { textId: string; query: Record<str
   const t = useTReader();
   const nav = useNav();
   const lang = useReaderLang(query.lang);
-  const { entry, texts } = useReaderTexts(lang);
+  const { entry, texts } = useReaderTexts(lang, textId);
   const text = texts?.find((x) => x.id === textId);
   const player = usePlayer(lang, text);
   useEffect(() => () => s.clips.stop(), [s]);

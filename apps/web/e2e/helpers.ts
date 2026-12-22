@@ -193,6 +193,12 @@ export async function tab(page: Page, name: 'Journal' | 'Trip' | 'Practice' | 'L
   await page.getByTestId('tabbar').getByRole('button', { name, exact: true }).click();
 }
 
+/** ADR-0101: the Practice tab's "More" row unfolds every other way to practise (nothing is removed, one tap further). */
+export async function openPracticeMore(page: Page): Promise<void> {
+  const t = page.getByTestId('practice-more');
+  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
+}
+
 /** ADR-0047/0058: cards start typed; when word pieces were opened, switch back to the typed input. */
 export async function ensureTyping(page: Page): Promise<void> {
   await page.locator('#answer, [data-testid="type-instead"]').first().waitFor();
@@ -515,4 +521,20 @@ export async function recalledCount(page: Page, lang: string): Promise<number> {
 export async function moreAboutWord(page: Page): Promise<void> {
   await page.getByTestId('word-card-more').click();
   await page.getByTestId('lookup').waitFor();
+}
+
+/** ADR-0100: the Trip keeps the city list, the course steps and the Mexican line folded under "All stops"; open it (once). */
+export async function openAllStops(page: Page): Promise<void> {
+  const all = page.getByTestId('trip-all');
+  await all.waitFor();
+  if ((await all.getAttribute('open')) === null) await page.getByTestId('trip-all-summary').click();
+}
+
+/** ADR-0100: Me keeps the collection and the level folded in rows; open them (the counts have loaded when they appear). */
+export async function openMeRows(page: Page): Promise<void> {
+  for (const id of ['me-collection', 'me-level']) {
+    const d = page.getByTestId(id).first();
+    await d.waitFor();
+    if ((await d.getAttribute('open')) === null) await d.locator('summary').first().click();
+  }
 }

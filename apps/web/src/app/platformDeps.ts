@@ -1,5 +1,5 @@
 // What the platform hands to the composition root (compose.ts) and, from there, to the AI composition (aiCompose.ts).
-import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, PagePort, Sfx, TTS, ExternalLinks } from '@lw/core';
+import type { ClipPlayer, EpisodePlayer, Clock, Http, FilePort, Recorder, Rng, Sha256Hex, StoragePersistence, AppearancePort, PagePort, Sfx, TTS, ExternalLinks, ContentRemote } from '@lw/core';
 import type { DexieRepos } from '@lw/providers';
 import type { Services } from '../state/services';
 
@@ -32,6 +32,8 @@ export interface PlatformDeps {
   page?: PagePort;
   /** Connectivity for the offline badge. */
   online?: Services['online'];
+  /** ADR-0097: where the hosted course sentences are read from (the app's own static files). */
+  content?: ContentRemote;
   /** ADR-0058: external links of the Library corner (default: the browser adapter). */
   links?: ExternalLinks;
 }

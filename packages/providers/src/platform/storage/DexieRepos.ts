@@ -1,6 +1,6 @@
 // Repos: one core DB plus lazily opened language DBs (DATA_MODEL §0).
 import Dexie from 'dexie';
-import type { LangRepo, Repos } from '@lw/core';
+import type { ContentRemote, LangRepo, Repos } from '@lw/core';
 import { DexieCoreRepo } from './DexieCoreRepo';
 import { DexieLangRepo } from './DexieLangRepo';
 import { openCoreDb, openLangDb, type IdbDeps } from './db';
@@ -10,12 +10,15 @@ export class DexieRepos implements Repos {
   readonly core: DexieCoreRepo;
   private readonly langs = new Map<string, Promise<DexieLangRepo>>();
 
-  private constructor(private readonly deps: IdbDeps | undefined) {
+  private constructor(
+    private readonly deps: IdbDeps | undefined,
+    private readonly remote?: ContentRemote,
+  ) {
     this.core = new DexieCoreRepo(openCoreDb(deps));
   }
 
-  static async open(deps?: IdbDeps): Promise<DexieRepos> {
-    const r = new DexieRepos(deps);
+  static async open(deps?: IdbDeps, remote?: ContentRemote): Promise<DexieRepos> {
+    const r = new DexieRepos(deps, remote);
     await r.core.db.open();
     await r.recordVersion('core', CORE_DB_VERSION);
     return r;
@@ -33,7 +36,7 @@ export class DexieRepos implements Repos {
         const db = openLangDb(lang, this.deps);
         await db.open();
         await this.recordVersion(`lang-${lang}`, LANG_DB_VERSION);
-        return new DexieLangRepo(lang, db);
+        return new DexieLangRepo(lang, db, this.remote);
       })();
       this.langs.set(lang, p);
     }

@@ -3,7 +3,7 @@
 // (self-compare, fake microphone); E12 accessibility sweep of the M3 routes (light/dark, reduced motion, high
 // contrast). Chromium cannot decode AAC: the listening transcript then unlocks with the "cannot play" note.
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, trackForeignRequests, tab, moreAboutWord } from './helpers';
+import { dump, onboard, trackForeignRequests, tab, moreAboutWord, openPracticeMore } from './helpers';
 import { axe } from './aiHelpers';
 
 const LANG = 'es';
@@ -23,6 +23,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
   const foreign = trackForeignRequests(page);
   await start(page);
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Read & listen' }).click();
   await page.getByRole('heading', { name: 'Read & listen' }).waitFor();
   const items = page.getByTestId('reader-text');
@@ -69,6 +70,7 @@ test('E8: reader list with coverage badges, tap-lookup from pack glosses, cultur
 
   // capture inbox: add one (user unit "learning", 1 of 3 sentences), let the other go
   await page.goto('./#/practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Word inbox' }).click();
   await page.getByRole('heading', { name: 'Word inbox' }).waitFor();
   await expect(page.getByTestId('capture-item')).toHaveCount(2);

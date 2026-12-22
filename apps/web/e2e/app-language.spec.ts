@@ -2,7 +2,7 @@
 // applies everywhere at once — tab bar, Settings, Trip, Practice, Me and a session card — without a reload, even
 // though the German catalog parts were never loaded before. Also S3: switching the study language on Me stays on Me.
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, pickPlace, switchLang, tab } from './helpers';
+import { onboard, pickPlace, switchLang, tab, openMeRows } from './helpers';
 import { board, walkUntil } from './walk';
 
 /** In-app navigation only (no reload): the hash router follows. */
@@ -30,7 +30,8 @@ test('switching to Deutsch applies to every screen without a reload', async ({ p
   await tabbar.getByRole('button', { name: 'Reise', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Deine Reise' })).toBeVisible();
   await tabbar.getByRole('button', { name: 'Üben', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Üben' })).toBeVisible();
+  // the Practice tab opens on the Revise deck (ADR-0101): its title is the heading
+  await expect(page.getByRole('heading', { name: 'Wiederholen' })).toBeVisible();
   // the lead sits behind the ⓘ (owner decision 11 Dec 2026, declutter)
   await page.getByTestId('practice-info').click();
   await expect(page.getByTestId('practice-info-sheet').getByText('Zusätzliches Üben, wann immer du magst.')).toBeVisible();
@@ -54,6 +55,7 @@ test('switching the study language while on Me stays on Me', async ({ page }) =>
   await switchLang(page, 'es');
   // …but switching to it on Me keeps Me
   await tab(page, 'Me');
+  await openMeRows(page);
   await page.getByRole('heading', { name: 'Your progress' }).waitFor();
   await switchLang(page, 'fr');
   await expect(page).toHaveURL(/#\/progress$/);
@@ -92,6 +94,12 @@ for (const lang of ['ja', 'es']) {
 
     // Library → grammar: section headings and entry titles are German (no silent English fallback)
     await page.getByTestId('tabbar').getByRole('button', { name: 'Bibliothek', exact: true }).click();
+    // the shelf first (ADR-0101): its chrome and the topic names are German too; then the list one row away
+    await expect(page.getByTestId('shelf-book').first()).toBeVisible();
+    const shelf = await chromeText(page, '[data-testid="shelf"]');
+    expect(shelf.english, 'English-tagged text on the German shelf').toBe(0);
+    expect(shelf.text).not.toMatch(ENGLISH);
+    await page.getByTestId('shelf-levels').click();
     await expect(page.getByTestId('lib-grammar-card').first()).toBeVisible();
     await expect(page.getByTestId('lib-cluster').first()).toBeVisible();
     const lib = await chromeText(page, '[data-testid="library"]');
