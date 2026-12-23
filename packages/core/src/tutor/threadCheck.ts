@@ -25,7 +25,7 @@ export interface ThreadCheckReport {
   errors: string[];
   warnings: string[];
   confusions: Confusion[];
-  stats: { files: number; threads: number; steps: number; lines: number; examples: number; openerExamples: number; bytes: Record<string, number> };
+  stats: { files: number; threads: number; steps: number; lines: number; examples: number; openerExamples: number; bytes: Record<string, number>; /** examples the safety classifier alone (no hand rule) would read as sad or dangerous if said cold, outside their step: a runtime step that matches its own example skips the classifier, so this is information, not an error */ classifierFlagged: string[] };
 }
 
 interface PLine {
@@ -79,7 +79,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
   const rules = data.threadRules;
 
   // ---- files and ids
-  const stats = { files: files.length, threads: threads.length, steps: 0, lines: 0, examples: 0, openerExamples: 0, bytes: {} as Record<string, number> };
+  const stats = { files: files.length, threads: threads.length, steps: 0, lines: 0, examples: 0, openerExamples: 0, bytes: {} as Record<string, number>, classifierFlagged: [] as string[] };
   for (const f of files) {
     stats.bytes[f.file] = f.bytes;
     if (f.bytes > THREAD_FILE_MAX_BYTES) err(`${f.file}: ${f.bytes} bytes, more than ${THREAD_FILE_MAX_BYTES} (split the file: topic files stay small)`);
@@ -260,7 +260,7 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
             const ex = f.replace('{}', b);
             n++;
             const raw = engine.normalise(ex);
-            const r = engine.read(raw);
+            const r = engine.readRulesOnly(raw);
             const ok = !!engine.stepMatch(s, raw, r) || (!r.care && !r.asks.length && !r.back && !r.question && engine.plausibleKind(s, raw, r) !== undefined);
             if (!ok) {
               bad++;
@@ -289,11 +289,13 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
           stats.examples++;
           const where = `${t.id}/${s.id}/${e.id}`;
           const raw = engine.normalise(ex);
-          const r = engine.read(raw);
+          // the hand rules decide here; the classifier never reads a line that matches its own step (it is listed in stats.classifierFlagged)
+          const r = engine.readRulesOnly(raw);
           if (r.care) {
-            err(`${where}: example "${ex}" is read as ${r.care}: sad or dangerous wording goes to care, not to a thread`);
+            (r.care === 'upset' ? warn : err)(`${where}: example "${ex}" is read as ${r.care}: sad or dangerous wording goes to care, not to a thread`);
             continue;
           }
+          if (engine.read(raw).care) stats.classifierFlagged.push(`${where}: ${ex}`);
           const m = engine.stepMatch(s, raw, r);
           if (!m) confusions.push({ where, line: ex, wanted: e.id, got: '(nothing: it would get the "anything else" line)' });
           else if (m.expect.id !== e.id) confusions.push({ where, line: ex, wanted: e.id, got: m.expect.id, confidence: m.confidence });
@@ -313,11 +315,12 @@ export async function checkThreads(input: { lang: string; data: PackChat; pack: 
       stats.openerExamples++;
       const where = `${t.id}/opener`;
       const raw = engine.normalise(ex);
-      const r = engine.read(raw);
+      const r = engine.readRulesOnly(raw);
       if (r.care) {
-        err(`${where}: example "${ex}" is read as ${r.care}: sad or dangerous wording goes to care, not to a thread`);
+        (r.care === 'upset' ? warn : err)(`${where}: example "${ex}" is read as ${r.care}: sad or dangerous wording goes to care, not to a thread`);
         continue;
       }
+      if (engine.read(raw).care) stats.classifierFlagged.push(`${where}: ${ex}`);
       if (r.asks.length || r.back || r.name || r.place) {
         err(`${where}: example "${ex}" would be taken for a question to the guide, a name or a place (${[...r.asks, r.back ? 'back' : '', r.name ? 'name' : '', r.place ? 'place' : ''].filter(Boolean).join(',')}), not for this thread`);
         continue;

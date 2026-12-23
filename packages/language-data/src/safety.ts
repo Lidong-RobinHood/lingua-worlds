@@ -5,7 +5,7 @@ import own from '../data/safety/own.json';
 
 export interface SafetyData {
   model: { v: 1; bits: number; scale: [number, number]; bias: [number, number]; tDanger: number; tAny: number; tMaybe: number; tCheck?: number; w: string };
-  langs: { id: string; script?: string; words: string[]; help: { text: string; gloss: Record<string, string> } }[];
+  langs: { id: string; script?: string; words: string[]; rules?: string[]; self?: string[]; benign?: string[]; help: { text: string; gloss: Record<string, string> } }[];
   t2s: string;
 }
 

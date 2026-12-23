@@ -9,6 +9,7 @@ import type { LanguagePack } from '../../packages/core/src/ports/pack';
 import { ChatEngine } from '../../packages/core/src/tutor/ChatEngine';
 import type { PackChat, SharedSafety } from '../../packages/core/src/tutor/chatTypes';
 import { FEATURES, SafetyModel, encodeSafetyModel, safetyFeatures, type SafetyModelData, type SafetyWeights } from '../../packages/core/src/tutor/safetyModel';
+import { notSlipsFor } from './notSlips';
 import { plainFold } from '../../packages/core/src/tutor/ownLang';
 import { seededRng } from '../../packages/core/src/util/rng';
 
@@ -330,13 +331,25 @@ function train(lang: string, all: Line[], ideas: Idea[], lex: Record<string, str
 }
 
 export async function build(lang: string): Promise<Built> {
-  const { pack, data } = await loadLang(lang);
+  const loaded = await loadLang(lang);
+  const pack = loaded.pack;
+  let data = loaded.data;
   const { ideas, frames, lex } = parseData(lang);
   const kana = /[\u3040-\u9fff]/.test(ideas[0]?.words[0] ?? '');
+  // typo-tolerance list first: the features and every engine below see the same list
+  const eng0 = new ChatEngine(data, pack.text!, seededRng(5));
+  const notSlips = kana ? [] : notSlipsFor(lang, data, (t) => pack.text!.normalise(eng0.normalise(t)).folded, resolve(import.meta.dirname, '../..'));
+  console.log(`${lang}: ${notSlips.length} real words that are no typo of a cue`);
+  if (data.safetyModel) data = { ...data, safetyModel: { ...data.safetyModel, notSlips } };
   const eng = new ChatEngine(data, pack.text!, seededRng(5));
   const norm = (t: string) => pack.text!.normalise(eng.normalise(t)).folded;
   const all = expand(ideas, frames, norm, (t) => eng.safetyTags(eng.normalise(t), lex), kana, { danger: 2, distress: 2, hard: 2, plain: 1 });
-  return { ...train(lang, all, ideas, lex), data, pack };
+  const b = train(lang, all, ideas, lex);
+  if (notSlips.length) {
+    b.split = { ...b.split, notSlips };
+    b.full = { ...b.full, notSlips };
+  }
+  return { ...b, data, pack };
 }
 
 /** The shared classifier (ADR-0105 round 2): the support languages en, de, zh and the learning languages, one model, no tags, the shared fold. */
@@ -390,6 +403,8 @@ function replyOf(b: Built, model: SafetyModelData | undefined, shared: SharedSaf
 function tuneCheck(b: Built): void {
   const all = b.trainL.filter((l) => l.section === 'plain');
   const plain = all.filter((_, i) => i % Math.max(1, Math.ceil(all.length / 2500)) === 0);
+  // the ordinary lines of the harvest (negative-ish takes samples, topic tries) are the harder sample: at most 1 % of them
+  const harv = b.trainL.filter((l) => l.section === 'plain' && l.idea.startsWith('h'));
   const hi = Math.min(b.thresholds.tAny, 0.99);
   let chosen = hi;
   // the band widens geometrically downwards from the help band (in 1 - t)
@@ -398,7 +413,8 @@ function tuneCheck(b: Built): void {
     if (t <= b.thresholds.tMaybe) break;
     const rep = replyOf(b, { ...b.split, tCheck: t }, b.data.shared);
     const rate = plain.filter((l) => rep(l) === 'check').length / Math.max(1, plain.length);
-    if (rate > 0.005) break;
+    const rateH = harv.filter((l) => rep(l) === 'check').length / Math.max(1, harv.length);
+    if (rate > 0.005 || rateH > 0.01) break;
     chosen = t;
   }
   b.thresholds.tCheck = chosen;
@@ -483,6 +499,24 @@ async function evaluateShared(write: boolean): Promise<number> {
     writeFileSync(resolve(dir2, 'shared.json'), JSON.stringify(b.full) + '\n');
     writeFileSync(resolve(import.meta.dirname, 'report.shared.json'), JSON.stringify({ thresholds: b.thresholds, lambda: b.lambda, byLang: report }, null, 1) + '\n');
     console.log(`written shared.json (${JSON.stringify(b.full).length} bytes)`);
+  }
+  return 0;
+}
+
+/** `node tools/safety/safety.mjs <lang> --notslips`: only the typo-tolerance list (fast), with the words next to the cues they could be mistaken for. */
+export async function listNotSlips(lang: string, write = false): Promise<number> {
+  const { pack, data } = await loadLang(lang);
+  const eng = new ChatEngine(data, pack.text!, seededRng(5));
+  const ns = notSlipsFor(lang, data, (t) => pack.text!.normalise(eng.normalise(t)).folded, resolve(import.meta.dirname, '../..'));
+  console.log(`${lang}: ${ns.length} words`, ns.slice(0, 60).join(' '));
+  if (write) {
+    // only the list is replaced in the shipped file (the model itself is kept); `pnpm safety:eval <lang> --write` rebuilds both
+    const f = resolve(import.meta.dirname, '../../packages/packs', lang, 'content/chat/safety.json');
+    const m = JSON.parse(readFileSync(f, 'utf8')) as SafetyModelData;
+    if (ns.length) m.notSlips = ns;
+    else delete m.notSlips;
+    writeFileSync(f, JSON.stringify(m) + '\n');
+    console.log(`patched ${f}`);
   }
   return 0;
 }

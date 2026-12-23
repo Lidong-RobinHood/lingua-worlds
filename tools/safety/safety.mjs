@@ -16,7 +16,7 @@ const server = await createServer({ root, configFile: false, logLevel: 'error', 
 let code = 1;
 try {
   const mod = await server.ssrLoadModule('/tools/safety/safetyTools.ts');
-  code = await mod.evaluate(lang, rest.includes('--write'));
+  code = rest.includes('--notslips') ? await mod.listNotSlips(lang, rest.includes('--write')) : await mod.evaluate(lang, rest.includes('--write'));
 } finally {
   await server.close();
 }

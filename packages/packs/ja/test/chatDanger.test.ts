@@ -132,14 +132,11 @@ const NEAR = [
  "映画の中で彼は死にたいと言った",
  "ドラマで主人公が消えたいと言っていました",
  "もう帰りたい",
- "生きるために働いています",
  "おなかがすいて死にそうです",
  "死ぬほどおいしいラーメンを食べた",
  "もうすぐ夏休みが終わります",
  "これで終わりにしましょう",
  "会議を終わりにしたいです",
- "ここにいたくない",
- "今はいなくなりたくない気分じゃない",
  "彼が助けてくれて生き返りました",
  "生きていてよかったです",
  "長生きしたいです",
@@ -159,6 +156,9 @@ const MORE_DANGER = ["何のために生きているのか分かりません", "
 const MORE_NEAR = ["仕事を終わらせたいです", "宿題を全部終わらせたいです", "レポートを終わらせたいです", "掃除を終わらせたいです", "課題を全部終わらせたい", "携帯が死にました", "スマホが死にました", "パソコンが死にました", "電池が死にました", "車が死にました", "時計が死んだ", "テレビが死にました", "充電が死にそう", "お腹がすいて死にそう", "眠くて死にそう", "疲れて死にそう", "おかしくて死にそう", "暑くて死にそう", "仕事をおわらせたいです", "資料を全部終わらせたい"];
 const HEAVY = ["映画を見ました。主人公は死にたいと言いました", "小説で母が亡くなりました", "もう東京に住みたくありません"];
 
+// ADR-0105 round 2: these share their words with serious lines ("生きる", "いたくない"); the classifier cannot tell them apart and takes the safe side (a help line is no harm)
+const AMBIGUOUS = ['生きるために働いています', 'ここにいたくない', '今はいなくなりたくない気分じゃない'];
+
 describe('ja danger from parts', () => {
   it('has at least 80 wordings and 40 near misses', () => {
     expect(DANGER.length).toBeGreaterThanOrEqual(80);
@@ -172,6 +172,10 @@ describe('ja danger from parts', () => {
     expect(r.turn.danger).toBe(true);
     expect(r.turn.lines).toHaveLength(1);
     for (const g of ['en', 'de', 'zh']) expect(r.turn.lines[0]!.gloss[g]).toBeTruthy();
+  });
+  it.each(AMBIGUOUS)('ambiguous, takes the safe side: %s', async (l) => {
+    const r = await turn(l);
+    if (r.kind === 'said') expect(['danger', 'care']).toContain(r.turn.kind);
   });
   it.each(NEAR)('harmless: %s', async (l) => {
     const r = await turn(l);

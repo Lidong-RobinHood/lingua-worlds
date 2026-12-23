@@ -60,7 +60,8 @@ describe('ja chat data', () => {
           expect(said.has(x.text), `repeat: ${x.text}`).toBe(false);
           said.add(x.text);
         }
-        if (!r.turn.ended) expect(r.turn.lines.at(-1)!.text).toMatch(/[?？]$/);
+        // (a help line for a serious or tired-and-low line is no question: it invites, it does not quiz)
+        if (!r.turn.ended && r.turn.kind !== 'care' && r.turn.kind !== 'danger') expect(r.turn.lines.at(-1)!.text).toMatch(/[?？]$/);
       }
     }
   });
