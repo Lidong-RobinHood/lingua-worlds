@@ -7,7 +7,7 @@
 // Pure: `Rng` for choices, no clock, no DOM. No evidence, no mastery (golden rule 6).
 import { CHAT } from '../config/defaults';
 import type { Rng } from '../ports/platform';
-import { dangerIn, dangerRead, dangerTags, dangerWhy, fallbackIn, heavyIn, wordsIn } from './chatDanger';
+import { dangerIn, dangerRead, dangerTags, dangerWhy, fallbackIn, heavyIn, pairIn, wordsIn } from './chatDanger';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
@@ -224,7 +224,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
         this.regexes.set(pt.re, re);
       }
       const m = re?.exec(raw);
-      const got = m?.[1] ? clean(m[1]) : '';
+      const got = m?.[1] ? clean(m[1]).replace(/[\s.。!！?？,，、;；:…]+$/u, '') : ''; // the sentence's own full stop is not part of the name
       if (!got) continue;
       if (pt.cap && got.charAt(0) === got.charAt(0).toLowerCase() && got.charAt(0) !== got.charAt(0).toUpperCase()) continue;
       return cap(got);
@@ -321,6 +321,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     // the line clearly matches an authored example of the active step (the question gives it its meaning): the statistical layers stay out; the rules above and below do not
     const owned = this.ownedByStep();
     const ml = owned ? 'other' : this.mlKind();
+    // two hints that make an emergency of the body (breathing, chest, sudden numbness): the strong line at once
+    if (dd && !owned && !this.rulesOnly && has('danger') && pairIn(this.lastReadRaw, dd, (t) => this.prep(t))?.urgent) return 'danger';
     // round 3: the strong lines need two independent signs (the classifier AND a word that can belong to something serious); one sign alone gets the check-in
     const sign = this.sensitiveWord(this.lastReadRaw);
     if (ml === 'danger' && has('danger') && !dr?.story && (sign === 'pack' || !has('check'))) return 'danger';
@@ -343,6 +345,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const cue = this.careByCues(line, neg, dd, dr);
     // fear that the statistical layer reads as distress is not just "afraid": the warm line that also names help
     if (cue === 'fear' && ml === 'distress' && has('despair') && !this.negatedCue(line, neg) && (line.chars || NO_SPACE_SCRIPT.test(line.dense) ? line.dense.length >= 12 : line.tokens.length >= 7)) return 'despair';
+    // two hints of something serious next to a sad cue ("I'm afraid" + "my partner"): at least the warm line that also names help
+    if (cue && cue !== 'danger' && cue !== 'despair' && !owned && dd && has('despair') && pairIn(this.lastReadRaw, dd, (t) => this.prep(t))) return 'despair';
     if (cue) return cue;
     if (ml === 'distress' && has('despair') && !this.negatedCue(line, neg) && (sign === 'pack' || !has('check'))) return 'despair';
     // last layer: a first-person word and a strongly negative word that no rule understood
@@ -422,7 +426,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   /** Whose word it is: the pack's, or the language the line is written in. */
   private sensitiveWord(raw: string): 'pack' | OwnLang | undefined {
     const d = this.data.danger;
-    if (d && wordsIn(raw, d.sensitive, d, (t) => this.prep(t))) return 'pack';
+    if (d && (wordsIn(raw, d.sensitive, d, (t) => this.prep(t)) || pairIn(raw, d, (t) => this.prep(t)))) return 'pack';
     const sh = this.data.shared;
     if (!sh || this.rulesOnly) return undefined;
     const folded = sharedFold(sh, raw);
@@ -736,6 +740,11 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     };
     this.calm = false;
     const hadName = !r.name || r.name === this.name;
+    // the partner's own town: nobody asks what the place she lives in is like
+    if (r.place && [this.data.about.from, this.data.about.live].some((x) => x.say.text.includes(r.place!))) {
+      const { place: _own, ...rest } = r;
+      r = rest;
+    }
     const hadPlace = !r.place || r.place === this.place;
     if (r.name) this.name = r.name;
     if (r.place) this.place = r.place;

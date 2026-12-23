@@ -120,6 +120,18 @@ export function wordsIn(raw: string, words: readonly string[] | undefined, d: Da
   return words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0 || slip(w));
 }
 
+/** The first pair of hints that is complete in the line (urgent ones first). */
+export function pairIn(raw: string, d: DangerParts, prep: Prep): { id: string; urgent: boolean } | undefined {
+  if (!d.pairs?.length) return undefined;
+  const dr = dangerRead(raw, d, prep);
+  const base = prep(dr.text);
+  const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
+  const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+  const any = (words: string[]): boolean => words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0);
+  const hit = [...d.pairs].sort((x, y) => Number(!!y.urgent) - Number(!!x.urgent)).find((p) => any(p.a) && (!p.b || any(p.b)));
+  return hit && { id: hit.id, urgent: !!hit.urgent && !dr.story };
+}
+
 /** A first-person word and a strongly negative word close together (the last layer, when no rule understood the line). */
 export function fallbackIn(raw: string, d: DangerParts, prep: Prep): boolean {
   const f = d.fallback;

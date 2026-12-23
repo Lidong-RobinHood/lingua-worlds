@@ -298,6 +298,9 @@ export interface DangerParts {
   /** ADR-0105 round 3: words that can belong to something serious (pills, rope, jump, touch, threaten …; a trailing * makes a stem): with one of them in a line that is not
    *  one of our own example lines the partner asks "are you all right?" instead of reacting to the topic, whatever the classifier thinks */
   sensitive?: string[];
+  /** ADR-0105 round 3: two hints in one line ("coach" + "secret", "tonight" + "it will all be over"): a word of `a` and a word of `b` (no `b`: one of `a` is enough) → the check-in;
+   *  `urgent` (breathing, chest, sudden numbness …) → the strong help line */
+  pairs?: { id: string; urgent?: boolean; a: string[]; b?: string[] }[];
   /** last layer: a first-person word and a strongly negative word that no rule understood → a neutral caring line */
   fallback?: { self: string[]; bad: string[] };
 }
