@@ -182,7 +182,7 @@ export const journeyZh: Record<JourneyKey, string> = {
   'journey.stage.me.first': '{met, plural, other {个词}}。再学 {n} 个得到第一枚徽章',
   'journey.stage.me.after': '个词已学',
   'journey.stage.me.about': '计数说明',
-  'journey.stage.me.info': '每个在课程中遇到的词和语法句型，都是你的小镇里的一座房子、一棵树或一盏灯。徽章在固定数量时获得；下一个是 {goal}。',
+  'journey.stage.me.info': '每个在课程中遇到的，或你已经会的词和语法句型，都是你的小镇里的一座房子、一棵树或一盏灯。徽章在固定数量时获得；下一个是 {goal}。',
   'journey.stage.me.alt': '你的小镇：{n} 个词，每个词一座房子、一棵树或一盏灯。下面的列表可以听每个词。',
   'journey.stage.me.list': '小镇里的词',
   'journey.stage.me.hear': '听 {word}',

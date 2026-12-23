@@ -308,3 +308,40 @@ for (const size of [{ width: 320, height: 640 }, { width: 390, height: 664 }]) {
     await page.getByTestId('revise-card').waitFor();
   });
 }
+
+for (const size of [{ width: 320, height: 568 }, { width: 360, height: 640 }, { width: 390, height: 844 }]) {
+  test(`fr: every level of the pill's sheet can be reached above the tab bar, by touch and by keyboard (${size.width} × ${size.height})`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'beginner' }] });
+    await tab(page, 'Practice');
+    await page.getByTestId('level-pill').click();
+    const rows = page.getByTestId('level-sheet').locator('.choice');
+    await expect(rows).toHaveCount(6);
+    await expect(rows.last()).toContainText(/0 of \d+ learned/);
+    for (let k = 0; k < 6; k++) {
+      await rows.nth(k).scrollIntoViewIfNeeded();
+      const hit = () => rows.nth(k).evaluate((el) => {
+        const b = el.getBoundingClientRect();
+        return [b.top + 6, (b.top + b.bottom) / 2, b.bottom - 6].every((y) => el.contains(document.elementFromPoint(b.left + b.width / 2, y)));
+      });
+      await expect.poll(hit, { message: `row ${k} is covered` }).toBe(true);
+    }
+    // Tab stays in the sheet, Escape gives the focus back
+    for (let k = 0; k < 10; k++) {
+      await page.keyboard.press('Tab');
+      expect(await page.getByTestId('level-sheet').evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('level-pill')).toBeFocused();
+    // the last level, chosen with a normal tap
+    await pickLevel(page, 'C1');
+    await expect(page.getByTestId('level-pill')).toHaveText('C1');
+    await page.getByTestId('revise-card').waitFor();
+    await answer(page, 'fr', 'right');
+    await expect(page.getByTestId('revise-next')).toBeFocused();
+    // the language's own sheet opens above the tab bar too
+    await page.getByTestId('lang-switch').click();
+    const bar = page.locator('.tabbar');
+    expect(await bar.evaluate((el) => { const b = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); })).toBe(false);
+  });
+}

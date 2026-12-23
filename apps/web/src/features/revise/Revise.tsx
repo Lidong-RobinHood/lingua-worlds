@@ -385,7 +385,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot, level: wantedLe
           )}
           {levelLine}
           {upNext === undefined ? null : more > 0 ? (
-            <button type="button" className={gold} autoFocus={!embedded} onClick={() => upNext && begin(upNext)} data-testid="revise-more">
+            <button type="button" className={gold} autoFocus onClick={() => upNext && begin(upNext)} data-testid="revise-more">
               {tr('revise.more', { n: more })}
             </button>
           ) : (
@@ -396,7 +396,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot, level: wantedLe
               {level ? (
                 <LevelChoices lang={lang} levels={levels!} value={level} onPick={choose} />
               ) : (
-                <button type="button" className={gold} autoFocus={!embedded} onClick={nextLesson} data-testid="revise-lesson">
+                <button type="button" className={gold} autoFocus onClick={nextLesson} data-testid="revise-lesson">
                   {tr('revise.nextLesson')}
                 </button>
               )}
@@ -479,7 +479,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot, level: wantedLe
       </div>
       {phase === 'back' && (
         <div className={embedded ? 'rv-dock rv-dock--embed' : 'rv-dock'}>
-          <button type="button" className={gold} autoFocus={!embedded} onClick={next} data-testid="revise-next">
+          <button type="button" className={gold} autoFocus onClick={next} data-testid="revise-next">
             {t('session.next')}
           </button>
         </div>

@@ -182,7 +182,7 @@ export const journeyEn = {
   'journey.stage.me.first': '{met, plural, one {word} other {words}}. {n} more to your first badge',
   'journey.stage.me.after': 'words learned',
   'journey.stage.me.about': 'What is counted',
-  'journey.stage.me.info': 'Every word and grammar pattern you have met in a lesson is one house, tree or lamp in your town. Badges come at set counts; the next one is {goal}.',
+  'journey.stage.me.info': 'Every word and grammar pattern you have met in a lesson, or shown you know, is one house, tree or lamp in your town. Badges come at set counts; the next one is {goal}.',
   'journey.stage.me.alt': 'Your town: {n, plural, one {one house, tree or lamp for your first word} other {one house, tree or lamp for each of your # words}}. The list below lets you hear every word.',
   'journey.stage.me.list': 'Words in your town',
   'journey.stage.me.hear': 'Hear {word}',

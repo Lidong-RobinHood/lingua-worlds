@@ -182,7 +182,7 @@ export const journeyDe: Record<JourneyKey, string> = {
   'journey.stage.me.first': '{met, plural, one {Wort} other {Wörter}}. Noch {n} bis zum ersten Abzeichen',
   'journey.stage.me.after': 'Wörter gelernt',
   'journey.stage.me.about': 'Was gezählt wird',
-  'journey.stage.me.info': 'Jedes Wort und jedes Grammatikmuster, das dir in einer Lektion begegnet ist, ist ein Haus, ein Baum oder eine Laterne in deiner Stadt. Abzeichen gibt es bei festen Zahlen; das nächste ist {goal}.',
+  'journey.stage.me.info': 'Jedes Wort und jedes Grammatikmuster, das dir in einer Lektion begegnet ist oder das du schon kannst, ist ein Haus, ein Baum oder eine Laterne in deiner Stadt. Abzeichen gibt es bei festen Zahlen; das nächste ist {goal}.',
   'journey.stage.me.alt': 'Deine Stadt: {n, plural, one {ein Haus, ein Baum oder eine Laterne für dein erstes Wort} other {ein Haus, ein Baum oder eine Laterne für jedes deiner # Wörter}}. Die Liste darunter lässt dich jedes Wort hören.',
   'journey.stage.me.list': 'Wörter in deiner Stadt',
   'journey.stage.me.hear': '{word} anhören',

@@ -24,7 +24,7 @@ export const reviseDe: Record<ReviseKey, string> = {
   'revise.levelLabel': 'Stufe',
   'revise.learnedOf': '{n} von {total} gelernt',
   'revise.levelLine': '{level} · {n} von {total} gelernt',
-  'revise.youKnow': 'Kennst du',
+  'revise.youKnow': 'Das kennst du',
   'revise.almost': 'Richtig. Noch einmal an einem anderen Tag',
   'revise.missed': 'Kommt wieder',
   'revise.nothingLevel': 'In {level} gibt es nichts mehr zu wiederholen.',
