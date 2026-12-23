@@ -11,6 +11,7 @@ import { Icon } from '../../ui/components/Icon';
 import { GuidePortrait } from '../../ui/components/journey/Parts';
 import { glossOf } from '../../ui/components/journey/vars';
 import { useJourney } from './context';
+import { posterUrl } from './posterUrl';
 import { plotLineId } from './plotText';
 import { usePlaceLevel } from './usePlaceLevel';
 
@@ -39,7 +40,7 @@ export default function StoryFold({ lang, placeId }: { lang: string; placeId: st
   return (
     <details className="j-more j-story-fold" data-testid="lesson-story">
       <summary>
-        <GuidePortrait parts={journey.guide.portrait} size={28} />
+        <GuidePortrait parts={journey.guide.portrait} size={28} picture={posterUrl(s, lang, journey.guide)} />
         <span>{heading}</span>
         <Icon name="down" size={18} />
       </summary>

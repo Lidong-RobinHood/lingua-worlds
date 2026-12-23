@@ -21,6 +21,7 @@ import { Icon } from '../../ui/components/Icon';
 import { focusOnMount } from '../../ui/components/focusOnMount';
 import { Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
+import { Poster } from '../../ui/components/journey/Scene';
 import { Rail } from '../../ui/components/journey/Rail';
 import { railDriveSeconds } from '../../ui/components/journey/railGeom';
 import { glossOf } from '../../ui/components/journey/vars';
@@ -33,6 +34,7 @@ import { lineLabelKey } from './lineLabel';
 import { RealLifeCard } from './RealLifeCard';
 import { NextTeaserFor } from './NextTeaser';
 import { plotLineId } from './plotText';
+import { posterUrl } from './posterUrl';
 import { usePlaceLevel } from './usePlaceLevel';
 import { useTour } from './useTour';
 
@@ -65,6 +67,8 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   /** ADR-0062: the chapter this visit closed (its end scene and clue play here), with its number */
   const [closed, setClosed] = useState<{ chapter: PlotChapter; n: number } | undefined>();
   const tour = useTour('stamp');
+  /** ADR-0106: the place's poster has arrived; the stamp then lands on it */
+  const [postcard, setPostcard] = useState(false);
   /** the rail's box: scrolled into view before the train drives off (ADR-0089) */
   const railRef = useRef<HTMLDivElement>(null);
   const place = journey?.places.find((p) => p.id === placeId);
@@ -156,6 +160,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const bcp = tl?.manifest.bcp47 ?? '';
   const g = (x: JourneyText) => glossOf(x, helpLangs(profile));
   const city = g(place.city);
+  const poster = posterUrl(s, lang, place);
   const date = dateLabel(visit?.stamp.ts ?? s.clock.now().getTime(), uiLang);
   const line = visit?.entry.line;
   const stops = after && journey ? railStops(after, journey, readerGloss) : [];
@@ -180,7 +185,11 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
       {/* ADR-0091 (Fable item 15): the first screen is one block as tall as the space above the dock, so the optional
           walk below it starts under the dock (never half cut above it) and comes up whole when scrolled to */}
       <div className="j-moment-top">
-      <div className="j-hero">{visit ? <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={168} /> : <span className="j-hero-wait" aria-hidden="true" />}</div>
+      <div className="j-hero" data-postcard={(visit && postcard) || undefined}>
+        {/* ADR-0106: the place as a painted postcard, the stamp lands on it; without the picture the stamp stands alone */}
+        {visit && poster && <Poster src={poster} onReady={() => setPostcard(true)} />}
+        {visit ? <Stamp fresh city={city} cityTl={place.city.text} placeTl={place.name.text} date={date} tlLang={bcp} label={tj('journey.stamp.label', { city, date })} size={168} /> : <span className="j-hero-wait" aria-hidden="true" />}
+      </div>
       <h1>
         {tj(visit && !visit.firstVisit ? 'journey.stamp.again' : 'journey.stamp.title', { city: place.city.text })}
         {/* the reading for a beginner (京都 → Kyoto): the reader's name of the city, small (ADR-0089) */}

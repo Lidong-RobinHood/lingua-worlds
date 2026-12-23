@@ -72,6 +72,7 @@ export const packJourneySchema = z
         id: z.string().regex(/^[a-z-]+\.guide\.[a-z0-9-]+$/),
         name: text,
         role: z.record(z.string().min(1)),
+        picture: z.string().regex(/^[a-z0-9]+-[0-9a-f]{10}\.webp$/).optional(),
         portrait: z.object({ hair: z.enum(['bob', 'bun', 'long', 'short', 'wavy']), hairColour: hex, skin: hex, top: hex, detail: hex, glasses: z.boolean().optional() }).strict(),
         greetings: z.array(text.extend({ id: z.string().min(1), placeId: z.string().optional() }).strict()).min(1),
       })
@@ -87,6 +88,7 @@ export const packJourneySchema = z
             station: text,
             themeIds: z.array(z.string().min(1)).min(1),
             scene,
+            picture: z.string().regex(/^[a-z0-9]+-[0-9a-f]{10}\.webp$/).optional(),
             review: z.enum(['unreviewed', 'approved']),
             factCheck: z.enum(['not-rechecked', 'checked']),
             // owner decision 9 Dec 2026 (level + visits): the learner position d (0–100, the curriculum difficulty scale)

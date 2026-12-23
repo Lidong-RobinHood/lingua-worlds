@@ -101,6 +101,8 @@ export interface PackGuide {
   /** Who she or he is, per support language ("your neighbour in …"). */
   role: Record<string, string>;
   portrait: GuidePortrait;
+  /** ADR-0106: the painted head (`pictures/<lang>/<file>`), shown over the drawn one when it has arrived. */
+  picture?: string;
   /** Invitations in the target language with translations; `placeId` ties a line to one place. */
   greetings: (JourneyText & { id: string; placeId?: string })[];
 }
@@ -117,6 +119,8 @@ export interface PackPlace {
   /** Session themes (ALGORITHMS §9.7) that play here: the place is the session's scene, not a lesson of its own. */
   themeIds: string[];
   scene: PackScene;
+  /** ADR-0106: a painted poster of the place, a file hosted next to the app (`pictures/<lang>/<file>`); without it, or offline, the scene is drawn. */
+  picture?: string;
   review: 'unreviewed' | 'approved';
   /** Real-world facts (names, the line, what is where) drafted from general knowledge. */
   factCheck: 'not-rechecked' | 'checked';

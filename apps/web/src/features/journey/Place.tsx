@@ -20,6 +20,7 @@ import { useJourney } from './context';
 import { GuideCard } from './GuideCard';
 import { planSession, ticketOf } from '../session/planSession';
 import { plotLineId } from './plotText';
+import { posterUrl } from './posterUrl';
 import { usePlaceLevel } from './usePlaceLevel';
 import { HeadInfo } from '../../ui/components/InfoButton';
 
@@ -91,7 +92,7 @@ export default function Place({ lang, placeId, query }: { lang: string; placeId:
           <span lang={tl}>{place.city.text}</span> · {g(place.name)}
         </p>
       </header>
-      <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people />
+      <WindowView scene={place.scene} label={tj('journey.window', { place: g(place.name) })} people poster={posterUrl(s, lang, place)} />
       {opening?.chapter.start ? (
         <Suspense fallback={null}>
           <PlotScene lang={lang} heading={tj('journey.plot.chapter', { n: opening.n, city: g(place.city) })} lines={opening.chapter.start.map((x, i) => ({ id: plotLineId(opening.chapter.id, 'start', i), line: x }))} stop={opening.chapter.stop} testId="plot-start" />
