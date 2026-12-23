@@ -1,0 +1,1238 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C02",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Deciding and planning",
+  "de": "Entscheiden und planen",
+  "zh": "决定与计划"
+ },
+ "purpose": {
+  "en": "Say what you choose, plan or must see through, and show whether the decision was yours.",
+  "de": "Sag, was du wählst, planst oder durchziehen musst, und wer entschieden hat.",
+  "zh": "说出自己的选择、计划和必须做到底的事，并表明决定是谁作的。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Who decides",
+    "de": "Wer entscheidet",
+    "zh": "谁决定"
+   },
+   {
+    "en": "Sense",
+    "de": "Bedeutung",
+    "zh": "含义"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "にする"
+    },
+    {
+     "en": "you",
+     "de": "du",
+     "zh": "自己"
+    },
+    {
+     "en": "choose a thing",
+     "de": "etwas wählen",
+     "zh": "选定事物"
+    }
+   ],
+   [
+    {
+     "tl": "ことにする"
+    },
+    {
+     "en": "you",
+     "de": "du",
+     "zh": "自己"
+    },
+    {
+     "en": "decide to do",
+     "de": "Tun beschließen",
+     "zh": "决定做某事"
+    }
+   ],
+   [
+    {
+     "tl": "ことになる"
+    },
+    {
+     "en": "others, events",
+     "de": "andere, Umstände",
+     "zh": "他人或情况"
+    },
+    {
+     "en": "it was decided",
+     "de": "es wurde beschlossen",
+     "zh": "已经定下"
+    }
+   ],
+   [
+    {
+     "tl": "つもりだ"
+    },
+    {
+     "en": "you",
+     "de": "du",
+     "zh": "自己"
+    },
+    {
+     "en": "intention",
+     "de": "Vorsatz",
+     "zh": "打算"
+    }
+   ],
+   [
+    {
+     "tl": "予定だ"
+    },
+    {
+     "en": "a schedule",
+     "de": "ein Terminplan",
+     "zh": "日程"
+    },
+    {
+     "en": "it is planned",
+     "de": "es ist terminiert",
+     "zh": "预定"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF069",
+   "label": "N＋にする",
+   "gist": {
+    "en": "I'll take …: you choose one thing.",
+    "de": "Ich nehme …: Du wählst etwas.",
+    "zh": "我要……：表示自己作选择。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にします"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ordering food and drink",
+     "de": "Essen und Getränke bestellen",
+     "zh": "点餐、点饮料"
+    },
+    {
+     "en": "Fixing a date, place, colour or quantity",
+     "de": "Termin, Ort, Farbe oder Menge festlegen",
+     "zh": "决定日期、地点、颜色、数量"
+    },
+    {
+     "en": "Suggesting: にしようよ",
+     "de": "Vorschlagen: にしようよ",
+     "zh": "提议：にしようよ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF069#5",
+     "tl": "飲み物ですか。では、私は温かい紅茶にします。",
+     "tr": {
+      "en": "A drink? Then I'll have a hot black tea.",
+      "de": "Ein Getränk? Dann nehme ich einen heißen Schwarztee.",
+      "zh": "饮料吗？那我要热红茶。"
+     },
+     "clip": "65aff4ffe58c28462341adc942ecf92b"
+    },
+    {
+     "ctx": "ja.gram.GF069#4",
+     "tl": "週末のごはん、カレーにしようよ。",
+     "tr": {
+      "en": "Let's have curry for the weekend meal.",
+      "de": "Lass uns am Wochenende Curry essen.",
+      "zh": "周末的饭就吃咖喱吧。"
+     },
+     "clip": "9c2bfa2bc721437bf31389a2d91fa3bd"
+    },
+    {
+     "ctx": "ja.gram.GF069#8",
+     "tl": "今年の旅行の行き先は、北海道にしました。",
+     "tr": {
+      "en": "We decided on Hokkaido as this year's travel destination.",
+      "de": "Als Reiseziel haben wir dieses Jahr Hokkaido gewählt.",
+      "zh": "今年旅行的目的地，我们定了北海道。"
+     },
+     "clip": "78e2df9805c5e2831fa001d54aa07120"
+    }
+   ],
+   "match": [
+    "にする",
+    "にします",
+    "にしました",
+    "にしよう",
+    "にした"
+   ],
+   "mistake": {
+    "wrong": "私はコーヒーになります。",
+    "right": "私はコーヒーにします。",
+    "why": {
+     "en": "になる means something turns into it. Your own choice is にする.",
+     "de": "になる heißt „zu etwas werden“. Deine eigene Wahl ist にする.",
+     "zh": "になる是“变成”；自己作选择要用にする。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF073",
+    "label": "ことになる",
+    "text": {
+     "en": "ことになる reports a decision made for you or by others.",
+     "de": "ことになる meldet, was (auch von anderen) beschlossen wurde.",
+     "zh": "ことになる表示事情已被（他人）决定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF070",
+   "label": "〜つもりだ",
+   "gist": {
+    "en": "I intend to: your own plan in your head.",
+    "de": "Ich habe vor: dein eigener Vorsatz.",
+    "zh": "打算……：自己心里的计划。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "つもりです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-form",
+       "de": "ない-Form",
+       "zh": "ない形"
+      }
+     },
+     {
+      "tl": "つもりです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "What you have already decided to do",
+     "de": "Was du dir schon vorgenommen hast",
+     "zh": "已经打定主意要做的事"
+    },
+    {
+     "en": "つもりだった: you meant to",
+     "de": "つもりだった: du hattest vor",
+     "zh": "つもりだった：原本打算"
+    },
+    {
+     "en": "Not for something you decide this second",
+     "de": "Nicht für spontane Entschlüsse",
+     "zh": "不用于当场临时决定的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF070#2",
+     "tl": "明日、残りの荷物をまとめて送るつもりです。",
+     "tr": {
+      "en": "Tomorrow I plan to send the rest of the packages together.",
+      "de": "Morgen will ich die restlichen Pakete gesammelt verschicken.",
+      "zh": "我打算明天把剩下的包裹一起寄出。"
+     },
+     "clip": "df109b1866037c8b0876c069ddf10ba5"
+    },
+    {
+     "ctx": "ja.gram.GF070#3",
+     "tl": "今度の試飲会には、母も連れていくつもり。",
+     "tr": {
+      "en": "I'm planning to bring my mum to the next tasting too.",
+      "de": "Zur nächsten Verkostung will ich auch meine Mutter mitnehmen.",
+      "zh": "下次的品茶会，我打算也带妈妈去。"
+     },
+     "clip": "e71043675231bc756bcf22c7b669d594"
+    },
+    {
+     "ctx": "ja.gram.GF070#5",
+     "tl": "その日、私は始発の電車に乗るつもりだった。",
+     "tr": {
+      "en": "That day, I had intended to take the first train.",
+      "de": "An dem Tag wollte ich eigentlich den ersten Zug nehmen.",
+      "zh": "那天我本打算坐首班车。"
+     },
+     "clip": "4c638a4c27bf43804b9810246bee51c1"
+    }
+   ],
+   "match": [
+    "つもり"
+   ],
+   "mistake": {
+    "wrong": "明日、荷物を送りますつもりです。",
+    "right": "明日、荷物を送るつもりです。",
+    "why": {
+     "en": "つもり follows the plain form, not ます.",
+     "de": "Vor つもり steht die neutrale Form, nicht ます.",
+     "zh": "つもり前面用简体形，不用ます形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF071",
+    "label": "予定だ",
+    "text": {
+     "en": "予定 is a date in a schedule; つもり is your intention.",
+     "de": "予定 steht im Terminplan; つもり ist dein Wille.",
+     "zh": "予定是日程安排；つもり是个人意愿。"
+    }
+   },
+   "note": {
+    "en": "Asking a superior つもりですか can sound intrusive.",
+    "de": "Vorgesetzte mit つもりですか zu fragen, kann aufdringlich wirken.",
+    "zh": "直接问上级つもりですか，可能显得冒昧。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF071",
+   "label": "〜予定だ",
+   "gist": {
+    "en": "Scheduled: what is on the calendar.",
+    "de": "Geplant: was im Terminplan steht.",
+    "zh": "预定：日程上安排好的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "予定です"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の予定です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Deliveries, meetings, trips, timetables",
+     "de": "Lieferungen, Termine, Reisen, Fahrpläne",
+     "zh": "送货、会议、出行、时刻安排"
+    },
+    {
+     "en": "Works for people and things",
+     "de": "Für Personen und Dinge",
+     "zh": "人和事物都可以用"
+    },
+    {
+     "en": "予定だった: it was planned",
+     "de": "予定だった: es war so geplant",
+     "zh": "予定だった：原定"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF071#1",
+     "tl": "荷物は、明日の午前中に届く予定です。",
+     "tr": {
+      "en": "The package is scheduled to arrive tomorrow morning.",
+      "de": "Das Paket soll morgen Vormittag ankommen.",
+      "zh": "包裹预计明天上午送到。"
+     },
+     "clip": "825d96edc271e4a9e3225303c89b3dd5"
+    },
+    {
+     "ctx": "ja.gram.GF071#3",
+     "tl": "社長は、来月ドイツへ出張する予定です。",
+     "tr": {
+      "en": "The company president is scheduled to go on a business trip to Germany next month.",
+      "de": "Der Firmenchef soll nächsten Monat geschäftlich nach Deutschland reisen.",
+      "zh": "社长计划下个月去德国出差。"
+     },
+     "clip": "4715a669d97702cfdbe252936535797a"
+    },
+    {
+     "ctx": "ja.gram.GF071#4",
+     "tl": "この電車は、十時に終点に着く予定です。",
+     "tr": {
+      "en": "This train is scheduled to arrive at the terminal at ten.",
+      "de": "Dieser Zug soll um zehn Uhr an der Endstation ankommen.",
+      "zh": "本次列车预计十点到达终点站。"
+     },
+     "clip": "e66d0542630689031db86136889cc283"
+    }
+   ],
+   "match": [
+    "予定"
+   ],
+   "mistake": {
+    "wrong": "社長は、来月出張するの予定です。",
+    "right": "社長は、来月出張する予定です。",
+    "why": {
+     "en": "A verb links to 予定 directly, without の.",
+     "de": "Ein Verb steht ohne の direkt vor 予定.",
+     "zh": "动词直接接予定，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF070",
+    "label": "つもりだ",
+    "text": {
+     "en": "つもり is what someone means to do, fixed or not.",
+     "de": "つもり ist, was man vorhat, ob terminiert oder nicht.",
+     "zh": "つもり是主观打算，未必排进日程。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF072",
+   "label": "〜ことにする",
+   "gist": {
+    "en": "I decide to: the choice is yours.",
+    "de": "Ich beschließe: Die Entscheidung triffst du.",
+    "zh": "决定……：由自己拿主意。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "ことにする"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-form",
+       "de": "ない-Form",
+       "zh": "ない形"
+      }
+     },
+     {
+      "tl": "ことにする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ことにした: I have decided",
+     "de": "ことにした: ich habe beschlossen",
+     "zh": "ことにした：我决定了"
+    },
+    {
+     "en": "ことにしている: my own rule or habit",
+     "de": "ことにしている: meine Regel oder Gewohnheit",
+     "zh": "ことにしている：自己定的习惯"
+    },
+    {
+     "en": "ないことにする: decide not to",
+     "de": "ないことにする: beschließen, etwas nicht zu tun",
+     "zh": "ないことにする：决定不做"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF072#2",
+     "tl": "来週から、毎朝機械を点検することにしました。",
+     "tr": {
+      "en": "We have decided to check the machines every morning from next week.",
+      "de": "Wir haben beschlossen, ab nächster Woche jeden Morgen die Maschinen zu prüfen.",
+      "zh": "我们决定从下周开始每天早上检查机器。"
+     },
+     "clip": "445418a9767e724120a53c1b3121c0d4"
+    },
+    {
+     "ctx": "ja.gram.GF072#4",
+     "tl": "迷ったけど、結局カレーを食べることにした。",
+     "tr": {
+      "en": "I hesitated, but in the end I decided to have curry.",
+      "de": "Ich habe gezögert, mich aber am Ende für Curry entschieden.",
+      "zh": "犹豫了半天，最后决定吃咖喱。"
+     },
+     "clip": "b7f87ea9a59a08e5a80b1eaf9e6fefc4"
+    },
+    {
+     "ctx": "ja.gram.GF072#5",
+     "tl": "今年は、新しい車を買わないことにしました。",
+     "tr": {
+      "en": "I have decided not to buy a new car this year.",
+      "de": "Ich habe beschlossen, dieses Jahr kein neues Auto zu kaufen.",
+      "zh": "我决定今年不买新车了。"
+     },
+     "clip": "18dc32783fd39d4ee727e1c4c25b6a62"
+    }
+   ],
+   "match": [
+    "ことに(し|する)"
+   ],
+   "mistake": {
+    "wrong": "毎朝、歩くことをしました。",
+    "right": "毎朝、歩くことにしました。",
+    "why": {
+     "en": "Deciding takes に: ことにする.",
+     "de": "Beim Entschluss steht に: ことにする.",
+     "zh": "表示决定要用に：ことにする。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF073",
+    "label": "ことになる",
+    "text": {
+     "en": "する: I decided. なる: it has been decided.",
+     "de": "する: ich habe entschieden. なる: es wurde entschieden.",
+     "zh": "する是我决定；なる是（别人或情况）决定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF073",
+   "label": "〜ことになる",
+   "gist": {
+    "en": "It has been decided: not (only) by you.",
+    "de": "Es wurde beschlossen: nicht (allein) von dir.",
+    "zh": "定下来了：并非（单纯）由自己决定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "ことになりました"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-form",
+       "de": "ない-Form",
+       "zh": "ない形"
+      }
+     },
+     {
+      "tl": "ことになりました"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Company, school or official decisions",
+     "de": "Beschlüsse von Firma, Schule oder Amt",
+     "zh": "公司、学校、官方的决定"
+    },
+    {
+     "en": "Modest way to announce your own news",
+     "de": "Bescheiden eigene Neuigkeiten mitteilen",
+     "zh": "委婉地宣布自己的事"
+    },
+    {
+     "en": "ことになっている: it is the rule or arrangement",
+     "de": "ことになっている: so ist es geregelt",
+     "zh": "ことになっている：按规定、约定如此"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF073#1",
+     "tl": "工事のため、明日は電車が止まることになりました。",
+     "tr": {
+      "en": "Due to construction work, it has been decided that the trains will stop tomorrow.",
+      "de": "Wegen Bauarbeiten fallen die Züge morgen aus.",
+      "zh": "由于施工，明天电车将停运。"
+     },
+     "clip": "4d4c2ff20ab05bb9b318753f08bbaf19"
+    },
+    {
+     "ctx": "ja.gram.GF073#2",
+     "tl": "商品は、無料で交換することになりました。",
+     "tr": {
+      "en": "It has been decided that the item will be exchanged free of charge.",
+      "de": "Die Ware wird kostenlos umgetauscht.",
+      "zh": "商品决定免费更换。"
+     },
+     "clip": "a2ace35cfb0f238366acd6f32ba4d56c"
+    },
+    {
+     "ctx": "ja.gram.GF073#5",
+     "tl": "来週から、検査を毎日行うことになりました。",
+     "tr": {
+      "en": "It has been decided that inspections will be done daily from next week.",
+      "de": "Ab nächster Woche wird täglich geprüft.",
+      "zh": "从下周开始，每天都要进行检查。"
+     },
+     "clip": "7dbd065b3d08fa9536411df84dd8ed2d"
+    }
+   ],
+   "match": [
+    "ことにな"
+   ],
+   "mistake": {
+    "wrong": "明日の試合は、中止ことになりました。",
+    "right": "明日の試合は、中止することになりました。",
+    "why": {
+     "en": "ことに needs a verb in front: 中止する. (中止になりました also works.)",
+     "de": "Vor ことに braucht es ein Verb: 中止する. (Auch: 中止になりました.)",
+     "zh": "ことに前面要接动词：中止する。（也可说中止になりました。）"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF072",
+    "label": "ことにする",
+    "text": {
+     "en": "ことにする shows that you made the choice.",
+     "de": "ことにする zeigt: Du hast selbst gewählt.",
+     "zh": "ことにする表明是自己作的决定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G014",
+   "label": "〜からには",
+   "gist": {
+    "en": "Now that this is so, I will (or you should) see it through.",
+    "de": "Wenn schon, dann richtig: Daraus folgt eine Pflicht.",
+    "zh": "既然……，就要……到底。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "からには、"
+     },
+     {
+      "slot": {
+       "en": "resolve / duty",
+       "de": "Vorsatz / Pflicht",
+       "zh": "决心／义务"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "からには、"
+     },
+     {
+      "slot": {
+       "en": "resolve / duty",
+       "de": "Vorsatz / Pflicht",
+       "zh": "决心／义务"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "であるからには"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Followed by つもりだ, べきだ, なければ, ましょう",
+     "de": "Danach oft つもりだ, べきだ, なければ, ましょう",
+     "zh": "后面常接つもりだ、べきだ、なければ、ましょう"
+    },
+    {
+     "en": "Emotional, determined tone",
+     "de": "Entschlossener, persönlicher Ton",
+     "zh": "语气坚决，带个人感情"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G014#1",
+     "tl": "担当になったからには、原因が分かるまで調べるつもりだ。",
+     "tr": {
+      "en": "Now that I'm in charge, I intend to investigate until we find the cause.",
+      "de": "Da ich jetzt zuständig bin, will ich suchen, bis die Ursache gefunden ist.",
+      "zh": "既然成了负责人，我打算一直查到找出原因为止。"
+     },
+     "clip": "5bfb9000dc3d94e894285cebf790a4ff"
+    },
+    {
+     "ctx": "ja.gram.G014#2",
+     "tl": "昇進したからには、部下を守る責任があります。",
+     "tr": {
+      "en": "Now that you have been promoted, you have a responsibility to protect your staff.",
+      "de": "Da Sie befördert wurden, tragen Sie Verantwortung für Ihre Mitarbeiter.",
+      "zh": "既然升职了，就有保护下属的责任。"
+     },
+     "clip": "dbc7a33e3ab5e7895b2853c85ff5dae4"
+    },
+    {
+     "ctx": "ja.gram.G014#3",
+     "tl": "この店に来たからには、名物の天ぷらを食べましょう。",
+     "tr": {
+      "en": "Since we've come to this restaurant, let's have its famous tempura.",
+      "de": "Wenn wir schon hier sind, essen wir auch das berühmte Tempura.",
+      "zh": "既然来了这家店，就吃招牌天妇罗吧。"
+     },
+     "clip": "ab28c608639e2f2e34aec65cfa4534ad"
+    }
+   ],
+   "match": [
+    "からには"
+   ],
+   "mistake": {
+    "wrong": "引き受けたからには、昨日は雨でした。",
+    "right": "引き受けたからには、最後までやります。",
+    "why": {
+     "en": "After からには comes a resolve, duty or urging, not a mere fact.",
+     "de": "Auf からには folgt Vorsatz, Pflicht oder Aufforderung, keine bloße Tatsache.",
+     "zh": "からには后面接决心、义务或劝说，不接单纯事实。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G015",
+    "label": "以上は",
+    "text": {
+     "en": "以上は is cooler and more logical, at home in business.",
+     "de": "以上は ist nüchterner und logischer, geschäftstauglich.",
+     "zh": "以上は更冷静、讲道理，常用于商务。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G015",
+   "label": "〜以上（は）",
+   "gist": {
+    "en": "As long as this is the case, something necessarily follows.",
+    "de": "Da das nun gilt, folgt zwangsläufig etwas.",
+    "zh": "既然已经如此，就理应……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "以上（は）、"
+     },
+     {
+      "slot": {
+       "en": "duty / conclusion",
+       "de": "Pflicht / Schluss",
+       "zh": "义务／结论"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "以上（は）、"
+     },
+     {
+      "slot": {
+       "en": "duty / conclusion",
+       "de": "Pflicht / Schluss",
+       "zh": "义务／结论"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adj.",
+       "de": "Nomen / な-Adj.",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "である以上"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Promises, contracts, roles",
+     "de": "Versprechen, Verträge, Rollen",
+     "zh": "承诺、合同、身份"
+    },
+    {
+     "en": "Followed by must, cannot, should",
+     "de": "Danach: müssen, nicht können, sollen",
+     "zh": "后接必须、不能、应该等"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G015#1",
+     "tl": "受注が確定した以上、工場は生産計画を見直す必要があります。",
+     "tr": {
+      "en": "Now that the order has been confirmed, the factory needs to review its production plan.",
+      "de": "Da der Auftrag nun feststeht, muss das Werk seinen Produktionsplan überarbeiten.",
+      "zh": "既然订单已经确定，工厂就需要重新审视生产计划。"
+     },
+     "clip": "9895e98dcf9ce6153f00f1d771c6ca78"
+    },
+    {
+     "ctx": "ja.gram.G015#4",
+     "tl": "参加すると言った以上は、遅れないように行きます。",
+     "tr": {
+      "en": "Since I said I'd take part, I'll make sure not to be late.",
+      "de": "Da ich zugesagt habe, werde ich pünktlich kommen.",
+      "zh": "既然说了要参加，我会注意不迟到。"
+     },
+     "clip": "a5cc5b5d0aee9b62e6243afd06f31c09"
+    },
+    {
+     "ctx": "ja.gram.G015#7",
+     "tl": "契約を結んだ以上、納期は必ず守らなければなりません。",
+     "tr": {
+      "en": "Now that we have signed the contract, we must meet the delivery date without fail.",
+      "de": "Da wir den Vertrag nun geschlossen haben, müssen wir den Liefertermin unbedingt einhalten.",
+      "zh": "既然签了合同，就必须严格遵守交货期。"
+     },
+     "clip": "6fae1a10e42ecb8e43cd51275f2fa9c2"
+    }
+   ],
+   "match": [
+    "以上"
+   ],
+   "mistake": {
+    "wrong": "学生以上、試験は受けるべきです。",
+    "right": "学生である以上、試験は受けるべきです。",
+    "why": {
+     "en": "A noun needs である. 学生以上 means “students and above”.",
+     "de": "Ein Nomen braucht である. 学生以上 heißt „ab Studierenden“.",
+     "zh": "名词要加である；学生以上是“学生及以上”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G014",
+    "label": "からには",
+    "text": {
+     "en": "からには sounds more personal and determined.",
+     "de": "からには klingt persönlicher und entschlossener.",
+     "zh": "からには更带个人决心。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G016",
+   "label": "〜上は",
+   "gist": {
+    "en": "Now that it has come to this, there is only one way (stiff).",
+    "de": "Nun, da es so ist, bleibt nur eines (steif).",
+    "zh": "事已至此，只能……（生硬书面）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "上は、"
+     },
+     {
+      "slot": {
+       "en": "only course",
+       "de": "einziger Weg",
+       "zh": "唯一的做法"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "上は、"
+     },
+     {
+      "slot": {
+       "en": "only course",
+       "de": "einziger Weg",
+       "zh": "唯一的做法"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Followed by しかない, ほかない, a firm resolve",
+     "de": "Danach しかない, ほかない oder fester Vorsatz",
+     "zh": "后接しかない、ほかない或坚定决心"
+    },
+    {
+     "en": "For serious, weighty situations",
+     "de": "Für ernste, gewichtige Lagen",
+     "zh": "用于严肃、重大的场合"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G016#2",
+     "tl": "不良品が見つかった上は、出荷を止めるほかありません。",
+     "tr": {
+      "en": "Now that defective products have been found, we have no option but to stop shipping.",
+      "de": "Da nun fehlerhafte Produkte gefunden wurden, bleibt uns nichts anderes übrig, als den Versand zu stoppen.",
+      "zh": "既然发现了不良品，就只能停止出货了。"
+     },
+     "clip": "225e139f70904f973facdca32a66ab26"
+    },
+    {
+     "ctx": "ja.gram.G016#3",
+     "tl": "引き受けた上は、全力で取り組むつもりです。",
+     "tr": {
+      "en": "Now that I have taken it on, I intend to give it my all.",
+      "de": "Da ich es übernommen habe, werde ich mich mit aller Kraft dafür einsetzen.",
+      "zh": "既然接受了，我打算全力以赴。"
+     },
+     "clip": "4cca9395d2214dc6d4e7a01d23610870"
+    },
+    {
+     "ctx": "ja.gram.G016#5",
+     "tl": "値上げが決まった上は、各店舗は早急に価格表示を変更する必要があります。",
+     "tr": {
+      "en": "Now that the price rise is decided, each store must change its price labels promptly.",
+      "de": "Da die Preiserhöhung beschlossen ist, müssen alle Filialen die Preisschilder umgehend ändern.",
+      "zh": "既然决定涨价，各门店必须尽快更改价格标示。"
+     },
+     "clip": "e9e6824269eb259fc3a61251ce4653c9"
+    }
+   ],
+   "match": [
+    "上は"
+   ],
+   "mistake": {
+    "wrong": "引き受けるの上は、全力でやります。",
+    "right": "引き受けた上は、全力でやります。",
+    "why": {
+     "en": "上は follows the verb directly, without の.",
+     "de": "上は folgt direkt auf das Verb, ohne の.",
+     "zh": "上は直接接动词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G015",
+    "label": "以上は",
+    "text": {
+     "en": "以上は means almost the same and is far more common.",
+     "de": "以上は heißt fast dasselbe und ist viel häufiger.",
+     "zh": "以上は意思相近，而且常用得多。"
+    }
+   },
+   "note": {
+    "en": "Do not mix it up with 上で, “after doing”: 確認した上で返事します.",
+    "de": "Nicht mit 上で („nachdem“) verwechseln: 確認した上で返事します.",
+    "zh": "别和表示“在……之后”的上で混淆：確認した上で返事します。"
+   }
+  },
+  {
+   "unit": "ja.gram.G017",
+   "label": "〜手前",
+   "gist": {
+    "en": "Because of how it would look, I can't do otherwise.",
+    "de": "Weil ich sonst das Gesicht verlöre.",
+    "zh": "碍于面子、当着……，不得不。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の手前、"
+     },
+     {
+      "slot": {
+       "en": "can't / must",
+       "de": "geht nicht / muss",
+       "zh": "不能／只好"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "手前、"
+     },
+     {
+      "slot": {
+       "en": "can't / must",
+       "de": "geht nicht / muss",
+       "zh": "不能／只好"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In front of children, juniors, the boss",
+     "de": "Vor Kindern, Jüngeren, dem Chef",
+     "zh": "当着孩子、后辈、上司的面"
+    },
+    {
+     "en": "After you said or promised something",
+     "de": "Nachdem du etwas gesagt oder versprochen hast",
+     "zh": "话已出口、承诺已作之后"
+    },
+    {
+     "en": "Followed by わけにはいかない or 断れない",
+     "de": "Danach oft わけにはいかない oder 断れない",
+     "zh": "后常接わけにはいかない、断れない"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "子どもの手前、泣くわけにはいきませんでした。",
+     "tr": {
+      "en": "In front of the children I couldn't cry.",
+      "de": "Vor den Kindern konnte ich nicht weinen.",
+      "zh": "当着孩子的面，我不能哭。"
+     }
+    },
+    {
+     "tl": "みんなの前で約束した手前、今さら断れません。",
+     "tr": {
+      "en": "Having promised in front of everyone, I can't back out now.",
+      "de": "Ich habe es vor allen versprochen, jetzt kann ich nicht mehr ablehnen.",
+      "zh": "当着大家答应过了，现在没法推掉。"
+     }
+    },
+    {
+     "tl": "後輩の手前、分からないとは言えなかった。",
+     "tr": {
+      "en": "With my junior there, I couldn't say I didn't know.",
+      "de": "Vor dem jüngeren Kollegen konnte ich nicht zugeben, dass ich es nicht wusste.",
+      "zh": "碍于后辈在场，我没法说自己不懂。"
+     }
+    }
+   ],
+   "match": [
+    "手前"
+   ],
+   "mistake": {
+    "wrong": "子ども手前、泣けませんでした。",
+    "right": "子どもの手前、泣けませんでした。",
+    "why": {
+     "en": "手前 is a noun here: a noun before it needs の.",
+     "de": "手前 ist hier ein Nomen: davor steht の.",
+     "zh": "手前在此是名词，前面的名词要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G014",
+    "label": "からには",
+    "text": {
+     "en": "からには is about resolve; 手前 is about saving face.",
+     "de": "からには: Entschlossenheit; 手前: das Gesicht wahren.",
+     "zh": "からには讲决心；手前讲面子。"
+    }
+   },
+   "note": {
+    "en": "手前 also means “just before”, of a place: 駅の手前.",
+    "de": "手前 heißt örtlich auch „kurz vor“: 駅の手前.",
+    "zh": "手前表示地点时意为“……跟前”：駅の手前。"
+   }
+  },
+  {
+   "unit": "ja.gram.G018",
+   "label": "〜とあれば",
+   "gist": {
+    "en": "If it is for this, I'm willing.",
+    "de": "Wenn es darum geht, dann gern.",
+    "zh": "如果是为了……，我愿意。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とあれば、"
+     },
+     {
+      "slot": {
+       "en": "willing action",
+       "de": "Bereitschaft",
+       "zh": "愿意去做"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のためとあれば"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A request or cause you gladly serve",
+     "de": "Eine Bitte oder Sache, für die du einspringst",
+     "zh": "为某人的请求或目标出力"
+    },
+    {
+     "en": "必要とあれば: if it is needed",
+     "de": "必要とあれば: falls nötig",
+     "zh": "必要とあれば：如有需要"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "あなたの頼みとあれば、断れません。",
+     "tr": {
+      "en": "If it's you asking, I can't say no.",
+      "de": "Wenn du darum bittest, kann ich nicht Nein sagen.",
+      "zh": "既然是你的请求，我没法拒绝。"
+     }
+    },
+    {
+     "tl": "お客様のためとあれば、休日でも伺います。",
+     "tr": {
+      "en": "If it's for a customer, I'll come even on a day off.",
+      "de": "Für Kunden komme ich auch am freien Tag.",
+      "zh": "如果是为了客户，休息日我也上门。"
+     }
+    },
+    {
+     "tl": "必要とあれば、すぐに追加の資料をお送りいたします。",
+     "tr": {
+      "en": "Should you need it, we will send more material at once.",
+      "de": "Bei Bedarf senden wir sofort weitere Unterlagen.",
+      "zh": "如有需要，我们立即补发资料。"
+     }
+    }
+   ],
+   "match": [
+    "とあれば"
+   ],
+   "mistake": {
+    "wrong": "社長の頼みのとあれば、行きます。",
+    "right": "社長の頼みとあれば、行きます。",
+    "why": {
+     "en": "とあれば attaches straight to the noun, without の.",
+     "de": "とあれば hängt ohne の direkt am Nomen.",
+     "zh": "とあれば直接接名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G006",
+    "label": "とあって",
+    "text": {
+     "en": "とあって describes what happens because it is special.",
+     "de": "とあって beschreibt, was wegen eines Anlasses passiert.",
+     "zh": "とあって描述特殊情况带来的现象。"
+    }
+   }
+  }
+ ]
+}

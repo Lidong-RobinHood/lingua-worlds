@@ -1,0 +1,527 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.NU",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Numbers, time and dates",
+  "de": "Zahlen, Uhrzeit und Datum",
+  "zh": "数字、时间和日期"
+ },
+ "purpose": {
+  "en": "Prices, quantities, appointments: hear French numbers and say them without stopping to calculate.",
+  "de": "Preise, Mengen, Termine: französische Zahlen verstehen und sagen, ohne lange zu rechnen.",
+  "zh": "价格、数量、约会：听懂并说出法语数字，不用停下来算。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Number",
+    "de": "Zahl",
+    "zh": "数字"
+   },
+   {
+    "en": "Written",
+    "de": "Schreibung",
+    "zh": "写法"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "80"
+    },
+    {
+     "tl": "quatre-vingts"
+    }
+   ],
+   [
+    {
+     "tl": "81"
+    },
+    {
+     "tl": "quatre-vingt-un"
+    }
+   ],
+   [
+    {
+     "tl": "200"
+    },
+    {
+     "tl": "deux cents"
+    }
+   ],
+   [
+    {
+     "tl": "203"
+    },
+    {
+     "tl": "deux cent trois"
+    }
+   ],
+   [
+    {
+     "tl": "2000"
+    },
+    {
+     "tl": "deux mille"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF009",
+   "label": "un → vingt",
+   "gist": {
+    "en": "The numbers from 0 to 20, and how their last sound changes.",
+    "de": "Die Zahlen von 0 bis 20 und wie sich ihr Endlaut ändert.",
+    "zh": "0 到 20 的数字，以及词尾读音的变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "onze douze treize"
+     }
+    ],
+    [
+     {
+      "tl": "quatorze quinze seize"
+     }
+    ],
+    [
+     {
+      "tl": "dix-sept dix-huit dix-neuf"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "six, dix alone: you hear the s [sis, dis]",
+     "de": "six, dix allein: das s ist zu hören [sis, dis]",
+     "zh": "six、dix 单独读时，词尾读 [s]"
+    },
+    {
+     "en": "before a consonant: silent: dix jours [di]",
+     "de": "vor Konsonant stumm: dix jours [di]",
+     "zh": "辅音前不发音：dix jours [di]"
+    },
+    {
+     "en": "before a vowel: [z]: six euros [siz]",
+     "de": "vor Vokal [z]: six euros [siz]",
+     "zh": "元音前读 [z]：six euros [siz]"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF009#1",
+     "tl": "Nous commandons douze cartons de thé vert pour le mois prochain.",
+     "tr": {
+      "en": "We are ordering twelve boxes of green tea for next month.",
+      "de": "Wir bestellen zwölf Kartons grünen Tee für nächsten Monat.",
+      "zh": "我们为下个月订购十二箱绿茶。"
+     },
+     "clip": "883ec75722d50bb96e9aee6de66f4bc4"
+    },
+    {
+     "ctx": "fr.gram.FF009#2",
+     "tl": "Sur les vingt pièces, trois ont un petit défaut.",
+     "tr": {
+      "en": "Of the twenty parts, three have a small defect.",
+      "de": "Von den zwanzig Teilen haben drei einen kleinen Fehler.",
+      "zh": "二十个零件中有三个有小缺陷。"
+     },
+     "clip": "a8c89ba011de3274781f4e1aade23d1f"
+    },
+    {
+     "ctx": "fr.gram.FF009#3",
+     "tl": "Il reste huit croissants dans la cuisine, sers-toi !",
+     "tr": {
+      "en": "There are eight croissants left in the kitchen, help yourself!",
+      "de": "In der Küche sind noch acht Croissants übrig, bedien dich!",
+      "zh": "厨房里还剩八个羊角面包，随便吃！"
+     },
+     "clip": "2b532021f99a0b1615633d7e9e4074ad"
+    }
+   ],
+   "match": [
+    "(douze|vingt|trois|huit|six)"
+   ],
+   "mistake": {
+    "wrong": "six livres [sis]",
+    "right": "six livres [si]",
+    "why": {
+     "en": "Before a consonant the x of six is silent.",
+     "de": "Vor einem Konsonanten ist das x in six stumm.",
+     "zh": "six 后接辅音开头的词时，x 不发音。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF010",
+    "label": "21 → 100",
+    "text": {
+     "en": "From 21 on, numbers are built by adding parts: vingt-deux.",
+     "de": "Ab 21 werden Zahlen zusammengesetzt: vingt-deux.",
+     "zh": "从 21 起，数字由几部分组合而成：vingt-deux。"
+    }
+   },
+   "hook": {
+    "en": "From 17 to 19: ten first, then the unit.",
+    "de": "17 bis 19: erst zehn, dann der Einer.",
+    "zh": "17 到 19：先说十，再说个位。"
+   },
+   "note": {
+    "en": "huit is usually [ɥi] before a consonant. For cinq many speakers keep the [k]: cinq jours.",
+    "de": "huit klingt vor Konsonant meist [ɥi]. Bei cinq sprechen viele das [k] mit: cinq jours.",
+    "zh": "huit 在辅音前通常读 [ɥi]；cinq 很多人仍读出 [k]：cinq jours。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF010",
+   "label": "soixante-dix · quatre-vingts",
+   "gist": {
+    "en": "21 to 100: from 70 to 99 French counts on from 60 and from 4 × 20.",
+    "de": "21 bis 100: Von 70 bis 99 zählt man ab 60 und ab 4 × 20.",
+    "zh": "21 到 100：70 至 99 以 60 和 4×20 为基础来数。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "soixante-dix"
+     },
+     {
+      "tl": "= 70"
+     }
+    ],
+    [
+     {
+      "tl": "quatre-vingts"
+     },
+     {
+      "tl": "= 80"
+     }
+    ],
+    [
+     {
+      "tl": "quatre-vingt-dix"
+     },
+     {
+      "tl": "= 90"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "21, 31 … 71: et un / et onze: vingt et un",
+     "de": "21, 31 … 71 mit et: vingt et un, soixante et onze",
+     "zh": "21、31…71 加 et：vingt et un、soixante et onze"
+    },
+    {
+     "en": "81 and 91 have no et: quatre-vingt-un",
+     "de": "81 und 91 ohne et: quatre-vingt-un",
+     "zh": "81 和 91 不加 et：quatre-vingt-un"
+    },
+    {
+     "en": "So 75 is sixty-fifteen: soixante-quinze",
+     "de": "75 ist also „sechzig-fünfzehn“: soixante-quinze",
+     "zh": "所以 75 是“六十加十五”：soixante-quinze"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF010#1",
+     "tl": "Le club a maintenant trente-deux membres, c'est génial !",
+     "tr": {
+      "en": "The club now has thirty-two members, it's great!",
+      "de": "Der Club hat jetzt zweiunddreißig Mitglieder, toll!",
+      "zh": "俱乐部现在有三十二名会员了，太棒了！"
+     },
+     "clip": "b1248cbc1816e776a3785449f5911305"
+    },
+    {
+     "ctx": "fr.gram.FF010#2",
+     "tl": "Le fournisseur livre quatre-vingts boîtes chaque mois.",
+     "tr": {
+      "en": "The supplier delivers eighty boxes every month.",
+      "de": "Der Lieferant liefert jeden Monat achtzig Schachteln.",
+      "zh": "供应商每月供货八十盒。"
+     },
+     "clip": "e9bcdc0012ca38a6db7cc2ccbaf36211"
+    },
+    {
+     "ctx": "fr.gram.FF010#3",
+     "tl": "Cette semaine, quatre-vingt-dix-huit pièces sur cent sont parfaites.",
+     "tr": {
+      "en": "This week, ninety-eight parts out of a hundred are perfect.",
+      "de": "Diese Woche sind achtundneunzig von hundert Teilen perfekt.",
+      "zh": "本周每一百个零件中有九十八个完美无缺。"
+     },
+     "clip": "6f8fc3f5ddaa05122f39c77f3c1e04ec"
+    }
+   ],
+   "match": [
+    "(vingt|trente|soixante|quarante)"
+   ],
+   "mistake": {
+    "wrong": "quatre-vingts-deux",
+    "right": "quatre-vingt-deux",
+    "why": {
+     "en": "quatre-vingts has an s only when nothing follows.",
+     "de": "quatre-vingts hat nur ein s, wenn nichts folgt.",
+     "zh": "只有后面不再接数字时，quatre-vingts 才加 s。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF012",
+    "label": "cent · mille",
+    "text": {
+     "en": "cent follows the same s rule as quatre-vingts.",
+     "de": "Für cent gilt dieselbe s-Regel wie für quatre-vingts.",
+     "zh": "cent 的加 s 规则和 quatre-vingts 相同。"
+    }
+   },
+   "hook": {
+    "en": "At soixante or quatre-vingt, wait: a ten may follow.",
+    "de": "Nach soixante oder quatre-vingt kurz warten: da kommt oft noch was.",
+    "zh": "听到 soixante 或 quatre-vingt 先别急，后面可能还有。"
+   },
+   "note": {
+    "en": "Belgium and Switzerland say septante (70) and nonante (90); parts of Switzerland also huitante (80).",
+    "de": "In Belgien und der Schweiz: septante (70), nonante (90); in Teilen der Schweiz auch huitante (80).",
+    "zh": "比利时和瑞士说 septante（70）、nonante（90）；瑞士部分地区还说 huitante（80）。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF011",
+   "label": "le 3 mars · à 10 heures",
+   "gist": {
+    "en": "Days, dates and clock time.",
+    "de": "Wochentage, Datum und Uhrzeit.",
+    "zh": "星期、日期和钟点。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "slot": {
+       "en": "month",
+       "de": "Monat",
+       "zh": "月份"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "tl": "heure(s)"
+     }
+    ],
+    [
+     {
+      "tl": "et quart · et demie · moins le quart"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only the 1st is ordinal: le premier mai, le deux mai",
+     "de": "Nur der 1. ist Ordnungszahl: le premier mai, le deux mai",
+     "zh": "只有 1 号用序数词：le premier mai、le deux mai"
+    },
+    {
+     "en": "lundi = this Monday; le lundi = every Monday",
+     "de": "lundi = am Montag; le lundi = montags",
+     "zh": "lundi = 这个周一；le lundi = 每周一"
+    },
+    {
+     "en": "Days and months have no capital letter",
+     "de": "Wochentage und Monate schreibt man klein",
+     "zh": "星期和月份首字母不大写"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF011#2",
+     "tl": "La réunion qualité a lieu le douze mars à dix heures.",
+     "tr": {
+      "en": "The quality meeting takes place on the twelfth of March at ten.",
+      "de": "Die Qualitätsbesprechung findet am zwölften März um zehn Uhr statt.",
+      "zh": "质量会议在三月十二日十点举行。"
+     },
+     "clip": "ba40f2b76b8aec8eee80d47e8cdcf05a"
+    },
+    {
+     "ctx": "fr.gram.FF011#3",
+     "tl": "Je suis absent du lundi au vendredi, je reviens le vingt avril.",
+     "tr": {
+      "en": "I'm away from Monday to Friday, I'm back on the twentieth of April.",
+      "de": "Ich bin von Montag bis Freitag nicht da, ich komme am zwanzigsten April zurück.",
+      "zh": "我从星期一到星期五不在，四月二十日回来。"
+     },
+     "clip": "524f628775db153ccf0a7fbf85fe660a"
+    },
+    {
+     "ctx": "fr.gram.FF011#7",
+     "tl": "Le marché a lieu tous les jeudis sur la place.",
+     "tr": {
+      "en": "The market takes place every Thursday on the square.",
+      "de": "Der Markt findet jeden Donnerstag auf dem Platz statt.",
+      "zh": "集市每周四在广场上举行。"
+     },
+     "clip": "64a1e95e203a32885e69188c3767bd46"
+    }
+   ],
+   "match": [
+    "(lundi|jeudis|mars|avril|heures)"
+   ],
+   "mistake": {
+    "wrong": "le 3. mars",
+    "right": "le 3 mars",
+    "why": {
+     "en": "French puts no full stop after the number in a date.",
+     "de": "Im Französischen steht beim Datum kein Punkt nach der Zahl.",
+     "zh": "法语日期中数字后不加点。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF009",
+    "label": "un → vingt",
+    "text": {
+     "en": "Dates use the ordinary counting numbers, except premier.",
+     "de": "Das Datum nutzt die Grundzahlen, außer bei premier.",
+     "zh": "日期用基数词，只有 premier 例外。"
+    }
+   },
+   "note": {
+    "en": "Timetables use the 24-hour clock: 18 h 30. In conversation people often say six heures et demie.",
+    "de": "Fahrpläne nutzen 24 Stunden: 18 h 30. Im Gespräch sagt man oft six heures et demie.",
+    "zh": "时刻表用 24 小时制：18 h 30；口语常说 six heures et demie。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF012",
+   "label": "cents · mille · -ième",
+   "gist": {
+    "en": "Large numbers, ranks, prices and percentages.",
+    "de": "Große Zahlen, Rangfolge, Preise und Prozente.",
+    "zh": "大数、序数、价格和百分比。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "deux cents"
+     }
+    ],
+    [
+     {
+      "tl": "deux cent"
+     },
+     {
+      "tl": "trois"
+     }
+    ],
+    [
+     {
+      "tl": "trois"
+     },
+     {
+      "tl": "-ième"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "mille never takes s: trois mille",
+     "de": "mille bekommt nie ein s: trois mille",
+     "zh": "mille 永远不加 s：trois mille"
+    },
+    {
+     "en": "million and milliard are nouns: deux millions d'euros",
+     "de": "million und milliard sind Nomen: deux millions d'euros",
+     "zh": "million、milliard 是名词：deux millions d'euros"
+    },
+    {
+     "en": "Decimals use a comma: 2,5 % (deux virgule cinq)",
+     "de": "Dezimalzahlen mit Komma: 2,5 % (deux virgule cinq)",
+     "zh": "小数用逗号：2,5 %（deux virgule cinq）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF012#1",
+     "tl": "J'ai payé deux cents euros pour ce vélo et il est déjà cassé!",
+     "tr": {
+      "en": "I paid two hundred euros for this bike and it's already broken!",
+      "de": "Ich habe zweihundert Euro für dieses Fahrrad bezahlt und es ist schon kaputt!",
+      "zh": "我花了两百欧元买这辆自行车，它已经坏了！"
+     },
+     "clip": "5f3d2e89418a8174f09acb2577f02d2e"
+    },
+    {
+     "ctx": "fr.gram.FF012#2",
+     "tl": "Mesdames et messieurs, notre club fête cette année son centième anniversaire.",
+     "tr": {
+      "en": "Ladies and gentlemen, this year our club celebrates its hundredth anniversary.",
+      "de": "Meine Damen und Herren, unser Verein feiert dieses Jahr sein hundertjähriges Jubiläum.",
+      "zh": "女士们先生们，今年我们俱乐部庆祝成立一百周年。"
+     },
+     "clip": "132f9d1e493b2dd739743b89868b9a64"
+    },
+    {
+     "ctx": "fr.gram.FF012#5",
+     "tl": "Le nouveau collègue a expliqué que son bureau était au troisième étage.",
+     "tr": {
+      "en": "The new colleague explained that his office was on the third floor.",
+      "de": "Der neue Kollege erklärte, dass sein Büro im dritten Stock sei.",
+      "zh": "新同事解释说，他的办公室在四楼。"
+     },
+     "clip": "9d68fd8e79272284873d1464197df2eb"
+    }
+   ],
+   "match": [
+    "(cents|centième|troisième)"
+   ],
+   "mistake": {
+    "wrong": "deux cent euros",
+    "right": "deux cents euros",
+    "why": {
+     "en": "Several hundreds with no further number take s.",
+     "de": "Mehrere Hunderter ohne folgende Zahl bekommen ein s.",
+     "zh": "几百后面不再接数字时，cent 加 s。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF010",
+    "label": "quatre-vingts",
+    "text": {
+     "en": "Same rule for 80: quatre-vingts euros, but quatre-vingt-trois.",
+     "de": "Gleiche Regel bei 80: quatre-vingts euros, aber quatre-vingt-trois.",
+     "zh": "80 同理：quatre-vingts euros，但 quatre-vingt-trois。"
+    }
+   },
+   "note": {
+    "en": "milliard is a thousand millions (10⁹). French billion means a million millions (10¹²).",
+    "de": "milliard ist die deutsche Milliarde (10⁹), billion die Billion (10¹²).",
+    "zh": "milliard 是十亿（10⁹）；法语的 billion 是一万亿（10¹²）。"
+   }
+  }
+ ]
+}

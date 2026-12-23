@@ -1,0 +1,1541 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.SX",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Sentence building",
+  "de": "Satzbau",
+  "zh": "句子结构"
+ },
+ "purpose": {
+  "en": "From simple order to questions and long written sentences. The subject usually stays right before its verb.",
+  "de": "Von der einfachen Folge bis zu Fragen und langen Schriftsätzen. Das Subjekt steht meist direkt vor dem Verb.",
+  "zh": "从基本语序到问句和书面长句。主语通常紧挨在动词前。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Question",
+    "de": "Frage",
+    "zh": "问法"
+   },
+   {
+    "en": "Tone",
+    "de": "Ton",
+    "zh": "语气"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "voice only",
+     "de": "nur Tonfall",
+     "zh": "只靠语调"
+    },
+    {
+     "en": "casual",
+     "de": "locker",
+     "zh": "随意"
+    },
+    {
+     "tl": "Tu viens ?"
+    }
+   ],
+   [
+    {
+     "tl": "est-ce que"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    },
+    {
+     "tl": "Est-ce que tu viens ?"
+    }
+   ],
+   [
+    {
+     "en": "inversion",
+     "de": "Inversion",
+     "zh": "倒装"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    },
+    {
+     "tl": "Viens-tu ?"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF088",
+   "label": "sujet + verbe + objet",
+   "gist": {
+    "en": "French keeps the order subject, verb, object.",
+    "de": "Französisch hält die Folge Subjekt, Verb, Objekt.",
+    "zh": "法语语序是主语、动词、宾语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "rest",
+       "de": "Rest",
+       "zh": "其他"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "when",
+       "de": "Zeitangabe",
+       "zh": "时间"
+      }
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "rest",
+       "de": "Rest",
+       "zh": "其他"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A time word in front does not move the subject",
+     "de": "Zeitangabe vorne: Subjekt bleibt vor dem Verb",
+     "zh": "时间词放句首，主语仍在动词前"
+    },
+    {
+     "en": "Object pronouns go before the verb: je l’envoie",
+     "de": "Objektpronomen vor das Verb: je l’envoie",
+     "zh": "宾语代词放动词前：je l’envoie"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF088#3",
+     "tl": "Demain, j'envoie la commande au fournisseur.",
+     "tr": {
+      "en": "Tomorrow I'm sending the order to the supplier.",
+      "de": "Morgen schicke ich die Bestellung an den Lieferanten.",
+      "zh": "明天我把订单发给供应商。"
+     },
+     "clip": "93df4128614e5bb0d89f729349782341"
+    },
+    {
+     "ctx": "fr.gram.FF088#5",
+     "tl": "Le lundi, elle prend toujours un café avec ses collègues.",
+     "tr": {
+      "en": "On Mondays, she always has a coffee with her colleagues.",
+      "de": "Montags trinkt sie immer einen Kaffee mit ihren Kollegen.",
+      "zh": "每到星期一，她总是和同事们一起喝咖啡。"
+     },
+     "clip": "4969910d6a92859b5c343e4763c30f13"
+    },
+    {
+     "ctx": "fr.gram.FF088#8",
+     "tl": "Chaque matin, mon père lit le journal.",
+     "tr": {
+      "en": "Every morning my father reads the newspaper.",
+      "de": "Jeden Morgen liest mein Vater die Zeitung.",
+      "zh": "我爸爸每天早上看报纸。"
+     },
+     "clip": "7542fc62446304235e1dc10d2a7f1168"
+    }
+   ],
+   "match": [
+    "(j['’]envoie|elle prend|mon père lit)"
+   ],
+   "mistake": {
+    "wrong": "Demain envoie je la commande.",
+    "right": "Demain, j'envoie la commande.",
+    "why": {
+     "en": "After Demain the subject still comes before the verb.",
+     "de": "Auch nach Demain steht das Subjekt vor dem Verb.",
+     "zh": "Demain 后仍然是主语在前、动词在后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SX01",
+    "label": "subordonnée",
+    "text": {
+     "en": "The same order holds after que, quand and parce que.",
+     "de": "Dieselbe Folge gilt nach que, quand und parce que.",
+     "zh": "que、quand、parce que 引导的从句语序相同。"
+    }
+   },
+   "hook": {
+    "en": "Time first? Subject and verb stay in place.",
+    "de": "Zeit zuerst? Subjekt und Verb bleiben.",
+    "zh": "时间提前，主谓不动。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF089",
+   "label": "il y a · voilà",
+   "gist": {
+    "en": "Say that something is there, or show it.",
+    "de": "Sagen, dass es etwas gibt, oder darauf zeigen.",
+    "zh": "说“有”某物，或指给人看。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il y a"
+     },
+     {
+      "slot": {
+       "en": "singular or plural",
+       "de": "Einzahl/Mehrzahl",
+       "zh": "单数或复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il n’y a pas de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "voici / voilà"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il y a never changes: il y a trois thés",
+     "de": "il y a bleibt gleich: il y a trois thés",
+     "zh": "il y a 形式不变：il y a trois thés"
+    },
+    {
+     "en": "voici / voilà: here is, there you go",
+     "de": "voici / voilà: hier ist, bitte schön",
+     "zh": "voici / voilà：这是、给你"
+    },
+    {
+     "en": "il y a + time span means “ago”",
+     "de": "il y a + Zeitspanne heißt „vor“",
+     "zh": "il y a + 时间段表示“……前”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF089#1",
+     "tl": "Sur cette table, il y a trois thés de Chine et un thé du Japon.",
+     "tr": {
+      "en": "On this table there are three teas from China and one from Japan.",
+      "de": "Auf diesem Tisch stehen drei Tees aus China und einer aus Japan.",
+      "zh": "这张桌子上有三款中国茶和一款日本茶。"
+     },
+     "clip": "613eb0247819ece748cc2e4ce0ccd1f8"
+    },
+    {
+     "ctx": "fr.gram.FF089#2",
+     "tl": "À l'hôtel, il y a une piscine sur le toit !",
+     "tr": {
+      "en": "At the hotel there's a pool on the roof!",
+      "de": "Im Hotel gibt es einen Pool auf dem Dach!",
+      "zh": "酒店的屋顶上有一个游泳池！"
+     },
+     "clip": "7860bc01d85bcf25434be125b35f3ce6"
+    },
+    {
+     "ctx": "fr.gram.FF089#5",
+     "tl": "Voici le programme du club pour le mois de mai.",
+     "tr": {
+      "en": "Here is the club's programme for May.",
+      "de": "Hier ist das Programm des Clubs für Mai.",
+      "zh": "这是俱乐部五月份的活动安排。"
+     },
+     "clip": "cd8122552e258f634ab1adb899315111"
+    }
+   ],
+   "match": [
+    "(il y a|voici|voilà)"
+   ],
+   "mistake": {
+    "wrong": "Il y sont deux cartons.",
+    "right": "Il y a deux cartons.",
+    "why": {
+     "en": "The verb in il y a stays singular, even with two boxes.",
+     "de": "In il y a bleibt das Verb gleich, auch bei zwei Kartons.",
+     "zh": "即使是两个箱子，il y a 也不变复数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SX02",
+    "label": "il impersonnel",
+    "text": {
+     "en": "il y a is one of several phrases where il refers to nobody.",
+     "de": "il y a ist eine von mehreren Wendungen mit unpersönlichem il.",
+     "zh": "il y a 是无人称 il 的用法之一。"
+    }
+   },
+   "note": {
+    "en": "In casual speech you often hear y a.",
+    "de": "Locker gesprochen hört man oft y a.",
+    "zh": "随意的口语里常说 y a。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF090",
+   "label": "est-ce que · où ?",
+   "gist": {
+    "en": "Three ways to ask: voice, est-ce que, or inversion.",
+    "de": "Drei Frageweisen: Tonfall, est-ce que, Inversion.",
+    "zh": "三种提问方式：语调、est-ce que、倒装。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Tu viens ?"
+     }
+    ],
+    [
+     {
+      "tl": "Est-ce que"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "tl": "est-ce que"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Voice rising: casual speech",
+     "de": "Stimme hoch: locker gesprochen",
+     "zh": "句尾升调：随意口语"
+    },
+    {
+     "en": "est-ce que: neutral, fine everywhere",
+     "de": "est-ce que: neutral, passt überall",
+     "zh": "est-ce que：中性，各种场合都可用"
+    },
+    {
+     "en": "What? Qu’est-ce que tu veux ?",
+     "de": "Was? Qu’est-ce que tu veux ?",
+     "zh": "问“什么”：Qu’est-ce que tu veux ?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF090#1",
+     "tl": "Léa demande à son amie : « Où est-ce que tu vas ce soir ? »",
+     "tr": {
+      "en": "Léa asks her friend: \"Where are you going tonight?\"",
+      "de": "Léa fragt ihre Freundin: „Wohin gehst du heute Abend?“",
+      "zh": "莉娅问她的朋友：“你今晚去哪儿？”"
+     },
+     "clip": "2dd6a3c198f892f67c90b8aa83bbfd0a"
+    },
+    {
+     "ctx": "fr.gram.FF090#2",
+     "tl": "Est-ce que le docteur est libre demain matin ?",
+     "tr": {
+      "en": "Is the doctor free tomorrow morning?",
+      "de": "Hat der Arzt morgen früh Zeit?",
+      "zh": "医生明天上午有空吗？"
+     },
+     "clip": "8dfdf435940bc9fbd0be451904bb16eb"
+    },
+    {
+     "ctx": "fr.gram.FF090#4",
+     "tl": "Quand est-ce que le camion arrive à l'entrepôt ?",
+     "tr": {
+      "en": "When is the truck arriving at the warehouse?",
+      "de": "Wann kommt der Lkw im Lager an?",
+      "zh": "卡车什么时候到仓库？"
+     },
+     "clip": "7f4610cff9ec6c46b3862d68d3217373"
+    }
+   ],
+   "match": [
+    "(est-ce que)"
+   ],
+   "mistake": {
+    "wrong": "Est-ce que habites-tu à Lyon ?",
+    "right": "Est-ce que tu habites à Lyon ?",
+    "why": {
+     "en": "est-ce que already makes the question: keep subject then verb.",
+     "de": "est-ce que macht schon die Frage: danach Subjekt, Verb.",
+     "zh": "est-ce que 已经表示提问，后面用正常语序。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF092",
+    "label": "inversion",
+    "text": {
+     "en": "Inversion sounds more formal; est-ce que leaves the order as it is.",
+     "de": "Die Inversion klingt förmlicher; est-ce que lässt die Wortstellung.",
+     "zh": "倒装更正式；est-ce que 不改变语序。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF091",
+   "label": "je pense que…",
+   "gist": {
+    "en": "que joins a whole sentence to a verb such as think or say.",
+    "de": "que hängt einen Satz an Verben wie denken oder sagen.",
+    "zh": "que 把一个句子接在“想、说”等动词后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     },
+     {
+      "tl": "que / qu’"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "que is never left out",
+     "de": "que wird nie weggelassen",
+     "zh": "que 不能省略"
+    },
+    {
+     "en": "qu’ before a vowel: qu’il",
+     "de": "qu’ vor Vokal: qu’il",
+     "zh": "元音前用 qu’：qu’il"
+    },
+    {
+     "en": "After que the order stays normal",
+     "de": "Nach que normale Wortstellung",
+     "zh": "que 后保持正常语序"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF091#1",
+     "tl": "La météo annonce qu'il va neiger demain matin.",
+     "tr": {
+      "en": "The weather forecast says it's going to snow tomorrow morning.",
+      "de": "Der Wetterbericht sagt, dass es morgen früh schneien wird.",
+      "zh": "天气预报说明天早上要下雪。"
+     },
+     "clip": "c29b228c1dee6c466d414dc3646aba7a"
+    },
+    {
+     "ctx": "fr.gram.FF091#2",
+     "tl": "Je crois que la boulangerie ferme le mercredi.",
+     "tr": {
+      "en": "I think the bakery is closed on Wednesdays.",
+      "de": "Ich glaube, dass die Bäckerei mittwochs zu hat.",
+      "zh": "我记得面包店周三关门。"
+     },
+     "clip": "7aad26786a8a25aff1806ad5ca32ba70"
+    },
+    {
+     "ctx": "fr.gram.FF091#3",
+     "tl": "Nous vous confirmons que la commande partira jeudi.",
+     "tr": {
+      "en": "We confirm that the order will leave on Thursday.",
+      "de": "Wir bestätigen Ihnen, dass die Bestellung am Donnerstag verschickt wird.",
+      "zh": "我们向您确认，订单将于周四发出。"
+     },
+     "clip": "757add4dc48fde9f4dccab09009e314c"
+    }
+   ],
+   "match": [
+    "(que |qu['’])"
+   ],
+   "mistake": {
+    "wrong": "Je pense que le magasin fermé est.",
+    "right": "Je pense que le magasin est fermé.",
+    "why": {
+     "en": "The verb stays right after the subject, also in a that-clause.",
+     "de": "Auch im dass-Satz steht das Verb gleich nach dem Subjekt.",
+     "zh": "从句里动词也紧跟在主语后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SX01",
+    "label": "subordonnée",
+    "text": {
+     "en": "This is the que pattern; the B1 point extends it to quand, parce que and questions.",
+     "de": "Hier nur que; der B1-Punkt weitet auf quand, parce que und indirekte Fragen aus.",
+     "zh": "这里只讲 que；B1 要点扩展到 quand、parce que 和间接问句。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF092",
+   "label": "avez-vous ? · as-tu ?",
+   "gist": {
+    "en": "Set questions that put the verb before the pronoun.",
+    "de": "Feste Fragen mit dem Verb vor dem Pronomen.",
+    "zh": "动词在代词前的固定问句。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "- vous / tu / il ?"
+     }
+    ],
+    [
+     {
+      "tl": "Y a-t-il… ?"
+     }
+    ],
+    [
+     {
+      "tl": "Quel âge as-tu ?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Polite or written: Avez-vous une réservation ?",
+     "de": "Höflich oder schriftlich: Avez-vous une réservation ?",
+     "zh": "礼貌或书面：Avez-vous une réservation ?"
+    },
+    {
+     "en": "Always a hyphen",
+     "de": "Immer mit Bindestrich",
+     "zh": "一定要加连字符"
+    },
+    {
+     "en": "Between two vowels add -t-: A-t-il ?",
+     "de": "Zwischen Vokalen ein -t-: A-t-il ?",
+     "zh": "两个元音间加 -t-：A-t-il ?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF092#1",
+     "tl": "Une dame m'a arrêté dans la rue: «Savez-vous où est la poste?»",
+     "tr": {
+      "en": "A lady stopped me in the street: 'Do you know where the post office is?'",
+      "de": "Eine Frau hielt mich auf der Straße an: „Wissen Sie, wo die Post ist?“",
+      "zh": "一位女士在街上拦住我：“您知道邮局在哪儿吗？”"
+     },
+     "clip": "99a3cbdd4f0f1498fda263a47371fce5"
+    },
+    {
+     "ctx": "fr.gram.FF092#2",
+     "tl": "Le client a demandé au téléphone: «Avez-vous encore des palettes en stock?»",
+     "tr": {
+      "en": "The customer asked on the phone: 'Do you still have pallets in stock?'",
+      "de": "Der Kunde fragte am Telefon: „Haben Sie noch Paletten auf Lager?“",
+      "zh": "客户在电话里问：“你们还有托盘库存吗？”"
+     },
+     "clip": "7d6e6a129e0c552a850b6e669f1b88d2"
+    },
+    {
+     "ctx": "fr.gram.FF092#5",
+     "tl": "Coucou mamie, quel âge as-tu maintenant?",
+     "tr": {
+      "en": "Hi granny, how old are you now?",
+      "de": "Hallo Oma, wie alt bist du jetzt?",
+      "zh": "奶奶好，您现在多大年纪了？"
+     },
+     "clip": "7f3a7f33d1a42b75a9d1fb9528c147a2"
+    }
+   ],
+   "match": [
+    "(savez-vous|avez-vous|as-tu)"
+   ],
+   "mistake": {
+    "wrong": "Avez vous une réservation ?",
+    "right": "Avez-vous une réservation ?",
+    "why": {
+     "en": "Inverted verb and pronoun are joined by a hyphen.",
+     "de": "Verb und nachgestelltes Pronomen verbindet ein Bindestrich.",
+     "zh": "倒装的动词和代词之间要加连字符。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF090",
+    "label": "est-ce que",
+    "text": {
+     "en": "est-ce que asks the same thing without turning the words round.",
+     "de": "est-ce que fragt dasselbe ohne Umstellung.",
+     "zh": "est-ce que 不用倒装就能问同样的问题。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SX01",
+   "label": "que · quand · parce que + S + V",
+   "gist": {
+    "en": "Subordinate clauses keep the normal word order.",
+    "de": "Im Nebensatz bleibt die normale Wortstellung.",
+    "zh": "从句保持正常语序。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "linker",
+       "de": "Konjunktion",
+       "zh": "连词"
+      }
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "rest",
+       "de": "Rest",
+       "zh": "其他"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No verb at the end, no switching after a comma",
+     "de": "Kein Verb am Ende, keine Umstellung nach Komma",
+     "zh": "动词不放句末，逗号后也不倒装"
+    },
+    {
+     "en": "Indirect question: je sais quand il arrive",
+     "de": "Indirekte Frage: je sais quand il arrive",
+     "zh": "间接问句：je sais quand il arrive"
+    },
+    {
+     "en": "No est-ce que inside: je demande où tu vas",
+     "de": "Ohne est-ce que: je demande où tu vas",
+     "zh": "间接问句不用 est-ce que：je demande où tu vas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX01#1",
+     "tl": "Je pense que ce produit vaut vraiment son prix.",
+     "tr": {
+      "en": "I think this product is really worth its price.",
+      "de": "Ich finde, dass dieses Produkt seinen Preis wirklich wert ist.",
+      "zh": "我认为这个产品真的物有所值。"
+     },
+     "clip": "bec8c033c60c0a6398e47c3b3c147b37"
+    },
+    {
+     "ctx": "fr.gram.SX01#2",
+     "tl": "Je sais que le camion est parti, mais je ne sais pas quand il arrivera.",
+     "tr": {
+      "en": "I know the truck has left, but I don't know when it will arrive.",
+      "de": "Ich weiß, dass der Lkw losgefahren ist, aber ich weiß nicht, wann er ankommt.",
+      "zh": "我知道卡车已经出发了，但不知道什么时候到。"
+     },
+     "clip": "5b9a007a237172b957f2b0b5d98cdfcb"
+    },
+    {
+     "ctx": "fr.gram.SX01#4",
+     "tl": "Je vous écris parce que mon vol a été annulé et que je dois changer d'hôtel.",
+     "tr": {
+      "en": "I'm writing to you because my flight was cancelled and I have to change hotels.",
+      "de": "Ich schreibe Ihnen, weil mein Flug annulliert wurde und ich das Hotel wechseln muss.",
+      "zh": "我给您写信，是因为我的航班被取消了，我得换酒店。"
+     },
+     "clip": "48ee7bd87137bdca65488d1cdb594934"
+    }
+   ],
+   "match": [
+    "(que |qu['’]|quand |parce que )"
+   ],
+   "mistake": {
+    "wrong": "Je sais qu'il hier parti est.",
+    "right": "Je sais qu'il est parti hier.",
+    "why": {
+     "en": "The verb follows the subject il; hier can close the sentence.",
+     "de": "Das Verb folgt direkt auf il; hier kann am Ende stehen.",
+     "zh": "动词紧跟主语 il；hier 可放句末。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF088",
+    "label": "phrase simple",
+    "text": {
+     "en": "A clause inside a sentence looks just like a sentence alone.",
+     "de": "Ein Nebensatz sieht aus wie ein Hauptsatz.",
+     "zh": "从句的语序和单独的句子一样。"
+    }
+   },
+   "note": {
+    "en": "A noun subject may follow the verb after que or où: le thé que boit mon père.",
+    "de": "Ein Nomen-Subjekt darf nach que/où folgen: le thé que boit mon père.",
+    "zh": "que、où 后名词主语可放动词后：le thé que boit mon père。"
+   }
+  },
+  {
+   "unit": "fr.gram.SX02",
+   "label": "il faut · il est… de",
+   "gist": {
+    "en": "Sentences where il stands for no one.",
+    "de": "Sätze, in denen il für niemanden steht.",
+    "zh": "il 不指任何人的句子。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il est"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il faut que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il manque / il reste"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il est difficile de…: it is hard to…",
+     "de": "il est difficile de …: es ist schwer, …",
+     "zh": "il est difficile de…：很难……"
+    },
+    {
+     "en": "il manque deux cartons: verb stays singular",
+     "de": "il manque deux cartons: Verb bleibt Singular",
+     "zh": "il manque deux cartons：动词用单数"
+    },
+    {
+     "en": "Rules and notices: il est interdit de…",
+     "de": "Regeln und Schilder: il est interdit de …",
+     "zh": "规定和告示：il est interdit de…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX02#1",
+     "tl": "Il est difficile de trouver un hôtel libre pendant le salon.",
+     "tr": {
+      "en": "It is difficult to find a free hotel during the trade fair.",
+      "de": "Es ist schwierig, während der Messe ein freies Hotel zu finden.",
+      "zh": "展会期间很难找到有空房的酒店。"
+     },
+     "clip": "fcf883b32a52199ecac0e40b8ed9a208"
+    },
+    {
+     "ctx": "fr.gram.SX02#2",
+     "tl": "Il est interdit de traverser les voies.",
+     "tr": {
+      "en": "It is forbidden to cross the tracks.",
+      "de": "Es ist verboten, die Gleise zu überqueren.",
+      "zh": "禁止穿越铁轨。"
+     },
+     "clip": "953698ac849b36553d6856bd5cf53cac"
+    },
+    {
+     "ctx": "fr.gram.SX02#5",
+     "tl": "Il manque deux cartons dans la dernière livraison.",
+     "tr": {
+      "en": "Two boxes are missing from the last delivery.",
+      "de": "In der letzten Lieferung fehlen zwei Kartons.",
+      "zh": "上一批货少了两个纸箱。"
+     },
+     "clip": "f3a33733bdeebc84ca3294386d189a02"
+    }
+   ],
+   "match": [
+    "(il est|il manque|il faut)"
+   ],
+   "mistake": {
+    "wrong": "Est interdit de traverser les voies.",
+    "right": "Il est interdit de traverser les voies.",
+    "why": {
+     "en": "French needs a subject, even an empty one: il.",
+     "de": "Französisch braucht ein Subjekt, auch ein leeres: il.",
+     "zh": "法语句子需要主语，哪怕是形式主语 il。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF089",
+    "label": "il y a",
+    "text": {
+     "en": "il y a states that something exists; these judge, demand or count what is lacking.",
+     "de": "il y a stellt fest, dass es etwas gibt; diese werten, fordern oder nennen Fehlendes.",
+     "zh": "il y a 表示存在；这些用于评价、要求或说明缺少。"
+    }
+   },
+   "note": {
+    "en": "In speech c’est difficile de… is common; in writing use il est.",
+    "de": "Gesprochen oft c’est difficile de …; schriftlich il est.",
+    "zh": "口语常说 c’est difficile de…；书面用 il est。"
+   }
+  },
+  {
+   "unit": "fr.gram.SX03",
+   "label": "comme · bien que · afin que",
+   "gist": {
+    "en": "Linking ideas into one sentence shows how they relate.",
+    "de": "Verbundene Sätze zeigen, wie die Gedanken zusammenhängen.",
+    "zh": "用连词合成一句，能表明逻辑关系。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "comme · puisque"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "although",
+       "de": "obwohl",
+       "zh": "虽然"
+      }
+     },
+     {
+      "tl": "bien que + subjonctif"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "purpose",
+       "de": "Zweck",
+       "zh": "目的"
+      }
+     },
+     {
+      "tl": "afin que + subjonctif"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "comme: reason, at the start of the sentence",
+     "de": "comme: Grund, am Satzanfang",
+     "zh": "comme：表原因，放句首"
+    },
+    {
+     "en": "puisque: a reason the other already knows",
+     "de": "puisque: ein Grund, der bekannt ist",
+     "zh": "puisque：对方已知的原因"
+    },
+    {
+     "en": "Writing prefers linked clauses to a chain of short ones",
+     "de": "Schriftlich lieber verbinden als kurze Sätze reihen",
+     "zh": "书面语多用连词，少堆短句"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX03#1",
+     "tl": "Comme le train avait du retard, j'ai raté ma correspondance.",
+     "tr": {
+      "en": "As the train was late, I missed my connection.",
+      "de": "Da der Zug Verspätung hatte, habe ich meinen Anschluss verpasst.",
+      "zh": "因为火车晚点，我错过了转车。"
+     },
+     "clip": "52e65dbbd5a0e06324a8e6bd430a4fd2"
+    },
+    {
+     "ctx": "fr.gram.SX03#2",
+     "tl": "Nous vous écrivons car, bien que nous ayons payé, rien n'a été livré.",
+     "tr": {
+      "en": "We are writing to you because, although we have paid, nothing has been delivered.",
+      "de": "Wir schreiben Ihnen, weil, obwohl wir bezahlt haben, nichts geliefert wurde.",
+      "zh": "我们写信给您，是因为我们虽然已经付款，却什么也没收到。"
+     },
+     "clip": "5ebec06d26a29ba7a59af57b72613378"
+    },
+    {
+     "ctx": "fr.gram.SX03#4",
+     "tl": "Envoie-moi le devis afin que le client puisse le valider vite.",
+     "tr": {
+      "en": "Send me the quote so that the customer can approve it quickly.",
+      "de": "Schick mir das Angebot, damit der Kunde es schnell freigeben kann.",
+      "zh": "把报价发给我，好让客户尽快确认。"
+     },
+     "clip": "337f107929429d07b33a43ef37635530"
+    }
+   ],
+   "match": [
+    "(comme |bien qu|puisque |afin qu|lorsque )"
+   ],
+   "mistake": {
+    "wrong": "Bien qu'il est fatigué, il veut conduire.",
+    "right": "Bien qu'il soit fatigué, il veut conduire.",
+    "why": {
+     "en": "bien que takes the subjunctive: soit.",
+     "de": "Nach bien que steht der Subjonctif: soit.",
+     "zh": "bien que 后用虚拟式：soit。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SX01",
+    "label": "que / parce que",
+    "text": {
+     "en": "The word order is the same; here the linker also decides the mood.",
+     "de": "Die Wortstellung bleibt; hier bestimmt die Konjunktion auch den Modus.",
+     "zh": "语序一样；这里连词还决定语式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SX04",
+   "label": "déjà · souvent · hier soir",
+   "gist": {
+    "en": "Where the words for how often, how much and when go.",
+    "de": "Wohin Wörter für wie oft, wie sehr und wann gehören.",
+    "zh": "频率、程度和时间词放在哪里。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "short adverb",
+       "de": "kurzes Adverb",
+       "zh": "短副词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avoir / être"
+     },
+     {
+      "slot": {
+       "en": "short adverb",
+       "de": "kurzes Adverb",
+       "zh": "短副词"
+      }
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "when",
+       "de": "Zeitangabe",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After the verb: je vais souvent au marché",
+     "de": "Nach dem Verb: je vais souvent au marché",
+     "zh": "放动词后：je vais souvent au marché"
+    },
+    {
+     "en": "With two verb parts: between them",
+     "de": "Bei zweiteiligem Verb: dazwischen",
+     "zh": "复合时态中放两部分之间"
+    },
+    {
+     "en": "hier, demain: start or end, not between",
+     "de": "hier, demain: Anfang oder Ende, nicht dazwischen",
+     "zh": "hier、demain：放句首或句末，不插中间"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX04#1",
+     "tl": "Hier soir, les voisins ont organisé une petite fête dans la cour.",
+     "tr": {
+      "en": "Last night, the neighbours held a little party in the courtyard.",
+      "de": "Gestern Abend haben die Nachbarn ein kleines Fest im Hof veranstaltet.",
+      "zh": "昨晚，邻居们在院子里办了个小聚会。"
+     },
+     "clip": "a26a60cf82a76587da327d7ada4e623e"
+    },
+    {
+     "ctx": "fr.gram.SX04#3",
+     "tl": "Nous avons souvent constaté des retards sur cette ligne de production.",
+     "tr": {
+      "en": "We have often noticed delays on this production line.",
+      "de": "Wir haben auf dieser Produktionslinie oft Verzögerungen festgestellt.",
+      "zh": "我们经常发现这条生产线出现延误。"
+     },
+     "clip": "cc59397e41eb7fd2222c9d21d7b91572"
+    },
+    {
+     "ctx": "fr.gram.SX04#4",
+     "tl": "Depuis janvier, les prix de l'énergie ont nettement baissé.",
+     "tr": {
+      "en": "Since January, energy prices have fallen markedly.",
+      "de": "Seit Januar sind die Energiepreise deutlich gesunken.",
+      "zh": "自一月以来，能源价格明显下降。"
+     },
+     "clip": "af96e3be5d3e707517ef7f2949405e6a"
+    }
+   ],
+   "match": [
+    "(hier soir|souvent|depuis janvier|nettement|déjà)"
+   ],
+   "mistake": {
+    "wrong": "Je souvent vais au marché.",
+    "right": "Je vais souvent au marché.",
+    "why": {
+     "en": "The adverb does not come between subject and verb.",
+     "de": "Das Adverb steht nicht zwischen Subjekt und Verb.",
+     "zh": "副词不能插在主语和动词之间。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF018",
+    "label": "ne … pas",
+    "text": {
+     "en": "Short adverbs take the same place as pas in the past tense.",
+     "de": "Kurze Adverbien stehen in der Vergangenheit dort, wo pas steht.",
+     "zh": "复合过去时中短副词的位置和 pas 相同。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SX05",
+   "label": "X, apposition, …",
+   "gist": {
+    "en": "A noun set between commas says who or what someone is.",
+    "de": "Ein Nomen zwischen Kommas erklärt, wer oder was gemeint ist.",
+    "zh": "夹在逗号间的名词短语说明身份。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "who / what it is",
+       "de": "wer/was das ist",
+       "zh": "身份说明"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Commas on both sides",
+     "de": "Komma davor und danach",
+     "zh": "前后都要逗号"
+    },
+    {
+     "en": "No qui est needed",
+     "de": "Ohne qui est",
+     "zh": "不需要 qui est"
+    },
+    {
+     "en": "The article is often dropped: Paris, capitale de…",
+     "de": "Artikel oft weg: Paris, capitale de …",
+     "zh": "冠词常省略：Paris, capitale de…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX05#1",
+     "tl": "Madame Lefèvre, notre interlocutrice, a confirmé la livraison pour mardi.",
+     "tr": {
+      "en": "Ms Lefèvre, our contact person, confirmed delivery for Tuesday.",
+      "de": "Frau Lefèvre, unsere Ansprechpartnerin, hat die Lieferung für Dienstag bestätigt.",
+      "zh": "我们的对接人勒费弗尔女士确认了周二交货。"
+     },
+     "clip": "265111826386a99f5c304215eb1fa395"
+    },
+    {
+     "ctx": "fr.gram.SX05#2",
+     "tl": "Le laboratoire, notre partenaire, refera les analyses lundi.",
+     "tr": {
+      "en": "The laboratory, our partner, will redo the analyses on Monday.",
+      "de": "Das Labor, unser Partner, wiederholt die Analysen am Montag.",
+      "zh": "我们的合作伙伴实验室将在周一重新化验。"
+     },
+     "clip": "1a912ebb1395433359d62bda81ff0965"
+    },
+    {
+     "ctx": "fr.gram.SX05#4",
+     "tl": "Le chef, ancien élève d'une grande école de cuisine, a créé un menu de saison.",
+     "tr": {
+      "en": "The chef, a former student of a top cookery school, created a seasonal menu.",
+      "de": "Der Küchenchef, ehemaliger Schüler einer renommierten Kochschule, hat ein saisonales Menü kreiert.",
+      "zh": "主厨曾就读于一所著名烹饪学校，他推出了一份时令菜单。"
+     },
+     "clip": "d5090580151693a4b8486b1893fbcc90"
+    }
+   ],
+   "match": [
+    ",[^,]+,"
+   ],
+   "mistake": {
+    "wrong": "Paris, capitale de la France attire beaucoup de monde.",
+    "right": "Paris, capitale de la France, attire beaucoup de monde.",
+    "why": {
+     "en": "The inserted part needs a second comma before the verb.",
+     "de": "Der Einschub braucht auch vor dem Verb ein Komma.",
+     "zh": "插入语在动词前也要有逗号。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL08",
+    "label": "relative appositive",
+    "text": {
+     "en": "An apposition has no verb; a relative clause says qui est….",
+     "de": "Die Apposition hat kein Verb; der Relativsatz sagt qui est ….",
+     "zh": "同位语没有动词；关系从句要说 qui est…。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SX06",
+   "label": "reste à savoir · encore faut-il",
+   "gist": {
+    "en": "Short written openings that leave out or turn round the subject.",
+    "de": "Knappe Wendungen ohne oder mit nachgestelltem Subjekt.",
+    "zh": "书面语中省略或后置主语的简短表达。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Reste à savoir si"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "encore faut-il que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun, noun.",
+       "de": "Nomen, Nomen.",
+       "zh": "名词，名词。"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reste à savoir si…: the question is whether",
+     "de": "Reste à savoir si …: fragt sich nur, ob",
+     "zh": "Reste à savoir si…：就看是否……"
+    },
+    {
+     "en": "encore faut-il que: but first it must happen that",
+     "de": "encore faut-il que: nur muss erst einmal",
+     "zh": "encore faut-il que：不过还得……"
+    },
+    {
+     "en": "Without verb: Bon produit, livraison rapide.",
+     "de": "Ohne Verb: Bon produit, livraison rapide.",
+     "zh": "无动词句：Bon produit, livraison rapide."
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX06#1",
+     "tl": "Bon produit, livraison rapide. Reste à savoir s'il durera.",
+     "tr": {
+      "en": "Good product, fast delivery. It remains to be seen whether it will last.",
+      "de": "Gutes Produkt, schnelle Lieferung. Bleibt abzuwarten, ob es hält.",
+      "zh": "产品不错，发货快。耐不耐用还有待观察。"
+     },
+     "clip": "44117a3a58edcda1673d77c3bc646989"
+    },
+    {
+     "ctx": "fr.gram.SX06#2",
+     "tl": "Le stock est prêt; encore faut-il que le transporteur arrive à l'heure.",
+     "tr": {
+      "en": "The stock is ready; the carrier still has to arrive on time, though.",
+      "de": "Die Ware ist bereit; der Spediteur muss allerdings auch pünktlich kommen.",
+      "zh": "货已备好，但承运商还得准时到才行。"
+     },
+     "clip": "8161fe408059d49d4f17904948861d9a"
+    },
+    {
+     "ctx": "fr.gram.SX06#4",
+     "tl": "L'hôtel est super. Seul problème: le wifi ne marche pas.",
+     "tr": {
+      "en": "The hotel is great. Only problem: the wifi doesn't work.",
+      "de": "Das Hotel ist super. Einziges Problem: Das WLAN funktioniert nicht.",
+      "zh": "酒店很棒。唯一的问题是：无线网用不了。"
+     },
+     "clip": "da958b08fd3d66d7b9039d5a349a1bae"
+    }
+   ],
+   "match": [
+    "(reste à savoir|encore faut-il|seul problème)"
+   ],
+   "mistake": {
+    "wrong": "Encore il faut que le camion arrive.",
+    "right": "Encore faut-il que le camion arrive.",
+    "why": {
+     "en": "After encore in this sense, verb and il swap places.",
+     "de": "Nach encore in diesem Sinn tauschen Verb und il den Platz.",
+     "zh": "这个意义的 encore 后，动词和 il 倒装。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SX02",
+    "label": "il faut",
+    "text": {
+     "en": "il faut states a need; encore faut-il adds a condition that is not yet certain.",
+     "de": "il faut nennt eine Notwendigkeit; encore faut-il eine noch offene Bedingung.",
+     "zh": "il faut 表示必须；encore faut-il 指出尚不确定的前提。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SX07",
+   "label": "les … pistes … construites",
+   "gist": {
+    "en": "In a long noun group every part must agree with the head noun.",
+    "de": "In langen Nomengruppen richtet sich alles nach dem Kernnomen.",
+    "zh": "长名词短语中，各部分都和中心名词配合。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "article",
+       "de": "Artikel",
+       "zh": "冠词"
+      }
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "les nouvelles pistes construites"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Find the head noun, then check each word around it",
+     "de": "Kernnomen suchen, dann jedes Wort prüfen",
+     "zh": "先找中心名词，再逐词检查"
+    },
+    {
+     "en": "The verb and its participle agree too: elles sont arrivées",
+     "de": "Auch Verb und Partizip: elles sont arrivées",
+     "zh": "谓语和分词也要配合：elles sont arrivées"
+    },
+    {
+     "en": "Masculine + feminine together: masculine plural",
+     "de": "Männlich + weiblich: männlicher Plural",
+     "zh": "阳性加阴性用阳性复数"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SX07#1",
+     "tl": "Les nouvelles pistes cyclables construites l'an dernier sont très utilisées.",
+     "tr": {
+      "en": "The new cycle lanes built last year are very widely used.",
+      "de": "Die neuen Radwege, die letztes Jahr gebaut wurden, werden viel genutzt.",
+      "zh": "去年修建的新自行车道使用率很高。"
+     },
+     "clip": "472238cb29778cb75424b0e55c774144"
+    },
+    {
+     "ctx": "fr.gram.SX07#2",
+     "tl": "Les dernières commandes passées par ce client sont toutes arrivées.",
+     "tr": {
+      "en": "The latest orders placed by this customer have all arrived.",
+      "de": "Die letzten Bestellungen dieses Kunden sind alle angekommen.",
+      "zh": "这位客户最近下的订单都已到货。"
+     },
+     "clip": "78c79934095c0f7a7bc2346257b66d96"
+    },
+    {
+     "ctx": "fr.gram.SX07#4",
+     "tl": "Les petites entreprises locales touchées par la crise recevront une aide.",
+     "tr": {
+      "en": "Small local businesses hit by the crisis will receive support.",
+      "de": "Kleine lokale Unternehmen, die von der Krise betroffen sind, erhalten Hilfe.",
+      "zh": "受危机影响的本地小企业将获得援助。"
+     },
+     "clip": "a4cc62deed8a953072870d34d2912a3a"
+    }
+   ],
+   "match": [
+    "(les) (\\p{L}+ )+"
+   ],
+   "mistake": {
+    "wrong": "Les nouvelles pistes construit l'an dernier sont utiles.",
+    "right": "Les nouvelles pistes construites l'an dernier sont utiles.",
+    "why": {
+     "en": "pistes is feminine plural, so construites.",
+     "de": "pistes ist weiblich Plural, daher construites.",
+     "zh": "pistes 是阴性复数，所以用 construites。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT02",
+    "label": "être + participe",
+    "text": {
+     "en": "There agreement follows the subject after être; here it runs through the whole noun group.",
+     "de": "Dort nach être mit dem Subjekt; hier durch die ganze Nomengruppe.",
+     "zh": "前者是 être 后和主语配合；这里贯穿整个名词短语。"
+    }
+   },
+   "note": {
+    "en": "Much of this agreement is silent, so check it when you write.",
+    "de": "Vieles davon hört man nicht: beim Schreiben prüfen.",
+    "zh": "很多配合听不出来，写的时候要检查。"
+   }
+  }
+ ]
+}

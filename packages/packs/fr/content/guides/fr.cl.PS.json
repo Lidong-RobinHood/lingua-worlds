@@ -1,0 +1,1275 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.PS",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Passive and impersonal ways",
+  "de": "Passiv und Unpersönliches",
+  "zh": "被动与无人称"
+ },
+ "purpose": {
+  "en": "How to talk about what happens without naming, or without focusing on, who does it.",
+  "de": "Wie du über Geschehen sprichst, ohne den Handelnden zu nennen oder zu betonen.",
+  "zh": "不提或不强调施事者时，该怎么说。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Way",
+    "de": "Weg",
+    "zh": "方式"
+   },
+   {
+    "en": "Use",
+    "de": "Wofür",
+    "zh": "用途"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "être + p."
+    },
+    {
+     "en": "event, state",
+     "de": "Ereignis, Zustand",
+     "zh": "事件、状态"
+    },
+    {
+     "tl": "il est élu"
+    }
+   ],
+   [
+    {
+     "tl": "on"
+    },
+    {
+     "en": "someone does it",
+     "de": "jemand tut es",
+     "zh": "有人做"
+    },
+    {
+     "tl": "on l'a élu"
+    }
+   ],
+   [
+    {
+     "tl": "se + verbe"
+    },
+    {
+     "en": "usual way",
+     "de": "übliche Art",
+     "zh": "惯常做法"
+    },
+    {
+     "tl": "ça se dit"
+    }
+   ],
+   [
+    {
+     "tl": "se faire"
+    },
+    {
+     "en": "happens to you",
+     "de": "trifft dich",
+     "zh": "落到某人身上"
+    },
+    {
+     "tl": "se faire voler"
+    }
+   ],
+   [
+    {
+     "tl": "se voir"
+    },
+    {
+     "en": "formal, receive",
+     "de": "förmlich",
+     "zh": "正式：获得、遭受"
+    },
+    {
+     "tl": "se voir refuser"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF037",
+   "label": "on + il-form",
+   "gist": {
+    "en": "on means “we” in speech, or “people” in general.",
+    "de": "on heißt gesprochen „wir“ oder allgemein „man“.",
+    "zh": "on 在口语中指“我们”，也泛指“人们”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "on"
+     },
+     {
+      "slot": {
+       "en": "il-form of verb",
+       "de": "Verb wie bei il",
+       "zh": "动词用 il 的形式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "General: Ici, on parle français.",
+     "de": "Allgemein: Ici, on parle français.",
+     "zh": "泛指：Ici, on parle français."
+    },
+    {
+     "en": "Everyday “we”: On commence à quelle heure ?",
+     "de": "Alltägliches „wir“: On commence à quelle heure ?",
+     "zh": "日常的“我们”：On commence à quelle heure ?"
+    },
+    {
+     "en": "The verb stays singular even when on means we",
+     "de": "Auch als „wir“ bleibt das Verb im Singular",
+     "zh": "即使指“我们”，动词仍用单数"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF037#1",
+     "tl": "Dans notre village, on dit bonjour à tout le monde.",
+     "tr": {
+      "en": "In our village, people say hello to everyone.",
+      "de": "In unserem Dorf grüßt man jeden.",
+      "zh": "在我们村里，大家见了谁都打招呼。"
+     },
+     "clip": "0c26fc9bb8bcd4aa2ce451d96cdfcc36"
+    },
+    {
+     "ctx": "fr.gram.FF037#2",
+     "tl": "Selon les chiffres, on achète de plus en plus en ligne.",
+     "tr": {
+      "en": "According to the figures, people are buying more and more online.",
+      "de": "Laut den Zahlen kauft man immer mehr online ein.",
+      "zh": "数据显示，人们越来越多地在网上购物。"
+     },
+     "clip": "c64353f9bb7edae9268ebb39c56bf0dc"
+    },
+    {
+     "ctx": "fr.gram.FF037#3",
+     "tl": "Bon, on commence la production à quelle heure demain ?",
+     "tr": {
+      "en": "So, what time do we start production tomorrow?",
+      "de": "Also, um wie viel Uhr fangen wir morgen mit der Produktion an?",
+      "zh": "那么，我们明天几点开始生产？"
+     },
+     "clip": "e6695e3e707030b85f2470676a1fe15e"
+    }
+   ],
+   "match": [
+    "\\bon "
+   ],
+   "mistake": {
+    "wrong": "On parlons français.",
+    "right": "On parle français.",
+    "why": {
+     "en": "on always takes the same verb form as il.",
+     "de": "on nimmt immer die Verbform von il.",
+     "zh": "on 的动词总是和 il 一样。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF001",
+    "label": "nous / on",
+    "text": {
+     "en": "nous is more formal and written; on is the spoken we.",
+     "de": "nous ist förmlicher; on ist das gesprochene „wir“.",
+     "zh": "nous 较正式；on 是口语的“我们”。"
+    }
+   },
+   "note": {
+    "en": "When on means we, adjectives and participles often agree: on est arrivés.",
+    "de": "Meint on „wir“, wird oft angeglichen: on est arrivés.",
+    "zh": "on 指“我们”时，形容词和分词常配合：on est arrivés。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF038",
+   "label": "être + participe",
+   "gist": {
+    "en": "Describes the state something is in.",
+    "de": "Beschreibt den Zustand, in dem etwas ist.",
+    "zh": "描述事物所处的状态。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "être"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Open, closed, booked, blocked: C'est fermé.",
+     "de": "Offen, zu, gebucht, gesperrt: C'est fermé.",
+     "zh": "开、关、订满、堵塞等状态：C'est fermé."
+    },
+    {
+     "en": "The participle agrees like an adjective",
+     "de": "Das Partizip gleicht sich wie ein Adjektiv an",
+     "zh": "分词像形容词一样配合"
+    },
+    {
+     "en": "No one is acting: we see only the result",
+     "de": "Keine Handlung: man sieht nur das Ergebnis",
+     "zh": "只看结果，不涉及谁做的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF038#1",
+     "tl": "Madame, notre boutique est fermée le dimanche et le lundi.",
+     "tr": {
+      "en": "Madam, our shop is closed on Sundays and Mondays.",
+      "de": "Unser Geschäft ist sonntags und montags geschlossen.",
+      "zh": "女士，我们店周日和周一不营业。"
+     },
+     "clip": "ced4b4a84777246c9e2298ccab520380"
+    },
+    {
+     "ctx": "fr.gram.FF038#2",
+     "tl": "Ce matin, toutes les routes étaient couvertes de neige.",
+     "tr": {
+      "en": "This morning all the roads were covered with snow.",
+      "de": "Heute Morgen waren alle Straßen mit Schnee bedeckt.",
+      "zh": "今天早上所有道路都被雪覆盖了。"
+     },
+     "clip": "07a4c03fddb8fe9c7a084aae3e968108"
+    },
+    {
+     "ctx": "fr.gram.FF038#3",
+     "tl": "La rue principale est bloquée à cause des travaux.",
+     "tr": {
+      "en": "The main street is blocked because of the roadworks.",
+      "de": "Die Hauptstraße ist wegen der Bauarbeiten gesperrt.",
+      "zh": "主街因施工被封了。"
+     },
+     "clip": "fbcf1b27c183d7f8f2d880a685a8001b"
+    }
+   ],
+   "match": [
+    "(est|sont|étaient) "
+   ],
+   "mistake": {
+    "wrong": "La boutique est fermé.",
+    "right": "La boutique est fermée.",
+    "why": {
+     "en": "boutique is feminine, so the participle takes -e.",
+     "de": "boutique ist feminin, also mit -e.",
+     "zh": "boutique 是阴性，分词加 -e。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS01",
+    "label": "a été fermée par…",
+    "text": {
+     "en": "The passive tells an event, often with who did it.",
+     "de": "Das Passiv erzählt ein Ereignis, oft mit Täter.",
+     "zh": "被动语态讲一个事件，常带施事者。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PS01",
+   "label": "être + participe + par",
+   "gist": {
+    "en": "The passive puts the thing affected first.",
+    "de": "Das Passiv stellt das Betroffene an den Anfang.",
+    "zh": "被动语态把受事放在前面。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "être"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "par"
+     },
+     {
+      "slot": {
+       "en": "who",
+       "de": "wer",
+       "zh": "施事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The tense sits in être: est, a été, sera",
+     "de": "Die Zeit steckt in être: est, a été, sera",
+     "zh": "时态体现在 être 上：est、a été、sera"
+    },
+    {
+     "en": "The participle agrees: la route a été bloquée",
+     "de": "Angleichung: la route a été bloquée",
+     "zh": "分词配合：la route a été bloquée"
+    },
+    {
+     "en": "Only a direct object can become the subject",
+     "de": "Nur ein direktes Objekt kann Subjekt werden",
+     "zh": "只有直接宾语能变成主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS01#2",
+     "tl": "Tu as vu? La nouvelle machine à café a été installée par le service technique ce matin.",
+     "tr": {
+      "en": "Did you see? The new coffee machine was installed by the technical department this morning.",
+      "de": "Hast du gesehen? Die neue Kaffeemaschine wurde heute Morgen von der Technikabteilung installiert.",
+      "zh": "你看到了吗？新咖啡机今天早上由技术部装好了。"
+     },
+     "clip": "ccde61b09551bbcd55f5d48f05d74d54"
+    },
+    {
+     "ctx": "fr.gram.PS01#3",
+     "tl": "Tous nos plats sont préparés par notre chef avec des produits de la région.",
+     "tr": {
+      "en": "All our dishes are prepared by our chef with local produce.",
+      "de": "Alle unsere Gerichte werden von unserem Koch mit Produkten aus der Region zubereitet.",
+      "zh": "我们所有的菜品都由主厨用本地食材烹制。"
+     },
+     "clip": "9faea44763761b687281bcac5967b5b7"
+    },
+    {
+     "ctx": "fr.gram.PS01#4",
+     "tl": "Ma commande a été livrée hier, mais le colis était abîmé.",
+     "tr": {
+      "en": "My order was delivered yesterday, but the parcel was damaged.",
+      "de": "Meine Bestellung wurde gestern geliefert, aber das Paket war beschädigt.",
+      "zh": "我的订单昨天送到了，但包裹破损了。"
+     },
+     "clip": "28f2807c13390a93a00f1178e920496e"
+    }
+   ],
+   "match": [
+    "(été|sont|est) "
+   ],
+   "mistake": {
+    "wrong": "La machine devient installée par le technicien.",
+    "right": "La machine est installée par le technicien.",
+    "why": {
+     "en": "French builds the passive with être, not devenir.",
+     "de": "Das Passiv bildet man mit être, nicht mit devenir.",
+     "zh": "法语被动语态用 être，不用 devenir。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS02",
+    "label": "on · se",
+    "text": {
+     "en": "French often prefers on or se to a passive.",
+     "de": "Französisch nimmt oft lieber on oder se.",
+     "zh": "法语常用 on 或 se 代替被动。"
+    }
+   },
+   "note": {
+    "en": "You cannot say J'ai été téléphoné: téléphoner takes à. Say On m'a téléphoné.",
+    "de": "J'ai été téléphoné geht nicht (téléphoner à); sag On m'a téléphoné.",
+    "zh": "不能说 J'ai été téléphoné（téléphoner 接 à），应说 On m'a téléphoné。"
+   }
+  },
+  {
+   "unit": "fr.gram.PS02",
+   "label": "on… / ça se…",
+   "gist": {
+    "en": "Two natural ways to avoid the passive.",
+    "de": "Zwei natürliche Wege, das Passiv zu vermeiden.",
+    "zh": "避开被动语态的两种自然说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "on"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "object",
+       "de": "Objekt",
+       "zh": "宾语"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "on: someone did it, who does not matter",
+     "de": "on: jemand tat es, egal wer",
+     "zh": "on：有人做了，是谁不重要"
+    },
+    {
+     "en": "se: how something is usually done",
+     "de": "se: wie man etwas gewöhnlich macht",
+     "zh": "se：某事通常怎么做"
+    },
+    {
+     "en": "Ça se dit ? = Can you say that?",
+     "de": "Ça se dit ? = Sagt man das?",
+     "zh": "Ça se dit ? = 可以这么说吗？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS02#2",
+     "tl": "Les rendez-vous se prennent désormais uniquement en ligne.",
+     "tr": {
+      "en": "Appointments are now made online only.",
+      "de": "Termine werden ab sofort nur noch online vereinbart.",
+      "zh": "今后预约只能在网上进行。"
+     },
+     "clip": "7d21b439466ad4e26c2094e35f040471"
+    },
+    {
+     "ctx": "fr.gram.PS02#3",
+     "tl": "Ce genre d'appareil se nettoie facilement, c'est son grand avantage.",
+     "tr": {
+      "en": "This kind of device is easy to clean, that's its big advantage.",
+      "de": "Diese Art von Gerät lässt sich leicht reinigen, das ist sein großer Vorteil.",
+      "zh": "这类设备很容易清洁，这是它的一大优点。"
+     },
+     "clip": "9ad91882797bd0ae28b3d001f51898ea"
+    },
+    {
+     "ctx": "fr.gram.PS02#5",
+     "tl": "Ce thé se boit traditionnellement sans sucre et très chaud.",
+     "tr": {
+      "en": "This tea is traditionally drunk without sugar and very hot.",
+      "de": "Dieser Tee wird traditionell ohne Zucker und sehr heiß getrunken.",
+      "zh": "这种茶传统上不加糖，趁热喝。"
+     },
+     "clip": "a52372938798ee0c1f9c73f99aeaeb69"
+    }
+   ],
+   "match": [
+    "(se |on )"
+   ],
+   "mistake": {
+    "wrong": "Ce thé boit sans sucre.",
+    "right": "Ce thé se boit sans sucre.",
+    "why": {
+     "en": "Tea does not drink; se shows that people drink it so.",
+     "de": "Der Tee trinkt nicht; se zeigt: man trinkt ihn so.",
+     "zh": "茶不会喝东西；se 表示人们这样喝它。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS01",
+    "label": "être + participe",
+    "text": {
+     "en": "The passive fits one event, especially with par.",
+     "de": "Das Passiv passt zu einem Ereignis, vor allem mit par.",
+     "zh": "被动语态适合具体事件，尤其带 par 时。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PS03",
+   "label": "se faire + infinitif",
+   "gist": {
+    "en": "Something happens to you, or you get it done.",
+    "de": "Dir passiert etwas, oder du lässt es dir tun.",
+    "zh": "某事发生在你身上，或你让别人为你做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "se faire"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Bad luck: se faire voler, se faire arrêter",
+     "de": "Pech: se faire voler, se faire arrêter",
+     "zh": "倒霉事：se faire voler、se faire arrêter"
+    },
+    {
+     "en": "Also good: se faire offrir, se faire rembourser",
+     "de": "Auch Gutes: se faire offrir, se faire rembourser",
+     "zh": "也可指好事：se faire offrir、se faire rembourser"
+    },
+    {
+     "en": "fait never agrees here: elle s'est fait voler",
+     "de": "fait bleibt unverändert: elle s'est fait voler",
+     "zh": "此处 fait 不配合：elle s'est fait voler"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS03#1",
+     "tl": "Je me suis fait rembourser sans problème, merci au vendeur !",
+     "tr": {
+      "en": "I got a refund without any trouble, thanks to the seller!",
+      "de": "Ich habe mein Geld problemlos zurückbekommen, danke an den Verkäufer!",
+      "zh": "我顺利拿到了退款，感谢卖家！"
+     },
+     "clip": "7c4d2439e8675e95d6d041c9a9faf7ad"
+    },
+    {
+     "ctx": "fr.gram.PS03#7",
+     "tl": "Mon fils s'est fait piquer par une guêpe au jardin.",
+     "tr": {
+      "en": "My son got stung by a wasp in the garden.",
+      "de": "Mein Sohn ist im Garten von einer Wespe gestochen worden.",
+      "zh": "我儿子在花园里被黄蜂蜇了。"
+     },
+     "clip": "4d205f483156afcd521dd1bea4ac4fe6"
+    },
+    {
+     "ctx": "fr.gram.PS03#4",
+     "tl": "Je me suis fait voler mon portefeuille à la gare, quelle journée !",
+     "tr": {
+      "en": "I had my wallet stolen at the station, what a day!",
+      "de": "Mir wurde am Bahnhof das Portemonnaie gestohlen, was für ein Tag!",
+      "zh": "我的钱包在火车站被偷了，真是倒霉的一天！"
+     },
+     "clip": "2f773f8eef740f8c288221bc6dc4f061"
+    }
+   ],
+   "match": [
+    "fait (rembourser|piquer|voler)"
+   ],
+   "mistake": {
+    "wrong": "J'ai été volé mon sac.",
+    "right": "Je me suis fait voler mon sac.",
+    "why": {
+     "en": "The person cannot be the subject of this passive; use se faire.",
+     "de": "Die Person kann hier nicht Passivsubjekt sein: se faire.",
+     "zh": "人不能这样作被动主语，要用 se faire。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS05",
+    "label": "se voir + infinitif",
+    "text": {
+     "en": "se voir does a similar job in formal writing.",
+     "de": "se voir leistet Ähnliches im formellen Stil.",
+     "zh": "se voir 在正式文体中起类似作用。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PS04",
+   "label": "faire / laisser + inf.",
+   "gist": {
+    "en": "faire: get something done. laisser: let it happen.",
+    "de": "faire: veranlassen. laisser: zulassen.",
+    "zh": "faire：让人去做；laisser：任其发生。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "faire"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "laisser"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "faire réparer: someone else repairs it",
+     "de": "faire réparer: jemand anderes repariert",
+     "zh": "faire réparer：让别人修"
+    },
+    {
+     "en": "laisser infuser: you do not stop it",
+     "de": "laisser infuser: man lässt es ziehen",
+     "zh": "laisser infuser：让它泡着"
+    },
+    {
+     "en": "With faire the two verbs stay together: faire livrer les colis",
+     "de": "Bei faire bleiben beide Verben zusammen: faire livrer les colis",
+     "zh": "faire 和不定式要紧挨着：faire livrer les colis"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS04#1",
+     "tl": "Nous faisons livrer les palettes directement à l'entrepôt.",
+     "tr": {
+      "en": "We have the pallets delivered directly to the warehouse.",
+      "de": "Wir lassen die Paletten direkt ins Lager liefern.",
+      "zh": "我们让人把托盘直接送到仓库。"
+     },
+     "clip": "c41e6b6d731622ecc89b0a5efb5752bc"
+    },
+    {
+     "ctx": "fr.gram.PS04#2",
+     "tl": "Il laisse infuser son thé vert deux minutes seulement.",
+     "tr": {
+      "en": "He lets his green tea steep for only two minutes.",
+      "de": "Er lässt seinen grünen Tee nur zwei Minuten ziehen.",
+      "zh": "他的绿茶只泡两分钟。"
+     },
+     "clip": "761526cc1ec42b6a566f547cbe5d9d8c"
+    },
+    {
+     "ctx": "fr.gram.PS04#5",
+     "tl": "J'ai fait réparer mon téléphone et il ne marche toujours pas.",
+     "tr": {
+      "en": "I had my phone repaired and it still doesn't work.",
+      "de": "Ich habe mein Handy reparieren lassen, und es funktioniert immer noch nicht.",
+      "zh": "我把手机拿去修了，可还是不能用。"
+     },
+     "clip": "65547e18b32075602cfe8c50532d9c92"
+    }
+   ],
+   "match": [
+    "(faisons|laisse|fait|fais) "
+   ],
+   "mistake": {
+    "wrong": "Je fais ma voiture réparer.",
+    "right": "Je fais réparer ma voiture.",
+    "why": {
+     "en": "The object comes after both verbs.",
+     "de": "Das Objekt steht nach beiden Verben.",
+     "zh": "宾语放在两个动词之后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS03",
+    "label": "se faire + infinitif",
+    "text": {
+     "en": "se faire when it is done to you or for you.",
+     "de": "se faire, wenn es an oder für dich geschieht.",
+     "zh": "事情落在自己身上时用 se faire。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PS08",
+   "label": "se rappeler · se souvenir de",
+   "gist": {
+    "en": "Some verbs change meaning or pattern with se.",
+    "de": "Manche Verben ändern mit se Sinn oder Bau.",
+    "zh": "有些动词加 se 后意思或搭配改变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se souvenir"
+     },
+     {
+      "tl": "de qc"
+     }
+    ],
+    [
+     {
+      "tl": "se rappeler"
+     },
+     {
+      "tl": "qc"
+     }
+    ],
+    [
+     {
+      "tl": "s'en aller · se passer"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aller = go; s'en aller = leave",
+     "de": "aller = gehen; s'en aller = weggehen",
+     "zh": "aller = 去；s'en aller = 离开"
+    },
+    {
+     "en": "passer = pass; se passer = happen, go",
+     "de": "passer = vorbeigehen; se passer = geschehen, laufen",
+     "zh": "passer = 经过；se passer = 发生、进行"
+    },
+    {
+     "en": "se rappeler qc = se souvenir de qc: both mean remember",
+     "de": "se rappeler qc = se souvenir de qc: sich erinnern",
+     "zh": "se rappeler qc = se souvenir de qc：都是“记得”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS08#1",
+     "tl": "Je me souviens très bien de notre dernière commande, elle était arrivée en avance.",
+     "tr": {
+      "en": "I remember our last order very well; it had arrived early.",
+      "de": "Ich erinnere mich sehr gut an unsere letzte Bestellung, sie war früher angekommen.",
+      "zh": "我很清楚地记得我们上一次的订单，它提前到了。"
+     },
+     "clip": "805785633057199d93d2d0b6d354d80a"
+    },
+    {
+     "ctx": "fr.gram.PS08#2",
+     "tl": "Tu te rappelles le numéro du lot qui posait problème la semaine dernière?",
+     "tr": {
+      "en": "Do you remember the number of the batch that caused problems last week?",
+      "de": "Erinnerst du dich an die Nummer der Charge, die letzte Woche Probleme gemacht hat?",
+      "zh": "你还记得上周出问题的那批货的批号吗？"
+     },
+     "clip": "8f9a4b68134e3080dc65f52c29d8c1ab"
+    },
+    {
+     "ctx": "fr.gram.PS08#4",
+     "tl": "Ce soir-là, au restaurant, tout s'est passé exactement comme le chef l'avait promis.",
+     "tr": {
+      "en": "That evening at the restaurant, everything went exactly as the chef had promised.",
+      "de": "An jenem Abend im Restaurant lief alles genau so, wie der Koch es versprochen hatte.",
+      "zh": "那天晚上在餐厅，一切都和厨师承诺的完全一样。"
+     },
+     "clip": "c737d8ffe552082de5d93261d48aaa3d"
+    }
+   ],
+   "match": [
+    "(me souviens|te rappelles|s['’]est passé)"
+   ],
+   "mistake": {
+    "wrong": "Je me souviens notre dernière commande.",
+    "right": "Je me souviens de notre dernière commande.",
+    "why": {
+     "en": "se souvenir needs de before what you remember.",
+     "de": "se souvenir braucht de.",
+     "zh": "se souvenir 后要加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF029",
+    "label": "je me lève",
+    "text": {
+     "en": "There se means “oneself”; here it changes the meaning.",
+     "de": "Dort heißt se „sich selbst“; hier ändert es den Sinn.",
+     "zh": "那里 se 指自身；这里改变词义。"
+    }
+   },
+   "note": {
+    "en": "Je me rappelle de… is very common in speech; careful writing drops the de.",
+    "de": "Je me rappelle de … hört man oft; schriftlich ohne de.",
+    "zh": "口语常说 je me rappelle de…，书面语不加 de。"
+   }
+  },
+  {
+   "unit": "fr.gram.PS05",
+   "label": "se voir + infinitif",
+   "gist": {
+    "en": "Formal: someone receives, or suffers, a decision.",
+    "de": "Förmlich: Jemand bekommt oder erleidet etwas.",
+    "zh": "正式用法：某人得到或遭受某种决定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "se voir"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se voir attribuer = be awarded",
+     "de": "se voir attribuer = zugesprochen bekommen",
+     "zh": "se voir attribuer = 获得"
+    },
+    {
+     "en": "se voir retirer = have something taken away",
+     "de": "se voir retirer = etwas entzogen bekommen",
+     "zh": "se voir retirer = 被撤销、被收回"
+    },
+    {
+     "en": "Nothing to do with seeing",
+     "de": "Mit Sehen hat es nichts zu tun",
+     "zh": "和“看见”无关"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS05#1",
+     "tl": "Notre club s'est vu attribuer une subvention par la commune.",
+     "tr": {
+      "en": "Our club was granted a subsidy by the town council.",
+      "de": "Unser Verein hat von der Gemeinde einen Zuschuss erhalten.",
+      "zh": "我们俱乐部获得了市政府的一笔补贴。"
+     },
+     "clip": "5422e749beb4d6e232bcbf9882b1d11d"
+    },
+    {
+     "ctx": "fr.gram.PS05#2",
+     "tl": "Le fournisseur s'est vu imposer une pénalité pour retard, il était furieux.",
+     "tr": {
+      "en": "The supplier was hit with a late-delivery penalty; he was furious.",
+      "de": "Dem Lieferanten wurde eine Verzugsstrafe auferlegt, er war wütend.",
+      "zh": "供应商被罚了延误金，他气坏了。"
+     },
+     "clip": "bc49c67db145e30901b327c6f7d9db3b"
+    },
+    {
+     "ctx": "fr.gram.PS05#3",
+     "tl": "L'usine s'est vu retirer sa certification après l'audit de mars.",
+     "tr": {
+      "en": "The factory had its certification withdrawn after the March audit.",
+      "de": "Der Fabrik wurde nach dem Audit im März die Zertifizierung entzogen.",
+      "zh": "三月审核后，这家工厂被撤销了认证。"
+     },
+     "clip": "b090c29d15cc09a21f46302bec013abb"
+    }
+   ],
+   "match": [
+    "vu (attribuer|imposer|retirer)"
+   ],
+   "mistake": {
+    "wrong": "Le club s'est vu attribué une subvention.",
+    "right": "Le club s'est vu attribuer une subvention.",
+    "why": {
+     "en": "se voir is followed by the infinitive.",
+     "de": "Nach se voir steht der Infinitiv.",
+     "zh": "se voir 后接动词原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS03",
+    "label": "se faire + infinitif",
+    "text": {
+     "en": "se faire is everyday; se voir sounds like a report.",
+     "de": "se faire ist Alltag; se voir klingt nach Bericht.",
+     "zh": "se faire 较口语；se voir 像报道用语。"
+    }
+   },
+   "note": {
+    "en": "Agreement of vu varies: you meet elle s'est vu retirer and elle s'est vue retirer.",
+    "de": "Die Angleichung schwankt: s'est vu retirer und s'est vue retirer.",
+    "zh": "vu 是否配合并不统一：vu retirer 和 vue retirer 都能见到。"
+   }
+  },
+  {
+   "unit": "fr.gram.PS06",
+   "label": "il s'agit · il reste",
+   "gist": {
+    "en": "Verbs whose il stands for nobody.",
+    "de": "Verben, deren il für niemanden steht.",
+    "zh": "il 不指任何人的无人称结构。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il s'agit de"
+     }
+    ],
+    [
+     {
+      "tl": "il reste · il manque"
+     }
+    ],
+    [
+     {
+      "tl": "il paraît que"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il s'agit de = it is about",
+     "de": "il s'agit de = es geht um",
+     "zh": "il s'agit de = 讲的是、关键是"
+    },
+    {
+     "en": "il reste deux…: the verb stays singular",
+     "de": "il reste deux …: Verb bleibt im Singular",
+     "zh": "il reste deux…：动词保持单数"
+    },
+    {
+     "en": "il paraît que = apparently",
+     "de": "il paraît que = angeblich",
+     "zh": "il paraît que = 听说"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS06#2",
+     "tl": "Il reste encore deux exemplaires de ce modèle en magasin, madame.",
+     "tr": {
+      "en": "There are still two of this model left in the shop, madam.",
+      "de": "Es sind noch zwei Exemplare dieses Modells im Laden übrig, gnädige Frau.",
+      "zh": "女士，这款店里还剩两件。"
+     },
+     "clip": "1098dc936d8c1b61a199f6aae0b63702"
+    },
+    {
+     "ctx": "fr.gram.PS06#3",
+     "tl": "Il paraît qu'il va neiger ce week-end en montagne.",
+     "tr": {
+      "en": "Apparently it's going to snow in the mountains this weekend.",
+      "de": "Angeblich soll es dieses Wochenende in den Bergen schneien.",
+      "zh": "听说这个周末山里要下雪。"
+     },
+     "clip": "58a0f58539291d5fb7e2f6e51fe883ea"
+    },
+    {
+     "ctx": "fr.gram.PS06#8",
+     "tl": "Dans ce livre, il s'agit d'une famille qui part vivre à la montagne.",
+     "tr": {
+      "en": "This book is about a family who go to live in the mountains.",
+      "de": "In diesem Buch geht es um eine Familie, die in die Berge zieht.",
+      "zh": "这本书讲的是一家人搬到山里生活的故事。"
+     },
+     "clip": "3c65664a7b1a8ae56179d04f728d4b1c"
+    }
+   ],
+   "match": [
+    "il (s['’]agit|reste|paraît)"
+   ],
+   "mistake": {
+    "wrong": "Le livre s'agit d'une famille.",
+    "right": "Dans le livre, il s'agit d'une famille.",
+    "why": {
+     "en": "s'agir only takes the empty subject il.",
+     "de": "s'agir hat immer nur das unpersönliche il.",
+     "zh": "s'agir 只能用无人称的 il 作主语。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FRP05",
+    "label": "il convient de",
+    "text": {
+     "en": "More formal impersonal phrases give advice or stance.",
+     "de": "Förmliche Wendungen für Rat und Haltung.",
+     "zh": "更正式的无人称句用于建议和表态。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PS07",
+   "label": "a été validée",
+   "gist": {
+    "en": "Reports say what was done and leave out who did it.",
+    "de": "Berichte nennen die Handlung, nicht den Täter.",
+    "zh": "报告只说做了什么，不说是谁做的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "être"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Notices and news: La réunion est reportée.",
+     "de": "Aushänge, Meldungen: La réunion est reportée.",
+     "zh": "通知和新闻：La réunion est reportée."
+    },
+    {
+     "en": "No par when the doer is obvious or irrelevant",
+     "de": "Kein par, wenn der Täter klar oder egal ist",
+     "zh": "施事明显或不重要时不用 par"
+    },
+    {
+     "en": "The participle still agrees with the subject",
+     "de": "Die Angleichung ans Subjekt bleibt",
+     "zh": "分词仍与主语配合"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PS07#2",
+     "tl": "Les nouvelles machines seront installées la semaine prochaine.",
+     "tr": {
+      "en": "The new machines will be installed next week.",
+      "de": "Die neuen Maschinen werden nächste Woche installiert.",
+      "zh": "新机器将于下周安装。"
+     },
+     "clip": "a84a8dcdc3125c69403d9a6e56c98255"
+    },
+    {
+     "ctx": "fr.gram.PS07#4",
+     "tl": "La maison familiale a été vendue après des mois de discussions.",
+     "tr": {
+      "en": "The family house was sold after months of discussion.",
+      "de": "Das Familienhaus wurde nach monatelangen Diskussionen verkauft.",
+      "zh": "经过几个月的商量，祖屋终于卖掉了。"
+     },
+     "clip": "09aef7b3ce6e8bc2c38e4fb03bbc66c8"
+    },
+    {
+     "ctx": "fr.gram.PS07#5",
+     "tl": "Le concert de samedi est annulé, la salle est fermée pour travaux.",
+     "tr": {
+      "en": "Saturday's concert is cancelled; the venue is closed for works.",
+      "de": "Das Konzert am Samstag ist abgesagt, der Saal ist wegen Bauarbeiten geschlossen.",
+      "zh": "周六的音乐会取消了，场馆因施工关闭。"
+     },
+     "clip": "66451b25232cb0ebbc9987ec2981946c"
+    }
+   ],
+   "match": [
+    "(seront|été|est) "
+   ],
+   "mistake": {
+    "wrong": "La réunion a été reporté.",
+    "right": "La réunion a été reportée.",
+    "why": {
+     "en": "réunion is feminine: reportée.",
+     "de": "réunion ist feminin: reportée.",
+     "zh": "réunion 是阴性，用 reportée。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS02",
+    "label": "on a…",
+    "text": {
+     "en": "In conversation people would say On a reporté la réunion.",
+     "de": "Im Gespräch sagt man eher On a reporté la réunion.",
+     "zh": "口语里更常说 On a reporté la réunion。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP05",
+   "label": "il convient de · il importe que",
+   "gist": {
+    "en": "Impersonal phrases that keep the writer out.",
+    "de": "Unpersönliche Formeln, die das „Ich“ vermeiden.",
+    "zh": "不让作者现身的无人称表达。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il convient de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est à noter que"
+     }
+    ],
+    [
+     {
+      "tl": "il importe que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il convient de = one should",
+     "de": "il convient de = man sollte",
+     "zh": "il convient de = 应当"
+    },
+    {
+     "en": "il est à noter que = note that",
+     "de": "il est à noter que = zu beachten ist",
+     "zh": "il est à noter que = 值得注意的是"
+    },
+    {
+     "en": "Replaces je pense que in academic writing",
+     "de": "Ersetzt in Fachtexten je pense que",
+     "zh": "学术写作中代替 je pense que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP05#1",
+     "tl": "Il convient de vérifier chaque lot avant l'expédition.",
+     "tr": {
+      "en": "Each batch should be checked before shipment.",
+      "de": "Jede Charge ist vor dem Versand zu prüfen.",
+      "zh": "每批货在发货前都应进行检查。"
+     },
+     "clip": "d6e4a4995c5de911dd1d7bc4f1846084"
+    },
+    {
+     "ctx": "fr.gram.FRP05#2",
+     "tl": "Il est à noter que la cantine sera fermée vendredi midi.",
+     "tr": {
+      "en": "It should be noted that the canteen will be closed on Friday lunchtime.",
+      "de": "Es ist zu beachten, dass die Kantine am Freitagmittag geschlossen ist.",
+      "zh": "需要注意的是，周五中午食堂不开放。"
+     },
+     "clip": "433540bbe5de19b725dda805e9f94bfe"
+    },
+    {
+     "ctx": "fr.gram.FRP05#4",
+     "tl": "Il importe que les clients conservent leur ticket de caisse en cas de retour.",
+     "tr": {
+      "en": "It is important that customers keep their receipt in case of a return.",
+      "de": "Es ist wichtig, dass die Kunden ihren Kassenbon für eine Rückgabe aufbewahren.",
+      "zh": "顾客务必保留购物小票，以便退货。"
+     },
+     "clip": "692354a3cd49c27f561fb5b1f5b17151"
+    }
+   ],
+   "match": [
+    "il (convient|est à noter|importe)"
+   ],
+   "mistake": {
+    "wrong": "Il importe que le client prend son ticket.",
+    "right": "Il importe que le client prenne son ticket.",
+    "why": {
+     "en": "il importe que is followed by the subjunctive.",
+     "de": "Nach il importe que steht der Subjonctif.",
+     "zh": "il importe que 后用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PS06",
+    "label": "il reste · il paraît",
+    "text": {
+     "en": "Those are everyday; these belong to formal texts.",
+     "de": "Jene sind Alltag; diese gehören in förmliche Texte.",
+     "zh": "那些是日常用语；这些用于正式文体。"
+    }
+   }
+  }
+ ]
+}

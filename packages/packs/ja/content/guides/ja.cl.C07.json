@@ -1,0 +1,2143 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C07",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "“Even” and emphasis",
+  "de": "„Sogar“ und Betonung",
+  "zh": "“连……都”与强调"
+ },
+ "purpose": {
+  "en": "Ways to stress something: a surprising amount, “even”, “precisely”, “not a single one” and strong formal verdicts.",
+  "de": "Etwas hervorheben: überraschende Mengen, „sogar“, „gerade“, „kein einziger“ und starke förmliche Urteile.",
+  "zh": "强调的说法：数量之多、“连……都”、“正是”、“一个也没有”和郑重的评价。"
+ },
+ "table": {
+  "head": [
+   {
+    "tl": "Form"
+   },
+   {
+    "en": "Sense",
+    "de": "Sinn",
+    "zh": "含义"
+   },
+   {
+    "en": "Style",
+    "de": "Stil",
+    "zh": "语体"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "も"
+    },
+    {
+     "en": "that many!",
+     "de": "so viel!",
+     "zh": "竟这么多"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "さえ"
+    },
+    {
+     "en": "not even the basic",
+     "de": "nicht mal das Einfache",
+     "zh": "连最基本的"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "すら"
+    },
+    {
+     "en": "not even",
+     "de": "nicht einmal",
+     "zh": "连……都"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    }
+   ],
+   [
+    {
+     "tl": "まで"
+    },
+    {
+     "en": "it goes that far",
+     "de": "sogar so weit",
+     "zh": "扩展到这地步"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "こそ"
+    },
+    {
+     "en": "precisely this",
+     "de": "genau das",
+     "zh": "正是"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF105",
+   "label": "数量＋も",
+   "gist": {
+    "en": "So much! The number is surprisingly large.",
+    "de": "So viel! Die Menge überrascht.",
+    "zh": "竟有……之多。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Shows the amount feels large",
+     "de": "Zeigt: Das ist viel",
+     "zh": "表示说话人觉得数量多"
+    },
+    {
+     "en": "No が or を after the number",
+     "de": "Nach der Zahl kein が oder を",
+     "zh": "数量后不再加が、を"
+    },
+    {
+     "en": "With a negative: not even … (一時間も待たない)",
+     "de": "Verneint: keine … lang (一時間も待たない)",
+     "zh": "接否定时表示“不到”（一時間も待たない）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF105#1",
+     "tl": "客は、電話で三十分も待たされたと話しています。",
+     "tr": {
+      "en": "The customer says they were kept waiting on the phone for a whole thirty minutes.",
+      "de": "Der Kunde sagt, er musste am Telefon ganze dreißig Minuten warten.",
+      "zh": "顾客说电话里足足等了三十分钟。"
+     },
+     "clip": "341686bac41b7e11e80f1d94685a486e"
+    },
+    {
+     "ctx": "ja.gram.GF105#2",
+     "tl": "昨日はクラブで六時間も練習したんだ。",
+     "tr": {
+      "en": "Yesterday I practised at the club for six whole hours.",
+      "de": "Gestern habe ich im Club ganze sechs Stunden geübt.",
+      "zh": "昨天我在社团练了整整六个小时。"
+     },
+     "clip": "8b3ffc616bf17a3210f6a803b68d4d11"
+    },
+    {
+     "ctx": "ja.gram.GF105#5",
+     "tl": "部長はコーヒーを一日に七杯も飲むんだって。",
+     "tr": {
+      "en": "Apparently the manager drinks as many as seven cups of coffee a day.",
+      "de": "Der Chef trinkt angeblich sieben Tassen Kaffee am Tag.",
+      "zh": "听说部长一天要喝七杯咖啡。"
+     },
+     "clip": "9d4508ca161f2e45da2d707c9bac57df"
+    }
+   ],
+   "match": [
+    "も"
+   ],
+   "mistake": {
+    "wrong": "駅で三時間をも待った。",
+    "right": "駅で三時間も待った。",
+    "why": {
+     "en": "も follows the number directly, without を.",
+     "de": "も steht direkt nach der Zahl, ohne を.",
+     "zh": "も直接接在数量后，不加を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF094",
+    "label": "～ぐらい",
+    "text": {
+     "en": "ぐらい only estimates; も adds “that’s a lot”.",
+     "de": "ぐらい schätzt nur; も heißt „so viel!“.",
+     "zh": "ぐらい只是估计，も带有“真多”的感叹。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF106",
+   "label": "何でも・誰でも・いつでも",
+   "gist": {
+    "en": "Anything, anyone, any time: no limit.",
+    "de": "Egal was, wer, wann: ohne Einschränkung.",
+    "zh": "什么都、谁都、随时。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "tl": "でも"
+     },
+     {
+      "slot": {
+       "en": "positive verb",
+       "de": "bejahtes Verb",
+       "zh": "肯定形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "何でも anything, 誰でも anyone",
+     "de": "何でも alles, 誰でも jeder",
+     "zh": "何でも任何东西，誰でも任何人"
+    },
+    {
+     "en": "いつでも any time, どこでも anywhere",
+     "de": "いつでも jederzeit, どこでも überall",
+     "zh": "いつでも随时，どこでも哪里都"
+    },
+    {
+     "en": "For “nothing” use 何も + negative",
+     "de": "„Nichts“ ist 何も + Verneinung",
+     "zh": "“什么都不”用何も＋否定"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF106#1",
+     "tl": "ご質問があれば、いつでもご連絡ください。",
+     "tr": {
+      "en": "If you have any questions, please contact us anytime.",
+      "de": "Bei Fragen können Sie sich jederzeit melden.",
+      "zh": "如有疑问，请随时联系我们。"
+     },
+     "clip": "5c0eaa7bb1089d0bb64650d811cc48ca"
+    },
+    {
+     "ctx": "ja.gram.GF106#2",
+     "tl": "暑くて、冷たいものなら何でもおいしく感じる。",
+     "tr": {
+      "en": "It's so hot that anything cold tastes good.",
+      "de": "Es ist so heiß, dass alles Kalte lecker schmeckt.",
+      "zh": "天太热了，只要是凉的东西都觉得好吃。"
+     },
+     "clip": "18fc1b7a9f31aed0f915288e42b1920a"
+    },
+    {
+     "ctx": "ja.gram.GF106#3",
+     "tl": "この公園は、誰でも自由に使えるよ。",
+     "tr": {
+      "en": "Anyone can use this park freely.",
+      "de": "Diesen Park kann jeder frei nutzen.",
+      "zh": "这个公园谁都可以自由使用。"
+     },
+     "clip": "80e5761bd3a9f4eba610ff52f8a205c5"
+    }
+   ],
+   "match": [
+    "でも"
+   ],
+   "mistake": {
+    "wrong": "飲み物は何もでいいです。",
+    "right": "飲み物は何でもいいです。",
+    "why": {
+     "en": "“Anything is fine” is 何でもいい: で comes before も.",
+     "de": "„Alles ist recht“ heißt 何でもいい: で vor も.",
+     "zh": "“什么都行”是何でもいい：で在も前面。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF107",
+    "label": "～さえ",
+    "text": {
+     "en": "でも after a question word means “any”; さえ means “even”.",
+     "de": "Fragewort + でも heißt „jeder“; さえ heißt „sogar“.",
+     "zh": "疑问词＋でも是“任何”，さえ是“连”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF107",
+   "label": "～さえ",
+   "gist": {
+    "en": "Even this basic thing, so all the more the rest.",
+    "de": "Sogar das Einfachste, der Rest erst recht.",
+    "zh": "连……都。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "さえ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "tl": "さえ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Picks an extreme or very basic case",
+     "de": "Nennt einen extremen oder ganz einfachen Fall",
+     "zh": "举极端或最基本的例子"
+    },
+    {
+     "en": "Replaces が and を",
+     "de": "Ersetzt が und を",
+     "zh": "代替が、を"
+    },
+    {
+     "en": "For people as the subject, often でさえ",
+     "de": "Bei Personen als Subjekt oft でさえ",
+     "zh": "人作主语时常用でさえ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF107#1",
+     "tl": "最近、卵さえ値上がりしてて、びっくりだよ。",
+     "tr": {
+      "en": "Lately even eggs have gone up in price, it's shocking.",
+      "de": "In letzter Zeit sind sogar Eier teurer geworden, echt erstaunlich.",
+      "zh": "最近连鸡蛋都涨价了，真吓人。"
+     },
+     "clip": "3f27fc271158956a8ab698193c6254d0"
+    },
+    {
+     "ctx": "ja.gram.GF107#3",
+     "tl": "彼は忙しくて、友達に返事をする時間さえないそうです。",
+     "tr": {
+      "en": "He's so busy that he apparently doesn't even have time to reply to his friends.",
+      "de": "Er ist so beschäftigt, dass er angeblich nicht einmal Zeit hat, Freunden zu antworten.",
+      "zh": "听说他忙得连回复朋友的时间都没有。"
+     },
+     "clip": "11f903789e683e57fe11fe9420c8197a"
+    },
+    {
+     "ctx": "ja.gram.GF107#4",
+     "tl": "熱がひどくて、水を飲むことさえつらいんだ。",
+     "tr": {
+      "en": "My fever is so bad that even drinking water is hard.",
+      "de": "Mein Fieber ist so schlimm, dass sogar Wassertrinken schwerfällt.",
+      "zh": "烧得厉害，连喝水都很难受。"
+     },
+     "clip": "4bd8fd0f0c66fd3b43c458fe1706e51f"
+    }
+   ],
+   "match": [
+    "さえ"
+   ],
+   "mistake": {
+    "wrong": "そんなことは子どもでもさえ知っています。",
+    "right": "そんなことは子どもでさえ知っています。",
+    "why": {
+     "en": "Use でさえ; でも and さえ do not stack.",
+     "de": "Es heißt でさえ; でも und さえ stapelt man nicht.",
+     "zh": "应说でさえ，でも和さえ不能叠用。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF109",
+    "label": "～まで",
+    "text": {
+     "en": "さえ looks at the basic case; まで at how far it goes.",
+     "de": "さえ schaut aufs Einfachste; まで darauf, wie weit es geht.",
+     "zh": "さえ看最基本的情况，まで看扩展到多远。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF108",
+   "label": "～こそ",
+   "gist": {
+    "en": "This one and no other.",
+    "de": "Genau das und nichts anderes.",
+    "zh": "正是、才是。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "こそ"
+     }
+    ],
+    [
+     {
+      "tl": "こちらこそ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Gives strong stress to one word",
+     "de": "Betont ein Wort stark",
+     "zh": "强调某个词"
+    },
+    {
+     "en": "今年こそ: this time for sure",
+     "de": "今年こそ: diesmal aber wirklich",
+     "zh": "今年こそ：这次一定"
+    },
+    {
+     "en": "こちらこそ: I should be saying that",
+     "de": "こちらこそ: ganz meinerseits",
+     "zh": "こちらこそ：彼此彼此、我才是"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF108#2",
+     "tl": "鉄道会社は、安全こそが最も重要であると述べました。",
+     "tr": {
+      "en": "The railway company stated that safety, above all, is what matters most.",
+      "de": "Die Bahngesellschaft erklärte, gerade die Sicherheit sei das Wichtigste.",
+      "zh": "铁路公司表示，安全才是最重要的。"
+     },
+     "clip": "fe2d5c7b213bc17d3a7a8d87656ba4eb"
+    },
+    {
+     "ctx": "ja.gram.GF108#3",
+     "tl": "いえ、こちらこそ、ご迷惑をおかけしました。",
+     "tr": {
+      "en": "No, it is we who caused you trouble.",
+      "de": "Nein, wir müssen uns für die Umstände entschuldigen.",
+      "zh": "不，该道歉的是我们，给您添麻烦了。"
+     },
+     "clip": "782ccab92b32bed37e7977495c14fd59"
+    },
+    {
+     "ctx": "ja.gram.GF108#7",
+     "tl": "去年は失敗したので、今年こそ合格したいです。",
+     "tr": {
+      "en": "I failed last year, so this year I really want to pass.",
+      "de": "Letztes Jahr bin ich durchgefallen, also will ich dieses Jahr unbedingt bestehen.",
+      "zh": "去年失败了，所以今年一定要考过。"
+     },
+     "clip": "91a099273f3f265338518da6524113f8"
+    }
+   ],
+   "match": [
+    "こそ"
+   ],
+   "mistake": {
+    "wrong": "今年はこそ合格したいです。",
+    "right": "今年こそ合格したいです。",
+    "why": {
+     "en": "こそ takes the place of は.",
+     "de": "こそ tritt an die Stelle von は.",
+     "zh": "こそ代替は，不放在は后面。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G079",
+    "label": "これこそ",
+    "text": {
+     "en": "こそ stresses any word; これこそ points at the real thing.",
+     "de": "こそ betont jedes Wort; これこそ zeigt auf das Wahre.",
+     "zh": "こそ可强调任何词，これこそ指认“真正的那个”。"
+    }
+   },
+   "note": {
+    "en": "Used everywhere it sounds dramatic; keep it for what really counts.",
+    "de": "Zu oft klingt es dramatisch; spar es für Wichtiges auf.",
+    "zh": "用得太多会显得夸张，留给真正重要的事。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF109",
+   "label": "～まで",
+   "gist": {
+    "en": "Even this, on top of everything.",
+    "de": "Sogar das noch, obendrein.",
+    "zh": "甚至连……也。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まで"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけでなく"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something extra that you did not expect",
+     "de": "Etwas Zusätzliches, Unerwartetes",
+     "zh": "出乎意料的追加"
+    },
+    {
+     "en": "Often a second blow: 財布も携帯まで",
+     "de": "Oft der nächste Schlag: 携帯まで",
+     "zh": "常表示雪上加霜：携帯まで"
+    },
+    {
+     "en": "Usually replaces が and を",
+     "de": "Ersetzt meist が und を",
+     "zh": "一般代替が、を"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF109#1",
+     "tl": "このお店では、お茶だけでなく茶碗まで選ばせてくれます。",
+     "tr": {
+      "en": "At this shop, they even let you choose the tea bowl, not just the tea.",
+      "de": "In diesem Laden darf man nicht nur den Tee, sondern sogar die Teeschale aussuchen.",
+      "zh": "这家店不仅让你选茶，连茶碗都让你挑。"
+     },
+     "clip": "38f2d11a106e9e9870eff4bd34e89491"
+    },
+    {
+     "ctx": "ja.gram.GF109#2",
+     "tl": "出張先で財布をなくして、携帯まで落としちゃった。",
+     "tr": {
+      "en": "On my business trip I lost my wallet, and even dropped my phone too.",
+      "de": "Auf der Dienstreise habe ich mein Portemonnaie verloren und sogar noch mein Handy.",
+      "zh": "出差时丢了钱包，连手机也弄丢了。"
+     },
+     "clip": "5b21393537ccdeb8e8581c49ee3025c1"
+    },
+    {
+     "ctx": "ja.gram.GF109#4",
+     "tl": "店員は謝るどころか、客に文句まで言い始めた。",
+     "tr": {
+      "en": "Far from apologising, the clerk even started complaining at the customer.",
+      "de": "Statt sich zu entschuldigen, fing der Verkäufer sogar an, sich beim Kunden zu beklagen.",
+      "zh": "店员非但没道歉，甚至还开始抱怨顾客。"
+     },
+     "clip": "e759cf4907c5f755efdeb94f41a2112c"
+    }
+   ],
+   "match": [
+    "まで"
+   ],
+   "mistake": {
+    "wrong": "雨だけでなく、雪がまで降ってきた。",
+    "right": "雨だけでなく、雪まで降ってきた。",
+    "why": {
+     "en": "まで comes right after the noun; が cannot stand before it.",
+     "de": "まで steht direkt nach dem Nomen; が kann nicht davor stehen.",
+     "zh": "まで紧接名词，前面不能加が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF107",
+    "label": "～さえ",
+    "text": {
+     "en": "まで: it goes that far. さえ: not even the basic thing.",
+     "de": "まで: es geht so weit. さえ: nicht einmal das Einfache.",
+     "zh": "まで是“连这都来了”，さえ是“连最基本的都”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G076",
+   "label": "さえ（～ば）",
+   "gist": {
+    "en": "Even the minimum; with ば: all you need.",
+    "de": "Nicht mal das Minimum; mit ば: mehr braucht es nicht.",
+    "zh": "连……都；只要……就。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "さえ"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "さえ"
+     },
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With a negative: not even that",
+     "de": "Verneint: nicht einmal das",
+     "zh": "接否定：连这都不"
+    },
+    {
+     "en": "With ば: that one thing is enough",
+     "de": "Mit ば: das eine genügt",
+     "zh": "接ば：只要有它就够"
+    },
+    {
+     "en": "ことさえ for actions",
+     "de": "Bei Handlungen ことさえ",
+     "zh": "动作用ことさえ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G076#1",
+     "tl": "忙しさのあまり、親しい友人に連絡することさえできませんでした。",
+     "tr": {
+      "en": "I was so busy that I couldn't even get in touch with my close friends.",
+      "de": "Ich war so beschäftigt, dass ich mich nicht einmal bei engen Freunden melden konnte.",
+      "zh": "我忙得连给好朋友联系都做不到。"
+     },
+     "clip": "3e17d1f4b21305d011154e2cb30da3a1"
+    },
+    {
+     "ctx": "ja.gram.G076#2",
+     "tl": "保険証さえあれば、オンラインで簡単に予約できるようになりました。",
+     "tr": {
+      "en": "Now all you need is your health insurance card to book easily online.",
+      "de": "Jetzt braucht man nur noch die Versichertenkarte, um bequem online einen Termin zu buchen.",
+      "zh": "现在只要有医保卡，就能在网上轻松预约了。"
+     },
+     "clip": "148dc7f99af40a88ae49a632c3b64201"
+    },
+    {
+     "ctx": "ja.gram.G076#4",
+     "tl": "ご住所さえ正確であれば、明日には到着いたします。",
+     "tr": {
+      "en": "As long as the address is correct, it will arrive tomorrow.",
+      "de": "Sofern die Adresse stimmt, wird die Sendung morgen ankommen.",
+      "zh": "只要地址准确，明天就会送达。"
+     },
+     "clip": "a7f01fa00a4eca251b04a89cb6acf8dc"
+    }
+   ],
+   "match": [
+    "さえ"
+   ],
+   "mistake": {
+    "wrong": "のどが痛くて、水がさえ飲めなかった。",
+    "right": "のどが痛くて、水さえ飲めなかった。",
+    "why": {
+     "en": "さえ replaces が.",
+     "de": "さえ ersetzt が.",
+     "zh": "さえ代替が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G077",
+    "label": "～すら",
+    "text": {
+     "en": "すら is stiffer and is not normally used for “all you need is”.",
+     "de": "すら ist steifer und steht normalerweise nicht für „wenn nur“.",
+     "zh": "すら更书面，一般不用于“只要……就”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G077",
+   "label": "～すら",
+   "gist": {
+    "en": "Not even this: a written-style さえ.",
+    "de": "Nicht einmal das: ein gehobenes さえ.",
+    "zh": "连……都（偏书面的さえ）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "すら"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ですら"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly with negatives",
+     "de": "Meist mit Verneinung",
+     "zh": "多接否定"
+    },
+    {
+     "en": "Reports, business letters, formal speech",
+     "de": "Berichte, Geschäftsbriefe, förmliche Rede",
+     "zh": "报道、商务信函、正式讲话"
+    },
+    {
+     "en": "どころか…すら: far from it, not even …",
+     "de": "どころか…すら: nicht einmal …",
+     "zh": "どころか…すら：别说……连……都"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G077#1",
+     "tl": "その会社は、謝罪のメールすら送らなかったと報じられました。",
+     "tr": {
+      "en": "It was reported that the company did not even send an apology email.",
+      "de": "Es wurde berichtet, dass die Firma nicht einmal eine Entschuldigungs-Mail geschickt hat.",
+      "zh": "据报道，那家公司连一封道歉邮件都没有发。"
+     },
+     "clip": "b978467d8d615d1727660fd136690bea"
+    },
+    {
+     "ctx": "ja.gram.G077#3",
+     "tl": "先方からは、受領の連絡すらいただいておりません。",
+     "tr": {
+      "en": "We have not even received confirmation of receipt from them.",
+      "de": "Von der Gegenseite haben wir nicht einmal eine Empfangsbestätigung erhalten.",
+      "zh": "对方连收货的通知都还没有给我们。"
+     },
+     "clip": "07b1a833e788d3230a812b664b79861f"
+    },
+    {
+     "ctx": "ja.gram.G077#4",
+     "tl": "原因どころか、発生した日時すら分かっていません。",
+     "tr": {
+      "en": "Far from knowing the cause, we do not even know when it happened.",
+      "de": "Wir wissen nicht einmal, wann es passiert ist, geschweige denn die Ursache.",
+      "zh": "别说原因了，连发生的时间都还不清楚。"
+     },
+     "clip": "998795528a5c8db0fcdb9eba7321cdaa"
+    }
+   ],
+   "match": [
+    "すら"
+   ],
+   "mistake": {
+    "wrong": "彼の名前もすら思い出せない。",
+    "right": "彼の名前すら思い出せない。",
+    "why": {
+     "en": "すら alone replaces も, が and を.",
+     "de": "すら allein ersetzt も, が und を.",
+     "zh": "すら单独代替も、が、を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF107",
+    "label": "～さえ",
+    "text": {
+     "en": "さえ is normal in speech; すら sounds more formal.",
+     "de": "さえ ist im Gespräch normal; すら klingt förmlicher.",
+     "zh": "さえ口语常用，すら更正式。"
+    }
+   },
+   "note": {
+    "en": "In casual talk it appears too, but さえ is more common.",
+    "de": "Auch umgangssprachlich möglich, さえ ist aber häufiger.",
+    "zh": "口语里也会出现，但さえ更常见。"
+   }
+  },
+  {
+   "unit": "ja.gram.G078",
+   "label": "～だに",
+   "gist": {
+    "en": "Not even (imagine); just (thinking of it).",
+    "de": "Nicht einmal (ahnen); schon beim (Gedanken).",
+    "zh": "连（想）都；光是（想想）就。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "想像・夢に"
+     },
+     {
+      "tl": "だに"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "考えるだに"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Literary, in a few fixed phrases",
+     "de": "Literarisch, in wenigen festen Wendungen",
+     "zh": "文学性表达，只用于少数固定搭配"
+    },
+    {
+     "en": "想像だにしない: never even imagined",
+     "de": "想像だにしない: nicht im Traum ahnen",
+     "zh": "想像だにしない：想都没想过"
+    },
+    {
+     "en": "考えるだに恐ろしい: awful even to think of",
+     "de": "考えるだに恐ろしい: schon der Gedanke ist schrecklich",
+     "zh": "考えるだに恐ろしい：光想想就可怕"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "彼が社長になるとは、想像だにしなかった。",
+     "tr": {
+      "en": "I never even imagined he would become company president.",
+      "de": "Dass er Firmenchef würde, hätte ich nie geahnt.",
+      "zh": "我做梦也没想到他会当上社长。"
+     }
+    },
+    {
+     "tl": "二十年後に再会できるとは、夢にだに思わなかった。",
+     "tr": {
+      "en": "I never dreamed we would meet again twenty years later.",
+      "de": "Ein Wiedersehen nach zwanzig Jahren hätte ich nicht im Traum erwartet.",
+      "zh": "做梦也没想到二十年后能重逢。"
+     }
+    },
+    {
+     "tl": "あの事故がまた起きたらと、考えるだに恐ろしい。",
+     "tr": {
+      "en": "The very thought of that accident happening again is terrifying.",
+      "de": "Schon der Gedanke, der Unfall könnte sich wiederholen, ist schrecklich.",
+      "zh": "一想到那场事故可能重演，就觉得可怕。"
+     }
+    }
+   ],
+   "match": [
+    "だに"
+   ],
+   "mistake": {
+    "wrong": "想像しだにしなかった。",
+    "right": "想像だにしなかった。",
+    "why": {
+     "en": "だに follows the noun 想像 directly.",
+     "de": "だに steht direkt nach dem Nomen 想像.",
+     "zh": "だに直接接在名词想像后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G077",
+    "label": "～すら",
+    "text": {
+     "en": "すら works with many nouns; だに with only a few set ones.",
+     "de": "すら geht mit vielen Nomen; だに nur mit wenigen festen.",
+     "zh": "すら可接很多名词，だに只接少数固定词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G079",
+   "label": "これこそ",
+   "gist": {
+    "en": "Precisely this: the true one.",
+    "de": "Genau dies: das Wahre.",
+    "zh": "这才是、正是。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "こそ"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ときこそ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Singles out the right one with feeling",
+     "de": "Hebt das Richtige mit Nachdruck hervor",
+     "zh": "带感情地指出“就是它”"
+    },
+    {
+     "en": "今こそ: now is the moment",
+     "de": "今こそ: jetzt ist der Moment",
+     "zh": "今こそ：现在正是时候"
+    },
+    {
+     "en": "失敗したときこそ: especially then",
+     "de": "失敗したときこそ: gerade dann",
+     "zh": "失敗したときこそ：越是那时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G079#1",
+     "tl": "今こそ、投資を考えるいいタイミングかもね。",
+     "tr": {
+      "en": "Now might be exactly the right time to think about investing.",
+      "de": "Gerade jetzt ist vielleicht der richtige Zeitpunkt, über Investitionen nachzudenken.",
+      "zh": "现在或许正是考虑投资的好时机。"
+     },
+     "clip": "96e1bfb6c3f3b3bd670ca9673f0724e5"
+    },
+    {
+     "ctx": "ja.gram.G079#3",
+     "tl": "あの人こそ、本当の友だちと呼べる人です。",
+     "tr": {
+      "en": "That person is precisely someone you can call a true friend.",
+      "de": "Genau dieser Mensch ist jemand, den man einen wahren Freund nennen kann.",
+      "zh": "那个人才是称得上真正朋友的人。"
+     },
+     "clip": "2ef3d337f97966017564472a845c9a86"
+    },
+    {
+     "ctx": "ja.gram.G079#5",
+     "tl": "この製品こそ、長年探し求めていたものでございます。",
+     "tr": {
+      "en": "This product is exactly what I had been searching for for years.",
+      "de": "Genau dieses Produkt habe ich jahrelang gesucht.",
+      "zh": "这款产品正是我多年来一直在寻找的。"
+     },
+     "clip": "915f3ba34231d37e3e6aa8a1a65977f5"
+    }
+   ],
+   "match": [
+    "こそ"
+   ],
+   "mistake": {
+    "wrong": "これがこそ私が探していた本だ。",
+    "right": "これこそ私が探していた本だ。",
+    "why": {
+     "en": "こそ comes right after the word. が may follow it (これこそが), never come before.",
+     "de": "こそ steht direkt am Wort. が kann nur danach stehen (これこそが), nie davor.",
+     "zh": "こそ紧接在词后；が只能放在它后面（これこそが），不能在前。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF108",
+    "label": "～こそ",
+    "text": {
+     "en": "これこそ identifies the thing; 今年こそ promises “this time”.",
+     "de": "これこそ bestimmt die Sache; 今年こそ heißt „diesmal“.",
+     "zh": "これこそ指认事物，今年こそ表决心。"
+    }
+   },
+   "note": {
+    "en": "It praises or resolves; it is rarely used for excuses.",
+    "de": "Es lobt oder bekräftigt; für Ausreden taugt es selten.",
+    "zh": "多用于称赞或表决心，很少用来找借口。"
+   }
+  },
+  {
+   "unit": "ja.gram.G080",
+   "label": "～ならでは",
+   "gist": {
+    "en": "Only this place or person could do it: praise.",
+    "de": "So etwas gibt es nur dort: ein Lob.",
+    "zh": "只有……才有的（称赞）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ならではの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ならではだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Praises a special quality",
+     "de": "Lobt eine besondere Qualität",
+     "zh": "赞美独特之处"
+    },
+    {
+     "en": "Places, seasons, experts, craftwork",
+     "de": "Orte, Jahreszeiten, Fachleute, Handwerk",
+     "zh": "地点、季节、行家、手艺"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G080#1",
+     "tl": "この駅ならではの発車メロディー、好きなんだよね。",
+     "tr": {
+      "en": "I love the departure melody you only hear at this station.",
+      "de": "Ich mag die Abfahrtsmelodie, die es nur an diesem Bahnhof gibt.",
+      "zh": "我很喜欢这个车站独有的发车音乐。"
+     },
+     "clip": "ec67cc5f53e24f8bcdd709654fdd0ad5"
+    },
+    {
+     "ctx": "ja.gram.G080#3",
+     "tl": "地元の人ならではの知識が、旅のサークルで役に立った。",
+     "tr": {
+      "en": "Knowledge only a local could have came in handy in the travel club.",
+      "de": "Wissen, das nur Einheimische haben, war im Reiseclub sehr nützlich.",
+      "zh": "只有当地人才有的知识，在旅行社团里派上了用场。"
+     },
+     "clip": "ca018ea12cf14e8d9e3fbd0ea8c332c1"
+    },
+    {
+     "ctx": "ja.gram.G080#5",
+     "tl": "これは、経験の長い検査員ならではの判断と言えます。",
+     "tr": {
+      "en": "This is a judgement that only an experienced inspector could make.",
+      "de": "Das ist ein Urteil, wie es nur ein erfahrener Prüfer fällen kann.",
+      "zh": "这可以说是只有资深检查员才能做出的判断。"
+     },
+     "clip": "1d9da8885ec39f895e60a5264f8e3e9c"
+    }
+   ],
+   "match": [
+    "ならでは"
+   ],
+   "mistake": {
+    "wrong": "京都ならではな風景です。",
+    "right": "京都ならではの風景です。",
+    "why": {
+     "en": "Before a noun it is ならではの.",
+     "de": "Vor einem Nomen heißt es ならではの.",
+     "zh": "修饰名词要用ならではの。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G087",
+    "label": "～をおいて",
+    "text": {
+     "en": "ならでは praises a quality; をおいて names the only candidate.",
+     "de": "ならでは lobt eine Qualität; をおいて den einzigen Kandidaten.",
+     "zh": "ならでは赞特色，をおいて指唯一人选。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G081",
+   "label": "～てはじめて",
+   "gist": {
+    "en": "Only after doing A did B happen or become clear.",
+    "de": "Erst durch A wurde B klar.",
+    "zh": "……之后才（第一次）……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "はじめて"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something you did not realise before",
+     "de": "Etwas, das man vorher nicht wusste",
+     "zh": "以前不知道，经历后才明白"
+    },
+    {
+     "en": "Often 分かる or 知る in the second half",
+     "de": "Danach oft 分かる oder 知る",
+     "zh": "后半句常是分かる、知る"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G081#1",
+     "tl": "自分で担当してはじめて、先輩の仕事の大変さが分かりました。",
+     "tr": {
+      "en": "Only after taking charge myself did I understand how hard my senior's job was.",
+      "de": "Erst als ich selbst zuständig war, verstand ich, wie schwer die Arbeit meines Kollegen war.",
+      "zh": "自己负责之后，我才明白前辈的工作有多辛苦。"
+     },
+     "clip": "c6544bc208856530c3144735b087ea16"
+    },
+    {
+     "ctx": "ja.gram.G081#2",
+     "tl": "このお店に来てはじめて、本物の抹茶の味を知りました。",
+     "tr": {
+      "en": "Not until I came to this shop did I know the taste of real matcha.",
+      "de": "Erst in diesem Laden habe ich den Geschmack von echtem Matcha kennengelernt.",
+      "zh": "来到这家店之后，我才知道真正的抹茶是什么味道。"
+     },
+     "clip": "76e97e2bc1bdb01e01ace80058308778"
+    },
+    {
+     "ctx": "ja.gram.G081#3",
+     "tl": "一人で買い物をしてはじめて、野菜の値段の高さを知ったんだ。",
+     "tr": {
+      "en": "Not until I shopped alone did I realise how expensive vegetables are.",
+      "de": "Erst als ich allein einkaufen ging, merkte ich, wie teuer Gemüse ist.",
+      "zh": "自己一个人去买东西之后，我才知道蔬菜有多贵。"
+     },
+     "clip": "d92b42d840f68db1217f4e8d0f2d1ac5"
+    }
+   ],
+   "match": [
+    "てはじめて",
+    "てはじめ"
+   ],
+   "mistake": {
+    "wrong": "親になったはじめて、親の苦労が分かった。",
+    "right": "親になってはじめて、親の苦労が分かった。",
+    "why": {
+     "en": "はじめて follows the て-form: なって.",
+     "de": "はじめて folgt auf die て-Form: なって.",
+     "zh": "はじめて要接て形：なって。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G050",
+    "label": "～てからでないと",
+    "text": {
+     "en": "てはじめて: what happened then. てからでないと: not before.",
+     "de": "てはじめて: erst dann geschah es. てからでないと: vorher nicht.",
+     "zh": "てはじめて是“之后才”，てからでないと是“不先……就不行”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G082",
+   "label": "～といったらない",
+   "gist": {
+    "en": "So extreme that words fail.",
+    "de": "So extrem, dass Worte fehlen.",
+    "zh": "……得没法形容。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "といったらない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "tl": "といったらない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "An emotional exclamation",
+     "de": "Ein emotionaler Ausruf",
+     "zh": "带强烈感情的感叹"
+    },
+    {
+     "en": "For the past, end with なかった or ありませんでした",
+     "de": "Für die Vergangenheit endet es auf なかった",
+     "zh": "表示过去时句尾用なかった"
+    },
+    {
+     "en": "Often with 〜さ or 〜ぶり nouns",
+     "de": "Oft mit Nomen auf 〜さ oder 〜ぶり",
+     "zh": "常接～さ、～ぶり类名词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G082#2",
+     "tl": "病院の予約窓口の混雑ぶりといったらないと、利用者は話しています。",
+     "tr": {
+      "en": "Patients say the crowding at the hospital booking desk is beyond words.",
+      "de": "Patienten sagen, das Gedränge am Terminschalter des Krankenhauses sei unbeschreiblich.",
+      "zh": "患者们说，医院预约窗口拥挤得不得了。"
+     },
+     "clip": "4781d979ec84003fc4cfb4f1a73759e9"
+    },
+    {
+     "ctx": "ja.gram.G082#3",
+     "tl": "このイヤホンの音の悪さといったらないよ。",
+     "tr": {
+      "en": "The sound on these earphones is unbelievably bad.",
+      "de": "Der Klang dieser Kopfhörer ist unglaublich schlecht.",
+      "zh": "这副耳机的音质差得没法说。"
+     },
+     "clip": "d30b01f0f7962170db0ef0e90f96655e"
+    },
+    {
+     "ctx": "ja.gram.G082#7",
+     "tl": "昨日の雷の大きさといったらなかったよ。",
+     "tr": {
+      "en": "Yesterday's thunder was unbelievably loud.",
+      "de": "Der Donner gestern war unglaublich laut.",
+      "zh": "昨天的雷声大得不得了。"
+     },
+     "clip": "b5395288be2711759ac8e557fbffe9a6"
+    }
+   ],
+   "match": [
+    "といったら"
+   ],
+   "mistake": {
+    "wrong": "あの店員の態度の悪さといったらある。",
+    "right": "あの店員の態度の悪さといったらない。",
+    "why": {
+     "en": "The set form ends in ない although the meaning is positive.",
+     "de": "Die feste Form endet auf ない, ohne zu verneinen.",
+     "zh": "固定说法以ない结尾，并不是否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G083",
+    "label": "～極まりない",
+    "text": {
+     "en": "といったらない is a spoken outburst; 極まりない a formal verdict.",
+     "de": "といったらない ist ein Ausruf; 極まりない ein förmliches Urteil.",
+     "zh": "といったらない是感叹，極まりない是正式评价。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G083",
+   "label": "～極まりない・極まる",
+   "gist": {
+    "en": "Extremely, and that is bad.",
+    "de": "Äußerst, im schlechten Sinn.",
+    "zh": "……至极（多为贬义）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "な-adj. stem",
+       "de": "な-Adj.-Stamm",
+       "zh": "な形容词词干"
+      }
+     },
+     {
+      "tl": "極まりない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj. stem",
+       "de": "な-Adj.-Stamm",
+       "zh": "な形容词词干"
+      }
+     },
+     {
+      "tl": "極まる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Strong formal complaint",
+     "de": "Scharfe, förmliche Kritik",
+     "zh": "正式而强烈的指责"
+    },
+    {
+     "en": "Common with words like 失礼 (rude) or 危険 (dangerous)",
+     "de": "Oft mit Wörtern wie 失礼 (unhöflich) oder 危険 (gefährlich)",
+     "zh": "常接失礼、無礼、不便、危険"
+    },
+    {
+     "en": "The ない does not negate",
+     "de": "Das ない verneint nicht",
+     "zh": "ない并不表否定"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G083#1",
+     "tl": "検査記録の改ざんは、不誠実極まりない行為でした。",
+     "tr": {
+      "en": "Falsifying the inspection records was an utterly dishonest act.",
+      "de": "Das Fälschen der Prüfprotokolle war eine äußerst unredliche Handlung.",
+      "zh": "篡改检验记录是极其不诚实的行为。"
+     },
+     "clip": "89457dcdb903eb084e069ff920deb01a"
+    },
+    {
+     "ctx": "ja.gram.G083#3",
+     "tl": "あの店員の態度、無礼極まりなかったよ。",
+     "tr": {
+      "en": "That shop assistant's attitude was incredibly rude.",
+      "de": "Das Verhalten dieses Verkäufers war äußerst unhöflich.",
+      "zh": "那个店员的态度简直无礼至极。"
+     },
+     "clip": "a7e0351226f340fa6af4cc2955511d4a"
+    },
+    {
+     "ctx": "ja.gram.G083#4",
+     "tl": "開店前から長時間並ばせるとは、不親切極まりない対応です。",
+     "tr": {
+      "en": "Making people queue for hours before opening is extremely unkind treatment.",
+      "de": "Leute schon vor der Öffnung stundenlang anstehen zu lassen, ist äußerst unfreundlich.",
+      "zh": "开店前就让人排几个小时队，真是极不周到的做法。"
+     },
+     "clip": "2a529d86e6d388ea3953ee65d239a91c"
+    }
+   ],
+   "match": [
+    "極まりな",
+    "極まる"
+   ],
+   "mistake": {
+    "wrong": "彼の態度は失礼な極まりない。",
+    "right": "彼の態度は失礼極まりない。",
+    "why": {
+     "en": "Drop な: the stem joins directly.",
+     "de": "な fällt weg: der Stamm steht direkt davor.",
+     "zh": "去掉な，词干直接接。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G084",
+    "label": "～の至り",
+    "text": {
+     "en": "極まりない blames others; の至り voices your own feeling.",
+     "de": "極まりない tadelt andere; の至り drückt eigenes Empfinden aus.",
+     "zh": "極まりない指责别人，の至り表达自己的感受。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G084",
+   "label": "～の至り",
+   "gist": {
+    "en": "The height of a feeling: a formal set phrase.",
+    "de": "Höchstes Empfinden: eine förmliche Wendung.",
+    "zh": "……之至（郑重的固定说法）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の至り"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Your own honour, emotion or shame",
+     "de": "Eigene Ehre, Rührung oder Scham",
+     "zh": "表达自己的荣幸、感动或惭愧"
+    },
+    {
+     "en": "Set phrases: 光栄 (honour), 感激 (gratitude), 汗顔 (shame)",
+     "de": "Feste Wörter: 光栄 (Ehre), 感激 (Rührung), 汗顔 (Scham)",
+     "zh": "固定搭配：光栄の至り、感激の至り、汗顔の至り"
+    },
+    {
+     "en": "若気の至り: youthful folly",
+     "de": "若気の至り: Jugendsünde",
+     "zh": "若気の至り：年轻气盛闯的祸"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G084#1",
+     "tl": "大口のご注文をいただき、感激の至りです。",
+     "tr": {
+      "en": "We are deeply moved to receive such a large order.",
+      "de": "Wir sind zutiefst gerührt über diesen Großauftrag.",
+      "zh": "承蒙您大量订购，我们感激之至。"
+     },
+     "clip": "f27c0a2bbc266038cb05072ddd2bfe69"
+    },
+    {
+     "ctx": "ja.gram.G084#3",
+     "tl": "受賞の知らせを受けた社長は「光栄の至りです」と述べました。",
+     "tr": {
+      "en": "On hearing of the award, the president said, \"It is the greatest honour.\"",
+      "de": "Als der Firmenchef von der Auszeichnung erfuhr, sagte er: „Es ist mir eine große Ehre.“",
+      "zh": "得知获奖消息的社长表示：“万分荣幸。”"
+     },
+     "clip": "9de3578446a04166b2b230a3cb8a852f"
+    },
+    {
+     "ctx": "ja.gram.G084#4",
+     "tl": "昔の失敗を、父は「若気の至りだった」と笑って話しました。",
+     "tr": {
+      "en": "My father laughed as he talked about an old mistake, calling it \"youthful folly\".",
+      "de": "Mein Vater sprach lachend von seinen früheren Fehlern als „Jugendtorheit“.",
+      "zh": "父亲笑着说以前的失败是“年少轻狂”。"
+     },
+     "clip": "645eadff6bb8304ba82f960c1a5cc027"
+    }
+   ],
+   "match": [
+    "至り"
+   ],
+   "mistake": {
+    "wrong": "賞をいただき、光栄な至りです。",
+    "right": "賞をいただき、光栄の至りです。",
+    "why": {
+     "en": "The link is の, even after 光栄.",
+     "de": "Verbunden wird mit の, auch nach 光栄.",
+     "zh": "这里用の连接，不用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G083",
+    "label": "～極まりない",
+    "text": {
+     "en": "の至り is humble and fixed; 極まりない is criticism.",
+     "de": "の至り ist bescheiden und fest; 極まりない ist Kritik.",
+     "zh": "の至り是谦恭的固定说法，極まりない是批评。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G085",
+   "label": "～たりとも～ない",
+   "gist": {
+    "en": "Not even one: no exception at all.",
+    "de": "Nicht ein einziges: keine Ausnahme.",
+    "zh": "哪怕一……也不。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "一"
+     },
+     {
+      "slot": {
+       "en": "counter",
+       "de": "Zählwort",
+       "zh": "量词"
+      }
+     },
+     {
+      "tl": "たりとも"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With “one”: 一日, 一円, 一秒, 一分",
+     "de": "Mit „ein“: 一日, 一円, 一秒, 一分",
+     "zh": "接“一”：一日、一円、一秒、一分"
+    },
+    {
+     "en": "Formal and determined in tone",
+     "de": "Förmlich und entschieden",
+     "zh": "语气郑重、坚决"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G085#1",
+     "tl": "納期は一日たりとも遅らせることができません。",
+     "tr": {
+      "en": "We cannot delay the delivery date by even a single day.",
+      "de": "Wir können den Liefertermin nicht einmal um einen Tag verschieben.",
+      "zh": "交期哪怕一天也不能推迟。"
+     },
+     "clip": "c7cd6cc2806cd6956dbb63f48e6b65c5"
+    },
+    {
+     "ctx": "ja.gram.G085#2",
+     "tl": "この工程では、一秒たりとも機械を止められません。",
+     "tr": {
+      "en": "In this process we cannot stop the machine for even a second.",
+      "de": "In diesem Arbeitsschritt dürfen wir die Maschine keine einzige Sekunde anhalten.",
+      "zh": "这道工序中，机器连一秒钟也不能停。"
+     },
+     "clip": "baa42ddb120760fffafb8bdeb7792bcc"
+    },
+    {
+     "ctx": "ja.gram.G085#3",
+     "tl": "物価が上がって、一円たりとも無駄にできない毎日だ。",
+     "tr": {
+      "en": "With prices rising, these days I can't waste even a single yen.",
+      "de": "Weil die Preise steigen, kann ich zurzeit keinen einzigen Yen verschwenden.",
+      "zh": "物价上涨，每天连一日元都不能浪费。"
+     },
+     "clip": "40b543add342389ed5b2e522d807d4a5"
+    }
+   ],
+   "match": [
+    "たりとも"
+   ],
+   "mistake": {
+    "wrong": "一円たりとも無駄にできる。",
+    "right": "一円たりとも無駄にできない。",
+    "why": {
+     "en": "たりとも needs a negative ending.",
+     "de": "たりとも verlangt ein verneintes Ende.",
+     "zh": "たりとも的句尾必须否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G086",
+    "label": "～として～ない",
+    "text": {
+     "en": "たりとも is about the smallest amount; として often about people too.",
+     "de": "たりとも meint die kleinste Menge; として oft auch Personen.",
+     "zh": "たりとも强调最小量，として也常说人。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G086",
+   "label": "一人として～ない",
+   "gist": {
+    "en": "Not a single one.",
+    "de": "Kein einziger.",
+    "zh": "没有一个……。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "誰"
+     },
+     {
+      "tl": "一人として"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "一"
+     },
+     {
+      "slot": {
+       "en": "counter",
+       "de": "Zählwort",
+       "zh": "量词"
+      }
+     },
+     {
+      "tl": "として"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "誰一人として: nobody at all",
+     "de": "誰一人として: absolut niemand",
+     "zh": "誰一人として：没有任何人"
+    },
+    {
+     "en": "Also for things: 一つとして, 一件として, 一度として",
+     "de": "Auch für Dinge: 一つとして, 一件として, 一度として",
+     "zh": "也用于事物：一つとして、一件として、一度として"
+    },
+    {
+     "en": "The sentence must be negative",
+     "de": "Der Satz ist verneint",
+     "zh": "句子必须是否定的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G086#1",
+     "tl": "この通りでは、誰一人として挨拶をしない。",
+     "tr": {
+      "en": "On this street, not a single person says hello.",
+      "de": "In dieser Straße grüßt kein einziger Mensch.",
+      "zh": "这条街上，没有一个人打招呼。"
+     },
+     "clip": "a418600335fb92c20fba311367b80521"
+    },
+    {
+     "ctx": "ja.gram.G086#2",
+     "tl": "同社は今期、一件として納期遅延を出していない。",
+     "tr": {
+      "en": "This term the company has not had a single late delivery.",
+      "de": "Das Unternehmen hatte in diesem Geschäftsjahr keinen einzigen Lieferverzug.",
+      "zh": "该公司本期没有出现一起交期延误。"
+     },
+     "clip": "c0af8b0a79d873d5cf19acea4c1e0875"
+    },
+    {
+     "ctx": "ja.gram.G086#3",
+     "tl": "この工程で使う部品は、一つとして同じものがない。",
+     "tr": {
+      "en": "Of the parts used in this process, not one is the same as another.",
+      "de": "Von den Teilen in diesem Arbeitsschritt gleicht kein einziges einem anderen.",
+      "zh": "这道工序用的零件，没有一个是相同的。"
+     },
+     "clip": "542f8fbad7fa33ba60c5b2638902de7c"
+    }
+   ],
+   "match": [
+    "として"
+   ],
+   "mistake": {
+    "wrong": "誰一人として反対した。",
+    "right": "誰一人として反対しなかった。",
+    "why": {
+     "en": "This pattern only works with a negative.",
+     "de": "Diese Form geht nur verneint.",
+     "zh": "这个句型只能接否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G085",
+    "label": "～たりとも",
+    "text": {
+     "en": "Both deny totally; たりとも sounds like a vow.",
+     "de": "Beide verneinen total; たりとも klingt wie ein Vorsatz.",
+     "zh": "两者都是彻底否定，たりとも更像表决心。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G087",
+   "label": "～をおいてほかに～ない",
+   "gist": {
+    "en": "Nobody or nothing else but this.",
+    "de": "Niemand und nichts außer diesem.",
+    "zh": "除了……没有别的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をおいてほかに"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をおいてほかにない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "High praise for the one choice",
+     "de": "Hohes Lob für die einzige Wahl",
+     "zh": "高度评价唯一的选择"
+    },
+    {
+     "en": "Formal; speeches and business",
+     "de": "Förmlich; Reden und Geschäft",
+     "zh": "正式，常用于致辞和商务"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G087#1",
+     "tl": "家族の集まりの会場は、この旅館をおいてほかにございません。",
+     "tr": {
+      "en": "There is no better venue for our family gathering than this inn.",
+      "de": "Für unser Familientreffen kommt kein anderer Ort in Frage als dieser Gasthof.",
+      "zh": "家庭聚会的场地，除了这家旅馆别无他选。"
+     },
+     "clip": "0c9f53f46ce04fc0819b33cc229f2f86"
+    },
+    {
+     "ctx": "ja.gram.G087#2",
+     "tl": "相談できる相手は、あなたをおいてほかにいません。",
+     "tr": {
+      "en": "There's no one but you I can talk to about this.",
+      "de": "Außer dir gibt es niemanden, mit dem ich darüber reden kann.",
+      "zh": "能商量的人，除了你没有别人。"
+     },
+     "clip": "f88a4d0e98c4aacd4a8d3bf0ff6bf388"
+    },
+    {
+     "ctx": "ja.gram.G087#5",
+     "tl": "この量を一日で運べる業者は、同社をおいてほかにないという。",
+     "tr": {
+      "en": "Reportedly, no carrier other than that company can move this volume in a day.",
+      "de": "Angeblich kann keine andere Spedition diese Menge an einem Tag transportieren.",
+      "zh": "据说能在一天内运送这么多货的，只有该公司。"
+     },
+     "clip": "67c64174d2461761cab94371c2d47cee"
+    }
+   ],
+   "match": [
+    "をおいて"
+   ],
+   "mistake": {
+    "wrong": "彼をおいて適任者だ。",
+    "right": "彼をおいてほかに適任者はいない。",
+    "why": {
+     "en": "End with ほかに … ない.",
+     "de": "Dazu gehört ほかに … ない.",
+     "zh": "必须搭配ほかに……ない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF095",
+    "label": "～しか～ない",
+    "text": {
+     "en": "しか…ない is everyday “only”; をおいて is praise.",
+     "de": "しか…ない ist alltägliches „nur“; をおいて ist ein Lob.",
+     "zh": "しか…ない是日常的“只”，をおいて带赞扬。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G088",
+   "label": "～に限る",
+   "gist": {
+    "en": "Nothing beats it: my firm tip.",
+    "de": "Nichts geht darüber: mein fester Tipp.",
+    "zh": "最好是……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "に限る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "Verb: ない-Stamm",
+       "zh": "动词ない形词干"
+      }
+     },
+     {
+      "tl": "ないに限る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限る"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A personal recommendation",
+     "de": "Eine persönliche Empfehlung",
+     "zh": "个人的推荐"
+    },
+    {
+     "en": "Often after a situation: 暑い日は…に限る",
+     "de": "Oft nach einer Lage: 暑い日は…に限る",
+     "zh": "常先说情境：暑い日は…に限る"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G088#1",
+     "tl": "不良品の原因を探すには、現場で直接見るに限ります。",
+     "tr": {
+      "en": "To find the cause of defects, nothing beats seeing the site with your own eyes.",
+      "de": "Um die Ursache von Ausschuss zu finden, geht nichts über einen Blick vor Ort.",
+      "zh": "要找不良品的原因，最好是到现场亲眼看看。"
+     },
+     "clip": "80ee5c4dcda8d48358988e7064c17df9"
+    },
+    {
+     "ctx": "ja.gram.G088#3",
+     "tl": "寒い日は、やっぱり熱いラーメンに限る。",
+     "tr": {
+      "en": "On a cold day, nothing beats a hot bowl of ramen.",
+      "de": "An einem kalten Tag geht nichts über eine heiße Ramen.",
+      "zh": "冷天还是吃热拉面最好。"
+     },
+     "clip": "549e28f46b4530ed28de71856fdb6b63"
+    },
+    {
+     "ctx": "ja.gram.G088#4",
+     "tl": "野菜を買うなら、朝の市場に限ります。",
+     "tr": {
+      "en": "If you're buying vegetables, the morning market is the best.",
+      "de": "Wenn man Gemüse kauft, geht nichts über den Morgenmarkt.",
+      "zh": "买菜的话，早市最好。"
+     },
+     "clip": "dd338b735d87cfa2daac923d120c3fad"
+    }
+   ],
+   "match": [
+    "に限"
+   ],
+   "mistake": {
+    "wrong": "疲れた時は寝るを限る。",
+    "right": "疲れた時は寝るに限る。",
+    "why": {
+     "en": "The recommendation takes に限る.",
+     "de": "Die Empfehlung steht mit に限る.",
+     "zh": "推荐的做法用に限る。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G055",
+    "label": "～に限り",
+    "text": {
+     "en": "に限る recommends; に限り restricts who may.",
+     "de": "に限る empfiehlt; に限り schränkt ein, wer darf.",
+     "zh": "に限る是推荐，に限り是限定资格。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G089",
+   "label": "～にまで",
+   "gist": {
+    "en": "It even reaches this far.",
+    "de": "Es reicht sogar bis hierhin.",
+    "zh": "甚至波及到……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にまで"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まで"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Shows an unexpected reach: にまで",
+     "de": "Zeigt eine unerwartete Reichweite: にまで",
+     "zh": "表示波及到意外的范围：にまで"
+    },
+    {
+     "en": "Other particles stay before まで: にまで",
+     "de": "Andere Partikeln stehen vor まで: にまで",
+     "zh": "其他助词放在まで前：にまで"
+    },
+    {
+     "en": "With a passive it often complains",
+     "de": "Mit Passiv oft als Klage",
+     "zh": "与被动连用时常带抱怨"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G089#1",
+     "tl": "あの家の犬は、知らない人にまでしっぽを振ります。",
+     "tr": {
+      "en": "That family's dog wags its tail even at strangers.",
+      "de": "Der Hund dieser Familie wedelt sogar bei Fremden mit dem Schwanz.",
+      "zh": "那家的狗连对陌生人都摇尾巴。"
+     },
+     "clip": "e79d6426e7484aca3a92b141f381e7aa"
+    },
+    {
+     "ctx": "ja.gram.G089#2",
+     "tl": "急ぎの注文だからって、休みの日にまで電話が来るんだ。",
+     "tr": {
+      "en": "Just because it's a rush order, they even call me on my day off.",
+      "de": "Nur weil es eine Eilbestellung ist, rufen sie mich sogar an meinem freien Tag an.",
+      "zh": "就因为是急单，连休息日都有电话打来。"
+     },
+     "clip": "5dbafc45d1d2363ca90743b9032cf9b3"
+    },
+    {
+     "ctx": "ja.gram.G089#4",
+     "tl": "値上げは、毎日買うパンや牛乳にまで広がっています。",
+     "tr": {
+      "en": "Price increases have spread even to the bread and milk we buy every day.",
+      "de": "Die Preiserhöhungen betreffen sogar Brot und Milch, die man täglich kauft.",
+      "zh": "涨价甚至扩大到了每天买的面包和牛奶。"
+     },
+     "clip": "d88eafd7ba7a49de602ffe6848795f82"
+    }
+   ],
+   "match": [
+    "まで"
+   ],
+   "mistake": {
+    "wrong": "親友までに裏切られた。",
+    "right": "親友にまで裏切られた。",
+    "why": {
+     "en": "The order is にまで. までに means “by (a time)”.",
+     "de": "Erst に, dann まで. までに heißt „bis spätestens“.",
+     "zh": "顺序是にまで；までに是“在……之前”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF107",
+    "label": "～さえ",
+    "text": {
+     "en": "まで shows how far it spreads; さえ points to the minimum.",
+     "de": "まで zeigt, wie weit es reicht; さえ das Minimum.",
+     "zh": "まで表示波及多远，さえ指最低限度。"
+    }
+   }
+  }
+ ]
+}

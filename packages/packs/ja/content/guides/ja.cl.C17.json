@@ -1,0 +1,2155 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C17",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Comparing and contrasting",
+  "de": "Vergleich und Gegensatz",
+  "zh": "比较与对照"
+ },
+ "purpose": {
+  "en": "Say which is more, set two facts against each other, and weigh one choice against another.",
+  "de": "Sagen, was mehr ist, Tatsachen gegenüberstellen und Möglichkeiten gegeneinander abwägen.",
+  "zh": "说明哪个更胜、对照两件事，以及在选项之间权衡。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "AはBより"
+    },
+    {
+     "en": "A is more than B",
+     "de": "A ist mehr als B",
+     "zh": "A比B更"
+    }
+   ],
+   [
+    {
+     "tl": "AはBほど…ない"
+    },
+    {
+     "en": "A is less than B",
+     "de": "A reicht nicht an B",
+     "zh": "A不如B"
+    }
+   ],
+   [
+    {
+     "tl": "に比べて"
+    },
+    {
+     "en": "compared with",
+     "de": "verglichen mit",
+     "zh": "与…相比"
+    }
+   ],
+   [
+    {
+     "tl": "のに対して"
+    },
+    {
+     "en": "whereas (neutral)",
+     "de": "während (sachlich)",
+     "zh": "而（客观）"
+    }
+   ],
+   [
+    {
+     "tl": "にひきかえ"
+    },
+    {
+     "en": "unlike (judging)",
+     "de": "anders als (wertend)",
+     "zh": "相比之下（评价）"
+    }
+   ],
+   [
+    {
+     "tl": "にもまして"
+    },
+    {
+     "en": "even more than",
+     "de": "noch mehr als",
+     "zh": "更胜于"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF198",
+   "label": "一番（いちばん）",
+   "gist": {
+    "en": "The most: put 一番 in front of the quality.",
+    "de": "Am meisten: 一番 steht vor der Eigenschaft.",
+    "zh": "最……：把一番放在性质词前。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "group",
+       "de": "Gruppe",
+       "zh": "范围"
+      }
+     },
+     {
+      "tl": "の中で"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "が一番"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "この中で"
+     },
+     {
+      "slot": {
+       "en": "which? (どれ・どの)",
+       "de": "welches? (どれ・どの)",
+       "zh": "哪个（どれ・どの）"
+      }
+     },
+     {
+      "tl": "が一番"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     },
+     {
+      "tl": "？"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Set the range with の中で (or では)",
+     "de": "Den Kreis nennt の中で (oder では)",
+     "zh": "用の中で（或では）划定范围"
+    },
+    {
+     "en": "The adjective itself does not change",
+     "de": "Das Adjektiv bleibt unverändert",
+     "zh": "形容词本身不变形"
+    },
+    {
+     "en": "Among three or more: どれ, どの, not どちら",
+     "de": "Ab drei Dingen: どれ, どの statt どちら",
+     "zh": "三者以上用どれ、どの，不用どちら"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF198#1",
+     "tl": "この中で一番売れているのは、白いモデルです。",
+     "tr": {
+      "en": "The best-selling one of these is the white model.",
+      "de": "Am meisten verkauft sich von diesen das weiße Modell.",
+      "zh": "这些当中卖得最好的是白色款。"
+     },
+     "clip": "74e38c5985c0ab761c469bd8c9b88b17"
+    },
+    {
+     "ctx": "ja.gram.GF198#3",
+     "tl": "三つの中で、どのお茶が一番好き？",
+     "tr": {
+      "en": "Of the three, which tea do you like best?",
+      "de": "Welchen der drei Tees magst du am liebsten?",
+      "zh": "三种里面，你最喜欢哪种茶？"
+     },
+     "clip": "b9d3372654c63ebdba085e635fa4eb37"
+    },
+    {
+     "ctx": "ja.gram.GF198#4",
+     "tl": "出張先の中では、大阪が一番便利でした。",
+     "tr": {
+      "en": "Of the places I visited on business, Osaka was the most convenient.",
+      "de": "Von den Orten meiner Geschäftsreisen war Osaka am praktischsten.",
+      "zh": "出差去过的地方中，大阪最方便。"
+     },
+     "clip": "86f5c96ae7a8147735ca7becc21cb0c2"
+    }
+   ],
+   "match": [
+    "一番"
+   ],
+   "mistake": {
+    "wrong": "この三つの中で、どちらが一番好きですか。",
+    "right": "この三つの中で、どれが一番好きですか。",
+    "why": {
+     "en": "どちら chooses between two; from three on use どれ.",
+     "de": "どちら wählt zwischen zweien; ab drei どれ.",
+     "zh": "どちら用于二选一；三个以上用どれ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "より compares two things; 一番 ranks one above the whole group.",
+     "de": "より vergleicht zwei; 一番 hebt eines über die ganze Gruppe.",
+     "zh": "より比较两者；一番指整个范围中最……"
+    }
+   },
+   "note": {
+    "en": "In writing and formal speech 最も (もっとも) does the same job.",
+    "de": "Schriftlich und förmlich auch 最も (もっとも).",
+    "zh": "书面和正式场合也用最も（もっとも）。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF199",
+   "label": "～より",
+   "gist": {
+    "en": "“Than”: より marks what you compare against.",
+    "de": "„Als“: より markiert den Vergleichsmaßstab.",
+    "zh": "“比……”：より标记被比较的对象。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "より"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "より sits right after the thing that loses",
+     "de": "より steht direkt hinter dem Vergleichsmaßstab",
+     "zh": "より紧跟在被比的一方后面"
+    },
+    {
+     "en": "No “more” word is needed: 大きい = bigger",
+     "de": "Kein „mehr“ nötig: 大きい = größer",
+     "zh": "不需要“更”：大きい即可表示更大"
+    },
+    {
+     "en": "いつもより, 思ったより: than usual, than expected",
+     "de": "いつもより, 思ったより: als sonst, als gedacht",
+     "zh": "いつもより、思ったより：比平时、比预想"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF199#1",
+     "tl": "大阪は思っていたより暖かかったです。",
+     "tr": {
+      "en": "Osaka was warmer than I had expected.",
+      "de": "Osaka war wärmer, als ich gedacht hatte.",
+      "zh": "大阪比我想象的暖和。"
+     },
+     "clip": "da10a9c243a80a914c9189ece76a83ff"
+    },
+    {
+     "ctx": "ja.gram.GF199#2",
+     "tl": "今日は事故のせいで、電車がいつもより混んでるね。",
+     "tr": {
+      "en": "Because of an accident, the trains are more crowded than usual today.",
+      "de": "Wegen eines Unfalls sind die Züge heute voller als sonst.",
+      "zh": "今天因为事故，电车比平时挤。"
+     },
+     "clip": "39210e15b9924d839d69859e394947a6"
+    },
+    {
+     "ctx": "ja.gram.GF199#3",
+     "tl": "届いた商品は、写真より色がかなり暗いです。",
+     "tr": {
+      "en": "The product that arrived is much darker in colour than in the photo.",
+      "de": "Die gelieferte Ware ist deutlich dunkler als auf dem Foto.",
+      "zh": "收到的商品颜色比照片暗很多。"
+     },
+     "clip": "30693bb260a80bc165015780d71fd4ba"
+    }
+   ],
+   "match": [
+    "より"
+   ],
+   "mistake": {
+    "wrong": "東京は大阪が大きいより。",
+    "right": "東京は大阪より大きい。",
+    "why": {
+     "en": "より follows the noun it compares with; the adjective comes last.",
+     "de": "より folgt auf das Vergleichsnomen; das Adjektiv steht am Ende.",
+     "zh": "より接在比较对象后，形容词放句末。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF202",
+    "label": "～ほど～ない",
+    "text": {
+     "en": "より says who is more; ほど…ない says one falls short.",
+     "de": "より sagt, wer mehr ist; ほど…ない, dass eines nicht heranreicht.",
+     "zh": "より说谁更胜；ほど…ない说一方比不上。"
+    }
+   },
+   "hook": {
+    "en": "Read AはBより as “A, compared from B”: A wins.",
+    "de": "AはBより: A übertrifft den Maßstab B.",
+    "zh": "AはBより：胜出的是A。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF200",
+   "label": "～と同じ・～と違う",
+   "gist": {
+    "en": "Same as, different from: と links the other side.",
+    "de": "Gleich wie, anders als: と nennt das Gegenstück.",
+    "zh": "和……一样、不一样：用と引出对象。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "と同じ"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "と同じくらい"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "と違って、"
+     },
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "叙述"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "同じ goes straight before a noun: 同じ会社",
+     "de": "同じ steht direkt vor dem Nomen: 同じ会社",
+     "zh": "同じ直接接名词：同じ会社"
+    },
+    {
+     "en": "同じくらい: to the same degree",
+     "de": "同じくらい: ebenso sehr",
+     "zh": "同じくらい：程度相当"
+    },
+    {
+     "en": "違う is a verb: 予想と違う結果",
+     "de": "違う ist ein Verb: 予想と違う結果",
+     "zh": "違う是动词：予想と違う結果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF200#1",
+     "tl": "今年の冬も、去年と同じくらい寒いね。",
+     "tr": {
+      "en": "This winter is just as cold as last year, isn't it.",
+      "de": "Dieser Winter ist genauso kalt wie letztes Jahr, oder?",
+      "zh": "今年冬天也和去年一样冷啊。"
+     },
+     "clip": "b7e76ea7540386bfc95a8ddc05c574df"
+    },
+    {
+     "ctx": "ja.gram.GF200#2",
+     "tl": "私は、お隣の方と同じ会社に勤めております。",
+     "tr": {
+      "en": "I work at the same company as my next-door neighbour.",
+      "de": "Ich arbeite in derselben Firma wie mein Nachbar.",
+      "zh": "我和隔壁邻居在同一家公司上班。"
+     },
+     "clip": "22f4a3ff51ab8b8a51a40ebf0bba2263"
+    },
+    {
+     "ctx": "ja.gram.GF200#4",
+     "tl": "新しい機械は、前のものと違って音がすごく静かだった。",
+     "tr": {
+      "en": "Unlike the old one, the new machine was really quiet.",
+      "de": "Anders als die alte war die neue Maschine sehr leise.",
+      "zh": "新机器和以前的不一样，声音很安静。"
+     },
+     "clip": "e36be41fd78243de3b66879ba8ddbaf7"
+    }
+   ],
+   "match": [
+    "と(同じ|違)"
+   ],
+   "mistake": {
+    "wrong": "私は兄と同じの学校に通っていました。",
+    "right": "私は兄と同じ学校に通っていました。",
+    "why": {
+     "en": "Before a noun, 同じ takes no の.",
+     "de": "Vor einem Nomen steht 同じ ohne の.",
+     "zh": "同じ修饰名词时不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "～ように",
+    "text": {
+     "en": "と同じ means identical; のように only means resembling.",
+     "de": "と同じ heißt identisch; のように nur „ähnlich wie“.",
+     "zh": "と同じ是相同；のように只是像。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF201",
+   "label": "～より～のほうが",
+   "gist": {
+    "en": "Which one wins: のほうが points at it.",
+    "de": "Welches gewinnt: のほうが zeigt darauf.",
+    "zh": "哪一方更胜：用のほうが指出。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "より"
+     },
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "のほうが"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "のほうが"
+     },
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "より"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ほう goes on the side that is more",
+     "de": "ほう steht bei dem, was mehr ist",
+     "zh": "ほう放在更胜的一方"
+    },
+    {
+     "en": "The two parts can swap places",
+     "de": "Die beiden Teile sind tauschbar",
+     "zh": "两部分顺序可换"
+    },
+    {
+     "en": "A natural answer to どちら: こっちのほうがいい",
+     "de": "Die natürliche Antwort auf どちら: こっちのほうがいい",
+     "zh": "回答どちら的提问时很自然：こっちのほうがいい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF201#1",
+     "tl": "この店では、昼より夜のほうが客が多いそうです。",
+     "tr": {
+      "en": "Apparently this restaurant has more customers in the evening than at lunchtime.",
+      "de": "In diesem Restaurant gibt es angeblich abends mehr Gäste als mittags.",
+      "zh": "据说这家店晚上的客人比中午多。"
+     },
+     "clip": "f9a46cc27d376dedebef3a1a1ea560ab"
+    },
+    {
+     "ctx": "ja.gram.GF201#2",
+     "tl": "こっちのシャツのほうが、あっちより安いよ。",
+     "tr": {
+      "en": "This shirt is cheaper than that one.",
+      "de": "Dieses Hemd ist billiger als das da drüben.",
+      "zh": "这件衬衫比那件便宜哦。"
+     },
+     "clip": "a93c32e192f9fd55abc92f486fa16b1b"
+    },
+    {
+     "ctx": "ja.gram.GF201#4",
+     "tl": "駅までは、バスより自転車のほうが早いですよ。",
+     "tr": {
+      "en": "To get to the station, a bike is faster than the bus.",
+      "de": "Zum Bahnhof ist man mit dem Fahrrad schneller als mit dem Bus.",
+      "zh": "去车站骑自行车比坐公交快。"
+     },
+     "clip": "741719b5503cb987b9e484f4419324eb"
+    }
+   ],
+   "match": [
+    "のほうが"
+   ],
+   "mistake": {
+    "wrong": "駅までは、バスより自転車ほうが早いです。",
+    "right": "駅までは、バスより自転車のほうが早いです。",
+    "why": {
+     "en": "ほう is a noun, so it links with の.",
+     "de": "ほう ist ein Nomen und wird mit の angeschlossen.",
+     "zh": "ほう是名词，要用の连接。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "With より alone the topic wins; のほうが puts the stress on the winner.",
+     "de": "Mit より allein gewinnt das Thema; のほうが betont den Gewinner.",
+     "zh": "单用より时主题胜出；のほうが强调胜出的一方。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF202",
+   "label": "～ほど～ない",
+   "gist": {
+    "en": "Not as … as: the first falls short of the second.",
+    "de": "Nicht so … wie: Das Erste reicht nicht ans Zweite.",
+    "zh": "不如……那么……：前者比不上后者。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "tl": "B"
+     },
+     {
+      "tl": "ほど"
+     },
+     {
+      "slot": {
+       "en": "negative form",
+       "de": "verneinte Form",
+       "zh": "否定形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Always with a negative: 多くない, 上がらなかった",
+     "de": "Immer verneint: 多くない, 上がらなかった",
+     "zh": "必须接否定：多くない、上がらなかった"
+    },
+    {
+     "en": "思ったほど…ない: not as … as expected",
+     "de": "思ったほど…ない: nicht so … wie gedacht",
+     "zh": "思ったほど…ない：不像想的那么……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF202#1",
+     "tl": "今月の注文は、先月ほど多くありません。",
+     "tr": {
+      "en": "This month's orders are not as many as last month's.",
+      "de": "Die Bestellungen diesen Monat sind nicht so zahlreich wie letzten Monat.",
+      "zh": "这个月的订单没有上个月那么多。"
+     },
+     "clip": "cd4fead93fa8402cfe3bcb8891b671c9"
+    },
+    {
+     "ctx": "ja.gram.GF202#3",
+     "tl": "今年の給料は、思ったほど上がらなかった。",
+     "tr": {
+      "en": "My pay this year didn't go up as much as I expected.",
+      "de": "Mein Gehalt ist dieses Jahr nicht so stark gestiegen wie erwartet.",
+      "zh": "今年的工资没有我想的涨得那么多。"
+     },
+     "clip": "e4db02e9dc0259b574bb541077187e92"
+    },
+    {
+     "ctx": "ja.gram.GF202#5",
+     "tl": "この映画は、前の映画ほど面白くなかったです。",
+     "tr": {
+      "en": "This film was not as interesting as the previous one.",
+      "de": "Dieser Film war nicht so spannend wie der vorige.",
+      "zh": "这部电影没有上一部那么有意思。"
+     },
+     "clip": "b8280eda175afafc8b623b315d43ce72"
+    }
+   ],
+   "match": [
+    "ほど"
+   ],
+   "mistake": {
+    "wrong": "今年の冬は去年ほど寒いです。",
+    "right": "今年の冬は去年ほど寒くないです。",
+    "why": {
+     "en": "This comparative ほど needs a negative ending.",
+     "de": "Dieses vergleichende ほど braucht eine Verneinung.",
+     "zh": "表示比较的ほど要接否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "より names who is ahead; ほど…ない starts from the one that falls short.",
+     "de": "より nennt, wer vorn liegt; ほど…ない geht vom Unterlegenen aus.",
+     "zh": "より说谁更胜一筹；ほど…ない从比不上的一方说起。"
+    }
+   },
+   "note": {
+    "en": "Affirmative ほど exists with another meaning, “to the extent”: 死ぬほど疲れた.",
+    "de": "Bejahtes ほど gibt es als „so sehr, dass“: 死ぬほど疲れた.",
+    "zh": "肯定句的ほど另有“到……程度”之意：死ぬほど疲れた。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF203",
+   "label": "～に比べて・～と比べると",
+   "gist": {
+    "en": "Compared with: an explicit, slightly formal comparison.",
+    "de": "Verglichen mit: ein ausdrücklicher, etwas förmlicher Vergleich.",
+    "zh": "与……相比：明确而稍正式的比较。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "standard",
+       "de": "Maßstab",
+       "zh": "比较基准"
+      }
+     },
+     {
+      "tl": "に比べて"
+     },
+     {
+      "slot": {
+       "en": "difference",
+       "de": "Unterschied",
+       "zh": "差别"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "standard",
+       "de": "Maßstab",
+       "zh": "比较基准"
+      }
+     },
+     {
+      "tl": "と比べると"
+     },
+     {
+      "slot": {
+       "en": "difference",
+       "de": "Unterschied",
+       "zh": "差别"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Good for years, places, figures",
+     "de": "Gut für Jahre, Orte, Zahlen",
+     "zh": "适合比较年份、地点、数据"
+    },
+    {
+     "en": "と比べると: “if you compare with …”",
+     "de": "と比べると: „wenn man mit … vergleicht“",
+     "zh": "と比べると：“要是跟……比”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF203#2",
+     "tl": "当店では、昨年に比べて野菜の価格が上がっております。",
+     "tr": {
+      "en": "At our restaurant, vegetable prices have risen compared with last year.",
+      "de": "In unserem Restaurant sind die Gemüsepreise im Vergleich zum Vorjahr gestiegen.",
+      "zh": "本店的蔬菜价格与去年相比有所上涨。"
+     },
+     "clip": "5a04ccbd6672c45fc754863ef8e41530"
+    },
+    {
+     "ctx": "ja.gram.GF203#3",
+     "tl": "駅前のスーパーは、ほかの店と比べると少し高かった。",
+     "tr": {
+      "en": "The supermarket by the station was a bit pricier compared with other shops.",
+      "de": "Der Supermarkt am Bahnhof war im Vergleich zu anderen Läden etwas teurer.",
+      "zh": "车站前的超市跟别的店比起来稍微贵一点。"
+     },
+     "clip": "cfb73d3f0faa6b02f9179450cccae0dc"
+    },
+    {
+     "ctx": "ja.gram.GF203#7",
+     "tl": "今年の夏は、去年に比べて雨が少ないです。",
+     "tr": {
+      "en": "Compared to last year, there is little rain this summer.",
+      "de": "Im Vergleich zum letzten Jahr regnet es diesen Sommer wenig.",
+      "zh": "和去年相比，今年夏天雨水较少。"
+     },
+     "clip": "f3766be9338ab01472c4d38410c08388"
+    }
+   ],
+   "match": [
+    "(に比べ|と比べ)"
+   ],
+   "mistake": {
+    "wrong": "去年を比べて、雨が少ないです。",
+    "right": "去年に比べて、雨が少ないです。",
+    "why": {
+     "en": "The set phrase is に比べて or と比べて, never を.",
+     "de": "Die feste Wendung ist に比べて oder と比べて, nie mit を.",
+     "zh": "固定说法是に比べて或と比べて，不用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "より is the short everyday form; に比べて spells out the comparison.",
+     "de": "より ist kurz und alltäglich; に比べて macht den Vergleich ausdrücklich.",
+     "zh": "より简短日常；に比べて把比较说得更明确。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF204",
+   "label": "～のに対して",
+   "gist": {
+    "en": "Whereas: two facts set side by side as opposites.",
+    "de": "Während dagegen: zwei Tatsachen als Gegensatz.",
+    "zh": "而……则：把两件事实对照起来。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb, い-adjective",
+       "de": "Verb, い-Adjektiv",
+       "zh": "动词、い形容词"
+      }
+     },
+     {
+      "tl": "のに対して、"
+     },
+     {
+      "slot": {
+       "en": "the opposite",
+       "de": "Gegenstück",
+       "zh": "相反情况"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun, な-adjective",
+       "de": "Nomen, な-Adjektiv",
+       "zh": "名词、な形容词"
+      }
+     },
+     {
+      "tl": "なのに対して、"
+     },
+     {
+      "slot": {
+       "en": "the opposite",
+       "de": "Gegenstück",
+       "zh": "相反情况"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two subjects or two periods side by side",
+     "de": "Zwei Personen oder Zeiträume nebeneinander",
+     "zh": "两个主体或两个时期并列"
+    },
+    {
+     "en": "Neutral: no complaint, no surprise",
+     "de": "Sachlich: keine Klage, keine Überraschung",
+     "zh": "客观对比，不含抱怨或意外"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF204#2",
+     "tl": "昨年は苦情が十件だったのに対して、今年は三十件を超えております。",
+     "tr": {
+      "en": "Whereas there were ten complaints last year, this year there have been over thirty.",
+      "de": "Während es letztes Jahr zehn Beschwerden gab, sind es dieses Jahr über dreißig.",
+      "zh": "去年投诉为十件，而今年已超过三十件。"
+     },
+     "clip": "8e18a77470fcd9aecd62229fa0e075f2"
+    },
+    {
+     "ctx": "ja.gram.GF204#3",
+     "tl": "兄が写真部なのに対して、弟は音楽部に入った。",
+     "tr": {
+      "en": "The older brother is in the photography club, whereas the younger one joined the music club.",
+      "de": "Der ältere Bruder ist im Fotoclub, der jüngere dagegen ist dem Musikclub beigetreten.",
+      "zh": "哥哥在摄影部，而弟弟加入了音乐部。"
+     },
+     "clip": "c83a41327e6d16d18291a6d29d96611a"
+    },
+    {
+     "ctx": "ja.gram.GF204#5",
+     "tl": "第一工場の不良率が下がったのに対して、第二工場は上がっております。",
+     "tr": {
+      "en": "Whereas the defect rate at the first plant has fallen, at the second plant it has risen.",
+      "de": "Während die Fehlerquote im ersten Werk gesunken ist, ist sie im zweiten gestiegen.",
+      "zh": "第一工厂的不良率下降了，而第二工厂却上升了。"
+     },
+     "clip": "90666b82c1941d64f2aa7ee8763b62b7"
+    }
+   ],
+   "match": [
+    "のに対して"
+   ],
+   "mistake": {
+    "wrong": "兄が写真部のに対して、弟は音楽部に入った。",
+    "right": "兄が写真部なのに対して、弟は音楽部に入った。",
+    "why": {
+     "en": "A noun needs な before のに対して.",
+     "de": "Nach einem Nomen steht な vor のに対して.",
+     "zh": "名词接のに対して要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF077",
+    "label": "～のに",
+    "text": {
+     "en": "のに says “even though!” with disappointment; のに対して just compares.",
+     "de": "のに heißt „obwohl doch!“ mit Enttäuschung; のに対して vergleicht nur.",
+     "zh": "のに带“明明……却”的不满；のに対して只是对比。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF205",
+   "label": "～というより",
+   "gist": {
+    "en": "“Not so much X as Y”: you correct your choice of word.",
+    "de": "„Weniger X als vielmehr Y“: ein passenderes Wort.",
+    "zh": "“与其说是X，不如说是Y”：换个更贴切的说法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "first word",
+       "de": "erstes Wort",
+       "zh": "前一说法"
+      }
+     },
+     {
+      "tl": "というより"
+     },
+     {
+      "slot": {
+       "en": "better word",
+       "de": "besseres Wort",
+       "zh": "更贴切的说法"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "X is not quite right; Y fits better",
+     "de": "X trifft es nicht ganz; Y passt besser",
+     "zh": "X不太贴切，Y更合适"
+    },
+    {
+     "en": "Nouns and adjectives attach directly: 先生というより",
+     "de": "Nomen und Adjektive direkt: 先生というより",
+     "zh": "名词、形容词直接接：先生というより"
+    },
+    {
+     "en": "Often ends with みたい, ようだ, くらい",
+     "de": "Oft endet es auf みたい, ようだ, くらい",
+     "zh": "句末常用みたい、ようだ、くらい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF205#1",
+     "tl": "あの二人は、友達というより兄弟みたいだった。",
+     "tr": {
+      "en": "Those two were more like brothers than friends.",
+      "de": "Die beiden waren eher wie Brüder als wie Freunde.",
+      "zh": "那两个人与其说是朋友，不如说更像兄弟。"
+     },
+     "clip": "83a95052cd88cd655243e88a8cf4b9f8"
+    },
+    {
+     "ctx": "ja.gram.GF205#3",
+     "tl": "この掃除機は、静かというより、ほとんど音がしません。",
+     "tr": {
+      "en": "This vacuum cleaner isn't so much quiet as almost silent.",
+      "de": "Dieser Staubsauger ist nicht nur leise, sondern fast lautlos.",
+      "zh": "这台吸尘器与其说安静，不如说几乎没有声音。"
+     },
+     "clip": "e408147f5f5f3056d71568826306b888"
+    },
+    {
+     "ctx": "ja.gram.GF205#7",
+     "tl": "今日は、暖かいというより、少し暑いくらいです。",
+     "tr": {
+      "en": "Today it is not so much warm as a little hot.",
+      "de": "Heute ist es nicht so sehr warm, sondern eher schon etwas heiß.",
+      "zh": "今天与其说暖和，不如说有点热。"
+     },
+     "clip": "349d4ef02760b8f2059aa1a7f28be62b"
+    }
+   ],
+   "match": [
+    "というより"
+   ],
+   "mistake": {
+    "wrong": "彼は先生というよりに、友達のようです。",
+    "right": "彼は先生というより、友達のようです。",
+    "why": {
+     "en": "というより is complete as it is; no に follows.",
+     "de": "というより ist schon vollständig; kein に danach.",
+     "zh": "というより本身已完整，后面不加に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "より compares how much; というより compares which word fits.",
+     "de": "より vergleicht das Maß; というより, welches Wort passt.",
+     "zh": "より比较程度；というより比较哪种说法对。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G214",
+   "label": "～にひきかえ",
+   "gist": {
+    "en": "In sharp contrast to: with praise or blame in it.",
+    "de": "Ganz im Gegensatz zu: mit Lob oder Tadel darin.",
+    "zh": "与……截然相反：带有褒贬评价。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にひきかえ"
+     },
+     {
+      "slot": {
+       "en": "the opposite",
+       "de": "Gegenteil",
+       "zh": "相反情况"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause + の",
+       "de": "Nebensatz + の",
+       "zh": "简体句＋の"
+      }
+     },
+     {
+      "tl": "にひきかえ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "One side is clearly better than the other",
+     "de": "Eine Seite ist klar besser als die andere",
+     "zh": "两方优劣分明"
+    },
+    {
+     "en": "After a な-adjective or noun clause: なのにひきかえ",
+     "de": "Nach な-Adjektiv oder Nomensatz: なのにひきかえ",
+     "zh": "接な形容词或名词句：なのにひきかえ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G214#1",
+     "tl": "昨年にひきかえ、今年は不良品がほとんど出ませんでした。",
+     "tr": {
+      "en": "In contrast to last year, there were almost no defective products this year.",
+      "de": "Im Gegensatz zum Vorjahr gab es dieses Jahr kaum fehlerhafte Produkte.",
+      "zh": "与去年相反，今年几乎没有出现不良品。"
+     },
+     "clip": "60088b87f34614d2900c74dbeddbf5e9"
+    },
+    {
+     "ctx": "ja.gram.G214#3",
+     "tl": "前の店にひきかえ、こちらは料理も接客も申し分ございません。",
+     "tr": {
+      "en": "In contrast to the previous restaurant, both the food and service here are impeccable.",
+      "de": "Im Gegensatz zum vorigen Lokal sind hier Essen und Service tadellos.",
+      "zh": "和之前那家店相比，这里的菜和服务都无可挑剔。"
+     },
+     "clip": "72c1dca4cd0aedf87344a5fd7773cbe2"
+    },
+    {
+     "ctx": "ja.gram.G214#7",
+     "tl": "兄が慎重なのにひきかえ、弟は何でもすぐに決めてしまいます。",
+     "tr": {
+      "en": "In contrast to my older brother, who is careful, my younger brother decides everything right away.",
+      "de": "Im Gegensatz zu meinem vorsichtigen älteren Bruder entscheidet mein jüngerer Bruder alles sofort.",
+      "zh": "和谨慎的哥哥相反，弟弟什么事都马上就决定。"
+     },
+     "clip": "38b5e586cb4901cf68c7e35fb6ac7ce2"
+    }
+   ],
+   "match": [
+    "にひきかえ"
+   ],
+   "mistake": {
+    "wrong": "兄が慎重のにひきかえ、弟は何でもすぐに決めます。",
+    "right": "兄が慎重なのにひきかえ、弟は何でもすぐに決めます。",
+    "why": {
+     "en": "A な-adjective keeps な before の.",
+     "de": "Ein な-Adjektiv behält な vor の.",
+     "zh": "な形容词接の时要保留な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF204",
+    "label": "～のに対して",
+    "text": {
+     "en": "のに対して reports a difference; にひきかえ also judges it.",
+     "de": "のに対して stellt den Unterschied fest; にひきかえ wertet ihn.",
+     "zh": "のに対して只陈述差异；にひきかえ还带评价。"
+    }
+   },
+   "note": {
+    "en": "Stiff; in chat people say と違って.",
+    "de": "Gehoben; im Gespräch sagt man と違って.",
+    "zh": "较书面；口语说と違って。"
+   }
+  },
+  {
+   "unit": "ja.gram.G215",
+   "label": "～反面・～一方で",
+   "gist": {
+    "en": "Two sides of one thing: good here, less good there.",
+    "de": "Zwei Seiten einer Sache: hier gut, dort weniger.",
+    "zh": "同一事物的两面：一面好，一面不足。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "反面、"
+     },
+     {
+      "slot": {
+       "en": "the other side",
+       "de": "Kehrseite",
+       "zh": "另一面"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "一方で、"
+     },
+     {
+      "slot": {
+       "en": "another fact",
+       "de": "weitere Tatsache",
+       "zh": "另一情况"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "反面: opposite sides of the same subject",
+     "de": "反面: Kehrseiten desselben Gegenstands",
+     "zh": "反面：同一主体的正反两面"
+    },
+    {
+     "en": "一方で also works with two different subjects",
+     "de": "一方で geht auch bei zwei verschiedenen Subjekten",
+     "zh": "一方で也可用于两个不同主体"
+    },
+    {
+     "en": "な-adjective: 便利な反面",
+     "de": "な-Adjektiv: 便利な反面",
+     "zh": "な形容词：便利な反面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G215#1",
+     "tl": "彼は優しい反面、少し頑固なところもある。",
+     "tr": {
+      "en": "He is kind, but on the other hand he can be a bit stubborn.",
+      "de": "Er ist freundlich, andererseits aber auch etwas stur.",
+      "zh": "他很温柔，但另一方面也有点固执。"
+     },
+     "clip": "2e46a77417facc35380cba2da6783885"
+    },
+    {
+     "ctx": "ja.gram.G215#2",
+     "tl": "あの病院は近くて便利な反面、予約がなかなか取れないんだ。",
+     "tr": {
+      "en": "That hospital is close and convenient, but it is hard to get an appointment.",
+      "de": "Die Klinik ist nah und praktisch, aber man bekommt kaum einen Termin.",
+      "zh": "那家医院离得近很方便，但另一方面很难预约。"
+     },
+     "clip": "fb1d4ad032ebd9951fe4dc05becb3957"
+    },
+    {
+     "ctx": "ja.gram.G215#4",
+     "tl": "航空便は速い反面、送料がかなり高くなります。",
+     "tr": {
+      "en": "Airmail is fast, but the shipping cost is much higher.",
+      "de": "Luftfracht ist schnell, aber die Versandkosten sind deutlich höher.",
+      "zh": "航空邮件速度快，但运费要贵很多。"
+     },
+     "clip": "24266da6e52f31c5a3a7bf5a11327a12"
+    }
+   ],
+   "match": [
+    "反面",
+    "一方"
+   ],
+   "mistake": {
+    "wrong": "都会の生活は便利の反面、自然が少ないです。",
+    "right": "都会の生活は便利な反面、自然が少ないです。",
+    "why": {
+     "en": "反面 connects to a な-adjective with な, not の.",
+     "de": "Nach einem な-Adjektiv steht な反面, nicht の反面.",
+     "zh": "な形容词接反面要用な，不用の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G216",
+    "label": "～かわりに",
+    "text": {
+     "en": "反面 describes two sides; かわりに swaps or trades one thing for another.",
+     "de": "反面 beschreibt zwei Seiten; かわりに tauscht oder ersetzt.",
+     "zh": "反面描述两面性；かわりに是替换或交换。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G216",
+   "label": "～かわりに",
+   "gist": {
+    "en": "Instead of, or in exchange for.",
+    "de": "Statt oder als Gegenleistung für.",
+    "zh": "代替……，或作为交换。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のかわりに"
+     },
+     {
+      "slot": {
+       "en": "substitute",
+       "de": "Ersatz",
+       "zh": "替代做法"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain verb",
+       "de": "Verb (Grundform)",
+       "zh": "动词简体"
+      }
+     },
+     {
+      "tl": "かわりに"
+     },
+     {
+      "slot": {
+       "en": "give or get back",
+       "de": "Gegenleistung",
+       "zh": "交换条件"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Replacement: 電話のかわりにメール",
+     "de": "Ersatz: 電話のかわりにメール",
+     "zh": "替代：電話のかわりにメール"
+    },
+    {
+     "en": "Trade: you do A, and get or give B",
+     "de": "Tausch: Man tut A und bekommt oder gibt B",
+     "zh": "交换：做了A，换来或给出B"
+    },
+    {
+     "en": "A verb, also negated, attaches directly",
+     "de": "Verben, auch verneint, schließen direkt an",
+     "zh": "动词（含否定形）直接接"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G216#2",
+     "tl": "今回は値引きをしないかわりに、送料を無料にいたします。",
+     "tr": {
+      "en": "This time, instead of a discount, we will make shipping free.",
+      "de": "Diesmal gibt es statt eines Rabatts kostenlosen Versand.",
+      "zh": "这次不打折，但作为补偿免收运费。"
+     },
+     "clip": "781c4c74bed2d9858544ff8b57bc058f"
+    },
+    {
+     "ctx": "ja.gram.G216#3",
+     "tl": "残業するかわりに、来週一日休みをもらうことにしたよ。",
+     "tr": {
+      "en": "In exchange for working overtime, I'm taking a day off next week.",
+      "de": "Im Gegenzug für die Überstunden nehme ich nächste Woche einen Tag frei.",
+      "zh": "作为加班的交换，我决定下周休一天。"
+     },
+     "clip": "f51a136dfac57079c447e6a4a9c1af4b"
+    },
+    {
+     "ctx": "ja.gram.G216#4",
+     "tl": "電話のかわりに、メールでご連絡いただけますか。",
+     "tr": {
+      "en": "Could you contact us by email instead of by phone?",
+      "de": "Könnten Sie uns statt telefonisch per E-Mail kontaktieren?",
+      "zh": "能否用邮件代替电话与我们联系？"
+     },
+     "clip": "fcff3d66ba7631a96524cce5649b6579"
+    }
+   ],
+   "match": [
+    "かわりに"
+   ],
+   "mistake": {
+    "wrong": "電話かわりに、メールで連絡してください。",
+    "right": "電話のかわりに、メールで連絡してください。",
+    "why": {
+     "en": "After a noun you need の.",
+     "de": "Nach einem Nomen braucht es の.",
+     "zh": "名词后要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G215",
+    "label": "～反面",
+    "text": {
+     "en": "かわりに is an exchange someone arranges; 反面 is a built-in downside.",
+     "de": "かわりに ist ein Tausch; 反面 eine Kehrseite, die in der Sache liegt.",
+     "zh": "かわりに是交换或替代；反面是事物本身的另一面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G217",
+   "label": "～にもまして",
+   "gist": {
+    "en": "Even more than something that was already a lot.",
+    "de": "Noch mehr als etwas, das schon viel war.",
+    "zh": "比本来就很突出的情况更甚。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "usual, last year",
+       "de": "sonst, Vorjahr",
+       "zh": "往常、去年"
+      }
+     },
+     {
+      "tl": "にもまして"
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "何にもまして"
+     },
+     {
+      "slot": {
+       "en": "what matters most",
+       "de": "das Wichtigste",
+       "zh": "最重要的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With past or usual times: いつ, 例年, 前回",
+     "de": "Mit früheren oder üblichen Zeiten: いつ, 例年, 前回",
+     "zh": "常接以往或平常：いつ、例年、前回"
+    },
+    {
+     "en": "何にもまして: above all else",
+     "de": "何にもまして: vor allem anderen",
+     "zh": "何にもまして：比什么都……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G217#1",
+     "tl": "年末の商店街は、いつにもましてにぎやかでした。",
+     "tr": {
+      "en": "The shopping street at the end of the year was even livelier than usual.",
+      "de": "Die Einkaufsstraße war zum Jahresende noch belebter als sonst.",
+      "zh": "年末的商店街比平时更加热闹。"
+     },
+     "clip": "f6ae9c04a6d535e92eb63525da5cb809"
+    },
+    {
+     "ctx": "ja.gram.G217#2",
+     "tl": "今年の夏は、去年にもまして暑かった。",
+     "tr": {
+      "en": "This summer was even hotter than last year.",
+      "de": "Dieser Sommer war noch heißer als der letzte.",
+      "zh": "今年夏天比去年还要热。"
+     },
+     "clip": "ffedf8d4eb592bdb4f5b933d11741d2d"
+    },
+    {
+     "ctx": "ja.gram.G217#8",
+     "tl": "何にもまして、皆様の健康を第一に考えております。",
+     "tr": {
+      "en": "Above all else, we put everyone's health first.",
+      "de": "Mehr als alles andere steht für uns die Gesundheit aller an erster Stelle.",
+      "zh": "我们比什么都更重视各位的健康。"
+     },
+     "clip": "7c6e683bf584b018ffa09af74b783bc1"
+    }
+   ],
+   "match": [
+    "にもまして"
+   ],
+   "mistake": {
+    "wrong": "今年の夏は、去年もまして暑かった。",
+    "right": "今年の夏は、去年にもまして暑かった。",
+    "why": {
+     "en": "The pattern is にもまして; do not drop に.",
+     "de": "Die Form ist にもまして; に nicht weglassen.",
+     "zh": "句型是にもまして，に不能省。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF199",
+    "label": "～より",
+    "text": {
+     "en": "より just compares; にもまして implies the standard was already high.",
+     "de": "より vergleicht nur; にもまして setzt schon viel voraus.",
+     "zh": "より只是比较；にもまして暗含基准本已很高。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G218",
+   "label": "～ほど～はない",
+   "gist": {
+    "en": "Nothing is as … as X: X tops everything.",
+    "de": "Nichts ist so … wie X: X übertrifft alles.",
+    "zh": "没有比X更……的了。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "X"
+     },
+     {
+      "tl": "ほど"
+     },
+     {
+      "slot": {
+       "en": "adjective + noun",
+       "de": "Adjektiv + Nomen",
+       "zh": "形容词＋名词"
+      }
+     },
+     {
+      "tl": "はない"
+     }
+    ],
+    [
+     {
+      "tl": "X"
+     },
+     {
+      "tl": "ほど"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "ものはない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The praised or blamed thing comes before ほど",
+     "de": "Das Hervorgehobene steht vor ほど",
+     "zh": "要突出的事物放在ほど前"
+    },
+    {
+     "en": "End: はない, はありません, はいない (people)",
+     "de": "Schluss: はない, はありません, はいない (Personen)",
+     "zh": "句末：はない、はありません，指人用はいない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G218#1",
+     "tl": "この町で、駅前のパン屋ほどおいしい店はない。",
+     "tr": {
+      "en": "In this town, no shop is as good as the bakery in front of the station.",
+      "de": "In dieser Stadt ist kein Laden so gut wie die Bäckerei vor dem Bahnhof.",
+      "zh": "在这个镇上，没有哪家店比车站前的面包店更好吃。"
+     },
+     "clip": "1c8d01a609170bf2098d8fe6ced3c808"
+    },
+    {
+     "ctx": "ja.gram.G218#3",
+     "tl": "生産計画において、正確な需要予測ほど重要なものはありません。",
+     "tr": {
+      "en": "In production planning, nothing is as important as an accurate demand forecast.",
+      "de": "Bei der Produktionsplanung ist nichts so wichtig wie eine genaue Nachfrageprognose.",
+      "zh": "在生产计划中，没有什么比准确的需求预测更重要。"
+     },
+     "clip": "4bd4767fb02b4269decedca34599987a"
+    },
+    {
+     "ctx": "ja.gram.G218#5",
+     "tl": "週末に家族で食べるカレーほどほっとするものはないね。",
+     "tr": {
+      "en": "Nothing is as comforting as eating curry with the family at the weekend.",
+      "de": "Nichts ist so gemütlich wie Curry mit der Familie am Wochenende.",
+      "zh": "没有什么比周末和家人一起吃咖喱更让人放松的了。"
+     },
+     "clip": "3a2d5297e64642fdde0df5c33890c4d6"
+    }
+   ],
+   "match": [
+    "ほど"
+   ],
+   "mistake": {
+    "wrong": "家族ほど大切なものはある。",
+    "right": "家族ほど大切なものはない。",
+    "why": {
+     "en": "The meaning “the most” comes from the negative ending.",
+     "de": "„Am meisten“ entsteht erst durch die Verneinung.",
+     "zh": "“最……”的意思来自句末的否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF202",
+    "label": "～ほど～ない",
+    "text": {
+     "en": "AはBほど…ない compares two; Xほど…はない puts X first of all.",
+     "de": "AはBほど…ない vergleicht zwei; Xほど…はない stellt X über alles.",
+     "zh": "AはBほど…ない是两者比较；Xほど…はない是X居首。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G219",
+   "label": "～に越したことはない",
+   "gist": {
+    "en": "It is best if …: nothing beats it, though it is not a must.",
+    "de": "Am besten ist …: besser geht nicht, aber kein Muss.",
+    "zh": "最好是……：再好不过，但并非必须。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form, ない-form",
+       "de": "Grundform, ない-Form",
+       "zh": "辞书形、ない形"
+      }
+     },
+     {
+      "tl": "に越したことはない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective, noun",
+       "de": "い-Adjektiv, Nomen",
+       "zh": "い形容词、名词"
+      }
+     },
+     {
+      "tl": "に越したことはない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common-sense advice: 早いに越したことはない",
+     "de": "Vernünftiger Rat: 早いに越したことはない",
+     "zh": "常理上的建议：早いに越したことはない"
+    },
+    {
+     "en": "Often followed by が: “ideally, but …”",
+     "de": "Oft mit が: „am liebsten schon, aber …“",
+     "zh": "常接が：“当然最好，但是……”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G219#1",
+     "tl": "道具は軽いに越したことはないよ。",
+     "tr": {
+      "en": "It's best if the equipment is light.",
+      "de": "Am besten ist es, wenn die Ausrüstung leicht ist.",
+      "zh": "工具当然是越轻越好。"
+     },
+     "clip": "4424b33f35f2383b7e91825faf4194a0"
+    },
+    {
+     "ctx": "ja.gram.G219#2",
+     "tl": "納期は早いに越したことはありませんが、品質が第一です。",
+     "tr": {
+      "en": "An early delivery date is of course best, but quality comes first.",
+      "de": "Ein früher Liefertermin ist natürlich am besten, aber Qualität steht an erster Stelle.",
+      "zh": "交货期当然越早越好，但质量第一。"
+     },
+     "clip": "1717b1b2d6bebccc389db1309513bcab"
+    },
+    {
+     "ctx": "ja.gram.G219#4",
+     "tl": "健康のためには、早く寝るに越したことはないよね。",
+     "tr": {
+      "en": "For your health, going to bed early is best, right?",
+      "de": "Für die Gesundheit ist früh schlafen gehen wohl das Beste.",
+      "zh": "为了健康，早点睡总是最好的吧。"
+     },
+     "clip": "f46c4c35d4889396342b07ebbb9ce86a"
+    }
+   ],
+   "match": [
+    "に越したことは"
+   ],
+   "mistake": {
+    "wrong": "道具は軽くに越したことはない。",
+    "right": "道具は軽いに越したことはない。",
+    "why": {
+     "en": "An い-adjective keeps its plain form in い before に.",
+     "de": "Ein い-Adjektiv bleibt vor に in der Form auf い.",
+     "zh": "い形容词在に前保持以い结尾的原形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G088",
+    "label": "～に限る",
+    "text": {
+     "en": "に限る says confidently “this is the thing”; に越したことはない is cautious.",
+     "de": "に限る: „nur so ist es richtig“; に越したことはない ist vorsichtig.",
+     "zh": "に限る语气肯定“就得这样”；に越したことはない较委婉。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G220",
+   "label": "～にひとしい・～も同然",
+   "gist": {
+    "en": "As good as: practically the same as something worse.",
+    "de": "So gut wie: praktisch dasselbe wie etwas Schlimmeres.",
+    "zh": "几乎等于：实际上与某种状态无异。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にひとしい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "も同然だ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "past / ない-form",
+       "de": "Vergangenheit / ない-Form",
+       "zh": "过去形／ない形"
+      }
+     },
+     {
+      "tl": "も同然だ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Not literal equality: a strong judgement",
+     "de": "Keine echte Gleichheit, sondern ein hartes Urteil",
+     "zh": "并非真正相等，而是强烈的评价"
+    },
+    {
+     "en": "Often negative: ないも同然, ただも同然 (almost free)",
+     "de": "Oft negativ: ないも同然; auch ただも同然 (fast umsonst)",
+     "zh": "多为负面：ないも同然；也说ただも同然（等于白送）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G220#1",
+     "tl": "こんな薄いお茶、ほとんど水にひとしいよ。",
+     "tr": {
+      "en": "Tea this weak is basically the same as water.",
+      "de": "So dünner Tee ist praktisch dasselbe wie Wasser.",
+      "zh": "这么淡的茶，简直跟水差不多。"
+     },
+     "clip": "b18d132372eaafc32767ae94f0f172f8"
+    },
+    {
+     "ctx": "ja.gram.G220#2",
+     "tl": "移動ばかりで、商談の時間はないも同然でございました。",
+     "tr": {
+      "en": "It was all travel, so there was practically no time for business talks.",
+      "de": "Es war nur Reiserei, Zeit für Verhandlungen gab es so gut wie keine.",
+      "zh": "一直在路上，几乎等于没有洽谈的时间。"
+     },
+     "clip": "f8438555a125661b84472bfb91e547a5"
+    },
+    {
+     "ctx": "ja.gram.G220#4",
+     "tl": "返事が来ないなんて、無視されたも同然だ。",
+     "tr": {
+      "en": "Not getting a reply is as good as being ignored.",
+      "de": "Keine Antwort zu bekommen ist so gut wie ignoriert zu werden.",
+      "zh": "一直没有回复，简直等于被无视了。"
+     },
+     "clip": "6ba608608c7935e0044ef96d76eb3909"
+    }
+   ],
+   "match": [
+    "にひとしい",
+    "同然"
+   ],
+   "mistake": {
+    "wrong": "こんな薄いお茶、水がひとしいよ。",
+    "right": "こんな薄いお茶、水にひとしいよ。",
+    "why": {
+     "en": "ひとしい takes what it equals with に.",
+     "de": "ひとしい nimmt das Gleichgesetzte mit に.",
+     "zh": "ひとしい用に提示相当于什么。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G132",
+    "label": "～にほかならない",
+    "text": {
+     "en": "にほかならない says it truly is that; にひとしい says it is nearly that.",
+     "de": "にほかならない: es ist genau das; にひとしい: es ist fast das.",
+     "zh": "にほかならない是“正是”；にひとしい是“几乎等于”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G221",
+   "label": "～というより（むしろ）",
+   "gist": {
+    "en": "Reject a label gently and offer a closer one, often with むしろ.",
+    "de": "Eine Bezeichnung sanft ersetzen, oft mit むしろ.",
+    "zh": "委婉否定一个说法，换个更贴切的，常配むしろ。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "expected word",
+       "de": "naheliegendes Wort",
+       "zh": "一般的说法"
+      }
+     },
+     {
+      "tl": "というより"
+     },
+     {
+      "slot": {
+       "en": "closer word",
+       "de": "treffenderes Wort",
+       "zh": "更贴切的说法"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "expected word",
+       "de": "naheliegendes Wort",
+       "zh": "一般的说法"
+      }
+     },
+     {
+      "tl": "というより、むしろ"
+     },
+     {
+      "slot": {
+       "en": "the reverse",
+       "de": "eher das",
+       "zh": "反倒是"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Describing places, people, weather, moods",
+     "de": "Orte, Menschen, Wetter, Stimmungen beschreiben",
+     "zh": "描述地方、人、天气、气氛"
+    },
+    {
+     "en": "A verb can precede it: 休むというより",
+     "de": "Auch nach Verben: 休むというより",
+     "zh": "也可接动词：休むというより"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G221#2",
+     "tl": "あの店は高級というより、気軽に入れる感じだったよ。",
+     "tr": {
+      "en": "That restaurant felt less like a fancy place and more like somewhere you can just drop in.",
+      "de": "Das Restaurant war weniger edel als eher ein Ort, wo man einfach mal reingehen kann.",
+      "zh": "那家店与其说高档，不如说是可以随意进去的感觉。"
+     },
+     "clip": "3408f349bbda6d7ffec9c8f3b057df35"
+    },
+    {
+     "ctx": "ja.gram.G221#3",
+     "tl": "その店は商店というより、小さな美術館のようであった。",
+     "tr": {
+      "en": "The shop was less a store than a small art museum.",
+      "de": "Der Laden glich weniger einem Geschäft als einem kleinen Kunstmuseum.",
+      "zh": "那家店与其说是商店，倒更像一座小美术馆。"
+     },
+     "clip": "a1eb4e6ee164f372d5786672644ba919"
+    },
+    {
+     "ctx": "ja.gram.G221#5",
+     "tl": "うちの近所は静かというより、ちょっと寂しいかな。",
+     "tr": {
+      "en": "My neighbourhood isn't so much quiet as a bit lonely, I guess.",
+      "de": "Meine Nachbarschaft ist eher ein bisschen einsam als ruhig, würde ich sagen.",
+      "zh": "我家附近与其说安静，不如说有点冷清吧。"
+     },
+     "clip": "71fc4fac53bd4316eb518500f135d6da"
+    }
+   ],
+   "match": [
+    "というより"
+   ],
+   "mistake": {
+    "wrong": "うちの近所は静かでというより、ちょっと寂しいかな。",
+    "right": "うちの近所は静かというより、ちょっと寂しいかな。",
+    "why": {
+     "en": "Put the plain word before というより, not the て-form.",
+     "de": "Vor というより steht das Wort selbst, nicht die て-Form.",
+     "zh": "というより前用词的原形，不用て形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G023",
+    "label": "～といっても",
+    "text": {
+     "en": "というより swaps the label; といっても keeps it but limits it.",
+     "de": "というより tauscht das Wort; といっても behält es, schränkt aber ein.",
+     "zh": "というより是换说法；といっても是承认后加以限定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G222",
+   "label": "～くらいなら・～ぐらいなら",
+   "gist": {
+    "en": "Rather than put up with X, I would do Y.",
+    "de": "Bevor ich X tue, lieber Y.",
+    "zh": "与其做X，宁可做Y。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "くらいなら"
+     },
+     {
+      "tl": "Y"
+     },
+     {
+      "tl": "ほうがいい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "ぐらいなら"
+     },
+     {
+      "slot": {
+       "en": "I would rather …",
+       "de": "lieber …",
+       "zh": "宁愿……"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "X is something you clearly dislike",
+     "de": "X ist etwas, das man klar ablehnt",
+     "zh": "X是说话人明显不愿接受的事"
+    },
+    {
+     "en": "The second part states a preference: ほうがいい, たい, よう",
+     "de": "Danach eine Vorliebe: ほうがいい, たい, よう",
+     "zh": "后项表达取舍意愿：ほうがいい、たい、よう"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G222#1",
+     "tl": "不良品を出すくらいなら、納期を延ばしたほうがよいと考えます。",
+     "tr": {
+      "en": "Rather than ship defective goods, I think we should extend the delivery date.",
+      "de": "Bevor wir fehlerhafte Ware ausliefern, sollten wir lieber den Liefertermin verschieben.",
+      "zh": "与其出不良品，我认为不如推迟交货期。"
+     },
+     "clip": "96f39b7513a31afa30f8b75110a957eb"
+    },
+    {
+     "ctx": "ja.gram.G222#2",
+     "tl": "高い店で買うくらいなら、安くなるまで待ちたいです。",
+     "tr": {
+      "en": "Rather than buy at an expensive shop, I'd wait until it gets cheaper.",
+      "de": "Bevor ich in einem teuren Laden kaufe, warte ich lieber, bis es billiger wird.",
+      "zh": "与其在贵的店买，我宁愿等到降价。"
+     },
+     "clip": "fdb04011b6cc9283040f44f148f3f9f1"
+    },
+    {
+     "ctx": "ja.gram.G222#3",
+     "tl": "渋滞の中を出かけるくらいなら、家でゆっくりしようよ。",
+     "tr": {
+      "en": "Rather than go out into the traffic jams, let's just relax at home.",
+      "de": "Bevor wir uns in den Stau stellen, machen wir es uns lieber zu Hause gemütlich.",
+      "zh": "与其在堵车中出门，不如在家好好休息吧。"
+     },
+     "clip": "635a0492f7133474b455bcb2baab03e2"
+    }
+   ],
+   "match": [
+    "(くらい|ぐらい)なら"
+   ],
+   "mistake": {
+    "wrong": "何時間も待ったくらいなら、予約したほうがいい。",
+    "right": "何時間も待つくらいなら、予約したほうがいい。",
+    "why": {
+     "en": "The rejected action stays in the dictionary form.",
+     "de": "Die abgelehnte Handlung steht in der Grundform.",
+     "zh": "被否定的行为用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF201",
+    "label": "～より～のほうが",
+    "text": {
+     "en": "より weighs two options calmly; くらいなら treats the first as unacceptable.",
+     "de": "より wägt ruhig ab; くらいなら verwirft die erste Möglichkeit.",
+     "zh": "より是平静比较；くらいなら是坚决排斥前者。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G223",
+   "label": "～ば～ほど",
+   "gist": {
+    "en": "The more …, the more …: one grows with the other.",
+    "de": "Je …, desto …: Eins wächst mit dem anderen.",
+    "zh": "越……越……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     },
+     {
+      "slot": {
+       "en": "same word + ほど",
+       "de": "gleiches Wort + ほど",
+       "zh": "同一词＋ほど"
+      }
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "～ければ"
+     },
+     {
+      "tl": "～いほど"
+     },
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Repeat the same verb: 聞けば聞くほど",
+     "de": "Dasselbe Verb wiederholen: 聞けば聞くほど",
+     "zh": "重复同一动词：聞けば聞くほど"
+    },
+    {
+     "en": "い-adjective: 広ければ広いほど",
+     "de": "い-Adjektiv: 広ければ広いほど",
+     "zh": "い形容词：広ければ広いほど"
+    },
+    {
+     "en": "With する the form is すれば: 練習すれば練習するほど",
+     "de": "Bei する lautet die Form すれば: 練習すれば練習するほど",
+     "zh": "する的ば形是すれば：練習すれば練習するほど"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G223#1",
+     "tl": "出張先の町は、歩けば歩くほど面白い店が見つかった。",
+     "tr": {
+      "en": "The more I walked around the town on my trip, the more interesting shops I found.",
+      "de": "Je mehr ich durch die Stadt auf der Dienstreise lief, desto mehr interessante Läden fand ich.",
+      "zh": "出差地的小镇越逛越能发现有趣的店。"
+     },
+     "clip": "c944c9295cec10122674fd3559af42f3"
+    },
+    {
+     "ctx": "ja.gram.G223#3",
+     "tl": "説明を聞けば聞くほど、納得できなくなりました。",
+     "tr": {
+      "en": "The more I listened to the explanation, the less convinced I was.",
+      "de": "Je länger ich der Erklärung zuhörte, desto weniger überzeugte sie mich.",
+      "zh": "说明越听越让人无法接受。"
+     },
+     "clip": "c570290fd2deaf99da5b0ba5399e9cd7"
+    },
+    {
+     "ctx": "ja.gram.G223#8",
+     "tl": "部屋は広ければ広いほど、掃除が大変になります。",
+     "tr": {
+      "en": "The bigger the room, the harder it is to clean.",
+      "de": "Je größer das Zimmer, desto mühsamer ist das Putzen.",
+      "zh": "房间越大，打扫越辛苦。"
+     },
+     "clip": "b4ab87d0e48d88e2977ea201b635ff06"
+    }
+   ],
+   "match": [
+    "ば.+ほど"
+   ],
+   "mistake": {
+    "wrong": "説明を聞けば読むほど、分からなくなりました。",
+    "right": "説明を聞けば聞くほど、分からなくなりました。",
+    "why": {
+     "en": "Both halves use the same verb.",
+     "de": "Beide Hälften nehmen dasselbe Verb.",
+     "zh": "前后两部分用同一个动词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF184",
+    "label": "～につれて",
+    "text": {
+     "en": "につれて follows a change over time; ば…ほど states that more X brings more Y.",
+     "de": "につれて begleitet einen Verlauf; ば…ほど: mehr X bringt mehr Y.",
+     "zh": "につれて是随时间推移；ば…ほど是X越多Y越甚。"
+    }
+   }
+  }
+ ]
+}

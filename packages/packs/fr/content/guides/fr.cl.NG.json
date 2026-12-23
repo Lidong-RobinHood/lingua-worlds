@@ -1,0 +1,1743 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.NG",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Saying no",
+  "de": "Verneinen",
+  "zh": "否定"
+ },
+ "purpose": {
+  "en": "French negates with two words around the verb; learn where they go and what replaces pas.",
+  "de": "Französisch verneint mit zwei Wörtern ums Verb: wo sie stehen und was pas ersetzt.",
+  "zh": "法语用两个词夹住动词表示否定：学会位置和替换 pas 的词。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "Simple tense",
+    "de": "Einfache Zeit",
+    "zh": "简单时态"
+   },
+   {
+    "en": "Past",
+    "de": "Vergangenheit",
+    "zh": "过去时"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "not",
+     "de": "nicht",
+     "zh": "不"
+    },
+    {
+     "tl": "je ne vois pas"
+    },
+    {
+     "tl": "je n'ai pas vu"
+    }
+   ],
+   [
+    {
+     "en": "nothing",
+     "de": "nichts",
+     "zh": "什么也不"
+    },
+    {
+     "tl": "je ne vois rien"
+    },
+    {
+     "tl": "je n'ai rien vu"
+    }
+   ],
+   [
+    {
+     "en": "nobody",
+     "de": "niemand",
+     "zh": "谁也不"
+    },
+    {
+     "tl": "je ne vois personne"
+    },
+    {
+     "tl": "je n'ai vu personne"
+    }
+   ],
+   [
+    {
+     "en": "only",
+     "de": "nur",
+     "zh": "只"
+    },
+    {
+     "tl": "je ne vois que Luc"
+    },
+    {
+     "tl": "je n'ai vu que Luc"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF054",
+   "label": "ne … pas",
+   "gist": {
+    "en": "“Not”: two words around the verb.",
+    "de": "„Nicht“: zwei Wörter um das Verb herum.",
+    "zh": "否定“不”：两个词夹住动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "pas"
+     }
+    ],
+    [
+     {
+      "tl": "n'"
+     },
+     {
+      "slot": {
+       "en": "verb with vowel",
+       "de": "Verb mit Vokal",
+       "zh": "元音开头动词"
+      }
+     },
+     {
+      "tl": "pas"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ne before the verb, pas after it",
+     "de": "ne vor dem Verb, pas danach",
+     "zh": "ne 在动词前，pas 在动词后"
+    },
+    {
+     "en": "n' before a vowel or silent h",
+     "de": "n' vor Vokal oder stummem h",
+     "zh": "元音或哑音 h 前用 n'"
+    },
+    {
+     "en": "Keep ne when you write",
+     "de": "Beim Schreiben bleibt ne stehen",
+     "zh": "书面中要保留 ne"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF054#1",
+     "tl": "La ligne trois n'est pas prête pour lundi.",
+     "tr": {
+      "en": "Line three is not ready for Monday.",
+      "de": "Linie drei ist für Montag nicht bereit.",
+      "zh": "三号生产线星期一还准备不好。"
+     },
+     "clip": "1b9f861523d9b2b20a903b6f58f9929d"
+    },
+    {
+     "ctx": "fr.gram.FF054#3",
+     "tl": "Mon petit frère n'aime pas les légumes, il mange seulement des pâtes.",
+     "tr": {
+      "en": "My little brother doesn't like vegetables, he only eats pasta.",
+      "de": "Mein kleiner Bruder mag kein Gemüse, er isst nur Nudeln.",
+      "zh": "我弟弟不喜欢吃蔬菜，只吃意大利面。"
+     },
+     "clip": "6fa16477e4701e993a8f4bbdba338bb7"
+    },
+    {
+     "ctx": "fr.gram.FF054#4",
+     "tl": "Malheureusement, je n'ai pas le temps samedi, je travaille.",
+     "tr": {
+      "en": "Unfortunately, I don't have time on Saturday, I'm working.",
+      "de": "Leider habe ich am Samstag keine Zeit, ich arbeite.",
+      "zh": "很遗憾，我星期六没时间，我要上班。"
+     },
+     "clip": "77aaeca8a58811378093d798f0b334fa"
+    }
+   ],
+   "match": [
+    "(\\bn'|\\b[Nn]e )"
+   ],
+   "mistake": {
+    "wrong": "Je ne pas sais.",
+    "right": "Je ne sais pas.",
+    "why": {
+     "en": "The verb sits between ne and pas.",
+     "de": "Das Verb steht zwischen ne und pas.",
+     "zh": "动词放在 ne 和 pas 之间。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF056",
+    "label": "ne … jamais",
+    "text": {
+     "en": "jamais, plus, rien take the place of pas.",
+     "de": "jamais, plus, rien ersetzen pas.",
+     "zh": "jamais、plus、rien 代替 pas 的位置。"
+    }
+   },
+   "note": {
+    "en": "In casual speech ne often drops: je sais pas.",
+    "de": "Umgangssprachlich fällt ne oft weg: je sais pas.",
+    "zh": "口语中 ne 常省略：je sais pas。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF055",
+   "label": "pas de",
+   "gist": {
+    "en": "After “not”, un, une, du, des become de.",
+    "de": "Nach der Verneinung werden un, une, du, des zu de.",
+    "zh": "否定后 un、une、du、des 变成 de。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "pas de / d'"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It means “no, not any”",
+     "de": "Es heißt „kein“",
+     "zh": "意为“没有任何”"
+    },
+    {
+     "en": "d' before a vowel: pas d'école",
+     "de": "d' vor Vokal: pas d'école",
+     "zh": "元音前用 d'：pas d'école"
+    },
+    {
+     "en": "le, la, les stay: je n'aime pas le café",
+     "de": "le, la, les bleiben: je n'aime pas le café",
+     "zh": "le、la、les 不变：je n'aime pas le café"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF055#1",
+     "tl": "Il n'y a pas de café dans la cuisine aujourd'hui ?",
+     "tr": {
+      "en": "There's no coffee in the kitchen today?",
+      "de": "Gibt es heute keinen Kaffee in der Küche?",
+      "zh": "今天厨房里没有咖啡吗？"
+     },
+     "clip": "24cb6ad9e4dbc63a8390ff915299654b"
+    },
+    {
+     "ctx": "fr.gram.FF055#3",
+     "tl": "Elle ne trouve pas de pantalon à sa taille.",
+     "tr": {
+      "en": "She can't find any trousers in her size.",
+      "de": "Sie findet keine Hose in ihrer Größe.",
+      "zh": "她找不到合身的裤子。"
+     },
+     "clip": "75ff55e84285702e6480f58044ecb045"
+    },
+    {
+     "ctx": "fr.gram.FF055#8",
+     "tl": "Dans ce village, il n'y a pas d'école.",
+     "tr": {
+      "en": "In this village there's no school.",
+      "de": "In diesem Dorf gibt es keine Schule.",
+      "zh": "这个村子没有学校。"
+     },
+     "clip": "ad1cc8da1a28a421b4065689be5612bf"
+    }
+   ],
+   "match": [
+    "pas (de |d')"
+   ],
+   "mistake": {
+    "wrong": "Je n'ai pas des frères.",
+    "right": "Je n'ai pas de frères.",
+    "why": {
+     "en": "des turns into de after pas.",
+     "de": "des wird nach pas zu de.",
+     "zh": "pas 后 des 变为 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NG02",
+    "label": "ce n'est pas un",
+    "text": {
+     "en": "With être the article does not change.",
+     "de": "Nach être bleibt der Artikel.",
+     "zh": "être 后冠词不变。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF056",
+   "label": "plus · jamais · rien · personne",
+   "gist": {
+    "en": "No longer, never, nothing, nobody.",
+    "de": "Nicht mehr, nie, nichts, niemand.",
+    "zh": "不再、从不、什么都不、没有人。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "plus / jamais"
+     }
+    ],
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "rien / personne"
+     }
+    ],
+    [
+     {
+      "tl": "personne / rien"
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "They replace pas; never use both",
+     "de": "Sie ersetzen pas; nie beides zusammen",
+     "zh": "它们代替 pas，不能同时用"
+    },
+    {
+     "en": "ne stays before the verb",
+     "de": "ne steht weiter vor dem Verb",
+     "zh": "ne 仍在动词前"
+    },
+    {
+     "en": "As the subject, personne or rien comes first",
+     "de": "Als Subjekt stehen personne, rien vorn",
+     "zh": "personne、rien 作主语时放句首"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF056#1",
+     "tl": "Je n'achète plus de vêtements dans ce magasin, trop cher !",
+     "tr": {
+      "en": "I don't buy clothes in that shop any more, too expensive!",
+      "de": "Ich kaufe in diesem Laden keine Kleidung mehr, zu teuer!",
+      "zh": "我再也不在那家店买衣服了，太贵了！"
+     },
+     "clip": "97cb78273207149e523c270f0c38ceaa"
+    },
+    {
+     "ctx": "fr.gram.FF056#3",
+     "tl": "Le soir, la rue est calme : on n'entend rien.",
+     "tr": {
+      "en": "In the evening the street is quiet: you can't hear a thing.",
+      "de": "Abends ist die Straße ruhig: Man hört nichts.",
+      "zh": "晚上街上很安静，什么声音都听不到。"
+     },
+     "clip": "07712830579efdc69699fcbc05fe8038"
+    },
+    {
+     "ctx": "fr.gram.FF056#4",
+     "tl": "J'ai appelé trois fois, mais personne ne répond au téléphone.",
+     "tr": {
+      "en": "I've called three times, but nobody answers the phone.",
+      "de": "Ich habe dreimal angerufen, aber niemand geht ans Telefon.",
+      "zh": "我打了三次电话，但没人接。"
+     },
+     "clip": "2a398e0667988365e2110915f27b5a87"
+    }
+   ],
+   "match": [
+    "\\b(plus|jamais|rien|[Pp]ersonne)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je ne vois pas personne.",
+    "right": "Je ne vois personne.",
+    "why": {
+     "en": "personne already negates, so pas is left out.",
+     "de": "personne verneint schon; pas entfällt.",
+     "zh": "personne 本身就否定，不再用 pas。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF054",
+    "label": "ne … pas",
+    "text": {
+     "en": "pas is plain “not”; these add time, thing or person.",
+     "de": "pas heißt nur „nicht“; diese nennen Zeit, Sache, Person.",
+     "zh": "pas 只是“不”；这些还带时间、事物或人。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF057",
+   "label": "oui · non · si",
+   "gist": {
+    "en": "si says “yes, I do” against a negative question.",
+    "de": "si widerspricht einer verneinten Frage wie „doch“.",
+    "zh": "对否定问句作肯定回答用 si。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "negative question",
+       "de": "verneinte Frage",
+       "zh": "否定问句"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "si"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "positive question",
+       "de": "bejahte Frage",
+       "zh": "肯定问句"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "oui"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "either question",
+       "de": "beide Fragearten",
+       "zh": "两种问句"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "non"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "si contradicts the “not” in the question",
+     "de": "si widerspricht dem „nicht“ der Frage",
+     "zh": "si 用来反驳问句里的否定"
+    },
+    {
+     "en": "non confirms the negative: Non, toujours rien",
+     "de": "non bestätigt die Verneinung: Non, toujours rien",
+     "zh": "non 确认否定：Non, toujours rien"
+    },
+    {
+     "en": "oui answers positive questions only",
+     "de": "oui nur auf bejahte Fragen",
+     "zh": "oui 只回答肯定问句"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF057#1",
+     "tl": "Vous n'avez pas reçu le remboursement? Si, je l'ai reçu ce matin.",
+     "tr": {
+      "en": "You haven't received the refund? Yes I have, I received it this morning.",
+      "de": "Sie haben die Erstattung nicht bekommen? Doch, ich habe sie heute Morgen bekommen.",
+      "zh": "您还没收到退款吗？收到了，我今天早上收到的。"
+     },
+     "clip": "ae1a13db320c82c4be3000f9a5e0652d"
+    },
+    {
+     "ctx": "fr.gram.FF057#2",
+     "tl": "Tu ne viens pas à l'entraînement ce soir? Si, j'arrive dans dix minutes!",
+     "tr": {
+      "en": "Aren't you coming to training tonight? Yes I am, I'll be there in ten minutes!",
+      "de": "Kommst du heute Abend nicht zum Training? Doch, ich bin in zehn Minuten da!",
+      "zh": "你今晚不来训练吗？来啊，我十分钟后到！"
+     },
+     "clip": "a833d1b25b9b6b6f9844b24ce33e4476"
+    },
+    {
+     "ctx": "fr.gram.FF057#4",
+     "tl": "Le lot n'est pas encore contrôlé? Si, le rapport est dans le dossier.",
+     "tr": {
+      "en": "The batch hasn't been checked yet? Yes it has, the report is in the file.",
+      "de": "Die Charge ist noch nicht geprüft? Doch, der Bericht liegt in der Akte.",
+      "zh": "这批货还没检验吗？检验过了，报告在文件夹里。"
+     },
+     "clip": "d7f7e22c8f99a73fee15914d56e45538"
+    }
+   ],
+   "match": [
+    "\\bSi\\b"
+   ],
+   "mistake": {
+    "wrong": "Tu n'aimes pas ça ? — Oui, beaucoup.",
+    "right": "Tu n'aimes pas ça ? — Si, beaucoup.",
+    "why": {
+     "en": "To contradict a negative question, French uses si.",
+     "de": "Gegen eine verneinte Frage sagt man si.",
+     "zh": "反驳否定问句要说 si。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NG09",
+    "label": "répondre que si",
+    "text": {
+     "en": "NG09 goes further: reporting these answers.",
+     "de": "NG09 geht weiter: solche Antworten wiedergeben.",
+     "zh": "NG09 进一步讲转述这类回答。"
+    }
+   },
+   "hook": {
+    "en": "si is the French “doch”.",
+    "de": "si ist das französische „doch“.",
+    "zh": "si 相当于反驳式的“不，有的”。"
+   }
+  },
+  {
+   "unit": "fr.gram.NG01",
+   "label": "je n'ai rien vu",
+   "gist": {
+    "en": "In compound tenses the negation wraps around avoir or être.",
+    "de": "In zusammengesetzten Zeiten umschließt sie avoir oder être.",
+    "zh": "复合时态中否定词夹住助动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "n'"
+     },
+     {
+      "slot": {
+       "en": "auxiliary",
+       "de": "Hilfsverb",
+       "zh": "助动词"
+      }
+     },
+     {
+      "tl": "pas / jamais / rien / plus"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "n'"
+     },
+     {
+      "slot": {
+       "en": "auxiliary",
+       "de": "Hilfsverb",
+       "zh": "助动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     },
+     {
+      "tl": "personne"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pas, jamais, rien, plus come before the participle",
+     "de": "pas, jamais, rien, plus vor dem Partizip",
+     "zh": "pas、jamais、rien、plus 在分词前"
+    },
+    {
+     "en": "personne comes after the participle",
+     "de": "personne steht nach dem Partizip",
+     "zh": "personne 放在分词后"
+    },
+    {
+     "en": "Same with j'avais, j'aurai: je n'avais jamais goûté",
+     "de": "Ebenso bei j'avais: je n'avais jamais goûté",
+     "zh": "过去完成等同理：je n'avais jamais goûté"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG01#1",
+     "tl": "Julie a attendu au café pendant une heure, mais elle n'a vu personne arriver.",
+     "tr": {
+      "en": "Julie waited at the café for an hour, but she didn't see anyone arrive.",
+      "de": "Julie hat eine Stunde im Café gewartet, aber sie hat niemanden kommen sehen.",
+      "zh": "朱莉在咖啡馆等了一个小时，却没看到任何人来。"
+     },
+     "clip": "604a022712651026ed3152a9f6659f40"
+    },
+    {
+     "ctx": "fr.gram.NG01#3",
+     "tl": "Je n'ai rien remarqué de particulier : le produit correspond exactement à la description.",
+     "tr": {
+      "en": "I didn't notice anything unusual: the product matches the description exactly.",
+      "de": "Mir ist nichts Besonderes aufgefallen: Das Produkt entspricht genau der Beschreibung.",
+      "zh": "我没发现什么特别的问题：产品和描述完全一致。"
+     },
+     "clip": "343926b278db5f79c70e9692e002cea3"
+    },
+    {
+     "ctx": "fr.gram.NG01#5",
+     "tl": "Je n'avais jamais goûté un thé aussi parfumé, merci pour la découverte !",
+     "tr": {
+      "en": "I had never tasted such a fragrant tea, thanks for introducing me to it!",
+      "de": "Ich hatte noch nie einen so aromatischen Tee probiert, danke für die Entdeckung!",
+      "zh": "我从没喝过这么香的茶，谢谢你让我发现了它！"
+     },
+     "clip": "579c0b0f3087267c90c7aed3922eae86"
+    }
+   ],
+   "match": [
+    "n'(a|ai|as|avons|avez|ont|avais|avait|est)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je n'ai personne vu.",
+    "right": "Je n'ai vu personne.",
+    "why": {
+     "en": "personne goes after the participle.",
+     "de": "personne folgt auf das Partizip.",
+     "zh": "personne 要放在过去分词后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF056",
+    "label": "je ne vois rien",
+    "text": {
+     "en": "In simple tenses all of them follow the verb.",
+     "de": "In einfachen Zeiten stehen alle nach dem Verb.",
+     "zh": "简单时态中它们都在动词后。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NG02",
+   "label": "jamais de · n'est pas un",
+   "gist": {
+    "en": "After pas, jamais, plus the article becomes de; not with être.",
+    "de": "Nach pas, jamais, plus wird der Artikel zu de, nicht bei être.",
+    "zh": "pas、jamais、plus 后冠词变 de；être 句除外。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pas / jamais / plus"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce n'est pas"
+     },
+     {
+      "tl": "un / une / des"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After pas, jamais, plus: de temps, de place",
+     "de": "Nach pas, jamais, plus: de temps, de place",
+     "zh": "pas、jamais、plus 之后：de temps、de place"
+    },
+    {
+     "en": "After être: un, une, des, du stay",
+     "de": "Nach être bleiben un, une, des, du",
+     "zh": "être 后保留 un、une、des、du"
+    },
+    {
+     "en": "Also in il n'y a pas de …",
+     "de": "Ebenso in il n'y a pas de …",
+     "zh": "il n'y a pas de… 也一样"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG02#2",
+     "tl": "Je n'ai jamais de temps libre le lundi, mais mardi, c'est possible.",
+     "tr": {
+      "en": "I never have any free time on Mondays, but Tuesday is possible.",
+      "de": "Montags habe ich nie freie Zeit, aber Dienstag geht.",
+      "zh": "我周一从来没空，不过周二可以。"
+     },
+     "clip": "f52c6eb93ceafe6cbd7c41f909324f1d"
+    },
+    {
+     "ctx": "fr.gram.NG02#3",
+     "tl": "Il n'y a plus de place cette semaine ? Pas grave, je prends lundi prochain.",
+     "tr": {
+      "en": "No more slots this week? No problem, I'll take next Monday.",
+      "de": "Diese Woche ist kein Termin mehr frei? Kein Problem, ich nehme nächsten Montag.",
+      "zh": "这周已经约满了？没关系，我约下周一。"
+     },
+     "clip": "727c27e422703c3e50ccc2d9f317de85"
+    },
+    {
+     "ctx": "fr.gram.NG02#4",
+     "tl": "Ce n'est pas un mauvais produit, mais il n'y avait pas de notice dans l'emballage.",
+     "tr": {
+      "en": "It isn't a bad product, but there were no instructions in the packaging.",
+      "de": "Es ist kein schlechtes Produkt, aber in der Verpackung lag keine Anleitung.",
+      "zh": "这不是个差产品，只是包装里没有说明书。"
+     },
+     "clip": "4a8529be0ce93a60737faa3ce2dd5ab3"
+    }
+   ],
+   "match": [
+    "(pas|jamais|plus) (de |d'|un )"
+   ],
+   "mistake": {
+    "wrong": "Je n'ai jamais du temps le lundi.",
+    "right": "Je n'ai jamais de temps le lundi.",
+    "why": {
+     "en": "du becomes de after jamais, as after pas.",
+     "de": "du wird nach jamais wie nach pas zu de.",
+     "zh": "jamais 后和 pas 后一样，du 变 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF055",
+    "label": "pas de",
+    "text": {
+     "en": "FF055 covers pas; here it extends to plus and jamais.",
+     "de": "Dort pas; hier auch plus und jamais.",
+     "zh": "FF055 讲 pas；这里扩展到 plus、jamais。"
+    }
+   },
+   "note": {
+    "en": "un stays to mean “not a single one”: pas un mot.",
+    "de": "un bleibt für „kein einziger“: pas un mot.",
+    "zh": "表示“一个也没有”时可保留 un：pas un mot。"
+   }
+  },
+  {
+   "unit": "fr.gram.NG03",
+   "label": "ne … que · ni … ni",
+   "gist": {
+    "en": "Only, hardly, not at all, neither … nor.",
+    "de": "Nur, kaum, gar nicht, weder … noch.",
+    "zh": "只、几乎不、毫不、既不……也不。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "the limit",
+       "de": "Einschränkung",
+       "zh": "限定内容"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "guère / point"
+     }
+    ],
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "ni … ni …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ne … que = only; que goes right before what is limited",
+     "de": "ne … que = nur; que direkt vor dem Eingeschränkten",
+     "zh": "ne … que = 只；que 紧放在限定内容前"
+    },
+    {
+     "en": "No pas with guère, point or ni … ni",
+     "de": "Kein pas bei guère, point oder ni … ni",
+     "zh": "guère、point、ni…ni 不再加 pas"
+    },
+    {
+     "en": "guère is formal; point is old or literary",
+     "de": "guère ist gehoben, point veraltet oder literarisch",
+     "zh": "guère 较书面，point 古旧或文学"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG03#2",
+     "tl": "Nous n'avons que trois palettes en stock pour le moment.",
+     "tr": {
+      "en": "We only have three pallets in stock for the moment.",
+      "de": "Wir haben im Moment nur drei Paletten auf Lager.",
+      "zh": "我们目前库存只有三个托盘。"
+     },
+     "clip": "b9837a2497daa33ea17ed15fd120a5ef"
+    },
+    {
+     "ctx": "fr.gram.NG03#4",
+     "tl": "Le directeur n'avait ni l'adresse ni le numéro de l'hôtel.",
+     "tr": {
+      "en": "The director had neither the address nor the number of the hotel.",
+      "de": "Der Direktor hatte weder die Adresse noch die Nummer des Hotels.",
+      "zh": "主管既没有酒店的地址，也没有电话号码。"
+     },
+     "clip": "72a693eb691848ae39b0c05631045915"
+    },
+    {
+     "ctx": "fr.gram.NG03#1",
+     "tl": "Selon les avis, ce produit n'a guère convaincu les acheteurs.",
+     "tr": {
+      "en": "According to the reviews, this product has hardly convinced buyers.",
+      "de": "Laut den Bewertungen hat dieses Produkt die Käufer kaum überzeugt.",
+      "zh": "从评价来看，这个产品几乎没能打动买家。"
+     },
+     "clip": "083e731b5b4f674c9ac1a54e0f571458"
+    }
+   ],
+   "match": [
+    "(\\bque\\b|\\bqu'|guère|\\bni\\b|point)"
+   ],
+   "mistake": {
+    "wrong": "Nous n'avons pas ni l'adresse ni le numéro.",
+    "right": "Nous n'avons ni l'adresse ni le numéro.",
+    "why": {
+     "en": "ni … ni replaces pas.",
+     "de": "ni … ni ersetzt pas.",
+     "zh": "ni…ni 代替了 pas。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF055",
+    "label": "pas de",
+    "text": {
+     "en": "After ne … que the article stays: que de l'eau.",
+     "de": "Nach ne … que bleibt der Artikel: que de l'eau.",
+     "zh": "ne … que 后冠词保留：que de l'eau。"
+    }
+   },
+   "note": {
+    "en": "ne … pas que means “not only”.",
+    "de": "ne … pas que heißt „nicht nur“.",
+    "zh": "ne … pas que 意为“不只”。"
+   }
+  },
+  {
+   "unit": "fr.gram.NG04",
+   "label": "plus jamais rien",
+   "gist": {
+    "en": "Several negative words can share one ne.",
+    "de": "Mehrere Verneinungswörter teilen sich ein ne.",
+    "zh": "多个否定词可以共用一个 ne。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "plus / jamais"
+     },
+     {
+      "tl": "rien / aucun"
+     }
+    ],
+    [
+     {
+      "tl": "plus personne"
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "They add up, they do not cancel out",
+     "de": "Sie verstärken sich, sie heben sich nicht auf",
+     "zh": "它们叠加含义，不会互相抵消"
+    },
+    {
+     "en": "Usual order: plus, jamais, then rien or personne",
+     "de": "Übliche Folge: plus, jamais, dann rien, personne",
+     "zh": "常见顺序：plus、jamais，再 rien、personne"
+    },
+    {
+     "en": "Still no pas",
+     "de": "Weiterhin ohne pas",
+     "zh": "仍然不用 pas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG04#1",
+     "tl": "Ce train ne s'arrête plus jamais dans cette petite gare.",
+     "tr": {
+      "en": "This train never stops at this small station any more.",
+      "de": "Dieser Zug hält nie mehr an diesem kleinen Bahnhof.",
+      "zh": "这趟车再也不在这个小站停了。"
+     },
+     "clip": "5a2d1463c907ac4e01b538711a38067e"
+    },
+    {
+     "ctx": "fr.gram.NG04#3",
+     "tl": "Après la dispute, plus personne n'est venu aux réunions du club.",
+     "tr": {
+      "en": "After the argument, nobody came to the club meetings any more.",
+      "de": "Nach dem Streit kam niemand mehr zu den Vereinstreffen.",
+      "zh": "吵架之后，再也没有人来参加俱乐部的聚会了。"
+     },
+     "clip": "66eb5f234175af0e0f1e6bdf51a5231d"
+    },
+    {
+     "ctx": "fr.gram.NG04#4",
+     "tl": "Le fournisseur n'a plus rien en stock depuis lundi.",
+     "tr": {
+      "en": "The supplier has had nothing left in stock since Monday.",
+      "de": "Der Lieferant hat seit Montag nichts mehr auf Lager.",
+      "zh": "从周一起供应商就没有任何库存了。"
+     },
+     "clip": "4e99b27fdb2971019191fd847e43c39d"
+    }
+   ],
+   "match": [
+    "(plus jamais|jamais rien|plus personne|plus rien|jamais aucun)"
+   ],
+   "mistake": {
+    "wrong": "Il ne dit pas jamais rien.",
+    "right": "Il ne dit jamais rien.",
+    "why": {
+     "en": "jamais and rien negate already; pas is not added.",
+     "de": "jamais und rien verneinen schon; kein pas.",
+     "zh": "jamais、rien 已表否定，不加 pas。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF056",
+    "label": "ne … rien",
+    "text": {
+     "en": "One word there; here two or three together.",
+     "de": "Dort ein Wort, hier zwei oder drei zusammen.",
+     "zh": "那里是一个否定词，这里是两三个连用。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NG05",
+   "label": "avant qu'il ne…",
+   "gist": {
+    "en": "A lone ne that does not mean “not”.",
+    "de": "Ein einzelnes ne, das nicht verneint.",
+    "zh": "单独的 ne，并不表示否定。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avant que / à moins que"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "craindre / avoir peur que"
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Read the sentence as positive",
+     "de": "Lies den Satz bejaht",
+     "zh": "整句按肯定意思理解"
+    },
+    {
+     "en": "Optional, found in careful speech and writing",
+     "de": "Freiwillig, in gepflegter Sprache",
+     "zh": "可省略，多见于讲究的口语和书面"
+    },
+    {
+     "en": "A real negation has ne … pas",
+     "de": "Echte Verneinung hat ne … pas",
+     "zh": "真正的否定是 ne … pas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG05#7",
+     "tl": "Rentrons avant qu'il ne fasse nuit.",
+     "tr": {
+      "en": "Let's go home before it gets dark.",
+      "de": "Lass uns heimgehen, bevor es dunkel wird.",
+      "zh": "我们天黑前回家吧。"
+     },
+     "clip": "6abb6e7a79000dac62054857c8552105"
+    },
+    {
+     "ctx": "fr.gram.NG05#2",
+     "tl": "Le maître de thé craignait que l'eau ne soit trop chaude pour ce thé vert.",
+     "tr": {
+      "en": "The tea master feared that the water would be too hot for this green tea.",
+      "de": "Der Teemeister befürchtete, das Wasser könnte für diesen grünen Tee zu heiß sein.",
+      "zh": "茶艺师担心水对这款绿茶来说太烫了。"
+     },
+     "clip": "4c73d4ff17f7a427347d8526f9e82920"
+    },
+    {
+     "ctx": "fr.gram.NG05#4",
+     "tl": "Dépêche-toi, j'ai peur que le train ne parte sans nous!",
+     "tr": {
+      "en": "Hurry up, I'm afraid the train will leave without us!",
+      "de": "Beeil dich, ich habe Angst, dass der Zug ohne uns abfährt!",
+      "zh": "快点，我怕火车不等我们就开走了！"
+     },
+     "clip": "ea2f0d79918576063980d0450c2175c1"
+    }
+   ],
+   "match": [
+    "(qu'il ne|que .+ ne )"
+   ],
+   "mistake": {
+    "wrong": "Rentre avant qu'il ne fasse pas nuit.",
+    "right": "Rentre avant qu'il ne fasse nuit.",
+    "why": {
+     "en": "The meaning is “before it gets dark”: no pas.",
+     "de": "Gemeint ist „bevor es dunkel wird“: kein pas.",
+     "zh": "意思是“天黑之前”，不能加 pas。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF054",
+    "label": "ne … pas",
+    "text": {
+     "en": "With pas it negates; alone after these words it does not.",
+     "de": "Mit pas verneint es; hier allein nicht.",
+     "zh": "带 pas 才否定；这里单独的 ne 不否定。"
+    }
+   },
+   "hook": {
+    "en": "No pas, no “not”.",
+    "de": "Ohne pas kein „nicht“.",
+    "zh": "没有 pas，就没有“不”。"
+   }
+  },
+  {
+   "unit": "fr.gram.NG06",
+   "label": "ne pas + infinitif",
+   "gist": {
+    "en": "To negate an infinitive, keep both words in front.",
+    "de": "Beim Infinitiv stehen beide Wörter davor.",
+    "zh": "否定不定式时，两个词都放在前面。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne pas"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ne rien / ne jamais / ne plus"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ne and pas stay together",
+     "de": "ne und pas bleiben zusammen",
+     "zh": "ne 和 pas 不分开"
+    },
+    {
+     "en": "Common after merci de, préférer, conseiller de",
+     "de": "Häufig nach merci de, préférer, conseiller de",
+     "zh": "常见于 merci de、préférer、conseiller de 之后"
+    },
+    {
+     "en": "Signs and requests: Merci de ne pas fumer",
+     "de": "Schilder und Bitten: Merci de ne pas fumer",
+     "zh": "告示和请求：Merci de ne pas fumer"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG06#1",
+     "tl": "Merci de ne pas modifier la commande après midi.",
+     "tr": {
+      "en": "Please do not change the order after noon.",
+      "de": "Bitte ändern Sie die Bestellung nach Mittag nicht mehr.",
+      "zh": "请勿在中午后修改订单。"
+     },
+     "clip": "cc2552c9ecd24a4da9f4da78affd9915"
+    },
+    {
+     "ctx": "fr.gram.NG06#2",
+     "tl": "Je préfère ne rien changer au planning cette semaine.",
+     "tr": {
+      "en": "I'd rather not change anything in the schedule this week.",
+      "de": "Ich ändere diese Woche lieber nichts am Plan.",
+      "zh": "这周我宁愿不改动计划。"
+     },
+     "clip": "db636b1e09fdc91b2ab87a7d439ddcc8"
+    },
+    {
+     "ctx": "fr.gram.NG06#5",
+     "tl": "Je te conseille de ne jamais prêter ta voiture.",
+     "tr": {
+      "en": "I advise you never to lend your car.",
+      "de": "Ich rate dir, dein Auto nie zu verleihen.",
+      "zh": "我劝你永远别把车借给别人。"
+     },
+     "clip": "8f99df459cd1e690a450a4e01c29088c"
+    }
+   ],
+   "match": [
+    "ne (pas|rien|jamais|plus) \\S+(er|ir|re|oir)\\b"
+   ],
+   "mistake": {
+    "wrong": "Merci de pas ne fumer ici.",
+    "right": "Merci de ne pas fumer ici.",
+    "why": {
+     "en": "The order is ne pas, then the infinitive.",
+     "de": "Reihenfolge: ne pas, dann der Infinitiv.",
+     "zh": "顺序是 ne pas 加不定式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF054",
+    "label": "je ne fume pas",
+    "text": {
+     "en": "A conjugated verb goes between ne and pas.",
+     "de": "Ein gebeugtes Verb steht zwischen ne und pas.",
+     "zh": "变位动词则夹在 ne 和 pas 中间。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NG07",
+   "label": "Personne ne … · Rien ne …",
+   "gist": {
+    "en": "“Nobody” and “nothing” as the subject.",
+    "de": "„Niemand“ und „nichts“ als Subjekt.",
+    "zh": "“没有人”“没有东西”作主语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Personne"
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "Rien"
+     },
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The word opens the sentence, ne follows",
+     "de": "Das Wort steht vorn, dann ne",
+     "zh": "否定词在句首，后接 ne"
+    },
+    {
+     "en": "Verb in the singular; no pas",
+     "de": "Verb im Singular, ohne pas",
+     "zh": "动词用单数，不加 pas"
+    },
+    {
+     "en": "In compound tenses: Rien n'a été prévu",
+     "de": "In zusammengesetzten Zeiten: Rien n'a été prévu",
+     "zh": "复合时态：Rien n'a été prévu"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG07#1",
+     "tl": "Rien ne fonctionne correctement depuis la mise à jour.",
+     "tr": {
+      "en": "Nothing has worked properly since the update.",
+      "de": "Seit dem Update funktioniert nichts richtig.",
+      "zh": "自从更新后，什么都不正常了。"
+     },
+     "clip": "098d85ff1aae66c9248f59ccbb9eefac"
+    },
+    {
+     "ctx": "fr.gram.NG07#2",
+     "tl": "Personne n'a signé le bon de livraison ce matin.",
+     "tr": {
+      "en": "Nobody signed the delivery note this morning.",
+      "de": "Heute Morgen hat niemand den Lieferschein unterschrieben.",
+      "zh": "今天早上没人在送货单上签字。"
+     },
+     "clip": "f84a510ff1a45a02acbb527a53756669"
+    },
+    {
+     "ctx": "fr.gram.NG07#4",
+     "tl": "Rien n'a été prévu pour l'accueil des visiteurs.",
+     "tr": {
+      "en": "Nothing has been planned for welcoming the visitors.",
+      "de": "Für den Empfang der Besucher wurde nichts vorbereitet.",
+      "zh": "接待来访者的事什么都没安排。"
+     },
+     "clip": "a99700a806b4ff86cf8c6ce0656a40dd"
+    }
+   ],
+   "match": [
+    "([Pp]ersonne|[Rr]ien) (ne |n')"
+   ],
+   "mistake": {
+    "wrong": "Personne n'a pas signé, la feuille est vide.",
+    "right": "Personne n'a signé, la feuille est vide.",
+    "why": {
+     "en": "personne is the negation; pas would undo it.",
+     "de": "personne verneint schon; pas würde es aufheben.",
+     "zh": "personne 已是否定，加 pas 意思就反了。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF056",
+    "label": "je ne vois personne",
+    "text": {
+     "en": "As an object the word comes after the verb.",
+     "de": "Als Objekt steht das Wort nach dem Verb.",
+     "zh": "作宾语时放在动词后。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NG08",
+   "label": "sans rien dire · ni … ni",
+   "gist": {
+    "en": "Other ways to say “not” with less repetition.",
+    "de": "Andere Wege, knapp zu verneinen.",
+    "zh": "否定意思的其他简洁说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "sans"
+     },
+     {
+      "tl": "rien / jamais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "ni … ni …"
+     }
+    ],
+    [
+     {
+      "tl": "non seulement …"
+     },
+     {
+      "tl": "mais aussi …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "sans + infinitive = without doing",
+     "de": "sans + Infinitiv = ohne zu",
+     "zh": "sans + 不定式 = 没有做……就"
+    },
+    {
+     "en": "sans already negates: no ne, no pas",
+     "de": "sans verneint selbst: kein ne, kein pas",
+     "zh": "sans 本身否定，不加 ne、pas"
+    },
+    {
+     "en": "non seulement … mais aussi: not only … but also",
+     "de": "non seulement … mais aussi: nicht nur … sondern auch",
+     "zh": "non seulement…mais aussi：不但……而且"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG08#3",
+     "tl": "Il a mangé tout son plat sans dire un mot, il avait vraiment faim.",
+     "tr": {
+      "en": "He ate his whole dish without saying a word; he was really hungry.",
+      "de": "Er hat sein ganzes Gericht gegessen, ohne ein Wort zu sagen, er hatte wirklich Hunger.",
+      "zh": "他一句话没说就把整盘菜吃完了，他真的饿坏了。"
+     },
+     "clip": "8d652b7d9d1c1ab29e00e1f0cc10fbc6"
+    },
+    {
+     "ctx": "fr.gram.NG08#5",
+     "tl": "Il a plu trois jours sans s'arrêter, la sortie de samedi est donc reportée.",
+     "tr": {
+      "en": "It rained for three days without stopping, so Saturday's outing is postponed.",
+      "de": "Es hat drei Tage ohne Unterbrechung geregnet, der Ausflug am Samstag wird daher verschoben.",
+      "zh": "雨连续下了三天没停，所以周六的出游推迟了。"
+     },
+     "clip": "63059a917a06a06c54cd045ec032fd37"
+    },
+    {
+     "ctx": "fr.gram.NG08#4",
+     "tl": "Ce magasin propose non seulement la livraison gratuite, mais aussi le retour sans frais.",
+     "tr": {
+      "en": "This shop offers not only free delivery but also free returns.",
+      "de": "Dieses Geschäft bietet nicht nur kostenlose Lieferung, sondern auch kostenlose Rücksendung.",
+      "zh": "这家商店不仅提供免费送货，还提供免费退货。"
+     },
+     "clip": "d02759d8dd681124a7a307655f284806"
+    }
+   ],
+   "match": [
+    "(sans |\\bni\\b|[Nn]on seulement)"
+   ],
+   "mistake": {
+    "wrong": "Il est parti sans ne rien dire.",
+    "right": "Il est parti sans rien dire.",
+    "why": {
+     "en": "After sans there is no ne.",
+     "de": "Nach sans steht kein ne.",
+     "zh": "sans 后不用 ne。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NG06",
+    "label": "ne rien dire",
+    "text": {
+     "en": "ne rien dire is “to say nothing”; sans replaces ne.",
+     "de": "ne rien dire = nichts sagen; sans ersetzt das ne.",
+     "zh": "ne rien dire 是“什么也不说”；用 sans 时不要 ne。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NG09",
+   "label": "Si. · que si · Non.",
+   "gist": {
+    "en": "Answering, and reporting the answer to, a negative question.",
+    "de": "Auf verneinte Fragen antworten und davon berichten.",
+    "zh": "回答否定问句，并转述回答。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Si,"
+     },
+     {
+      "slot": {
+       "en": "positive fact",
+       "de": "bejahte Aussage",
+       "zh": "肯定事实"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "Non,"
+     },
+     {
+      "slot": {
+       "en": "negative fact",
+       "de": "verneinte Aussage",
+       "zh": "否定事实"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "répondre que si / que non"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The answer follows the facts: si if it is so",
+     "de": "Es zählt die Tatsache: si, wenn es doch so ist",
+     "zh": "按事实回答：事实是肯定的就用 si"
+    },
+    {
+     "en": "Non, il n'est pas parti = no, he hasn't",
+     "de": "Non, il n'est pas parti = nein, noch nicht",
+     "zh": "Non, il n'est pas parti = 对，他没走"
+    },
+    {
+     "en": "Reported: j'ai répondu que si",
+     "de": "Berichtet: j'ai répondu que si",
+     "zh": "转述：j'ai répondu que si"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NG09#1",
+     "tl": "Tu n'as plus faim? Si, je reprendrais bien un peu de gâteau.",
+     "tr": {
+      "en": "Aren't you hungry any more? Yes, I'd happily have a bit more cake.",
+      "de": "Hast du keinen Hunger mehr? Doch, ich nehme gern noch etwas Kuchen.",
+      "zh": "你不饿了吗？饿，我还想再来点蛋糕。"
+     },
+     "clip": "b6b9a0494a58688cbdf4bc7481528c81"
+    },
+    {
+     "ctx": "fr.gram.NG09#3",
+     "tl": "Vous ne recevez pas le samedi? Si, le cabinet est ouvert le samedi matin.",
+     "tr": {
+      "en": "Don't you see patients on Saturdays? Yes, we do: the practice is open on Saturday mornings.",
+      "de": "Sie haben samstags keine Sprechstunde? Doch, die Praxis ist samstagvormittags geöffnet.",
+      "zh": "你们周六不看诊吗？看的，诊所周六上午开门。"
+     },
+     "clip": "cf0f9bed7de5fbbac022296a4d8f5b04"
+    },
+    {
+     "ctx": "fr.gram.NG09#4",
+     "tl": "Le vendeur m'a demandé si le mixeur ne fonctionnait pas; j'ai répondu que si, mais qu'il était trop bruyant.",
+     "tr": {
+      "en": "The seller asked me whether the blender didn't work; I replied that it did, but that it was too noisy.",
+      "de": "Der Verkäufer fragte mich, ob der Mixer nicht funktioniere; ich antwortete, doch, aber er sei zu laut.",
+      "zh": "卖家问我搅拌机是不是不能用；我回答说能用，只是太吵了。"
+     },
+     "clip": "31ac5582230b2ed58a94eea89fdb9a78"
+    }
+   ],
+   "match": [
+    "\\b(Si|que si|Non)\\b"
+   ],
+   "mistake": {
+    "wrong": "Le colis n'est pas parti ? — Oui, il n'est pas parti.",
+    "right": "Le colis n'est pas parti ? — Non, il n'est pas parti.",
+    "why": {
+     "en": "To agree that it has not happened, French says non.",
+     "de": "Wer die Verneinung bestätigt, sagt non.",
+     "zh": "确认“没有”要说 non。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF057",
+    "label": "oui · non · si",
+    "text": {
+     "en": "The same three words; here also inside reported speech.",
+     "de": "Dieselben drei Wörter, hier auch in indirekter Rede.",
+     "zh": "还是这三个词，这里还用于间接引语。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP06",
+   "label": "je ne saurais · il n'ose",
+   "gist": {
+    "en": "In formal style, ne alone negates a few verbs.",
+    "de": "Gehoben verneint ne allein einige Verben.",
+    "zh": "书面语中，少数动词单用 ne 就表示否定。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "tl": "pouvoir / oser / cesser"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je ne saurais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "je ne saurais dire = I couldn't really say",
+     "de": "je ne saurais dire = ich könnte es nicht sagen",
+     "zh": "je ne saurais dire = 我说不上来"
+    },
+    {
+     "en": "ne cesser de = keep on doing",
+     "de": "ne cesser de = unaufhörlich etwas tun",
+     "zh": "ne cesser de = 不停地做"
+    },
+    {
+     "en": "Here ne alone is a full “not”",
+     "de": "ne allein verneint hier vollständig",
+     "zh": "这里单独的 ne 就是完整否定"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP06#1",
+     "tl": "Le train ne cesse de prendre du retard depuis ce matin.",
+     "tr": {
+      "en": "The train has kept on falling behind since this morning.",
+      "de": "Der Zug verspätet sich seit heute Morgen immer mehr.",
+      "zh": "这趟火车从早上起就不断晚点。"
+     },
+     "clip": "a3ef5206b1c68c607fcd1ac77daa02c4"
+    },
+    {
+     "ctx": "fr.gram.FRP06#3",
+     "tl": "Le vieux peintre ne pouvait cacher sa joie devant les tableaux de ses élèves.",
+     "tr": {
+      "en": "The old painter could not hide his joy at his students' paintings.",
+      "de": "Der alte Maler konnte seine Freude über die Bilder seiner Schüler nicht verbergen.",
+      "zh": "老画家看着学生们的画，掩饰不住内心的喜悦。"
+     },
+     "clip": "70ce76c4133da0d391de0a7759337783"
+    },
+    {
+     "ctx": "fr.gram.FRP06#5",
+     "tl": "Franchement, je ne saurais dire d'où vient ce défaut.",
+     "tr": {
+      "en": "Honestly, I couldn't say where this defect comes from.",
+      "de": "Ehrlich gesagt könnte ich nicht sagen, woher dieser Fehler kommt.",
+      "zh": "说实话，我说不出这个缺陷是从哪儿来的。"
+     },
+     "clip": "2b81019e07497995e7e8b0088e314d70"
+    }
+   ],
+   "match": [
+    "(\\bne (cesse|pouvait|saurais)|[Nn]'(ose|osait))"
+   ],
+   "mistake": {
+    "wrong": "Le train ne cesse à prendre du retard.",
+    "right": "Le train ne cesse de prendre du retard.",
+    "why": {
+     "en": "cesser links to the infinitive with de.",
+     "de": "cesser schließt den Infinitiv mit de an.",
+     "zh": "cesser 用 de 连接不定式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NG05",
+    "label": "ne explétif",
+    "text": {
+     "en": "The ne after craindre que does not negate; this one does.",
+     "de": "Das ne nach craindre que verneint nicht, dieses schon.",
+     "zh": "craindre que 后的 ne 不否定，这里的 ne 否定。"
+    }
+   }
+  }
+ ]
+}

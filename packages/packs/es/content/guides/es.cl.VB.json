@@ -1,0 +1,4174 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.VB",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Verbs and verb phrases",
+  "de": "Verben und Verbfügungen",
+  "zh": "动词与动词短语"
+ },
+ "purpose": {
+  "en": "The verbs you need all the time, the pairs that are easy to mix up, and verb phrases for how an action unfolds.",
+  "de": "Die ständig gebrauchten Verben, leicht verwechselte Paare und Fügungen für den Verlauf.",
+  "zh": "最常用的动词、易混的成对动词，以及描述动作过程的短语。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "tl": "ser"
+   },
+   {
+    "tl": "estar"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "where",
+     "de": "wo",
+     "zh": "地点"
+    },
+    {
+     "en": "event: es en…",
+     "de": "Ereignis: es en…",
+     "zh": "活动：es en…"
+    },
+    {
+     "en": "person, thing: está en…",
+     "de": "Person, Sache: está en…",
+     "zh": "人、物：está en…"
+    }
+   ],
+   [
+    {
+     "tl": "listo"
+    },
+    {
+     "en": "clever",
+     "de": "klug",
+     "zh": "聪明"
+    },
+    {
+     "en": "ready",
+     "de": "fertig",
+     "zh": "准备好"
+    }
+   ],
+   [
+    {
+     "tl": "rico"
+    },
+    {
+     "en": "rich",
+     "de": "reich",
+     "zh": "富有"
+    },
+    {
+     "en": "delicious",
+     "de": "lecker",
+     "zh": "好吃"
+    }
+   ],
+   [
+    {
+     "tl": "atento"
+    },
+    {
+     "en": "considerate",
+     "de": "zuvorkommend",
+     "zh": "体贴"
+    },
+    {
+     "en": "paying attention",
+     "de": "aufmerksam dabei",
+     "zh": "专心"
+    }
+   ],
+   [
+    {
+     "en": "participle",
+     "de": "Partizip",
+     "zh": "分词"
+    },
+    {
+     "en": "passive: the action",
+     "de": "Passiv: Vorgang",
+     "zh": "被动：动作"
+    },
+    {
+     "en": "result: the state",
+     "de": "Zustand: Ergebnis",
+     "zh": "状态：结果"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES033",
+   "label": "ser / estar",
+   "gist": {
+    "en": "ser says what something is; estar says how or where it is.",
+    "de": "ser sagt, was etwas ist; estar, wie oder wo es ist.",
+    "zh": "ser 说“是什么”，estar 说“怎样、在哪”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "who, what, from where",
+       "de": "wer, was, woher",
+       "zh": "身份、职业、籍贯"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "time, event",
+       "de": "Uhrzeit, Termin",
+       "zh": "时间、活动"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "所在位置"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "slot": {
+       "en": "state right now",
+       "de": "Zustand",
+       "zh": "状态"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "job, origin, time: soy ingeniera, son las diez",
+     "de": "Beruf, Herkunft, Uhrzeit: soy ingeniera, son las diez",
+     "zh": "职业、籍贯、钟点：soy ingeniera, son las diez"
+    },
+    {
+     "en": "place and state: estoy en Madrid, está fría",
+     "de": "Ort und Zustand: estoy en Madrid, está fría",
+     "zh": "位置和状态：estoy en Madrid, está fría"
+    },
+    {
+     "en": "an event takes place with ser: la reunión es en la sala",
+     "de": "Termine finden mit ser statt: la reunión es en la sala",
+     "zh": "活动的举办地点用 ser：la reunión es en la sala"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES033#2",
+     "tl": "Nuestra empresa es de Bilbao, pero ahora estamos en Madrid.",
+     "tr": {
+      "en": "Our company is from Bilbao, but we are now in Madrid.",
+      "de": "Unsere Firma kommt aus Bilbao, aber jetzt sind wir in Madrid.",
+      "zh": "我们公司来自毕尔巴鄂，但现在我们在马德里。"
+     },
+     "clip": "9540565a3eb7d8f6fdbbf9f3b32b3bd9"
+    },
+    {
+     "ctx": "es.gram.ES033#3",
+     "tl": "Mi hermano es muy simpático, pero hoy está de mal humor.",
+     "tr": {
+      "en": "My brother is very nice, but today he's in a bad mood.",
+      "de": "Mein Bruder ist sehr nett, aber heute ist er schlecht gelaunt.",
+      "zh": "我哥哥人很好，但他今天心情不好。"
+     },
+     "clip": "34e1eec7450c23f3909fe5b9f5e23382"
+    },
+    {
+     "ctx": "es.gram.ES033#4",
+     "tl": "La sopa está fría y el café es demasiado fuerte.",
+     "tr": {
+      "en": "The soup is cold and the coffee is too strong.",
+      "de": "Die Suppe ist kalt und der Kaffee ist zu stark.",
+      "zh": "汤是凉的，咖啡太浓了。"
+     },
+     "clip": "0a42a626533a58200025699aeb1ecea9"
+    }
+   ],
+   "match": [
+    "\\b(es|soy|son|estamos|está|estoy)"
+   ],
+   "mistake": {
+    "wrong": "Soy en Berlín.",
+    "right": "Estoy en Berlín.",
+    "why": {
+     "en": "Where a person is: estar.",
+     "de": "Wo jemand ist: estar.",
+     "zh": "人在哪里用 estar。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES036",
+    "label": "ser listo / estar listo",
+    "text": {
+     "en": "Some adjectives even change meaning with the verb.",
+     "de": "Manche Adjektive wechseln mit dem Verb sogar den Sinn.",
+     "zh": "有些形容词换了动词连意思都变。"
+    }
+   },
+   "hook": {
+    "en": "Identity: ser. Position and condition: estar.",
+    "de": "Wesen: ser. Lage und Befinden: estar.",
+    "zh": "本质用 ser，位置和状态用 estar。"
+   }
+  },
+  {
+   "unit": "es.gram.ES034",
+   "label": "hay / está",
+   "gist": {
+    "en": "hay says something exists; está says where a known thing is.",
+    "de": "hay: es gibt etwas. está: wo das Bekannte ist.",
+    "zh": "hay 表示“有”；está 说已知事物在哪。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hay"
+     },
+     {
+      "tl": "un, dos, muchos …"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "el, mi, this one",
+       "de": "el, mi, dieser",
+       "zh": "el、mi、这个"
+      }
+     },
+     {
+      "tl": "está / están"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hay + un, a number, or a bare noun",
+     "de": "hay + un, Zahl oder Nomen ohne Artikel",
+     "zh": "hay + un、数词或不带冠词的名词"
+    },
+    {
+     "en": "el, la, mi, names: estar",
+     "de": "el, la, mi, Namen: estar",
+     "zh": "el、la、mi、专名：用 estar"
+    },
+    {
+     "en": "hay never changes: hay tres errores",
+     "de": "hay bleibt gleich: hay tres errores",
+     "zh": "hay 不变形：hay tres errores"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES034#1",
+     "tl": "Cerca de mi casa hay un parque muy bonito.",
+     "tr": {
+      "en": "Near my house there's a very nice park.",
+      "de": "In der Nähe meines Hauses gibt es einen sehr schönen Park.",
+      "zh": "我家附近有个很漂亮的公园。"
+     },
+     "clip": "191256c8b38c32b03027406f5b6069be"
+    },
+    {
+     "ctx": "es.gram.ES034#3",
+     "tl": "Las cajas están en el muelle tres, al lado de la puerta.",
+     "tr": {
+      "en": "The boxes are at dock three, next to the door.",
+      "de": "Die Kisten stehen an Rampe drei, neben der Tür.",
+      "zh": "箱子在三号装卸台，门旁边。"
+     },
+     "clip": "3df7be1811a4a8aebb8da3eaf36b1f0a"
+    },
+    {
+     "ctx": "es.gram.ES034#4",
+     "tl": "En la nevera hay cerveza; el pan está en la mesa.",
+     "tr": {
+      "en": "There's beer in the fridge; the bread is on the table.",
+      "de": "Im Kühlschrank ist Bier; das Brot liegt auf dem Tisch.",
+      "zh": "冰箱里有啤酒，面包在桌上。"
+     },
+     "clip": "bc341502c1b6e8d3be0c929531327cc9"
+    }
+   ],
+   "match": [
+    "\\b(hay|están|está)"
+   ],
+   "mistake": {
+    "wrong": "¿Dónde hay el baño?",
+    "right": "¿Dónde está el baño?",
+    "why": {
+     "en": "el baño is a known thing: ask with está.",
+     "de": "el baño ist bekannt: mit está fragen.",
+     "zh": "el baño 是已知事物：用 está 问。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES407",
+    "label": "había, hubo, habrá",
+    "text": {
+     "en": "The same “there is” in other tenses.",
+     "de": "Dasselbe „es gibt“ in anderen Zeiten.",
+     "zh": "同一个“有”的其他时态。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES035",
+   "label": "tener hambre · tener que",
+   "gist": {
+    "en": "Hunger, cold and age are things you “have” in Spanish.",
+    "de": "Hunger, Frieren und Alter „hat“ man im Spanischen.",
+    "zh": "饿、冷、年龄在西语里都用“有”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tener"
+     },
+     {
+      "tl": "hambre / sed / frío / calor"
+     }
+    ],
+    [
+     {
+      "tl": "tener"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "tl": "años"
+     }
+    ],
+    [
+     {
+      "tl": "tener ganas de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tener que"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "mucha hambre, mucho frío: mucho, not muy",
+     "de": "mucha hambre, mucho frío: mucho statt muy",
+     "zh": "mucha hambre、mucho frío：用 mucho 不用 muy"
+    },
+    {
+     "en": "tener ganas de: to look forward to, to feel like",
+     "de": "tener ganas de: Lust haben, sich freuen auf",
+     "zh": "tener ganas de：想要、期待"
+    },
+    {
+     "en": "tener que + infinitive: have to",
+     "de": "tener que + Infinitiv: müssen",
+     "zh": "tener que + 原形：必须"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES035#1",
+     "tl": "Tengo mucha hambre; ¿vamos a comer algo?",
+     "tr": {
+      "en": "I'm really hungry; shall we go and eat something?",
+      "de": "Ich habe großen Hunger; wollen wir etwas essen gehen?",
+      "zh": "我好饿，我们去吃点东西吧？"
+     },
+     "clip": "760c64f67528ff8707d93b9122c633c1"
+    },
+    {
+     "ctx": "es.gram.ES035#3",
+     "tl": "Tenemos ganas de visitar su fábrica el próximo mes.",
+     "tr": {
+      "en": "We are looking forward to visiting your factory next month.",
+      "de": "Wir freuen uns darauf, Ihre Fabrik nächsten Monat zu besuchen.",
+      "zh": "我们很想下个月参观贵厂。"
+     },
+     "clip": "4d49ac1d3e120e07326665bcae22d585"
+    },
+    {
+     "ctx": "es.gram.ES035#4",
+     "tl": "Mi sobrina tiene seis años y ya lee muy bien.",
+     "tr": {
+      "en": "My niece is six and she already reads very well.",
+      "de": "Meine Nichte ist sechs Jahre alt und liest schon sehr gut.",
+      "zh": "我侄女六岁了，已经读得很好了。"
+     },
+     "clip": "b0f4dbf466bab8800e3e98c58db10eba"
+    }
+   ],
+   "match": [
+    "\\b(tengo|tenemos|tiene)\\b"
+   ],
+   "mistake": {
+    "wrong": "Estoy hambre.",
+    "right": "Tengo hambre.",
+    "why": {
+     "en": "hambre is a noun: you have it.",
+     "de": "hambre ist ein Nomen: man hat es.",
+     "zh": "hambre 是名词：要用 tener。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES039",
+    "label": "hace frío",
+    "text": {
+     "en": "The weather “makes” cold; you “have” it.",
+     "de": "Das Wetter „macht“ kalt; du „hast“ kalt.",
+     "zh": "天气用 hace frío，人用 tengo frío。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES044",
+   "label": "soy · estoy · voy · he · tengo",
+   "gist": {
+    "en": "Five very frequent verbs with forms of their own.",
+    "de": "Fünf sehr häufige Verben mit eigenen Formen.",
+    "zh": "五个极常用、变位特殊的动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "soy, eres, es"
+     },
+     {
+      "tl": "somos, sois, son"
+     }
+    ],
+    [
+     {
+      "tl": "estoy, estás, está"
+     },
+     {
+      "tl": "estamos, estáis, están"
+     }
+    ],
+    [
+     {
+      "tl": "voy, vas, va"
+     },
+     {
+      "tl": "vamos, vais, van"
+     }
+    ],
+    [
+     {
+      "tl": "tengo, tienes, tiene"
+     },
+     {
+      "tl": "tenemos, tenéis, tienen"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "haber, used to build past tenses: he, has, ha, hemos, habéis, han",
+     "de": "haber bildet Vergangenheiten: he, has, ha, hemos, habéis, han",
+     "zh": "haber 用来构成完成时：he, has, ha, hemos, habéis, han"
+    },
+    {
+     "en": "usted takes the él form: ¿es usted…?",
+     "de": "usted hat die él-Form: ¿es usted…?",
+     "zh": "usted 用第三人称单数：¿es usted…?"
+    },
+    {
+     "en": "estás, está, están carry a written accent",
+     "de": "estás, está, están tragen Akzent",
+     "zh": "estás、está、están 要带重音符"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES044#1",
+     "tl": "Hoy estoy muy cansada porque tengo mucho trabajo.",
+     "tr": {
+      "en": "Today I'm very tired because I have a lot of work.",
+      "de": "Heute bin ich sehr müde, weil ich viel Arbeit habe.",
+      "zh": "我今天很累，因为工作很多。"
+     },
+     "clip": "5e12bc58b5730323b68d1add1e0231b3"
+    },
+    {
+     "ctx": "es.gram.ES044#3",
+     "tl": "Esta tarde voy al gimnasio, ¿vas tú también?",
+     "tr": {
+      "en": "This afternoon I'm going to the gym, are you going too?",
+      "de": "Heute Nachmittag gehe ich ins Fitnessstudio, gehst du auch?",
+      "zh": "今天下午我去健身房，你也去吗？"
+     },
+     "clip": "91886c6621140f298fd101280080f106"
+    },
+    {
+     "ctx": "es.gram.ES044#5",
+     "tl": "Señora Ruiz, ¿es usted la responsable de calidad?",
+     "tr": {
+      "en": "Mrs Ruiz, are you the quality manager?",
+      "de": "Frau Ruiz, sind Sie die Qualitätsverantwortliche?",
+      "zh": "鲁伊斯女士，您是质量负责人吗？"
+     },
+     "clip": "b61d313c4a1a1c03b161010d514810b5"
+    }
+   ],
+   "match": [
+    "\\b(estoy|tengo|voy|vas|es)\\b"
+   ],
+   "mistake": {
+    "wrong": "Yo estó cansado.",
+    "right": "Yo estoy cansado.",
+    "why": {
+     "en": "The yo form of estar is estoy.",
+     "de": "Die yo-Form von estar ist estoy.",
+     "zh": "estar 的第一人称是 estoy。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES041",
+    "label": "hablo, como, vivo",
+    "text": {
+     "en": "Regular verbs keep the stem and only change endings.",
+     "de": "Regelmäßige Verben behalten den Stamm, nur die Endung wechselt.",
+     "zh": "规则动词词干不变，只换词尾。"
+    }
+   },
+   "note": {
+    "en": "sois, vais, tenéis are used in Spain; Latin America says ustedes son, van, tienen.",
+    "de": "sois, vais, tenéis sagt man in Spanien; in Lateinamerika ustedes son, van, tienen.",
+    "zh": "sois 等用于西班牙；拉美用 ustedes son, van, tienen。"
+   }
+  },
+  {
+   "unit": "es.gram.ES041",
+   "label": "-ar · -er · -ir",
+   "gist": {
+    "en": "The ending tells who does it, so yo or tú is often dropped.",
+    "de": "Die Endung zeigt, wer handelt; yo oder tú fällt oft weg.",
+    "zh": "词尾表明主语，所以 yo、tú 常省略。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-o, -as, -a, -amos, -áis, -an"
+     }
+    ],
+    [
+     {
+      "tl": "-er"
+     },
+     {
+      "tl": "-o, -es, -e, -emos, -éis, -en"
+     }
+    ],
+    [
+     {
+      "tl": "-ir"
+     },
+     {
+      "tl": "-o, -es, -e, -imos, -ís, -en"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-er and -ir differ only in we and you-all: comemos, vivimos",
+     "de": "-er und -ir trennen nur wir und ihr: comemos, vivimos",
+     "zh": "-er 和 -ir 只在“我们、你们”不同：comemos, vivimos"
+    },
+    {
+     "en": "add yo, tú only for contrast or clarity",
+     "de": "yo, tú nur zum Betonen oder Klären",
+     "zh": "仅在对比或避免歧义时说出 yo、tú"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES041#1",
+     "tl": "Yo trabajo en la oficina de ventas y mi compañero en el almacén.",
+     "tr": {
+      "en": "I work in the sales office and my colleague in the warehouse.",
+      "de": "Ich arbeite im Verkaufsbüro und mein Kollege im Lager.",
+      "zh": "我在销售办公室工作，我同事在仓库。"
+     },
+     "clip": "33c88eee3a7b61cb61d303c98d1f4542"
+    },
+    {
+     "ctx": "es.gram.ES041#4",
+     "tl": "Los domingos mi padre cocina y nosotros comemos todos juntos.",
+     "tr": {
+      "en": "On Sundays my father cooks and we all eat together.",
+      "de": "Sonntags kocht mein Vater und wir essen alle zusammen.",
+      "zh": "每到周日，我爸爸做饭，我们全家一起吃。"
+     },
+     "clip": "3ea75ada4520e46571542cea6638a7bc"
+    },
+    {
+     "ctx": "es.gram.ES041#5",
+     "tl": "Muchas empresas pequeñas venden sus productos por internet.",
+     "tr": {
+      "en": "Many small companies sell their products online.",
+      "de": "Viele kleine Firmen verkaufen ihre Produkte im Internet.",
+      "zh": "许多小公司在网上销售产品。"
+     },
+     "clip": "1d7f9c068b5796b727a00dfe2f3a6167"
+    }
+   ],
+   "match": [
+    "\\b(trabajo|cocina|comemos|venden|vivimos)\\b"
+   ],
+   "mistake": {
+    "wrong": "Nosotros vivemos en el centro.",
+    "right": "Nosotros vivimos en el centro.",
+    "why": {
+     "en": "vivir is an -ir verb: -imos.",
+     "de": "vivir ist ein -ir-Verb: -imos.",
+     "zh": "vivir 是 -ir 动词：词尾 -imos。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES043",
+    "label": "puedo, quiero",
+    "text": {
+     "en": "Some verbs also change the stem vowel.",
+     "de": "Manche Verben ändern zusätzlich den Stammvokal.",
+     "zh": "有些动词词干元音也会变。"
+    }
+   },
+   "note": {
+    "en": "The -áis, -éis, -ís forms (vosotros) are used in Spain.",
+    "de": "Die vosotros-Formen -áis, -éis, -ís gelten in Spanien.",
+    "zh": "-áis、-éis、-ís（vosotros）用于西班牙。"
+   }
+  },
+  {
+   "unit": "es.gram.ES042",
+   "label": "hago · salgo · conozco",
+   "gist": {
+    "en": "Some verbs are irregular just in the yo form.",
+    "de": "Manche Verben sind nur in der yo-Form unregelmäßig.",
+    "zh": "有些动词只有第一人称不规则。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hago, pongo, salgo"
+     }
+    ],
+    [
+     {
+      "tl": "traigo, oigo, tengo"
+     }
+    ],
+    [
+     {
+      "tl": "conozco"
+     }
+    ],
+    [
+     {
+      "tl": "doy, sé, veo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "add -g-: hago, pongo, salgo, traigo",
+     "de": "Mit -g-: hago, pongo, salgo, traigo",
+     "zh": "加 -g-：hago, pongo, salgo, traigo"
+    },
+    {
+     "en": "-zco: conozco, conduzco",
+     "de": "-zco: conozco, conduzco",
+     "zh": "-zco 型：conozco, conduzco"
+    },
+    {
+     "en": "sé has an accent: it means “I know”",
+     "de": "sé mit Akzent heißt „ich weiß“",
+     "zh": "sé 带重音，意思是“我知道”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES042#1",
+     "tl": "Yo hago las fotocopias y tú preparas la sala, ¿vale?",
+     "tr": {
+      "en": "I'll do the photocopies and you get the room ready, OK?",
+      "de": "Ich mache die Kopien und du bereitest den Raum vor, okay?",
+      "zh": "我来复印，你去准备会议室，好吗？"
+     },
+     "clip": "d6d9b55fa994eb2afddccec3c7404dc9"
+    },
+    {
+     "ctx": "es.gram.ES042#3",
+     "tl": "No conozco a su nuevo comprador; ¿cómo se llama?",
+     "tr": {
+      "en": "I don't know your new buyer; what's his name?",
+      "de": "Ich kenne Ihren neuen Einkäufer nicht; wie heißt er?",
+      "zh": "我不认识您的新采购员，他叫什么名字？"
+     },
+     "clip": "7d9549542d0acd175fc9511f59969c13"
+    },
+    {
+     "ctx": "es.gram.ES042#5",
+     "tl": "Traigo un té verde de Galicia para la cata de hoy.",
+     "tr": {
+      "en": "I'm bringing a green tea from Galicia for today's tasting.",
+      "de": "Ich bringe einen grünen Tee aus Galicien zur heutigen Verkostung mit.",
+      "zh": "我为今天的品茶会带了一款加利西亚的绿茶。"
+     },
+     "clip": "3869b8fdf269e445ebd09a84b2f99081"
+    }
+   ],
+   "match": [
+    "\\b(hago|salgo|conozco|pongo|traigo|veo)\\b"
+   ],
+   "mistake": {
+    "wrong": "No conozo a su comprador.",
+    "right": "No conozco a su comprador.",
+    "why": {
+     "en": "conocer gives conozco in the yo form.",
+     "de": "conocer wird in der yo-Form zu conozco.",
+     "zh": "conocer 的第一人称是 conozco。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES043",
+    "label": "puedo, pido",
+    "text": {
+     "en": "Those change the vowel in several persons, not only yo.",
+     "de": "Die wechseln den Vokal in mehreren Personen.",
+     "zh": "那类在多个人称变元音，不只 yo。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES043",
+   "label": "puedo · quiero · pido",
+   "gist": {
+    "en": "The stem vowel changes when it is stressed.",
+    "de": "Der Stammvokal ändert sich, wenn er betont ist.",
+    "zh": "词干元音在重读时发生变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "e → ie"
+     },
+     {
+      "tl": "quiero, empieza"
+     }
+    ],
+    [
+     {
+      "tl": "o → ue"
+     },
+     {
+      "tl": "puedo, duermen"
+     }
+    ],
+    [
+     {
+      "tl": "e → i"
+     },
+     {
+      "tl": "pido"
+     }
+    ],
+    [
+     {
+      "tl": "u → ue"
+     },
+     {
+      "tl": "juegan"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "changes with yo, tú, él, ellos",
+     "de": "Wechsel bei yo, tú, él, ellos",
+     "zh": "yo、tú、él、ellos 变"
+    },
+    {
+     "en": "no change with nosotros and vosotros: podemos, queréis",
+     "de": "kein Wechsel bei nosotros, vosotros: podemos, queréis",
+     "zh": "nosotros、vosotros 不变：podemos, queréis"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES043#1",
+     "tl": "Hoy no puedo ir a la reunión; tengo cita con un cliente.",
+     "tr": {
+      "en": "I can't go to the meeting today; I have an appointment with a client.",
+      "de": "Heute kann ich nicht zur Besprechung gehen; ich habe einen Termin mit einem Kunden.",
+      "zh": "我今天去不了会议，我约了客户。"
+     },
+     "clip": "df5c2c9da26f83388dcfa1126427d7ee"
+    },
+    {
+     "ctx": "es.gram.ES043#3",
+     "tl": "¿A qué hora empieza la visita a la planta?",
+     "tr": {
+      "en": "What time does the visit to the plant start?",
+      "de": "Um wie viel Uhr beginnt die Besichtigung des Werks?",
+      "zh": "参观工厂几点开始？"
+     },
+     "clip": "2ab8b75ccde88f98b80cc6878658dcfc"
+    },
+    {
+     "ctx": "es.gram.ES043#4",
+     "tl": "Los niños juegan en el jardín mientras los abuelos duermen la siesta.",
+     "tr": {
+      "en": "The children play in the garden while the grandparents have a nap.",
+      "de": "Die Kinder spielen im Garten, während die Großeltern Siesta halten.",
+      "zh": "孩子们在花园里玩，爷爷奶奶在睡午觉。"
+     },
+     "clip": "2f5f71e5e4174ffd9ba578e48f06d97b"
+    }
+   ],
+   "match": [
+    "\\b(puedo|quieres|empieza|juegan|duermen|podemos)\\b"
+   ],
+   "mistake": {
+    "wrong": "Nosotros puedemos.",
+    "right": "Nosotros podemos.",
+    "why": {
+     "en": "In podemos the stress moves off the stem: no ue.",
+     "de": "In podemos liegt der Ton nicht auf dem Stamm: kein ue.",
+     "zh": "podemos 重音不在词干上：不变 ue。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES042",
+    "label": "hago, salgo",
+    "text": {
+     "en": "Those only affect yo.",
+     "de": "Die betreffen nur yo.",
+     "zh": "那类只影响 yo。"
+    }
+   },
+   "note": {
+    "en": "With vos (e.g. Argentina) there is no change: vos querés, vos podés.",
+    "de": "Mit vos (z. B. Argentinien) kein Wechsel: vos querés, vos podés.",
+    "zh": "用 vos 时（如阿根廷）不变：vos querés, vos podés。"
+   }
+  },
+  {
+   "unit": "es.gram.ES045",
+   "label": "mañana salgo",
+   "gist": {
+    "en": "The present also covers fixed plans, habits and directions.",
+    "de": "Das Präsens gilt auch für Pläne, Gewohnheiten, Wege.",
+    "zh": "现在时也可表计划、习惯和指路。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "time word",
+       "de": "Zeitangabe",
+       "zh": "时间词"
+      }
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "todos los veranos"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "plan: mañana salgo, el lunes le enviamos",
+     "de": "Plan: mañana salgo, el lunes le enviamos",
+     "zh": "计划：mañana salgo、el lunes le enviamos"
+    },
+    {
+     "en": "offer: ¿te llamo esta noche?",
+     "de": "Angebot: ¿te llamo esta noche?",
+     "zh": "提议：¿te llamo esta noche?"
+    },
+    {
+     "en": "directions: giras a la derecha",
+     "de": "Wegbeschreibung: giras a la derecha",
+     "zh": "指路：giras a la derecha"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES045#1",
+     "tl": "Mañana salgo a las siete para llegar pronto a la feria.",
+     "tr": {
+      "en": "Tomorrow I'm leaving at seven to get to the fair early.",
+      "de": "Morgen fahre ich um sieben los, um früh auf der Messe zu sein.",
+      "zh": "明天我七点出发，好早点到展会。"
+     },
+     "clip": "671fcf4121bac36c65083fb5e81d9d04"
+    },
+    {
+     "ctx": "es.gram.ES045#3",
+     "tl": "¿Te llamo esta noche y lo hablamos?",
+     "tr": {
+      "en": "Shall I call you tonight and we'll talk about it?",
+      "de": "Soll ich dich heute Abend anrufen und wir reden darüber?",
+      "zh": "我今晚给你打电话，我们再聊？"
+     },
+     "clip": "4254c8834d332cbf38517a058213bdb9"
+    },
+    {
+     "ctx": "es.gram.ES045#4",
+     "tl": "Para llegar, giras a la derecha y sigues recto hasta la plaza.",
+     "tr": {
+      "en": "To get there, you turn right and go straight on to the square.",
+      "de": "Um hinzukommen, biegst du rechts ab und gehst geradeaus bis zum Platz.",
+      "zh": "要到那儿，你右转，然后一直走到广场。"
+     },
+     "clip": "fd4462ac2f1c35c5f1f500d64b9d7f56"
+    }
+   ],
+   "match": [
+    "\\b(salgo|llamo|giras|sigues)\\b"
+   ],
+   "mistake": {
+    "wrong": "El lunes estoy saliendo para Lima.",
+    "right": "El lunes salgo para Lima.",
+    "why": {
+     "en": "For a future plan use the present, not estar + gerund.",
+     "de": "Für Pläne Präsens, nicht estar + Gerundium.",
+     "zh": "将来的计划用现在时，不用进行式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES047",
+    "label": "ir a + infinitive",
+    "text": {
+     "en": "voy a salir is just as common for plans.",
+     "de": "voy a salir ist für Pläne ebenso üblich.",
+     "zh": "voy a salir 表计划同样常用。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES046",
+   "label": "estar + -ando / -iendo",
+   "gist": {
+    "en": "What is going on right now, or these days.",
+    "de": "Was gerade läuft, jetzt oder derzeit.",
+    "zh": "此刻或这阵子正在进行的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "tl": "-ando"
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "tl": "-iendo"
+     }
+    ],
+    [
+     {
+      "tl": "leyendo, durmiendo, diciendo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "endings: -ar gives -ando, -er and -ir give -iendo",
+     "de": "-ar wird zu -ando, -er und -ir zu -iendo",
+     "zh": "词尾：-ar 变 -ando，-er、-ir 变 -iendo"
+    },
+    {
+     "en": "irregular: leyendo, durmiendo, diciendo",
+     "de": "unregelmäßig: leyendo, durmiendo, diciendo",
+     "zh": "不规则：leyendo, durmiendo, diciendo"
+    },
+    {
+     "en": "not for possession: tengo un coche",
+     "de": "nicht für Besitz: tengo un coche",
+     "zh": "不用于拥有：tengo un coche"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES046#1",
+     "tl": "Ahora no puedo, estoy hablando con un proveedor.",
+     "tr": {
+      "en": "I can't right now, I'm talking to a supplier.",
+      "de": "Jetzt kann ich nicht, ich telefoniere gerade mit einem Lieferanten.",
+      "zh": "我现在不方便，正在和供应商通话。"
+     },
+     "clip": "59cfe181f43f85f6f850f8a5e089cb42"
+    },
+    {
+     "ctx": "es.gram.ES046#2",
+     "tl": "¿Qué estás haciendo? ¿Estás viendo el partido?",
+     "tr": {
+      "en": "What are you doing? Are you watching the match?",
+      "de": "Was machst du gerade? Schaust du das Spiel?",
+      "zh": "你在干什么？在看比赛吗？"
+     },
+     "clip": "aa8a39ea82f53b493c26c7cd4dc492d1"
+    },
+    {
+     "ctx": "es.gram.ES046#4",
+     "tl": "Los niños están durmiendo y el abuelo está leyendo el periódico.",
+     "tr": {
+      "en": "The children are sleeping and grandad is reading the paper.",
+      "de": "Die Kinder schlafen und der Opa liest Zeitung.",
+      "zh": "孩子们在睡觉，爷爷在看报纸。"
+     },
+     "clip": "72ae28c204219894bf4275dec7a31822"
+    }
+   ],
+   "match": [
+    "\\b\\w+(ando|iendo|yendo|urmiendo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Los niños están dormiendo.",
+    "right": "Los niños están durmiendo.",
+    "why": {
+     "en": "dormir changes o to u here.",
+     "de": "dormir wechselt hier o zu u.",
+     "zh": "dormir 在此 o 变 u。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES051",
+    "label": "seguir, llevar + -ndo",
+    "text": {
+     "en": "Other verbs with the gerund add “still” or “for how long”.",
+     "de": "Andere Verben plus Gerundium: „noch“ oder „seit“.",
+     "zh": "其他动词加副动词表示“仍在”或“已持续”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES047",
+   "label": "ir a · acabar de · volver a",
+   "gist": {
+    "en": "Going to, have just, and again: verb plus infinitive.",
+    "de": "Werde gleich, gerade eben, wieder: Verb mit Infinitiv.",
+    "zh": "将要、刚刚、又一次：动词加原形。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ir a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "acabar de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "volver a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "vamos a enviar: we are going to send",
+     "de": "vamos a enviar: wir schicken gleich",
+     "zh": "vamos a enviar：我们将发送"
+    },
+    {
+     "en": "acabo de llegar: I have just arrived",
+     "de": "acabo de llegar: ich bin gerade angekommen",
+     "zh": "acabo de llegar：我刚到"
+    },
+    {
+     "en": "has vuelto a perder: you lost it again",
+     "de": "has vuelto a perder: schon wieder verloren",
+     "zh": "has vuelto a perder：又弄丢了"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES047#1",
+     "tl": "Acabo de llegar a la oficina; dame cinco minutos.",
+     "tr": {
+      "en": "I've just arrived at the office; give me five minutes.",
+      "de": "Ich bin gerade im Büro angekommen; gib mir fünf Minuten.",
+      "zh": "我刚到办公室，给我五分钟。"
+     },
+     "clip": "3f40f9f24ffac5934bc070e28c240ed8"
+    },
+    {
+     "ctx": "es.gram.ES047#2",
+     "tl": "Vamos a enviar la factura corregida esta tarde.",
+     "tr": {
+      "en": "We are going to send the corrected invoice this afternoon.",
+      "de": "Wir werden die korrigierte Rechnung heute Nachmittag schicken.",
+      "zh": "我们今天下午会寄出更正后的发票。"
+     },
+     "clip": "045dec4826985ad4b44ad8b482e80020"
+    },
+    {
+     "ctx": "es.gram.ES047#3",
+     "tl": "¿Otra vez? ¡Has vuelto a perder las llaves!",
+     "tr": {
+      "en": "Again? You've lost your keys again!",
+      "de": "Schon wieder? Du hast schon wieder die Schlüssel verloren!",
+      "zh": "又来了？你又把钥匙弄丢了！"
+     },
+     "clip": "f00cfd899365fa267d4294a9c957e640"
+    }
+   ],
+   "match": [
+    "\\b(acabo de|vamos a|vuelto a|voy a)\\b"
+   ],
+   "mistake": {
+    "wrong": "Voy comer.",
+    "right": "Voy a comer.",
+    "why": {
+     "en": "ir needs a before the infinitive.",
+     "de": "ir braucht a vor dem Infinitiv.",
+     "zh": "ir 和原形之间要加 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES045",
+    "label": "mañana salgo",
+    "text": {
+     "en": "The plain present also works for fixed plans.",
+     "de": "Für feste Pläne reicht auch das Präsens.",
+     "zh": "确定的计划用现在时也行。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES048",
+   "label": "poder · deber · hay que",
+   "gist": {
+    "en": "Can, must, have to and “one has to”.",
+    "de": "Können, sollen, müssen und „man muss“.",
+    "zh": "能、应该、必须和“需要”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "poder"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "deber / tener que"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hay que"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "deber de"
+     },
+     {
+      "slot": {
+       "en": "guess",
+       "de": "Vermutung",
+       "zh": "推测"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "tener que: a concrete necessity; deber: a duty",
+     "de": "tener que: konkreter Zwang; deber: Pflicht",
+     "zh": "tener que：实际需要；deber：义务"
+    },
+    {
+     "en": "hay que: no person named",
+     "de": "hay que: ohne bestimmte Person",
+     "zh": "hay que：不指明由谁"
+    },
+    {
+     "en": "deben de estar: they are probably…",
+     "de": "deben de estar: sie sind wohl …",
+     "zh": "deben de estar：他们大概……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES048#1",
+     "tl": "Tengo que irme; mi tren sale en media hora.",
+     "tr": {
+      "en": "I have to go; my train leaves in half an hour.",
+      "de": "Ich muss los; mein Zug fährt in einer halben Stunde.",
+      "zh": "我得走了，我的火车半小时后开。"
+     },
+     "clip": "5d3b80d1aaa5c4ffe738ac1800acb41a"
+    },
+    {
+     "ctx": "es.gram.ES048#2",
+     "tl": "Para el envío, hay que rellenar este formulario.",
+     "tr": {
+      "en": "For the shipment, this form has to be filled in.",
+      "de": "Für den Versand muss dieses Formular ausgefüllt werden.",
+      "zh": "发货需要填写这张表格。"
+     },
+     "clip": "f454bb7f293d7d23c17899e51c628b7e"
+    },
+    {
+     "ctx": "es.gram.ES048#5",
+     "tl": "No contestan; deben de estar en la playa.",
+     "tr": {
+      "en": "They're not answering; they must be at the beach.",
+      "de": "Sie gehen nicht ran; sie müssen am Strand sein.",
+      "zh": "他们没接电话，大概在海滩上。"
+     },
+     "clip": "0e50d9e265814351260a526e69b03209"
+    }
+   ],
+   "match": [
+    "\\b(tengo que|hay que|deben de)\\b"
+   ],
+   "mistake": {
+    "wrong": "Tengo irme ya.",
+    "right": "Tengo que irme ya.",
+    "why": {
+     "en": "tener needs que before the infinitive.",
+     "de": "tener braucht que vor dem Infinitiv.",
+     "zh": "tener 后要加 que 再接原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES318",
+    "label": "deber / deber de",
+    "text": {
+     "en": "A closer look at duty against guess.",
+     "de": "Pflicht und Vermutung genauer.",
+     "zh": "进一步区分义务与推测。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES049",
+   "label": "saber / conocer · llevar / traer",
+   "gist": {
+    "en": "Spanish splits “know”, “ask” and “bring” in two.",
+    "de": "Spanisch teilt „wissen/kennen“, „bitten/fragen“, „bringen“.",
+    "zh": "“知道、问、带”在西语里各分两个词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "saber"
+     },
+     {
+      "slot": {
+       "en": "fact, skill",
+       "de": "Fakt, Können",
+       "zh": "事实、技能"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "conocer"
+     },
+     {
+      "slot": {
+       "en": "person, place",
+       "de": "Person, Ort",
+       "zh": "人、地方"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pedir"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "要东西"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "preguntar"
+     },
+     {
+      "slot": {
+       "en": "question",
+       "de": "Frage",
+       "zh": "提问"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "a person: conozco a la jefa; a skill: sé cocinar",
+     "de": "Person: conozco a la jefa; Können: sé cocinar",
+     "zh": "认识人：conozco a la jefa；会做：sé cocinar"
+    },
+    {
+     "en": "preguntar asks a question; pedir asks for a thing",
+     "de": "preguntar fragt etwas; pedir bittet um etwas",
+     "zh": "preguntar 是提问，pedir 是要东西"
+    },
+    {
+     "en": "traer: towards here; llevar: to somewhere else",
+     "de": "traer: hierher; llevar: woandershin",
+     "zh": "traer：带来；llevar：带去"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES049#1",
+     "tl": "Conozco a la nueva jefa, pero no sé de dónde es.",
+     "tr": {
+      "en": "I know the new boss, but I don't know where she's from.",
+      "de": "Ich kenne die neue Chefin, aber ich weiß nicht, woher sie kommt.",
+      "zh": "我认识新来的女上司，但不知道她是哪里人。"
+     },
+     "clip": "f8b7e22f16233db2f236575f43ce9d4c"
+    },
+    {
+     "ctx": "es.gram.ES049#2",
+     "tl": "¿Podría preguntar al transportista cuándo llega el pedido?",
+     "tr": {
+      "en": "Could you ask the carrier when the order arrives?",
+      "de": "Könnten Sie den Spediteur fragen, wann die Bestellung ankommt?",
+      "zh": "您能问一下承运商订单什么时候到吗？"
+     },
+     "clip": "15fd9b094191994dd8a4d66185bf6e8c"
+    },
+    {
+     "ctx": "es.gram.ES049#3",
+     "tl": "¿Traes tú el postre? Yo llevo el vino a casa de Pablo.",
+     "tr": {
+      "en": "Will you bring the dessert? I'll take the wine to Pablo's.",
+      "de": "Bringst du den Nachtisch mit? Ich nehme den Wein zu Pablo mit.",
+      "zh": "你带甜点来吗？我带酒去巴勃罗家。"
+     },
+     "clip": "8607f80ff960a470e10acf79efc8e93b"
+    }
+   ],
+   "match": [
+    "\\b(conozco|sé|preguntar|traes|llevo|pedir)"
+   ],
+   "mistake": {
+    "wrong": "Sé a Ana desde niño.",
+    "right": "Conozco a Ana desde niño.",
+    "why": {
+     "en": "Knowing a person is conocer.",
+     "de": "Personen kennt man mit conocer.",
+     "zh": "认识某人用 conocer。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES040",
+    "label": "ir / venir, llevar / traer",
+    "text": {
+     "en": "More on who moves towards whom.",
+     "de": "Mehr dazu, wer sich zu wem bewegt.",
+     "zh": "进一步讲谁向谁移动。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES036",
+   "label": "ser listo / estar listo",
+   "gist": {
+    "en": "The same adjective means something else with each verb.",
+    "de": "Dasselbe Adjektiv heißt je nach Verb etwas anderes.",
+    "zh": "同一形容词，动词不同意思不同。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "listo = clever",
+       "de": "listo = klug",
+       "zh": "listo＝聪明"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "slot": {
+       "en": "listo = ready",
+       "de": "listo = fertig",
+       "zh": "listo＝准备好"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "slot": {
+       "en": "verde = unripe",
+       "de": "verde = unreif",
+       "zh": "verde＝没熟"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar"
+     },
+     {
+      "slot": {
+       "en": "rico = tasty",
+       "de": "rico = lecker",
+       "zh": "rico＝好吃"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ser aburrido: boring; estar aburrido: bored",
+     "de": "ser aburrido: langweilig; estar aburrido: gelangweilt",
+     "zh": "ser aburrido：无趣；estar aburrido：感到无聊"
+    },
+    {
+     "en": "ser rico: rich; estar rico: delicious",
+     "de": "ser rico: reich; estar rico: lecker",
+     "zh": "ser rico：富有；estar rico：好吃"
+    },
+    {
+     "en": "ser vivo: sharp; estar vivo: alive",
+     "de": "ser vivo: aufgeweckt; estar vivo: am Leben",
+     "zh": "ser vivo：机灵；estar vivo：活着"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES036#1",
+     "tl": "Elena es muy lista; siempre encuentra la solución.",
+     "tr": {
+      "en": "Elena is very clever; she always finds the solution.",
+      "de": "Elena ist sehr klug; sie findet immer die Lösung.",
+      "zh": "埃莱娜很聪明，总能找到解决办法。"
+     },
+     "clip": "89978523ad84a79225f381dbe528380c"
+    },
+    {
+     "ctx": "es.gram.ES036#2",
+     "tl": "El pedido está listo; pueden recogerlo cuando quieran.",
+     "tr": {
+      "en": "The order is ready; you can collect it whenever you like.",
+      "de": "Die Bestellung ist fertig; Sie können sie abholen, wann Sie möchten.",
+      "zh": "订单已经准备好了，你们随时可以来取。"
+     },
+     "clip": "d9dc0db4253cb7704f6eccc2d99fef70"
+    },
+    {
+     "ctx": "es.gram.ES036#4",
+     "tl": "Los tomates todavía están verdes; mejor esperamos unos días.",
+     "tr": {
+      "en": "The tomatoes are still unripe; better wait a few days.",
+      "de": "Die Tomaten sind noch grün; warten wir lieber ein paar Tage.",
+      "zh": "西红柿还没熟，最好再等几天。"
+     },
+     "clip": "4b39b59a98cb59a8819c1244fc6d2a4c"
+    }
+   ],
+   "match": [
+    "\\b(es|está|están)"
+   ],
+   "mistake": {
+    "wrong": "El pedido es listo para recoger.",
+    "right": "El pedido está listo para recoger.",
+    "why": {
+     "en": "ready = estar listo.",
+     "de": "fertig = estar listo.",
+     "zh": "“准备好”用 estar listo。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES232",
+    "label": "ser atento / estar atento",
+    "text": {
+     "en": "A second set of such adjectives.",
+     "de": "Eine zweite Gruppe solcher Adjektive.",
+     "zh": "第二批这类形容词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES037",
+   "label": "la boda es en… · está cerrada",
+   "gist": {
+    "en": "Events happen with ser; a resulting state takes estar.",
+    "de": "Ereignisse: ser. Zustand als Ergebnis: estar.",
+    "zh": "活动地点用 ser；结果状态用 estar。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "event",
+       "de": "Ereignis",
+       "zh": "活动"
+      }
+     },
+     {
+      "tl": "es en"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "está"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "la fiesta es en su casa: it takes place there",
+     "de": "la fiesta es en su casa: sie findet dort statt",
+     "zh": "la fiesta es en su casa：在他家举行"
+    },
+    {
+     "en": "estaba hecha: it was done, ready",
+     "de": "estaba hecha: sie war fertig",
+     "zh": "estaba hecha：已经做好了"
+    },
+    {
+     "en": "the participle agrees: cerrada, hechas",
+     "de": "das Partizip passt sich an: cerrada, hechas",
+     "zh": "分词要性数一致：cerrada, hechas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES037#1",
+     "tl": "La reunión es en la sala grande, no en mi despacho.",
+     "tr": {
+      "en": "The meeting is in the big room, not in my office.",
+      "de": "Die Besprechung findet im großen Saal statt, nicht in meinem Büro.",
+      "zh": "会议在大会议室开，不在我办公室。"
+     },
+     "clip": "71292271b178934be4e3d0a41129b9db"
+    },
+    {
+     "ctx": "es.gram.ES037#2",
+     "tl": "El almacén está cerrado por inventario hasta el lunes.",
+     "tr": {
+      "en": "The warehouse is closed for stocktaking until Monday.",
+      "de": "Das Lager ist bis Montag wegen Inventur geschlossen.",
+      "zh": "仓库因盘点关闭到周一。"
+     },
+     "clip": "411f7596c4d54b0a1e378cfd399eb14b"
+    },
+    {
+     "ctx": "es.gram.ES037#4",
+     "tl": "Cuando llegamos, la cena ya estaba hecha.",
+     "tr": {
+      "en": "When we arrived, dinner was already made.",
+      "de": "Als wir ankamen, war das Abendessen schon fertig.",
+      "zh": "我们到的时候，晚饭已经做好了。"
+     },
+     "clip": "1b6671e1aba9d9b12f5acd23fc943863"
+    }
+   ],
+   "match": [
+    "\\b(es|está|estaba|será)"
+   ],
+   "mistake": {
+    "wrong": "La boda está en Sevilla.",
+    "right": "La boda es en Sevilla.",
+    "why": {
+     "en": "A wedding is an event: ser.",
+     "de": "Eine Hochzeit ist ein Ereignis: ser.",
+     "zh": "婚礼是活动：用 ser。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES033",
+    "label": "ser vs estar",
+    "text": {
+     "en": "Things and people are somewhere with estar.",
+     "de": "Dinge und Menschen sind mit estar irgendwo.",
+     "zh": "人和物的位置用 estar。"
+    }
+   },
+   "note": {
+    "en": "ser + participle is the passive: fue construido; common in writing.",
+    "de": "ser + Partizip ist Passiv: fue construido; eher geschrieben.",
+    "zh": "ser + 分词是被动：fue construido，多用于书面。"
+   }
+  },
+  {
+   "unit": "es.gram.ES038",
+   "label": "es que · está de moda",
+   "gist": {
+    "en": "Set expressions with ser and estar in conversation.",
+    "de": "Feste Wendungen mit ser und estar im Gespräch.",
+    "zh": "会话中 ser、estar 的固定说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "es que"
+     },
+     {
+      "slot": {
+       "en": "explanation",
+       "de": "Erklärung",
+       "zh": "解释"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar de"
+     },
+     {
+      "tl": "viaje, vacaciones, moda"
+     }
+    ],
+    [
+     {
+      "tl": "está siendo"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "es que…: the thing is… (gives an excuse or reason)",
+     "de": "es que…: es ist nämlich so… (Begründung)",
+     "zh": "es que…：是这样……（解释原因）"
+    },
+    {
+     "en": "estar de viaje, de vacaciones: how things are now",
+     "de": "estar de viaje, de vacaciones: die Lage gerade",
+     "zh": "estar de viaje, de vacaciones：眼下的状况"
+    },
+    {
+     "en": "está siendo revisado: formal, the process is running",
+     "de": "está siendo revisado: förmlich, läuft gerade",
+     "zh": "está siendo revisado：正式说法，正在处理"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES038#2",
+     "tl": "Este año está de moda el té verde frío y todo el mundo lo pide.",
+     "tr": {
+      "en": "This year cold green tea is in fashion and everyone orders it.",
+      "de": "Dieses Jahr ist kalter grüner Tee in Mode, und alle bestellen ihn.",
+      "zh": "今年冷绿茶很流行，大家都点它。"
+     },
+     "clip": "139cc09740ff330b0687c3de7a06cec0"
+    },
+    {
+     "ctx": "es.gram.ES038#3",
+     "tl": "Mi jefa está de viaje en Lisboa toda la semana.",
+     "tr": {
+      "en": "My boss is away on a trip in Lisbon all week.",
+      "de": "Meine Chefin ist die ganze Woche auf Reisen in Lissabon.",
+      "zh": "我的老板这一周都在里斯本出差。"
+     },
+     "clip": "befe4f563d546ee2a492d86528231012"
+    },
+    {
+     "ctx": "es.gram.ES038#5",
+     "tl": "Es que el pedido llegó tarde y además estaba incompleto.",
+     "tr": {
+      "en": "The thing is, the order arrived late and was also incomplete.",
+      "de": "Das Problem ist, dass die Bestellung zu spät kam und außerdem unvollständig war.",
+      "zh": "问题是订单到得晚，而且还不完整。"
+     },
+     "clip": "07f4a0212cd8945305369d3b91077d25"
+    }
+   ],
+   "match": [
+    "\\b([Ee]s que|está|estar|[Ee]stoy)"
+   ],
+   "mistake": {
+    "wrong": "Soy de vacaciones.",
+    "right": "Estoy de vacaciones.",
+    "why": {
+     "en": "Temporary situations with de take estar.",
+     "de": "Vorübergehendes mit de steht mit estar.",
+     "zh": "de 引出的临时状况用 estar。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES036",
+    "label": "ser listo / estar listo",
+    "text": {
+     "en": "There the adjective shifts; here whole phrases are fixed.",
+     "de": "Dort kippt das Adjektiv, hier sind ganze Wendungen fest.",
+     "zh": "那里是形容词变义，这里是整个短语固定。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES039",
+   "label": "hace calor · desde hace",
+   "gist": {
+    "en": "hacer for weather and for time gone by.",
+    "de": "hacer für Wetter und vergangene Zeit.",
+    "zh": "hacer 用于天气和时间长度。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hace"
+     },
+     {
+      "tl": "calor / frío / sol"
+     }
+    ],
+    [
+     {
+      "tl": "hace"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitraum",
+       "zh": "时间段"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "desde hace"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitraum",
+       "zh": "时间段"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hace dos semanas: two weeks ago",
+     "de": "hace dos semanas: vor zwei Wochen",
+     "zh": "hace dos semanas：两周前"
+    },
+    {
+     "en": "desde hace diez años: for ten years (still)",
+     "de": "desde hace diez años: seit zehn Jahren",
+     "zh": "desde hace diez años：已经十年"
+    },
+    {
+     "en": "desde hace takes the present for what still goes on",
+     "de": "desde hace steht mit Präsens, wenn es noch andauert",
+     "zh": "仍在持续时 desde hace 配现在时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES039#1",
+     "tl": "Hoy hace mucho calor; vamos a la sombra.",
+     "tr": {
+      "en": "It's very hot today; let's go into the shade.",
+      "de": "Heute ist es sehr heiß; gehen wir in den Schatten.",
+      "zh": "今天很热，我们去阴凉处吧。"
+     },
+     "clip": "2dfe8b030aebc0d1052ae2f4d823d5df"
+    },
+    {
+     "ctx": "es.gram.ES039#2",
+     "tl": "Trabajamos con su empresa desde hace diez años.",
+     "tr": {
+      "en": "We have been working with your company for ten years.",
+      "de": "Wir arbeiten seit zehn Jahren mit Ihrem Unternehmen zusammen.",
+      "zh": "我们与贵公司合作已经十年了。"
+     },
+     "clip": "41e00b8e091f75f6ae1a7bf326d98df5"
+    },
+    {
+     "ctx": "es.gram.ES039#3",
+     "tl": "Te vi hace dos semanas en el mercado, ¿no?",
+     "tr": {
+      "en": "I saw you two weeks ago at the market, didn't I?",
+      "de": "Ich habe dich vor zwei Wochen auf dem Markt gesehen, oder?",
+      "zh": "两周前我在市场见过你，对吧？"
+     },
+     "clip": "3ebd374ad3f78c9688053763b46447c4"
+    }
+   ],
+   "match": [
+    "\\b([Hh]ace|hacía)"
+   ],
+   "mistake": {
+    "wrong": "Hoy es mucho calor.",
+    "right": "Hoy hace mucho calor.",
+    "why": {
+     "en": "Weather uses hacer.",
+     "de": "Wetter steht mit hacer.",
+     "zh": "天气用 hacer。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES228",
+    "label": "llevar … / hace … que",
+    "text": {
+     "en": "More ways to say how long.",
+     "de": "Weitere Arten, die Dauer zu sagen.",
+     "zh": "更多表达持续时间的方式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES040",
+   "label": "ir / venir · llevar / traer",
+   "gist": {
+    "en": "Towards me: venir, traer. Away or to you: ir, llevar.",
+    "de": "Zu mir: venir, traer. Weg oder zu dir: ir, llevar.",
+    "zh": "朝我：venir、traer；离开或去你那：ir、llevar。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "voy / llevo"
+     },
+     {
+      "slot": {
+       "en": "to where you are",
+       "de": "zu dir",
+       "zh": "去你那里"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vengo / traigo"
+     },
+     {
+      "slot": {
+       "en": "to where I am, or we meet",
+       "de": "zu mir",
+       "zh": "来我这里"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "answering a call: ¡Ya voy!",
+     "de": "Antwort auf Rufen: ¡Ya voy!",
+     "zh": "应声“来了”：¡Ya voy!"
+    },
+    {
+     "en": "to you: te llevo el portátil",
+     "de": "zu dir: te llevo el portátil",
+     "zh": "送去给你：te llevo el portátil"
+    },
+    {
+     "en": "asking for something here: ¿nos trae…?",
+     "de": "etwas herbringen lassen: ¿nos trae…?",
+     "zh": "请人拿过来：¿nos trae…?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES040#1",
+     "tl": "¡Ya voy! Estoy bajando las escaleras.",
+     "tr": {
+      "en": "I'm coming! I'm on my way down the stairs.",
+      "de": "Ich komme schon! Ich gehe gerade die Treppe runter.",
+      "zh": "我来了！正在下楼。"
+     },
+     "clip": "5b087c9b522581b20b54ec75b3005133"
+    },
+    {
+     "ctx": "es.gram.ES040#2",
+     "tl": "Mañana te llevo el portátil a tu despacho.",
+     "tr": {
+      "en": "Tomorrow I'll take the laptop to your office.",
+      "de": "Morgen bringe ich dir den Laptop in dein Büro.",
+      "zh": "明天我把笔记本电脑拿到你办公室。"
+     },
+     "clip": "1cd1fcc369aa10bd616d31d362d91972"
+    },
+    {
+     "ctx": "es.gram.ES040#5",
+     "tl": "Camarero, ¿nos trae otra botella de agua?",
+     "tr": {
+      "en": "Waiter, could you bring us another bottle of water?",
+      "de": "Herr Ober, bringen Sie uns noch eine Flasche Wasser?",
+      "zh": "服务员，能再给我们拿一瓶水吗？"
+     },
+     "clip": "0505634f873b04aed451afbf2a2e987f"
+    }
+   ],
+   "match": [
+    "\\b(voy|llevo|trae|traernos|vengo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Camarero, ¿nos lleva otra botella de agua?",
+    "right": "Camarero, ¿nos trae otra botella de agua?",
+    "why": {
+     "en": "The bottle comes to the speaker: traer.",
+     "de": "Die Flasche kommt zum Sprecher: traer.",
+     "zh": "瓶子要拿到说话人这里：traer。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES049",
+    "label": "saber, pedir, traer",
+    "text": {
+     "en": "The basic pairs of verbs English or German merge.",
+     "de": "Die Grundpaare der doppelten Verben.",
+     "zh": "成对动词的基础用法。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES050",
+   "label": "ponerse · hacerse · quedarse",
+   "gist": {
+    "en": "“To become” has several verbs; the kind of change picks one.",
+    "de": "„Werden“ hat mehrere Verben, je nach Art des Wandels.",
+    "zh": "“变得”有多个动词，看变化的性质。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ponerse"
+     },
+     {
+      "slot": {
+       "en": "passing mood",
+       "de": "Stimmung",
+       "zh": "一时状态"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hacerse"
+     },
+     {
+      "slot": {
+       "en": "own path",
+       "de": "eigener Weg",
+       "zh": "自身选择"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedarse"
+     },
+     {
+      "slot": {
+       "en": "left after",
+       "de": "danach so",
+       "zh": "事后状态"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "volverse / convertirse en"
+     },
+     {
+      "slot": {
+       "en": "lasting change",
+       "de": "Wandel",
+       "zh": "持久转变"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se puso nervioso: for the moment",
+     "de": "se puso nervioso: für den Moment",
+     "zh": "se puso nervioso：一时紧张"
+    },
+    {
+     "en": "chosen or worked for: se hizo médico, rico",
+     "de": "gewählt oder erarbeitet: se hizo médico, rico",
+     "zh": "选择或努力所得：se hizo médico, rico"
+    },
+    {
+     "en": "convertirse en + noun",
+     "de": "convertirse en + Nomen",
+     "zh": "convertirse en + 名词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES050#1",
+     "tl": "Se puso nervioso cuando el director le hizo la pregunta.",
+     "tr": {
+      "en": "He got nervous when the director asked him the question.",
+      "de": "Er wurde nervös, als der Direktor ihm die Frage stellte.",
+      "zh": "主任问他问题时，他紧张起来。"
+     },
+     "clip": "013798a6f11028cefc74611ae0b2d534"
+    },
+    {
+     "ctx": "es.gram.ES050#3",
+     "tl": "Mi primo se hizo vegetariano el año pasado.",
+     "tr": {
+      "en": "My cousin became a vegetarian last year.",
+      "de": "Mein Cousin ist letztes Jahr Vegetarier geworden.",
+      "zh": "我表哥去年开始吃素。"
+     },
+     "clip": "0e91253ee6a28b3b0a3cbd1bafa51d88"
+    },
+    {
+     "ctx": "es.gram.ES050#4",
+     "tl": "Cuando vio el regalo, la niña se quedó sin palabras.",
+     "tr": {
+      "en": "When she saw the present, the little girl was left speechless.",
+      "de": "Als sie das Geschenk sah, war das Mädchen sprachlos.",
+      "zh": "看到礼物，小女孩说不出话来。"
+     },
+     "clip": "da7a3a661b9b82e735fce070c637dcfc"
+    }
+   ],
+   "match": [
+    "\\b(puso|hizo|quedó|convertido|vuelto)"
+   ],
+   "mistake": {
+    "wrong": "Estudió mucho y se puso médico.",
+    "right": "Estudió mucho y se hizo médico.",
+    "why": {
+     "en": "A profession reached by effort: hacerse.",
+     "de": "Beruf durch eigene Mühe: hacerse.",
+     "zh": "努力得来的职业用 hacerse。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES233",
+    "label": "choosing the verb",
+    "text": {
+     "en": "A closer look at the criteria and fixed pairs.",
+     "de": "Genauere Kriterien und feste Verbindungen.",
+     "zh": "更细的判断标准和固定搭配。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES051",
+   "label": "seguir · llevar · dejar de",
+   "gist": {
+    "en": "Still doing, doing since, stopping and starting.",
+    "de": "Noch dabei, seit … dabei, aufhören, anfangen.",
+    "zh": "仍在、已持续、停止、开始。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "seguir"
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "tl": "llevar"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "tl": "dejar de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "empezar a / ponerse a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "sigo trabajando: I'm still working",
+     "de": "sigo trabajando: ich arbeite noch",
+     "zh": "sigo trabajando：我还在做"
+    },
+    {
+     "en": "llevo dos horas esperando: waiting for two hours",
+     "de": "llevo dos horas esperando: seit zwei Stunden warte ich",
+     "zh": "llevo dos horas esperando：等了两小时"
+    },
+    {
+     "en": "dejar de: stop; empezar a: start",
+     "de": "dejar de: aufhören; empezar a: anfangen",
+     "zh": "dejar de：停止；empezar a：开始"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES051#1",
+     "tl": "Llevo dos horas esperando la llamada del cliente.",
+     "tr": {
+      "en": "I've been waiting for the client's call for two hours.",
+      "de": "Ich warte seit zwei Stunden auf den Anruf des Kunden.",
+      "zh": "我等客户的电话已经两个小时了。"
+     },
+     "clip": "86daa06a42e47287cfcd788309c23ad4"
+    },
+    {
+     "ctx": "es.gram.ES051#2",
+     "tl": "Seguimos trabajando en su pedido y le avisaremos pronto.",
+     "tr": {
+      "en": "We are still working on your order and will let you know soon.",
+      "de": "Wir arbeiten weiter an Ihrer Bestellung und melden uns bald.",
+      "zh": "我们仍在处理您的订单，很快会通知您。"
+     },
+     "clip": "24fd06fed8f9cb70aded229dcbb71061"
+    },
+    {
+     "ctx": "es.gram.ES051#3",
+     "tl": "Por fin he dejado de fumar. ¡Ya van tres meses!",
+     "tr": {
+      "en": "I've finally stopped smoking. It's been three months already!",
+      "de": "Ich habe endlich mit dem Rauchen aufgehört. Schon drei Monate!",
+      "zh": "我终于戒烟了，已经三个月了！"
+     },
+     "clip": "0d13101e458b637d4b331d5ac31b73e0"
+    }
+   ],
+   "match": [
+    "\\b(Llevo|Seguimos|Sigo|dejado de|puso a|empiezan a)\\b"
+   ],
+   "mistake": {
+    "wrong": "Sigo a trabajar aquí.",
+    "right": "Sigo trabajando aquí.",
+    "why": {
+     "en": "seguir takes the gerund, without a.",
+     "de": "seguir steht mit Gerundium, ohne a.",
+     "zh": "seguir 直接接副动词，不加 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES228",
+    "label": "llevar sin + infinitive",
+    "text": {
+     "en": "How long something has not happened.",
+     "de": "Wie lange etwas schon nicht geschieht.",
+     "zh": "多久没做某事。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES052",
+   "label": "soler · acabar -ndo · venir -ndo",
+   "gist": {
+    "en": "Periphrases for habit, final outcome and build-up.",
+    "de": "Fügungen für Gewohnheit, Ausgang und Verlauf.",
+    "zh": "表习惯、结果和累积的动词短语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "soler"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "acabar / terminar"
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "tl": "andar"
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "tl": "venir"
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "acabó aceptando: ended up accepting",
+     "de": "acabó aceptando: am Ende nahm er an",
+     "zh": "acabó aceptando：最终接受了"
+    },
+    {
+     "en": "anda buscando piso: is busy looking around",
+     "de": "anda buscando piso: ist auf der Suche",
+     "zh": "anda buscando piso：正在四处找房"
+    },
+    {
+     "en": "viene registrando pérdidas: has been, up to now",
+     "de": "viene registrando pérdidas: bis heute immer wieder",
+     "zh": "viene registrando pérdidas：一直以来持续亏损"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES052#1",
+     "tl": "Marta suele llegar a la oficina antes que nadie.",
+     "tr": {
+      "en": "Marta usually gets to the office before anyone else.",
+      "de": "Marta kommt normalerweise vor allen anderen ins Büro.",
+      "zh": "玛尔塔通常比谁都早到办公室。"
+     },
+     "clip": "95dc33de4688ac4f163ca647e8a6add2"
+    },
+    {
+     "ctx": "es.gram.ES052#2",
+     "tl": "Tras varias reuniones, el cliente acabó aceptando nuestra oferta.",
+     "tr": {
+      "en": "After several meetings, the client ended up accepting our offer.",
+      "de": "Nach mehreren Besprechungen nahm der Kunde schließlich unser Angebot an.",
+      "zh": "经过几次会谈，客户最终接受了我们的报价。"
+     },
+     "clip": "ba82cbc4054c40296b5928611ca256e8"
+    },
+    {
+     "ctx": "es.gram.ES052#5",
+     "tl": "La empresa viene registrando pérdidas desde hace dos años.",
+     "tr": {
+      "en": "The company has been recording losses for two years.",
+      "de": "Das Unternehmen verzeichnet seit zwei Jahren Verluste.",
+      "zh": "这家公司两年来一直在亏损。"
+     },
+     "clip": "4acdf42c86775accdb8b02281085234b"
+    }
+   ],
+   "match": [
+    "\\b(suele|acabó|viene)"
+   ],
+   "mistake": {
+    "wrong": "El cliente acabó a aceptar la oferta.",
+    "right": "El cliente acabó aceptando la oferta.",
+    "why": {
+     "en": "“ended up” is acabar + gerund.",
+     "de": "„am Ende“: acabar + Gerundium.",
+     "zh": "“最终……”是 acabar + 副动词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES051",
+    "label": "seguir, llevar, dejar de",
+    "text": {
+     "en": "Those mark continuing, lasting and stopping.",
+     "de": "Die zeigen Fortdauer, Dauer und Aufhören.",
+     "zh": "那些表示持续、时长和停止。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP04",
+   "label": "viene a costar · doy por hecho",
+   "gist": {
+    "en": "Rough figures, taking things as settled, work done so far.",
+    "de": "Ungefähres, als erledigt ansehen, bisher Geschafftes.",
+    "zh": "大约数目、视为定论、已完成的量。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "venir a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dar por"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "llevar / tener"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "viene a costar: costs roughly",
+     "de": "viene a costar: kostet ungefähr",
+     "zh": "viene a costar：大约花费"
+    },
+    {
+     "en": "damos por cerrado: we consider it closed",
+     "de": "damos por cerrado: wir betrachten es als erledigt",
+     "zh": "damos por cerrado：视为了结"
+    },
+    {
+     "en": "llevo leídas cien páginas: read so far",
+     "de": "llevo leídas cien páginas: bisher gelesen",
+     "zh": "llevo leídas cien páginas：已读了一百页"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP04#1",
+     "tl": "El transporte viene a costar unos doscientos euros por envío.",
+     "tr": {
+      "en": "Transport comes to roughly two hundred euros per shipment.",
+      "de": "Der Transport kostet ungefähr zweihundert Euro pro Sendung.",
+      "zh": "运费每次大约两百欧元。"
+     },
+     "clip": "8777894b7711977b221496ba1ee815a8"
+    },
+    {
+     "ctx": "es.gram.ESP04#2",
+     "tl": "Damos por cerrado el problema de la línea dos.",
+     "tr": {
+      "en": "We consider the issue on line two closed.",
+      "de": "Wir betrachten das Problem an Linie zwei als erledigt.",
+      "zh": "我们认为二号线的问题已经了结了。"
+     },
+     "clip": "1e242aa2fbdeed4101cdacd66d36ff93"
+    },
+    {
+     "ctx": "es.gram.ESP04#3",
+     "tl": "Llevo leídas cien páginas del libro que me prestaste.",
+     "tr": {
+      "en": "I've read a hundred pages so far of the book you lent me.",
+      "de": "Von dem Buch, das du mir geliehen hast, habe ich bisher hundert Seiten gelesen.",
+      "zh": "你借我的那本书我已经读了一百页。"
+     },
+     "clip": "2f87df6d85f6d543681af1b9e6a9d13e"
+    }
+   ],
+   "match": [
+    "\\b(viene a|[Dd]amos por|[Ll]levo|[Dd]oy por|[Tt]engo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Damos por cerrado la incidencia.",
+    "right": "Damos por cerrada la incidencia.",
+    "why": {
+     "en": "The participle agrees with the noun.",
+     "de": "Das Partizip richtet sich nach dem Nomen.",
+     "zh": "分词要与名词性数一致。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES052",
+    "label": "acabar, venir + -ndo",
+    "text": {
+     "en": "With the gerund, venir means an ongoing process.",
+     "de": "Mit Gerundium meint venir einen Verlauf.",
+     "zh": "venir 加副动词表示持续过程。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES405",
+   "label": "suelo · solía",
+   "gist": {
+    "en": "soler says what usually happens or used to happen.",
+    "de": "soler: was man gewöhnlich tut oder früher tat.",
+    "zh": "soler 表示通常或过去常常。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "suelo, sueles, suele"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "solía, solías, solía"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "suele hacer calor: it is usually hot",
+     "de": "suele hacer calor: es ist meist heiß",
+     "zh": "suele hacer calor：通常很热"
+    },
+    {
+     "en": "solían conocerse: they used to know each other",
+     "de": "solían conocerse: früher kannte man sich",
+     "zh": "solían conocerse：从前彼此认识"
+    },
+    {
+     "en": "no extra normalmente needed",
+     "de": "ein normalmente dazu ist überflüssig",
+     "zh": "不必再加 normalmente"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES405#2",
+     "tl": "En este barrio los vecinos solían conocerse todos; ahora ya no.",
+     "tr": {
+      "en": "In this neighbourhood all the neighbours used to know each other; not any more.",
+      "de": "In diesem Viertel kannten sich früher alle Nachbarn; heute nicht mehr.",
+      "zh": "以前这个街区的邻居彼此都认识，现在不是了。"
+     },
+     "clip": "d0b989b052c8a196550decc2d4701628"
+    },
+    {
+     "ctx": "es.gram.ES405#3",
+     "tl": "Solemos hacer los pedidos los lunes por la mañana.",
+     "tr": {
+      "en": "We usually place the orders on Monday mornings.",
+      "de": "Wir geben die Bestellungen normalerweise montagmorgens auf.",
+      "zh": "我们通常在周一上午下订单。"
+     },
+     "clip": "4e10354a81a62618523ae4bce430744e"
+    },
+    {
+     "ctx": "es.gram.ES405#5",
+     "tl": "Los precios de la fruta suelen subir en invierno.",
+     "tr": {
+      "en": "Fruit prices usually rise in winter.",
+      "de": "Die Obstpreise steigen im Winter normalerweise.",
+      "zh": "水果价格通常在冬天上涨。"
+     },
+     "clip": "6ee5f1e3d3a4bfe87c4c2a834ee45b92"
+    }
+   ],
+   "match": [
+    "\\b(suele|solían|solemos|suelen|solía|suelo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Los domingos suelo a comer con mis padres.",
+    "right": "Los domingos suelo comer con mis padres.",
+    "why": {
+     "en": "soler takes the infinitive directly.",
+     "de": "soler steht direkt mit Infinitiv.",
+     "zh": "soler 直接接原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES045",
+    "label": "normalmente + present",
+    "text": {
+     "en": "The present with normalmente says much the same.",
+     "de": "Präsens mit normalmente sagt fast dasselbe.",
+     "zh": "现在时加 normalmente 意思相近。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES407",
+   "label": "había · hubo · habrá",
+   "gist": {
+    "en": "“There was” and “there will be”: always singular.",
+    "de": "„Es gab“ und „es wird geben“: immer Singular.",
+    "zh": "过去和将来的“有”：总用单数。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "había"
+     },
+     {
+      "slot": {
+       "en": "background",
+       "de": "Zustand",
+       "zh": "背景"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hubo"
+     },
+     {
+      "slot": {
+       "en": "one event",
+       "de": "Ereignis",
+       "zh": "单次事件"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ha habido / habrá / va a haber"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "había doce tipos: that was the situation",
+     "de": "había doce tipos: so war die Lage",
+     "zh": "había doce tipos：当时的情况"
+    },
+    {
+     "en": "hubo un error: it happened",
+     "de": "hubo un error: es passierte",
+     "zh": "hubo un error：发生了"
+    },
+    {
+     "en": "the noun does not change the verb: habrá autobuses",
+     "de": "das Nomen ändert nichts: habrá autobuses",
+     "zh": "名词复数也不变：habrá autobuses"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES407#2",
+     "tl": "En la cata había doce tipos diferentes de té verde.",
+     "tr": {
+      "en": "At the tasting there were twelve different kinds of green tea.",
+      "de": "Bei der Verkostung gab es zwölf verschiedene Sorten grünen Tee.",
+      "zh": "品鉴会上有十二种不同的绿茶。"
+     },
+     "clip": "c0c0284b69e00ea03a73bae97c725747"
+    },
+    {
+     "ctx": "es.gram.ES407#5",
+     "tl": "Hubo un error en la web ayer y no pude pagar.",
+     "tr": {
+      "en": "Yesterday there was an error on the website and I couldn't pay.",
+      "de": "Gestern gab es einen Fehler auf der Website und ich konnte nicht bezahlen.",
+      "zh": "昨天网站出了故障，我没能付款。"
+     },
+     "clip": "8dd67fa2c05e8d7dca51f16061c46e17"
+    },
+    {
+     "ctx": "es.gram.ES407#4",
+     "tl": "Por las obras, mañana habrá autobuses entre las dos estaciones.",
+     "tr": {
+      "en": "Because of the works, tomorrow there will be buses between the two stations.",
+      "de": "Wegen der Bauarbeiten wird es morgen Busse zwischen den beiden Bahnhöfen geben.",
+      "zh": "由于施工，明天两个车站之间将有大巴接驳。"
+     },
+     "clip": "c8ad650366db682da71f558b29f2037e"
+    }
+   ],
+   "match": [
+    "\\b(ha habido|había|va a haber|habrá|hubo)"
+   ],
+   "mistake": {
+    "wrong": "Mañana va a estar un concierto.",
+    "right": "Mañana va a haber un concierto.",
+    "why": {
+     "en": "“there will be” is formed with haber.",
+     "de": "„es wird geben“ bildet man mit haber.",
+     "zh": "“将有”要用 haber。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES034",
+    "label": "hay / está",
+    "text": {
+     "en": "In the present it is hay.",
+     "de": "Im Präsens heißt es hay.",
+     "zh": "现在时是 hay。"
+    }
+   },
+   "note": {
+    "en": "habían muchas is often heard, but careful Spanish keeps había.",
+    "de": "habían muchas hört man oft; sorgfältig bleibt es había.",
+    "zh": "常听到 habían muchas，但规范说法是 había。"
+   }
+  },
+  {
+   "unit": "es.gram.ES228",
+   "label": "llevo … sin · hace … que",
+   "gist": {
+    "en": "How long something has, or has not, been going on.",
+    "de": "Wie lange etwas schon (nicht) der Fall ist.",
+    "zh": "某事已持续（或未发生）多久。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "llevar"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "-ndo"
+     }
+    ],
+    [
+     {
+      "tl": "llevar"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "sin"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hace"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "desde hace"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "llevo diez años viviendo aquí: ten years so far",
+     "de": "llevo diez años viviendo aquí: seit zehn Jahren",
+     "zh": "llevo diez años viviendo aquí：住了十年"
+    },
+    {
+     "en": "lleva un año sin encontrar: has not found for a year",
+     "de": "lleva un año sin encontrar: seit einem Jahr nicht",
+     "zh": "lleva un año sin encontrar：一年没找到"
+    },
+    {
+     "en": "desde + starting point; desde hace + length",
+     "de": "desde + Zeitpunkt; desde hace + Dauer",
+     "zh": "desde 接起点；desde hace 接时长"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES228#1",
+     "tl": "Llevo diez años viviendo en este barrio y conozco a todos los vecinos.",
+     "tr": {
+      "en": "I've been living in this neighbourhood for ten years and I know all the neighbours.",
+      "de": "Ich wohne seit zehn Jahren in diesem Viertel und kenne alle Nachbarn.",
+      "zh": "我在这个街区住了十年了，所有邻居我都认识。"
+     },
+     "clip": "411b8e4650357d6710f5d039c7fc42b5"
+    },
+    {
+     "ctx": "es.gram.ES228#4",
+     "tl": "Mi hermano lleva un año sin encontrar trabajo.",
+     "tr": {
+      "en": "My brother hasn't been able to find a job for a year.",
+      "de": "Mein Bruder findet seit einem Jahr keine Arbeit.",
+      "zh": "我哥哥一年来一直没找到工作。"
+     },
+     "clip": "897357b42a6d997198cdecca7ededcba"
+    },
+    {
+     "ctx": "es.gram.ES228#8",
+     "tl": "Desde hace un mes voy a la oficina en bicicleta.",
+     "tr": {
+      "en": "For a month now I've been cycling to the office.",
+      "de": "Seit einem Monat fahre ich mit dem Fahrrad ins Büro.",
+      "zh": "这一个月来我都是骑自行车去办公室。"
+     },
+     "clip": "b7d16843494abee67aaf377423a419ba"
+    }
+   ],
+   "match": [
+    "\\b([Ll]levo|lleva|[Dd]esde hace|[Hh]ace|[Ll]levamos)\\b"
+   ],
+   "mistake": {
+    "wrong": "Vivo aquí desde tres años.",
+    "right": "Vivo aquí desde hace tres años.",
+    "why": {
+     "en": "A length of time needs desde hace.",
+     "de": "Eine Dauer braucht desde hace.",
+     "zh": "表示时长要用 desde hace。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES051",
+    "label": "llevar + gerundio",
+    "text": {
+     "en": "The positive pattern; here also sin and hace … que.",
+     "de": "Die bejahte Form; hier auch sin und hace … que.",
+     "zh": "那是肯定句型；这里还有 sin 和 hace … que。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES229",
+   "label": "no acabo de · no dejes de",
+   "gist": {
+    "en": "With no, these verbs take on new meanings.",
+    "de": "Mit no bekommen diese Verben neue Bedeutungen.",
+    "zh": "加上 no，这些动词有了新意思。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no acabar de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no dejar de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no volver a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "no acaba de convencerme: not quite convinced",
+     "de": "no acaba de convencerme: überzeugt mich nicht ganz",
+     "zh": "no acaba de convencerme：总觉得不太满意"
+    },
+    {
+     "en": "no dejéis de probar: be sure to try",
+     "de": "no dejéis de probar: unbedingt probieren",
+     "zh": "no dejéis de probar：一定要尝尝"
+    },
+    {
+     "en": "no ha vuelto a fallar: hasn't failed since",
+     "de": "no ha vuelto a fallar: seither nie wieder",
+     "zh": "no ha vuelto a fallar：之后再没出错"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES229#3",
+     "tl": "La aspiradora está bien, pero la batería no acaba de convencerme.",
+     "tr": {
+      "en": "The vacuum cleaner is fine, but the battery doesn't quite convince me.",
+      "de": "Der Staubsauger ist in Ordnung, aber der Akku überzeugt mich nicht so ganz.",
+      "zh": "这台吸尘器还行，就是电池让我不太满意。"
+     },
+     "clip": "cfa4d304b77c3fceb5d045311df2558a"
+    },
+    {
+     "ctx": "es.gram.ES229#5",
+     "tl": "Si pasáis por Granada, no dejéis de probar el té de alguna tetería del centro.",
+     "tr": {
+      "en": "If you're passing through Granada, be sure to try the tea at one of the tea rooms in the centre.",
+      "de": "Wenn ihr durch Granada kommt, probiert unbedingt den Tee in einer der Teestuben im Zentrum.",
+      "zh": "如果你们路过格拉纳达，一定要去市中心的茶馆尝尝茶。"
+     },
+     "clip": "fac8258325bc77d6ff0b2712cfcfb0ef"
+    },
+    {
+     "ctx": "es.gram.ES229#4",
+     "tl": "Desde el cambio de contrato, el proveedor no ha vuelto a fallar en ninguna entrega.",
+     "tr": {
+      "en": "Since the change of contract, the supplier hasn't failed on a single delivery again.",
+      "de": "Seit der Vertragsänderung ist dem Lieferanten bei keiner Lieferung mehr ein Fehler unterlaufen.",
+      "zh": "自从换了合同，供应商再也没有在交货上出过差错。"
+     },
+     "clip": "13bfc38a49790c498b6f703a2e912ec8"
+    }
+   ],
+   "match": [
+    "\\bno\\s+(\\w+\\s+){0,2}(acaba|acababa|deje|dejéis|vuelto|acabo)\\b"
+   ],
+   "mistake": {
+    "wrong": "No acabo de entendiendo.",
+    "right": "No acabo de entender.",
+    "why": {
+     "en": "After de comes the infinitive.",
+     "de": "Nach de steht der Infinitiv.",
+     "zh": "de 后接原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES047",
+    "label": "acabar de, volver a",
+    "text": {
+     "en": "Without no: acabar de is “have just”.",
+     "de": "Ohne no: acabar de heißt „gerade eben“.",
+     "zh": "不加 no 时 acabar de 是“刚刚”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES230",
+   "label": "echarse a · romper a",
+   "gist": {
+    "en": "A sudden start: bursting into laughter, tears or a run.",
+    "de": "Plötzlicher Beginn: loslachen, losweinen, losrennen.",
+    "zh": "突然开始：笑起来、哭起来、跑起来。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "echarse a"
+     },
+     {
+      "tl": "llorar / reír"
+     }
+    ],
+    [
+     {
+      "tl": "echar a"
+     },
+     {
+      "tl": "correr / andar"
+     }
+    ],
+    [
+     {
+      "tl": "romper a"
+     },
+     {
+      "tl": "llorar / reír / llover / hablar"
+     }
+    ],
+    [
+     {
+      "tl": "ponerse a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se echó a reír: burst out laughing",
+     "de": "se echó a reír: er lachte los",
+     "zh": "se echó a reír：突然笑起来"
+    },
+    {
+     "en": "echaron a correr: without se",
+     "de": "echaron a correr: ohne se",
+     "zh": "echaron a correr：不带 se"
+    },
+    {
+     "en": "ponerse a: wider use, any activity",
+     "de": "ponerse a: breiter, für jede Tätigkeit",
+     "zh": "ponerse a：适用面广"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES230#1",
+     "tl": "Al probar aquel té tan amargo, Pablo se echó a reír.",
+     "tr": {
+      "en": "When he tasted that very bitter tea, Pablo burst out laughing.",
+      "de": "Als Pablo diesen bitteren Tee probierte, brach er in Lachen aus.",
+      "zh": "尝到那杯苦得要命的茶，巴勃罗忍不住大笑起来。"
+     },
+     "clip": "6d4402de7cd98828e09987c5fc9b1eb6"
+    },
+    {
+     "ctx": "es.gram.ES230#2",
+     "tl": "Al ver que cancelaban el vuelo, los pasajeros echaron a correr hacia el mostrador.",
+     "tr": {
+      "en": "When they saw the flight was being cancelled, the passengers broke into a run towards the desk.",
+      "de": "Als sie sahen, dass der Flug gestrichen wurde, rannten die Passagiere los zum Schalter.",
+      "zh": "看到航班被取消，乘客们拔腿就往柜台跑。"
+     },
+     "clip": "695183a231c0eb27defc302f12cb8b5e"
+    },
+    {
+     "ctx": "es.gram.ES230#3",
+     "tl": "Justo cuando salimos de la estación, rompió a llover con fuerza.",
+     "tr": {
+      "en": "Just as we left the station, it started pouring with rain.",
+      "de": "Genau als wir aus dem Bahnhof kamen, fing es heftig an zu regnen.",
+      "zh": "我们刚走出车站，就突然下起了大雨。"
+     },
+     "clip": "afaca41c106c4dd81c56b94ca06b096c"
+    }
+   ],
+   "match": [
+    "\\b(echó a|echaron a|rompió a|puso a)\\b"
+   ],
+   "mistake": {
+    "wrong": "La directora se echó de llorar.",
+    "right": "La directora se echó a llorar.",
+    "why": {
+     "en": "These starts are built with a.",
+     "de": "Diese Fügungen stehen mit a.",
+     "zh": "这类短语用 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES051",
+    "label": "empezar a",
+    "text": {
+     "en": "empezar a is the neutral “begin”.",
+     "de": "empezar a ist das neutrale „anfangen“.",
+     "zh": "empezar a 是中性的“开始”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES231",
+   "label": "han de + infinitivo",
+   "gist": {
+    "en": "A formal “must” or “are to”, often in rules and notices.",
+    "de": "Förmliches „müssen/sollen“, oft in Regeln und Aushängen.",
+    "zh": "正式的“须、应”，常见于规定和通知。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "he, has, ha"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hemos, habéis, han"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "han de llegar antes de las seis: must arrive",
+     "de": "han de llegar antes de las seis: müssen da sein",
+     "zh": "han de llegar antes de las seis：须在六点前到"
+    },
+    {
+     "en": "habrán de: a future duty, very formal",
+     "de": "habrán de: künftige Pflicht, sehr förmlich",
+     "zh": "habrán de：将来的义务，很正式"
+    },
+    {
+     "en": "in everyday speech tener que is the usual choice",
+     "de": "im Alltag sagt man meist tener que",
+     "zh": "日常口语一般用 tener que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES231#1",
+     "tl": "Los paquetes han de llegar al almacén antes de las seis para salir el mismo día.",
+     "tr": {
+      "en": "The parcels must reach the warehouse before six to be dispatched the same day.",
+      "de": "Die Pakete müssen vor sechs Uhr im Lager ankommen, um noch am selben Tag versandt zu werden.",
+      "zh": "包裹必须在六点前送到仓库，才能当天发出。"
+     },
+     "clip": "1bc5a3263a3785acb7702baf440bad39"
+    },
+    {
+     "ctx": "es.gram.ES231#4",
+     "tl": "Los viajeros con destino a Toledo han de cambiar de tren en la próxima estación.",
+     "tr": {
+      "en": "Passengers travelling to Toledo must change trains at the next station.",
+      "de": "Reisende nach Toledo müssen am nächsten Bahnhof umsteigen.",
+      "zh": "前往托莱多的旅客须在下一站换乘。"
+     },
+     "clip": "8c43a2785592a0abf6333fd1ee3bc4ca"
+    },
+    {
+     "ctx": "es.gram.ES231#7",
+     "tl": "Los visitantes han de identificarse en la recepción antes de entrar en la zona de producción.",
+     "tr": {
+      "en": "Visitors must identify themselves at reception before entering the production area.",
+      "de": "Besucher haben sich am Empfang auszuweisen, bevor sie den Produktionsbereich betreten.",
+      "zh": "访客进入生产区之前须在前台登记身份。"
+     },
+     "clip": "7c599fd6138ebee6fd744423a3246eb7"
+    }
+   ],
+   "match": [
+    "\\bhan de\\b"
+   ],
+   "mistake": {
+    "wrong": "Los viajeros han cambiar de tren.",
+    "right": "Los viajeros han de cambiar de tren.",
+    "why": {
+     "en": "Without de it is not this construction.",
+     "de": "Ohne de entsteht die Fügung nicht.",
+     "zh": "必须有 de 才构成这个结构。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES048",
+    "label": "tener que, deber",
+    "text": {
+     "en": "Those are the everyday ways to say must.",
+     "de": "Die alltäglichen Arten für „müssen“.",
+     "zh": "那是日常的“必须”。"
+    }
+   },
+   "note": {
+    "en": "In some regions (e.g. Mexico) haber de also appears in speech, sometimes as a guess.",
+    "de": "Regional (z. B. Mexiko) auch gesprochen, teils als Vermutung.",
+    "zh": "有些地区（如墨西哥）口语也用，有时表推测。"
+   }
+  },
+  {
+   "unit": "es.gram.ES232",
+   "label": "ser atento / estar atento",
+   "gist": {
+    "en": "More adjectives whose sense depends on ser or estar.",
+    "de": "Weitere Adjektive, deren Sinn von ser/estar abhängt.",
+    "zh": "更多随 ser/estar 变义的形容词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ser atento"
+     },
+     {
+      "slot": {
+       "en": "= considerate",
+       "de": "= aufmerksam, höflich",
+       "zh": "＝体贴周到"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar atento"
+     },
+     {
+      "slot": {
+       "en": "= paying attention",
+       "de": "= aufpassen",
+       "zh": "＝专心"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar bueno"
+     },
+     {
+      "slot": {
+       "en": "= tasty",
+       "de": "= schmeckt gut",
+       "zh": "＝好吃"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar orgulloso"
+     },
+     {
+      "slot": {
+       "en": "= proud of",
+       "de": "= stolz auf",
+       "zh": "＝为…自豪"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ser orgulloso: a proud, arrogant character",
+     "de": "ser orgulloso: ein stolzer, hochmütiger Mensch",
+     "zh": "ser orgulloso：性格高傲"
+    },
+    {
+     "en": "food: está bueno; said of a person it means attractive",
+     "de": "Essen: está bueno; bei Personen: attraktiv",
+     "zh": "食物 está bueno；说人则是“很性感”（口语）"
+    },
+    {
+     "en": "ser delicado: fussy or tactful; estar delicado: frail",
+     "de": "ser delicado: heikel/feinfühlig; estar: angeschlagen",
+     "zh": "ser delicado：娇气或细腻；estar delicado：身体虚弱"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES232#1",
+     "tl": "Este té verde está muy bueno; ¿de qué región es?",
+     "tr": {
+      "en": "This green tea tastes very good; what region is it from?",
+      "de": "Dieser grüne Tee schmeckt sehr gut; aus welcher Region kommt er?",
+      "zh": "这款绿茶很好喝，是哪个产区的？"
+     },
+     "clip": "901442175ef58d78356d04629e81bb7b"
+    },
+    {
+     "ctx": "es.gram.ES232#3",
+     "tl": "El revisor fue muy atento con mi abuela y la ayudó con la maleta.",
+     "tr": {
+      "en": "The ticket inspector was very kind to my grandmother and helped her with her suitcase.",
+      "de": "Der Schaffner war sehr zuvorkommend zu meiner Großmutter und half ihr mit dem Koffer.",
+      "zh": "检票员对我奶奶非常周到，还帮她提了行李箱。"
+     },
+     "clip": "be094f99f55d6ec42daef6f9d371b561"
+    },
+    {
+     "ctx": "es.gram.ES232#2",
+     "tl": "Perdona, no estaba atento: ¿a qué hora sale el vuelo?",
+     "tr": {
+      "en": "Sorry, I wasn't paying attention: what time does the flight leave?",
+      "de": "Entschuldige, ich habe nicht aufgepasst: Wann geht der Flug?",
+      "zh": "抱歉，我刚才没注意听：航班几点起飞？"
+     },
+     "clip": "36bf603c34ffba5be54cff5ea0678b60"
+    }
+   ],
+   "match": [
+    "\\b(está|estaba|fue|son)"
+   ],
+   "mistake": {
+    "wrong": "Mis padres son orgullosos de mí.",
+    "right": "Mis padres están orgullosos de mí.",
+    "why": {
+     "en": "Proud of someone: estar orgulloso de.",
+     "de": "Stolz auf jemanden: estar orgulloso de.",
+     "zh": "为某人自豪用 estar orgulloso de。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES036",
+    "label": "listo, rico, verde",
+    "text": {
+     "en": "The first set of such adjectives.",
+     "de": "Die erste Gruppe solcher Adjektive.",
+     "zh": "第一批这类形容词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES233",
+   "label": "se puso · se quedó · se hizo",
+   "gist": {
+    "en": "Ask: passing, gained by effort, or left that way?",
+    "de": "Frag: kurz, erarbeitet oder so zurückgeblieben?",
+    "zh": "先看：暂时的、努力得来的，还是就此如此？"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ponerse"
+     },
+     {
+      "slot": {
+       "en": "adjective: passing",
+       "de": "Adjektiv: kurz",
+       "zh": "形容词：暂时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedarse"
+     },
+     {
+      "slot": {
+       "en": "adjective / sin …",
+       "de": "Adjektiv / sin …",
+       "zh": "形容词 / sin …"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hacerse"
+     },
+     {
+      "slot": {
+       "en": "rich, a doctor",
+       "de": "reich, Arzt",
+       "zh": "富、医生"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "convertirse en"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se puso pálida, nerviosísimo: a reaction",
+     "de": "se puso pálida, nerviosísimo: eine Reaktion",
+     "zh": "se puso pálida, nerviosísimo：当下反应"
+    },
+    {
+     "en": "fixed: quedarse ciego, volverse loco",
+     "de": "fest: quedarse ciego, volverse loco",
+     "zh": "固定搭配：quedarse ciego, volverse loco"
+    },
+    {
+     "en": "quedarse de piedra: be stunned",
+     "de": "quedarse de piedra: wie versteinert sein",
+     "zh": "quedarse de piedra：惊呆了"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES233#3",
+     "tl": "¿Sabes que Andrés se hizo rico vendiendo muebles antiguos por internet?",
+     "tr": {
+      "en": "Did you know that Andrés got rich selling antique furniture online?",
+      "de": "Weißt du, dass Andrés reich geworden ist, indem er alte Möbel im Internet verkauft hat?",
+      "zh": "你知道安德烈斯是靠在网上卖古董家具发财的吗？"
+     },
+     "clip": "3afba790f69a72e91398e7681e10163a"
+    },
+    {
+     "ctx": "es.gram.ES233#4",
+     "tl": "Cuando el camarero le trajo la cuenta, mi tío se quedó sin palabras.",
+     "tr": {
+      "en": "When the waiter brought him the bill, my uncle was left speechless.",
+      "de": "Als der Kellner ihm die Rechnung brachte, verschlug es meinem Onkel die Sprache.",
+      "zh": "服务员把账单拿给我叔叔时，他一下子说不出话来。"
+     },
+     "clip": "2dd6237f241dd7d6c65422eaaf47b8a3"
+    },
+    {
+     "ctx": "es.gram.ES233#7",
+     "tl": "Cuando le dieron la noticia, mi hermana se puso pálida.",
+     "tr": {
+      "en": "When they gave her the news, my sister went pale.",
+      "de": "Als man ihr die Nachricht überbrachte, wurde meine Schwester blass.",
+      "zh": "听到这个消息时，我姐姐脸色一下子变得苍白。"
+     },
+     "clip": "0b55da3a7deef52eff975b315bee4627"
+    }
+   ],
+   "match": [
+    "\\b(puso|quedó|hizo|quedé|convertido)"
+   ],
+   "mistake": {
+    "wrong": "Mi tío se volvió sin palabras.",
+    "right": "Mi tío se quedó sin palabras.",
+    "why": {
+     "en": "Being left without something: quedarse.",
+     "de": "Ohne etwas dastehen: quedarse.",
+     "zh": "落得“没有…”用 quedarse。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES050",
+    "label": "verbs of change",
+    "text": {
+     "en": "The first overview of the same verbs.",
+     "de": "Der erste Überblick über diese Verben.",
+     "zh": "这些动词的初步总览。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES316",
+   "label": "va bajando · vengo diciendo",
+   "gist": {
+    "en": "ir, venir, andar with a gerund add the shape of the action.",
+    "de": "ir, venir, andar + Gerundium zeigen den Verlauf.",
+    "zh": "ir、venir、andar 加副动词描绘动作的样态。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ir"
+     },
+     {
+      "tl": "-ndo"
+     },
+     {
+      "slot": {
+       "en": "step by step",
+       "de": "nach und nach",
+       "zh": "逐步"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "venir"
+     },
+     {
+      "tl": "-ndo"
+     },
+     {
+      "slot": {
+       "en": "up to now",
+       "de": "bis jetzt",
+       "zh": "一直至今"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "andar"
+     },
+     {
+      "tl": "-ndo"
+     },
+     {
+      "slot": {
+       "en": "here and there",
+       "de": "herum",
+       "zh": "到处"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "va bajando poco a poco: gradually",
+     "de": "va bajando poco a poco: allmählich",
+     "zh": "va bajando poco a poco：逐渐下降"
+    },
+    {
+     "en": "vengo notando desde hace un mes: since then",
+     "de": "vengo notando desde hace un mes: seitdem",
+     "zh": "vengo notando desde hace un mes：这一个月来一直"
+    },
+    {
+     "en": "anda contando por ahí: often disapproving",
+     "de": "anda contando por ahí: oft missbilligend",
+     "zh": "anda contando por ahí：常带不满"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES316#1",
+     "tl": "Según los últimos datos, el paro va bajando poco a poco en casi todas las regiones.",
+     "tr": {
+      "en": "According to the latest figures, unemployment is gradually falling in almost every region.",
+      "de": "Den jüngsten Zahlen zufolge geht die Arbeitslosigkeit in fast allen Regionen nach und nach zurück.",
+      "zh": "最新数据显示，几乎所有地区的失业率都在逐步下降。"
+     },
+     "clip": "57a2e1f1767a81ae5257346705c874cc"
+    },
+    {
+     "ctx": "es.gram.ES316#4",
+     "tl": "Vengo notando este dolor de espalda desde hace un mes, así que quería pedir cita.",
+     "tr": {
+      "en": "I've been noticing this back pain for a month now, so I wanted to make an appointment.",
+      "de": "Ich spüre diese Rückenschmerzen schon seit einem Monat, deshalb wollte ich einen Termin vereinbaren.",
+      "zh": "我这背痛已经有一个月了，所以想预约看一下。"
+     },
+     "clip": "f85a050d4a9673cac4d521facf4a203b"
+    },
+    {
+     "ctx": "es.gram.ES316#3",
+     "tl": "Tu vecino anda contando por ahí que te vas a mudar a Sevilla.",
+     "tr": {
+      "en": "Your neighbour is going around telling people that you're moving to Seville.",
+      "de": "Dein Nachbar erzählt überall herum, dass du nach Sevilla ziehst.",
+      "zh": "你邻居到处跟人说你要搬去塞维利亚了。"
+     },
+     "clip": "42b8a872f72448711e372911988c5f48"
+    }
+   ],
+   "match": [
+    "\\b(va|vengo|anda)\\s+\\w+(ando|iendo)\\b"
+   ],
+   "mistake": {
+    "wrong": "El paro va a bajando poco a poco.",
+    "right": "El paro va bajando poco a poco.",
+    "why": {
+     "en": "No a between ir and the gerund.",
+     "de": "Zwischen ir und Gerundium steht kein a.",
+     "zh": "ir 和副动词之间不加 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES051",
+    "label": "seguir, llevar + -ndo",
+    "text": {
+     "en": "Those show continuing and length of time.",
+     "de": "Die zeigen Fortdauer und Zeitspanne.",
+     "zh": "那些表示持续和时长。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES317",
+   "label": "quedar por · estar sin",
+   "gist": {
+    "en": "What is still to be done, or just about to happen.",
+    "de": "Was noch offen ist oder gleich passiert.",
+    "zh": "尚待完成或即将发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quedar / faltar por"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar / seguir sin"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar al"
+     },
+     {
+      "tl": "llegar"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quedan por probar tres tés: three still to try",
+     "de": "quedan por probar tres tés: drei sind noch zu testen",
+     "zh": "quedan por probar tres tés：还有三种没尝"
+    },
+    {
+     "en": "la sede sigue sin pintar: still unpainted",
+     "de": "la sede sigue sin pintar: noch nicht gestrichen",
+     "zh": "la sede sigue sin pintar：仍未粉刷"
+    },
+    {
+     "en": "está al llegar: due any moment",
+     "de": "está al llegar: muss gleich kommen",
+     "zh": "está al llegar：马上就到"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES317#1",
+     "tl": "Todavía quedan por probar tres tés verdes antes de elegir el mejor.",
+     "tr": {
+      "en": "There are still three green teas left to try before choosing the best one.",
+      "de": "Es sind noch drei grüne Tees zu probieren, bevor wir den besten auswählen.",
+      "zh": "在选出最好的之前，还有三种绿茶要尝。"
+     },
+     "clip": "a3d94fce77da8f63c5b45d3e5d605300"
+    },
+    {
+     "ctx": "es.gram.ES317#2",
+     "tl": "Las habitaciones del hotel todavía estaban sin limpiar cuando llegamos a las tres.",
+     "tr": {
+      "en": "The hotel rooms still hadn't been cleaned when we arrived at three.",
+      "de": "Die Hotelzimmer waren noch nicht geputzt, als wir um drei ankamen.",
+      "zh": "我们三点到的时候，酒店房间还没打扫。"
+     },
+     "clip": "ed20f3528ae1c7b5a64ab443cb56f602"
+    },
+    {
+     "ctx": "es.gram.ES317#3",
+     "tl": "El tren procedente de Sevilla está al llegar; rogamos a los viajeros que se aparten de la vía.",
+     "tr": {
+      "en": "The train from Seville is about to arrive; passengers are asked to stand back from the track.",
+      "de": "Der Zug aus Sevilla fährt gleich ein; wir bitten die Reisenden, von der Bahnsteigkante zurückzutreten.",
+      "zh": "来自塞维利亚的列车即将进站，请旅客远离轨道。"
+     },
+     "clip": "1fb9e764a68704ca4679964f8bd93be2"
+    }
+   ],
+   "match": [
+    "\\b(quedan por|sin limpiar|al llegar)\\b"
+   ],
+   "mistake": {
+    "wrong": "Las habitaciones seguían sin limpiadas.",
+    "right": "Las habitaciones seguían sin limpiar.",
+    "why": {
+     "en": "After sin comes the infinitive, not a participle: sin limpiar.",
+     "de": "Nach sin steht der Infinitiv, kein Partizip: sin limpiar.",
+     "zh": "sin 后接动词原形，不用分词：sin limpiar。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES103",
+    "label": "estar por / para",
+    "text": {
+     "en": "estar por/para shows inclination or readiness.",
+     "de": "estar por/para: Neigung oder Bereitschaft.",
+     "zh": "estar por/para 表倾向或准备状态。"
+    }
+   },
+   "note": {
+    "en": "estar al + infinitive is mainly used in Spain.",
+    "de": "estar al + Infinitiv ist vor allem in Spanien üblich.",
+    "zh": "estar al + 原形主要用于西班牙。"
+   }
+  },
+  {
+   "unit": "es.gram.ES318",
+   "label": "debe / debe de",
+   "gist": {
+    "en": "deber: obligation. deber de: a guess.",
+    "de": "deber: Pflicht. deber de: Vermutung.",
+    "zh": "deber 表义务，deber de 表推测。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "deber"
+     },
+     {
+      "slot": {
+       "en": "infinitive: must",
+       "de": "Infinitiv: Pflicht",
+       "zh": "原形：必须"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "deber de"
+     },
+     {
+      "slot": {
+       "en": "infinitive: probably",
+       "de": "Infinitiv: wohl",
+       "zh": "原形：大概"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "debo tomar la pastilla: I have to",
+     "de": "debo tomar la pastilla: ich muss",
+     "zh": "debo tomar la pastilla：我必须吃"
+    },
+    {
+     "en": "debe de haberse dormido: must have fallen asleep",
+     "de": "debe de haberse dormido: wohl eingeschlafen",
+     "zh": "debe de haberse dormido：想必是睡着了"
+    },
+    {
+     "en": "deber without de is also accepted for a guess",
+     "de": "für Vermutungen ist auch deber ohne de korrekt",
+     "zh": "表推测时不加 de 也可以"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES318#3",
+     "tl": "Los niños deben acostarse temprano el domingo, que el lunes hay colegio.",
+     "tr": {
+      "en": "The children must go to bed early on Sunday, as there is school on Monday.",
+      "de": "Die Kinder müssen am Sonntag früh ins Bett, denn am Montag ist Schule.",
+      "zh": "孩子们星期天必须早点睡，因为星期一要上学。"
+     },
+     "clip": "78182e07fb0b53d76b949cf2d49a9d24"
+    },
+    {
+     "ctx": "es.gram.ES318#4",
+     "tl": "Marta no contesta al teléfono; debe de haberse dormido otra vez.",
+     "tr": {
+      "en": "Marta isn't answering the phone; she must have fallen asleep again.",
+      "de": "Marta geht nicht ans Telefon; sie ist wohl wieder eingeschlafen.",
+      "zh": "玛尔塔不接电话，她一定又睡着了。"
+     },
+     "clip": "d8363de2b4f0a2c926d9a6dd20b51121"
+    },
+    {
+     "ctx": "es.gram.ES318#2",
+     "tl": "Con estos precios, la gente debe de estar gastando mucho menos en ocio.",
+     "tr": {
+      "en": "With these prices, people must be spending much less on leisure.",
+      "de": "Bei diesen Preisen geben die Leute wohl viel weniger für Freizeit aus.",
+      "zh": "物价这么高，人们在娱乐上的花费想必少了很多。"
+     },
+     "clip": "d466d748b5d577c252a1e700f5547e5b"
+    }
+   ],
+   "match": [
+    "\\b(deben|debe de|debe|debo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Debo a tomar la pastilla.",
+    "right": "Debo tomar la pastilla.",
+    "why": {
+     "en": "deber takes the infinitive without a.",
+     "de": "deber steht ohne a mit Infinitiv.",
+     "zh": "deber 后直接接原形，不加 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES048",
+    "label": "modal verbs",
+    "text": {
+     "en": "The overview of poder, deber and tener que.",
+     "de": "Der Überblick zu poder, deber, tener que.",
+     "zh": "poder、deber、tener que 的总览。"
+    }
+   },
+   "note": {
+    "en": "deber de for obligation is common in speech but avoided in careful writing.",
+    "de": "deber de für Pflicht ist gesprochen häufig, geschrieben gemieden.",
+    "zh": "用 deber de 表义务口语常见，规范书面语避免。"
+   }
+  },
+  {
+   "unit": "es.gram.ES330",
+   "label": "llevar a cabo · tener lugar",
+   "gist": {
+    "en": "Fixed verb and noun phrases of formal prose.",
+    "de": "Feste Verb-Nomen-Wendungen der Schriftsprache.",
+    "zh": "书面语中的固定动名搭配。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tener lugar"
+     },
+     {
+      "slot": {
+       "en": "= take place",
+       "de": "= stattfinden",
+       "zh": "＝举行"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "llevar a cabo"
+     },
+     {
+      "slot": {
+       "en": "= carry out",
+       "de": "= durchführen",
+       "zh": "＝实施"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hacer hincapié en"
+     },
+     {
+      "slot": {
+       "en": "= stress",
+       "de": "= betonen",
+       "zh": "＝强调"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dar lugar a / dar pie a"
+     },
+     {
+      "slot": {
+       "en": "= give rise to",
+       "de": "= führen zu",
+       "zh": "＝引发"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "poner en marcha: to launch, set up",
+     "de": "poner en marcha: in Gang setzen",
+     "zh": "poner en marcha：启动"
+    },
+    {
+     "en": "poner de manifiesto: to show, reveal",
+     "de": "poner de manifiesto: deutlich machen",
+     "zh": "poner de manifiesto：表明"
+    },
+    {
+     "en": "keep the whole phrase, preposition included",
+     "de": "die Wendung samt Präposition lernen",
+     "zh": "连介词整组记住"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES330#1",
+     "tl": "La cena de empresa tendrá lugar el viernes en el restaurante de la esquina.",
+     "tr": {
+      "en": "The company dinner will take place on Friday at the restaurant on the corner.",
+      "de": "Das Firmenessen findet am Freitag im Restaurant an der Ecke statt.",
+      "zh": "公司晚宴将于星期五在街角的餐厅举行。"
+     },
+     "clip": "8fcf3638ded96aa7fecbd4cdf404779e"
+    },
+    {
+     "ctx": "es.gram.ES330#2",
+     "tl": "El chef hizo hincapié en que todos los productos son de temporada.",
+     "tr": {
+      "en": "The chef stressed that all the produce is seasonal.",
+      "de": "Der Koch betonte, dass alle Produkte saisonal sind.",
+      "zh": "主厨强调所有食材都是应季的。"
+     },
+     "clip": "ecd6a310d8f03bd8cd5c8041f5dbd743"
+    },
+    {
+     "ctx": "es.gram.ES330#3",
+     "tl": "La tienda llevó a cabo una reforma completa durante los meses de verano.",
+     "tr": {
+      "en": "The shop carried out a complete refurbishment during the summer months.",
+      "de": "Das Geschäft führte in den Sommermonaten eine komplette Renovierung durch.",
+      "zh": "这家店在夏季几个月里进行了全面翻修。"
+     },
+     "clip": "eef69b5191882394b6c321e129fc5cf2"
+    }
+   ],
+   "match": [
+    "\\b(tendrá lugar|hizo hincapié en|llevó a cabo)\\b"
+   ],
+   "mistake": {
+    "wrong": "La cena tomará lugar el viernes.",
+    "right": "La cena tendrá lugar el viernes.",
+    "why": {
+     "en": "“take place” is tener lugar.",
+     "de": "„stattfinden“ heißt tener lugar.",
+     "zh": "“举行”是 tener lugar。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES331",
+    "label": "dar por sentado, dar con",
+    "text": {
+     "en": "Those are figurative; these are formal and factual.",
+     "de": "Die sind bildhaft, diese sachlich-förmlich.",
+     "zh": "那些偏形象，这些正式而客观。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES331",
+   "label": "dar por sentado · dar con",
+   "gist": {
+    "en": "Fixed verb phrases with a figurative meaning.",
+    "de": "Feste Verbwendungen mit übertragener Bedeutung.",
+    "zh": "带引申义的固定动词短语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dar por sentado"
+     },
+     {
+      "slot": {
+       "en": "= assume",
+       "de": "= voraussetzen",
+       "zh": "＝想当然"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "echar en falta"
+     },
+     {
+      "slot": {
+       "en": "= miss",
+       "de": "= vermissen",
+       "zh": "＝发现缺、想念"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "caer en la cuenta de"
+     },
+     {
+      "slot": {
+       "en": "= realise",
+       "de": "= merken",
+       "zh": "＝意识到"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedarse en blanco"
+     },
+     {
+      "slot": {
+       "en": "= go blank",
+       "de": "= Blackout haben",
+       "zh": "＝脑子一片空白"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dar con: to find after searching",
+     "de": "dar con: nach Suchen finden",
+     "zh": "dar con：找到"
+    },
+    {
+     "en": "echar en cara: to reproach with something",
+     "de": "echar en cara: etwas vorwerfen",
+     "zh": "echar en cara：当面指责"
+    },
+    {
+     "en": "salirse con la suya: to get one's way",
+     "de": "salirse con la suya: seinen Willen durchsetzen",
+     "zh": "salirse con la suya：如愿以偿"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES331#1",
+     "tl": "Di por sentado que el tren paraba en Zaragoza y casi me paso de estación.",
+     "tr": {
+      "en": "I took it for granted that the train stopped in Zaragoza and nearly missed my stop.",
+      "de": "Ich ging fest davon aus, dass der Zug in Saragossa hält, und hätte fast meine Station verpasst.",
+      "zh": "我想当然地以为火车在萨拉戈萨停，结果差点坐过站。"
+     },
+     "clip": "d22f2629d5e5e9d6b3b30a7804518391"
+    },
+    {
+     "ctx": "es.gram.ES331#3",
+     "tl": "Tras semanas buscando, el club por fin dio con un local adecuado para los ensayos.",
+     "tr": {
+      "en": "After weeks of searching, the club finally found a suitable venue for rehearsals.",
+      "de": "Nach wochenlanger Suche stieß der Verein endlich auf einen geeigneten Raum für die Proben.",
+      "zh": "经过几周的寻找，俱乐部终于找到了一个适合排练的场地。"
+     },
+     "clip": "f9957250a46426fc17a142bbdfa148c2"
+    },
+    {
+     "ctx": "es.gram.ES331#4",
+     "tl": "El proveedor no cayó en la cuenta de que el pedido incluía dos direcciones de entrega.",
+     "tr": {
+      "en": "The supplier didn't realise that the order included two delivery addresses.",
+      "de": "Dem Lieferanten fiel nicht auf, dass die Bestellung zwei Lieferadressen enthielt.",
+      "zh": "供应商没意识到这份订单包含两个收货地址。"
+     },
+     "clip": "19a6ffa8a748e672371f851a0ce6dc28"
+    }
+   ],
+   "match": [
+    "\\b([Dd]i por sentado|dio con|cayó en la cuenta|en blanco)\\b"
+   ],
+   "mistake": {
+    "wrong": "Me preguntaron y me quedé de blanco.",
+    "right": "Me preguntaron y me quedé en blanco.",
+    "why": {
+     "en": "The phrase is fixed with en.",
+     "de": "Die Wendung steht fest mit en.",
+     "zh": "这个短语固定用 en。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ESP04",
+    "label": "dar por + participio",
+    "text": {
+     "en": "dar por + any participle is a free pattern.",
+     "de": "dar por + beliebiges Partizip ist ein freies Muster.",
+     "zh": "dar por + 分词是可套用的句型。"
+    }
+   }
+  }
+ ]
+}

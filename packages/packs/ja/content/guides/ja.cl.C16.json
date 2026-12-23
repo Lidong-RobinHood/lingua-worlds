@@ -1,0 +1,2412 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C16",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Basis, means, disregard",
+  "de": "Grundlage, Mittel, Ungeachtet",
+  "zh": "依据、手段与无视"
+ },
+ "purpose": {
+  "en": "Say what something is made from or based on, what it follows, and what makes no difference to it.",
+  "de": "Woraus etwas besteht, worauf es beruht, wonach es sich richtet und was keine Rolle spielt.",
+  "zh": "说明由什么做成、以什么为依据、随什么变化，以及不受什么影响。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Relation",
+    "de": "Bezug",
+    "zh": "关系"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "をもとに"
+    },
+    {
+     "en": "source material",
+     "de": "Vorlage",
+     "zh": "素材"
+    }
+   ],
+   [
+    {
+     "tl": "に基づいて"
+    },
+    {
+     "en": "data, rules",
+     "de": "Daten, Regeln",
+     "zh": "数据、规定"
+    }
+   ],
+   [
+    {
+     "tl": "を踏まえて"
+    },
+    {
+     "en": "taking into account",
+     "de": "berücksichtigend",
+     "zh": "考虑到"
+    }
+   ],
+   [
+    {
+     "tl": "に即して"
+    },
+    {
+     "en": "fits the facts",
+     "de": "passt zur Lage",
+     "zh": "切合实情"
+    }
+   ],
+   [
+    {
+     "tl": "に沿って"
+    },
+    {
+     "en": "along a plan",
+     "de": "entlang eines Plans",
+     "zh": "顺着计划"
+    }
+   ],
+   [
+    {
+     "tl": "に応じて"
+    },
+    {
+     "en": "adjusts to",
+     "de": "passt sich an",
+     "zh": "随之调整"
+    }
+   ],
+   [
+    {
+     "tl": "に応えて"
+    },
+    {
+     "en": "meets a wish",
+     "de": "erfüllt Wunsch",
+     "zh": "回应期望"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF193",
+   "label": "～で作る・～から作る",
+   "gist": {
+    "en": "で for a material you still see, から when it has changed.",
+    "de": "で: Material noch erkennbar. から: stofflich verwandelt.",
+    "zh": "看得出原料用で，原料变了样用から。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "material",
+       "de": "Material",
+       "zh": "材料"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "成品"
+      }
+     },
+     {
+      "tl": "を作る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "raw material",
+       "de": "Rohstoff",
+       "zh": "原料"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "slot": {
+       "en": "product",
+       "de": "Produkt",
+       "zh": "产品"
+      }
+     },
+     {
+      "tl": "を作る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "物品"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "material",
+       "de": "Material",
+       "zh": "材料"
+      }
+     },
+     {
+      "tl": "で作られています"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "木で作った机: you can see the wood",
+     "de": "木で作った机: Man sieht das Holz",
+     "zh": "木で作った机：看得出是木头"
+    },
+    {
+     "en": "米から作る酒: the rice is no longer visible",
+     "de": "米から作る酒: Vom Reis sieht man nichts mehr",
+     "zh": "米から作る酒：已看不出是米"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF193#2",
+     "tl": "このジャムは、庭のりんごから作りました。",
+     "tr": {
+      "en": "I made this jam from the apples in our garden.",
+      "de": "Diese Marmelade habe ich aus den Äpfeln aus unserem Garten gemacht.",
+      "zh": "这个果酱是用院子里的苹果做的。"
+     },
+     "clip": "5ee0b5e79aab23b3e3e32f23d1af5826"
+    },
+    {
+     "ctx": "ja.gram.GF193#3",
+     "tl": "病院の待合室のテーブルは、ガラスで作られています。",
+     "tr": {
+      "en": "The table in the hospital waiting room is made of glass.",
+      "de": "Der Tisch im Wartezimmer des Krankenhauses ist aus Glas.",
+      "zh": "医院候诊室的桌子是玻璃做的。"
+     },
+     "clip": "b5fb64469991967e4391acfe93f8b40f"
+    },
+    {
+     "ctx": "ja.gram.GF193#7",
+     "tl": "日本酒は、米から作られます。",
+     "tr": {
+      "en": "Sake is made from rice.",
+      "de": "Sake wird aus Reis hergestellt.",
+      "zh": "日本酒是用大米酿造的。"
+     },
+     "clip": "e3fa2e5202251f4be1d2dbea4a4d2c0d"
+    }
+   ],
+   "match": [
+    "(で|から)作"
+   ],
+   "mistake": {
+    "wrong": "この椅子は木を作りました。",
+    "right": "この椅子は木で作りました。",
+    "why": {
+     "en": "The material takes で or から; を marks the thing you make.",
+     "de": "Das Material steht mit で oder から; を markiert das Erzeugnis.",
+     "zh": "材料用で或から；を标记做出来的东西。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF197",
+    "label": "～をもとに",
+    "text": {
+     "en": "で／から name physical material; をもとに names data or a story you work from.",
+     "de": "で／から: stoffliches Material; をもとに: Daten oder Geschichte als Vorlage.",
+     "zh": "で／から指实物原料；をもとに指作为依据的资料、故事。"
+    }
+   },
+   "note": {
+    "en": "The line is not strict: 米で作った酒 is also heard. から stresses the source.",
+    "de": "Die Grenze ist nicht streng: Auch 米で作った酒 hört man. から betont die Herkunft.",
+    "zh": "界限并不绝对：也有人说米で作った酒。から强调原料来源。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF194",
+   "label": "～とおりに・～どおり",
+   "gist": {
+    "en": "Exactly as said, planned or shown.",
+    "de": "Genau so, wie gesagt, geplant oder gezeigt.",
+    "zh": "照所说、所计划、所示的那样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (past / dictionary)",
+       "de": "Verb (Vergangenheit/Grundform)",
+       "zh": "动词（过去形/辞书形）"
+      }
+     },
+     {
+      "tl": "とおりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のとおりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "どおり"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After a verb: 言われたとおりに",
+     "de": "Nach Verb: 言われたとおりに",
+     "zh": "接动词：言われたとおりに"
+    },
+    {
+     "en": "After a noun: のとおり, or joined as どおり",
+     "de": "Nach Nomen: のとおり oder direkt どおり",
+     "zh": "接名词：のとおり，或直接接どおり"
+    },
+    {
+     "en": "注文どおり, 計画どおり, 予定どおり are set words",
+     "de": "Feste Wörter: 注文どおり, 計画どおり, 予定どおり",
+     "zh": "常见固定词：注文どおり、計画どおり、予定どおり"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF194#1",
+     "tl": "店長に言われたとおりに、料理を並べた。",
+     "tr": {
+      "en": "I set out the dishes just as the manager told me.",
+      "de": "Ich habe die Gerichte genau so angerichtet, wie der Chef es gesagt hat.",
+      "zh": "我按照店长说的摆好了菜。"
+     },
+     "clip": "0ecb47222e43e55a27242d0a25e96a76"
+    },
+    {
+     "ctx": "ja.gram.GF194#3",
+     "tl": "天気予報のとおり、午後から雨になりました。",
+     "tr": {
+      "en": "Just as the forecast said, it started raining in the afternoon.",
+      "de": "Wie im Wetterbericht vorhergesagt, regnete es ab dem Nachmittag.",
+      "zh": "正如天气预报所说，下午开始下雨了。"
+     },
+     "clip": "0361e00c05549fa630b375f4842306af"
+    },
+    {
+     "ctx": "ja.gram.GF194#8",
+     "tl": "工事は計画どおり、来月には終わる予定です。",
+     "tr": {
+      "en": "The construction is due to finish next month, as planned.",
+      "de": "Die Bauarbeiten sollen wie geplant nächsten Monat fertig sein.",
+      "zh": "施工按计划预定下个月完成。"
+     },
+     "clip": "52e4057235f12ee3af7a849a639b9039"
+    }
+   ],
+   "match": [
+    "(と|ど)おり"
+   ],
+   "mistake": {
+    "wrong": "説明書とおりに組み立てた。",
+    "right": "説明書のとおりに組み立てた。",
+    "why": {
+     "en": "After a noun: のとおり, or どおり with no の.",
+     "de": "Nach Nomen: のとおり, oder どおり ohne の.",
+     "zh": "名词后用のとおり，或不加の直接接どおり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "～ように",
+    "text": {
+     "en": "とおり is an exact match; ように is “like, in a way that”, looser.",
+     "de": "とおり: genau übereinstimmend; ように: „so wie“, lockerer.",
+     "zh": "とおり是完全照做；ように只是“像……那样”，较宽松。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF195",
+   "label": "～によって・～による",
+   "gist": {
+    "en": "By, because of, or depending on: read it from context.",
+    "de": "Durch, wegen oder je nach: Der Zusammenhang entscheidet.",
+    "zh": "由……、因……、因……而异：看上下文判断。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "によって"
+     },
+     {
+      "slot": {
+       "en": "result, change",
+       "de": "Ergebnis, Wandel",
+       "zh": "结果、变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "による"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Cause or means: 導入によって改善した",
+     "de": "Ursache/Mittel: 導入によって改善した",
+     "zh": "原因、手段：導入によって改善した"
+    },
+    {
+     "en": "Depending on: 天気によって変わる",
+     "de": "Je nach: 天気によって変わる",
+     "zh": "因…而异：天気によって変わる"
+    },
+    {
+     "en": "Maker in passive: ピカソによって描かれた",
+     "de": "Urheber im Passiv: ピカソによって描かれた",
+     "zh": "被动句中的作者：ピカソによって描かれた"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF195#1",
+     "tl": "新しい機械の導入によって、生産効率が大きく改善しました。",
+     "tr": {
+      "en": "Production efficiency has improved greatly thanks to the introduction of new machinery.",
+      "de": "Durch die Einführung neuer Maschinen hat sich die Produktionseffizienz stark verbessert.",
+      "zh": "由于引进了新机器，生产效率大幅提高。"
+     },
+     "clip": "51f41a48f165b7e757c2874ff7c4ccf9"
+    },
+    {
+     "ctx": "ja.gram.GF195#4",
+     "tl": "この祭りは、地域の住民によって百年以上続けられてきたそうです。",
+     "tr": {
+      "en": "Apparently this festival has been kept going by local residents for over a hundred years.",
+      "de": "Dieses Fest wird angeblich seit über hundert Jahren von den Anwohnern getragen.",
+      "zh": "据说这个祭典由当地居民延续了一百多年。"
+     },
+     "clip": "e9c6fc188c4464dcac780848c9cbfc44"
+    },
+    {
+     "ctx": "ja.gram.GF195#5",
+     "tl": "病院によって、予約の取り方が全然違うんだよね。",
+     "tr": {
+      "en": "The way you book an appointment is completely different depending on the hospital.",
+      "de": "Je nach Krankenhaus läuft die Terminvergabe völlig anders.",
+      "zh": "不同的医院，预约方式完全不一样。"
+     },
+     "clip": "7e3bcbb9fcfc7f2f1f65c4f9b780e004"
+    }
+   ],
+   "match": [
+    "によ(って|る)"
+   ],
+   "mistake": {
+    "wrong": "ピカソによってこの絵を描いた。",
+    "right": "この絵はピカソによって描かれた。",
+    "why": {
+     "en": "によって marks the maker only in a passive sentence.",
+     "de": "によって nennt den Urheber nur im Passiv.",
+     "zh": "によって表示作者时只用于被动句。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF196",
+    "label": "～によっては",
+    "text": {
+     "en": "によって: it varies across all cases. によっては: in certain cases only.",
+     "de": "によって: Es variiert. によっては: nur in manchen Fällen.",
+     "zh": "によって指各不相同；によっては只指某些情况。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF196",
+   "label": "～によっては",
+   "gist": {
+    "en": "In some …: pick out certain cases where something holds.",
+    "de": "Bei manchen …: bestimmte Fälle herausgreifen.",
+    "zh": "有的……：只挑出某些情况。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "によっては"
+     },
+     {
+      "slot": {
+       "en": "what happens there",
+       "de": "was dort gilt",
+       "zh": "该情况下的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "“Some shops / on some days …”",
+     "de": "„Manche Läden / an manchen Tagen …“",
+     "zh": "“有的店、有的日子……”"
+    },
+    {
+     "en": "Often ends with こともある or おそれがある",
+     "de": "Oft mit こともある oder おそれがある",
+     "zh": "常接こともある、おそれがある"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF196#1",
+     "tl": "店によっては、ランチの時間に予約を受け付けていません。",
+     "tr": {
+      "en": "Some restaurants do not take reservations at lunchtime.",
+      "de": "Manche Restaurants nehmen zur Mittagszeit keine Reservierungen an.",
+      "zh": "有些店午餐时间不接受预约。"
+     },
+     "clip": "856525143a12ed8523adb669aac8fa43"
+    },
+    {
+     "ctx": "ja.gram.GF196#2",
+     "tl": "日によっては、このスーパーのほうが安いこともあるよ。",
+     "tr": {
+      "en": "On some days, this supermarket is actually cheaper.",
+      "de": "An manchen Tagen ist dieser Supermarkt sogar billiger.",
+      "zh": "有些日子，这家超市反而更便宜。"
+     },
+     "clip": "0063d40ca8867436bf0252e9adfff180"
+    },
+    {
+     "ctx": "ja.gram.GF196#3",
+     "tl": "地域によっては、明日の朝雪が積もるおそれがあります。",
+     "tr": {
+      "en": "In some areas, snow may accumulate tomorrow morning.",
+      "de": "In einigen Gebieten könnte morgen früh Schnee liegen bleiben.",
+      "zh": "部分地区明天早上可能会积雪。"
+     },
+     "clip": "1c186afd5bd0913ccfaa319e8b26dc42"
+    }
+   ],
+   "match": [
+    "によって"
+   ],
+   "mistake": {
+    "wrong": "人によっては、みんな味の感じ方が違います。",
+    "right": "人によって、味の感じ方が違います。",
+    "why": {
+     "en": "Saying everyone differs takes によって; によっては means only some.",
+     "de": "Dass alle verschieden sind, sagt によって; によっては meint nur manche.",
+     "zh": "说“各不相同”用によって；によっては只指一部分。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF195",
+    "label": "～によって",
+    "text": {
+     "en": "によって…違う: it differs. によっては…こともある: in some it happens.",
+     "de": "によって…違う: je nach Fall. によっては…こともある: in manchen Fällen.",
+     "zh": "によって…違う：各异；によっては…こともある：有的会这样。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF197",
+   "label": "～をもとに（作る）",
+   "gist": {
+    "en": "Based on a source: a story, data or opinions you build from.",
+    "de": "Auf Basis einer Vorlage: Geschichte, Daten, Meinungen.",
+    "zh": "以故事、数据、意见等为素材进行创作或决定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "source",
+       "de": "Vorlage",
+       "zh": "素材"
+      }
+     },
+     {
+      "tl": "をもとに"
+     },
+     {
+      "slot": {
+       "en": "make, decide",
+       "de": "machen, festlegen",
+       "zh": "制作、决定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "source",
+       "de": "Vorlage",
+       "zh": "素材"
+      }
+     },
+     {
+      "tl": "をもとに作られた"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stories, results, figures, feedback",
+     "de": "Geschichten, Ergebnisse, Zahlen, Rückmeldungen",
+     "zh": "故事、结果、数字、反馈"
+    },
+    {
+     "en": "The source is reworked into something new",
+     "de": "Aus der Vorlage entsteht etwas Neues",
+     "zh": "素材经加工变成新东西"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF197#1",
+     "tl": "祖母の話をもとに、町の古い地図を作ってみたんだ。",
+     "tr": {
+      "en": "I tried making an old map of the town based on my grandmother's stories.",
+      "de": "Anhand der Erzählungen meiner Oma habe ich eine alte Karte der Stadt gezeichnet.",
+      "zh": "我根据奶奶讲的故事，试着画了一张小镇的老地图。"
+     },
+     "clip": "084284df3eb5df35086e8a5f84fb9d5e"
+    },
+    {
+     "ctx": "ja.gram.GF197#4",
+     "tl": "あの記事、政府の統計をもとに書いてるらしいよ。",
+     "tr": {
+      "en": "Apparently that article is written based on government statistics.",
+      "de": "Der Artikel basiert wohl auf Regierungsstatistiken.",
+      "zh": "听说那篇文章是根据政府的统计数据写的。"
+     },
+     "clip": "804e550195c30b1859731dda06cbb371"
+    },
+    {
+     "ctx": "ja.gram.GF197#8",
+     "tl": "実際にあった話をもとに作られた映画を見ました。",
+     "tr": {
+      "en": "I watched a film based on a true story.",
+      "de": "Ich habe einen Film gesehen, der auf einer wahren Geschichte beruht.",
+      "zh": "我看了一部根据真实故事改编的电影。"
+     },
+     "clip": "8c7beb0153343320d47e8841758f9217"
+    }
+   ],
+   "match": [
+    "をもとに"
+   ],
+   "mistake": {
+    "wrong": "実話にもとに作られた映画を見ました。",
+    "right": "実話をもとに作られた映画を見ました。",
+    "why": {
+     "en": "もと takes its source with を here.",
+     "de": "Die Vorlage steht hier mit を.",
+     "zh": "这里素材要用を提示。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G198",
+    "label": "～に基づいて",
+    "text": {
+     "en": "をもとに: material you shape. に基づいて: a rule or evidence you stick to.",
+     "de": "をもとに: Stoff zum Gestalten. に基づいて: Regel oder Beleg, an den man sich hält.",
+     "zh": "をもとに是加工的素材；に基づいて是遵循的规定或证据。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G198",
+   "label": "～に基づいて・～に基づく",
+   "gist": {
+    "en": "Grounded on data, rules or principles.",
+    "de": "Gestützt auf Daten, Regeln oder Grundsätze.",
+    "zh": "以数据、规定或原则为依据。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に基づいて"
+     },
+     {
+      "slot": {
+       "en": "decide, report",
+       "de": "entscheiden, berichten",
+       "zh": "决定、报告"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に基づく"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With solid grounds such as 検査結果, データ, 規定, 法律",
+     "de": "Mit belastbarer Grundlage wie 検査結果, データ, 規定, 法律",
+     "zh": "依据确凿：検査結果、データ、規定、法律等"
+    },
+    {
+     "en": "Formal; typical of work and official text",
+     "de": "Förmlich; typisch für Beruf und Amt",
+     "zh": "正式，常见于工作和公文"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G198#1",
+     "tl": "この前の検査結果に基づいて、次の予約日を決めるんだって。",
+     "tr": {
+      "en": "Apparently they'll set the next appointment date based on the last test results.",
+      "de": "Anscheinend wird der nächste Termin auf Grundlage der letzten Untersuchungsergebnisse festgelegt.",
+      "zh": "听说要根据上次的检查结果来决定下次的预约日期。"
+     },
+     "clip": "1857fbe51c1ce6cc336db55e334f88d9"
+    },
+    {
+     "ctx": "ja.gram.G198#3",
+     "tl": "過去の配送データに基づいて、倉庫の配置を見直しました。",
+     "tr": {
+      "en": "Based on past delivery data, we reviewed the warehouse layout.",
+      "de": "Auf Basis früherer Lieferdaten haben wir die Lageranordnung überarbeitet.",
+      "zh": "我们根据过去的配送数据，重新调整了仓库布局。"
+     },
+     "clip": "bf6ebbfd4646fdd525934d15ecd9d865"
+    },
+    {
+     "ctx": "ja.gram.G198#5",
+     "tl": "出張の費用は、会社の規定に基づいて申請してください。",
+     "tr": {
+      "en": "Please claim business trip expenses in accordance with company rules.",
+      "de": "Bitte beantragen Sie die Reisekosten gemäß den Unternehmensrichtlinien.",
+      "zh": "出差费用请按照公司规定申请。"
+     },
+     "clip": "c7770ea59280c29ea3295ff8d4611f39"
+    }
+   ],
+   "match": [
+    "に基づ(いて|く)"
+   ],
+   "mistake": {
+    "wrong": "会社の規定を基づいて申請してください。",
+    "right": "会社の規定に基づいて申請してください。",
+    "why": {
+     "en": "基づく takes に: the rule is what you rest on.",
+     "de": "基づく verlangt に: Darauf stützt man sich.",
+     "zh": "基づく用に：依据是立足点。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G199",
+    "label": "～をもとに（して）",
+    "text": {
+     "en": "に基づいて follows the evidence closely; をもとに uses it as raw material.",
+     "de": "に基づいて folgt den Belegen eng; をもとに nutzt sie als Rohstoff.",
+     "zh": "に基づいて严格依照；をもとに当素材来用。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G199",
+   "label": "～をもとにして",
+   "gist": {
+    "en": "Take results or voices as material and work something out.",
+    "de": "Ergebnisse oder Stimmen als Ausgangsstoff nehmen.",
+    "zh": "拿结果、反馈等当素材，做出新东西。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "material",
+       "de": "Ausgangsstoff",
+       "zh": "素材"
+      }
+     },
+     {
+      "tl": "をもとにして"
+     },
+     {
+      "slot": {
+       "en": "plan, make",
+       "de": "planen, erstellen",
+       "zh": "计划、制作"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "material",
+       "de": "Ausgangsstoff",
+       "zh": "素材"
+      }
+     },
+     {
+      "tl": "をもとに"
+     },
+     {
+      "slot": {
+       "en": "plan, make",
+       "de": "planen, erstellen",
+       "zh": "计划、制作"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "To draft, improve, design or search",
+     "de": "Entwerfen, verbessern, gestalten, suchen",
+     "zh": "起草、改进、设计、查找"
+    },
+    {
+     "en": "して is optional and sounds a little fuller",
+     "de": "して ist optional, klingt etwas ausführlicher",
+     "zh": "して可省略，加上语气稍完整"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G199#1",
+     "tl": "購入者のレビューをもとに、製品の改善が行われた。",
+     "tr": {
+      "en": "The product was improved based on buyers' reviews.",
+      "de": "Auf Grundlage von Käuferbewertungen wurde das Produkt verbessert.",
+      "zh": "根据购买者的评价，产品进行了改进。"
+     },
+     "clip": "1eb05bd7306041222f389a61b7cf37d1"
+    },
+    {
+     "ctx": "ja.gram.G199#2",
+     "tl": "過去の実績をもとにして、配送の日程を決めました。",
+     "tr": {
+      "en": "We set the delivery schedule based on past results.",
+      "de": "Anhand früherer Erfahrungswerte haben wir den Liefertermin festgelegt.",
+      "zh": "我们根据以往的实绩确定了配送日程。"
+     },
+     "clip": "8fcc95d648823f8d1b67045afc4d567e"
+    },
+    {
+     "ctx": "ja.gram.G199#3",
+     "tl": "昨日の試飲の感想をもとに、新しいブレンドを作ってみたよ。",
+     "tr": {
+      "en": "I tried making a new blend based on the feedback from yesterday's tasting.",
+      "de": "Ausgehend von den Eindrücken der gestrigen Verkostung habe ich eine neue Mischung ausprobiert.",
+      "zh": "我根据昨天试饮的感想，试做了一款新的拼配茶。"
+     },
+     "clip": "c6ffdae0f051bb4e378218b58772b1bd"
+    }
+   ],
+   "match": [
+    "をもとに"
+   ],
+   "mistake": {
+    "wrong": "購入者のレビューがもとに、製品を改善した。",
+    "right": "購入者のレビューをもとに、製品を改善した。",
+    "why": {
+     "en": "Someone uses the reviews, so they take を.",
+     "de": "Jemand nutzt die Bewertungen, daher を.",
+     "zh": "是有人利用评论，所以用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G198",
+    "label": "～に基づいて",
+    "text": {
+     "en": "With laws, regulations and official standards, choose に基づいて.",
+     "de": "Bei Gesetzen, Vorschriften und Normen: に基づいて.",
+     "zh": "涉及法律、规章、标准时用に基づいて。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G200",
+   "label": "～を踏まえて",
+   "gist": {
+    "en": "Take what has happened or been said into account, then act.",
+    "de": "Bisheriges oder Gesagtes berücksichtigen und dann handeln.",
+    "zh": "充分考虑已有情况或意见，再采取行动。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "experience, voices",
+       "de": "Erfahrung, Stimmen",
+       "zh": "经验、意见"
+      }
+     },
+     {
+      "tl": "を踏まえて"
+     },
+     {
+      "slot": {
+       "en": "next step",
+       "de": "nächster Schritt",
+       "zh": "下一步"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common with lessons and feedback: 反省, 意見, 評価",
+     "de": "Oft mit Lehren und Rückmeldungen: 反省, 意見, 評価",
+     "zh": "常接经验和反馈：反省、意見、評価"
+    },
+    {
+     "en": "Meetings, reports, announcements",
+     "de": "Besprechungen, Berichte, Durchsagen",
+     "zh": "会议、报告、通知"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G200#1",
+     "tl": "前回の遅延を踏まえて、今月から船便の手配を前倒しいたします。",
+     "tr": {
+      "en": "In light of the last delay, we will arrange sea freight earlier from this month.",
+      "de": "Angesichts der letzten Verzögerung werden wir ab diesem Monat die Seefracht früher veranlassen.",
+      "zh": "鉴于上次的延误，从本月起我们将提前安排海运。"
+     },
+     "clip": "f99aac6644d7a48593815c6c29bcc48d"
+    },
+    {
+     "ctx": "ja.gram.G200#2",
+     "tl": "昨年の評価を踏まえて、今年は渋みの少ない茶葉を選びました。",
+     "tr": {
+      "en": "Building on last year's ratings, this year we chose tea leaves with less astringency.",
+      "de": "Auf Grundlage der Bewertungen vom letzten Jahr haben wir dieses Jahr weniger herbe Teeblätter gewählt.",
+      "zh": "根据去年的评价，今年我们选了涩味较少的茶叶。"
+     },
+     "clip": "3c84f384099f195f34722b4528ded70c"
+    },
+    {
+     "ctx": "ja.gram.G200#4",
+     "tl": "昨日の運転見合わせを踏まえて、本日は臨時列車を運行いたします。",
+     "tr": {
+      "en": "In view of yesterday's suspension of service, we will run extra trains today.",
+      "de": "Aufgrund der gestrigen Betriebseinstellung setzen wir heute Sonderzüge ein.",
+      "zh": "鉴于昨天的停运，今天将加开临时列车。"
+     },
+     "clip": "12e6eb131e8c1a90ab869e119f3103ec"
+    }
+   ],
+   "match": [
+    "を踏まえて"
+   ],
+   "mistake": {
+    "wrong": "前回の反省に踏まえて、改善策を考えた。",
+    "right": "前回の反省を踏まえて、改善策を考えた。",
+    "why": {
+     "en": "踏まえる takes を: you stand on what you learned.",
+     "de": "踏まえる verlangt を.",
+     "zh": "踏まえる用を提示考虑的内容。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G198",
+    "label": "～に基づいて",
+    "text": {
+     "en": "に基づいて: it follows directly from it. を踏まえて: you weigh it and go further.",
+     "de": "に基づいて: direkt daraus. を踏まえて: abwägen und weiterdenken.",
+     "zh": "に基づいて是直接依照；を踏まえて是参考后再进一步。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G201",
+   "label": "～に即して",
+   "gist": {
+    "en": "In keeping with how things really are, or with set criteria.",
+    "de": "Entsprechend der tatsächlichen Lage oder festen Kriterien.",
+    "zh": "切合实际情况或既定标准。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "facts, rules",
+       "de": "Fakten, Regeln",
+       "zh": "实情、规则"
+      }
+     },
+     {
+      "tl": "に即して"
+     },
+     {
+      "slot": {
+       "en": "judge, act",
+       "de": "urteilen, handeln",
+       "zh": "判断、行事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "facts, rules",
+       "de": "Fakten, Regeln",
+       "zh": "实情、规则"
+      }
+     },
+     {
+      "tl": "に即した"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With reality or criteria: 実情, 状況, 体験, 基準",
+     "de": "Mit Wirklichkeit oder Kriterien: 実情, 状況, 体験, 基準",
+     "zh": "接现实或标准：実情、状況、体験、基準"
+    },
+    {
+     "en": "Stresses: not detached from reality",
+     "de": "Betont: nicht an der Wirklichkeit vorbei",
+     "zh": "强调不脱离实际"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G201#2",
+     "tl": "このレビューは、実際の使用体験に即して書きました。",
+     "tr": {
+      "en": "I wrote this review based on my actual experience of using it.",
+      "de": "Diese Bewertung habe ich anhand meiner tatsächlichen Erfahrung geschrieben.",
+      "zh": "这篇评论是根据实际使用体验写的。"
+     },
+     "clip": "716f521a59cf6adcfcc26d4a9adf88ef"
+    },
+    {
+     "tl": "現場の実情に即して、計画を見直す必要があります。",
+     "tr": {
+      "en": "The plan needs to be revised in line with the real situation on site.",
+      "de": "Der Plan muss entsprechend der tatsächlichen Lage vor Ort überarbeitet werden.",
+      "zh": "需要根据现场的实际情况重新调整计划。"
+     }
+    },
+    {
+     "ctx": "ja.gram.G201#4",
+     "tl": "品評会の審査は、定められた基準に即して行われました。",
+     "tr": {
+      "en": "Judging at the competition was carried out in line with the set criteria.",
+      "de": "Die Bewertung beim Wettbewerb erfolgte gemäß den festgelegten Kriterien.",
+      "zh": "品评会的评审是按照既定标准进行的。"
+     },
+     "clip": "5bde212dfc5d535f7e0143569bb21c96"
+    }
+   ],
+   "match": [
+    "に即し(て|た)"
+   ],
+   "mistake": {
+    "wrong": "実情を即して、判断すべきだ。",
+    "right": "実情に即して、判断すべきだ。",
+    "why": {
+     "en": "即する takes に: you stay close to something.",
+     "de": "即する verlangt に: Man bleibt dicht an etwas.",
+     "zh": "即する用に：紧贴某事物。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G202",
+    "label": "～に沿って",
+    "text": {
+     "en": "に即して fits the facts; に沿って follows a line, plan or wish.",
+     "de": "に即して: passend zur Realität; に沿って: entlang von Plan oder Wunsch.",
+     "zh": "に即して是切合实情；に沿って是顺着方针、计划走。"
+    }
+   },
+   "note": {
+    "en": "A stiff, written expression.",
+    "de": "Steif und schriftsprachlich.",
+    "zh": "生硬的书面语。"
+   }
+  },
+  {
+   "unit": "ja.gram.G202",
+   "label": "～に沿って",
+   "gist": {
+    "en": "Along a plan, manual or policy, keeping to its line.",
+    "de": "Entlang von Plan, Anleitung oder Kurs.",
+    "zh": "按照计划、手册、方针推进。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plan, guide",
+       "de": "Plan, Vorgabe",
+       "zh": "计划、指南"
+      }
+     },
+     {
+      "tl": "に沿って"
+     },
+     {
+      "slot": {
+       "en": "proceed",
+       "de": "vorgehen",
+       "zh": "进行"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "line, river",
+       "de": "Linie, Fluss",
+       "zh": "路线、河流"
+      }
+     },
+     {
+      "tl": "に沿って"
+     },
+     {
+      "slot": {
+       "en": "walk, stand",
+       "de": "gehen, stehen",
+       "zh": "走、排列"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something laid out to follow: 計画, 方針, マニュアル",
+     "de": "Etwas Vorgezeichnetes: 計画, 方針, マニュアル",
+     "zh": "接既定路线：計画、方針、マニュアル"
+    },
+    {
+     "en": "Also literally “along”: 川に沿って歩く",
+     "de": "Auch wörtlich „entlang“: 川に沿って歩く",
+     "zh": "也表示实际的“沿着”：川に沿って歩く"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G202#1",
+     "tl": "ご注文は、いただいた仕様書に沿って進めております。",
+     "tr": {
+      "en": "We are proceeding with your order in line with the specifications you sent.",
+      "de": "Wir bearbeiten Ihre Bestellung gemäß der erhaltenen Spezifikation.",
+      "zh": "您的订单正按照收到的规格书进行处理。"
+     },
+     "clip": "48c5cb4ebd9fefd59df906123d91e273"
+    },
+    {
+     "ctx": "ja.gram.G202#2",
+     "tl": "来月の生産は、新しい計画に沿ってやっていこう。",
+     "tr": {
+      "en": "Let's run next month's production according to the new plan.",
+      "de": "Lass uns die Produktion nächsten Monat nach dem neuen Plan fahren.",
+      "zh": "下个月的生产就按照新计划来吧。"
+     },
+     "clip": "388d1c9eff6100a333bd380ca2c2b276"
+    },
+    {
+     "ctx": "ja.gram.G202#4",
+     "tl": "多くの家庭が、自治体の案内に沿ってごみを分けています。",
+     "tr": {
+      "en": "Many households sort their rubbish following the local authority's guidance.",
+      "de": "Viele Haushalte trennen den Müll nach den Vorgaben der Gemeinde.",
+      "zh": "很多家庭按照地方政府的指引进行垃圾分类。"
+     },
+     "clip": "73e14bcfe7efe281e0a41f2d3431e805"
+    }
+   ],
+   "match": [
+    "に沿って"
+   ],
+   "mistake": {
+    "wrong": "マニュアルを沿って作業してください。",
+    "right": "マニュアルに沿って作業してください。",
+    "why": {
+     "en": "沿う takes に.",
+     "de": "沿う verlangt に.",
+     "zh": "沿う要用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G201",
+    "label": "～に即して",
+    "text": {
+     "en": "に沿って: follow the steps given. に即して: adapt to what is actually there.",
+     "de": "に沿って: Vorgaben folgen. に即して: an die Wirklichkeit anpassen.",
+     "zh": "に沿って是照既定路线；に即して是贴合现实。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G203",
+   "label": "～に応じて",
+   "gist": {
+    "en": "It changes to match: amount, level, situation.",
+    "de": "Es passt sich an: Menge, Niveau, Lage.",
+    "zh": "随数量、水平、情况而调整。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "variable",
+       "de": "Größe, die schwankt",
+       "zh": "可变因素"
+      }
+     },
+     {
+      "tl": "に応じて"
+     },
+     {
+      "slot": {
+       "en": "adjust",
+       "de": "anpassen",
+       "zh": "调整"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "variable",
+       "de": "Größe, die schwankt",
+       "zh": "可变因素"
+      }
+     },
+     {
+      "tl": "に応じた"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Things that vary: 予算, 日数, レベル, 好み",
+     "de": "Veränderliches: 予算, 日数, レベル, 好み",
+     "zh": "接会变化的事：予算、日数、レベル、好み"
+    },
+    {
+     "en": "The first part can vary, and the second follows it",
+     "de": "Der erste Teil variiert, der zweite richtet sich danach",
+     "zh": "前项变化，后项随之变化"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G203#1",
+     "tl": "お客様のお好みに応じて、お茶の濃さを調整いたします。",
+     "tr": {
+      "en": "We adjust the strength of the tea to suit each guest's preference.",
+      "de": "Wir passen die Stärke des Tees an die Vorlieben unserer Gäste an.",
+      "zh": "我们会根据客人的喜好调整茶的浓度。"
+     },
+     "clip": "1ea2a33f6ff4fddca89940fb7d095678"
+    },
+    {
+     "ctx": "ja.gram.G203#2",
+     "tl": "出張の日数に応じて、予算を割り当てます。",
+     "tr": {
+      "en": "We allocate the budget according to the number of days of the business trip.",
+      "de": "Wir teilen das Budget entsprechend der Anzahl der Reisetage zu.",
+      "zh": "根据出差天数来分配预算。"
+     },
+     "clip": "9a25f05fd55ac5d870e650d34a4d0972"
+    },
+    {
+     "ctx": "ja.gram.G203#5",
+     "tl": "このサークルでは、参加者のレベルに応じて練習内容を変えています。",
+     "tr": {
+      "en": "This club changes its practice content according to the participants' level.",
+      "de": "Dieser Klub passt die Trainingsinhalte an das Niveau der Teilnehmenden an.",
+      "zh": "这个社团会根据参加者的水平调整练习内容。"
+     },
+     "clip": "e057e9347feb785e5703372fb222b608"
+    }
+   ],
+   "match": [
+    "に応じ(て|た)"
+   ],
+   "mistake": {
+    "wrong": "予算を応じて、プランを選べます。",
+    "right": "予算に応じて、プランを選べます。",
+    "why": {
+     "en": "応じる takes に: you respond to the thing that varies.",
+     "de": "応じる verlangt に: Man reagiert darauf.",
+     "zh": "応じる用に：针对变化的因素作出调整。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF195",
+    "label": "～によって",
+    "text": {
+     "en": "によって only says it differs; に応じて says someone adjusts it to fit.",
+     "de": "によって: Es ist verschieden. に応じて: Man passt es passend an.",
+     "zh": "によって只说有差异；に応じて指相应地调整。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G204",
+   "label": "～に反して",
+   "gist": {
+    "en": "Contrary to a forecast, hope or rule.",
+    "de": "Entgegen einer Prognose, Hoffnung oder Regel.",
+    "zh": "与预想、期待、规定相反。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "予想・期待"
+     },
+     {
+      "tl": "に反して"
+     },
+     {
+      "slot": {
+       "en": "actual outcome",
+       "de": "tatsächlicher Ausgang",
+       "zh": "实际结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "予想・期待"
+     },
+     {
+      "tl": "に反する"
+     },
+     {
+      "tl": "結果"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly with 予想, 期待, 意向, 見通し, 規則",
+     "de": "Meist mit 予想, 期待, 意向, 見通し, 規則",
+     "zh": "多与予想、期待、意向、見通し、規則搭配"
+    },
+    {
+     "en": "Apologies: ご期待に反する結果",
+     "de": "Entschuldigungen: ご期待に反する結果",
+     "zh": "道歉用语：ご期待に反する結果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G204#1",
+     "tl": "みんなの予想に反して、電車は全然遅れなかったよ。",
+     "tr": {
+      "en": "Contrary to what everyone expected, the train wasn't late at all.",
+      "de": "Entgegen allen Erwartungen hatte der Zug überhaupt keine Verspätung.",
+      "zh": "和大家预想的相反，电车一点都没晚点。"
+     },
+     "clip": "e2274dc2436afffd008f290f63376771"
+    },
+    {
+     "ctx": "ja.gram.G204#3",
+     "tl": "監督の予想に反して、新人チームが優勝した。",
+     "tr": {
+      "en": "Contrary to the coach's expectations, the rookie team won.",
+      "de": "Entgegen der Erwartung des Trainers gewann das Neulingsteam.",
+      "zh": "与教练的预想相反，新人队夺冠了。"
+     },
+     "clip": "8ec13630a1575d87ea62a4367f604524"
+    },
+    {
+     "ctx": "ja.gram.G204#4",
+     "tl": "予想に反して、仕入れ値が下がったんだって。",
+     "tr": {
+      "en": "Contrary to expectations, purchase prices went down, apparently.",
+      "de": "Entgegen den Erwartungen sind die Einkaufspreise wohl gesunken.",
+      "zh": "听说和预想相反，进货价下降了。"
+     },
+     "clip": "c03184858c8098d5a6e68d99899a613e"
+    }
+   ],
+   "match": [
+    "に反(して|し|する)"
+   ],
+   "mistake": {
+    "wrong": "予想を反して、彼が勝った。",
+    "right": "予想に反して、彼が勝った。",
+    "why": {
+     "en": "反する takes に: the result goes against something.",
+     "de": "反する verlangt に: Etwas läuft dagegen.",
+     "zh": "反する用に：结果与某事物相背。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF192",
+    "label": "～に対して",
+    "text": {
+     "en": "に反して: the result goes against it. に対して: an action is aimed at it.",
+     "de": "に反して: Ergebnis läuft dagegen. に対して: Handlung richtet sich darauf.",
+     "zh": "に反して是结果背离；に対して是行为指向。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G205",
+   "label": "～に応えて",
+   "gist": {
+    "en": "Answer a wish or expectation by doing something.",
+    "de": "Einen Wunsch oder eine Erwartung durch Handeln erfüllen.",
+    "zh": "以行动回应愿望和期待。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "声・要望・期待"
+     },
+     {
+      "tl": "に応えて"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "声, リクエスト, 要望, 期待: what people hope for",
+     "de": "声, リクエスト, 要望, 期待: was Leute erhoffen",
+     "zh": "声、リクエスト、要望、期待：人们的愿望"
+    },
+    {
+     "en": "What follows is a positive response",
+     "de": "Danach folgt ein Entgegenkommen",
+     "zh": "后面是积极的回应"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G205#2",
+     "tl": "お客様のご要望に応えて、新しい抹茶を仕入れることにいたしました。",
+     "tr": {
+      "en": "In response to our customers' wishes, we have decided to stock a new matcha.",
+      "de": "Auf Wunsch unserer Kunden haben wir beschlossen, einen neuen Matcha einzukaufen.",
+      "zh": "应顾客的要求，我们决定采购新的抹茶。"
+     },
+     "clip": "28cc509b2466dacde96c7c5b4446f3f3"
+    },
+    {
+     "ctx": "ja.gram.G205#3",
+     "tl": "消費者の声に応えて、表示の基準が見直されました。",
+     "tr": {
+      "en": "In response to consumers' voices, the labelling standards were revised.",
+      "de": "Auf Wunsch der Verbraucher wurden die Kennzeichnungsstandards überarbeitet.",
+      "zh": "应消费者的呼声，标识标准得到了修订。"
+     },
+     "clip": "dbbaa0dc7dd96a58eb9f92b33c95fd89"
+    },
+    {
+     "ctx": "ja.gram.G205#5",
+     "tl": "常連のお客様の声に応えて、昼のメニューを増やしました。",
+     "tr": {
+      "en": "In response to our regular customers, we have expanded the lunch menu.",
+      "de": "Auf Wunsch unserer Stammgäste haben wir die Mittagskarte erweitert.",
+      "zh": "应老顾客的呼声，我们增加了午餐菜单。"
+     },
+     "clip": "ce575338ce5994e6c7362e3dc97947be"
+    }
+   ],
+   "match": [
+    "に(応え|こたえ)"
+   ],
+   "mistake": {
+    "wrong": "お客様のご要望を応えて、新しい抹茶を仕入れました。",
+    "right": "お客様のご要望に応えて、新しい抹茶を仕入れました。",
+    "why": {
+     "en": "応える takes に.",
+     "de": "応える verlangt に.",
+     "zh": "応える要用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G203",
+    "label": "～に応じて",
+    "text": {
+     "en": "に応えて meets a hope; に応じて adjusts to a condition.",
+     "de": "に応えて erfüllt eine Hoffnung; に応じて richtet sich nach Bedingungen.",
+     "zh": "に応えて是回应期望；に応じて是根据条件调整。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G206",
+   "label": "～をよそに",
+   "gist": {
+    "en": "Carry on regardless of others’ worry or criticism.",
+    "de": "Weitermachen, ohne auf Sorgen oder Kritik anderer zu achten.",
+    "zh": "不顾旁人的担心或批评，照旧行事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "心配・不安・批判"
+     },
+     {
+      "tl": "をよそに"
+     },
+     {
+      "slot": {
+       "en": "what goes on",
+       "de": "was trotzdem geschieht",
+       "zh": "照常发生的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "What gets brushed aside: 心配, 不安, 反対, 苦情",
+     "de": "Was übergangen wird: 心配, 不安, 反対, 苦情",
+     "zh": "被撇开的常是：心配、不安、反対、苦情"
+    },
+    {
+     "en": "Often with a note of disapproval or surprise",
+     "de": "Oft mit Tadel oder Staunen",
+     "zh": "常带批评或惊讶的语气"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G206#2",
+     "tl": "周囲の不安をよそに、新しい茶葉は高い評価を受けました。",
+     "tr": {
+      "en": "Despite the concerns of those around, the new tea leaves were highly rated.",
+      "de": "Allen Bedenken zum Trotz wurden die neuen Teeblätter hoch bewertet.",
+      "zh": "不顾周围的担忧，新茶叶获得了很高的评价。"
+     },
+     "clip": "e25ddae2cba8f3d3e67b80720e2a04b9"
+    },
+    {
+     "ctx": "ja.gram.G206#3",
+     "tl": "円安への懸念をよそに、海外出張の数は増えています。",
+     "tr": {
+      "en": "Despite concerns about the weak yen, the number of overseas business trips is rising.",
+      "de": "Ungeachtet der Sorgen über den schwachen Yen nimmt die Zahl der Auslandsdienstreisen zu.",
+      "zh": "尽管有人担心日元贬值，海外出差的次数仍在增加。"
+     },
+     "clip": "3acc6d67d9be965af3d01dc344d5b59a"
+    },
+    {
+     "ctx": "ja.gram.G206#5",
+     "tl": "多くの苦情をよそに、その店は営業時間を短縮したままです。",
+     "tr": {
+      "en": "Ignoring the many complaints, the shop has kept its shortened opening hours.",
+      "de": "Ungeachtet vieler Beschwerden behält das Geschäft die verkürzten Öffnungszeiten bei.",
+      "zh": "不顾众多投诉，那家店仍然维持缩短后的营业时间。"
+     },
+     "clip": "eafc2d6e5e270c4404f661ac19450542"
+    }
+   ],
+   "match": [
+    "をよそに"
+   ],
+   "mistake": {
+    "wrong": "周りの心配によそに、彼は旅に出た。",
+    "right": "周りの心配をよそに、彼は旅に出た。",
+    "why": {
+     "en": "The set phrase takes を: you push the worry aside.",
+     "de": "Die feste Wendung steht mit を: Die Sorge wird beiseitegeschoben.",
+     "zh": "固定说法用を：把担心撇在一边。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G207",
+    "label": "～をものともせず",
+    "text": {
+     "en": "をよそに: others’ feelings are ignored. をものともせず: hardship is bravely faced.",
+     "de": "をよそに: Gefühle anderer ignoriert. をものともせず: Hürden mutig überwunden.",
+     "zh": "をよそに是无视他人心情；をものともせず是勇敢面对困难。"
+    }
+   },
+   "note": {
+    "en": "Written style, common in news.",
+    "de": "Schriftsprache, häufig in Nachrichten.",
+    "zh": "书面语，新闻中常见。"
+   }
+  },
+  {
+   "unit": "ja.gram.G207",
+   "label": "～をものともせず",
+   "gist": {
+    "en": "Undaunted by hardship: it does not stop them.",
+    "de": "Unbeirrt von Widrigkeiten: Nichts hält sie auf.",
+    "zh": "毫不畏惧困难，照样去做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "hardship",
+       "de": "Widrigkeit",
+       "zh": "困难"
+      }
+     },
+     {
+      "tl": "をものともせず"
+     },
+     {
+      "slot": {
+       "en": "brave action",
+       "de": "mutige Tat",
+       "zh": "勇敢的行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The obstacle: 雨, けが, 強風, 高齢",
+     "de": "Das Hindernis: 雨, けが, 強風, 高齢",
+     "zh": "所接的是障碍：雨、けが、強風、高齢"
+    },
+    {
+     "en": "Usually praises others, seldom yourself",
+     "de": "Lobt meist andere, selten einen selbst",
+     "zh": "多称赞别人，很少说自己"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G207#3",
+     "tl": "選手たちは強風をものともせず、最後まで走り抜きました。",
+     "tr": {
+      "en": "Defying the strong wind, the runners ran all the way to the finish.",
+      "de": "Die Läufer trotzten dem starken Wind und liefen bis ins Ziel.",
+      "zh": "选手们不畏强风，一直跑到了终点。"
+     },
+     "clip": "455e56f342dbd9fa6ae8cec85fdf66c0"
+    },
+    {
+     "ctx": "ja.gram.G207#7",
+     "tl": "消防隊員は激しい炎をものともせず、住民の救助にあたりました。",
+     "tr": {
+      "en": "Defying the fierce flames, the firefighters set about rescuing the residents.",
+      "de": "Ungeachtet der heftigen Flammen machten sich die Feuerwehrleute an die Rettung der Bewohner.",
+      "zh": "消防队员不顾猛烈的火焰，投入到救援居民的行动中。"
+     },
+     "clip": "d90863408078adc989771818f6cca143"
+    },
+    {
+     "ctx": "ja.gram.G207#8",
+     "tl": "彼女は足のけがをものともせず、決勝戦で見事に優勝いたしました。",
+     "tr": {
+      "en": "Undeterred by her leg injury, she won the final brilliantly.",
+      "de": "Trotz ihrer Beinverletzung gewann sie das Finale souverän.",
+      "zh": "她不顾腿伤，在决赛中出色地夺冠。"
+     },
+     "clip": "ed2a3b95b5862693c79c5391b2909a06"
+    }
+   ],
+   "match": [
+    "をものともせず"
+   ],
+   "mistake": {
+    "wrong": "選手たちは強風にものともせず、走り抜いた。",
+    "right": "選手たちは強風をものともせず、走り抜いた。",
+    "why": {
+     "en": "The set phrase takes the obstacle with を.",
+     "de": "Die feste Wendung nimmt das Hindernis mit を.",
+     "zh": "固定说法用を提示障碍。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G206",
+    "label": "～をよそに",
+    "text": {
+     "en": "をものともせず admires courage; をよそに often criticises indifference.",
+     "de": "をものともせず bewundert Mut; をよそに tadelt oft Gleichgültigkeit.",
+     "zh": "をものともせず赞勇气；をよそに常批评漠不关心。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G208",
+   "label": "～を問わず",
+   "gist": {
+    "en": "No matter which: age, day, place make no difference.",
+    "de": "Egal welche: Alter, Tag, Ort spielen keine Rolle.",
+    "zh": "不论年龄、日期、地点如何。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "年齢・性別・曜日"
+     },
+     {
+      "tl": "を問わず"
+     }
+    ],
+    [
+     {
+      "tl": "昼夜・国内外・男女"
+     },
+     {
+      "tl": "を問わず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With category nouns: 年齢, 経験, 季節, 原因",
+     "de": "Mit Kategorien: 年齢, 経験, 季節, 原因",
+     "zh": "接表示类别的名词：年齢、経験、季節、原因"
+    },
+    {
+     "en": "Or with opposite pairs: 昼夜, 国内外",
+     "de": "Oder mit Gegensatzpaaren: 昼夜, 国内外",
+     "zh": "或接对立词：昼夜、国内外"
+    },
+    {
+     "en": "Job ads and terms of service",
+     "de": "Stellenanzeigen und Bedingungen",
+     "zh": "招聘广告、服务条款"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G208#2",
+     "tl": "ご購入の時期を問わず、不良品は無料で交換いたします。",
+     "tr": {
+      "en": "Regardless of when you bought it, we will replace defective items free of charge.",
+      "de": "Unabhängig vom Kaufzeitpunkt tauschen wir fehlerhafte Ware kostenlos um.",
+      "zh": "无论购买时间，不良品一律免费更换。"
+     },
+     "clip": "95be497183f0055ec0eee49ccd495f81"
+    },
+    {
+     "ctx": "ja.gram.G208#3",
+     "tl": "このサークルは年齢や経験を問わず、誰でも入れる。",
+     "tr": {
+      "en": "Anyone can join this club, regardless of age or experience.",
+      "de": "In diesem Verein kann jeder mitmachen, unabhängig von Alter und Erfahrung.",
+      "zh": "这个社团不问年龄和经验，谁都可以加入。"
+     },
+     "clip": "1c4401b60eb370355ea9433c7865256c"
+    },
+    {
+     "ctx": "ja.gram.G208#4",
+     "tl": "同社は国内外を問わず、新たな調達先を探していると発表しました。",
+     "tr": {
+      "en": "The company announced it is looking for new suppliers, whether at home or abroad.",
+      "de": "Das Unternehmen gab bekannt, dass es im In- und Ausland nach neuen Lieferanten sucht.",
+      "zh": "该公司宣布，正在国内外寻找新的供应商。"
+     },
+     "clip": "fd150c9b05259fefbc84fd58e12220d2"
+    }
+   ],
+   "match": [
+    "を問わず"
+   ],
+   "mistake": {
+    "wrong": "年齢に問わず、誰でも参加できます。",
+    "right": "年齢を問わず、誰でも参加できます。",
+    "why": {
+     "en": "問う takes を: the age is what you do not ask about.",
+     "de": "問う verlangt を: Nach dem Alter wird nicht gefragt.",
+     "zh": "問う用を：年龄是“不过问”的对象。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G209",
+    "label": "～にかかわらず",
+    "text": {
+     "en": "にかかわらず follows clauses more freely; を問わず is mostly used with nouns.",
+     "de": "にかかわらず folgt freier auf Sätze; を問わず steht meist bei Nomen.",
+     "zh": "にかかわらず接句子更自由；を問わず主要接名词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G209",
+   "label": "～にかかわらず",
+   "gist": {
+    "en": "Regardless of: the result stays the same either way.",
+    "de": "Unabhängig von: Das Ergebnis bleibt gleich.",
+    "zh": "不管怎样，结果都一样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にかかわらず"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb or not",
+       "de": "Verb oder nicht",
+       "zh": "动词肯定或否定"
+      }
+     },
+     {
+      "tl": "にかかわらず"
+     }
+    ],
+    [
+     {
+      "tl": "いいか悪いか"
+     },
+     {
+      "tl": "にかかわらず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With measures: 天候, 年齢, 経験の有無",
+     "de": "Mit Größen: 天候, 年齢, 経験の有無",
+     "zh": "接可变事项：天候、年齢、経験の有無"
+    },
+    {
+     "en": "With pairs: 行く行かないにかかわらず",
+     "de": "Mit Paaren: 行く行かないにかかわらず",
+     "zh": "接对举：行く行かないにかかわらず"
+    },
+    {
+     "en": "にかかわりなく means the same",
+     "de": "にかかわりなく bedeutet dasselbe",
+     "zh": "にかかわりなく意思相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G209#1",
+     "tl": "景気がいいか悪いかにかかわらず、この店はいつも混んでるね。",
+     "tr": {
+      "en": "Whether the economy is good or bad, this shop is always crowded, isn't it.",
+      "de": "Ob die Konjunktur gut oder schlecht ist, dieser Laden ist immer voll, oder?",
+      "zh": "不管经济好坏，这家店总是人很多呢。"
+     },
+     "clip": "e2431b4ff7989cc48a2be762ca45a7c2"
+    },
+    {
+     "ctx": "ja.gram.G209#4",
+     "tl": "予約があるかないかにかかわらず、受付は九時からだって。",
+     "tr": {
+      "en": "They say reception opens at nine, whether you have an appointment or not.",
+      "de": "Angeblich öffnet die Anmeldung um neun, egal ob man einen Termin hat oder nicht.",
+      "zh": "听说不管有没有预约，挂号都是九点开始。"
+     },
+     "clip": "9a25d29d35726d4ee969a070dfaf124b"
+    },
+    {
+     "ctx": "ja.gram.G209#7",
+     "tl": "経験の有無にかかわらず、どなたでも応募できます。",
+     "tr": {
+      "en": "Anyone can apply, regardless of experience.",
+      "de": "Bewerben kann sich jeder, unabhängig von Vorerfahrung.",
+      "zh": "无论有无经验，任何人都可以报名。"
+     },
+     "clip": "69b93851a2eaf3a5f8c3b06010d786f5"
+    }
+   ],
+   "match": [
+    "にかかわら(ず|りなく)"
+   ],
+   "mistake": {
+    "wrong": "天候をかかわらず、試合は行います。",
+    "right": "天候にかかわらず、試合は行います。",
+    "why": {
+     "en": "かかわる takes に, so it is にかかわらず.",
+     "de": "かかわる verlangt に: にかかわらず.",
+     "zh": "かかわる用に，所以是にかかわらず。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G208",
+    "label": "～を問わず",
+    "text": {
+     "en": "を問わず: whichever category. にかかわらず: whatever the condition, also yes/no.",
+     "de": "を問わず: jede Kategorie. にかかわらず: jede Bedingung, auch ja/nein.",
+     "zh": "を問わず是不分类别；にかかわらず是无论条件如何。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G210",
+   "label": "～はともかく・～はさておき",
+   "gist": {
+    "en": "Put X aside for now and turn to what matters more.",
+    "de": "X erst einmal beiseite, zum Wichtigeren.",
+    "zh": "X暂且不谈，先说更要紧的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "はともかく"
+     },
+     {
+      "slot": {
+       "en": "main point",
+       "de": "Hauptpunkt",
+       "zh": "重点"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "はさておき"
+     },
+     {
+      "slot": {
+       "en": "main point",
+       "de": "Hauptpunkt",
+       "zh": "重点"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "はともかく: “X may be so, but …”",
+     "de": "はともかく: „X mag sein, aber …“",
+     "zh": "はともかく：“X且不论，但是……”"
+    },
+    {
+     "en": "はさておき: to change the subject",
+     "de": "はさておき: um das Thema zu wechseln",
+     "zh": "はさておき：用于转入正题"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G210#1",
+     "tl": "値段はともかく、まず数量を確認しようよ。",
+     "tr": {
+      "en": "Leaving the price aside, let's confirm the quantity first.",
+      "de": "Den Preis mal beiseite, prüfen wir zuerst die Menge.",
+      "zh": "价格先不说，我们先确认数量吧。"
+     },
+     "clip": "38012bb5ca668dfe362a3c45a5d436e7"
+    },
+    {
+     "ctx": "ja.gram.G210#7",
+     "tl": "見た目はともかく、この料理は味がとてもいいです。",
+     "tr": {
+      "en": "Leaving aside how it looks, this dish tastes very good.",
+      "de": "Vom Aussehen einmal abgesehen, schmeckt dieses Gericht sehr gut.",
+      "zh": "外观暂且不说，这道菜味道非常好。"
+     },
+     "clip": "08f72793b75f0f40f8041258d3c9e7a3"
+    },
+    {
+     "ctx": "ja.gram.G210#8",
+     "tl": "冗談はさておき、そろそろ本題に入りましょう。",
+     "tr": {
+      "en": "Joking aside, let's get to the main topic.",
+      "de": "Spaß beiseite, kommen wir zum eigentlichen Thema.",
+      "zh": "玩笑先放一边，我们进入正题吧。"
+     },
+     "clip": "c5a09086f0c0a14c95b9aea424b6e4ef"
+    }
+   ],
+   "match": [
+    "はともかく",
+    "はさておき"
+   ],
+   "mistake": {
+    "wrong": "値段がともかく、まず数量を確認しようよ。",
+    "right": "値段はともかく、まず数量を確認しようよ。",
+    "why": {
+     "en": "What you set aside is marked with は.",
+     "de": "Das Beiseitegelegte wird mit は markiert.",
+     "zh": "搁置的内容用は提示。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G072",
+    "label": "～はもとより",
+    "text": {
+     "en": "はともかく sets X aside; はもとより includes X as obvious and adds more.",
+     "de": "はともかく klammert X aus; はもとより zählt X selbstverständlich mit.",
+     "zh": "はともかく是搁置X；はもとより是X自不必说，还有别的。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G211",
+   "label": "～を前提に",
+   "gist": {
+    "en": "On the assumption that: it is taken as given from the start.",
+    "de": "Unter der Voraussetzung: von vornherein angenommen.",
+    "zh": "以……为前提：一开始就当作既定条件。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "assumption",
+       "de": "Annahme",
+       "zh": "前提"
+      }
+     },
+     {
+      "tl": "を前提に"
+     },
+     {
+      "slot": {
+       "en": "plan, act",
+       "de": "planen, handeln",
+       "zh": "计划、行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain verb",
+       "de": "Verb (Grundform)",
+       "zh": "动词简体"
+      }
+     },
+     {
+      "tl": "ことを前提に"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "参加, 継続, 予約: what everything rests on",
+     "de": "参加, 継続, 予約: worauf alles ruht",
+     "zh": "参加、継続、予約：一切所依的条件"
+    },
+    {
+     "en": "結婚を前提に付き合う: dating with marriage in view",
+     "de": "結婚を前提に付き合う: eine Beziehung mit Heiratsabsicht",
+     "zh": "結婚を前提に付き合う：以结婚为目的交往"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G211#2",
+     "tl": "長く使うことを前提に、少し高い靴を選びました。",
+     "tr": {
+      "en": "I chose slightly pricier shoes on the assumption I'd wear them for a long time.",
+      "de": "In der Annahme, sie lange zu tragen, habe ich etwas teurere Schuhe gewählt.",
+      "zh": "以长期穿着为前提，我选了稍贵一点的鞋。"
+     },
+     "clip": "3ccb2a8d7c50174c4e1f8e703bd1e286"
+    },
+    {
+     "ctx": "ja.gram.G211#4",
+     "tl": "自治会では、全員の参加を前提に、清掃計画を立てております。",
+     "tr": {
+      "en": "The residents' association is drawing up the clean-up plan on the premise that everyone will take part.",
+      "de": "Der Anwohnerverein plant die Putzaktion unter der Voraussetzung, dass alle teilnehmen.",
+      "zh": "居委会以全员参加为前提，制定了清扫计划。"
+     },
+     "clip": "e2e48e4611bc72366f2ecce835c1417a"
+    },
+    {
+     "ctx": "ja.gram.G211#5",
+     "tl": "担当者は、継続的な取引を前提に値引きを提示した。",
+     "tr": {
+      "en": "The person in charge offered a discount on the premise of an ongoing business relationship.",
+      "de": "Der Zuständige bot einen Rabatt unter der Voraussetzung einer fortlaufenden Geschäftsbeziehung an.",
+      "zh": "负责人以持续交易为前提，提出了折扣。"
+     },
+     "clip": "b476892c9a2b058d32f6b93581f18994"
+    }
+   ],
+   "match": [
+    "を前提に"
+   ],
+   "mistake": {
+    "wrong": "全員の参加が前提に、計画を立てる。",
+    "right": "全員の参加を前提に、計画を立てる。",
+    "why": {
+     "en": "X を前提に means “with X as premise”: X takes を.",
+     "de": "X を前提に heißt „mit X als Voraussetzung“: X steht mit を.",
+     "zh": "X を前提に即“把X当前提”：X用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF197",
+    "label": "～をもとに",
+    "text": {
+     "en": "をもとに uses existing material; を前提に assumes a condition that holds.",
+     "de": "をもとに nutzt Vorhandenes; を前提に setzt eine Bedingung voraus.",
+     "zh": "をもとに是利用现有素材；を前提に是假定条件成立。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G212",
+   "label": "～抜きで・～を抜きにして",
+   "gist": {
+    "en": "Leaving something out on purpose.",
+    "de": "Etwas bewusst weglassen.",
+    "zh": "有意地省去、撇开某事物。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "抜きで"
+     },
+     {
+      "slot": {
+       "en": "do something",
+       "de": "etwas tun",
+       "zh": "做某事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を抜きにして"
+     },
+     {
+      "slot": {
+       "en": "cannot discuss …",
+       "de": "nicht möglich …",
+       "zh": "无法谈论…"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "朝食抜き, 部長抜き: without what usually belongs",
+     "de": "朝食抜き, 部長抜き: ohne das, was sonst dazugehört",
+     "zh": "朝食抜き、部長抜き：省掉本该有的"
+    },
+    {
+     "en": "を抜きにして…できない: X is indispensable",
+     "de": "を抜きにして…できない: X ist unverzichtbar",
+     "zh": "を抜きにして…できない：离不开X"
+    },
+    {
+     "en": "冗談抜きで: seriously",
+     "de": "冗談抜きで: im Ernst",
+     "zh": "冗談抜きで：说真的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G212#1",
+     "tl": "細かい話は抜きで、まず数量だけ決めましょう。",
+     "tr": {
+      "en": "Without going into details, let's first just decide the quantity.",
+      "de": "Ohne auf Details einzugehen, legen wir zuerst nur die Menge fest.",
+      "zh": "细节先不谈，我们先只定数量吧。"
+     },
+     "clip": "add59e16ac13d1e30e1bc897c0f9d725"
+    },
+    {
+     "ctx": "ja.gram.G212#3",
+     "tl": "輸入品を抜きにして、国内の物価を語ることはできない。",
+     "tr": {
+      "en": "One cannot discuss domestic prices while leaving imported goods out of the picture.",
+      "de": "Ohne die Importwaren zu berücksichtigen, kann man über die Inlandspreise nicht sprechen.",
+      "zh": "撇开进口商品，就无法谈论国内物价。"
+     },
+     "clip": "f1a5f43513f040b9daa13273b731b7a6"
+    },
+    {
+     "ctx": "ja.gram.G212#5",
+     "tl": "冗談抜きで、あの店のラーメンは本当にうまいよ。",
+     "tr": {
+      "en": "No joking, that shop's ramen is really good.",
+      "de": "Ganz im Ernst, die Ramen in dem Laden sind richtig gut.",
+      "zh": "不开玩笑，那家店的拉面真的很好吃。"
+     },
+     "clip": "7c29d8cb82ff68ad4680dbedc8da60a2"
+    }
+   ],
+   "match": [
+    "抜きで",
+    "抜きにして"
+   ],
+   "mistake": {
+    "wrong": "朝ご飯の抜きで出かけた。",
+    "right": "朝ご飯抜きで出かけた。",
+    "why": {
+     "en": "抜き attaches straight to the noun, without の.",
+     "de": "抜き hängt direkt am Nomen, ohne の.",
+     "zh": "抜き直接接在名词后，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G247",
+    "label": "～なしに",
+    "text": {
+     "en": "抜き takes out what would normally be there; なし simply says it is absent.",
+     "de": "抜き nimmt Übliches heraus; なし stellt nur fest, dass es fehlt.",
+     "zh": "抜き是把本该有的去掉；なし只说没有。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G213",
+   "label": "～いかんにかかわらず",
+   "gist": {
+    "en": "Whatever X may be: a very formal “regardless”.",
+    "de": "Wie auch immer X ausfällt: sehr förmlich.",
+    "zh": "无论X如何：非常郑重的说法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のいかんにかかわらず"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のいかんによらず"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "いかんにかかわらず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical nouns: 理由, 事情, 内容, 天候",
+     "de": "Typische Nomen: 理由, 事情, 内容, 天候",
+     "zh": "常接名词：理由、事情、内容、天候"
+    },
+    {
+     "en": "Contracts, rules, official notices",
+     "de": "Verträge, Regeln, amtliche Hinweise",
+     "zh": "合同、规章、公告"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G213#1",
+     "tl": "事情のいかんにかかわらず、夜十時以降の騒音は禁止されている。",
+     "tr": {
+      "en": "Whatever the circumstances, noise after ten at night is prohibited.",
+      "de": "Ungeachtet der Umstände ist Lärm nach zehn Uhr abends verboten.",
+      "zh": "无论有何种情况，晚上十点以后都禁止制造噪音。"
+     },
+     "clip": "d5c80874f80ffa41d8765080d1f377f1"
+    },
+    {
+     "ctx": "ja.gram.G213#3",
+     "tl": "受注量のいかんによらず、品質基準は変わりません。",
+     "tr": {
+      "en": "Regardless of order volume, our quality standards do not change.",
+      "de": "Unabhängig vom Auftragsvolumen bleiben unsere Qualitätsstandards gleich.",
+      "zh": "无论订单量多少，质量标准都不会改变。"
+     },
+     "clip": "af958f23eed7fd52075b1c0b44486130"
+    },
+    {
+     "ctx": "ja.gram.G213#7",
+     "tl": "理由のいかんにかかわらず、一度お支払いいただいた料金は返金いたしかねます。",
+     "tr": {
+      "en": "Whatever the reason, fees once paid cannot be refunded.",
+      "de": "Unabhängig vom Grund können einmal bezahlte Gebühren nicht erstattet werden.",
+      "zh": "无论理由如何，已支付的费用恕不退还。"
+     },
+     "clip": "719743fd0978f9cd0f1de760a7860ce9"
+    }
+   ],
+   "match": [
+    "いかんに(かかわらず|よらず)"
+   ],
+   "mistake": {
+    "wrong": "理由のいかんをかかわらず、返金できません。",
+    "right": "理由のいかんにかかわらず、返金できません。",
+    "why": {
+     "en": "This fixed phrase needs に: いかんにかかわらず.",
+     "de": "Die feste Wendung braucht に: いかんにかかわらず.",
+     "zh": "かかわる用に：いかんにかかわらず。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G209",
+    "label": "～にかかわらず",
+    "text": {
+     "en": "Same idea; にかかわらず alone is the normal choice outside legal style.",
+     "de": "Gleicher Sinn; außerhalb von Amtssprache nimmt man にかかわらず.",
+     "zh": "意思相同；公文以外一般只用にかかわらず。"
+    }
+   }
+  }
+ ]
+}

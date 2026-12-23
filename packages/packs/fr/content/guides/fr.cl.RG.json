@@ -1,0 +1,2164 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.RG",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Register and questions",
+  "de": "Stil und Fragen",
+  "zh": "语体与提问"
+ },
+ "purpose": {
+  "en": "French changes with the situation: greetings, tu or vous, question forms and word choice. These points help you sound right.",
+  "de": "Französisch ändert sich mit der Situation: Gruß, tu oder vous, Frageform und Wortwahl. So triffst du den richtigen Ton.",
+  "zh": "法语随场合变化：问候、tu 与 vous、问句形式和用词。这些要点帮你说得得体。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Casual",
+    "de": "Locker",
+    "zh": "随意"
+   },
+   {
+    "en": "Neutral",
+    "de": "Neutral",
+    "zh": "中性"
+   },
+   {
+    "en": "Formal",
+    "de": "Gehoben",
+    "zh": "正式"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "Salut !"
+    },
+    {
+     "tl": "Bonjour !"
+    },
+    {
+     "tl": "Bonjour, Madame."
+    }
+   ],
+   [
+    {
+     "tl": "J'sais pas."
+    },
+    {
+     "tl": "Je ne sais pas."
+    },
+    {
+     "tl": "Je l'ignore."
+    }
+   ],
+   [
+    {
+     "tl": "Tu viens ?"
+    },
+    {
+     "tl": "Est-ce que tu viens ?"
+    },
+    {
+     "tl": "Viens-tu ?"
+    }
+   ],
+   [
+    {
+     "tl": "boulot"
+    },
+    {
+     "tl": "travail"
+    },
+    {
+     "tl": "emploi"
+    }
+   ],
+   [
+    {
+     "tl": "bagnole"
+    },
+    {
+     "tl": "voiture"
+    },
+    {
+     "tl": "véhicule"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF061",
+   "label": "bonjour · merci · pardon",
+   "gist": {
+    "en": "The words that open and close every contact politely.",
+    "de": "Die Wörter für einen höflichen Anfang und Abschied.",
+    "zh": "每次打交道时开头和结尾的礼貌用语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "bonjour / bonsoir"
+     },
+     {
+      "slot": {
+       "en": "madame / monsieur",
+       "de": "madame / monsieur",
+       "zh": "女士 / 先生"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "merci"
+     },
+     {
+      "tl": "pardon / excusez-moi"
+     }
+    ],
+    [
+     {
+      "tl": "au revoir"
+     },
+     {
+      "tl": "bonne journée"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Say bonjour on entering a shop or before asking anything",
+     "de": "Bonjour beim Betreten eines Ladens und vor jeder Frage",
+     "zh": "进店或开口问事前先说 bonjour"
+    },
+    {
+     "en": "salut = hi and bye, only with people you know well",
+     "de": "salut = hallo und tschüss, nur unter Vertrauten",
+     "zh": "salut 意为“嗨/拜”，只对熟人说"
+    },
+    {
+     "en": "excusez-moi to stop someone, désolé(e) to say sorry",
+     "de": "excusez-moi zum Ansprechen, désolé(e) bei Bedauern",
+     "zh": "excusez-moi 用来打扰别人，désolé(e) 表示抱歉"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF061#1",
+     "tl": "Bonjour madame, je vous appelle pour la commande de jeudi.",
+     "tr": {
+      "en": "Hello madam, I'm calling you about Thursday's order.",
+      "de": "Guten Tag, ich rufe Sie wegen der Bestellung vom Donnerstag an.",
+      "zh": "您好，女士，我打电话是为了星期四的订单。"
+     },
+     "clip": "a7a46efd402f465c1e73441f3f43ea77"
+    },
+    {
+     "ctx": "fr.gram.FF061#4",
+     "tl": "Excusez-nous pour le retard, nous arrivons dans dix minutes pour le déjeuner.",
+     "tr": {
+      "en": "Sorry we're late, we'll arrive in ten minutes for lunch.",
+      "de": "Entschuldigt bitte die Verspätung, wir kommen in zehn Minuten zum Mittagessen.",
+      "zh": "抱歉我们迟到了，十分钟后到，赶上午饭。"
+     },
+     "clip": "69028cbfae12d086d53a3f6287dcf2e9"
+    },
+    {
+     "ctx": "fr.gram.FF061#5",
+     "tl": "Allez, au revoir et à samedi pour le pique-nique !",
+     "tr": {
+      "en": "Right, goodbye and see you on Saturday for the picnic!",
+      "de": "Also dann, tschüss und bis Samstag zum Picknick!",
+      "zh": "好啦，再见，星期六野餐见！"
+     },
+     "clip": "47e027cb92dfd51f566a62784c7c6748"
+    }
+   ],
+   "match": [
+    "(bonjour|excusez|au revoir)"
+   ],
+   "mistake": {
+    "wrong": "Excuse-moi, madame.",
+    "right": "Excusez-moi, madame.",
+    "why": {
+     "en": "With madame you use vous, so the form is excusez.",
+     "de": "Zu madame gehört vous, also excusez.",
+     "zh": "称呼 madame 要用 vous，所以说 excusez。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF063",
+    "label": "salut",
+    "text": {
+     "en": "bonjour is safe with anyone; salut is for friends and close colleagues.",
+     "de": "bonjour passt immer; salut nur bei Freunden und vertrauten Kollegen.",
+     "zh": "bonjour 对谁都合适；salut 只用于朋友和熟同事。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF062",
+   "label": "tu / vous",
+   "gist": {
+    "en": "tu for one person you are close to; vous for respect or several people.",
+    "de": "tu für eine vertraute Person; vous höflich oder für mehrere.",
+    "zh": "tu 称呼亲近的一个人；vous 表尊敬或称呼多人。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tu"
+     },
+     {
+      "slot": {
+       "en": "tu form of the verb",
+       "de": "Verb in der tu-Form",
+       "zh": "动词 tu 形式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vous"
+     },
+     {
+      "slot": {
+       "en": "vous form of the verb",
+       "de": "Verb in der vous-Form",
+       "zh": "动词 vous 形式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "tu: family, friends, children",
+     "de": "tu: Familie, Freunde, Kinder",
+     "zh": "tu：家人、朋友、孩子"
+    },
+    {
+     "en": "vous: strangers, shop staff, seniors at work",
+     "de": "vous: Fremde, Verkaufspersonal, Vorgesetzte",
+     "zh": "vous：陌生人、店员、上级"
+    },
+    {
+     "en": "vous is also the only plural “you”",
+     "de": "vous ist auch der einzige Plural von „du“",
+     "zh": "vous 也是唯一的复数“你们”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF062#1",
+     "tl": "Monsieur, vous désirez un dessert ou un café ?",
+     "tr": {
+      "en": "Sir, would you like a dessert or a coffee?",
+      "de": "Was darf es sein, ein Dessert oder einen Kaffee?",
+      "zh": "先生，您想要甜点还是咖啡？"
+     },
+     "clip": "cdc2dd64c506588b16c6fc13a27aca5c"
+    },
+    {
+     "ctx": "fr.gram.FF062#2",
+     "tl": "Regarde ce pull, Léa, tu aimes la couleur ?",
+     "tr": {
+      "en": "Look at this sweater, Léa, do you like the colour?",
+      "de": "Schau dir diesen Pulli an, Léa, gefällt dir die Farbe?",
+      "zh": "莉娅，看这件毛衣，你喜欢这个颜色吗？"
+     },
+     "clip": "82134d42784b1c387708b2396394d1a4"
+    },
+    {
+     "ctx": "fr.gram.FF062#4",
+     "tl": "Chère voisine, vous pouvez garder mon colis mardi, s'il vous plaît ?",
+     "tr": {
+      "en": "Dear neighbour, could you keep my parcel on Tuesday, please?",
+      "de": "Liebe Nachbarin, könnten Sie am Dienstag bitte mein Paket annehmen?",
+      "zh": "亲爱的邻居，星期二能请您帮我收一下包裹吗？"
+     },
+     "clip": "145b84366ceb8bd3e4aa37fbb074d5f7"
+    }
+   ],
+   "match": [
+    "(vous|tu) "
+   ],
+   "mistake": {
+    "wrong": "Marc et Léa, tu viens ?",
+    "right": "Marc et Léa, vous venez ?",
+    "why": {
+     "en": "Two people are always vous, even close friends.",
+     "de": "Zwei Personen sind immer vous, auch gute Freunde.",
+     "zh": "两个人一律用 vous，哪怕是好朋友。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG08",
+    "label": "passer au tu",
+    "text": {
+     "en": "First choose by the person; later you can agree to switch to tu.",
+     "de": "Erst nach der Person wählen; später kann man zum tu wechseln.",
+     "zh": "先按对象选择称呼；以后可以商量改用 tu。"
+    }
+   },
+   "hook": {
+    "en": "Unsure? vous.",
+    "de": "Im Zweifel vous.",
+    "zh": "拿不准就用 vous。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF063",
+   "label": "on · ça · salut · ben",
+   "gist": {
+    "en": "Everyday spoken words for “we”, “that”, “hi” and “well”.",
+    "de": "Alltagswörter für „wir“, „das“, „hallo“ und „na“.",
+    "zh": "日常口语中的“我们”“这”“嗨”和“嗯”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "on"
+     },
+     {
+      "tl": "= nous"
+     }
+    ],
+    [
+     {
+      "tl": "ça"
+     },
+     {
+      "tl": "= cela"
+     }
+    ],
+    [
+     {
+      "tl": "salut"
+     },
+     {
+      "tl": "= bonjour"
+     }
+    ],
+    [
+     {
+      "tl": "ben"
+     },
+     {
+      "tl": "= eh bien"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "on takes the il form: on part",
+     "de": "on steht mit der il-Form: on part",
+     "zh": "on 用第三人称单数：on part"
+    },
+    {
+     "en": "Ça va ? asks and answers “how are you”",
+     "de": "Ça va ? fragt und antwortet: „Wie geht's?“",
+     "zh": "Ça va ? 既可问好也可回答"
+    },
+    {
+     "en": "ben oui / ben non: “well, yes / no”",
+     "de": "ben oui / ben non: „na klar / na, nein“",
+     "zh": "ben oui / ben non：“那当然/可是不”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF063#4",
+     "tl": "Pour le voyage à Lyon, on part lundi à sept heures.",
+     "tr": {
+      "en": "For the trip to Lyon, we're leaving on Monday at seven.",
+      "de": "Für die Reise nach Lyon fahren wir am Montag um sieben Uhr los.",
+      "zh": "去里昂出差，我们星期一七点出发。"
+     },
+     "clip": "1019202a100ccf1a84522423db2db9dd"
+    },
+    {
+     "ctx": "fr.gram.FF063#3",
+     "tl": "Salut ! Tu viens goûter le nouveau thé ce soir ?",
+     "tr": {
+      "en": "Hi! Are you coming to taste the new tea tonight?",
+      "de": "Hallo! Kommst du heute Abend den neuen Tee probieren?",
+      "zh": "嗨！你今晚来尝尝新茶吗？"
+     },
+     "clip": "22d3be41e29f78d57c013f792bd34304"
+    },
+    {
+     "ctx": "fr.gram.FF063#2",
+     "tl": "Le camion est là ? Ben oui, il est arrivé il y a dix minutes.",
+     "tr": {
+      "en": "Is the truck here? Well yes, it arrived ten minutes ago.",
+      "de": "Ist der Lkw da? Na ja, klar, er ist vor zehn Minuten angekommen.",
+      "zh": "卡车到了吗？嗯，到了，十分钟前就到了。"
+     },
+     "clip": "2951bba8414b0a3247bd3eae82a44ebc"
+    }
+   ],
+   "match": [
+    "(on |salut|ben )"
+   ],
+   "mistake": {
+    "wrong": "On sommes prêts.",
+    "right": "On est prêts.",
+    "why": {
+     "en": "on means “we” here but takes a singular verb.",
+     "de": "on bedeutet hier „wir“, hat aber das Verb im Singular.",
+     "zh": "这里 on 意为“我们”，但动词用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG02",
+    "label": "nous → on",
+    "text": {
+     "en": "In formal writing switch back to nous, cela and bonjour.",
+     "de": "In förmlichen Texten wieder nous, cela und bonjour.",
+     "zh": "正式书面语中换回 nous、cela 和 bonjour。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF064",
+   "label": "t'as · y a · j'sais pas",
+   "gist": {
+    "en": "In fast speech, sounds disappear. Learn to hear the full words.",
+    "de": "Beim schnellen Sprechen fallen Laute weg.",
+    "zh": "语速快时有些音会脱落，要能还原完整说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "t'as"
+     },
+     {
+      "tl": "= tu as"
+     }
+    ],
+    [
+     {
+      "tl": "t'es"
+     },
+     {
+      "tl": "= tu es"
+     }
+    ],
+    [
+     {
+      "tl": "y a"
+     },
+     {
+      "tl": "= il y a"
+     }
+    ],
+    [
+     {
+      "tl": "j'sais pas"
+     },
+     {
+      "tl": "= je ne sais pas"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "j'sais pas often sounds like “chais pas”",
+     "de": "j'sais pas klingt oft wie „chais pas“",
+     "zh": "j'sais pas 听起来常像 chais pas"
+    },
+    {
+     "en": "The vowel of tu drops before another vowel",
+     "de": "Vor Vokal verliert tu das u",
+     "zh": "tu 在元音前常丢掉 u"
+    },
+    {
+     "en": "Understand these first; write the full forms",
+     "de": "Erst verstehen; geschrieben die volle Form",
+     "zh": "先听懂；书写时用完整形式"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "T'as faim ? Y a des crêpes.",
+     "tr": {
+      "en": "Are you hungry? There are crêpes.",
+      "de": "Hast du Hunger? Es gibt Crêpes.",
+      "zh": "你饿了吗？有可丽饼。"
+     }
+    },
+    {
+     "tl": "J'sais pas, demande à Léa.",
+     "tr": {
+      "en": "I dunno, ask Léa.",
+      "de": "Weiß nicht, frag Léa.",
+      "zh": "我不知道，问问 Léa 吧。"
+     }
+    },
+    {
+     "tl": "T'es où ? Y a un quart d'heure que j'attends.",
+     "tr": {
+      "en": "Where are you? I've been waiting a quarter of an hour.",
+      "de": "Wo bist du? Ich warte seit einer Viertelstunde.",
+      "zh": "你在哪儿？我都等了一刻钟了。"
+     }
+    }
+   ],
+   "match": [
+    "(t'as|t'es|y a |j'sais)"
+   ],
+   "mistake": {
+    "wrong": "T'a vu le match ?",
+    "right": "T'as vu le match ?",
+    "why": {
+     "en": "t'as is tu as, so it keeps the s.",
+     "de": "t'as steht für tu as und behält das s.",
+     "zh": "t'as 就是 tu as，s 要保留。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG10",
+    "label": "syntaxe familière",
+    "text": {
+     "en": "Here single sounds drop; familiar syntax also changes the word order.",
+     "de": "Hier fallen Laute weg; familiäre Syntax ändert auch die Wortstellung.",
+     "zh": "这里是语音脱落；口语句法连语序也会改变。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF065",
+   "label": "Bonjour … Cordialement",
+   "gist": {
+    "en": "A greeting and a closing that suit short messages and emails.",
+    "de": "Anrede und Gruß für kurze Nachrichten und E-Mails.",
+    "zh": "短消息和邮件的开头与结尾套语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Bonjour Madame Martin,"
+     }
+    ],
+    [
+     {
+      "tl": "Madame, Monsieur,"
+     }
+    ],
+    [
+     {
+      "tl": "Cordialement"
+     },
+     {
+      "tl": "Bien cordialement"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Bonjour + Madame / Monsieur: polite and everyday",
+     "de": "Bonjour + Madame / Monsieur: höflich und üblich",
+     "zh": "Bonjour + Madame/Monsieur：礼貌通用"
+    },
+    {
+     "en": "Madame, Monsieur, when you don't know who reads it",
+     "de": "Madame, Monsieur, wenn der Empfänger unbekannt ist",
+     "zh": "不知道收件人是谁时用 Madame, Monsieur,"
+    },
+    {
+     "en": "Close with Cordialement or Bien cordialement",
+     "de": "Am Ende Cordialement oder Bien cordialement",
+     "zh": "结尾用 Cordialement 或 Bien cordialement"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF065#5",
+     "tl": "Madame, Monsieur, suite à votre appel, je vous envoie le devis demandé.",
+     "tr": {
+      "en": "Dear Sir or Madam, following your call, I am sending you the requested quote.",
+      "de": "Sehr geehrte Damen und Herren, im Anschluss an Ihren Anruf sende ich Ihnen den gewünschten Kostenvoranschlag.",
+      "zh": "尊敬的先生/女士，根据您的来电，现将所需报价发送给您。"
+     },
+     "clip": "208bda778d1ffd434fceb0407ab797ce"
+    },
+    {
+     "ctx": "fr.gram.FF065#4",
+     "tl": "Merci à tous pour vos inscriptions. Bien cordialement, la présidente du club.",
+     "tr": {
+      "en": "Thank you all for signing up. Kind regards, the club president.",
+      "de": "Vielen Dank an alle für die Anmeldungen. Mit freundlichen Grüßen, die Vereinsvorsitzende.",
+      "zh": "感谢大家报名。此致，俱乐部主席。"
+     },
+     "clip": "ff5f3b406c39532f65b685218dd980da"
+    },
+    {
+     "ctx": "fr.gram.FF065#1",
+     "tl": "Avant son voyage, Claire a fini son message par «Bien cordialement» et l'a envoyé.",
+     "tr": {
+      "en": "Before her trip, Claire ended her message with 'Kind regards' and sent it.",
+      "de": "Vor ihrer Reise beendete Claire ihre Nachricht mit „Mit freundlichen Grüßen“ und schickte sie ab.",
+      "zh": "出差前，克莱尔在邮件结尾写上“此致敬礼”，然后发了出去。"
+     },
+     "clip": "d8c0dcdd024c0bc0ab1ca06a2fbf8e2a"
+    }
+   ],
+   "match": [
+    "(madame|monsieur|cordialement)"
+   ],
+   "mistake": {
+    "wrong": "Très honoré Monsieur,",
+    "right": "Monsieur,",
+    "why": {
+     "en": "French has no “honoured Sir”: Monsieur alone is the formal greeting.",
+     "de": "„Sehr geehrter Herr“ heißt schlicht Monsieur.",
+     "zh": "法语不说“尊敬的先生”，单用 Monsieur 就是正式称呼。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG07",
+    "label": "lettre formelle",
+    "text": {
+     "en": "A formal letter needs a longer closing sentence than an email.",
+     "de": "Ein förmlicher Brief braucht eine längere Schlussformel als eine E-Mail.",
+     "zh": "正式信函的结尾套语比邮件长得多。"
+    }
+   },
+   "note": {
+    "en": "Cher / Chère suits people you already know, usually without the surname.",
+    "de": "Cher / Chère passt bei Bekannten, meist ohne Nachnamen.",
+    "zh": "Cher / Chère 用于认识的人，通常不带姓。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG01",
+   "label": "j'sais pas",
+   "gist": {
+    "en": "In speech the ne often disappears; pas stays.",
+    "de": "Gesprochen fällt ne oft weg; pas bleibt.",
+    "zh": "口语里常省去 ne，pas 保留。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "pas / plus / rien"
+     }
+    ],
+    [
+     {
+      "tl": "y a plus"
+     },
+     {
+      "tl": "= il n'y a plus"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Normal in conversation and chats",
+     "de": "Normal im Gespräch und im Chat",
+     "zh": "聊天和日常对话中很常见"
+    },
+    {
+     "en": "The same with plus, jamais, rien",
+     "de": "Ebenso bei plus, jamais, rien",
+     "zh": "plus、jamais、rien 同样如此"
+    },
+    {
+     "en": "In letters, reports and exams keep ne … pas",
+     "de": "In Briefen, Berichten, Prüfungen ne … pas",
+     "zh": "书信、报告和考试中保留 ne … pas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG01#1",
+     "tl": "Salut, j'ai pas trouvé ta taille au magasin, je t'envoie le lien du site.",
+     "tr": {
+      "en": "Hi, I didn't find your size in the shop, I'll send you the link to the website.",
+      "de": "Hi, ich hab deine Größe im Laden nicht gefunden, ich schick dir den Link zur Website.",
+      "zh": "嗨，店里没找到你的尺码，我把网站链接发给你。"
+     },
+     "clip": "662508f0489094205827e9e6019624f8"
+    },
+    {
+     "ctx": "fr.gram.RG01#4",
+     "tl": "Je sais pas si la commande est partie, je vérifie et je te rappelle.",
+     "tr": {
+      "en": "I don't know if the order has gone out, I'll check and call you back.",
+      "de": "Ich weiß nicht, ob die Bestellung raus ist, ich schau nach und ruf dich zurück.",
+      "zh": "我不知道订单发出去没有，我查一下再给你回电话。"
+     },
+     "clip": "faca802b20afdfcd368762a1c09fdb55"
+    },
+    {
+     "ctx": "fr.gram.RG01#5",
+     "tl": "On pourra pas tout livrer lundi, l'usine a du retard.",
+     "tr": {
+      "en": "We won't be able to deliver everything on Monday, the factory is behind.",
+      "de": "Wir können am Montag nicht alles liefern, das Werk ist im Verzug.",
+      "zh": "周一我们没法全部交货，工厂进度落后了。"
+     },
+     "clip": "1d0ea4f97a4c64960a009976ec828257"
+    }
+   ],
+   "match": [
+    "(pas|plus)[ .]"
+   ],
+   "mistake": {
+    "wrong": "Je pas sais.",
+    "right": "Je sais pas.",
+    "why": {
+     "en": "Only ne drops; pas keeps its place after the verb.",
+     "de": "Nur ne fällt weg; pas bleibt nach dem Verb.",
+     "zh": "省掉的只是 ne，pas 仍放在动词后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF064",
+    "label": "j'sais pas",
+    "text": {
+     "en": "Dropping ne is a choice of register; t'as and y a are changes of sound.",
+     "de": "Der Wegfall von ne ist Stilsache; t'as und y a sind Lautkürzungen.",
+     "zh": "省 ne 是语体选择；t'as、y a 是语音缩略。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG02",
+   "label": "on = nous",
+   "gist": {
+    "en": "In conversation, on is the usual word for “we”.",
+    "de": "Im Gespräch ist on das übliche „wir“.",
+    "zh": "日常对话里通常用 on 表示“我们”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "on"
+     },
+     {
+      "slot": {
+       "en": "verb like il",
+       "de": "Verb wie bei il",
+       "zh": "动词同 il"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "on est"
+     },
+     {
+      "slot": {
+       "en": "plural adjective",
+       "de": "Adjektiv im Plural",
+       "zh": "形容词可用复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Verb singular: on va, on a",
+     "de": "Verb im Singular: on va, on a",
+     "zh": "动词用单数：on va、on a"
+    },
+    {
+     "en": "Adjective often plural when it means “we”: on est contents",
+     "de": "Adjektiv oft im Plural: on est contents",
+     "zh": "指“我们”时形容词常用复数：on est contents"
+    },
+    {
+     "en": "“our” stays notre / nos: on prend nos sacs",
+     "de": "„unser“ bleibt notre / nos: on prend nos sacs",
+     "zh": "“我们的”仍用 notre/nos：on prend nos sacs"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG02#2",
+     "tl": "Avec mes amies, on a goûté cinq thés et on a tout aimé.",
+     "tr": {
+      "en": "My friends and I tasted five teas and we liked them all.",
+      "de": "Mit meinen Freundinnen haben wir fünf Tees probiert und alle gemocht.",
+      "zh": "我和朋友们尝了五种茶，每种都喜欢。"
+     },
+     "clip": "1716846fce36bf940630076c023a0ef9"
+    },
+    {
+     "ctx": "fr.gram.RG02#4",
+     "tl": "Allez, on descend à la prochaine gare, prends ton sac!",
+     "tr": {
+      "en": "Come on, we're getting off at the next station, take your bag!",
+      "de": "Los, wir steigen am nächsten Bahnhof aus, nimm deine Tasche!",
+      "zh": "快，我们下一站下车，拿上你的包！"
+     },
+     "clip": "315a8fdaa04c5c4861c193f5dc2cf42f"
+    },
+    {
+     "ctx": "fr.gram.RG02#5",
+     "tl": "Franchement, on attend notre remboursement depuis un mois!",
+     "tr": {
+      "en": "Honestly, we've been waiting for our refund for a month!",
+      "de": "Ehrlich, wir warten seit einem Monat auf unsere Erstattung!",
+      "zh": "说真的，我们的退款已经等了一个月了！"
+     },
+     "clip": "d760b78131049349d62557c54e9e205e"
+    }
+   ],
+   "match": [
+    "on "
+   ],
+   "mistake": {
+    "wrong": "Nous, on partons demain.",
+    "right": "Nous, on part demain.",
+    "why": {
+     "en": "After on the verb is singular, even after nous.",
+     "de": "Nach on steht das Verb im Singular, auch hinter nous.",
+     "zh": "on 后动词用单数，前面有 nous 也一样。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF001",
+    "label": "nous",
+    "text": {
+     "en": "nous with -ons is for writing and formal speech.",
+     "de": "nous mit -ons gehört in Schrift und förmliche Rede.",
+     "zh": "nous 加 -ons 用于书面和正式场合。"
+    }
+   },
+   "note": {
+    "en": "on can also mean “someone” or “people in general”.",
+    "de": "on kann auch „jemand“ oder „man“ heißen.",
+    "zh": "on 也可表示“有人”或泛指的“人们”。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG03",
+   "label": "Tu viens ? · Viens-tu ?",
+   "gist": {
+    "en": "Three ways to ask yes or no: casual, neutral, formal.",
+    "de": "Drei Frageformen: locker, neutral, gehoben.",
+    "zh": "是非问句有三种：随意、中性、正式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Tu viens ?"
+     }
+    ],
+    [
+     {
+      "tl": "Est-ce que"
+     },
+     {
+      "tl": "tu viens ?"
+     }
+    ],
+    [
+     {
+      "tl": "Viens-tu ?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rising voice: everyday talk",
+     "de": "Steigende Stimme: Alltag",
+     "zh": "只升语调：日常口语"
+    },
+    {
+     "en": "est-ce que + normal order: fits almost everywhere",
+     "de": "est-ce que + normale Wortfolge: passt fast immer",
+     "zh": "est-ce que + 正常语序：几乎都适用"
+    },
+    {
+     "en": "Verb-pronoun with hyphen: writing and formal talk",
+     "de": "Verb-Pronomen mit Bindestrich: Schrift und Förmliches",
+     "zh": "动词-代词加连字符：书面和正式场合"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Tu viens avec nous samedi ?",
+     "tr": {
+      "en": "Are you coming with us on Saturday?",
+      "de": "Kommst du am Samstag mit uns?",
+      "zh": "你星期六跟我们一起去吗？"
+     }
+    },
+    {
+     "ctx": "fr.gram.RG03#2",
+     "tl": "Le fournisseur nous a demandé: «Est-ce que la date vous convient?»",
+     "tr": {
+      "en": "The supplier asked us: 'Does the date suit you?'",
+      "de": "Der Lieferant fragte uns: „Passt Ihnen der Termin?“",
+      "zh": "供应商问我们：“这个日期合适吗？”"
+     },
+     "clip": "ea24746282fd6860b8ce877a8f1ae7d1"
+    },
+    {
+     "ctx": "fr.gram.RG03#1",
+     "tl": "Pourriez-vous confirmer votre présence à l'assemblée du club?",
+     "tr": {
+      "en": "Could you confirm your attendance at the club's general meeting?",
+      "de": "Könnten Sie Ihre Teilnahme an der Vereinsversammlung bestätigen?",
+      "zh": "您能确认是否出席俱乐部大会吗？"
+     },
+     "clip": "0c0ebbbe0ed40aad9fc7a91fb8032a20"
+    }
+   ],
+   "match": [
+    "\\?"
+   ],
+   "mistake": {
+    "wrong": "Est-ce que viens-tu ?",
+    "right": "Est-ce que tu viens ?",
+    "why": {
+     "en": "After est-ce que the order stays subject + verb.",
+     "de": "Nach est-ce que bleibt Subjekt vor Verb.",
+     "zh": "est-ce que 后保持“主语 + 动词”的语序。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG05",
+    "label": "Tu vas où ?",
+    "text": {
+     "en": "With a question word, casual speech can leave it at the end.",
+     "de": "Mit Fragewort kann es locker am Ende stehen.",
+     "zh": "带疑问词时，口语里可以把它放在句末。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG04",
+   "label": "Marie vient-elle ?",
+   "gist": {
+    "en": "With a noun subject, keep the noun first and add a pronoun.",
+    "de": "Ist das Subjekt ein Nomen, bleibt es vorn; Pronomen dazu.",
+    "zh": "主语是名词时，名词在前，动词后再补代词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "-il / -elle"
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "Marie"
+     },
+     {
+      "tl": "viendra"
+     },
+     {
+      "tl": "-t-elle ?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Formal questions, spoken or written",
+     "de": "Förmliche Fragen, mündlich oder schriftlich",
+     "zh": "用于正式提问，口头书面皆可"
+    },
+    {
+     "en": "The pronoun matches the noun: la commande … -elle",
+     "de": "Das Pronomen passt zum Nomen: la commande … -elle",
+     "zh": "代词与名词一致：la commande … -elle"
+    },
+    {
+     "en": "Add -t- between two vowels: parle-t-elle",
+     "de": "Zwischen zwei Vokalen -t-: parle-t-elle",
+     "zh": "两个元音之间加 -t-：parle-t-elle"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG04#1",
+     "tl": "Ton frère viendra-t-il à la fête samedi ?",
+     "tr": {
+      "en": "Will your brother come to the party on Saturday?",
+      "de": "Kommt dein Bruder am Samstag zur Party?",
+      "zh": "你哥哥周六会来参加聚会吗？"
+     },
+     "clip": "9422817037e25d8449d3ab86472fd681"
+    },
+    {
+     "ctx": "fr.gram.RG04#4",
+     "tl": "La commande est-elle partie ce matin ?",
+     "tr": {
+      "en": "Did the order go out this morning?",
+      "de": "Ist die Bestellung heute Morgen rausgegangen?",
+      "zh": "订单今天早上发出了吗？"
+     },
+     "clip": "5a2cad47ca90e47d27786ca998769b18"
+    },
+    {
+     "ctx": "fr.gram.RG04#3",
+     "tl": "Ce produit mérite-t-il vraiment sa réputation ?",
+     "tr": {
+      "en": "Does this product really deserve its reputation?",
+      "de": "Verdient dieses Produkt wirklich seinen Ruf?",
+      "zh": "这个产品真的名副其实吗？"
+     },
+     "clip": "a7fafa06a40762d6cfbf42716b67ef08"
+    }
+   ],
+   "match": [
+    "-(t-)?(il|elle|ils|elles)"
+   ],
+   "mistake": {
+    "wrong": "Est Paul disponible jeudi ?",
+    "right": "Paul est-il disponible jeudi ?",
+    "why": {
+     "en": "A noun subject cannot swap places with the verb in a yes/no question.",
+     "de": "In Ja/Nein-Fragen tauscht ein Nomen nicht mit dem Verb.",
+     "zh": "是非问句中名词主语不能和动词倒装。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG03",
+    "label": "Vient-il ?",
+    "text": {
+     "en": "A pronoun subject simply swaps with the verb; a noun needs the extra pronoun.",
+     "de": "Ein Pronomen tauscht mit dem Verb; ein Nomen braucht ein Zusatzpronomen.",
+     "zh": "代词主语直接倒装；名词主语需另补代词。"
+    }
+   },
+   "note": {
+    "en": "After où, quand or combien, short inversion also works: Où va Marie ?",
+    "de": "Nach où, quand, combien geht auch: Où va Marie ?",
+    "zh": "où、quand、combien 之后也可直接说 Où va Marie ?"
+   }
+  },
+  {
+   "unit": "fr.gram.RG05",
+   "label": "Tu vas où ?",
+   "gist": {
+    "en": "In casual speech the question word stays where the answer would go.",
+    "de": "Locker bleibt das Fragewort an der Stelle der Antwort.",
+    "zh": "口语中疑问词可留在答案应在的位置。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     },
+     {
+      "tl": "où / quand / combien ?"
+     }
+    ],
+    [
+     {
+      "tl": "Tu fais"
+     },
+     {
+      "tl": "quoi ?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Friends, family, shops",
+     "de": "Freunde, Familie, Einkaufen",
+     "zh": "朋友、家人、买东西时"
+    },
+    {
+     "en": "que becomes quoi at the end",
+     "de": "que wird am Ende zu quoi",
+     "zh": "放在句末时 que 变成 quoi"
+    },
+    {
+     "en": "Not for formal emails: use est-ce que or inversion",
+     "de": "Nicht in förmlichen Mails: est-ce que oder Inversion",
+     "zh": "正式邮件不用，改用 est-ce que 或倒装"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Tu pars quand ?",
+     "tr": {
+      "en": "When are you leaving?",
+      "de": "Wann fährst du?",
+      "zh": "你什么时候走？"
+     }
+    },
+    {
+     "tl": "Vous habitez où ?",
+     "tr": {
+      "en": "Where do you live?",
+      "de": "Wo wohnen Sie?",
+      "zh": "您住哪儿？"
+     }
+    },
+    {
+     "tl": "Ça coûte combien, ce vélo ?",
+     "tr": {
+      "en": "How much is this bike?",
+      "de": "Was kostet das Fahrrad?",
+      "zh": "这辆自行车多少钱？"
+     }
+    }
+   ],
+   "match": [
+    "(quand|où|combien|quoi) ?"
+   ],
+   "mistake": {
+    "wrong": "Que tu fais ce soir ?",
+    "right": "Tu fais quoi ce soir ?",
+    "why": {
+     "en": "que cannot open a plain subject + verb question; put quoi after the verb.",
+     "de": "que kann keine Frage mit Subjekt + Verb einleiten; quoi ans Ende.",
+     "zh": "que 不能直接引导“主语 + 动词”的问句；用 quoi 放在动词后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG03",
+    "label": "Est-ce que… ?",
+    "text": {
+     "en": "Neutral: Où est-ce que tu vas ? Formal: Où vas-tu ?",
+     "de": "Neutral: Où est-ce que tu vas ? Gehoben: Où vas-tu ?",
+     "zh": "中性说法：Où est-ce que tu vas ？正式说法：Où vas-tu ？"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG06",
+   "label": "boulot · travail · emploi",
+   "gist": {
+    "en": "Many things have a familiar, a neutral and a formal word.",
+    "de": "Vieles hat ein lockeres, neutrales und gehobenes Wort.",
+    "zh": "许多事物有口语、中性和正式三种词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "boulot"
+     },
+     {
+      "tl": "travail"
+     },
+     {
+      "tl": "emploi"
+     }
+    ],
+    [
+     {
+      "tl": "bagnole"
+     },
+     {
+      "tl": "voiture"
+     },
+     {
+      "tl": "véhicule"
+     }
+    ],
+    [
+     {
+      "tl": "gamin"
+     },
+     {
+      "tl": "enfant"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Familiar words: friends and family",
+     "de": "Lockere Wörter: Freunde und Familie",
+     "zh": "口语词：对朋友家人"
+    },
+    {
+     "en": "Neutral words fit everywhere",
+     "de": "Neutrale Wörter passen überall",
+     "zh": "中性词到处适用"
+    },
+    {
+     "en": "Formal words: notices, contracts, administration",
+     "de": "Gehobene Wörter: Aushänge, Verträge, Ämter",
+     "zh": "正式词：通告、合同、行政文书"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG06#1",
+     "tl": "Désolé, j'ai trop de boulot cette semaine pour passer chez toi.",
+     "tr": {
+      "en": "Sorry, I've got too much work this week to drop by your place.",
+      "de": "Sorry, ich habe diese Woche zu viel zu tun, um bei dir vorbeizukommen.",
+      "zh": "抱歉，我这周活儿太多，没空去你那儿。"
+     },
+     "clip": "ad8b408b0e65895db6cd32dbd83f21fd"
+    },
+    {
+     "ctx": "fr.gram.RG06#4",
+     "tl": "Les gamins ont mangé toutes les frites avant qu'on arrive.",
+     "tr": {
+      "en": "The kids ate all the chips before we arrived.",
+      "de": "Die Kids haben alle Pommes gegessen, bevor wir angekommen sind.",
+      "zh": "我们还没到，孩子们就把薯条全吃光了。"
+     },
+     "clip": "82f1fbac68b8be8fdef94f250435e59b"
+    },
+    {
+     "ctx": "fr.gram.RG06#2",
+     "tl": "Le véhicule de livraison sera contrôlé avant chaque départ.",
+     "tr": {
+      "en": "The delivery vehicle will be inspected before each departure.",
+      "de": "Das Lieferfahrzeug wird vor jeder Abfahrt kontrolliert.",
+      "zh": "每次出发前都会检查送货车辆。"
+     },
+     "clip": "6be1abc0877642727299cee9bcf50f17"
+    }
+   ],
+   "match": [
+    "(boulot|gamins|véhicule|emploi)"
+   ],
+   "mistake": {
+    "wrong": "Madame, je cherche un boulot chez vous.",
+    "right": "Madame, je cherche un emploi chez vous.",
+    "why": {
+     "en": "boulot is familiar: it does not fit a job application.",
+     "de": "boulot ist umgangssprachlich und passt nicht in eine Bewerbung.",
+     "zh": "boulot 是口语词，不适合写在求职信里。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG13",
+    "label": "reformuler",
+    "text": {
+     "en": "Here single words; the next step is changing the whole sentence's register.",
+     "de": "Hier einzelne Wörter; dort wechselt der Stil des ganzen Satzes.",
+     "zh": "这里是单个词；RG13 则是整句换语体。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG07",
+   "label": "Je vous prie d'agréer…",
+   "gist": {
+    "en": "Fixed phrases that open and close a formal letter.",
+    "de": "Feste Formeln für Anfang und Ende eines förmlichen Briefs.",
+    "zh": "正式信函开头和结尾的固定套语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Madame, Monsieur,"
+     }
+    ],
+    [
+     {
+      "tl": "Je vous prie d'agréer,"
+     },
+     {
+      "tl": "Madame,"
+     }
+    ],
+    [
+     {
+      "tl": "l'expression de"
+     },
+     {
+      "tl": "mes salutations distinguées."
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "To offices, landlords, employers",
+     "de": "An Behörden, Vermieter, Arbeitgeber",
+     "zh": "写给机构、房东、雇主"
+    },
+    {
+     "en": "Repeat the opening title inside the closing sentence",
+     "de": "Die Anrede in der Schlussformel wiederholen",
+     "zh": "结尾句中重复开头的称呼"
+    },
+    {
+     "en": "Before it: Dans l'attente de votre réponse, …",
+     "de": "Davor: Dans l'attente de votre réponse, …",
+     "zh": "结尾前可加：Dans l'attente de votre réponse, …"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG07#1",
+     "tl": "Madame, Monsieur, nous vous informons que nos tarifs augmenteront au premier janvier.",
+     "tr": {
+      "en": "Dear Sir or Madam, we inform you that our rates will increase on the first of January.",
+      "de": "Sehr geehrte Damen und Herren, wir teilen Ihnen mit, dass unsere Tarife zum ersten Januar steigen.",
+      "zh": "尊敬的先生/女士：特此通知，我们的价格将于一月一日上调。"
+     },
+     "clip": "a5285aff4a8d2f35b765b0712422c783"
+    },
+    {
+     "ctx": "fr.gram.RG07#4",
+     "tl": "Dans l'attente de votre réponse, je vous prie d'agréer, Docteur, mes salutations distinguées.",
+     "tr": {
+      "en": "Looking forward to your reply, yours faithfully, Doctor.",
+      "de": "In Erwartung Ihrer Antwort verbleibe ich, Herr Doktor, mit freundlichen Grüßen.",
+      "zh": "期待您的回复，医生，谨致问候。"
+     },
+     "clip": "f59868e43e96c7f29c6b12ba7374e6e2"
+    },
+    {
+     "ctx": "fr.gram.RG07#5",
+     "tl": "Le vendeur m'a répondu très poliment : je reste à votre disposition pour toute question.",
+     "tr": {
+      "en": "The seller replied very politely: I remain at your disposal for any questions.",
+      "de": "Der Verkäufer hat sehr höflich geantwortet: Für Fragen stehe ich Ihnen gern zur Verfügung.",
+      "zh": "卖家回复得很礼貌：如有任何问题，我随时为您效劳。"
+     },
+     "clip": "c425f7e513f0814fb7fce48f05aa8209"
+    }
+   ],
+   "match": [
+    "(madame, monsieur|agréer|disposition|salutations)"
+   ],
+   "mistake": {
+    "wrong": "Je vous prie d'agréer mes salutations distingués.",
+    "right": "Je vous prie d'agréer mes salutations distinguées.",
+    "why": {
+     "en": "salutations is feminine plural, so distinguées.",
+     "de": "salutations ist feminin Plural, also distinguées.",
+     "zh": "salutations 是阴性复数，所以写 distinguées。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF065",
+    "label": "e-mail",
+    "text": {
+     "en": "Emails can end with Cordialement; a formal letter uses a full sentence.",
+     "de": "E-Mails enden mit Cordialement; ein förmlicher Brief mit ganzem Satz.",
+     "zh": "邮件可用 Cordialement 结束；正式信函要用完整句子。"
+    }
+   },
+   "hook": {
+    "en": "Same title at the top and at the bottom.",
+    "de": "Oben und unten dieselbe Anrede.",
+    "zh": "首尾称呼要一致。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG08",
+   "label": "se tutoyer / se vouvoyer",
+   "gist": {
+    "en": "Show which relationship you have, and agree when it changes.",
+    "de": "Das Verhältnis zeigen und einen Wechsel absprechen.",
+    "zh": "用称呼表明关系，改口时先商量。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "On peut"
+     },
+     {
+      "tl": "se tutoyer ?"
+     }
+    ],
+    [
+     {
+      "tl": "Je peux"
+     },
+     {
+      "tl": "vous tutoyer ?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "tutoyer = say tu; vouvoyer = say vous",
+     "de": "tutoyer = duzen; vouvoyer = siezen",
+     "zh": "tutoyer 称“你”；vouvoyer 称“您”"
+    },
+    {
+     "en": "Usually the older or senior person offers tu",
+     "de": "Meist bietet die ältere oder ranghöhere Person das tu an",
+     "zh": "通常由年长或职位高者提出用 tu"
+    },
+    {
+     "en": "Keep tu, te, ton or vous, votre consistent",
+     "de": "tu, te, ton bzw. vous, votre nicht mischen",
+     "zh": "tu 系和 vous 系的词不要混用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG08#1",
+     "tl": "Madame, pourriez-vous m'envoyer les derniers chiffres de l'inflation avant la réunion?",
+     "tr": {
+      "en": "Madam, could you send me the latest inflation figures before the meeting?",
+      "de": "Könnten Sie mir bitte vor der Besprechung die neuesten Inflationszahlen schicken?",
+      "zh": "女士，您能在开会前把最新的通胀数据发给我吗？"
+     },
+     "clip": "ec78a1121e362fafb2325293d31f8215"
+    },
+    {
+     "ctx": "fr.gram.RG08#2",
+     "tl": "Au repas de famille, ma petite nièce m'a demandé: «Tu peux me passer le pain?»",
+     "tr": {
+      "en": "At the family meal, my little niece asked me: \"Can you pass me the bread?\"",
+      "de": "Beim Familienessen fragte mich meine kleine Nichte: „Kannst du mir das Brot geben?“",
+      "zh": "家庭聚餐时，我的小侄女问我：“你能把面包递给我吗？”"
+     },
+     "clip": "df13f72264ba628c506115d09118b524"
+    },
+    {
+     "ctx": "fr.gram.RG08#4",
+     "tl": "Bonjour, vous auriez un créneau jeudi matin avec le médecin, s'il vous plaît?",
+     "tr": {
+      "en": "Hello, would you have a slot with the doctor on Thursday morning, please?",
+      "de": "Guten Tag, hätten Sie bitte am Donnerstagvormittag einen Termin beim Arzt?",
+      "zh": "您好，请问周四上午医生有空位吗？"
+     },
+     "clip": "09188955b99aec19930c14e23a220451"
+    }
+   ],
+   "match": [
+    "(vous|tu) "
+   ],
+   "mistake": {
+    "wrong": "Je peux tutoyer à vous ?",
+    "right": "Je peux vous tutoyer ?",
+    "why": {
+     "en": "tutoyer takes a direct object, which goes before it: vous tutoyer.",
+     "de": "tutoyer hat ein direktes Objekt davor: vous tutoyer.",
+     "zh": "tutoyer 接直接宾语，代词放在前面：vous tutoyer。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF062",
+    "label": "tu / vous",
+    "text": {
+     "en": "First choice depends on the person; switching needs a sign from both sides.",
+     "de": "Die erste Wahl hängt von der Person ab; ein Wechsel braucht Einverständnis.",
+     "zh": "起初按对象选择；改口需要双方认可。"
+    }
+   },
+   "note": {
+    "en": "Habits differ between workplaces and generations; follow the others.",
+    "de": "Die Gewohnheiten variieren je nach Betrieb und Alter; richte dich nach den anderen.",
+    "zh": "不同单位和年龄层习惯不同，可随大家的做法。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG09",
+   "label": "bon · ben · du coup · quoi",
+   "gist": {
+    "en": "Small words that give spoken French its rhythm.",
+    "de": "Kleine Wörter, die gesprochenes Französisch gliedern.",
+    "zh": "让法语口语自然流畅的小词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Bon, …"
+     }
+    ],
+    [
+     {
+      "tl": "Du coup, …"
+     }
+    ],
+    [
+     {
+      "tl": "…, enfin …"
+     }
+    ],
+    [
+     {
+      "tl": "…, quoi."
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "bon opens or closes a topic; ben shows hesitation",
+     "de": "bon eröffnet oder beendet; ben zögert",
+     "zh": "bon 开启或结束话题；ben 表示犹豫"
+    },
+    {
+     "en": "du coup = so; enfin corrects what you just said",
+     "de": "du coup = also; enfin korrigiert das Gesagte",
+     "zh": "du coup 意为“所以”；enfin 用来修正刚说的话"
+    },
+    {
+     "en": "quoi at the end rounds off; genre = like",
+     "de": "quoi am Ende rundet ab; genre = so / etwa",
+     "zh": "句末 quoi 用来收尾；genre 相当于“就像”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG09#7",
+     "tl": "Du coup, on se retrouve directement au restaurant?",
+     "tr": {
+      "en": "So, shall we meet straight at the restaurant?",
+      "de": "Also, treffen wir uns direkt im Restaurant?",
+      "zh": "那我们直接在餐厅见？"
+     },
+     "clip": "25cd397f28b238f989016a026b08a4bf"
+    },
+    {
+     "ctx": "fr.gram.RG09#3",
+     "tl": "Ben, je sais pas, on pourrait aller chez mamie dimanche?",
+     "tr": {
+      "en": "Well, I don't know, we could go to Grandma's on Sunday?",
+      "de": "Na ja, keine Ahnung, wir könnten am Sonntag zu Oma fahren?",
+      "zh": "嗯，我也不知道，我们周日去奶奶家怎么样？"
+     },
+     "clip": "b633240107b6f59d33a6da44e2f13c04"
+    },
+    {
+     "ctx": "fr.gram.RG09#4",
+     "tl": "Le dîner de samedi était super, enfin surtout le dessert!",
+     "tr": {
+      "en": "Saturday's dinner was great, well, especially the dessert!",
+      "de": "Das Abendessen am Samstag war super, na ja, vor allem der Nachtisch!",
+      "zh": "周六的晚饭很棒，嗯，主要是甜点！"
+     },
+     "clip": "382bebadac44215db0d8db743e2fc70f"
+    }
+   ],
+   "match": [
+    "(du coup|ben,|enfin|donc)"
+   ],
+   "mistake": {
+    "wrong": "Monsieur le Directeur, du coup, je vous écris.",
+    "right": "Monsieur le Directeur, je vous écris donc.",
+    "why": {
+     "en": "du coup is spoken style; a formal letter uses donc or par conséquent.",
+     "de": "du coup ist gesprochen; im Brief donc oder par conséquent.",
+     "zh": "du coup 是口语；正式信函用 donc 或 par conséquent。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG06",
+    "label": "registre",
+    "text": {
+     "en": "Fillers belong to talk; leave them out of formal writing.",
+     "de": "Füllwörter gehören ins Gespräch, nicht in förmliche Texte.",
+     "zh": "语气词属于口语，正式书面语中不用。"
+    }
+   },
+   "note": {
+    "en": "Use a few: in every sentence they sound tiring.",
+    "de": "Sparsam verwenden: In jedem Satz ermüden sie.",
+    "zh": "点到为止，句句都用会让人听着累。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG10",
+   "label": "c'est quoi ? · t'as vu ?",
+   "gist": {
+    "en": "Casual sentence shapes you hear all the time.",
+    "de": "Lockere Satzmuster, die man ständig hört.",
+    "zh": "随处可闻的口语句式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "C'est quoi,"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "Y a"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "Chais pas si…"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "C'est quoi… ? means Qu'est-ce que c'est… ?",
+     "de": "C'est quoi… ? steht für Qu'est-ce que c'est… ?",
+     "zh": "C'est quoi… ? 即 Qu'est-ce que c'est… ?"
+    },
+    {
+     "en": "y a = il y a; chais pas = I dunno",
+     "de": "y a = il y a; chais pas = weiß nicht",
+     "zh": "y a 即 il y a；chais pas 意为“不知道”"
+    },
+    {
+     "en": "Fine with friends; not in formal writing",
+     "de": "Unter Freunden gut, nicht in förmlichen Texten",
+     "zh": "朋友间可用，正式书面语不用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG10#1",
+     "tl": "T'as vu le mail du patron ce matin?",
+     "tr": {
+      "en": "Did you see the boss's email this morning?",
+      "de": "Hast du heute Morgen die Mail vom Chef gesehen?",
+      "zh": "你看到老板今天早上的邮件了吗？"
+     },
+     "clip": "8a1e32be06d424c9d0ea3396ab3366db"
+    },
+    {
+     "ctx": "fr.gram.RG10#2",
+     "tl": "Alors, c'est quoi le plat du jour aujourd'hui?",
+     "tr": {
+      "en": "So, what's today's dish of the day?",
+      "de": "Also, was ist heute das Tagesgericht?",
+      "zh": "那么，今天的每日特餐是什么？"
+     },
+     "clip": "1b806db940c620875568c0c96c5c12f2"
+    },
+    {
+     "ctx": "fr.gram.RG10#3",
+     "tl": "Y a trop de monde au marché ce matin, je rentre.",
+     "tr": {
+      "en": "There are too many people at the market this morning, I'm going home.",
+      "de": "Heute Morgen ist zu viel los auf dem Markt, ich gehe nach Hause.",
+      "zh": "今天早上市场人太多了，我回家了。"
+     },
+     "clip": "24deb7ec2abbff79a8beb341fd2199a4"
+    }
+   ],
+   "match": [
+    "(t'as|c'est quoi|y a )"
+   ],
+   "mistake": {
+    "wrong": "C'est quoi est le problème ?",
+    "right": "C'est quoi, le problème ?",
+    "why": {
+     "en": "c'est already holds the verb; the noun just follows, without est.",
+     "de": "c'est enthält schon das Verb; das Nomen folgt ohne est.",
+     "zh": "c'est 里已有动词，后面直接跟名词，不再加 est。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF064",
+    "label": "réductions",
+    "text": {
+     "en": "Those are dropped sounds; here the word order changes too.",
+     "de": "Dort fallen Laute weg; hier ändert sich auch der Satzbau.",
+     "zh": "前者只是语音缩略；这里句式也变了。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG11",
+   "label": "ouf · meuf · relou",
+   "gist": {
+    "en": "Verlan swaps the syllables of a word. Aim to understand it.",
+    "de": "Verlan dreht Silben um. Vor allem verstehen.",
+    "zh": "verlan 把音节倒过来说，重在听懂。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "fou"
+     },
+     {
+      "tl": "→ ouf"
+     }
+    ],
+    [
+     {
+      "tl": "femme"
+     },
+     {
+      "tl": "→ meuf"
+     }
+    ],
+    [
+     {
+      "tl": "lourd"
+     },
+     {
+      "tl": "→ relou"
+     }
+    ],
+    [
+     {
+      "tl": "louche"
+     },
+     {
+      "tl": "→ chelou"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ouf = crazy, amazing; relou = annoying",
+     "de": "ouf = verrückt, krass; relou = nervig",
+     "zh": "ouf 意为“疯狂、厉害”；relou 意为“烦人”"
+    },
+    {
+     "en": "chelou and zarbi (bizarre) = weird",
+     "de": "chelou und zarbi (bizarre) = seltsam",
+     "zh": "chelou 和 zarbi（源自 bizarre）意为“怪”"
+    },
+    {
+     "en": "Slang among friends, not for work or strangers",
+     "de": "Jargon unter Freunden, nicht im Beruf",
+     "zh": "朋友间的俚语，工作场合和对生人不用"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "C'est ouf, ce concert !",
+     "tr": {
+      "en": "This concert is wild!",
+      "de": "Das Konzert ist der Wahnsinn!",
+      "zh": "这场演唱会太疯狂了！"
+     }
+    },
+    {
+     "tl": "Il est trop relou avec ses questions.",
+     "tr": {
+      "en": "He's so annoying with his questions.",
+      "de": "Der nervt total mit seinen Fragen.",
+      "zh": "他问个没完，烦死了。"
+     }
+    },
+    {
+     "tl": "J'ai reçu un message chelou hier soir.",
+     "tr": {
+      "en": "I got a weird message last night.",
+      "de": "Gestern Abend kam eine komische Nachricht.",
+      "zh": "昨晚我收到一条怪消息。"
+     }
+    }
+   ],
+   "match": [
+    "(ouf|relou|chelou)"
+   ],
+   "mistake": {
+    "wrong": "C'est une relou histoire.",
+    "right": "C'est une histoire relou.",
+    "why": {
+     "en": "A verlan adjective like relou comes after the noun.",
+     "de": "Ein Verlan-Adjektiv wie relou steht nach dem Nomen.",
+     "zh": "relou 这类 verlan 形容词放在名词后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG06",
+    "label": "familier",
+    "text": {
+     "en": "Familiar words like boulot are widely used; verlan is slang and more marked.",
+     "de": "boulot ist breit üblich; Verlan ist Slang und auffälliger.",
+     "zh": "boulot 这类口语词很通用；verlan 是俚语，色彩更强。"
+    }
+   },
+   "note": {
+    "en": "meuf (woman, girlfriend) can sound rude; keuf (police officer) is disrespectful.",
+    "de": "meuf (Frau, Freundin) kann grob klingen; keuf (Polizist) ist abwertend.",
+    "zh": "meuf（女人、女友）可能显得粗鲁；keuf（警察）带不敬意味。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG12",
+   "label": "plutôt · un peu · il me semble",
+   "gist": {
+    "en": "Soften opinions and complaints.",
+    "de": "Meinungen und Kritik abschwächen.",
+    "zh": "让评价和意见更委婉。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il me semble que"
+     },
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "陈述"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "plutôt / assez / un peu"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il me semble que = I think, if I'm not wrong",
+     "de": "il me semble que = mir scheint",
+     "zh": "il me semble que = 我觉得好像"
+    },
+    {
+     "en": "plutôt and assez: rather, quite",
+     "de": "plutôt und assez: eher, ziemlich",
+     "zh": "plutôt、assez：比较、挺"
+    },
+    {
+     "en": "un peu turns a complaint into a gentle remark",
+     "de": "un peu macht aus Kritik eine sanfte Bemerkung",
+     "zh": "un peu 让批评变得温和"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG12#1",
+     "tl": "Le repas de dimanche était plutôt réussi, même si le gâteau a brûlé.",
+     "tr": {
+      "en": "Sunday's meal was rather successful, even though the cake burnt.",
+      "de": "Das Sonntagsessen war ziemlich gelungen, auch wenn der Kuchen angebrannt ist.",
+      "zh": "周日的饭菜还算成功，虽然蛋糕烤焦了。"
+     },
+     "clip": "7abaff3be94ac9b4a7e64e2dcc3d2fce"
+    },
+    {
+     "ctx": "fr.gram.RG12#4",
+     "tl": "Le casque est assez confortable, mais le son manque de puissance.",
+     "tr": {
+      "en": "The headphones are fairly comfortable, but the sound lacks power.",
+      "de": "Der Kopfhörer ist recht bequem, aber dem Klang fehlt es an Kraft.",
+      "zh": "这款耳机还算舒服，但音量不够大。"
+     },
+     "clip": "bbb7c89f12f3a23e9c9269f25b768e76"
+    },
+    {
+     "ctx": "fr.gram.RG12#2",
+     "tl": "Il me semble que vous avez oublié votre écharpe chez nous hier soir.",
+     "tr": {
+      "en": "I believe you left your scarf at our place last night.",
+      "de": "Mir scheint, Sie haben gestern Abend Ihren Schal bei uns vergessen.",
+      "zh": "我好像记得您昨晚把围巾落在我们家了。"
+     },
+     "clip": "9c4099aaa830acf3d9d3d018c45f9660"
+    }
+   ],
+   "match": [
+    "(plutôt|assez|il me semble)|un peu"
+   ],
+   "mistake": {
+    "wrong": "Cette robe est un peu de grande.",
+    "right": "Cette robe est un peu grande.",
+    "why": {
+     "en": "Before an adjective, un peu takes no de.",
+     "de": "Vor einem Adjektiv steht un peu ohne de.",
+     "zh": "un peu 修饰形容词时不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ11",
+    "label": "il me semble que",
+    "text": {
+     "en": "Keep the indicative after il me semble que, even though it hedges.",
+     "de": "Nach il me semble que bleibt der Indikativ, obwohl es abschwächt.",
+     "zh": "il me semble que 虽表委婉，后面仍用直陈式。"
+    }
+   },
+   "hook": {
+    "en": "Less très, more plutôt.",
+    "de": "Weniger très, mehr plutôt.",
+    "zh": "少说 très，多说 plutôt。"
+   }
+  },
+  {
+   "unit": "fr.gram.RG13",
+   "label": "soutenu → courant",
+   "gist": {
+    "en": "Say a formal phrase again in plain words, and the other way round.",
+    "de": "Gehobenes schlicht wiedergeben und umgekehrt.",
+    "zh": "把正式说法换成平实说法，反之亦然。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "formal",
+       "de": "gehoben",
+       "zh": "正式"
+      }
+     },
+     {
+      "tl": "; en clair,"
+     },
+     {
+      "slot": {
+       "en": "plain",
+       "de": "schlicht",
+       "zh": "平实"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "formal",
+       "de": "gehoben",
+       "zh": "正式"
+      }
+     },
+     {
+      "tl": "; autrement dit,"
+     },
+     {
+      "slot": {
+       "en": "plain",
+       "de": "schlicht",
+       "zh": "平实"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en clair, en gros, bref: introduce the simple version",
+     "de": "en clair, en gros, bref leiten die Kurzfassung ein",
+     "zh": "en clair、en gros、bref 引出通俗说法"
+    },
+    {
+     "en": "procéder à l'annulation becomes annuler",
+     "de": "Aus procéder à l'annulation wird annuler",
+     "zh": "procéder à l'annulation 可说成 annuler"
+    },
+    {
+     "en": "Pick by listener: décéder is respectful, clamser is crude",
+     "de": "Nach Gegenüber wählen: décéder respektvoll, clamser derb",
+     "zh": "看对象选词：décéder 庄重，clamser 很粗俗"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG13#1",
+     "tl": "Le restaurant a cessé son activité en mai; en clair, il a fermé.",
+     "tr": {
+      "en": "The restaurant ceased trading in May; in plain words, it closed.",
+      "de": "Das Restaurant hat im Mai seinen Betrieb eingestellt; im Klartext: Es hat zugemacht.",
+      "zh": "这家餐厅五月停止营业了，说白了就是关门了。"
+     },
+     "clip": "1b5af56bb30a006790aff68c482f10e1"
+    },
+    {
+     "ctx": "fr.gram.RG13#3",
+     "tl": "Des précipitations sont attendues cet après-midi; autrement dit, il va pleuvoir.",
+     "tr": {
+      "en": "Precipitation is expected this afternoon; in other words, it's going to rain.",
+      "de": "Für heute Nachmittag werden Niederschläge erwartet; mit anderen Worten, es wird regnen.",
+      "zh": "今天下午预计有降水，换句话说，要下雨了。"
+     },
+     "clip": "c8e3841c8daa0e76ca3de5e84a2d156f"
+    },
+    {
+     "ctx": "fr.gram.RG13#5",
+     "tl": "Le client souhaite procéder à l'annulation de la commande; bref, il annule.",
+     "tr": {
+      "en": "The client wishes to proceed with cancelling the order; in short, he's cancelling.",
+      "de": "Der Kunde möchte die Stornierung der Bestellung vornehmen; kurz: Er storniert.",
+      "zh": "客户希望办理订单取消手续，简单说就是不要了。"
+     },
+     "clip": "93ee1f5e360afdc435f2136ed89e89ac"
+    }
+   ],
+   "match": [
+    "(en clair|autrement dit|bref|ne pourra pas)"
+   ],
+   "mistake": {
+    "wrong": "Monsieur, c'est mort pour lundi.",
+    "right": "Monsieur, la livraison ne pourra pas avoir lieu lundi.",
+    "why": {
+     "en": "c'est mort (“no chance”) is slang and does not fit a customer.",
+     "de": "c'est mort („keine Chance“) ist Jargon, nichts für Kunden.",
+     "zh": "c'est mort（“没戏了”）是俚语，不能对客户说。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RG06",
+    "label": "paires de mots",
+    "text": {
+     "en": "Beyond single word pairs, the sentence structure changes too.",
+     "de": "Über Wortpaare hinaus ändert sich auch der Satzbau.",
+     "zh": "不只是换词，句子结构也要跟着变。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RG14",
+   "label": "septante · nonante",
+   "gist": {
+    "en": "French varies by country: some numbers and words differ.",
+    "de": "Französisch variiert je nach Land: Zahlen und Wörter.",
+    "zh": "各地法语有别：部分数字和词汇不同。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "septante"
+     },
+     {
+      "tl": "= soixante-dix"
+     }
+    ],
+    [
+     {
+      "tl": "nonante"
+     },
+     {
+      "tl": "= quatre-vingt-dix"
+     }
+    ],
+    [
+     {
+      "tl": "huitante"
+     },
+     {
+      "tl": "= quatre-vingts"
+     }
+    ],
+    [
+     {
+      "tl": "courriel"
+     },
+     {
+      "tl": "= e-mail"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Belgium and Switzerland: septante, nonante",
+     "de": "Belgien und Schweiz: septante, nonante",
+     "zh": "比利时和瑞士：septante、nonante"
+    },
+    {
+     "en": "huitante is heard in parts of Switzerland",
+     "de": "huitante hört man in Teilen der Schweiz",
+     "zh": "huitante 见于瑞士部分地区"
+    },
+    {
+     "en": "courriel is the usual word in Québec",
+     "de": "courriel ist in Québec üblich",
+     "zh": "courriel 是魁北克的常用词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RG14#1",
+     "tl": "Mon ami belge dit toujours septante au lieu de soixante-dix.",
+     "tr": {
+      "en": "My Belgian friend always uses the Belgian word for seventy instead of the French one.",
+      "de": "Mein belgischer Freund benutzt für siebzig immer das belgische Wort statt des französischen.",
+      "zh": "我的比利时朋友说“七十”时总用比利时说法，而不是法国说法。"
+     },
+     "clip": "f5825df9d54816788347ee8f617db911"
+    },
+    {
+     "ctx": "fr.gram.RG14#3",
+     "tl": "Ce site belge affiche des prix comme nonante-neuf euros, ce qui surprend les clients français.",
+     "tr": {
+      "en": "This Belgian site shows prices such as ninety-nine euros in the Belgian style, which surprises French customers.",
+      "de": "Diese belgische Website zeigt Preise wie neunundneunzig Euro auf belgische Art, was französische Kunden überrascht.",
+      "zh": "这个比利时网站用比利时说法标价“九十九欧元”，让法国顾客感到意外。"
+     },
+     "clip": "9037f199b8e0dc52eb3d020125c861d3"
+    },
+    {
+     "ctx": "fr.gram.RG14#4",
+     "tl": "Le dépôt de Lausanne a reçu huitante palettes ce matin.",
+     "tr": {
+      "en": "The Lausanne depot received eighty pallets this morning (Swiss usage).",
+      "de": "Das Depot in Lausanne hat heute Morgen achtzig Paletten erhalten (Schweizer Ausdruck).",
+      "zh": "洛桑仓库今天上午收到了八十个托盘（瑞士说法）。"
+     },
+     "clip": "dd459d414a7ba06716f0deecb02f19fd"
+    }
+   ],
+   "match": [
+    "(septante|nonante|huitante)"
+   ],
+   "mistake": {
+    "wrong": "Ça fait septante-un euros.",
+    "right": "Ça fait septante et un euros.",
+    "why": {
+     "en": "Like soixante et un, septante takes et before un.",
+     "de": "Wie soixante et un: septante et un.",
+     "zh": "同 soixante et un 一样，septante 和 un 之间要加 et。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF010",
+    "label": "soixante-dix",
+    "text": {
+     "en": "In France it is soixante-dix and quatre-vingt-dix; both systems are correct.",
+     "de": "In Frankreich soixante-dix und quatre-vingt-dix; beides ist richtig.",
+     "zh": "法国说 soixante-dix 和 quatre-vingt-dix；两套说法都正确。"
+    }
+   },
+   "note": {
+    "en": "In Belgium, Switzerland and Québec, dîner is often the midday meal.",
+    "de": "In Belgien, der Schweiz und Québec ist dîner oft das Mittagessen.",
+    "zh": "在比利时、瑞士和魁北克，dîner 常指午饭。"
+   }
+  }
+ ]
+}

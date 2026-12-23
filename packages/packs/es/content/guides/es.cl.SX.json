@@ -1,0 +1,4611 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.SX",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Questions and sentence building",
+  "de": "Fragen und Satzbau",
+  "zh": "疑问与句子组织"
+ },
+ "purpose": {
+  "en": "Asking, denying, reporting and linking ideas: from the first ¿dónde? to the connectors of a formal argument.",
+  "de": "Fragen, verneinen, berichten und verknüpfen: vom ersten ¿dónde? bis zu den Bindewörtern einer förmlichen Argumentation.",
+  "zh": "提问、否定、转述和连接观点：从最初的 ¿dónde? 到正式论述的连接语。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "everyday",
+    "de": "Alltag",
+    "zh": "日常"
+   },
+   {
+    "en": "formal",
+    "de": "förmlich",
+    "zh": "正式"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "because",
+     "de": "weil, da",
+     "zh": "因为"
+    },
+    {
+     "tl": "porque, como"
+    },
+    {
+     "tl": "dado que, puesto que"
+    }
+   ],
+   [
+    {
+     "en": "so",
+     "de": "also",
+     "zh": "所以"
+    },
+    {
+     "tl": "así que, por eso"
+    },
+    {
+     "tl": "por consiguiente, por ende"
+    }
+   ],
+   [
+    {
+     "en": "but",
+     "de": "aber",
+     "zh": "但是"
+    },
+    {
+     "tl": "pero"
+    },
+    {
+     "tl": "no obstante, ahora bien"
+    }
+   ],
+   [
+    {
+     "en": "also",
+     "de": "außerdem",
+     "zh": "还有"
+    },
+    {
+     "tl": "además"
+    },
+    {
+     "tl": "asimismo"
+    }
+   ],
+   [
+    {
+     "en": "that is",
+     "de": "das heißt",
+     "zh": "也就是说"
+    },
+    {
+     "tl": "o sea"
+    },
+    {
+     "tl": "es decir, esto es"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES108",
+   "label": "¿qué? ¿dónde? ¿cuándo?",
+   "gist": {
+    "en": "Question words carry an accent, and a question opens with ¿.",
+    "de": "Fragewörter haben einen Akzent, und eine Frage beginnt mit ¿.",
+    "zh": "疑问词带重音符号，问句以 ¿ 开头。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿"
+     },
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "qué (what), quién (who), dónde (where), cuándo (when), cómo (how)",
+     "de": "qué (was), quién (wer), dónde (wo), cuándo (wann), cómo (wie)",
+     "zh": "qué（什么）、quién（谁）、dónde（哪里）、cuándo（何时）、cómo（怎样）"
+    },
+    {
+     "en": "cuánto agrees with its noun: ¿cuántas cajas?",
+     "de": "cuánto richtet sich nach dem Nomen: ¿cuántas cajas?",
+     "zh": "cuánto 与名词保持性数一致：¿cuántas cajas?"
+    },
+    {
+     "en": "quién has a plural for several people: ¿quiénes son?",
+     "de": "quién hat für mehrere Personen einen Plural: ¿quiénes son?",
+     "zh": "问多个人时 quién 用复数：¿quiénes son?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES108#1",
+     "tl": "¿Cuántas cajas necesitan para la próxima semana?",
+     "tr": {
+      "en": "How many boxes do you need for next week?",
+      "de": "Wie viele Kisten brauchen Sie für nächste Woche?",
+      "zh": "你们下周需要多少箱？"
+     },
+     "clip": "b2b9ec5643b797675bfb6a415dc7b485"
+    },
+    {
+     "ctx": "es.gram.ES108#2",
+     "tl": "¿Cuándo llega el camión a Valencia?",
+     "tr": {
+      "en": "When does the lorry arrive in Valencia?",
+      "de": "Wann kommt der Lkw in Valencia an?",
+      "zh": "卡车什么时候到瓦伦西亚？"
+     },
+     "clip": "aeb3436b3c716e8fb862c3f48c884feb"
+    },
+    {
+     "ctx": "es.gram.ES108#4",
+     "tl": "Perdone, ¿dónde están los servicios?",
+     "tr": {
+      "en": "Excuse me, where are the toilets?",
+      "de": "Entschuldigung, wo sind die Toiletten?",
+      "zh": "请问，洗手间在哪儿？"
+     },
+     "clip": "7322076074433416abb21dcbd73a36d9"
+    }
+   ],
+   "match": [
+    "(qué|quién|dónde|cuándo|cómo|cuánt)"
+   ],
+   "mistake": {
+    "wrong": "Donde están los servicios?",
+    "right": "¿Dónde están los servicios?",
+    "why": {
+     "en": "A question takes ¿ at the start and an accent on the question word.",
+     "de": "Eine Frage braucht vorn ¿ und auf dem Fragewort einen Akzent.",
+     "zh": "问句开头要加 ¿，疑问词要带重音符号。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES109",
+    "label": "qué / cuál, por qué",
+    "text": {
+     "en": "Next step: choosing between qué and cuál, and the four spellings of porqué.",
+     "de": "Nächster Schritt: qué oder cuál, und die vier Schreibweisen von porqué.",
+     "zh": "进一步：qué 和 cuál 怎么选，以及 porqué 的四种写法。"
+    }
+   },
+   "note": {
+    "en": "The accent stays in indirect questions: No sé dónde está.",
+    "de": "Auch in der indirekten Frage bleibt der Akzent: No sé dónde está.",
+    "zh": "间接疑问句里重音符号照样保留：No sé dónde está."
+   }
+  },
+  {
+   "unit": "es.gram.ES109",
+   "label": "qué / cuál · por qué / porque",
+   "gist": {
+    "en": "cuál picks from a set; qué asks what something is or goes before a noun.",
+    "de": "cuál wählt aus; qué fragt, was etwas ist, oder steht vor einem Nomen.",
+    "zh": "cuál 用于从范围中挑选；qué 问“是什么”，或放在名词前。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿qué"
+     },
+     {
+      "slot": {
+       "en": "noun or verb",
+       "de": "Nomen oder Verb",
+       "zh": "名词或动词"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "¿cuál"
+     },
+     {
+      "slot": {
+       "en": "the options",
+       "de": "die Auswahl",
+       "zh": "选项"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "¿por qué"
+     },
+     {
+      "slot": {
+       "en": "question",
+       "de": "Frage",
+       "zh": "问题"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "porque"
+     },
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¿Cuál es tu número? asks for one item out of many",
+     "de": "¿Cuál es tu número? fragt nach einem von vielen",
+     "zh": "¿Cuál es tu número? 是在众多号码中问出某一个"
+    },
+    {
+     "en": "¿Qué es esto? asks what a thing is",
+     "de": "¿Qué es esto? fragt, was etwas ist",
+     "zh": "¿Qué es esto? 问某个东西是什么"
+    },
+    {
+     "en": "por qué = why; porque = because; el porqué = the reason",
+     "de": "por qué = warum; porque = weil; el porqué = der Grund",
+     "zh": "por qué 为什么；porque 因为；el porqué 原因（名词）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES109#1",
+     "tl": "¿Cuál es tu extensión? No la encuentro en la lista.",
+     "tr": {
+      "en": "What's your extension? I can't find it on the list.",
+      "de": "Wie ist deine Durchwahl? Ich finde sie nicht auf der Liste.",
+      "zh": "你的分机号是多少？我在名单上找不到。"
+     },
+     "clip": "8df44892d738eaea765089e11ed45ce8"
+    },
+    {
+     "ctx": "es.gram.ES109#4",
+     "tl": "¿Qué vino nos recomienda? ¿Cuál de los dos es más suave?",
+     "tr": {
+      "en": "Which wine do you recommend? Which of the two is smoother?",
+      "de": "Welchen Wein empfehlen Sie uns? Welcher der beiden ist milder?",
+      "zh": "您推荐什么酒？两种中哪种更柔和？"
+     },
+     "clip": "0d762c9e824ecaff31d85f0c58d2cd40"
+    },
+    {
+     "ctx": "es.gram.ES109#2",
+     "tl": "¿Por qué no ha llegado el pedido? Necesitamos una explicación.",
+     "tr": {
+      "en": "Why hasn't the order arrived? We need an explanation.",
+      "de": "Warum ist die Bestellung nicht angekommen? Wir brauchen eine Erklärung.",
+      "zh": "订单为什么还没到？我们需要一个解释。"
+     },
+     "clip": "010c11dd8bb6abc81920ec07a2c94096"
+    }
+   ],
+   "match": [
+    "(qué|cuál|porque|porqué)"
+   ],
+   "mistake": {
+    "wrong": "¿Qué es tu número de teléfono?",
+    "right": "¿Cuál es tu número de teléfono?",
+    "why": {
+     "en": "You want one particular number, not a definition: cuál.",
+     "de": "Gesucht ist eine bestimmte Nummer, keine Definition: cuál.",
+     "zh": "要问的是具体哪个号码，不是下定义，所以用 cuál。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES108",
+    "label": "¿qué? ¿dónde?",
+    "text": {
+     "en": "The basic question words and their accents.",
+     "de": "Die einfachen Fragewörter und ihre Akzente.",
+     "zh": "基本疑问词及其重音符号。"
+    }
+   },
+   "note": {
+    "en": "Many Latin Americans also say ¿cuál película?; in Spain ¿qué película? is usual. por que, in two words, is rare: el motivo por (el) que vino.",
+    "de": "In Lateinamerika hört man oft ¿cuál película?, in Spanien eher ¿qué película?. Getrenntes por que ist selten: el motivo por (el) que vino.",
+    "zh": "拉美很多人也说 ¿cuál película?，西班牙一般说 ¿qué película?。分写的 por que 较少见：el motivo por (el) que vino。"
+   }
+  },
+  {
+   "unit": "es.gram.ES110",
+   "label": "no … nada · nunca · tampoco",
+   "gist": {
+    "en": "After the verb, a negative word still needs no in front of the verb.",
+    "de": "Steht das Verneinungswort hinter dem Verb, braucht es trotzdem no davor.",
+    "zh": "否定词放在动词后时，动词前仍要加 no。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "nada / nadie / nunca"
+     }
+    ],
+    [
+     {
+      "tl": "nunca / nadie / tampoco"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No tengo nada: two negatives, one negation",
+     "de": "No tengo nada: zwei Verneinungswörter, eine Verneinung",
+     "zh": "No tengo nada：两个否定词，只表示一次否定"
+    },
+    {
+     "en": "Before the verb the word stands alone: Nadie ha llamado.",
+     "de": "Vor dem Verb steht das Wort allein: Nadie ha llamado.",
+     "zh": "放在动词前时单独使用：Nadie ha llamado."
+    },
+    {
+     "en": "tampoco = not either; ni … ni = neither … nor; jamás = never ever",
+     "de": "tampoco = auch nicht; ni … ni = weder … noch; jamás = niemals",
+     "zh": "tampoco 也不；ni … ni 既不……也不；jamás 绝不"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES110#1",
+     "tl": "No tengo nada que añadir a la propuesta.",
+     "tr": {
+      "en": "I have nothing to add to the proposal.",
+      "de": "Ich habe dem Vorschlag nichts hinzuzufügen.",
+      "zh": "对这个提案我没有什么要补充的。"
+     },
+     "clip": "5312c04b336976d67befd346f9d392d2"
+    },
+    {
+     "ctx": "es.gram.ES110#4",
+     "tl": "Mi abuelo nunca bebe café ni té por la tarde.",
+     "tr": {
+      "en": "My grandad never drinks coffee or tea in the afternoon.",
+      "de": "Mein Opa trinkt nachmittags nie Kaffee oder Tee.",
+      "zh": "我爷爷下午从不喝咖啡也不喝茶。"
+     },
+     "clip": "b8b66ce5e6c874d0b11582ac07b4c8e5"
+    },
+    {
+     "ctx": "es.gram.ES110#2",
+     "tl": "Yo no voy a la fiesta. —Yo tampoco.",
+     "tr": {
+      "en": "I'm not going to the party. —Me neither.",
+      "de": "Ich gehe nicht zur Party. —Ich auch nicht.",
+      "zh": "我不去派对。——我也不去。"
+     },
+     "clip": "6a0ff6475df7ca11bc728e6f1579f179"
+    }
+   ],
+   "match": [
+    "(no|nada|nadie|nunca|tampoco|jamás|ni)"
+   ],
+   "mistake": {
+    "wrong": "Nunca no voy al gimnasio.",
+    "right": "No voy nunca al gimnasio.",
+    "why": {
+     "en": "With nunca before the verb there is no no. Say Nunca voy or No voy nunca.",
+     "de": "Steht nunca vor dem Verb, entfällt no: Nunca voy oder No voy nunca.",
+     "zh": "nunca 放在动词前就不再用 no：说 Nunca voy 或 No voy nunca。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES118",
+    "label": "no … sino",
+    "text": {
+     "en": "To deny one thing and put another in its place, continue with sino.",
+     "de": "Wer etwas verneint und richtigstellt, fährt mit sino fort.",
+     "zh": "否定一项并换成另一项时，用 sino 接下去。"
+    }
+   },
+   "hook": {
+    "en": "One no in front covers the rest.",
+    "de": "Ein no vorn deckt den Rest ab.",
+    "zh": "前面一个 no，后面都算数。"
+   }
+  },
+  {
+   "unit": "es.gram.ES111",
+   "label": "verb + subject",
+   "gist": {
+    "en": "The subject often follows the verb, above all in questions and with news.",
+    "de": "Das Subjekt folgt oft dem Verb, vor allem in Fragen und bei Neuigkeiten.",
+    "zh": "主语常放在动词后面，问句和报告新情况时尤其如此。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿qué"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "new information",
+       "de": "Neuigkeit",
+       "zh": "新信息"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In a question with a question word the verb comes next: ¿Dónde vive Ana?",
+     "de": "Nach dem Fragewort kommt gleich das Verb: ¿Dónde vive Ana?",
+     "zh": "疑问词后面紧接动词：¿Dónde vive Ana?"
+    },
+    {
+     "en": "With llegar, llamar, empezar, bajar the new thing often comes last",
+     "de": "Bei llegar, llamar, empezar, bajar steht das Neue oft am Ende",
+     "zh": "llegar、llamar、empezar、bajar 这类动词，新信息常放最后"
+    },
+    {
+     "en": "ha llamado stays together; the subject goes before or after both",
+     "de": "ha llamado bleibt zusammen; das Subjekt steht davor oder danach",
+     "zh": "ha llamado 不能拆开，主语放在整体之前或之后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES111#1",
+     "tl": "Ha llamado tu jefa; quiere hablar contigo.",
+     "tr": {
+      "en": "Your boss has called; she wants to talk to you.",
+      "de": "Deine Chefin hat angerufen; sie will mit dir sprechen.",
+      "zh": "你的上司打电话来了，想和你谈谈。"
+     },
+     "clip": "4f75c9181687a1564898b3b67e92f004"
+    },
+    {
+     "ctx": "es.gram.ES111#2",
+     "tl": "Llegó ayer el segundo envío y está todo correcto.",
+     "tr": {
+      "en": "The second shipment arrived yesterday and everything is correct.",
+      "de": "Die zweite Lieferung ist gestern angekommen und alles ist in Ordnung.",
+      "zh": "第二批货昨天到了，一切无误。"
+     },
+     "clip": "6857dfaee8cdc5a02f75f9a04c596fec"
+    },
+    {
+     "ctx": "es.gram.ES111#3",
+     "tl": "¿Qué quiere tu hermano para su cumpleaños?",
+     "tr": {
+      "en": "What does your brother want for his birthday?",
+      "de": "Was wünscht sich dein Bruder zum Geburtstag?",
+      "zh": "你弟弟生日想要什么？"
+     },
+     "clip": "9c197a2ac54f7b1533dcd665a7155f8d"
+    }
+   ],
+   "match": [
+    "(ha llamado|llegó|quiere)"
+   ],
+   "mistake": {
+    "wrong": "¿Ha tu jefa llamado?",
+    "right": "¿Ha llamado tu jefa?",
+    "why": {
+     "en": "Nothing comes between ha and the participle: the subject waits until after it.",
+     "de": "Zwischen ha und Partizip passt nichts: Das Subjekt kommt erst danach.",
+     "zh": "ha 和过去分词之间不能插入主语，主语要放在后面。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES123",
+    "label": "dislocation",
+    "text": {
+     "en": "Here the object moves to the front and a pronoun takes it up again.",
+     "de": "Dort rückt das Objekt nach vorn, und ein Pronomen nimmt es wieder auf.",
+     "zh": "那是把宾语提前，再用代词复指。"
+    }
+   },
+   "note": {
+    "en": "In the Caribbean you will also hear ¿Qué tú quieres? with the subject before the verb.",
+    "de": "In der Karibik hört man auch ¿Qué tú quieres? mit dem Subjekt vor dem Verb.",
+    "zh": "在加勒比地区也能听到 ¿Qué tú quieres?，主语在动词前。"
+   }
+  },
+  {
+   "unit": "es.gram.ES112",
+   "label": "¡qué … ! ¡cuánto … !",
+   "gist": {
+    "en": "qué and cuánto with ¡ ! show surprise, joy or annoyance.",
+    "de": "qué und cuánto mit ¡ ! drücken Staunen, Freude oder Ärger aus.",
+    "zh": "¡ ! 中的 qué 和 cuánto 表达惊讶、高兴或懊恼。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡qué"
+     },
+     {
+      "slot": {
+       "en": "adjective or noun",
+       "de": "Adjektiv oder Nomen",
+       "zh": "形容词或名词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "¡cuánto / cuánta"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "¡vaya!"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¡Qué bonito! = How nice! No article after qué",
+     "de": "¡Qué bonito! = Wie schön! Ohne Artikel nach qué",
+     "zh": "¡Qué bonito! 真漂亮！qué 后不加冠词"
+    },
+    {
+     "en": "¡Cuánto trabajo! = So much work!",
+     "de": "¡Cuánto trabajo! = So viel Arbeit!",
+     "zh": "¡Cuánto trabajo! 这么多工作！"
+    },
+    {
+     "en": "¡Vaya! alone: oh dear, or well, well",
+     "de": "¡Vaya! allein: oje oder na so was",
+     "zh": "单说 ¡Vaya!：哎呀，或：哟！"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES112#1",
+     "tl": "¡Qué bonito es tu piso nuevo!",
+     "tr": {
+      "en": "How lovely your new flat is!",
+      "de": "Wie schön deine neue Wohnung ist!",
+      "zh": "你的新公寓真漂亮！"
+     },
+     "clip": "d4f5911182279ebaf63793fad49e111b"
+    },
+    {
+     "ctx": "es.gram.ES112#2",
+     "tl": "¡Cuánto trabajo tenemos esta semana!",
+     "tr": {
+      "en": "What a lot of work we have this week!",
+      "de": "Wie viel Arbeit wir diese Woche haben!",
+      "zh": "这周我们的工作真多啊！"
+     },
+     "clip": "5a8238312bdc241fad62984f81ec6b87"
+    },
+    {
+     "ctx": "es.gram.ES112#3",
+     "tl": "¡Vaya! Se me ha olvidado la cartera en casa.",
+     "tr": {
+      "en": "Oh no! I've left my wallet at home.",
+      "de": "Mist! Ich habe mein Portemonnaie zu Hause vergessen.",
+      "zh": "哎呀！我把钱包忘在家里了。"
+     },
+     "clip": "373c3e53690dd1444025864075a40526"
+    }
+   ],
+   "match": [
+    "(qué|cuánt[oa]s?|vaya)"
+   ],
+   "mistake": {
+    "wrong": "¡Qué un día bonito!",
+    "right": "¡Qué día tan bonito!",
+    "why": {
+     "en": "No un after qué. Say ¡Qué bonito día! or ¡Qué día tan bonito!",
+     "de": "Nach qué steht kein un: ¡Qué bonito día! oder ¡Qué día tan bonito!",
+     "zh": "qué 后不加 un：说 ¡Qué bonito día! 或 ¡Qué día tan bonito!"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES245",
+    "label": "¡con lo … que!",
+    "text": {
+     "en": "The richer forms add reproach or regret.",
+     "de": "Die ausgebauten Formen bringen Vorwurf oder Bedauern mit.",
+     "zh": "扩展句式还能带出责备或惋惜。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES113",
+   "label": "…, ¿verdad? · ¿no?",
+   "gist": {
+    "en": "A small tag at the end asks the other person to agree.",
+    "de": "Ein kleines Anhängsel am Ende bittet um Zustimmung.",
+    "zh": "句末的小尾巴用来请对方确认。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "陈述句"
+      }
+     },
+     {
+      "tl": ", ¿verdad?"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "陈述句"
+      }
+     },
+     {
+      "tl": ", ¿no?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¿verdad? and ¿no? fit any tense and any person; they never change",
+     "de": "¿verdad? und ¿no? passen zu jeder Zeit und Person und bleiben gleich",
+     "zh": "¿verdad? 和 ¿no? 适用于任何时态和人称，形式不变"
+    },
+    {
+     "en": "¿eh? stresses a remark or a warning: ¡Ten cuidado, eh!",
+     "de": "¿eh? gibt einer Bemerkung oder Warnung Nachdruck: ¡Ten cuidado, eh!",
+     "zh": "¿eh? 用来加强语气或提醒：¡Ten cuidado, eh!"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES113#1",
+     "tl": "Vienes a la cena del sábado, ¿verdad?",
+     "tr": {
+      "en": "You're coming to dinner on Saturday, right?",
+      "de": "Du kommst doch am Samstag zum Abendessen, oder?",
+      "zh": "你周六会来吃晚饭的，对吧？"
+     },
+     "clip": "8ce9e0c5cc51d58bc36f4bae5dae99db"
+    },
+    {
+     "ctx": "es.gram.ES113#2",
+     "tl": "El informe es para mañana, ¿no?",
+     "tr": {
+      "en": "The report is for tomorrow, isn't it?",
+      "de": "Der Bericht ist für morgen, oder?",
+      "zh": "报告是明天要交的，是吧？"
+     },
+     "clip": "3917e1aa3687b06e7f92331225f01ab2"
+    },
+    {
+     "ctx": "es.gram.ES113#4",
+     "tl": "Qué rica está la paella, ¿eh?",
+     "tr": {
+      "en": "The paella is delicious, isn't it?",
+      "de": "Die Paella ist lecker, was?",
+      "zh": "这海鲜饭真好吃，是不是？"
+     },
+     "clip": "3d0075dfc9d56be13f3b9a49e8cc5f1e"
+    }
+   ],
+   "match": [
+    "¿(verdad|no|eh)\\?"
+   ],
+   "mistake": {
+    "wrong": "Vienes mañana, ¿no es?",
+    "right": "Vienes mañana, ¿no?",
+    "why": {
+     "en": "Spanish does not copy “isn’t it”: ¿no? or ¿verdad? is enough.",
+     "de": "„Isn’t it“ wird nicht nachgebaut: ¿no? oder ¿verdad? genügt.",
+     "zh": "西语不照搬英语的附加问句，说 ¿no? 或 ¿verdad? 就够了。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES108",
+    "label": "¿qué? ¿cuándo?",
+    "text": {
+     "en": "A tag only checks what you already think; a question word asks for new facts.",
+     "de": "Das Anhängsel prüft nur eine Vermutung; ein Fragewort fragt nach Neuem.",
+     "zh": "附加问句只是确认；疑问词是问未知信息。"
+    }
+   },
+   "note": {
+    "en": "¿no? is the more casual of the two. In parts of Latin America you also hear ¿cierto?",
+    "de": "¿no? ist lockerer. In Teilen Lateinamerikas hört man auch ¿cierto?",
+    "zh": "¿no? 更随意。拉美部分地区也说 ¿cierto?"
+   }
+  },
+  {
+   "unit": "es.gram.ES114",
+   "label": "dijo que · preguntó si",
+   "gist": {
+    "en": "To pass on words use decir que; for a yes/no question use preguntar si.",
+    "de": "Gesagtes gibt man mit decir que wieder, Ja/Nein-Fragen mit preguntar si.",
+    "zh": "转述话语用 decir que，转述是非问句用 preguntar si。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dijo que"
+     },
+     {
+      "slot": {
+       "en": "imperfect / conditional",
+       "de": "Imperfekt / Konditional",
+       "zh": "未完成过去时/条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "preguntó si"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "preguntó dónde / qué"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After dijo, “estoy” usually becomes estaba and “llegaré” llegaría",
+     "de": "Nach dijo wird aus „estoy“ meist estaba, aus „llegaré“ llegaría",
+     "zh": "dijo 之后，estoy 通常变 estaba，llegaré 变 llegaría"
+    },
+    {
+     "en": "After ha dicho, the tense can stay: Ha dicho que no viene.",
+     "de": "Nach ha dicho kann die Zeit bleiben: Ha dicho que no viene.",
+     "zh": "ha dicho 之后时态可以不变：Ha dicho que no viene."
+    },
+    {
+     "en": "Change person and time words to your own point of view",
+     "de": "Person und Zeitangaben an die eigene Sicht anpassen",
+     "zh": "人称和时间词要改成转述者的角度"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES114#1",
+     "tl": "Marta dijo que llegaría tarde por el tráfico.",
+     "tr": {
+      "en": "Marta said she would arrive late because of the traffic.",
+      "de": "Marta sagte, dass sie wegen des Verkehrs zu spät kommen würde.",
+      "zh": "玛尔塔说她因为堵车会晚到。"
+     },
+     "clip": "2899abae200d1614225a1dd5a4c6c58c"
+    },
+    {
+     "ctx": "es.gram.ES114#2",
+     "tl": "El proveedor nos preguntó si podíamos adelantar el pago.",
+     "tr": {
+      "en": "The supplier asked us if we could bring the payment forward.",
+      "de": "Der Lieferant fragte uns, ob wir die Zahlung vorziehen könnten.",
+      "zh": "供应商问我们能否提前付款。"
+     },
+     "clip": "9ccc8f2d89fa9afdaac6cae46ca760b9"
+    },
+    {
+     "ctx": "es.gram.ES114#3",
+     "tl": "Pablo me ha dicho que mañana no viene.",
+     "tr": {
+      "en": "Pablo has told me he isn't coming tomorrow.",
+      "de": "Pablo hat mir gesagt, dass er morgen nicht kommt.",
+      "zh": "巴勃罗跟我说他明天不来。"
+     },
+     "clip": "dc4510fb60f5050a6ec7a129ad92a09c"
+    }
+   ],
+   "match": [
+    "(dij|dich|pregunt)"
+   ],
+   "mistake": {
+    "wrong": "Me preguntó podíamos pagar antes.",
+    "right": "Me preguntó si podíamos pagar antes.",
+    "why": {
+     "en": "A yes/no question is joined with si.",
+     "de": "Eine Ja/Nein-Frage wird mit si angeschlossen.",
+     "zh": "转述是非问句要用 si 连接。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES236",
+    "label": "full backshift",
+    "text": {
+     "en": "The full set of tense and word changes for longer reports.",
+     "de": "Alle Zeit- und Wortverschiebungen für längere Berichte.",
+     "zh": "较长转述中全部的时态和词语变化。"
+    }
+   },
+   "note": {
+    "en": "If something is still true, the present may stay: Dijo que vive en Lima.",
+    "de": "Gilt etwas noch, darf das Präsens bleiben: Dijo que vive en Lima.",
+    "zh": "如果情况现在仍然成立，可以保留现在时：Dijo que vive en Lima."
+   }
+  },
+  {
+   "unit": "es.gram.ES115",
+   "label": "pidió que + subjuntivo",
+   "gist": {
+    "en": "To pass on a request or order, use que plus the subjunctive.",
+    "de": "Bitten und Befehle gibt man mit que und Subjuntivo weiter.",
+    "zh": "转述请求或命令用 que 加虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me pidió que"
+     },
+     {
+      "slot": {
+       "en": "past subjunctive",
+       "de": "Subjuntivo der Vergangenheit",
+       "zh": "过去虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me dice que"
+     },
+     {
+      "slot": {
+       "en": "present subjunctive",
+       "de": "Subjuntivo Präsens",
+       "zh": "现在虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "«Trae las fotos» becomes: Le pedí que trajera las fotos.",
+     "de": "Aus «Trae las fotos» wird: Le pedí que trajera las fotos.",
+     "zh": "«Trae las fotos» 转述为：Le pedí que trajera las fotos."
+    },
+    {
+     "en": "pidió, dijo → viniera; pide, dice → venga",
+     "de": "nach pidió, dijo: viniera; nach pide, dice: venga",
+     "zh": "主句是 pidió、dijo 用 viniera；是 pide、dice 用 venga"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES115#3",
+     "tl": "Le pedí a Marta que trajera las fotos del viaje a la cena.",
+     "tr": {
+      "en": "I asked Marta to bring the photos from the trip to dinner.",
+      "de": "Ich bat Marta, die Fotos von der Reise zum Abendessen mitzubringen.",
+      "zh": "我请玛尔塔把旅行的照片带到晚饭时来。"
+     },
+     "clip": "77cc75ea89a29f16c60a2c16826ad91f"
+    },
+    {
+     "ctx": "es.gram.ES115#4",
+     "tl": "La recepcionista me dijo que llamara otra vez el lunes por la mañana.",
+     "tr": {
+      "en": "The receptionist told me to call again on Monday morning.",
+      "de": "Die Empfangsdame sagte mir, ich solle am Montagmorgen noch einmal anrufen.",
+      "zh": "前台让我周一上午再打电话。"
+     },
+     "clip": "270d92f420ade43ef5757e4c8e0d4068"
+    },
+    {
+     "ctx": "es.gram.ES115#1",
+     "tl": "El banco pidió a los clientes que revisaran sus cuentas con cuidado.",
+     "tr": {
+      "en": "The bank asked customers to check their accounts carefully.",
+      "de": "Die Bank bat die Kunden, ihre Konten sorgfältig zu prüfen.",
+      "zh": "银行要求客户仔细核对自己的账户。"
+     },
+     "clip": "817389ff8a74a3d5606b53491c8c1ba6"
+    }
+   ],
+   "match": [
+    "(que \\S*(ara|aran|era|eran|iera|ieran)(?![a-záéíóúñ])|que viniera)"
+   ],
+   "mistake": {
+    "wrong": "Le dije venir a las ocho.",
+    "right": "Le dije que viniera a las ocho.",
+    "why": {
+     "en": "decir passes an order on with que and the subjunctive, not with an infinitive.",
+     "de": "Mit decir wird ein Befehl über que + Subjuntivo weitergegeben, nicht mit Infinitiv.",
+     "zh": "用 decir 转达命令要用 que 加虚拟式，不能接动词原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES114",
+    "label": "dijo que + indicativo",
+    "text": {
+     "en": "Information takes the indicative, a request the subjunctive: dijo que venía / que viniera.",
+     "de": "Info steht im Indikativ, eine Bitte im Subjuntivo: dijo que venía / que viniera.",
+     "zh": "告知用陈述式，要求用虚拟式：dijo que venía / que viniera。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES116",
+   "label": "ya · todavía · ya no",
+   "gist": {
+    "en": "ya = already, todavía / aún = still; with no they mean no longer and not yet.",
+    "de": "ya = schon, todavía / aún = noch; mit no: nicht mehr und noch nicht.",
+    "zh": "ya 已经，todavía / aún 仍然；加 no 表示“不再”和“还没”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ya"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "todavía / aún"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ya no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "todavía no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ya no: it was so before and has stopped",
+     "de": "ya no: früher so, jetzt vorbei",
+     "zh": "ya no：以前如此，现在停止了"
+    },
+    {
+     "en": "todavía no: it has not happened, but it may",
+     "de": "todavía no: noch nicht geschehen, kommt vielleicht",
+     "zh": "todavía no：还没发生，但可能会"
+    },
+    {
+     "en": "¿Ya has cenado? = Have you had dinner yet?",
+     "de": "¿Ya has cenado? = Hast du schon gegessen?",
+     "zh": "¿Ya has cenado? 你吃过晚饭了吗？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES116#1",
+     "tl": "Ya he enviado el informe, pero todavía no tengo respuesta.",
+     "tr": {
+      "en": "I've already sent the report, but I still don't have an answer.",
+      "de": "Ich habe den Bericht schon geschickt, aber noch keine Antwort.",
+      "zh": "我已经发了报告，但还没收到回复。"
+     },
+     "clip": "c33f563f370db28f61b34e7e4f3cdd43"
+    },
+    {
+     "ctx": "es.gram.ES116#4",
+     "tl": "Mi abuelo ya no trabaja, pero todavía va al huerto cada día.",
+     "tr": {
+      "en": "My grandad doesn't work any more, but he still goes to the vegetable garden every day.",
+      "de": "Mein Opa arbeitet nicht mehr, aber er geht noch jeden Tag in den Gemüsegarten.",
+      "zh": "我爷爷已经不工作了，但每天还去菜园。"
+     },
+     "clip": "95315e865a13a2933836f988628f06a7"
+    },
+    {
+     "ctx": "es.gram.ES116#5",
+     "tl": "¿Todavía tienen esta camisa en talla M? —No, ya no nos quedan.",
+     "tr": {
+      "en": "Do you still have this shirt in size M? —No, we don't have any left.",
+      "de": "Haben Sie dieses Hemd noch in Größe M? —Nein, wir haben keine mehr.",
+      "zh": "这件衬衫还有M号吗？——没有了，已经卖完了。"
+     },
+     "clip": "36c17363eb8404f5e265c8f813fe564d"
+    }
+   ],
+   "match": [
+    "(ya|todavía|aún)"
+   ],
+   "mistake": {
+    "wrong": "Ya no he terminado, dame cinco minutos.",
+    "right": "Todavía no he terminado, dame cinco minutos.",
+    "why": {
+     "en": "You will finish soon, so it is “not yet”: todavía no. ya no means no longer.",
+     "de": "Du bist gleich fertig, also „noch nicht“: todavía no. ya no heißt „nicht mehr“.",
+     "zh": "马上就好，说的是“还没”：todavía no。ya no 是“不再”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES408",
+    "label": "luego · después",
+    "text": {
+     "en": "Those put events in order; ya and todavía say whether something has happened.",
+     "de": "Jene ordnen Ereignisse; ya und todavía sagen, ob etwas schon geschehen ist.",
+     "zh": "那些词排先后顺序；ya 和 todavía 说明事情是否已发生。"
+    }
+   },
+   "note": {
+    "en": "In Spain ya often goes with he cenado; in much of Latin America with cené. Both are right.",
+    "de": "In Spanien steht ya oft mit he cenado, in weiten Teilen Lateinamerikas mit cené. Beides ist richtig.",
+    "zh": "西班牙常说 ya he cenado，拉美许多地方说 ya cené，两种都对。"
+   }
+  },
+  {
+   "unit": "es.gram.ES117",
+   "label": "como · porque · así que",
+   "gist": {
+    "en": "porque and como give the cause; así que and por eso give the result.",
+    "de": "porque und como nennen den Grund; así que und por eso die Folge.",
+    "zh": "porque、como 说原因；así que、por eso 说结果。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "como"
+     },
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     },
+     {
+      "tl": "porque"
+     },
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": ", así que"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "como (= as, since) opens the sentence",
+     "de": "como (= da) steht am Satzanfang",
+     "zh": "como（由于）放在句首"
+    },
+    {
+     "en": "ya que: the cause is already known to both",
+     "de": "ya que: Der Grund ist beiden schon bekannt",
+     "zh": "ya que：原因双方都已知道"
+    },
+    {
+     "en": "por eso = that is why; it often follows a pause or a semicolon",
+     "de": "por eso = deshalb, oft nach Pause oder Semikolon",
+     "zh": "por eso = 所以，常在停顿或分号之后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES117#1",
+     "tl": "Como el tren llegó tarde, empezamos la reunión sin él.",
+     "tr": {
+      "en": "As the train arrived late, we started the meeting without him.",
+      "de": "Da der Zug Verspätung hatte, haben wir die Besprechung ohne ihn begonnen.",
+      "zh": "因为火车晚点，我们没等他就开会了。"
+     },
+     "clip": "466b40688845e2c236b7cd25ea49f2fa"
+    },
+    {
+     "ctx": "es.gram.ES117#4",
+     "tl": "No fuimos a la playa porque hacía mucho viento.",
+     "tr": {
+      "en": "We didn't go to the beach because it was very windy.",
+      "de": "Wir sind nicht an den Strand gegangen, weil es sehr windig war.",
+      "zh": "我们没去海滩，因为风太大了。"
+     },
+     "clip": "5c0009c3289dcb03518a0f3a538e1dee"
+    },
+    {
+     "ctx": "es.gram.ES117#2",
+     "tl": "El material no llegó a tiempo; por eso retrasamos la producción.",
+     "tr": {
+      "en": "The material didn't arrive on time; that's why we delayed production.",
+      "de": "Das Material kam nicht rechtzeitig an; deshalb haben wir die Produktion verschoben.",
+      "zh": "材料没有按时到，所以我们推迟了生产。"
+     },
+     "clip": "af587f943aea86ffe17124c5c9062a09"
+    }
+   ],
+   "match": [
+    "(como|porque|ya que|así que|por eso)"
+   ],
+   "mistake": {
+    "wrong": "Nos quedamos en casa como llovía.",
+    "right": "Como llovía, nos quedamos en casa.",
+    "why": {
+     "en": "Causal como goes first. After the main clause use porque.",
+     "de": "Begründendes como steht vorn. Nach dem Hauptsatz nimmt man porque.",
+     "zh": "表示原因的 como 放句首；放在主句后要用 porque。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES208",
+    "label": "dado que · debido a",
+    "text": {
+     "en": "The formal ways to give a cause, for letters and reports.",
+     "de": "Die förmlichen Begründungen für Briefe und Berichte.",
+     "zh": "书信和报告里说原因的正式表达。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES118",
+   "label": "pero · sino · aunque",
+   "gist": {
+    "en": "pero adds a “but”; sino corrects something you have just denied.",
+    "de": "pero bringt ein „aber“; sino berichtigt etwas gerade Verneintes.",
+    "zh": "pero 是“但是”；sino 用来纠正刚否定的内容。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "denied",
+       "de": "Verneintes",
+       "zh": "被否定项"
+      }
+     },
+     {
+      "tl": "sino"
+     },
+     {
+      "slot": {
+       "en": "correct one",
+       "de": "Richtiges",
+       "zh": "正确项"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "sino que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "aunque"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No es rojo sino azul: not this, but that",
+     "de": "No es rojo sino azul: nicht dies, sondern das",
+     "zh": "No es rojo sino azul：不是这个，而是那个"
+    },
+    {
+     "en": "sin embargo = however; en cambio compares two people or things",
+     "de": "sin embargo = jedoch; en cambio vergleicht zwei Seiten",
+     "zh": "sin embargo 然而；en cambio 用于两方对比"
+    },
+    {
+     "en": "aunque = although",
+     "de": "aunque = obwohl",
+     "zh": "aunque 虽然"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES118#1",
+     "tl": "No es un problema técnico sino de organización.",
+     "tr": {
+      "en": "It isn't a technical problem but an organisational one.",
+      "de": "Es ist kein technisches Problem, sondern ein organisatorisches.",
+      "zh": "这不是技术问题，而是组织问题。"
+     },
+     "clip": "b2214b21129138ce8e586d11ceb57c06"
+    },
+    {
+     "ctx": "es.gram.ES118#2",
+     "tl": "El precio ha subido; sin embargo, mantenemos el plazo de entrega.",
+     "tr": {
+      "en": "The price has gone up; however, we are keeping the delivery time.",
+      "de": "Der Preis ist gestiegen; dennoch halten wir die Lieferfrist ein.",
+      "zh": "价格上涨了，但我们会保持交货期不变。"
+     },
+     "clip": "db433a1214228eaa7078fb186fb5d829"
+    },
+    {
+     "ctx": "es.gram.ES118#3",
+     "tl": "Aunque estoy cansado, voy a la fiesta un rato.",
+     "tr": {
+      "en": "Although I'm tired, I'm going to the party for a while.",
+      "de": "Obwohl ich müde bin, gehe ich eine Weile auf die Party.",
+      "zh": "虽然我很累，但还是去派对待一会儿。"
+     },
+     "clip": "9a74bc77b5bfe4b5bd437d42904304d6"
+    }
+   ],
+   "match": [
+    "(pero|sino|aunque|sin embargo|en cambio)"
+   ],
+   "mistake": {
+    "wrong": "No es un problema técnico pero de organización.",
+    "right": "No es un problema técnico sino de organización.",
+    "why": {
+     "en": "The second part replaces the denied one: sino.",
+     "de": "Der zweite Teil ersetzt den verneinten: sino.",
+     "zh": "后半句替换被否定的部分，用 sino。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES323",
+    "label": "ahora bien · antes bien",
+    "text": {
+     "en": "Formal relatives of pero and sino for arguments.",
+     "de": "Förmliche Verwandte von pero und sino für die Argumentation.",
+     "zh": "pero 和 sino 在论述文里的正式说法。"
+    }
+   },
+   "hook": {
+    "en": "Not this — sino that.",
+    "de": "Nicht dies – sino das.",
+    "zh": "不是这个，sino 那个。"
+   }
+  },
+  {
+   "unit": "es.gram.ES119",
+   "label": "en primer lugar · no obstante",
+   "gist": {
+    "en": "Markers that show the reader the plan of a formal text or talk.",
+    "de": "Signalwörter, die den Aufbau eines förmlichen Textes oder Vortrags zeigen.",
+    "zh": "标示正式文章或发言结构的连接语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en primer lugar"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "por otra parte"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "no obstante"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "en definitiva"
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en primer lugar opens a list; por otra parte adds another side",
+     "de": "en primer lugar eröffnet eine Aufzählung; por otra parte ergänzt",
+     "zh": "en primer lugar 开始列举；por otra parte 补充另一面"
+    },
+    {
+     "en": "no obstante = nevertheless; cabe señalar que = it should be noted that",
+     "de": "no obstante = dennoch; cabe señalar que = anzumerken ist",
+     "zh": "no obstante 尽管如此；cabe señalar que 值得指出"
+    },
+    {
+     "en": "en definitiva sums up; set the marker off with a comma",
+     "de": "en definitiva fasst zusammen; Signalwort mit Komma abtrennen",
+     "zh": "en definitiva 总结；连接语后用逗号隔开"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES119#2",
+     "tl": "En primer lugar, quiero comparar los precios de las dos tiendas.",
+     "tr": {
+      "en": "First of all, I want to compare the prices of the two shops.",
+      "de": "Zunächst möchte ich die Preise der beiden Geschäfte vergleichen.",
+      "zh": "首先，我想比较一下两家店的价格。"
+     },
+     "clip": "a70d7bff335e31e6e0aef10670811f96"
+    },
+    {
+     "ctx": "es.gram.ES119#3",
+     "tl": "Cabe señalar que este otoño ha llovido menos que el año pasado.",
+     "tr": {
+      "en": "It should be noted that it has rained less this autumn than last year.",
+      "de": "Es ist darauf hinzuweisen, dass es diesen Herbst weniger geregnet hat als letztes Jahr.",
+      "zh": "值得指出的是，今年秋天的降雨比去年少。"
+     },
+     "clip": "8509b65c4b6df92b349a88e5d08eec58"
+    },
+    {
+     "ctx": "es.gram.ES119#5",
+     "tl": "En definitiva, el pedido llegará la semana que viene, sin cambios en el precio.",
+     "tr": {
+      "en": "In short, the order will arrive next week, with no change in price.",
+      "de": "Kurz gesagt, die Bestellung kommt nächste Woche, ohne Preisänderung.",
+      "zh": "总之，订单下周到，价格不变。"
+     },
+     "clip": "5cce6f6169b40118c8fd00ae406e1c6c"
+    }
+   ],
+   "match": [
+    "(en primer lugar|por otra parte|cabe señalar|no obstante|en definitiva)"
+   ],
+   "mistake": {
+    "wrong": "El hotel es cómodo; sin obstante, está lejos.",
+    "right": "El hotel es cómodo; no obstante, está lejos.",
+    "why": {
+     "en": "It is no obstante. sin belongs to sin embargo.",
+     "de": "Es heißt no obstante. sin gehört zu sin embargo.",
+     "zh": "应说 no obstante；sin 是 sin embargo 里的。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES135",
+    "label": "pues · o sea · a ver",
+    "text": {
+     "en": "Those guide a chat; these belong in writing and formal speech.",
+     "de": "Jene lenken das Gespräch; diese gehören in Texte und förmliche Rede.",
+     "zh": "那些用于闲聊；这些用于书面和正式发言。"
+    }
+   },
+   "note": {
+    "en": "One marker per step is enough; several in a row sound heavy.",
+    "de": "Ein Signalwort pro Schritt genügt; mehrere hintereinander wirken schwerfällig.",
+    "zh": "每一步用一个就够，连用会显得累赘。"
+   }
+  },
+  {
+   "unit": "es.gram.ES120",
+   "label": "fue … quien · lo que … es",
+   "gist": {
+    "en": "Split the sentence to put one part in the spotlight.",
+    "de": "Den Satz teilen, um einen Teil hervorzuheben.",
+    "zh": "把句子拆开，突出其中一部分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "fue / fueron"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "quien / quienes"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "es"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Fue Pedro quien lo dijo: it was Pedro who said it",
+     "de": "Fue Pedro quien lo dijo: Es war Pedro, der das sagte",
+     "zh": "Fue Pedro quien lo dijo：说这话的是佩德罗"
+    },
+    {
+     "en": "ser and quien agree with the person: fueron ustedes quienes …",
+     "de": "ser und quien richten sich nach der Person: fueron ustedes quienes …",
+     "zh": "ser 和 quien 随人称变数：fueron ustedes quienes …"
+    },
+    {
+     "en": "Lo que falla es la máquina: what is failing is the machine",
+     "de": "Lo que falla es la máquina: Was streikt, ist die Maschine",
+     "zh": "Lo que falla es la máquina：出问题的是机器"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES120#1",
+     "tl": "Fue el repartidor quien dejó el paquete roto en la puerta.",
+     "tr": {
+      "en": "It was the delivery man who left the broken parcel at the door.",
+      "de": "Es war der Bote, der das kaputte Paket vor der Tür abgestellt hat.",
+      "zh": "是快递员把破损的包裹放在门口的。"
+     },
+     "clip": "9b5821b03984ad9cce6f96f6b73d8db0"
+    },
+    {
+     "ctx": "es.gram.ES120#2",
+     "tl": "Lo que más valoramos en este club es la paciencia.",
+     "tr": {
+      "en": "What we value most in this club is patience.",
+      "de": "Was wir in diesem Verein am meisten schätzen, ist Geduld.",
+      "zh": "我们这个俱乐部最看重的是耐心。"
+     },
+     "clip": "dea149641e5bd213cb54bceabd410a15"
+    },
+    {
+     "ctx": "es.gram.ES120#3",
+     "tl": "Fueron ustedes quienes cambiaron la fecha de entrega, no nosotros.",
+     "tr": {
+      "en": "It was you who changed the delivery date, not us.",
+      "de": "Sie waren es, die den Liefertermin geändert haben, nicht wir.",
+      "zh": "是你们改了交货日期，不是我们。"
+     },
+     "clip": "3bdf44557c94fccf6b3cf58702dffe2a"
+    }
+   ],
+   "match": [
+    "(quien|quienes|lo que|donde)"
+   ],
+   "mistake": {
+    "wrong": "Fue mis padres quienes pagaron la cena.",
+    "right": "Fueron mis padres quienes pagaron la cena.",
+    "why": {
+     "en": "ser agrees with the people in focus: fueron mis padres.",
+     "de": "ser richtet sich nach den hervorgehobenen Personen: fueron mis padres.",
+     "zh": "ser 要和被强调的人一致：fueron mis padres。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES311",
+    "label": "fue entonces cuando",
+    "text": {
+     "en": "For a time, place or reason the link changes to cuando, donde, por lo que.",
+     "de": "Bei Zeit, Ort oder Grund heißt das Bindewort cuando, donde, por lo que.",
+     "zh": "强调时间、地点、原因时，连接词换成 cuando、donde、por lo que。"
+    }
+   },
+   "note": {
+    "en": "In speech, es que at the start explains or excuses: Es que no lo sabía.",
+    "de": "Mündlich erklärt oder entschuldigt ein es que am Anfang: Es que no lo sabía.",
+    "zh": "口语里句首的 es que 用来解释或辩解：Es que no lo sabía."
+   }
+  },
+  {
+   "unit": "es.gram.ES121",
+   "label": "ser + participio",
+   "gist": {
+    "en": "The formal passive: ser plus a participle that agrees with the subject.",
+    "de": "Das förmliche Passiv: ser plus Partizip, angeglichen an das Subjekt.",
+    "zh": "正式的被动语态：ser 加与主语一致的过去分词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     },
+     {
+      "tl": "por"
+     },
+     {
+      "slot": {
+       "en": "doer",
+       "de": "Täter",
+       "zh": "施动者"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common in news, reports and business mail",
+     "de": "Üblich in Nachrichten, Berichten und Geschäftspost",
+     "zh": "常见于新闻、报告和商务邮件"
+    },
+    {
+     "en": "The participle matches gender and number: enviadas, construida",
+     "de": "Das Partizip passt in Genus und Zahl: enviadas, construida",
+     "zh": "分词随性数变化：enviadas、construida"
+    },
+    {
+     "en": "por names who did it, and can be left out",
+     "de": "por nennt den Handelnden und darf fehlen",
+     "zh": "por 引出施动者，也可省略"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES121#1",
+     "tl": "El nuevo hospital fue inaugurado por la alcaldesa el lunes.",
+     "tr": {
+      "en": "The new hospital was opened by the mayor on Monday.",
+      "de": "Das neue Krankenhaus wurde am Montag von der Bürgermeisterin eingeweiht.",
+      "zh": "新医院周一由女市长揭幕。"
+     },
+     "clip": "c107f670a3fbe788d1639846298a4e41"
+    },
+    {
+     "ctx": "es.gram.ES121#2",
+     "tl": "Su pedido ha sido enviado esta mañana desde Valencia.",
+     "tr": {
+      "en": "Your order was sent this morning from Valencia.",
+      "de": "Ihre Bestellung wurde heute Morgen aus Valencia versandt.",
+      "zh": "您的订单今天上午已从瓦伦西亚发出。"
+     },
+     "clip": "1b3aa1dbb6b9c7b581d41afdb6130d1e"
+    },
+    {
+     "ctx": "es.gram.ES121#4",
+     "tl": "La casa de mis abuelos fue construida a principios de siglo.",
+     "tr": {
+      "en": "My grandparents' house was built at the beginning of the century.",
+      "de": "Das Haus meiner Großeltern wurde Anfang des Jahrhunderts gebaut.",
+      "zh": "我祖父母的房子建于世纪初。"
+     },
+     "clip": "22a2cf68bde17f025c7e76d8ed8348be"
+    }
+   ],
+   "match": [
+    "(fue|sido|será|son|fueron)"
+   ],
+   "mistake": {
+    "wrong": "Las cartas fueron enviado ayer.",
+    "right": "Las cartas fueron enviadas ayer.",
+    "why": {
+     "en": "las cartas is feminine plural, so the participle is enviadas.",
+     "de": "las cartas ist feminin Plural, also enviadas.",
+     "zh": "las cartas 是阴性复数，分词要用 enviadas。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES315",
+    "label": "passive: news and law",
+    "text": {
+     "en": "The same form at a higher level: agents with por parte de and its limits.",
+     "de": "Dieselbe Form weiter gefasst: por parte de und die Grenzen des Passivs.",
+     "zh": "同一结构的进阶：por parte de 以及使用限制。"
+    }
+   },
+   "note": {
+    "en": "In everyday speech people prefer se: Se enviaron las cartas.",
+    "de": "Im Alltag sagt man eher mit se: Se enviaron las cartas.",
+    "zh": "日常口语更常用 se：Se enviaron las cartas."
+   }
+  },
+  {
+   "unit": "es.gram.ES122",
+   "label": "uno · tú · dicen",
+   "gist": {
+    "en": "Three ways to say “one”, “you” or “they” when nobody in particular is meant.",
+    "de": "Drei Wege, „man“ zu sagen, wenn niemand Bestimmtes gemeint ist.",
+    "zh": "泛指“人们”的三种说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "uno / una"
+     },
+     {
+      "slot": {
+       "en": "3rd person singular",
+       "de": "3. Person Singular",
+       "zh": "第三人称单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tú"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "3rd person plural",
+       "de": "3. Person Plural",
+       "zh": "第三人称复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "uno includes yourself; a woman may say una",
+     "de": "uno schließt einen selbst ein; Frauen sagen oft una",
+     "zh": "uno 把说话人也算在内；女性可说 una"
+    },
+    {
+     "en": "tú in general advice, informal: Cuando vives sola, …",
+     "de": "tú in lockeren Verallgemeinerungen: Cuando vives sola, …",
+     "zh": "口语中泛指用 tú：Cuando vives sola, …"
+    },
+    {
+     "en": "Dicen que …, Llaman a la puerta: someone, not named",
+     "de": "Dicen que …, Llaman a la puerta: irgendwer, ungenannt",
+     "zh": "Dicen que …、Llaman a la puerta：不指明是谁"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES122#2",
+     "tl": "Con este sistema uno puede seguir el pedido en todo momento.",
+     "tr": {
+      "en": "With this system one can track the order at all times.",
+      "de": "Mit diesem System kann man die Bestellung jederzeit verfolgen.",
+      "zh": "有了这个系统，人们可以随时跟踪订单。"
+     },
+     "clip": "3bf595e0558775b2a9a80c66119a8fa8"
+    },
+    {
+     "ctx": "es.gram.ES122#3",
+     "tl": "Cuando vives sola, aprendes a cocinar rápido.",
+     "tr": {
+      "en": "When you live alone, you learn to cook fast.",
+      "de": "Wenn man allein lebt, lernt man schnell kochen.",
+      "zh": "一个人住的时候，很快就学会做饭了。"
+     },
+     "clip": "22a29805f5bf80ad5c42058d1a2e0b84"
+    },
+    {
+     "ctx": "es.gram.ES122#5",
+     "tl": "Llaman a la puerta; ¿esperas a alguien?",
+     "tr": {
+      "en": "Someone's at the door; are you expecting anyone?",
+      "de": "Es klingelt; erwartest du jemanden?",
+      "zh": "有人敲门，你在等人吗？"
+     },
+     "clip": "9c6c21871ca01e23d21dc0dacce0fbb3"
+    }
+   ],
+   "match": [
+    "(uno|una|cuando vives|llaman|dicen)"
+   ],
+   "mistake": {
+    "wrong": "En mi casa se se levanta temprano.",
+    "right": "En mi casa uno se levanta temprano.",
+    "why": {
+     "en": "Two se cannot meet. With a reflexive verb use uno.",
+     "de": "Zwei se gehen nicht. Bei reflexiven Verben nimmt man uno.",
+     "zh": "两个 se 不能连用；反身动词要用 uno。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES121",
+    "label": "ser + participio",
+    "text": {
+     "en": "The passive keeps the thing as subject; here the person stays vague.",
+     "de": "Das Passiv macht die Sache zum Subjekt; hier bleibt die Person offen.",
+     "zh": "被动句以受事为主语；这里则是施事不明。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES123",
+   "label": "A mí … me · el pan lo …",
+   "gist": {
+    "en": "Move a part to the front and take it up again with a pronoun.",
+    "de": "Einen Teil nach vorn stellen und mit einem Pronomen wieder aufnehmen.",
+    "zh": "把某成分提到句首，再用代词复指。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "me / te / le"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "object",
+       "de": "Objekt",
+       "zh": "宾语"
+      }
+     },
+     {
+      "tl": "lo / la / los / las"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A mí, el té me encanta: as for me, I love tea",
+     "de": "A mí, el té me encanta: Ich für meinen Teil liebe Tee",
+     "zh": "A mí, el té me encanta：我呢，很喜欢茶"
+    },
+    {
+     "en": "A known object at the front needs lo, la, los or las",
+     "de": "Ein bekanntes Objekt vorn braucht lo, la, los oder las",
+     "zh": "已知的直接宾语提前时，要加 lo、la、los、las"
+    },
+    {
+     "en": "A mí with stress contrasts: a mí no, a ella sí",
+     "de": "Betontes a mí kontrastiert: a mí no, a ella sí",
+     "zh": "a mí 可表示对比：a mí no，a ella sí"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES123#4",
+     "tl": "A mí, el té negro con leche me encanta.",
+     "tr": {
+      "en": "Me, I love black tea with milk.",
+      "de": "Also ich liebe schwarzen Tee mit Milch.",
+      "zh": "我呀，特别喜欢加奶的红茶。"
+     },
+     "clip": "b1e69ec7f764b9c8887717836d6cbf8c"
+    },
+    {
+     "ctx": "es.gram.ES123#3",
+     "tl": "Las cajas grandes las cargamos primero y las pequeñas después.",
+     "tr": {
+      "en": "The big boxes we load first, and the small ones afterwards.",
+      "de": "Die großen Kisten laden wir zuerst, die kleinen danach.",
+      "zh": "大箱子我们先装，小箱子后装。"
+     },
+     "clip": "9c82f59b4b5bdfe144cbf16d5689da65"
+    },
+    {
+     "ctx": "es.gram.ES123#5",
+     "tl": "Los billetes de avión ya los hemos reservado para todo el equipo.",
+     "tr": {
+      "en": "The plane tickets we have already booked for the whole team.",
+      "de": "Die Flugtickets haben wir bereits für das ganze Team gebucht.",
+      "zh": "机票我们已经给全队订好了。"
+     },
+     "clip": "0e10b67a337cdfa8bff49ea55b992701"
+    }
+   ],
+   "match": [
+    "(me|te|le|lo|la|las|los|nos|les)\\b"
+   ],
+   "mistake": {
+    "wrong": "A mi hermano encanta el fútbol.",
+    "right": "A mi hermano le encanta el fútbol.",
+    "why": {
+     "en": "a mi hermano is repeated by le, even though the person is already named.",
+     "de": "a mi hermano wird durch le wiederholt, obwohl die Person schon genannt ist.",
+     "zh": "即使人已经说出，a mi hermano 仍要用 le 复指。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES111",
+    "label": "verb + subject",
+    "text": {
+     "en": "There the subject moves back; here an object moves forward and leaves a pronoun.",
+     "de": "Dort rückt das Subjekt nach hinten; hier das Objekt nach vorn, mit Pronomen.",
+     "zh": "那是主语后移；这里是宾语前移并留下代词。"
+    }
+   },
+   "hook": {
+    "en": "Front it, then echo it.",
+    "de": "Vorziehen, dann wieder aufgreifen.",
+    "zh": "先提前，再呼应。"
+   }
+  },
+  {
+   "unit": "es.gram.ES124",
+   "label": "al parecer · seguramente",
+   "gist": {
+    "en": "Small words that show how sure you are, or that you only heard it.",
+    "de": "Wörter, die zeigen, wie sicher du bist oder dass du es nur gehört hast.",
+    "zh": "表明把握程度或“只是听说”的词语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "al parecer / por lo visto"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "seguramente / probablemente"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "al parecer, por lo visto: apparently, so I hear or see",
+     "de": "al parecer, por lo visto: anscheinend, wie man hört oder sieht",
+     "zh": "al parecer、por lo visto：看样子、据说"
+    },
+    {
+     "en": "seguramente means probably, not certainly",
+     "de": "seguramente heißt wahrscheinlich, nicht sicher",
+     "zh": "seguramente 意思是“很可能”，不是“肯定”"
+    },
+    {
+     "en": "For certainty say sin duda or con toda seguridad",
+     "de": "Für Gewissheit: sin duda oder con toda seguridad",
+     "zh": "表示确定用 sin duda 或 con toda seguridad"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES124#1",
+     "tl": "Al parecer, la tienda cerrará en agosto por vacaciones.",
+     "tr": {
+      "en": "Apparently, the shop will close in August for the holidays.",
+      "de": "Anscheinend schließt der Laden im August wegen Urlaub.",
+      "zh": "听说这家店八月要放假关门。"
+     },
+     "clip": "2607472e503b963b592b481b822c878f"
+    },
+    {
+     "ctx": "es.gram.ES124#2",
+     "tl": "Seguramente mañana hará más frío, así que coge el abrigo.",
+     "tr": {
+      "en": "It will probably be colder tomorrow, so take your coat.",
+      "de": "Morgen wird es wahrscheinlich kälter, also nimm den Mantel mit.",
+      "zh": "明天大概会更冷，所以带上大衣。"
+     },
+     "clip": "8a048963245a7bfa5a4947cd0879d3d0"
+    },
+    {
+     "ctx": "es.gram.ES124#3",
+     "tl": "Por lo visto, el ayuntamiento abrirá una biblioteca nueva en el barrio.",
+     "tr": {
+      "en": "Apparently, the town council will open a new library in the neighbourhood.",
+      "de": "Offenbar wird die Stadtverwaltung eine neue Bibliothek im Viertel eröffnen.",
+      "zh": "据说市政府将在这个街区开一家新图书馆。"
+     },
+     "clip": "2c0059f4feacf3bb4304760d0cf82402"
+    }
+   ],
+   "match": [
+    "(al parecer|por lo visto|seguramente|probablemente)"
+   ],
+   "mistake": {
+    "wrong": "Al parecer que la tienda cierra en agosto.",
+    "right": "Al parecer, la tienda cierra en agosto.",
+    "why": {
+     "en": "al parecer is set off by a comma and takes no que.",
+     "de": "al parecer steht mit Komma und ohne que.",
+     "zh": "al parecer 后用逗号，不加 que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES329",
+    "label": "habría que matizar",
+    "text": {
+     "en": "Those soften a disagreement; these mark how reliable a fact is.",
+     "de": "Jene mildern Widerspruch; diese zeigen, wie verlässlich etwas ist.",
+     "zh": "那些用于委婉反对；这些表示信息可靠程度。"
+    }
+   },
+   "note": {
+    "en": "seguro que on its own often means “I bet”: Seguro que llega tarde.",
+    "de": "seguro que heißt oft „bestimmt“ im Sinn einer Vermutung: Seguro que llega tarde.",
+    "zh": "seguro que 常只是推测：Seguro que llega tarde（准会迟到）。"
+   }
+  },
+  {
+   "unit": "es.gram.ES125",
+   "label": "son las … · el 3 de junio",
+   "gist": {
+    "en": "Telling the time, the date and the price.",
+    "de": "Uhrzeit, Datum und Preis nennen.",
+    "zh": "表达时间、日期和价格。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "es la una"
+     },
+     {
+      "tl": "/"
+     },
+     {
+      "tl": "son las"
+     },
+     {
+      "slot": {
+       "en": "hour",
+       "de": "Stunde",
+       "zh": "点钟"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "el"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "month",
+       "de": "Monat",
+       "zh": "月份"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "amount",
+       "de": "Betrag",
+       "zh": "金额"
+      }
+     },
+     {
+      "tl": "euros"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "y cuarto, y media, menos cuarto: quarter past, half past, quarter to",
+     "de": "y cuarto, y media, menos cuarto: Viertel nach, halb, Viertel vor",
+     "zh": "y cuarto 一刻，y media 半，menos cuarto 差一刻"
+    },
+    {
+     "en": "a las ocho = at eight; del 12 al 15 = from the 12th to the 15th",
+     "de": "a las ocho = um acht; del 12 al 15 = vom 12. bis 15.",
+     "zh": "a las ocho 八点；del 12 al 15 12号到15号"
+    },
+    {
+     "en": "Years are one whole number: mil novecientos noventa",
+     "de": "Jahreszahlen als ganze Zahl: mil novecientos noventa",
+     "zh": "年份按整个数读：mil novecientos noventa"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES125#1",
+     "tl": "El pedido cuesta mil doscientos euros con transporte incluido.",
+     "tr": {
+      "en": "The order costs one thousand two hundred euros including transport.",
+      "de": "Die Bestellung kostet eintausendzweihundert Euro inklusive Transport.",
+      "zh": "这批订单含运费一共一千二百欧元。"
+     },
+     "clip": "a2b3c55ef70a44b304162264c3ed5b3b"
+    },
+    {
+     "ctx": "es.gram.ES125#2",
+     "tl": "El camión sale el 3 de junio a las seis y media.",
+     "tr": {
+      "en": "The lorry leaves on 3 June at half past six.",
+      "de": "Der Lkw fährt am 3. Juni um halb sieben ab.",
+      "zh": "卡车六月三日六点半出发。"
+     },
+     "clip": "1f0066688a9077dd74fcc7115e96c863"
+    },
+    {
+     "ctx": "es.gram.ES125#3",
+     "tl": "Quedamos a las ocho y cuarto en la puerta del cine.",
+     "tr": {
+      "en": "Let's meet at quarter past eight at the cinema entrance.",
+      "de": "Wir treffen uns um Viertel nach acht vor dem Kino.",
+      "zh": "我们八点一刻在电影院门口见。"
+     },
+     "clip": "ee033bef8f0a23fac65a1530a451d836"
+    }
+   ],
+   "match": [
+    "(euros|de junio|a las|mil)"
+   ],
+   "mistake": {
+    "wrong": "Nací en diecinueve noventa.",
+    "right": "Nací en mil novecientos noventa.",
+    "why": {
+     "en": "A year is not split into pairs: it is read as one number.",
+     "de": "Jahreszahlen liest man nicht paarweise, sondern als eine Zahl.",
+     "zh": "年份不能两位两位地读，要按整数读。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES126",
+    "label": "tercero · por ciento",
+    "text": {
+     "en": "Here you count and tell the time; ordinals give rank and fractions give parts.",
+     "de": "Hier zählt man; Ordnungszahlen geben Ränge, Brüche Anteile.",
+     "zh": "这里是基数；序数表顺序，分数表部分。"
+    }
+   },
+   "note": {
+    "en": "Spain writes decimals with a comma (2,50); Mexico and some other countries use a point. The 1st: often el uno in Spain, el primero in much of America.",
+    "de": "Spanien schreibt Dezimalzahlen mit Komma (2,50), Mexiko u. a. mit Punkt. Der 1.: in Spanien oft el uno, in Amerika meist el primero.",
+    "zh": "西班牙小数用逗号（2,50），墨西哥等国用点。每月1号：西班牙常说 el uno，美洲多说 el primero。"
+   }
+  },
+  {
+   "unit": "es.gram.ES126",
+   "label": "primero · medio · por ciento",
+   "gist": {
+    "en": "Rank, halves and quarters, and percentages.",
+    "de": "Reihenfolge, Halbe und Viertel, Prozente.",
+    "zh": "顺序、几分之几和百分比。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el / la"
+     },
+     {
+      "slot": {
+       "en": "ordinal",
+       "de": "Ordnungszahl",
+       "zh": "序数词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la mitad de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "el / un"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "tl": "por ciento"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "primero and tercero drop the -o before a masculine singular: el tercer piso",
+     "de": "Vor maskulinem Singular verlieren primero, tercero das -o: el tercer piso",
+     "zh": "primero、tercero 在阳性单数名词前去掉 -o：el tercer piso"
+    },
+    {
+     "en": "la mitad = half of something; medio kilo, un cuarto de kilo",
+     "de": "la mitad = die Hälfte; medio kilo, un cuarto de kilo",
+     "zh": "la mitad 一半；medio kilo 半公斤，un cuarto de kilo 四分之一公斤"
+    },
+    {
+     "en": "A percentage usually has el or un: un cinco por ciento",
+     "de": "Prozentzahlen haben meist el oder un: un cinco por ciento",
+     "zh": "百分数前一般加 el 或 un：un cinco por ciento"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES126#1",
+     "tl": "Es la tercera vez que recibimos piezas defectuosas.",
+     "tr": {
+      "en": "It's the third time we've received faulty parts.",
+      "de": "Es ist das dritte Mal, dass wir fehlerhafte Teile bekommen.",
+      "zh": "这是我们第三次收到有缺陷的零件。"
+     },
+     "clip": "c1ca63a1b35be8ec323e41e27c873e04"
+    },
+    {
+     "ctx": "es.gram.ES126#2",
+     "tl": "La mitad de los clientes prefiere la entrega a domicilio.",
+     "tr": {
+      "en": "Half of the customers prefer home delivery.",
+      "de": "Die Hälfte der Kunden bevorzugt die Lieferung nach Hause.",
+      "zh": "一半的客户更喜欢送货上门。"
+     },
+     "clip": "5d44164d73023b91a721dbbca5ab9cbb"
+    },
+    {
+     "ctx": "es.gram.ES126#3",
+     "tl": "Los precios han subido un cinco por ciento en un año.",
+     "tr": {
+      "en": "Prices have risen by five percent in a year.",
+      "de": "Die Preise sind innerhalb eines Jahres um fünf Prozent gestiegen.",
+      "zh": "一年里价格上涨了百分之五。"
+     },
+     "clip": "8066a33855f53e71c6e4b81ae2bd81df"
+    }
+   ],
+   "match": [
+    "(tercer|mitad|por ciento|cuarto)"
+   ],
+   "mistake": {
+    "wrong": "Vivo en el tercero piso.",
+    "right": "Vivo en el tercer piso.",
+    "why": {
+     "en": "Before a masculine singular noun, tercero is shortened to tercer.",
+     "de": "Vor einem maskulinen Nomen im Singular wird tercero zu tercer.",
+     "zh": "在阳性单数名词前，tercero 缩为 tercer。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES125",
+    "label": "son las tres",
+    "text": {
+     "en": "Plain numbers give time, date and price.",
+     "de": "Grundzahlen nennen Uhrzeit, Datum und Preis.",
+     "zh": "基数词用来说时间、日期和价格。"
+    }
+   },
+   "note": {
+    "en": "Above ten, people usually use the plain number: el piso quince.",
+    "de": "Über zehn nimmt man meist die Grundzahl: el piso quince.",
+    "zh": "十以上通常直接用基数：el piso quince。"
+   }
+  },
+  {
+   "unit": "es.gram.ES408",
+   "label": "primero · luego · al final",
+   "gist": {
+    "en": "Words that put the steps of a story in order.",
+    "de": "Wörter, die die Schritte einer Erzählung ordnen.",
+    "zh": "按先后顺序串起叙述的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "primero"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "luego / después"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "por último / al final"
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "luego and después both mean then; vary them instead of y entonces",
+     "de": "luego und después heißen dann; abwechseln statt immer y entonces",
+     "zh": "luego 和 después 都是“然后”，交替使用，别总说 y entonces"
+    },
+    {
+     "en": "al final = in the end; al fin = at last, after waiting",
+     "de": "al final = am Ende; al fin = endlich, nach langem Warten",
+     "zh": "al final 最后；al fin 终于（盼了很久）"
+    },
+    {
+     "en": "después de + infinitive: después de cenar",
+     "de": "después de + Infinitiv: después de cenar",
+     "zh": "después de 加动词原形：después de cenar"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES408#1",
+     "tl": "Primero volamos a Madrid y luego tomamos un tren hasta Sevilla.",
+     "tr": {
+      "en": "First we flew to Madrid and then took a train to Seville.",
+      "de": "Zuerst flogen wir nach Madrid und dann nahmen wir einen Zug nach Sevilla.",
+      "zh": "我们先飞到马德里，然后坐火车去了塞维利亚。"
+     },
+     "clip": "ba10f182ed2f849c75b44daba4af490e"
+    },
+    {
+     "ctx": "es.gram.ES408#3",
+     "tl": "Primero me enviaron la talla equivocada y, por último, me cobraron dos veces.",
+     "tr": {
+      "en": "First they sent me the wrong size and, finally, they charged me twice.",
+      "de": "Zuerst haben sie mir die falsche Größe geschickt und schließlich haben sie mir den Betrag doppelt berechnet.",
+      "zh": "他们先是给我寄错了尺码，最后又向我收了两次钱。"
+     },
+     "clip": "267fcd6b6ff24491e3e55e441d40c853"
+    },
+    {
+     "ctx": "es.gram.ES408#4",
+     "tl": "En el taller de cocina primero cortamos la verdura, luego la cocinamos y al final la probamos todos.",
+     "tr": {
+      "en": "In the cooking workshop we first chop the vegetables, then cook them, and in the end we all taste them.",
+      "de": "Im Kochkurs schneiden wir zuerst das Gemüse, dann kochen wir es und am Ende probieren es alle.",
+      "zh": "在烹饪课上，我们先切蔬菜，然后煮，最后大家一起品尝。"
+     },
+     "clip": "2d307f7a58630c7fb9f24730d728eba8"
+    }
+   ],
+   "match": [
+    "(primero|luego|después|al final|por último)"
+   ],
+   "mistake": {
+    "wrong": "Después de cenamos, volvimos a casa.",
+    "right": "Después de cenar, volvimos a casa.",
+    "why": {
+     "en": "After después de comes an infinitive, or después de que with a verb.",
+     "de": "Nach después de steht der Infinitiv, oder después de que plus Verb.",
+     "zh": "después de 后接动词原形；接变位动词要用 después de que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES117",
+    "label": "por eso · así que",
+    "text": {
+     "en": "Those show cause and result; these only show what came when.",
+     "de": "Jene zeigen Grund und Folge; diese nur die Reihenfolge.",
+     "zh": "那些表因果；这些只表先后。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES208",
+   "label": "dado que · debido a · gracias a",
+   "gist": {
+    "en": "Formal ways to give a reason.",
+    "de": "Gründe förmlich angeben.",
+    "zh": "正式地说明原因。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dado que / puesto que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "debido a / a causa de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "debido a que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "gracias a"
+     },
+     {
+      "slot": {
+       "en": "good cause",
+       "de": "guter Grund",
+       "zh": "好的原因"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dado que, puesto que: a known fact, usually at the start",
+     "de": "dado que, puesto que: bekannte Tatsache, meist am Anfang",
+     "zh": "dado que、puesto que：已知事实，多放句首"
+    },
+    {
+     "en": "gracias a is for causes that helped",
+     "de": "gracias a nur für Ursachen, die geholfen haben",
+     "zh": "gracias a 用于带来好结果的原因"
+    },
+    {
+     "en": "por + infinitive: cerrado por estar en obras",
+     "de": "por + Infinitiv: cerrado por estar en obras",
+     "zh": "por 加原形：cerrado por estar en obras"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES208#1",
+     "tl": "Dado que las piezas no cumplían la norma, la directora detuvo la producción.",
+     "tr": {
+      "en": "Since the parts did not meet the standard, the director stopped production.",
+      "de": "Da die Teile die Norm nicht erfüllten, stoppte die Direktorin die Produktion.",
+      "zh": "由于零件不符合标准，主管叫停了生产。"
+     },
+     "clip": "a1308130e13e9deb8957a1c82cdb1a53"
+    },
+    {
+     "ctx": "es.gram.ES208#2",
+     "tl": "La oficina cerrará el viernes debido a las obras del edificio.",
+     "tr": {
+      "en": "The office will close on Friday due to the building works.",
+      "de": "Das Büro bleibt am Freitag wegen der Bauarbeiten im Gebäude geschlossen.",
+      "zh": "由于大楼施工，办公室周五将关闭。"
+     },
+     "clip": "807a2d3eba4b20c8af6461f765d624d5"
+    },
+    {
+     "ctx": "es.gram.ES208#3",
+     "tl": "Gracias a tu recomendación, cenamos genial en ese restaurante.",
+     "tr": {
+      "en": "Thanks to your recommendation, we had a great dinner at that restaurant.",
+      "de": "Dank deiner Empfehlung haben wir in dem Restaurant super gegessen.",
+      "zh": "多亏了你的推荐，我们在那家餐厅吃得特别好。"
+     },
+     "clip": "e40c859004312f5e0bbf0551f830a48d"
+    }
+   ],
+   "match": [
+    "(dado que|puesto que|debido a|a causa de|gracias a)"
+   ],
+   "mistake": {
+    "wrong": "No salimos debido a llovía.",
+    "right": "No salimos debido a que llovía.",
+    "why": {
+     "en": "debido a takes a noun. Before a conjugated verb add que.",
+     "de": "Nach debido a steht ein Nomen. Vor einem Verb braucht es que.",
+     "zh": "debido a 接名词；后面是变位动词时要加 que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES117",
+    "label": "porque · como",
+    "text": {
+     "en": "The everyday choice; dado que and debido a sound more official.",
+     "de": "Die Alltagswahl; dado que und debido a klingen amtlicher.",
+     "zh": "日常说法；dado que、debido a 更书面。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES209",
+   "label": "por lo tanto · tan … que",
+   "gist": {
+    "en": "Saying what follows: formal links, and “so … that”.",
+    "de": "Folgen ausdrücken: förmliche Verbindungen und „so … dass“.",
+    "zh": "表达结果：正式连接语和“如此……以至于”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "fact",
+       "de": "Tatsache",
+       "zh": "事实"
+      }
+     },
+     {
+      "tl": "; por lo tanto,"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tan"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ],
+    [
+     {
+      "tl": "tanto / tanta"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "por lo tanto, por consiguiente, así pues: therefore",
+     "de": "por lo tanto, por consiguiente, así pues: folglich",
+     "zh": "por lo tanto、por consiguiente、así pues：因此"
+    },
+    {
+     "en": "tanto agrees with the noun: tanta gente, tantos coches",
+     "de": "tanto richtet sich nach dem Nomen: tanta gente, tantos coches",
+     "zh": "tanto 随名词变化：tanta gente、tantos coches"
+    },
+    {
+     "en": "de modo que + indicative tells a real result",
+     "de": "de modo que + Indikativ nennt eine tatsächliche Folge",
+     "zh": "de modo que 加陈述式表示实际结果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES209#1",
+     "tl": "La reunión ha terminado antes de lo previsto; por lo tanto, podemos irnos ya.",
+     "tr": {
+      "en": "The meeting has finished earlier than planned; therefore, we can leave now.",
+      "de": "Die Besprechung ist früher als geplant zu Ende; daher können wir jetzt gehen.",
+      "zh": "会议比预计的结束得早，因此我们现在就可以走了。"
+     },
+     "clip": "a7fa9004fcb8bcc8beb7c51c54cbe386"
+    },
+    {
+     "ctx": "es.gram.ES209#3",
+     "tl": "Había tanta gente en la tienda que nos fuimos sin comprar nada.",
+     "tr": {
+      "en": "There were so many people in the shop that we left without buying anything.",
+      "de": "Im Laden waren so viele Leute, dass wir gegangen sind, ohne etwas zu kaufen.",
+      "zh": "店里人太多了，我们什么也没买就走了。"
+     },
+     "clip": "325f22567a98022381f60a1af67578a0"
+    },
+    {
+     "ctx": "es.gram.ES209#5",
+     "tl": "El parque estaba tan sucio que los vecinos lo limpiaron ellos mismos.",
+     "tr": {
+      "en": "The park was so dirty that the residents cleaned it themselves.",
+      "de": "Der Park war so schmutzig, dass die Anwohner ihn selbst sauber gemacht haben.",
+      "zh": "公园脏得不得了，居民们只好自己动手打扫。"
+     },
+     "clip": "8f74c76e0e0351ef172525e7cc687a2c"
+    }
+   ],
+   "match": [
+    "(por lo tanto|por consiguiente|de modo que|tan(to|ta|tos|tas)?(?![a-z]))"
+   ],
+   "mistake": {
+    "wrong": "Había tan gente que nos fuimos.",
+    "right": "Había tanta gente que nos fuimos.",
+    "why": {
+     "en": "Before a noun use tanto in agreement; tan is for adjectives and adverbs.",
+     "de": "Vor Nomen steht angeglichenes tanto; tan gehört zu Adjektiven und Adverbien.",
+     "zh": "名词前用相应形式的 tanto；tan 用于形容词和副词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES322",
+    "label": "por ende · a saber",
+    "text": {
+     "en": "More bookish markers for formal texts, plus ways to spell a point out.",
+     "de": "Noch gehobenere Wörter für Texte, dazu Mittel zum Präzisieren.",
+     "zh": "更书面的用语，并可用来具体说明。"
+    }
+   },
+   "note": {
+    "en": "de modo que + subjunctive states a purpose: Habla alto, de modo que te oigan.",
+    "de": "de modo que + Subjuntivo nennt einen Zweck: Habla alto, de modo que te oigan.",
+    "zh": "de modo que 加虚拟式表示目的：Habla alto, de modo que te oigan."
+   }
+  },
+  {
+   "unit": "es.gram.ES236",
+   "label": "dijo que llamaría / había …",
+   "gist": {
+    "en": "Reporting later: tenses step back, and here, this and tomorrow change.",
+    "de": "Später berichtet: Zeiten rücken zurück, „hier, dies, morgen“ ändern sich.",
+    "zh": "事后转述：时态后移，“这里、这个、明天”也要改。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "presente → imperfecto"
+     }
+    ],
+    [
+     {
+      "tl": "perfecto, indefinido → había …"
+     }
+    ],
+    [
+     {
+      "tl": "futuro → condicional"
+     }
+    ],
+    [
+     {
+      "tl": "mañana → al día siguiente"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "«Te llamaré» becomes: Me dijo que me llamaría.",
+     "de": "Aus «Te llamaré» wird: Me dijo que me llamaría.",
+     "zh": "«Te llamaré» 转述为：Me dijo que me llamaría."
+    },
+    {
+     "en": "futuro perfecto → condicional perfecto: habrán → habrían cargado",
+     "de": "Futur II → condicional perfecto: habrán → habrían cargado",
+     "zh": "将来完成时变条件完成时：habrán → habrían cargado"
+    },
+    {
+     "en": "aquí → allí, este → ese or aquel, hoy → aquel día",
+     "de": "aquí → allí, este → ese oder aquel, hoy → aquel día",
+     "zh": "aquí 变 allí，este 变 ese 或 aquel，hoy 变 aquel día"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES236#1",
+     "tl": "La enfermera me dijo que la doctora me llamaría al día siguiente.",
+     "tr": {
+      "en": "The nurse told me the doctor would call me the next day.",
+      "de": "Die Krankenschwester sagte mir, die Ärztin würde mich am nächsten Tag anrufen.",
+      "zh": "护士告诉我，医生第二天会给我打电话。"
+     },
+     "clip": "52f8080540b7f75d09386f66dd348514"
+    },
+    {
+     "ctx": "es.gram.ES236#2",
+     "tl": "El vendedor me aseguró que el paquete había salido ese mismo día, y era mentira.",
+     "tr": {
+      "en": "The seller assured me the parcel had been sent that same day, and it was a lie.",
+      "de": "Der Verkäufer versicherte mir, das Paket sei am selben Tag verschickt worden, und das war gelogen.",
+      "zh": "卖家向我保证包裹当天就发出了，结果是骗人的。"
+     },
+     "clip": "96f3fd9e6bb5b5d29b2ddff577c2360a"
+    },
+    {
+     "ctx": "es.gram.ES236#3",
+     "tl": "El jefe de almacén explicó que para el viernes ya habrían cargado todos los camiones.",
+     "tr": {
+      "en": "The warehouse manager explained that by Friday they would have loaded all the lorries.",
+      "de": "Der Lagerleiter erklärte, bis Freitag würden sie alle Lkw beladen haben.",
+      "zh": "仓库主管解释说，到周五他们就会把所有卡车都装完。"
+     },
+     "clip": "9bb8a306a25aadc5d55f3d2be503c250"
+    }
+   ],
+   "match": [
+    "(llamaría|había|habrían)"
+   ],
+   "mistake": {
+    "wrong": "Me dijo que ya hubo pagado la factura.",
+    "right": "Me dijo que ya había pagado la factura.",
+    "why": {
+     "en": "An earlier action inside a past report takes the pluperfect: había pagado.",
+     "de": "Vorzeitiges im Bericht steht im Plusquamperfekt: había pagado.",
+     "zh": "过去转述中更早发生的事用过去完成时：había pagado。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES114",
+    "label": "dijo que · preguntó si",
+    "text": {
+     "en": "The basic pattern; this point adds all tenses and the time and place words.",
+     "de": "Das Grundmuster; hier kommen alle Zeiten und die Orts- und Zeitwörter dazu.",
+     "zh": "那是基本句型；这里补齐全部时态和时间地点词。"
+    }
+   },
+   "note": {
+    "en": "Shift only what no longer holds: Dijo que Madrid es (or era) muy grande.",
+    "de": "Nur verschieben, was nicht mehr gilt: Dijo que Madrid es (oder era) muy grande.",
+    "zh": "仍然成立的内容可以不后移：Dijo que Madrid es（或 era）muy grande."
+   }
+  },
+  {
+   "unit": "es.gram.ES237",
+   "label": "advirtió · reconoce · recomienda",
+   "gist": {
+    "en": "A precise verb says more than decir, and it decides the mood.",
+    "de": "Ein genaues Verb sagt mehr als decir und bestimmt den Modus.",
+    "zh": "精确的转述动词比 decir 信息多，也决定语式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "asegura / reconoce / afirma que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "recomienda / sugiere que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "advierte que"
+     },
+     {
+      "slot": {
+       "en": "ind. or subj.",
+       "de": "Ind. oder Subj.",
+       "zh": "陈述式或虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "asegurar = assure, reconocer and admitir = admit, negar = deny",
+     "de": "asegurar = versichern, reconocer/admitir = zugeben, negar = bestreiten",
+     "zh": "asegurar 保证，reconocer/admitir 承认，negar 否认"
+    },
+    {
+     "en": "advertir que estaba: warn of a fact; que no aparcara: warn not to park",
+     "de": "advertir que estaba: auf Fakt hinweisen; que no aparcara: verbieten",
+     "zh": "advertir que estaba：告知事实；que no aparcara：警告别停车"
+    },
+    {
+     "en": "negar que takes the subjunctive: negó que hubiera retrasos",
+     "de": "negar que verlangt Subjuntivo: negó que hubiera retrasos",
+     "zh": "negar que 用虚拟式：negó que hubiera retrasos"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES237#2",
+     "tl": "La vecina del tercero me advirtió que no aparcara delante del garaje.",
+     "tr": {
+      "en": "The neighbour on the third floor warned me not to park in front of the garage.",
+      "de": "Die Nachbarin aus dem dritten Stock hat mich gewarnt, nicht vor der Garage zu parken.",
+      "zh": "三楼的邻居提醒我不要把车停在车库门前。"
+     },
+     "clip": "9d0ca74700df082967010f0377db54a9"
+    },
+    {
+     "ctx": "es.gram.ES237#3",
+     "tl": "El proveedor reconoce que se equivocó con las cantidades y nos manda el resto el lunes.",
+     "tr": {
+      "en": "The supplier admits that he got the quantities wrong and is sending us the rest on Monday.",
+      "de": "Der Lieferant gibt zu, dass er sich bei den Mengen geirrt hat, und schickt uns den Rest am Montag.",
+      "zh": "供应商承认数量弄错了，星期一会把剩下的给我们寄来。"
+     },
+     "clip": "84c7af493fcac5f673f2ad1b7c9ba12c"
+    },
+    {
+     "ctx": "es.gram.ES237#4",
+     "tl": "El jefe de planta negó que hubiera retrasos en la línea de montaje.",
+     "tr": {
+      "en": "The plant manager denied that there were delays on the assembly line.",
+      "de": "Der Werksleiter bestritt, dass es Verzögerungen am Montageband gebe.",
+      "zh": "厂长否认装配线上有延误。"
+     },
+     "clip": "57fc7c20d46f89abf5d3d10c4260de79"
+    }
+   ],
+   "match": [
+    "(advirtió|reconoce|negó|recomendó)"
+   ],
+   "mistake": {
+    "wrong": "El guía nos recomendó que íbamos en tren.",
+    "right": "El guía nos recomendó que fuéramos en tren.",
+    "why": {
+     "en": "A recommendation asks for an action: subjunctive.",
+     "de": "Eine Empfehlung zielt auf eine Handlung: Subjuntivo.",
+     "zh": "建议是要求对方行动，用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES115",
+    "label": "dijo / pidió que viniera",
+    "text": {
+     "en": "With decir and pedir you already know the pattern; these verbs add the tone.",
+     "de": "Mit decir und pedir kennst du das Muster; diese Verben geben den Ton dazu.",
+     "zh": "decir、pedir 的句型已学；这些动词还能带出语气。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES238",
+   "label": "además · es decir · mejor dicho",
+   "gist": {
+    "en": "Adding an argument, saying it another way, or correcting yourself.",
+    "de": "Ein Argument ergänzen, umformulieren oder sich berichtigen.",
+    "zh": "追加论点、换个说法或自我更正。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "point",
+       "de": "Argument",
+       "zh": "论点"
+      }
+     },
+     {
+      "tl": "; además,"
+     },
+     {
+      "slot": {
+       "en": "one more",
+       "de": "noch eines",
+       "zh": "另一点"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "point",
+       "de": "Argument",
+       "zh": "论点"
+      }
+     },
+     {
+      "tl": ", es decir,"
+     },
+     {
+      "slot": {
+       "en": "same in other words",
+       "de": "anders gesagt",
+       "zh": "换言之"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "slip",
+       "de": "Versprecher",
+       "zh": "说错处"
+      }
+     },
+     {
+      "tl": ", mejor dicho,"
+     },
+     {
+      "slot": {
+       "en": "correction",
+       "de": "Korrektur",
+       "zh": "更正"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "además, asimismo: moreover; es más: and even more than that",
+     "de": "además, asimismo: außerdem; es más: mehr noch",
+     "zh": "además、asimismo 此外；es más 甚至、更进一步"
+    },
+    {
+     "en": "es decir, o sea, en otras palabras: that is",
+     "de": "es decir, o sea, en otras palabras: das heißt",
+     "zh": "es decir、o sea、en otras palabras：也就是说"
+    },
+    {
+     "en": "mejor dicho: or rather, the first version was not right",
+     "de": "mejor dicho: besser gesagt, das Erste stimmte nicht ganz",
+     "zh": "mejor dicho：更确切地说，前面说得不准"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES238#1",
+     "tl": "La máquina hace un ruido raro; es más, ayer se paró dos veces.",
+     "tr": {
+      "en": "The machine makes a strange noise; what's more, it stopped twice yesterday.",
+      "de": "Die Maschine macht ein komisches Geräusch; mehr noch, gestern ist sie zweimal stehen geblieben.",
+      "zh": "那台机器有怪声，更糟的是，昨天还停了两次。"
+     },
+     "clip": "3efab2eaa363ddf6086f16a95855e835"
+    },
+    {
+     "ctx": "es.gram.ES238#4",
+     "tl": "Me costó cincuenta euros, mejor dicho, cuarenta y cinco con el descuento.",
+     "tr": {
+      "en": "It cost me fifty euros, or rather, forty-five with the discount.",
+      "de": "Es hat mich fünfzig Euro gekostet, besser gesagt fünfundvierzig mit dem Rabatt.",
+      "zh": "花了我五十欧元，准确地说，打完折是四十五欧元。"
+     },
+     "clip": "0f8d824b3559c742ea7d1934e38b8e08"
+    },
+    {
+     "ctx": "es.gram.ES238#2",
+     "tl": "La nueva oficina es más luminosa y, además, está mejor comunicada.",
+     "tr": {
+      "en": "The new office is brighter and, moreover, has better transport links.",
+      "de": "Das neue Büro ist heller und außerdem verkehrsmäßig besser angebunden.",
+      "zh": "新办公室更明亮，而且交通也更方便。"
+     },
+     "clip": "99342f2be1639c7aeb0c78be42381ecd"
+    }
+   ],
+   "match": [
+    "(es más|mejor dicho|además|es decir|o sea|asimismo)"
+   ],
+   "mistake": {
+    "wrong": "La casa está lejos. Además de, no tiene calefacción.",
+    "right": "La casa está lejos. Además, no tiene calefacción.",
+    "why": {
+     "en": "Alone it is además. además de needs something after it.",
+     "de": "Allein heißt es además. además de braucht eine Ergänzung.",
+     "zh": "单独使用说 además；además de 后面必须接内容。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES119",
+    "label": "no obstante · en definitiva",
+    "text": {
+     "en": "Those order or oppose ideas; these add and restate.",
+     "de": "Jene ordnen oder widersprechen; diese ergänzen und formulieren um.",
+     "zh": "那些用于排序和转折；这些用于追加和换说法。"
+    }
+   },
+   "note": {
+    "en": "o sea is spoken style; in formal writing choose es decir.",
+    "de": "o sea ist mündlich; im förmlichen Text besser es decir.",
+    "zh": "o sea 是口语；正式写作用 es decir。"
+   }
+  },
+  {
+   "unit": "es.gram.ES245",
+   "label": "¡con lo … que! · ¡qué … tan!",
+   "gist": {
+    "en": "Exclamations that praise, marvel or reproach.",
+    "de": "Ausrufe, die loben, staunen oder vorwerfen.",
+    "zh": "用于赞美、惊叹或抱怨的感叹句。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡qué"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "tan / más"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "¡con lo"
+     },
+     {
+      "slot": {
+       "en": "adjective or adverb",
+       "de": "Adjektiv/Adverb",
+       "zh": "形容词/副词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "¡cuánto / cuánta"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¡Qué paella tan rica! = What a delicious paella!",
+     "de": "¡Qué paella tan rica! = Was für eine leckere Paella!",
+     "zh": "¡Qué paella tan rica! 多好吃的海鲜饭！"
+    },
+    {
+     "en": "¡Con lo fácil que era! = when it was so easy! (reproach, regret)",
+     "de": "¡Con lo fácil que era! = wo es doch so leicht war!",
+     "zh": "¡Con lo fácil que era! 本来那么容易！（责备、惋惜）"
+    },
+    {
+     "en": "lo stays unchanged, the adjective agrees: con lo bonita que era",
+     "de": "lo bleibt, das Adjektiv passt sich an: con lo bonita que era",
+     "zh": "lo 不变，形容词要配合：con lo bonita que era"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES245#1",
+     "tl": "¡Qué paella tan rica nos han servido en este bar del puerto!",
+     "tr": {
+      "en": "What a delicious paella they've served us in this bar by the harbour!",
+      "de": "Was für eine leckere Paella man uns in dieser Bar am Hafen serviert hat!",
+      "zh": "这家港口小馆给我们上的海鲜饭真好吃！"
+     },
+     "clip": "4312306490eafe3e078f173288368145"
+    },
+    {
+     "ctx": "es.gram.ES245#2",
+     "tl": "¡Cuánta gente hay hoy en el centro comercial! No se puede ni andar.",
+     "tr": {
+      "en": "How many people there are in the shopping centre today! You can't even walk.",
+      "de": "Wie viele Leute heute im Einkaufszentrum sind! Man kann nicht einmal laufen.",
+      "zh": "今天购物中心人真多！连路都走不动。"
+     },
+     "clip": "b03ad02a4b68c6d148e12c7fc02bd361"
+    },
+    {
+     "ctx": "es.gram.ES245#3",
+     "tl": "¡Con lo bonito que estaba el día, y ahora se pone a llover!",
+     "tr": {
+      "en": "It was such a lovely day, and now it starts raining!",
+      "de": "Dabei war der Tag so schön, und jetzt fängt es an zu regnen!",
+      "zh": "天气本来那么好，现在却下起雨来了！"
+     },
+     "clip": "273cdb1372a127511dad38dc6b8edbee"
+    }
+   ],
+   "match": [
+    "(qué|con lo|cuánt)"
+   ],
+   "mistake": {
+    "wrong": "¡Con lo fácil era, y no lo hiciste!",
+    "right": "¡Con lo fácil que era, y no lo hiciste!",
+    "why": {
+     "en": "con lo + adjective needs que before the verb.",
+     "de": "con lo + Adjektiv verlangt que vor dem Verb.",
+     "zh": "con lo 加形容词后，动词前要有 que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES112",
+    "label": "¡qué bonito!",
+    "text": {
+     "en": "The short forms only react; these build a whole contrast or judgement.",
+     "de": "Die Kurzformen reagieren nur; diese tragen Gegensatz oder Urteil.",
+     "zh": "简单句式只表反应；这些还带对比或评价。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES311",
+   "label": "fue entonces cuando",
+   "gist": {
+    "en": "Spotlight a time, place, manner or reason with a matching link word.",
+    "de": "Zeit, Ort, Art oder Grund hervorheben, mit passendem Bindewort.",
+    "zh": "强调时间、地点、方式或原因，连接词要对应。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "fue entonces cuando"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "fue en"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "donde …"
+     }
+    ],
+    [
+     {
+      "tl": "así es como"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "es por eso por lo que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "time → cuando, place → donde, manner → como",
+     "de": "Zeit → cuando, Ort → donde, Art → como",
+     "zh": "时间用 cuando，地点用 donde，方式用 como"
+    },
+    {
+     "en": "With a preposition, repeat it: es de esto de lo que quería hablar",
+     "de": "Präposition wiederholen: es de esto de lo que quería hablar",
+     "zh": "介词要重复：es de esto de lo que quería hablar"
+    },
+    {
+     "en": "reason: por lo que or por la que",
+     "de": "Grund: por lo que oder por la que",
+     "zh": "原因用 por lo que 或 por la que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES311#1",
+     "tl": "Fue en esta tienda donde compré el abrigo que tanto te gustó.",
+     "tr": {
+      "en": "It was in this shop that I bought the coat you liked so much.",
+      "de": "In diesem Laden habe ich den Mantel gekauft, der dir so gut gefallen hat.",
+      "zh": "你特别喜欢的那件大衣，我就是在这家店买的。"
+     },
+     "clip": "0c2a2be4c5337bcd905f1acf6c567b1b"
+    },
+    {
+     "ctx": "es.gram.ES311#2",
+     "tl": "Fue entonces cuando empezó a nevar y tuvimos que volver al pueblo.",
+     "tr": {
+      "en": "It was then that it started to snow and we had to go back to the village.",
+      "de": "Genau da fing es an zu schneien, und wir mussten ins Dorf zurück.",
+      "zh": "就在那时开始下雪了，我们只好回村里。"
+     },
+     "clip": "fc2588b8c5fa1324af979f7616fe5cc4"
+    },
+    {
+     "ctx": "es.gram.ES311#4",
+     "tl": "Es de este pedido de lo que quería hablarle, porque faltan dos cajas.",
+     "tr": {
+      "en": "It's this order that I wanted to talk to you about, because two boxes are missing.",
+      "de": "Über diese Bestellung wollte ich mit Ihnen sprechen, denn es fehlen zwei Kartons.",
+      "zh": "我想和您谈的就是这笔订单，因为少了两箱。"
+     },
+     "clip": "5da6e6b32f487b0bb4174fd4fdb6da53"
+    }
+   ],
+   "match": [
+    "(donde|cuando|como|de lo que)"
+   ],
+   "mistake": {
+    "wrong": "Fue entonces donde empezó a nevar.",
+    "right": "Fue entonces cuando empezó a nevar.",
+    "why": {
+     "en": "entonces is a time, so the link is cuando.",
+     "de": "entonces ist eine Zeitangabe, also cuando.",
+     "zh": "entonces 表示时间，所以用 cuando。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES120",
+    "label": "fue Pedro quien",
+    "text": {
+     "en": "For people use quien; for circumstances match cuando, donde or como.",
+     "de": "Bei Personen quien; bei Umständen cuando, donde oder como.",
+     "zh": "指人用 quien；指情境用 cuando、donde、como。"
+    }
+   },
+   "note": {
+    "en": "fue entonces que, es por eso que are very common, above all in Latin America; formal writing in Spain usually avoids them.",
+    "de": "fue entonces que, es por eso que sind sehr häufig, vor allem in Lateinamerika; förmliche Texte in Spanien meiden sie meist.",
+    "zh": "fue entonces que、es por eso que 很常见，尤其在拉美；西班牙的正式书面语一般避免。"
+   }
+  },
+  {
+   "unit": "es.gram.ES315",
+   "label": "ha sido aprobado por …",
+   "gist": {
+    "en": "The news and legal passive: ser + participle, for events.",
+    "de": "Das Passiv der Nachrichten und Gesetze: ser + Partizip, für Vorgänge.",
+    "zh": "新闻与法律文体的被动：ser 加分词，表示事件。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "fue / ha sido"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "passive",
+       "de": "Passiv",
+       "zh": "被动句"
+      }
+     },
+     {
+      "tl": "por / por parte de"
+     },
+     {
+      "slot": {
+       "en": "agent",
+       "de": "Täter",
+       "zh": "施动者"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly for completed actions: fue detenido, han sido aprobadas",
+     "de": "Meist für Abgeschlossenes: fue detenido, han sido aprobadas",
+     "zh": "多用于已完成的动作：fue detenido、han sido aprobadas"
+    },
+    {
+     "en": "por parte de names an institution or group more heavily",
+     "de": "por parte de nennt eine Stelle oder Gruppe, amtlicher",
+     "zh": "por parte de 更公文化地引出机构或团体"
+    },
+    {
+     "en": "For a resulting state use estar: la calle está cortada",
+     "de": "Für den Zustand danach estar: la calle está cortada",
+     "zh": "表示结果状态用 estar：la calle está cortada"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES315#1",
+     "tl": "El viejo mercado del barrio fue restaurado el año pasado por el ayuntamiento.",
+     "tr": {
+      "en": "The neighbourhood's old market was restored last year by the city council.",
+      "de": "Die alte Markthalle des Viertels wurde letztes Jahr von der Stadtverwaltung restauriert.",
+      "zh": "这个街区的老市场去年由市政府修复了。"
+     },
+     "clip": "5beaad59dad5b4562194c3e04164ae48"
+    },
+    {
+     "ctx": "es.gram.ES315#3",
+     "tl": "El nuevo horario ya ha sido aprobado por la dirección, así que empezamos el lunes.",
+     "tr": {
+      "en": "The new schedule has already been approved by management, so we start on Monday.",
+      "de": "Der neue Zeitplan ist schon von der Geschäftsleitung genehmigt worden, also fangen wir am Montag an.",
+      "zh": "新的时间表已经得到管理层批准，所以我们星期一开始。"
+     },
+     "clip": "f648797e36e5a2154f8a08e3ce7e5aa0"
+    },
+    {
+     "ctx": "es.gram.ES315#4",
+     "tl": "Las nuevas medidas fiscales han sido aprobadas esta mañana por el Parlamento.",
+     "tr": {
+      "en": "The new tax measures were approved by Parliament this morning.",
+      "de": "Die neuen Steuermaßnahmen sind heute Morgen vom Parlament verabschiedet worden.",
+      "zh": "新的税收措施今天上午已获议会通过。"
+     },
+     "clip": "8c3fbc946e0498cccbc57190678dd070"
+    }
+   ],
+   "match": [
+    "(fue|fueron|sido|está)"
+   ],
+   "mistake": {
+    "wrong": "Desde las nueve la taquilla es abierta.",
+    "right": "Desde las nueve la taquilla está abierta.",
+    "why": {
+     "en": "Being open is a state, not an event: estar.",
+     "de": "Offen sein ist ein Zustand, kein Vorgang: estar.",
+     "zh": "“开着”是状态而不是事件，用 estar。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES121",
+    "label": "ser + participio",
+    "text": {
+     "en": "The basic form; here the focus is register and when not to use it.",
+     "de": "Die Grundform; hier geht es um Stilebene und Grenzen.",
+     "zh": "那是基本形式；这里重在语体和使用限制。"
+    }
+   },
+   "note": {
+    "en": "In conversation se is more natural: Se aprobó el horario.",
+    "de": "Im Gespräch klingt se natürlicher: Se aprobó el horario.",
+    "zh": "口语里用 se 更自然：Se aprobó el horario."
+   }
+  },
+  {
+   "unit": "es.gram.ES322",
+   "label": "por consiguiente · a saber",
+   "gist": {
+    "en": "Bookish markers to draw a conclusion or to spell something out.",
+    "de": "Gehobene Wörter, um zu folgern oder zu präzisieren.",
+    "zh": "书面语中用来下结论或具体说明的词语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "por consiguiente / por ende"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "general",
+       "de": "Allgemeines",
+       "zh": "概括"
+      }
+     },
+     {
+      "tl": ", a saber:"
+     },
+     {
+      "slot": {
+       "en": "list",
+       "de": "Liste",
+       "zh": "列举"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "陈述"
+      }
+     },
+     {
+      "tl": ", esto es,"
+     },
+     {
+      "slot": {
+       "en": "put differently",
+       "de": "anders gesagt",
+       "zh": "换言之"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "por consiguiente, por ende, así pues: consequently",
+     "de": "por consiguiente, por ende, así pues: folglich",
+     "zh": "por consiguiente、por ende、así pues：因此"
+    },
+    {
+     "en": "en suma sums up: in short",
+     "de": "en suma fasst zusammen: kurzum",
+     "zh": "en suma 总之"
+    },
+    {
+     "en": "a saber announces a list; esto es, dicho de otro modo rephrase",
+     "de": "a saber kündigt eine Liste an; esto es, dicho de otro modo erklären neu",
+     "zh": "a saber 引出清单；esto es、dicho de otro modo 换种说法"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES322#2",
+     "tl": "La sequía se prolongó durante meses; por consiguiente, las cosechas fueron escasas.",
+     "tr": {
+      "en": "The drought went on for months; consequently, the harvests were poor.",
+      "de": "Die Dürre hielt monatelang an; folglich fielen die Ernten mager aus.",
+      "zh": "干旱持续了好几个月，因此收成很差。"
+     },
+     "clip": "9dc33b0d48add3baab5aac3905334fbf"
+    },
+    {
+     "ctx": "es.gram.ES322#3",
+     "tl": "El ayuntamiento renovará tres zonas del barrio, a saber: el parque, la plaza y el mercado.",
+     "tr": {
+      "en": "The council will renovate three areas of the neighbourhood, namely the park, the square and the market.",
+      "de": "Die Stadt wird drei Bereiche des Viertels erneuern, nämlich den Park, den Platz und den Markt.",
+      "zh": "市政府将翻新街区的三个区域，即公园、广场和市场。"
+     },
+     "clip": "202dd720640ee0aa7d4851db076d7bb2"
+    },
+    {
+     "ctx": "es.gram.ES322#5",
+     "tl": "Las máquinas trabajarán en tres turnos, esto es, las veinticuatro horas del día.",
+     "tr": {
+      "en": "The machines will work in three shifts, that is, twenty-four hours a day.",
+      "de": "Die Maschinen laufen in drei Schichten, das heißt rund um die Uhr.",
+      "zh": "机器将分三班运转，也就是一天二十四小时。"
+     },
+     "clip": "380fc1bf422c2668006e7524ff5cc129"
+    }
+   ],
+   "match": [
+    "(por consiguiente|a saber|esto es)"
+   ],
+   "mistake": {
+    "wrong": "Cambian tres zonas, a saber.",
+    "right": "Cambian tres zonas, a saber: el parque, la plaza y el mercado.",
+    "why": {
+     "en": "a saber is a signpost to a list; the list has to follow.",
+     "de": "a saber weist auf eine Liste; die muss auch folgen.",
+     "zh": "a saber 是清单的引子，后面必须列出内容。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES209",
+    "label": "por lo tanto",
+    "text": {
+     "en": "por lo tanto works almost anywhere; these sound clearly written.",
+     "de": "por lo tanto passt fast überall; diese klingen deutlich schriftlich.",
+     "zh": "por lo tanto 几乎通用；这些明显是书面语。"
+    }
+   },
+   "note": {
+    "en": "así pues is also natural in a friendly message; por ende is rare in casual talk.",
+    "de": "así pues geht auch in einer netten Nachricht; por ende hört man im Alltag selten.",
+    "zh": "así pues 在友好的消息里也自然；por ende 日常口语很少说。"
+   }
+  },
+  {
+   "unit": "es.gram.ES323",
+   "label": "ahora bien · antes bien",
+   "gist": {
+    "en": "Objecting, conceding and correcting in an argument.",
+    "de": "In der Argumentation einwenden, einräumen, berichtigen.",
+    "zh": "论述中的反驳、让步和纠正。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "point",
+       "de": "Argument",
+       "zh": "论点"
+      }
+     },
+     {
+      "tl": ". Ahora bien,"
+     },
+     {
+      "slot": {
+       "en": "reservation",
+       "de": "Vorbehalt",
+       "zh": "保留意见"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "problem",
+       "de": "Hindernis",
+       "zh": "不利情况"
+      }
+     },
+     {
+      "tl": ". Aun así / Con todo,"
+     },
+     {
+      "slot": {
+       "en": "outcome",
+       "de": "Ergebnis",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "denied",
+       "de": "Verneintes",
+       "zh": "被否定项"
+      }
+     },
+     {
+      "tl": "; antes bien,"
+     },
+     {
+      "slot": {
+       "en": "correct one",
+       "de": "Richtiges",
+       "zh": "正确项"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ahora bien: that said, mind you; aun así, con todo: even so",
+     "de": "ahora bien: allerdings; aun así, con todo: trotzdem",
+     "zh": "ahora bien：话虽如此；aun así、con todo：即便如此"
+    },
+    {
+     "en": "antes bien: rather, after a “no”; por el contrario: on the contrary",
+     "de": "antes bien: vielmehr, nach „no“; por el contrario: im Gegenteil",
+     "zh": "antes bien 用在否定之后：而是；por el contrario：恰恰相反"
+    },
+    {
+     "en": "en cambio contrasts two people or things; sea como fuere: be that as it may",
+     "de": "en cambio stellt zwei Seiten gegenüber; sea como fuere: wie dem auch sei",
+     "zh": "en cambio 对比两方；sea como fuere：无论如何"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES323#2",
+     "tl": "El presupuesto nos parece razonable. Ahora bien, el plazo de entrega no puede superar las tres semanas.",
+     "tr": {
+      "en": "We find the quote reasonable. That said, the delivery time cannot exceed three weeks.",
+      "de": "Der Kostenvoranschlag erscheint uns angemessen. Allerdings darf die Lieferzeit drei Wochen nicht überschreiten.",
+      "zh": "我们认为报价合理。不过，交货期不能超过三周。"
+     },
+     "clip": "21bb9a2ddfed79d57d1cd3674496f5ce"
+    },
+    {
+     "ctx": "es.gram.ES323#3",
+     "tl": "El defecto no se debe a la máquina; antes bien, parece un error de montaje.",
+     "tr": {
+      "en": "The defect is not down to the machine; rather, it looks like an assembly error.",
+      "de": "Der Defekt liegt nicht an der Maschine; vielmehr scheint es ein Montagefehler zu sein.",
+      "zh": "这个缺陷不是机器造成的；相反，看起来是装配失误。"
+     },
+     "clip": "772ec1c569b813a145cf3b93a6710ebb"
+    },
+    {
+     "ctx": "es.gram.ES323#5",
+     "tl": "No sabemos si fue culpa de la cocina o del proveedor. Sea como fuere, les invitamos al postre.",
+     "tr": {
+      "en": "We don't know whether it was the kitchen's fault or the supplier's. Be that as it may, dessert is on us.",
+      "de": "Wir wissen nicht, ob es an der Küche oder am Lieferanten lag. Wie dem auch sei, der Nachtisch geht auf uns.",
+      "zh": "我们不知道是厨房的问题还是供应商的问题。不管怎样，甜点由我们请客。"
+     },
+     "clip": "1fa07a4131c2eb85fc8dac69b16fc8bf"
+    }
+   ],
+   "match": [
+    "(ahora bien|antes bien|sea como fuere|aun así|en cambio)"
+   ],
+   "mistake": {
+    "wrong": "El piso es caro; antes bien, no lo alquilamos.",
+    "right": "El piso no es barato; antes bien, es carísimo.",
+    "why": {
+     "en": "antes bien replaces a denied idea, so a “no” has to come first.",
+     "de": "antes bien ersetzt etwas Verneintes, also muss vorher ein „no“ stehen.",
+     "zh": "antes bien 是纠正被否定的说法，前面要先有否定。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES118",
+    "label": "sin embargo · sino",
+    "text": {
+     "en": "Everyday contrast; these say more exactly what kind of objection it is.",
+     "de": "Der Alltagskontrast; diese sagen genauer, welche Art Einwand kommt.",
+     "zh": "那是常用转折；这些更精确地表明反驳类型。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES326",
+   "label": "había · hubo · hace",
+   "gist": {
+    "en": "Impersonal haber and hacer stay singular, even before a plural.",
+    "de": "Unpersönliches haber und hacer bleiben im Singular, auch vor Plural.",
+    "zh": "无人称的 haber 和 hacer 永远用单数，即使后接复数。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hay / había / hubo"
+     },
+     {
+      "slot": {
+       "en": "noun, also plural",
+       "de": "Nomen, auch Plural",
+       "zh": "名词（可复数）"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "va a haber / puede haber"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hace / hacía"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时间段"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The noun after haber is its object, not its subject",
+     "de": "Das Nomen nach haber ist Objekt, nicht Subjekt",
+     "zh": "haber 后的名词是宾语，不是主语"
+    },
+    {
+     "en": "With a modal the modal stays singular too: tiene que haber soluciones",
+     "de": "Auch das Modalverb bleibt im Singular: tiene que haber soluciones",
+     "zh": "情态动词也用单数：tiene que haber soluciones"
+    },
+    {
+     "en": "Same with time: hacía dos años que no venía",
+     "de": "Ebenso bei Zeit: hacía dos años que no venía",
+     "zh": "时间表达也一样：hacía dos años que no venía"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES326#2",
+     "tl": "Hubo varios errores en la factura que nos enviaron el mes pasado.",
+     "tr": {
+      "en": "There were several errors in the invoice you sent us last month.",
+      "de": "In der Rechnung, die Sie uns letzten Monat geschickt haben, gab es mehrere Fehler.",
+      "zh": "你们上个月寄给我们的发票里有好几处错误。"
+     },
+     "clip": "70616dab273c9d0a5e5a106f151de465"
+    },
+    {
+     "ctx": "es.gram.ES326#3",
+     "tl": "Hacía dos años que no se reunían tantos socios en la sede del club.",
+     "tr": {
+      "en": "It had been two years since so many members gathered at the club's premises.",
+      "de": "Seit zwei Jahren hatten sich nicht mehr so viele Mitglieder im Clubhaus versammelt.",
+      "zh": "已经两年没有这么多会员聚在俱乐部会所了。"
+     },
+     "clip": "ce8e3f07d69436c68b72405effb17a0d"
+    },
+    {
+     "ctx": "es.gram.ES326#4",
+     "tl": "Va a haber retrasos en las entregas por la huelga de transportistas.",
+     "tr": {
+      "en": "There are going to be delays in deliveries because of the hauliers' strike.",
+      "de": "Wegen des Streiks der Spediteure wird es Verzögerungen bei den Lieferungen geben.",
+      "zh": "由于运输工人罢工，交货会有延误。"
+     },
+     "clip": "a954650626528438ced35076514ef7cd"
+    }
+   ],
+   "match": [
+    "(hubo|hacía|va a haber)"
+   ],
+   "mistake": {
+    "wrong": "Hubieron muchas quejas.",
+    "right": "Hubo muchas quejas.",
+    "why": {
+     "en": "“quejas” does not make haber plural. Hubieron is heard often, but the standard rejects it.",
+     "de": "„quejas“ macht haber nicht zum Plural. Hubieron hört man oft, die Norm lehnt es ab.",
+     "zh": "quejas 不会让 haber 变复数。hubieron 口语常见，但规范语法不接受。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES327",
+    "label": "cabe · se trata de",
+    "text": {
+     "en": "More verbs that manage without a subject, typical of formal comment.",
+     "de": "Weitere Verben ohne Subjekt, typisch für förmliche Kommentare.",
+     "zh": "另一批无主语动词，常见于正式评述。"
+    }
+   },
+   "hook": {
+    "en": "“There is” never counts heads.",
+    "de": "„Es gibt“ zählt nicht mit.",
+    "zh": "“有”不分单复数。"
+   }
+  },
+  {
+   "unit": "es.gram.ES327",
+   "label": "cabe · conviene · se trata de",
+   "gist": {
+    "en": "Formal comments without any subject.",
+    "de": "Förmliche Kommentare ganz ohne Subjekt.",
+    "zh": "没有主语的正式评述句式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "cabe / basta con"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "conviene / urge que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "consta que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se trata de"
+     },
+     {
+      "slot": {
+       "en": "noun or infinitive",
+       "de": "Nomen oder Infinitiv",
+       "zh": "名词或原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cabe señalar = it is worth noting; cabe pensar = one may think",
+     "de": "cabe señalar = anzumerken ist; cabe pensar = man kann annehmen",
+     "zh": "cabe señalar 值得指出；cabe pensar 可以认为"
+    },
+    {
+     "en": "conviene que, urge que + subjunctive: advice, urgency",
+     "de": "conviene que, urge que + Subjuntivo: Rat, Dringlichkeit",
+     "zh": "conviene que、urge que 加虚拟式：建议、紧迫"
+    },
+    {
+     "en": "consta que: it is on record; se trata de: it is about, it is",
+     "de": "consta que: es ist belegt; se trata de: es geht um, es handelt sich um",
+     "zh": "consta que：有记录为证；se trata de：指的是、关于"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES327#1",
+     "tl": "Cabe señalar que los envíos del lunes saldrán con un día de retraso.",
+     "tr": {
+      "en": "It should be noted that Monday's shipments will go out a day late.",
+      "de": "Es sei darauf hingewiesen, dass die Sendungen vom Montag mit einem Tag Verspätung hinausgehen.",
+      "zh": "需要指出的是，周一的货物将推迟一天发出。"
+     },
+     "clip": "12affdc90ff27404460cc91d88e9b4bf"
+    },
+    {
+     "ctx": "es.gram.ES327#3",
+     "tl": "Si vas a Bilbao en agosto, conviene que reserves el hotel con tiempo.",
+     "tr": {
+      "en": "If you're going to Bilbao in August, it's a good idea to book your hotel well in advance.",
+      "de": "Wenn du im August nach Bilbao fährst, solltest du das Hotel rechtzeitig buchen.",
+      "zh": "如果你八月去毕尔巴鄂，最好提前订酒店。"
+     },
+     "clip": "e0a4ac5600b5b256eaa6fb781603a2d0"
+    },
+    {
+     "ctx": "es.gram.ES327#4",
+     "tl": "Se trata de una medida temporal mientras duren las obras en la estación.",
+     "tr": {
+      "en": "This is a temporary measure for as long as the works at the station last.",
+      "de": "Es handelt sich um eine vorübergehende Maßnahme, solange die Bauarbeiten am Bahnhof andauern.",
+      "zh": "这是车站施工期间的临时措施。"
+     },
+     "clip": "5ab0e55e3164f3a16970390541f4bab9"
+    }
+   ],
+   "match": [
+    "(cabe|conviene|se trata de|trata de)"
+   ],
+   "mistake": {
+    "wrong": "El libro se trata de la emigración.",
+    "right": "El libro trata de la emigración.",
+    "why": {
+     "en": "se trata de has no subject. With el libro as subject say trata de.",
+     "de": "se trata de hat kein Subjekt. Mit el libro heißt es trata de.",
+     "zh": "se trata de 不能有主语；以 el libro 作主语要说 trata de。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES326",
+    "label": "había · hubo",
+    "text": {
+     "en": "haber keeps the singular; these verbs also need no subject but take clauses.",
+     "de": "haber bleibt Singular; auch diese brauchen kein Subjekt, führen aber Sätze ein.",
+     "zh": "haber 固定单数；这些同样无主语，但可引出从句。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES328",
+   "label": "en absoluto · un tanto",
+   "gist": {
+    "en": "Turning a statement up or down.",
+    "de": "Aussagen verstärken oder abschwächen.",
+    "zh": "加强或减弱语气。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "en absoluto / para nada"
+     }
+    ],
+    [
+     {
+      "tl": "un tanto / algo"
+     },
+     {
+      "slot": {
+       "en": "negative adjective",
+       "de": "negatives Adjektiv",
+       "zh": "贬义形容词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de lo más / sumamente"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en absoluto = not at all, even as a one-word answer",
+     "de": "en absoluto = überhaupt nicht, auch allein als Antwort",
+     "zh": "en absoluto = 一点也不，单独回答也是否定"
+    },
+    {
+     "en": "ni mucho menos = far from it; más bien = rather, more like",
+     "de": "ni mucho menos = bei Weitem nicht; más bien = eher",
+     "zh": "ni mucho menos 远非如此；más bien 倒不如说、偏"
+    },
+    {
+     "en": "un tanto, algo soften; de lo más, sumamente intensify",
+     "de": "un tanto, algo mildern; de lo más, sumamente verstärken",
+     "zh": "un tanto、algo 缓和；de lo más、sumamente 加强"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES328#1",
+     "tl": "El nuevo modelo resulta sumamente práctico para cocinas pequeñas.",
+     "tr": {
+      "en": "The new model is extremely practical for small kitchens.",
+      "de": "Das neue Modell ist äußerst praktisch für kleine Küchen.",
+      "zh": "新款对小厨房来说极其实用。"
+     },
+     "clip": "d6dcaa8a132d7052275b868262b7b324"
+    },
+    {
+     "ctx": "es.gram.ES328#2",
+     "tl": "El retraso no se debe, ni mucho menos, a un error de nuestro almacén.",
+     "tr": {
+      "en": "The delay is by no means due to an error in our warehouse.",
+      "de": "Die Verzögerung ist keineswegs auf einen Fehler in unserem Lager zurückzuführen.",
+      "zh": "这次延误绝不是我们仓库的失误造成的。"
+     },
+     "clip": "fb738cdd5bca0861160320f8809aa2a1"
+    },
+    {
+     "ctx": "es.gram.ES328#4",
+     "tl": "El viaje fue algo cansado, pero las reuniones resultaron de lo más productivas.",
+     "tr": {
+      "en": "The trip was somewhat tiring, but the meetings turned out to be extremely productive.",
+      "de": "Die Reise war etwas anstrengend, aber die Besprechungen waren höchst produktiv.",
+      "zh": "这次出差有点累，但会议的成效非常好。"
+     },
+     "clip": "892f4fc005551954175f52027a144b37"
+    }
+   ],
+   "match": [
+    "(sumamente|ni mucho menos|de lo más|algo|un tanto)"
+   ],
+   "mistake": {
+    "wrong": "La charla fue de lo más interesantes.",
+    "right": "La charla fue de lo más interesante.",
+    "why": {
+     "en": "After de lo más the adjective agrees with the thing described: la charla, singular.",
+     "de": "Nach de lo más richtet sich das Adjektiv nach dem Beschriebenen: la charla, Singular.",
+     "zh": "de lo más 后的形容词与所描述的名词一致：la charla 是单数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES124",
+    "label": "al parecer · seguramente",
+    "text": {
+     "en": "Those say how sure you are; these say how strong something is.",
+     "de": "Jene sagen, wie sicher man ist; diese, wie stark etwas ist.",
+     "zh": "那些表示把握程度；这些表示强弱程度。"
+    }
+   },
+   "note": {
+    "en": "para nada is colloquial; keep it out of formal writing.",
+    "de": "para nada ist umgangssprachlich; nicht in förmliche Texte.",
+    "zh": "para nada 是口语，正式写作中不用。"
+   }
+  },
+  {
+   "unit": "es.gram.ES336",
+   "label": "¡pero si …! · sí que · vaya si",
+   "gist": {
+    "en": "Spoken emphasis: protest, insist, confirm strongly.",
+    "de": "Nachdruck im Gespräch: protestieren, beharren, bekräftigen.",
+    "zh": "口语中的强调：抗议、坚持、肯定。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡pero si"
+     },
+     {
+      "slot": {
+       "en": "obvious fact",
+       "de": "Offensichtliches",
+       "zh": "明摆的事实"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "sí que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "bien que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "¡vaya si"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¡Pero si…! = but surely…! No main clause follows",
+     "de": "¡Pero si…! = aber … doch! Es folgt kein Hauptsatz",
+     "zh": "¡Pero si…! 可是明明……！后面不接主句"
+    },
+    {
+     "en": "sí que stresses the truth; bien que: you did know or do it",
+     "de": "sí que betont die Wahrheit; bien que: du hast es sehr wohl gewusst/getan",
+     "zh": "sí que 强调确实；bien que：你明明知道/做了"
+    },
+    {
+     "en": "¡Vaya si llovió! = and how it rained!",
+     "de": "¡Vaya si llovió! = und wie es geregnet hat!",
+     "zh": "¡Vaya si llovió! 可不是，雨下得真大！"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES336#1",
+     "tl": "¿Cerrado? ¡Pero si ayer mismo cenamos aquí!",
+     "tr": {
+      "en": "Closed? But we had dinner here only yesterday!",
+      "de": "Geschlossen? Wir haben doch erst gestern hier zu Abend gegessen!",
+      "zh": "关门了？我们昨天还在这儿吃的晚饭呢！"
+     },
+     "clip": "4712ce5716cc21acf8f1de7de05790b5"
+    },
+    {
+     "ctx": "es.gram.ES336#2",
+     "tl": "Este abrigo sí que abriga; no como el que compré el año pasado.",
+     "tr": {
+      "en": "This coat really is warm, unlike the one I bought last year.",
+      "de": "Dieser Mantel hält wirklich warm, nicht wie der, den ich letztes Jahr gekauft habe.",
+      "zh": "这件大衣是真暖和，不像我去年买的那件。"
+     },
+     "clip": "573bda4eb11671e9c4778f56272368c2"
+    },
+    {
+     "ctx": "es.gram.ES336#3",
+     "tl": "¿Que no iba a llover? ¡Vaya si llovió! Llegué a la oficina empapado.",
+     "tr": {
+      "en": "So it wasn't going to rain? It certainly did! I got to the office soaked.",
+      "de": "Es sollte nicht regnen? Und wie es geregnet hat! Ich kam klatschnass im Büro an.",
+      "zh": "不是说不下雨吗？雨下得可大了！我到办公室时浑身湿透。"
+     },
+     "clip": "d72f2613320add8d195bf27b373ca06e"
+    }
+   ],
+   "match": [
+    "(si |sí que|vaya si|bien que)"
+   ],
+   "mistake": {
+    "wrong": "¡Pero sí ya te lo dije!",
+    "right": "¡Pero si ya te lo dije!",
+    "why": {
+     "en": "This si has no accent. sí with an accent means yes or indeed.",
+     "de": "Dieses si hat keinen Akzent. sí mit Akzent heißt ja oder doch.",
+     "zh": "这里的 si 不加重音符号；带重音的 sí 表示“是、确实”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES123",
+    "label": "a mí … me",
+    "text": {
+     "en": "Dislocation shifts what is in focus; these markers add feeling and protest.",
+     "de": "Die Voranstellung verschiebt den Fokus; diese Wörter bringen Gefühl und Protest.",
+     "zh": "成分前置调整焦点；这些词带出情绪和抗议。"
+    }
+   },
+   "note": {
+    "en": "Very conversational; not for formal writing.",
+    "de": "Sehr mündlich; nicht für förmliche Texte.",
+    "zh": "非常口语化，不用于正式写作。"
+   }
+  },
+  {
+   "unit": "es.gram.ES339",
+   "label": "niega que · reconoce que",
+   "gist": {
+    "en": "Reporting claims and denials: the verb chooses the mood.",
+    "de": "Behauptungen und Dementis: Das Verb bestimmt den Modus.",
+    "zh": "转述主张和否认：语式由动词决定。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "admite / reconoce / sostiene que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "niega / desmiente que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no dijo que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "sostener = maintain; alegar = plead, give as a reason",
+     "de": "sostener = behaupten, beharren; alegar = geltend machen",
+     "zh": "sostener 坚称；alegar 声称、以……为理由"
+    },
+    {
+     "en": "desmentir = deny officially: desmintió que fuera a …",
+     "de": "desmentir = dementieren: desmintió que fuera a …",
+     "zh": "desmentir 辟谣：desmintió que fuera a …"
+    },
+    {
+     "en": "After a past verb: estuviera, hubiera, fuera",
+     "de": "Nach Vergangenheit: estuviera, hubiera, fuera",
+     "zh": "过去时主句后用 estuviera、hubiera、fuera"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES339#2",
+     "tl": "El transportista reconoció que el camión había salido dos horas tarde del almacén.",
+     "tr": {
+      "en": "The carrier admitted that the lorry had left the warehouse two hours late.",
+      "de": "Der Spediteur räumte ein, dass der Lkw das Lager zwei Stunden zu spät verlassen hatte.",
+      "zh": "承运商承认卡车晚了两个小时才离开仓库。"
+     },
+     "clip": "62f88bc9c7c864751318e38f61f3e013"
+    },
+    {
+     "ctx": "es.gram.ES339#4",
+     "tl": "Mi jefe no dijo que tuviéramos que volver el viernes; eso te lo has inventado tú.",
+     "tr": {
+      "en": "My boss didn't say we had to come back on Friday; you made that up.",
+      "de": "Mein Chef hat nicht gesagt, dass wir am Freitag zurückmüssen; das hast du dir ausgedacht.",
+      "zh": "我老板可没说我们周五必须回来，那是你自己编的。"
+     },
+     "clip": "8dc9ac8fb04b675b514161979c596b9e"
+    },
+    {
+     "ctx": "es.gram.ES339#5",
+     "tl": "La compañía desmintió que fuera a suprimir el tren nocturno a Galicia.",
+     "tr": {
+      "en": "The company denied that it was going to scrap the night train to Galicia.",
+      "de": "Das Unternehmen dementierte, dass es den Nachtzug nach Galicien streichen wolle.",
+      "zh": "该公司否认将取消开往加利西亚的夜班列车。"
+     },
+     "clip": "a7352f9722fb81e7dc4e5544e31d01e3"
+    }
+   ],
+   "match": [
+    "(reconoció|no dijo|desmintió)"
+   ],
+   "mistake": {
+    "wrong": "El portavoz reconoció que hubiera un error.",
+    "right": "El portavoz reconoció que había un error.",
+    "why": {
+     "en": "Admitting presents something as a fact: indicative.",
+     "de": "Zugeben stellt etwas als Tatsache hin: Indikativ.",
+     "zh": "承认是把事情当作事实，用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES237",
+    "label": "advirtió · recomendó",
+    "text": {
+     "en": "There the question is fact or request; here it is fact or rejected claim.",
+     "de": "Dort: Fakt oder Aufforderung; hier: Fakt oder zurückgewiesene Behauptung.",
+     "zh": "那里区分事实与要求；这里区分事实与被否认的说法。"
+    }
+   },
+   "note": {
+    "en": "negó que había, no dijo que era also occur when the writer thinks it is true; the subjunctive is the usual choice.",
+    "de": "negó que había, no dijo que era kommen vor, wenn man es selbst für wahr hält; üblich ist der Subjuntivo.",
+    "zh": "作者认为确有其事时，也会见到 negó que había、no dijo que era；通常用虚拟式。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP01",
+   "label": "este último · dicho · el citado",
+   "gist": {
+    "en": "Pointing back to something without repeating it or leaving it unclear.",
+    "de": "Zurückverweisen, ohne zu wiederholen oder unklar zu werden.",
+    "zh": "回指前文，既不重复也不含糊。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "este último / esta última"
+     }
+    ],
+    [
+     {
+      "tl": "el primero … el segundo"
+     }
+    ],
+    [
+     {
+      "tl": "dicho / dicha"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "el citado / la citada"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "este último = the latter, the one named last",
+     "de": "este último = Letzterer, der zuletzt Genannte",
+     "zh": "este último：后者，即最后提到的那个"
+    },
+    {
+     "en": "dicho and el citado = the said; they stand before a noun and agree",
+     "de": "dicho und el citado = der genannte; vor dem Nomen, angeglichen",
+     "zh": "dicho、el citado：上述；置于名词前并保持一致"
+    },
+    {
+     "en": "No article before dicho: dicho acuerdo",
+     "de": "Vor dicho kein Artikel: dicho acuerdo",
+     "zh": "dicho 前不加冠词：dicho acuerdo"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP01#1",
+     "tl": "Llamé al transportista y al almacén; este último no contestó.",
+     "tr": {
+      "en": "I called the carrier and the warehouse; the latter didn't answer.",
+      "de": "Ich rief den Spediteur und das Lager an; Letzteres ging nicht ran.",
+      "zh": "我给承运商和仓库都打了电话，后者没有接。"
+     },
+     "clip": "1114cee351fc3d35e8310dde5606329e"
+    },
+    {
+     "ctx": "es.gram.ESP01#3",
+     "tl": "La empresa firmó un acuerdo en Lisboa. Dicho acuerdo entrará en vigor en enero.",
+     "tr": {
+      "en": "The company signed an agreement in Lisbon. The said agreement will come into force in January.",
+      "de": "Das Unternehmen unterzeichnete in Lissabon ein Abkommen. Besagtes Abkommen tritt im Januar in Kraft.",
+      "zh": "公司在里斯本签署了一项协议。该协议将于一月生效。"
+     },
+     "clip": "16a47924e8ecd4e1763ac6e3ba2cda4a"
+    },
+    {
+     "ctx": "es.gram.ESP01#4",
+     "tl": "Hay obras en la estación norte; dicha estación estará cerrada hasta el lunes.",
+     "tr": {
+      "en": "There are works at the north station; this station will be closed until Monday.",
+      "de": "Am Nordbahnhof wird gebaut; dieser Bahnhof bleibt bis Montag geschlossen.",
+      "zh": "北站正在施工，该站将关闭至周一。"
+     },
+     "clip": "0fbdce113f1f2e4a8806ef774b03ccee"
+    }
+   ],
+   "match": [
+    "(este último|dich[oa]|citada)"
+   ],
+   "mistake": {
+    "wrong": "Hay obras en la estación; dicho estación cerrará.",
+    "right": "Hay obras en la estación; dicha estación cerrará.",
+    "why": {
+     "en": "dicho agrees with its noun: la estación → dicha.",
+     "de": "dicho richtet sich nach dem Nomen: la estación → dicha.",
+     "zh": "dicho 要和名词一致：la estación → dicha。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES119",
+    "label": "en primer lugar",
+    "text": {
+     "en": "Those order the arguments; these keep track of who or what is meant.",
+     "de": "Jene gliedern Argumente; diese halten fest, wer oder was gemeint ist.",
+     "zh": "那些组织论点；这些指明说的是谁、什么。"
+    }
+   },
+   "note": {
+    "en": "él after two men is ambiguous; este último or aquel (the former) makes it clear.",
+    "de": "él nach zwei Männern ist mehrdeutig; este último oder aquel (ersterer) klärt es.",
+    "zh": "提到两个男性后用 él 会有歧义；用 este último 或 aquel（前者）更清楚。"
+   }
+  }
+ ]
+}

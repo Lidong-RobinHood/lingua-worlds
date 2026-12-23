@@ -1,0 +1,1684 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.RL",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Joining sentences",
+  "de": "Sätze verbinden",
+  "zh": "用关系词连接句子"
+ },
+ "purpose": {
+  "en": "Relative words add a detail about a noun without starting a new sentence. The right one depends on its job and any preposition.",
+  "de": "Relativwörter ergänzen etwas zu einem Nomen ohne neuen Satz. Welches passt, hängt von seiner Rolle und der Präposition ab.",
+  "zh": "关系词让你不必另起一句就能补充说明名词。用哪个取决于它在从句中的作用和介词。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Word",
+    "de": "Wort",
+    "zh": "词"
+   },
+   {
+    "en": "Stands for",
+    "de": "Steht für",
+    "zh": "代替"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "qui"
+    },
+    {
+     "en": "subject",
+     "de": "Subjekt",
+     "zh": "主语"
+    },
+    {
+     "tl": "l'ami qui vient"
+    }
+   ],
+   [
+    {
+     "tl": "que"
+    },
+    {
+     "en": "direct object",
+     "de": "direktes Objekt",
+     "zh": "直接宾语"
+    },
+    {
+     "tl": "l'ami que je vois"
+    }
+   ],
+   [
+    {
+     "tl": "où"
+    },
+    {
+     "en": "place, time",
+     "de": "Ort, Zeit",
+     "zh": "地点、时间"
+    },
+    {
+     "tl": "le jour où il vient"
+    }
+   ],
+   [
+    {
+     "tl": "dont"
+    },
+    {
+     "en": "de + noun",
+     "de": "de + Nomen",
+     "zh": "de + 名词"
+    },
+    {
+     "tl": "l'ami dont je parle"
+    }
+   ],
+   [
+    {
+     "en": "prep. + lequel",
+     "de": "Präp. + lequel",
+     "zh": "介词 + lequel"
+    },
+    {
+     "en": "after a preposition",
+     "de": "nach Präposition",
+     "zh": "介词之后"
+    },
+    {
+     "tl": "l'outil avec lequel…"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF035",
+   "label": "où",
+   "gist": {
+    "en": "où joins a place or a time to what happens there.",
+    "de": "où verbindet einen Ort oder eine Zeit mit dem Geschehen.",
+    "zh": "où 把地点或时间和那里发生的事连起来。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place or time",
+       "de": "Ort oder Zeit",
+       "zh": "地点或时间"
+      }
+     },
+     {
+      "tl": "où"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Places: la salle où… = the room where…",
+     "de": "Orte: la salle où… = der Raum, in dem…",
+     "zh": "地点：la salle où… = ……的那个房间"
+    },
+    {
+     "en": "Times too: le mois où… = the month when…",
+     "de": "Auch Zeiten: le mois où… = der Monat, in dem…",
+     "zh": "时间也一样：le mois où… = ……的那个月"
+    },
+    {
+     "en": "A full sentence follows, with its own subject",
+     "de": "Danach folgt ein Satz mit eigenem Subjekt",
+     "zh": "后面接一个有自己主语的句子"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF035#7",
+     "tl": "La ville où je suis né est au bord de la mer.",
+     "tr": {
+      "en": "The town where I was born is by the sea.",
+      "de": "Die Stadt, in der ich geboren bin, liegt am Meer.",
+      "zh": "我出生的城市在海边。"
+     },
+     "clip": "7cc214da94a4beb02fb1b5f42e1c1d97"
+    },
+    {
+     "ctx": "fr.gram.FF035#1",
+     "tl": "Tu te souviens de la gare où on a perdu ta valise ?",
+     "tr": {
+      "en": "Do you remember the station where we lost your suitcase?",
+      "de": "Erinnerst du dich an den Bahnhof, wo wir deinen Koffer verloren haben?",
+      "zh": "你还记得我们丢了你行李箱的那个车站吗？"
+     },
+     "clip": "4ab49a9c7aed0829c71385e8d3526c38"
+    },
+    {
+     "ctx": "fr.gram.FF035#4",
+     "tl": "C'est le mois où tout le monde passe ses commandes !",
+     "tr": {
+      "en": "It's the month when everyone places their orders!",
+      "de": "Das ist der Monat, in dem alle ihre Bestellungen aufgeben!",
+      "zh": "这是大家都下订单的月份！"
+     },
+     "clip": "6ef90b3eb552d4b2f423c3187aafb0ed"
+    }
+   ],
+   "match": [
+    "où "
+   ],
+   "mistake": {
+    "wrong": "C'est le mois quand tout le monde part.",
+    "right": "C'est le mois où tout le monde part.",
+    "why": {
+     "en": "After a noun of time, French uses où, not quand.",
+     "de": "Nach einem Zeitwort wie mois steht où, nicht quand.",
+     "zh": "时间名词后用 où，不用 quand。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF036",
+    "label": "qui / que",
+    "text": {
+     "en": "que replaces the object (la ville que j'aime); où says where or when (la ville où j'habite).",
+     "de": "que ersetzt das Objekt (la ville que j'aime); où sagt wo oder wann (la ville où j'habite).",
+     "zh": "que 代替宾语（la ville que j'aime）；où 表示在哪里或什么时候（la ville où j'habite）。"
+    }
+   },
+   "hook": {
+    "en": "Without the accent, ou means “or”.",
+    "de": "Ohne Akzent heißt ou „oder“.",
+    "zh": "不带重音符号的 ou 是“或者”。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF036",
+   "label": "qui / que",
+   "gist": {
+    "en": "qui is the subject of the next verb, que is its object.",
+    "de": "qui ist Subjekt des folgenden Verbs, que dessen Objekt.",
+    "zh": "qui 是后面动词的主语，que 是宾语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "que / qu'"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "qui: a verb usually comes right after it",
+     "de": "qui: meist folgt direkt das Verb",
+     "zh": "qui：后面通常直接跟动词"
+    },
+    {
+     "en": "que: someone else comes next and does the action",
+     "de": "que: danach kommt, wer handelt",
+     "zh": "que：后面先出现做动作的人"
+    },
+    {
+     "en": "Both work for people and for things",
+     "de": "Beide gelten für Personen und Dinge",
+     "zh": "两者都可指人或物"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF036#1",
+     "tl": "Tu sais, le fournisseur qui livre le papier a encore changé ses prix.",
+     "tr": {
+      "en": "You know, the supplier who delivers the paper has changed his prices again.",
+      "de": "Weißt du, der Lieferant, der das Papier liefert, hat schon wieder seine Preise geändert.",
+      "zh": "你知道吗，那个供应纸张的供应商又改价格了。"
+     },
+     "clip": "88172de0e82671233cc7eb92eb94d005"
+    },
+    {
+     "ctx": "fr.gram.FF036#2",
+     "tl": "Le lot que nous avons contrôlé hier présente plusieurs défauts.",
+     "tr": {
+      "en": "The batch that we checked yesterday has several defects.",
+      "de": "Die Charge, die wir gestern geprüft haben, weist mehrere Mängel auf.",
+      "zh": "我们昨天检查的那批货有好几处缺陷。"
+     },
+     "clip": "c08ce39169730cac29311fc4cff43de1"
+    },
+    {
+     "ctx": "fr.gram.FF036#7",
+     "tl": "Le livre que tu m'as prêté est passionnant.",
+     "tr": {
+      "en": "The book you lent me is fascinating.",
+      "de": "Das Buch, das du mir geliehen hast, ist spannend.",
+      "zh": "你借给我的那本书非常精彩。"
+     },
+     "clip": "20c07bfb8419414536158f86f4417154"
+    }
+   ],
+   "match": [
+    "qui ",
+    "que |qu'"
+   ],
+   "mistake": {
+    "wrong": "La femme que travaille ici est médecin.",
+    "right": "La femme qui travaille ici est médecin.",
+    "why": {
+     "en": "The woman does the working: she is the subject, so qui.",
+     "de": "Die Frau arbeitet selbst, sie ist Subjekt: also qui.",
+     "zh": "工作的是这位女士，她是主语，所以用 qui。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF035",
+    "label": "où",
+    "text": {
+     "en": "If the noun is where or when something happens, take où, not qui or que.",
+     "de": "Ist das Nomen der Ort oder die Zeit des Geschehens, nimm où statt qui oder que.",
+     "zh": "如果名词是事情发生的地点或时间，用 où，而不是 qui 或 que。"
+    }
+   },
+   "note": {
+    "en": "que shortens to qu' before a vowel; qui never shortens.",
+    "de": "que wird vor Vokal zu qu'; qui wird nie gekürzt.",
+    "zh": "que 在元音前缩成 qu'；qui 从不省音。"
+   }
+  },
+  {
+   "unit": "fr.gram.RL01",
+   "label": "qui · que · où",
+   "gist": {
+    "en": "French never drops the joining word, even where English does.",
+    "de": "Das Bindewort fällt nie weg, auch wenn Englisch es weglässt.",
+    "zh": "关系词不能省略，即使英语里可以省。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "où"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "qui = who does it; que = whom or what; où = where or when",
+     "de": "qui = wer; que = wen oder was; où = wo oder wann",
+     "zh": "qui = 谁做；que = 做的对象；où = 何地或何时"
+    },
+    {
+     "en": "“the doctor I saw” needs que: le médecin que j'ai vu",
+     "de": "„der Arzt, den ich sah“: le médecin que j'ai vu",
+     "zh": "“我看过的那位医生”要用 que：le médecin que j'ai vu"
+    },
+    {
+     "en": "With avoir, the participle agrees: la théière que j'ai commandée",
+     "de": "Mit avoir Angleichung ans Nomen: la théière que j'ai commandée",
+     "zh": "用 avoir 时分词与前面名词配合：la théière que j'ai commandée"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL01#4",
+     "tl": "Je voudrais un rendez-vous avec le médecin que j'ai vu le mois dernier.",
+     "tr": {
+      "en": "I would like an appointment with the doctor I saw last month.",
+      "de": "Ich hätte gern einen Termin bei dem Arzt, bei dem ich letzten Monat war.",
+      "zh": "我想预约上个月给我看过病的那位医生。"
+     },
+     "clip": "ec2edc1191268b30ae2c1d87aba680ba"
+    },
+    {
+     "ctx": "fr.gram.RL01#5",
+     "tl": "La théière que j'ai commandée est arrivée cassée, franchement décevant.",
+     "tr": {
+      "en": "The teapot I ordered arrived broken, honestly disappointing.",
+      "de": "Die Teekanne, die ich bestellt habe, kam kaputt an, echt enttäuschend.",
+      "zh": "我订的茶壶送到时是碎的，真让人失望。"
+     },
+     "clip": "0c7362c3d2e14adc5d253524ff90a3fb"
+    },
+    {
+     "ctx": "fr.gram.RL01#2",
+     "tl": "On est retournés dans le village où mes grands-parents habitaient autrefois.",
+     "tr": {
+      "en": "We went back to the village where my grandparents used to live.",
+      "de": "Wir sind in das Dorf zurückgefahren, in dem meine Großeltern früher gewohnt haben.",
+      "zh": "我们回到了我祖父母以前住过的那个村子。"
+     },
+     "clip": "8555d5bdb830e839c980f1d8cc91a6d5"
+    }
+   ],
+   "match": [
+    "qui ",
+    "que |qu'",
+    "où "
+   ],
+   "mistake": {
+    "wrong": "Le film j'ai vu hier était long.",
+    "right": "Le film que j'ai vu hier était long.",
+    "why": {
+     "en": "French cannot leave out que between the noun and its clause.",
+     "de": "Zwischen Nomen und Nebensatz darf que nicht fehlen.",
+     "zh": "名词和从句之间的 que 不能省。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL02",
+    "label": "dont",
+    "text": {
+     "en": "If the verb needs de (parler de), the joining word is dont, not que.",
+     "de": "Braucht das Verb de (parler de), steht dont statt que.",
+     "zh": "动词要搭配 de（如 parler de）时，用 dont 而不是 que。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RL02",
+   "label": "dont",
+   "gist": {
+    "en": "dont takes the place of de + noun.",
+    "de": "dont ersetzt de + Nomen.",
+    "zh": "dont 代替“de + 名词”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "dont"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "parler de ce thé"
+     },
+     {
+      "tl": "→ ce thé dont je parle"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With verbs + de: parler de, se servir de, rêver de",
+     "de": "Bei Verben mit de: parler de, se servir de, rêver de",
+     "zh": "用于带 de 的动词：parler de、se servir de、rêver de"
+    },
+    {
+     "en": "With avoir besoin de, avoir envie de, avoir peur de",
+     "de": "Bei avoir besoin de, envie de, peur de",
+     "zh": "用于 avoir besoin de、avoir envie de、avoir peur de"
+    },
+    {
+     "en": "de is already inside dont: don't add de or en",
+     "de": "de steckt schon in dont: kein de oder en dazu",
+     "zh": "dont 里已含 de，不要再加 de 或 en"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL02#1",
+     "tl": "C'est le thé vert dont je t'ai parlé, goûte-le !",
+     "tr": {
+      "en": "This is the green tea I told you about, taste it!",
+      "de": "Das ist der grüne Tee, von dem ich dir erzählt habe, probier mal!",
+      "zh": "这就是我跟你说过的绿茶，尝尝！"
+     },
+     "clip": "5fe3731a61445b8400d453fd98b5cbf1"
+    },
+    {
+     "ctx": "fr.gram.RL02#2",
+     "tl": "Voici le dossier dont vous aurez besoin pour le rendez-vous à Genève.",
+     "tr": {
+      "en": "Here is the file you will need for the meeting in Geneva.",
+      "de": "Hier ist die Akte, die Sie für den Termin in Genf brauchen werden.",
+      "zh": "这是您在日内瓦会面时需要的资料。"
+     },
+     "clip": "a8bd072c50a7a4a02b04e12d82d268a8"
+    },
+    {
+     "ctx": "fr.gram.RL02#4",
+     "tl": "Le colis dont j'avais tant besoin est arrivé avec deux semaines de retard.",
+     "tr": {
+      "en": "The parcel I needed so badly arrived two weeks late.",
+      "de": "Das Paket, das ich so dringend gebraucht hatte, kam zwei Wochen zu spät.",
+      "zh": "我急需的包裹晚了两个星期才到。"
+     },
+     "clip": "800e53ca0df2d2b99c19a7197de23458"
+    }
+   ],
+   "match": [
+    "dont "
+   ],
+   "mistake": {
+    "wrong": "Voici le livre que je t'ai parlé.",
+    "right": "Voici le livre dont je t'ai parlé.",
+    "why": {
+     "en": "It is parler de a book, so de + book becomes dont.",
+     "de": "Man sagt parler de: aus de + Buch wird dont.",
+     "zh": "说的是 parler de，所以“de + 书”变成 dont。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF036",
+    "label": "que",
+    "text": {
+     "en": "que stands for a direct object (le livre que je lis); dont stands for de + noun.",
+     "de": "que steht für ein direktes Objekt (le livre que je lis), dont für de + Nomen.",
+     "zh": "que 代替直接宾语（le livre que je lis）；dont 代替“de + 名词”。"
+    }
+   },
+   "hook": {
+    "en": "Hear a de in the plain sentence? Use dont.",
+    "de": "Steckt im Grundsatz ein de, nimm dont.",
+    "zh": "原句里有 de，就用 dont。"
+   }
+  },
+  {
+   "unit": "fr.gram.RL03",
+   "label": "dont le… · dont trois",
+   "gist": {
+    "en": "dont also means “whose” and “of whom / of which”.",
+    "de": "dont heißt auch „dessen/deren“ und „von denen“.",
+    "zh": "dont 还表示“……的”和“其中”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "dont"
+     },
+     {
+      "slot": {
+       "en": "le / la / les + noun",
+       "de": "le / la / les + Nomen",
+       "zh": "le/la/les + 名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "group",
+       "de": "Gruppe",
+       "zh": "一组"
+      }
+     },
+     {
+      "tl": "dont"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数量"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Whose: une amie dont le mari… = a friend whose husband…",
+     "de": "Besitz: une amie dont le mari… = eine Freundin, deren Mann…",
+     "zh": "所属：une amie dont le mari… = 丈夫……的朋友"
+    },
+    {
+     "en": "Part of a group: dix verres, dont deux cassés",
+     "de": "Teil einer Gruppe: dix verres, dont deux cassés",
+     "zh": "部分：dix verres, dont deux cassés（其中两个碎了）"
+    },
+    {
+     "en": "The noun after dont takes an article, not son or sa",
+     "de": "Nach dont steht der Artikel, nicht son oder sa",
+     "zh": "dont 后的名词用冠词，不用 son、sa"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL03#3",
+     "tl": "Je vous présente une amie dont le mari travaille à la mairie.",
+     "tr": {
+      "en": "Let me introduce a friend whose husband works at the town hall.",
+      "de": "Darf ich Ihnen eine Freundin vorstellen, deren Mann im Rathaus arbeitet.",
+      "zh": "我向您介绍一位朋友，她的丈夫在市政府工作。"
+     },
+     "clip": "8b776fa9c3dab3193e174b44d94d2b98"
+    },
+    {
+     "ctx": "fr.gram.RL03#1",
+     "tl": "L'entreprise, dont le chiffre d'affaires a baissé, va fermer deux usines.",
+     "tr": {
+      "en": "The company, whose turnover has fallen, is going to close two factories.",
+      "de": "Das Unternehmen, dessen Umsatz gesunken ist, wird zwei Werke schließen.",
+      "zh": "这家营业额下降的公司将关闭两家工厂。"
+     },
+     "clip": "12c32843d5104bec3253bab0b6f53091"
+    },
+    {
+     "ctx": "fr.gram.RL03#5",
+     "tl": "J'ai acheté un lot de dix verres, dont deux étaient cassés à l'arrivée.",
+     "tr": {
+      "en": "I bought a set of ten glasses, two of which were broken on arrival.",
+      "de": "Ich habe ein Set mit zehn Gläsern gekauft, von denen zwei bei der Ankunft kaputt waren.",
+      "zh": "我买了一套十个杯子，到货时其中两个是碎的。"
+     },
+     "clip": "5ee482dab570128a6b25b845a25a2f18"
+    }
+   ],
+   "match": [
+    "dont "
+   ],
+   "mistake": {
+    "wrong": "Une amie dont son frère est médecin.",
+    "right": "Une amie dont le frère est médecin.",
+    "why": {
+     "en": "dont already says whose brother, so son would say it twice.",
+     "de": "dont sagt schon, wessen Bruder; son wäre doppelt.",
+     "zh": "dont 已说明是谁的哥哥，再用 son 就重复了。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL02",
+    "label": "dont + subject",
+    "text": {
+     "en": "In l'amie dont je parle, dont completes the verb; here it completes a noun or a number.",
+     "de": "In l'amie dont je parle gehört dont zum Verb; hier zu einem Nomen oder einer Zahl.",
+     "zh": "在 l'amie dont je parle 中，dont 补充动词；这里则补充名词或数字。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RL04",
+   "label": "préposition + lequel",
+   "gist": {
+    "en": "After a preposition, things take lequel and its forms.",
+    "de": "Nach einer Präposition steht für Dinge lequel und seine Formen.",
+    "zh": "介词后指物时用 lequel 及其变化形式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "preposition",
+       "de": "Präposition",
+       "zh": "介词"
+      }
+     },
+     {
+      "tl": "lequel / laquelle"
+     }
+    ],
+    [
+     {
+      "tl": "avec, sur…"
+     },
+     {
+      "tl": "lesquels / lesquelles"
+     }
+    ],
+    [
+     {
+      "tl": "à →"
+     },
+     {
+      "tl": "auquel / à laquelle"
+     }
+    ],
+    [
+     {
+      "tl": "de →"
+     },
+     {
+      "tl": "duquel / de laquelle"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lequel matches the noun it stands for: la salle dans laquelle",
+     "de": "lequel richtet sich nach dem Nomen: la salle dans laquelle",
+     "zh": "lequel 与所指名词性数一致：la salle dans laquelle"
+    },
+    {
+     "en": "à + lesquels gives auxquels; de + lesquels gives desquels",
+     "de": "Aus à + lesquels wird auxquels, aus de + lesquels desquels",
+     "zh": "à + lesquels 合成 auxquels，de + lesquels 合成 desquels"
+    },
+    {
+     "en": "For people, preposition + qui is very common: avec qui",
+     "de": "Bei Personen ist Präposition + qui sehr üblich: avec qui",
+     "zh": "指人时常用“介词 + qui”：avec qui"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL04#1",
+     "tl": "La salle dans laquelle nous nous réunissons sera fermée en août.",
+     "tr": {
+      "en": "The room in which we meet will be closed in August.",
+      "de": "Der Raum, in dem wir uns treffen, ist im August geschlossen.",
+      "zh": "我们聚会的那间活动室八月份关闭。"
+     },
+     "clip": "25f655e43644e7d230653e2c6ec832fd"
+    },
+    {
+     "ctx": "fr.gram.RL04#2",
+     "tl": "Le fournisseur avec lequel nous travaillons depuis dix ans a changé de directeur.",
+     "tr": {
+      "en": "The supplier we have worked with for ten years has a new director.",
+      "de": "Der Lieferant, mit dem wir seit zehn Jahren arbeiten, hat einen neuen Direktor.",
+      "zh": "和我们合作了十年的供应商换了总经理。"
+     },
+     "clip": "849c06def15836444098f7fd5208cc47"
+    },
+    {
+     "ctx": "fr.gram.RL04#3",
+     "tl": "La raison pour laquelle le lot a été bloqué n'est toujours pas claire.",
+     "tr": {
+      "en": "The reason why the batch was blocked is still not clear.",
+      "de": "Der Grund, weshalb die Charge gesperrt wurde, ist immer noch unklar.",
+      "zh": "这批货被扣下的原因至今仍不清楚。"
+     },
+     "clip": "c5a677407e1730917aefd637501c73c3"
+    }
+   ],
+   "match": [
+    "(lequel|laquelle|lesquels|lesquelles|auquel|auxquel|duquel)"
+   ],
+   "mistake": {
+    "wrong": "La table sur qui j'écris est ancienne.",
+    "right": "La table sur laquelle j'écris est ancienne.",
+    "why": {
+     "en": "qui after a preposition is for people; a table takes laquelle.",
+     "de": "qui nach Präposition gilt für Personen; la table verlangt laquelle.",
+     "zh": "介词后的 qui 指人；桌子要用 laquelle。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL02",
+    "label": "dont",
+    "text": {
+     "en": "For de alone, use dont; duquel appears after longer phrases like à côté de.",
+     "de": "Für bloßes de nimm dont; duquel steht nach Wendungen wie à côté de.",
+     "zh": "单独的 de 用 dont；duquel 用在 à côté de 这类短语之后。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RL05",
+   "label": "ce qui · ce que · ce dont",
+   "gist": {
+    "en": "ce + relative word means “what” or “the thing that”.",
+    "de": "ce + Relativwort heißt „was“ oder „das, was“.",
+    "zh": "ce + 关系词表示“……的东西/事”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce qui"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce dont"
+     },
+     {
+      "tl": "(+ de)"
+     }
+    ],
+    [
+     {
+      "tl": "ce à quoi"
+     },
+     {
+      "tl": "(+ à)"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ce qui is the subject: ce qui manque",
+     "de": "ce qui ist Subjekt: ce qui manque",
+     "zh": "ce qui 作主语：ce qui manque"
+    },
+    {
+     "en": "ce que is the object: ce que tu dis",
+     "de": "ce que ist Objekt: ce que tu dis",
+     "zh": "ce que 作宾语：ce que tu dis"
+    },
+    {
+     "en": "Match the verb: besoin de → ce dont; faire attention à → ce à quoi",
+     "de": "Verb beachten: besoin de → ce dont; attention à → ce à quoi",
+     "zh": "看搭配：besoin de → ce dont；attention à → ce à quoi"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL05#1",
+     "tl": "Ce que les clients reprochent surtout au magasin, c'est le délai de livraison.",
+     "tr": {
+      "en": "What customers mainly criticise the shop for is the delivery time.",
+      "de": "Was die Kunden dem Laden vor allem vorwerfen, ist die Lieferzeit.",
+      "zh": "顾客对这家店最不满的是交货时间。"
+     },
+     "clip": "a09587d26ce599483cacd3c279d49127"
+    },
+    {
+     "ctx": "fr.gram.RL05#2",
+     "tl": "Dis-moi ce dont tu as besoin pour l'atelier de samedi.",
+     "tr": {
+      "en": "Tell me what you need for Saturday's workshop.",
+      "de": "Sag mir, was du für den Workshop am Samstag brauchst.",
+      "zh": "告诉我你周六工作坊需要什么。"
+     },
+     "clip": "0a02cc08557b0a2abe4fb3998dd86684"
+    },
+    {
+     "ctx": "fr.gram.RL05#4",
+     "tl": "Voici ce à quoi il faut faire attention lors du contrôle.",
+     "tr": {
+      "en": "Here is what you need to pay attention to during the inspection.",
+      "de": "Hier ist, worauf man bei der Kontrolle achten muss.",
+      "zh": "以下是检查时需要注意的事项。"
+     },
+     "clip": "a0e42204ede646917c31281cfc2a6af4"
+    }
+   ],
+   "match": [
+    "ce (qui|que|qu'|dont|à quoi)"
+   ],
+   "mistake": {
+    "wrong": "Que tu dis est vrai.",
+    "right": "Ce que tu dis est vrai.",
+    "why": {
+     "en": "To mean “what you say” inside a sentence, que needs ce in front.",
+     "de": "Für „was du sagst“ braucht que ein ce davor.",
+     "zh": "表示“你说的话”时，que 前面要加 ce。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF036",
+    "label": "qui / que",
+    "text": {
+     "en": "qui and que point back to a noun; ce qui and ce que have no noun before them.",
+     "de": "qui und que beziehen sich auf ein Nomen; ce qui und ce que haben keines davor.",
+     "zh": "qui、que 指前面的名词；ce qui、ce que 前面没有名词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RL06",
+   "label": "le jour où · d'où",
+   "gist": {
+    "en": "où links a time noun to its event; d'où says “from where”.",
+    "de": "où verbindet ein Zeitwort mit dem Ereignis; d'où heißt „von wo“.",
+    "zh": "où 连接时间名词和事件；d'où 表示“从那里”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "day, year…",
+       "de": "Tag, Jahr …",
+       "zh": "日子、年份……"
+      }
+     },
+     {
+      "tl": "où"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "从句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "d'où / par où"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "从句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After le jour, le moment, l'année",
+     "de": "Nach le jour, le moment, l'année",
+     "zh": "用在 le jour、le moment、l'année 之后"
+    },
+    {
+     "en": "d'où for the starting point: l'entrepôt d'où il est parti",
+     "de": "d'où für den Ausgangspunkt: l'entrepôt d'où il est parti",
+     "zh": "d'où 指出发点：l'entrepôt d'où il est parti"
+    },
+    {
+     "en": "par où for the way through: la porte par où il est entré",
+     "de": "par où für den Durchgang: la porte par où il est entré",
+     "zh": "par où 指经过之处：la porte par où il est entré"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL06#2",
+     "tl": "Je pense souvent au jour où nous nous sommes rencontrés.",
+     "tr": {
+      "en": "I often think of the day we met.",
+      "de": "Ich denke oft an den Tag, an dem wir uns kennengelernt haben.",
+      "zh": "我常常想起我们相遇的那一天。"
+     },
+     "clip": "4656142bc2cb4c60dbb10a10550d7656"
+    },
+    {
+     "ctx": "fr.gram.RL06#4",
+     "tl": "J'ai renvoyé le colis à l'entrepôt d'où il était parti.",
+     "tr": {
+      "en": "I sent the parcel back to the warehouse it had come from.",
+      "de": "Ich habe das Paket an das Lager zurückgeschickt, von dem es gekommen war.",
+      "zh": "我把包裹退回了它发出的那个仓库。"
+     },
+     "clip": "b9c2fd1a3f7e616ce7a1d6c2a94334b3"
+    },
+    {
+     "ctx": "fr.gram.RL06#1",
+     "tl": "Tu te souviens du week-end où il a neigé chez mamie ?",
+     "tr": {
+      "en": "Do you remember the weekend when it snowed at Grandma's?",
+      "de": "Erinnerst du dich an das Wochenende, an dem es bei Oma geschneit hat?",
+      "zh": "你还记得在奶奶家下雪的那个周末吗？"
+     },
+     "clip": "6dae4fb72f03518fe3a40b4bbf5a1775"
+    }
+   ],
+   "match": [
+    "où "
+   ],
+   "mistake": {
+    "wrong": "Le jour quand il est parti, il pleuvait.",
+    "right": "Le jour où il est parti, il pleuvait.",
+    "why": {
+     "en": "A time noun such as jour is followed by où, never quand.",
+     "de": "Nach Zeitwörtern wie jour steht où, nicht quand.",
+     "zh": "jour 这类时间名词后接 où，不接 quand。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF035",
+    "label": "où",
+    "text": {
+     "en": "quand works without a time noun: Quand il est parti, il pleuvait.",
+     "de": "quand steht ohne Zeitwort davor: Quand il est parti, il pleuvait.",
+     "zh": "quand 前面不带时间名词：Quand il est parti, il pleuvait."
+    }
+   },
+   "note": {
+    "en": "In writing you may also meet un jour que… (“one day when”).",
+    "de": "Schriftlich kommt auch un jour que… vor („eines Tages, als“).",
+    "zh": "书面语中也能见到 un jour que……（有一天……时）。"
+   }
+  },
+  {
+   "unit": "fr.gram.RL07",
+   "label": "quelqu'un qui puisse",
+   "gist": {
+    "en": "The subjunctive describes someone or something you wish for.",
+    "de": "Der Subjonctif beschreibt, was man sich erst wünscht.",
+    "zh": "用虚拟式描述你想找、尚未确定存在的人或物。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je cherche / il faut"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je cherche"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After searches and needs: je cherche…, il nous faut…",
+     "de": "Nach Suche und Bedarf: je cherche…, il nous faut…",
+     "zh": "用于寻找、需要之后：je cherche…、il nous faut…"
+    },
+    {
+     "en": "The conditional sounds imagined: un outil qui ferait tout",
+     "de": "Der Konditional klingt ausgedacht: un outil qui ferait tout",
+     "zh": "条件式带设想语气：un outil qui ferait tout"
+    },
+    {
+     "en": "For a known, real person use the indicative",
+     "de": "Für eine bekannte, reale Person: Indikativ",
+     "zh": "确实认识的人用直陈式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL07#2",
+     "tl": "Je voudrais parler à quelqu'un qui puisse enfin régler mon problème de facture.",
+     "tr": {
+      "en": "I'd like to speak to someone who can finally sort out my invoice problem.",
+      "de": "Ich möchte mit jemandem sprechen, der mein Rechnungsproblem endlich lösen kann.",
+      "zh": "我想找一个终于能解决我发票问题的人谈谈。"
+     },
+     "clip": "72bf0baff85acc8cc2fb1c924bae4b04"
+    },
+    {
+     "ctx": "fr.gram.RL07#1",
+     "tl": "Je cherche un train qui parte avant sept heures demain matin, tu as une idée?",
+     "tr": {
+      "en": "I'm looking for a train that leaves before seven tomorrow morning, any idea?",
+      "de": "Ich suche einen Zug, der morgen früh vor sieben abfährt, hast du eine Idee?",
+      "zh": "我在找明天早上七点前出发的火车，你知道有吗？"
+     },
+     "clip": "dd33e63436599383fdf00e7133448395"
+    },
+    {
+     "ctx": "fr.gram.RL07#4",
+     "tl": "L'entreprise recherche un prestataire qui soit capable de livrer dans toute l'Europe.",
+     "tr": {
+      "en": "The company is looking for a service provider able to deliver throughout Europe.",
+      "de": "Das Unternehmen sucht einen Dienstleister, der in ganz Europa liefern kann.",
+      "zh": "公司正在寻找一家能够在全欧洲配送的服务商。"
+     },
+     "clip": "72d6d8b01c0d29110ad7ea189d86c013"
+    }
+   ],
+   "match": [
+    "(puisse|parte|soit|sache|fasse)"
+   ],
+   "mistake": {
+    "wrong": "Je cherche quelqu'un qui peuve m'aider.",
+    "right": "Je cherche quelqu'un qui puisse m'aider.",
+    "why": {
+     "en": "The subjunctive of pouvoir is puisse.",
+     "de": "Der Subjonctif von pouvoir heißt puisse.",
+     "zh": "pouvoir 的虚拟式是 puisse。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ12",
+    "label": "le seul qui",
+    "text": {
+     "en": "The subjunctive also follows le seul, le premier and superlatives.",
+     "de": "Der Subjonctif folgt auch auf le seul, le premier und Superlative.",
+     "zh": "le seul、le premier 和最高级之后也用虚拟式。"
+    }
+   },
+   "note": {
+    "en": "J'ai un ami qui peut t'aider: he exists, so peut.",
+    "de": "J'ai un ami qui peut t'aider: Es gibt ihn, also peut.",
+    "zh": "J'ai un ami qui peut t'aider：这个人确实存在，所以用 peut。"
+   }
+  },
+  {
+   "unit": "fr.gram.RL10",
+   "label": "c'est moi qui ai",
+   "gist": {
+    "en": "After c'est … qui, the verb agrees with the person before qui.",
+    "de": "Nach c'est … qui richtet sich das Verb nach der Person davor.",
+    "zh": "c'est … qui 之后，动词与 qui 前面的人称一致。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "c'est moi"
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "tl": "ai / suis"
+     }
+    ],
+    [
+     {
+      "tl": "c'est toi"
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "tl": "as / es"
+     }
+    ],
+    [
+     {
+      "tl": "c'est nous"
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "tl": "avons / sommes"
+     }
+    ],
+    [
+     {
+      "tl": "c'est vous"
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "tl": "avez / êtes"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "To stress who did it",
+     "de": "Um zu betonen, wer es war",
+     "zh": "强调是谁做的"
+    },
+    {
+     "en": "After c'est use moi, toi, lui, elle, nous, vous, eux",
+     "de": "Nach c'est stehen moi, toi, lui, elle, nous, vous, eux",
+     "zh": "c'est 后用 moi、toi、lui、elle、nous、vous、eux"
+    },
+    {
+     "en": "Reflexives follow too: c'est moi qui me suis occupé(e)",
+     "de": "Auch Reflexive: c'est moi qui me suis occupé(e)",
+     "zh": "反身代词也随之变化：c'est moi qui me suis occupé(e)"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL10#1",
+     "tl": "C'est moi qui ai proposé la fête des voisins cette année.",
+     "tr": {
+      "en": "I was the one who suggested the neighbours' party this year.",
+      "de": "Ich war es, der dieses Jahr das Nachbarschaftsfest vorgeschlagen hat.",
+      "zh": "今年的邻居聚会是我提议的。"
+     },
+     "clip": "29325dd9c7bcf122b522659696ff40fa"
+    },
+    {
+     "ctx": "fr.gram.RL10#2",
+     "tl": "C'est nous qui avons passé la commande, nous attendons votre confirmation.",
+     "tr": {
+      "en": "We are the ones who placed the order; we are waiting for your confirmation.",
+      "de": "Wir haben die Bestellung aufgegeben und warten auf Ihre Bestätigung.",
+      "zh": "订单是我们下的，我们在等您的确认。"
+     },
+     "clip": "77c553feecef142a7bdef8b8b97a5375"
+    },
+    {
+     "ctx": "fr.gram.RL10#3",
+     "tl": "C'est vous qui êtes responsable du planning de la semaine prochaine?",
+     "tr": {
+      "en": "Are you the one in charge of next week's schedule?",
+      "de": "Sind Sie derjenige, der für die Planung nächste Woche verantwortlich ist?",
+      "zh": "下周的排产是您负责吗？"
+     },
+     "clip": "aa0d2f4b73f36e08c354067fba5c5698"
+    }
+   ],
+   "match": [
+    "(moi|toi|lui|elle|nous|vous) qui"
+   ],
+   "mistake": {
+    "wrong": "C'est moi qui a fait ça.",
+    "right": "C'est moi qui ai fait ça.",
+    "why": {
+     "en": "qui stands for moi, so the verb takes the je form.",
+     "de": "qui steht für moi, also die ich-Form des Verbs.",
+     "zh": "qui 代表 moi，所以动词用第一人称单数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF036",
+    "label": "qui",
+    "text": {
+     "en": "An ordinary noun before qui takes the third person: la voisine qui a appelé.",
+     "de": "Nach einem normalen Nomen steht die 3. Person: la voisine qui a appelé.",
+     "zh": "普通名词后的 qui 用第三人称：la voisine qui a appelé。"
+    }
+   },
+   "note": {
+    "en": "With a plural, formal French often says ce sont eux qui; c'est eux qui is common in speech.",
+    "de": "Im Plural heißt es gehoben oft ce sont eux qui; gesprochen oft c'est eux qui.",
+    "zh": "复数时正式语体常说 ce sont eux qui，口语常说 c'est eux qui。"
+   }
+  },
+  {
+   "unit": "fr.gram.RL08",
+   "label": ", qui … , · participe",
+   "gist": {
+    "en": "Commas add extra information; a participle can shorten it.",
+    "de": "Kommas fügen Zusatzinfos ein; ein Partizip kürzt sie.",
+    "zh": "逗号插入补充信息；过去分词可以把它缩短。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": ", qui …,"
+     },
+     {
+      "slot": {
+       "en": "main verb",
+       "de": "Hauptverb",
+       "zh": "主句动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": ", participle …,",
+       "de": ", Partizip …,",
+       "zh": "，分词短语，"
+      }
+     },
+     {
+      "slot": {
+       "en": "main verb",
+       "de": "Hauptverb",
+       "zh": "主句动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With commas: extra detail you could leave out",
+     "de": "Mit Kommas: Zusatz, den man weglassen kann",
+     "zh": "带逗号：可以去掉的补充说明"
+    },
+    {
+     "en": "Without commas: it says which one you mean",
+     "de": "Ohne Kommas: sagt, welches gemeint ist",
+     "zh": "不带逗号：限定说的是哪一个"
+    },
+    {
+     "en": "The participle agrees: la tempête, attendue…",
+     "de": "Das Partizip stimmt überein: la tempête, attendue…",
+     "zh": "分词要配合：la tempête, attendue…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL08#1",
+     "tl": "Sophie, qui travaille au service achats, organise le pot de départ vendredi.",
+     "tr": {
+      "en": "Sophie, who works in purchasing, is organising the leaving drinks on Friday.",
+      "de": "Sophie, die in der Einkaufsabteilung arbeitet, organisiert am Freitag den Abschiedsumtrunk.",
+      "zh": "在采购部工作的索菲周五组织欢送会。"
+     },
+     "clip": "8f42902661ed6ef7eb274ac2f027d510"
+    },
+    {
+     "ctx": "fr.gram.RL08#2",
+     "tl": "Le restaurant du coin, rénové l'été dernier, est toujours plein.",
+     "tr": {
+      "en": "The local restaurant, renovated last summer, is always full.",
+      "de": "Das Restaurant an der Ecke, letzten Sommer renoviert, ist immer voll.",
+      "zh": "街角那家去年夏天翻新过的餐厅总是客满。"
+     },
+     "clip": "bb721b5e70af90301e47b83b0731276d"
+    },
+    {
+     "ctx": "fr.gram.RL08#3",
+     "tl": "Les clients concernés par le rappel pourront échanger leur produit en magasin.",
+     "tr": {
+      "en": "Customers affected by the recall may exchange their product in store.",
+      "de": "Die vom Rückruf betroffenen Kunden können ihr Produkt im Geschäft umtauschen.",
+      "zh": "受召回影响的顾客可以到店里更换产品。"
+     },
+     "clip": "685795a933b2530ae03bd2517d335ae7"
+    }
+   ],
+   "match": [
+    ", qui ",
+    ", rénové",
+    "concernés"
+   ],
+   "mistake": {
+    "wrong": "Mon père, qui a 60 ans court encore.",
+    "right": "Mon père, qui a 60 ans, court encore.",
+    "why": {
+     "en": "An inserted clause needs a comma at both ends.",
+     "de": "Ein Einschub braucht vorn und hinten ein Komma.",
+     "zh": "插入语前后都要有逗号。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL01",
+    "label": "qui sans virgule",
+    "text": {
+     "en": "Les clients qui ont payé = only those; Les clients, qui ont payé, = all of them paid.",
+     "de": "Les clients qui ont payé = nur diese; Les clients, qui ont payé, = alle zahlten.",
+     "zh": "Les clients qui ont payé 指付了款的那些；Les clients, qui ont payé, 指客户全都付了款。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.RL09",
+   "label": "ce à quoi · sans quoi",
+   "gist": {
+    "en": "After a preposition, “what” is quoi.",
+    "de": "Nach einer Präposition heißt „was“ quoi.",
+    "zh": "介词后表示“什么/这事”用 quoi。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce à quoi"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "statement,",
+       "de": "Aussage,",
+       "zh": "前一句，"
+      }
+     },
+     {
+      "tl": "sans quoi / faute de quoi"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ce à quoi with à-verbs: penser à, s'attendre à",
+     "de": "ce à quoi bei Verben mit à: penser à, s'attendre à",
+     "zh": "ce à quoi 配带 à 的动词：penser à、s'attendre à"
+    },
+    {
+     "en": "sans quoi = otherwise",
+     "de": "sans quoi = sonst, andernfalls",
+     "zh": "sans quoi = 否则"
+    },
+    {
+     "en": "faute de quoi = failing which (more formal)",
+     "de": "faute de quoi = widrigenfalls (förmlicher)",
+     "zh": "faute de quoi = 若不然（较正式）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.RL09#1",
+     "tl": "C'est exactement ce à quoi je m'attendais: un hôtel calme près de la gare.",
+     "tr": {
+      "en": "It's exactly what I expected: a quiet hotel near the station.",
+      "de": "Das ist genau das, was ich erwartet habe: ein ruhiges Hotel in Bahnhofsnähe.",
+      "zh": "这正是我所期待的：车站附近一家安静的酒店。"
+     },
+     "clip": "53128d34f74c31b5765ab1b6cee9085f"
+    },
+    {
+     "ctx": "fr.gram.RL09#2",
+     "tl": "Prends ton billet maintenant, sans quoi tu paieras plus cher dans le train.",
+     "tr": {
+      "en": "Buy your ticket now, otherwise you'll pay more on the train.",
+      "de": "Kauf deine Fahrkarte jetzt, sonst zahlst du im Zug mehr.",
+      "zh": "现在就买票，不然在车上买会更贵。"
+     },
+     "clip": "249d0d32330881bc42a9e54ca073f540"
+    },
+    {
+     "ctx": "fr.gram.RL09#5",
+     "tl": "Envoie-nous le devis avant lundi, faute de quoi on choisira un autre fournisseur.",
+     "tr": {
+      "en": "Send us the quote before Monday, failing which we'll choose another supplier.",
+      "de": "Schick uns das Angebot vor Montag, sonst wählen wir einen anderen Lieferanten.",
+      "zh": "周一前把报价发给我们，否则我们就换供应商。"
+     },
+     "clip": "a01007c050ba5409c37a55c7365972e1"
+    }
+   ],
+   "match": [
+    "(à quoi|sans quoi|de quoi)"
+   ],
+   "mistake": {
+    "wrong": "C'est ce que je m'attendais.",
+    "right": "C'est ce à quoi je m'attendais.",
+    "why": {
+     "en": "The verb is s'attendre à, so the à has to stay: ce à quoi.",
+     "de": "Das Verb heißt s'attendre à, das à muss bleiben: ce à quoi.",
+     "zh": "动词是 s'attendre à，à 不能丢：ce à quoi。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL05",
+    "label": "ce dont",
+    "text": {
+     "en": "Verbs with de take ce dont (ce dont je parle); verbs with à take ce à quoi.",
+     "de": "Verben mit de verlangen ce dont, Verben mit à ce à quoi.",
+     "zh": "带 de 的动词用 ce dont；带 à 的动词用 ce à quoi。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP08",
+   "label": "où + inf. · auquel cas",
+   "gist": {
+    "en": "Compact relatives of formal and written French.",
+    "de": "Knappe Relativformen der gehobenen Schriftsprache.",
+    "zh": "书面和正式语体里的简练关系结构。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "où"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "event,",
+       "de": "Ereignis,",
+       "zh": "情况，"
+      }
+     },
+     {
+      "tl": "auquel cas"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "分句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun,",
+       "de": "Nomen,",
+       "zh": "名词，"
+      }
+     },
+     {
+      "tl": "lequel / laquelle"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "un endroit où dormir = a place to sleep",
+     "de": "un endroit où dormir = ein Ort zum Schlafen",
+     "zh": "un endroit où dormir 就是“睡觉的地方”"
+    },
+    {
+     "en": "auquel cas = in which case",
+     "de": "auquel cas = in diesem Fall",
+     "zh": "auquel cas = 在那种情况下"
+    },
+    {
+     "en": ", lequel shows which noun you mean when two are possible",
+     "de": ", lequel klärt, welches Nomen gemeint ist",
+     "zh": "两个名词都可能时，, lequel 指明是哪一个"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP08#4",
+     "tl": "J'ai écrit au fils de la vendeuse, lequel m'a répondu le jour même.",
+     "tr": {
+      "en": "I wrote to the saleswoman's son, who replied the same day.",
+      "de": "Ich habe dem Sohn der Verkäuferin geschrieben, der mir noch am selben Tag geantwortet hat.",
+      "zh": "我给女店主的儿子写了信，他当天就回复了我。"
+     },
+     "clip": "fb4c2466e27d6709be9f9bd9f12eb8ea"
+    },
+    {
+     "ctx": "fr.gram.FRP08#2",
+     "tl": "Le train sera peut-être annulé, auquel cas je dormirai chez toi.",
+     "tr": {
+      "en": "The train may be cancelled, in which case I'll sleep at your place.",
+      "de": "Der Zug fällt vielleicht aus, in diesem Fall schlafe ich bei dir.",
+      "zh": "火车可能会取消，要是那样我就在你家睡。"
+     },
+     "clip": "d66d4859f5534cf1db02f31e7b44581e"
+    },
+    {
+     "ctx": "fr.gram.FRP08#5",
+     "tl": "Le chauffeur n'a pas trouvé d'endroit où se garer près de l'entrepôt.",
+     "tr": {
+      "en": "The driver couldn't find anywhere to park near the warehouse.",
+      "de": "Der Fahrer fand keinen Platz zum Parken in der Nähe des Lagers.",
+      "zh": "司机在仓库附近找不到停车的地方。"
+     },
+     "clip": "931839bd40d1fadaeee30d6d221fd453"
+    }
+   ],
+   "match": [
+    "(lequel|laquelle|auquel cas|où )"
+   ],
+   "mistake": {
+    "wrong": "Il cherche un endroit que dormir.",
+    "right": "Il cherche un endroit où dormir.",
+    "why": {
+     "en": "A place for doing something is où + infinitive.",
+     "de": "Ein Ort, um etwas zu tun: où + Infinitiv.",
+     "zh": "“做某事的地方”用 où + 动词原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL04",
+    "label": "avec lequel",
+    "text": {
+     "en": "Usually lequel follows a preposition; here it can be the subject on its own.",
+     "de": "Meist folgt lequel auf eine Präposition; hier ist es selbst Subjekt.",
+     "zh": "lequel 通常跟在介词后；这里它可单独作主语。"
+    }
+   }
+  }
+ ]
+}

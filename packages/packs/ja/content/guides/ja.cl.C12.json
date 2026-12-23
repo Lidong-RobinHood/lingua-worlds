@@ -1,0 +1,3089 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C12",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Change, degree and tendency",
+  "de": "Wandel, Grad und Neigung",
+  "zh": "变化、程度与倾向"
+ },
+ "purpose": {
+  "en": "How things change, how far they go and what they tend to be like. Many of these are short endings on a verb stem, adjective or noun.",
+  "de": "Wie sich etwas ändert, wie weit es geht und wozu es neigt. Meist kurze Endungen an Verbstamm, Adjektiv oder Nomen.",
+  "zh": "说明事物如何变化、到什么程度、有什么倾向。多是接在动词词干、形容词或名词后的短词尾。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Ending",
+    "de": "Endung",
+    "zh": "词尾"
+   },
+   {
+    "en": "Says",
+    "de": "Bedeutet",
+    "zh": "意思"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "がち"
+    },
+    {
+     "en": "happens often (bad)",
+     "de": "passiert oft (ungünstig)",
+     "zh": "常常（多指不好的事）"
+    }
+   ],
+   [
+    {
+     "tl": "気味"
+    },
+    {
+     "en": "slightly, lately",
+     "de": "leicht, zurzeit",
+     "zh": "稍微有点"
+    }
+   ],
+   [
+    {
+     "tl": "っぽい"
+    },
+    {
+     "en": "-ish, has that air",
+     "de": "-lich, hat etwas davon",
+     "zh": "带……感觉"
+    }
+   ],
+   [
+    {
+     "tl": "だらけ"
+    },
+    {
+     "en": "full of, all over",
+     "de": "voller, übersät",
+     "zh": "到处都是"
+    }
+   ],
+   [
+    {
+     "tl": "まみれ"
+    },
+    {
+     "en": "coated in",
+     "de": "beschmiert mit",
+     "zh": "沾满"
+    }
+   ],
+   [
+    {
+     "tl": "ずくめ"
+    },
+    {
+     "en": "nothing but",
+     "de": "nichts als",
+     "zh": "清一色"
+    }
+   ],
+   [
+    {
+     "tl": "っぱなし"
+    },
+    {
+     "en": "left as it is",
+     "de": "einfach so gelassen",
+     "zh": "放着不管／一直"
+    }
+   ],
+   [
+    {
+     "tl": "かけ"
+    },
+    {
+     "en": "half done",
+     "de": "halb fertig",
+     "zh": "做到一半"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF146",
+   "label": "〜くなる・になる／する",
+   "gist": {
+    "en": "Become …, or make something …",
+    "de": "… werden oder etwas … machen.",
+    "zh": "变得……；使……变得……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adj without い",
+       "de": "い-Adj ohne い",
+       "zh": "い形容词去い"
+      }
+     },
+     {
+      "tl": "くなる / くする"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj / noun",
+       "de": "な-Adj / Nomen",
+       "zh": "な形容词／名词"
+      }
+     },
+     {
+      "tl": "になる / にする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "なる: the change happens: 無料になります",
+     "de": "なる: Es ändert sich: 無料になります",
+     "zh": "なる：发生变化：無料になります"
+    },
+    {
+     "en": "する: someone causes it: 字を大きくする",
+     "de": "する: Jemand bewirkt es: 字を大きくする",
+     "zh": "する：人为使之改变：字を大きくする"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF146#1",
+     "tl": "お湯の温度を低くすると、お茶が甘くなります。",
+     "tr": {
+      "en": "If you lower the water temperature, the tea becomes sweeter.",
+      "de": "Wenn man die Wassertemperatur senkt, wird der Tee süßer.",
+      "zh": "把水温调低，茶就会变甜。"
+     },
+     "clip": "8d669fc18376050f0731b3a4b66edf18"
+    },
+    {
+     "ctx": "ja.gram.GF146#5",
+     "tl": "公園のテニスコートは、来月から無料になります。",
+     "tr": {
+      "en": "The park tennis courts will become free from next month.",
+      "de": "Die Tennisplätze im Park werden ab nächsten Monat kostenlos.",
+      "zh": "公园的网球场下个月起免费。"
+     },
+     "clip": "071511e851484c9116239080de977d6e"
+    },
+    {
+     "ctx": "ja.gram.GF146#4",
+     "tl": "お客様のご意見を受けて、説明書の字を大きくしました。",
+     "tr": {
+      "en": "Following customers' feedback, we made the text in the manual larger.",
+      "de": "Auf Kundenwunsch haben wir die Schrift in der Anleitung größer gemacht.",
+      "zh": "根据顾客意见，我们把说明书的字放大了。"
+     },
+     "clip": "2b07e2a200f6ef10eb99df9841b8ea09"
+    }
+   ],
+   "match": [
+    "(く|に)(なり|なっ|なる|し)"
+   ],
+   "mistake": {
+    "wrong": "部屋がきれいくなりました。",
+    "right": "部屋がきれいになりました。",
+    "why": {
+     "en": "きれい is a な-adjective although it ends in い: use に.",
+     "de": "きれい ist trotz い ein な-Adjektiv: also に.",
+     "zh": "きれい虽以い结尾，却是な形容词，要用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF152",
+    "label": "ようになる",
+    "text": {
+     "en": "くなる / になる: a new state. ようになる: a new ability or habit (verbs).",
+     "de": "くなる / になる: neuer Zustand. ようになる: neue Fähigkeit oder Gewohnheit.",
+     "zh": "くなる／になる是状态变化；ようになる是能力或习惯的变化。"
+    }
+   },
+   "note": {
+    "en": "いい becomes よくなる.",
+    "de": "いい wird zu よくなる.",
+    "zh": "いい要变成よくなる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF147",
+   "label": "〜すぎる",
+   "gist": {
+    "en": "Too much: more than is good.",
+    "de": "Zu viel, zu sehr: mehr als gut ist.",
+    "zh": "过于、太……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "すぎる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adj without い / な-adj",
+       "de": "い-Adj ohne い / な-Adj",
+       "zh": "い形去い／な形词干"
+      }
+     },
+     {
+      "tl": "すぎる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With verbs: 飲みすぎる, 食べすぎる",
+     "de": "Verben: 飲みすぎる, 食べすぎる",
+     "zh": "动词：飲みすぎる、食べすぎる"
+    },
+    {
+     "en": "Adjectives: 高すぎる, 静かすぎる",
+     "de": "Adjektive: 高すぎる, 静かすぎる",
+     "zh": "形容词：高すぎる、静かすぎる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF147#5",
+     "tl": "昨日は暑すぎて、全然眠れなかったよ。",
+     "tr": {
+      "en": "It was too hot yesterday, I couldn't sleep at all.",
+      "de": "Gestern war es zu heiß, ich konnte überhaupt nicht schlafen.",
+      "zh": "昨天太热了，完全睡不着。"
+     },
+     "clip": "785677ed21fc92f41177758ea9398268"
+    },
+    {
+     "ctx": "ja.gram.GF147#4",
+     "tl": "このかばんは大きすぎて、電車で邪魔になりそうです。",
+     "tr": {
+      "en": "This bag is too big; it would probably get in the way on the train.",
+      "de": "Diese Tasche ist zu groß, im Zug wäre sie wohl im Weg.",
+      "zh": "这个包太大了，坐电车可能会碍事。"
+     },
+     "clip": "60e6eec4ee4e1d207f3ff7052deb5ec5"
+    },
+    {
+     "ctx": "ja.gram.GF147#2",
+     "tl": "会社の近くのランチが高すぎるって、最近話題だよ。",
+     "tr": {
+      "en": "Lately everyone's talking about how lunch near the office is too expensive.",
+      "de": "In letzter Zeit reden alle darüber, dass das Mittagessen in Büronähe zu teuer ist.",
+      "zh": "最近大家都在说公司附近的午饭太贵了。"
+     },
+     "clip": "67ea0ce1cc3d108826d29a7db820b247"
+    }
+   ],
+   "match": [
+    "すぎ"
+   ],
+   "mistake": {
+    "wrong": "このケーキはおいしいすぎます。",
+    "right": "このケーキはおいしすぎます。",
+    "why": {
+     "en": "An い-adjective loses its い before すぎる.",
+     "de": "Ein い-Adjektiv verliert vor すぎる sein い.",
+     "zh": "い形容词要去掉い再接すぎる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF151",
+    "label": "ほど",
+    "text": {
+     "en": "すぎる is a complaint; ほど only measures how far it goes.",
+     "de": "すぎる beklagt ein Zuviel; ほど misst nur, wie weit es geht.",
+     "zh": "すぎる表示过头；ほど只说明程度。"
+    }
+   },
+   "note": {
+    "en": "いい gives よすぎる. すぎる conjugates like a る-verb.",
+    "de": "いい wird よすぎる. すぎる beugt sich wie ein る-Verb.",
+    "zh": "いい变よすぎる。すぎる按る动词变化。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF148",
+   "label": "〜始める・出す・続ける",
+   "gist": {
+    "en": "Start, suddenly start, keep on, finish.",
+    "de": "Anfangen, losplatzen, weitermachen, fertig werden.",
+    "zh": "开始、突然……起来、持续、做完。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "始める / 出す"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "続ける"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "終わる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "始める: begin. 出す: burst out, unexpected",
+     "de": "始める: beginnen. 出す: plötzlich loslegen",
+     "zh": "始める：开始；出す：突然开始"
+    },
+    {
+     "en": "続ける: go on without stopping",
+     "de": "続ける: ohne Pause weitermachen",
+     "zh": "続ける：持续不停"
+    },
+    {
+     "en": "終わる: get to the end: 読み終わる",
+     "de": "終わる: zu Ende bringen: 読み終わる",
+     "zh": "終わる：做完：読み終わる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF148#1",
+     "tl": "今年の春から、野菜の値段が上がり始めました。",
+     "tr": {
+      "en": "Vegetable prices started rising this spring.",
+      "de": "Seit diesem Frühling steigen die Gemüsepreise.",
+      "zh": "从今年春天开始，蔬菜价格开始上涨了。"
+     },
+     "clip": "f4c150589742eb59d22fcfe934a36091"
+    },
+    {
+     "ctx": "ja.gram.GF148#2",
+     "tl": "日曜日、子どもたちは一日中遊び続けた。",
+     "tr": {
+      "en": "On Sunday the children kept playing all day.",
+      "de": "Am Sonntag spielten die Kinder den ganzen Tag ununterbrochen.",
+      "zh": "星期天，孩子们玩了一整天。"
+     },
+     "clip": "d49d294960e1f46c2d64e0cd3fa1c0ab"
+    },
+    {
+     "ctx": "ja.gram.GF148#5",
+     "tl": "この本、一晩で読み終わっちゃった。面白い！",
+     "tr": {
+      "en": "I finished reading this book in one night. It's great!",
+      "de": "Ich habe das Buch in einer Nacht ausgelesen. Super spannend!",
+      "zh": "这本书我一个晚上就看完了。真有意思！"
+     },
+     "clip": "52f4e71b88340788bb28fa33878a3954"
+    }
+   ],
+   "match": [
+    "始め|出し|出た|続け|終わ"
+   ],
+   "mistake": {
+    "wrong": "この本は来週から読む始めます。",
+    "right": "この本は来週から読み始めます。",
+    "why": {
+     "en": "These endings attach to the ます-stem: 読みます → 読み.",
+     "de": "Diese Endungen hängen am ます-Stamm: 読みます → 読み.",
+     "zh": "这些补助动词接ます形词干：読みます→読み。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G157",
+    "label": "〜かけ",
+    "text": {
+     "en": "読み終わる: finished. 読みかけ: stopped halfway.",
+     "de": "読み終わる: fertig. 読みかけ: mittendrin liegen gelassen.",
+     "zh": "読み終わる是读完了；読みかけ是读到一半。"
+    }
+   },
+   "note": {
+    "en": "出す usually does not suit requests; say 読み始めてください.",
+    "de": "出す passt meist nicht zu Bitten; sag 読み始めてください.",
+    "zh": "出す一般不用于请求，要说読み始めてください。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF149",
+   "label": "〜やすい・にくい",
+   "gist": {
+    "en": "Easy or hard to do; likely or unlikely.",
+    "de": "Geht leicht oder schwer; passiert schnell oder kaum.",
+    "zh": "容易或难以（做、发生）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "やすい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "にくい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "How handy a thing is: 書きやすいペン",
+     "de": "Wie handlich etwas ist: 書きやすいペン",
+     "zh": "好不好用：書きやすいペン"
+    },
+    {
+     "en": "How easily it happens: 壊れやすい",
+     "de": "Wie leicht etwas passiert: 壊れやすい",
+     "zh": "是否容易发生：壊れやすい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF149#7",
+     "tl": "このペンは軽くて、書きやすいです。",
+     "tr": {
+      "en": "This pen is light and easy to write with.",
+      "de": "Dieser Stift ist leicht und schreibt sich gut.",
+      "zh": "这支笔很轻，很好写。"
+     },
+     "clip": "30f6b85ccf818db28358e6bb4094732c"
+    },
+    {
+     "ctx": "ja.gram.GF149#2",
+     "tl": "お電話の声が小さくて、少し聞きにくいです。",
+     "tr": {
+      "en": "Your voice on the phone is quiet and a little hard to hear.",
+      "de": "Ihre Stimme am Telefon ist leise und etwas schwer zu verstehen.",
+      "zh": "电话里声音有点小，不太好听清。"
+     },
+     "clip": "c571e01bc22830bcdfdfc8a8c7330acc"
+    },
+    {
+     "ctx": "ja.gram.GF149#8",
+     "tl": "この薬は苦くて、飲みにくいです。",
+     "tr": {
+      "en": "This medicine is bitter and hard to swallow.",
+      "de": "Dieses Medikament ist bitter und schwer zu schlucken.",
+      "zh": "这个药很苦，很难吃下去。"
+     },
+     "clip": "5cfb0dd45ce9dc70faa48de338a2307c"
+    }
+   ],
+   "match": [
+    "やす|にく"
+   ],
+   "mistake": {
+    "wrong": "このペンは書くやすいです。",
+    "right": "このペンは書きやすいです。",
+    "why": {
+     "en": "やすい follows the ます-stem, not the dictionary form.",
+     "de": "やすい steht nach dem ます-Stamm, nicht nach der Grundform.",
+     "zh": "やすい接ます形词干，不接辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G156",
+    "label": "〜づらい",
+    "text": {
+     "en": "づらい stresses the strain you feel; にくい is more neutral.",
+     "de": "づらい betont die empfundene Mühe; にくい ist neutraler.",
+     "zh": "づらい强调自己感到吃力；にくい较客观。"
+    }
+   },
+   "note": {
+    "en": "Both conjugate like い-adjectives: 使いやすくなる.",
+    "de": "Beide beugen sich wie い-Adjektive: 使いやすくなる.",
+    "zh": "两者都按い形容词变化：使いやすくなる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF150",
+   "label": "A〜さ",
+   "gist": {
+    "en": "Turns an adjective into a measure: height, weight.",
+    "de": "Macht aus Adjektiven ein Maß: Höhe, Gewicht.",
+    "zh": "把形容词变成表示程度的名词：高度、重量。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adj without い",
+       "de": "い-Adj ohne い",
+       "zh": "い形容词去い"
+      }
+     },
+     {
+      "tl": "さ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj",
+       "de": "な-Adj",
+       "zh": "な形容词词干"
+      }
+     },
+     {
+      "tl": "さ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Measurable degree: 重さ, 高さ, 長さ",
+     "de": "Messbarer Grad: 重さ, 高さ, 長さ",
+     "zh": "可衡量的程度：重さ、高さ、長さ"
+    },
+    {
+     "en": "Naming a quality: 軽さがいい",
+     "de": "Eine Eigenschaft benennen: 軽さがいい",
+     "zh": "指称某种特点：軽さがいい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF150#3",
+     "tl": "荷物の重さを、事前にお知らせください。",
+     "tr": {
+      "en": "Please let us know the weight of the package in advance.",
+      "de": "Bitte teilen Sie uns das Gewicht des Pakets vorab mit.",
+      "zh": "请事先告知货物的重量。"
+     },
+     "clip": "1066b5954fdb53a6574dd957acf8d57e"
+    },
+    {
+     "ctx": "ja.gram.GF150#1",
+     "tl": "痛みの強さを、一から十で教えてください。",
+     "tr": {
+      "en": "Please tell me how strong the pain is, from one to ten.",
+      "de": "Bitte sagen Sie mir die Stärke des Schmerzes auf einer Skala von eins bis zehn.",
+      "zh": "请用一到十告诉我疼痛的程度。"
+     },
+     "clip": "a42596fec65b65f34afb3de7080d54c2"
+    },
+    {
+     "ctx": "ja.gram.GF150#5",
+     "tl": "大阪の夏の暑さには、びっくりしたよ。",
+     "tr": {
+      "en": "I was shocked by how hot summer in Osaka is.",
+      "de": "Die Sommerhitze in Osaka hat mich überrascht.",
+      "zh": "大阪夏天的炎热把我吓了一跳。"
+     },
+     "clip": "3d81ca3b78567375541403d7148b5b04"
+    }
+   ],
+   "match": [
+    "(重|強|暑|軽|甘|高)さ"
+   ],
+   "mistake": {
+    "wrong": "この山の高いさは三千メートルです。",
+    "right": "この山の高さは三千メートルです。",
+    "why": {
+     "en": "Drop the い before adding さ.",
+     "de": "Vor さ fällt das い weg.",
+     "zh": "接さ之前要去掉い。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF151",
+    "label": "ほど",
+    "text": {
+     "en": "さ names the degree as a noun; ほど shows it by comparison.",
+     "de": "さ benennt den Grad als Nomen; ほど zeigt ihn durch einen Vergleich.",
+     "zh": "さ把程度名词化；ほど用比喻说明程度。"
+    }
+   },
+   "note": {
+    "en": "いい becomes よさ.",
+    "de": "いい wird zu よさ.",
+    "zh": "いい变成よさ。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF151",
+   "label": "〜ほど",
+   "gist": {
+    "en": "So … that: show the degree with an example.",
+    "de": "So …, dass: den Grad anschaulich machen.",
+    "zh": "……得让人……：用例子说明程度。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form / noun",
+       "de": "Grundform / Nomen",
+       "zh": "普通形／名词"
+      }
+     },
+     {
+      "tl": "ほど"
+     },
+     {
+      "slot": {
+       "en": "how it is",
+       "de": "wie es ist",
+       "zh": "状态"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Vivid degree: 泣きたいほど痛い",
+     "de": "Anschaulicher Grad: 泣きたいほど痛い",
+     "zh": "形象地说程度：泣きたいほど痛い"
+    },
+    {
+     "en": "With a verb: 動けないほど混んでいた",
+     "de": "Auch mit Verb: 動けないほど混んでいた",
+     "zh": "接动词：動けないほど混んでいた"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF151#4",
+     "tl": "出張は、寝る時間もないほど忙しかったです。",
+     "tr": {
+      "en": "The business trip was so busy I had no time to sleep.",
+      "de": "Die Dienstreise war so stressig, dass ich keine Zeit zum Schlafen hatte.",
+      "zh": "出差忙得连睡觉的时间都没有。"
+     },
+     "clip": "f3e0e8ef29755f41d606926521465438"
+    },
+    {
+     "ctx": "ja.gram.GF151#1",
+     "tl": "この椅子は、一日中座っていたいほど気持ちがいいです。",
+     "tr": {
+      "en": "This chair is so comfortable I'd like to sit in it all day.",
+      "de": "Dieser Stuhl ist so bequem, dass ich den ganzen Tag darauf sitzen möchte.",
+      "zh": "这把椅子舒服得让人想坐一整天。"
+     },
+     "clip": "ad54f95fb45d227879fc2579a0765c1d"
+    },
+    {
+     "ctx": "ja.gram.GF151#5",
+     "tl": "朝の電車は、動けないほど混んでいた。",
+     "tr": {
+      "en": "The morning train was so crowded I couldn't move.",
+      "de": "Der Morgenzug war so voll, dass ich mich nicht bewegen konnte.",
+      "zh": "早上的电车挤得动都动不了。"
+     },
+     "clip": "cd2403996c5372c4957cbb5e265f7ad4"
+    }
+   ],
+   "match": [
+    "ほど"
+   ],
+   "mistake": {
+    "wrong": "泣きたいのほど痛いです。",
+    "right": "泣きたいほど痛いです。",
+    "why": {
+     "en": "ほど follows the plain form directly, without の.",
+     "de": "ほど folgt direkt auf die Grundform, ohne の.",
+     "zh": "ほど直接接普通形，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF155",
+    "label": "ば〜ほど",
+    "text": {
+     "en": "Aほど B: how much B. AばするほどB: B grows with A.",
+     "de": "Aほど B: wie sehr B. ば…ほど: B wächst mit A.",
+     "zh": "Aほど B说明B的程度；ば…ほど表示B随A增加。"
+    }
+   },
+   "note": {
+    "en": "“Not as … as”: 今日は昨日ほど寒くない.",
+    "de": "„Nicht so … wie“: 今日は昨日ほど寒くない.",
+    "zh": "“不如……那么”：今日は昨日ほど寒くない。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF152",
+   "label": "〜ようになる・ようにする",
+   "gist": {
+    "en": "Come to be able; make sure to.",
+    "de": "Allmählich können; darauf achten.",
+    "zh": "变得能……；尽量做到……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "potential / dictionary",
+       "de": "Potential- / Grundform",
+       "zh": "可能形／辞书形"
+      }
+     },
+     {
+      "tl": "ようになる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary / ない form",
+       "de": "Grund- / ない-Form",
+       "zh": "辞书形／ない形"
+      }
+     },
+     {
+      "tl": "ようにする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ようになる: a change over time: 弾けるようになった",
+     "de": "ようになる: Wandel über Zeit: 弾けるようになった",
+     "zh": "ようになる：逐渐变化：弾けるようになった"
+    },
+    {
+     "en": "ようにする: effort to do or avoid",
+     "de": "ようにする: sich bemühen, etwas zu tun oder zu lassen",
+     "zh": "ようにする：努力做到或避免"
+    },
+    {
+     "en": "ようにしている: a habit you keep",
+     "de": "ようにしている: eine gepflegte Gewohnheit",
+     "zh": "ようにしている：坚持的习惯"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF152#1",
+     "tl": "出張が多くて、新幹線でも寝られるようになった。",
+     "tr": {
+      "en": "I travel so much for work that I can now sleep even on the bullet train.",
+      "de": "Ich bin so oft auf Dienstreise, dass ich jetzt sogar im Shinkansen schlafen kann.",
+      "zh": "出差多了，我现在在新干线上也能睡着了。"
+     },
+     "clip": "1650b6bd22546b443063818cdba459c0"
+    },
+    {
+     "ctx": "ja.gram.GF152#3",
+     "tl": "今後、同じ問題が起きないようにします。",
+     "tr": {
+      "en": "We will make sure the same problem does not happen again.",
+      "de": "Wir werden dafür sorgen, dass dasselbe Problem nicht wieder auftritt.",
+      "zh": "今后我们会注意不再发生同样的问题。"
+     },
+     "clip": "196b33171d47dcb488fa7f54b9fd7b0e"
+    },
+    {
+     "ctx": "ja.gram.GF152#8",
+     "tl": "健康のために、エレベーターではなく階段を使うようにしています。",
+     "tr": {
+      "en": "For my health, I make a point of using the stairs instead of the lift.",
+      "de": "Der Gesundheit zuliebe nehme ich bewusst die Treppe statt des Aufzugs.",
+      "zh": "为了健康，我尽量走楼梯而不坐电梯。"
+     },
+     "clip": "6bc12a30edbadd97fec06249a2daf905"
+    }
+   ],
+   "match": [
+    "ように"
+   ],
+   "mistake": {
+    "wrong": "自転車に乗れるになりました。",
+    "right": "自転車に乗れるようになりました。",
+    "why": {
+     "en": "A verb cannot take になる directly; put よう in between.",
+     "de": "Ein Verb kann nicht direkt になる bekommen; よう steht dazwischen.",
+     "zh": "动词不能直接接になる，中间要加よう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF146",
+    "label": "になる",
+    "text": {
+     "en": "になる follows nouns and な-adjectives; ようになる follows verbs.",
+     "de": "になる folgt Nomen und な-Adjektiven; ようになる folgt Verben.",
+     "zh": "になる接名词和な形容词；ようになる接动词。"
+    }
+   },
+   "note": {
+    "en": "For a decision say ことにする, not ようになる.",
+    "de": "Für einen Entschluss nimm ことにする, nicht ようになる.",
+    "zh": "表示决定用ことにする，不用ようになる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF153",
+   "label": "〜っぽい",
+   "gist": {
+    "en": "-ish: has the feel of it, often a bit negative.",
+    "de": "-lich: wirkt so, oft leicht abwertend.",
+    "zh": "有点像……，常略带贬义。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "っぽい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem / adj. stem",
+       "de": "ます- / Adj.-Stamm",
+       "zh": "动词／形容词词干"
+      }
+     },
+     {
+      "tl": "っぽい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Resemblance: 子どもっぽい, 水っぽい",
+     "de": "Ähnlichkeit: 子どもっぽい, 水っぽい",
+     "zh": "相似：子どもっぽい、水っぽい"
+    },
+    {
+     "en": "A tendency of character: 飽きっぽい",
+     "de": "Charakterzug: 飽きっぽい",
+     "zh": "性格倾向：飽きっぽい"
+    },
+    {
+     "en": "Casual guess: 事故っぽい",
+     "de": "Lockere Vermutung: 事故っぽい",
+     "zh": "口语推测：事故っぽい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF153#1",
+     "tl": "このお茶は、少し水っぽい味がいたします。",
+     "tr": {
+      "en": "This tea tastes a little watery.",
+      "de": "Dieser Tee schmeckt etwas wässrig.",
+      "zh": "这茶喝起来有点淡，像水一样。"
+     },
+     "clip": "62fd0331209c52591868c606db305ef2"
+    },
+    {
+     "ctx": "ja.gram.GF153#4",
+     "tl": "お客様は、商品が安っぽく見えると不満をおっしゃいました。",
+     "tr": {
+      "en": "The customer complained that the product looked cheap.",
+      "de": "Der Kunde beschwerte sich, dass das Produkt billig aussehe.",
+      "zh": "顾客抱怨说商品看起来很廉价。"
+     },
+     "clip": "b1d40d2eaf4deae655be1f358f5aaf9a"
+    },
+    {
+     "ctx": "ja.gram.GF153#7",
+     "tl": "弟は飽きっぽいから、新しい趣味もすぐやめちゃうと思う。",
+     "tr": {
+      "en": "My little brother gets bored easily, so I think he will soon drop his new hobby too.",
+      "de": "Mein kleiner Bruder verliert schnell das Interesse, er gibt sein neues Hobby bestimmt bald auf.",
+      "zh": "弟弟没长性，我觉得新爱好也很快就会放弃。"
+     },
+     "clip": "36f0f97794fa4a24b9d5124e0d960876"
+    }
+   ],
+   "match": [
+    "っぽ"
+   ],
+   "mistake": {
+    "wrong": "このネクタイは子どものっぽいです。",
+    "right": "このネクタイは子どもっぽいです。",
+    "why": {
+     "en": "っぽい sticks to the noun itself; no の.",
+     "de": "っぽい hängt direkt am Nomen, ohne の.",
+     "zh": "っぽい直接接名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G134",
+    "label": "らしい",
+    "text": {
+     "en": "子どもらしい: as a child should be. 子どもっぽい: childish.",
+     "de": "子どもらしい: kindlich, wie es sein soll. 子どもっぽい: kindisch.",
+     "zh": "子どもらしい是有孩子样；子どもっぽい是孩子气、幼稚。"
+    }
+   },
+   "note": {
+    "en": "大人っぽい is a compliment.",
+    "de": "大人っぽい ist ein Kompliment.",
+    "zh": "大人っぽい是称赞。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF154",
+   "label": "〜的（てき）",
+   "gist": {
+    "en": "Like “-ic, -al”: makes a な-adjective.",
+    "de": "Wie „-isch, -lich“: bildet ein な-Adjektiv.",
+    "zh": "相当于“……性的”，构成な形容词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "Sino-Japanese noun",
+       "de": "sinojap. Nomen",
+       "zh": "汉语词名词"
+      }
+     },
+     {
+      "tl": "的な"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "Sino-Japanese noun",
+       "de": "sinojap. Nomen",
+       "zh": "汉语词名词"
+      }
+     },
+     {
+      "tl": "的に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before a noun: 具体的な数字",
+     "de": "Vor Nomen: 具体的な数字",
+     "zh": "修饰名词：具体的な数字"
+    },
+    {
+     "en": "As an adverb: 積極的に参加する",
+     "de": "Als Adverb: 積極的に参加する",
+     "zh": "作副词：積極的に参加する"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF154#4",
+     "tl": "価格について、具体的な数字を教えていただけますか。",
+     "tr": {
+      "en": "Could you give me concrete figures on the price?",
+      "de": "Könnten Sie mir konkrete Zahlen zum Preis nennen?",
+      "zh": "关于价格，能告诉我具体数字吗？"
+     },
+     "clip": "006e59f058a75373787cfaf751a82a2c"
+    },
+    {
+     "ctx": "ja.gram.GF154#3",
+     "tl": "地域の住民が、積極的に清掃活動に参加しています。",
+     "tr": {
+      "en": "Local residents are actively taking part in the clean-up campaign.",
+      "de": "Die Anwohner beteiligen sich aktiv an der Reinigungsaktion.",
+      "zh": "当地居民积极参加清扫活动。"
+     },
+     "clip": "1cdb0cc923f12f5e0404147b2c0b5bc5"
+    },
+    {
+     "ctx": "ja.gram.GF154#2",
+     "tl": "今年の夏は、記録的な暑さだったね。",
+     "tr": {
+      "en": "This summer was record-breakingly hot, wasn't it?",
+      "de": "Dieser Sommer war ja rekordverdächtig heiß.",
+      "zh": "今年夏天热得破了纪录呢。"
+     },
+     "clip": "ac13a6ad2ac73b4a01347c10d8e13ce8"
+    }
+   ],
+   "match": [
+    "的"
+   ],
+   "mistake": {
+    "wrong": "経済的の問題があります。",
+    "right": "経済的な問題があります。",
+    "why": {
+     "en": "A 的 word is a な-adjective: な before a noun.",
+     "de": "Ein 的-Wort ist ein な-Adjektiv: vor Nomen steht な.",
+     "zh": "带的的词是な形容词，修饰名词用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF153",
+    "label": "っぽい",
+    "text": {
+     "en": "的 is neutral and bookish; っぽい is casual and impressionistic.",
+     "de": "的 ist neutral und sachlich; っぽい locker und gefühlsmäßig.",
+     "zh": "的客观、书面；っぽい口语、凭感觉。"
+    }
+   },
+   "note": {
+    "en": "Unlike Chinese 的, it never marks possession: “my book” is 私の本.",
+    "de": "Anders als chinesisches 的 nie Besitz: „mein Buch“ ist 私の本.",
+    "zh": "和中文“的”不同，不表示所属：“我的书”是私の本。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF155",
+   "label": "〜ば〜ほど",
+   "gist": {
+    "en": "The more …, the more …",
+    "de": "Je mehr …, desto …",
+    "zh": "越……越……"
+   },
+   "forms": [
+    [
+     {
+      "tl": "V ば-form"
+     },
+     {
+      "tl": "V (dictionary)"
+     },
+     {
+      "tl": "ほど"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adj",
+       "de": "い-Adj",
+       "zh": "い形"
+      }
+     },
+     {
+      "tl": "ければ"
+     },
+     {
+      "slot": {
+       "en": "い-adj",
+       "de": "い-Adj",
+       "zh": "い形"
+      }
+     },
+     {
+      "tl": "ほど"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj",
+       "de": "な-Adj",
+       "zh": "な形"
+      }
+     },
+     {
+      "tl": "なら"
+     },
+     {
+      "slot": {
+       "en": "な-adj",
+       "de": "な-Adj",
+       "zh": "な形"
+      }
+     },
+     {
+      "tl": "なほど"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "One thing grows with another",
+     "de": "Eines wächst mit dem anderen",
+     "zh": "一方随另一方增减"
+    },
+    {
+     "en": "Say the same word twice: すればするほど",
+     "de": "Dasselbe Wort zweimal: すればするほど",
+     "zh": "同一个词说两遍：すればするほど"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF155#3",
+     "tl": "この曲、練習すればするほど難しく感じるんだ。",
+     "tr": {
+      "en": "The more I practise this piece, the harder it feels.",
+      "de": "Je mehr ich dieses Stück übe, desto schwieriger kommt es mir vor.",
+      "zh": "这首曲子越练越觉得难。"
+     },
+     "clip": "f3a114883f0751cf34f76971baba542b"
+    },
+    {
+     "ctx": "ja.gram.GF155#4",
+     "tl": "原料は、量が多ければ多いほど価格が下がる見通しです。",
+     "tr": {
+      "en": "For raw materials, the larger the quantity, the lower the price is expected to be.",
+      "de": "Bei Rohstoffen dürfte der Preis umso niedriger sein, je größer die Menge ist.",
+      "zh": "原料预计数量越多，价格越低。"
+     },
+     "clip": "180f3e7ac8f13e228893e866f92fb48f"
+    },
+    {
+     "ctx": "ja.gram.GF155#1",
+     "tl": "夕方は、遅くなればなるほど車内が混雑いたします。",
+     "tr": {
+      "en": "In the evening, the later it gets, the more crowded the trains become.",
+      "de": "Abends werden die Züge umso voller, je später es wird.",
+      "zh": "傍晚越晚，车厢里就越拥挤。"
+     },
+     "clip": "a0b32261861222c5705ab40348675c77"
+    }
+   ],
+   "match": [
+    "ば.+ほど"
+   ],
+   "mistake": {
+    "wrong": "練習すれば練習ほど上手になります。",
+    "right": "練習すればするほど上手になります。",
+    "why": {
+     "en": "Before ほど repeat the verb in dictionary form: するほど.",
+     "de": "Vor ほど wiederholt man das Verb in der Grundform: するほど.",
+     "zh": "ほど前要重复动词的辞书形：するほど。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF151",
+    "label": "ほど",
+    "text": {
+     "en": "Plain ほど gives a degree; ば…ほど links two changes.",
+     "de": "Einfaches ほど nennt einen Grad; ば…ほど koppelt zwei Änderungen.",
+     "zh": "单用ほど说程度；ば…ほど连接两种变化。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF156",
+   "label": "〜がち",
+   "gist": {
+    "en": "Tends to happen, and that is not good.",
+    "de": "Neigt dazu, und das ist ungünstig.",
+    "zh": "往往……（多为不好的事）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "がち"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "がち"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Verbs: 遅れがち, 忘れがち",
+     "de": "Verben: 遅れがち, 忘れがち",
+     "zh": "动词：遅れがち、忘れがち"
+    },
+    {
+     "en": "A few nouns: 病気がち, 留守がち",
+     "de": "Einige Nomen: 病気がち, 留守がち",
+     "zh": "部分名词：病気がち、留守がち"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF156#1",
+     "tl": "寒い季節は体調を崩しがちですので、お気をつけください。",
+     "tr": {
+      "en": "People tend to fall ill in the cold season, so please take care.",
+      "de": "In der kalten Jahreszeit wird man leicht krank, passen Sie also auf sich auf.",
+      "zh": "寒冷的季节容易生病，请多保重。"
+     },
+     "clip": "33aafe07e05201de33763843f89486a7"
+    },
+    {
+     "ctx": "ja.gram.GF156#3",
+     "tl": "年末は配送が遅れがちだから、早めに送っといた。",
+     "tr": {
+      "en": "Deliveries tend to run late at the end of the year, so I sent it early.",
+      "de": "Zum Jahresende verspäten sich Lieferungen oft, deshalb habe ich früh verschickt.",
+      "zh": "年底配送容易延误，所以我提早寄出去了。"
+     },
+     "clip": "b5fa9909eb7925558dccdf6bb6bfc1c7"
+    },
+    {
+     "ctx": "ja.gram.GF156#5",
+     "tl": "出張が多いと、どうしても運動不足になりがちです。",
+     "tr": {
+      "en": "When you travel a lot for work, you inevitably tend not to get enough exercise.",
+      "de": "Wer viel auf Dienstreise ist, bewegt sich zwangsläufig zu wenig.",
+      "zh": "出差一多，难免容易运动不足。"
+     },
+     "clip": "cda48b6831d9cecd023510e3af45730a"
+    }
+   ],
+   "match": [
+    "がち"
+   ],
+   "mistake": {
+    "wrong": "年末は配送が遅れるがちです。",
+    "right": "年末は配送が遅れがちです。",
+    "why": {
+     "en": "がち attaches to the ます-stem: 遅れます → 遅れ.",
+     "de": "がち hängt am ます-Stamm: 遅れます → 遅れ.",
+     "zh": "がち接ます形词干：遅れます→遅れ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF149",
+    "label": "やすい",
+    "text": {
+     "en": "がち: it actually happens often. やすい: it is prone by nature.",
+     "de": "がち: Es passiert tatsächlich oft. やすい: Es kann leicht passieren.",
+     "zh": "がち是实际经常发生；やすい是本身容易发生。"
+    }
+   },
+   "note": {
+    "en": "Used like a な-adjective or noun: 遅れがちな, 遅れがちの.",
+    "de": "Wie な-Adjektiv oder Nomen: 遅れがちな, 遅れがちの.",
+    "zh": "用法同な形容词或名词：遅れがちな、遅れがちの。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF157",
+   "label": "Nだらけ",
+   "gist": {
+    "en": "Full of, covered with something unwanted.",
+    "de": "Voller (Unerwünschtem).",
+    "zh": "满是（令人不快的东西）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だらけだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だらけの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Dirt, mistakes, scratches, papers",
+     "de": "Schmutz, Fehler, Kratzer, Papierkram",
+     "zh": "脏东西、错误、划痕、文件等"
+    },
+    {
+     "en": "It sounds like a complaint",
+     "de": "Es klingt nach Klage",
+     "zh": "带有抱怨语气"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF157#2",
+     "tl": "課長の机、いつも書類だらけだよね。",
+     "tr": {
+      "en": "The section chief's desk is always buried in papers, isn't it?",
+      "de": "Der Schreibtisch des Abteilungsleiters ist immer voller Papiere.",
+      "zh": "科长的桌子上总是堆满了文件。"
+     },
+     "clip": "195ce8f32d43c44ea2e337f9e069de73"
+    },
+    {
+     "ctx": "ja.gram.GF157#3",
+     "tl": "雨の中、泥だらけの靴でお越しのお客様に、タオルをお渡ししました。",
+     "tr": {
+      "en": "We handed towels to guests who came in through the rain with muddy shoes.",
+      "de": "Gästen, die im Regen mit schlammigen Schuhen kamen, reichten wir Handtücher.",
+      "zh": "我们给冒雨穿着满是泥的鞋来店的客人递上了毛巾。"
+     },
+     "clip": "088820b5e8a850281e0cfa0f37fd5016"
+    },
+    {
+     "ctx": "ja.gram.GF157#5",
+     "tl": "昨日の台風で、庭が落ち葉だらけになったよ。",
+     "tr": {
+      "en": "Yesterday's typhoon left the garden full of fallen leaves.",
+      "de": "Nach dem Taifun gestern ist der Garten voller Laub.",
+      "zh": "昨天的台风过后，院子里满是落叶。"
+     },
+     "clip": "f4520ec032ce288ef7770fbae886dfda"
+    }
+   ],
+   "match": [
+    "だらけ"
+   ],
+   "mistake": {
+    "wrong": "雨で靴が泥のだらけになりました。",
+    "right": "雨で靴が泥だらけになりました。",
+    "why": {
+     "en": "だらけ joins the noun directly: 泥だらけ.",
+     "de": "だらけ hängt direkt am Nomen: 泥だらけ.",
+     "zh": "だらけ直接接名词：泥だらけ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G148",
+    "label": "まみれ",
+    "text": {
+     "en": "まみれ needs something that coats a surface; だらけ can also be counted things.",
+     "de": "まみれ braucht etwas, das haftet; だらけ geht auch mit Zählbarem.",
+     "zh": "まみれ指附着在表面；だらけ也可用于一个个的东西。"
+    }
+   },
+   "note": {
+    "en": "For welcome plenty say いっぱい.",
+    "de": "Für erfreuliche Fülle sag いっぱい.",
+    "zh": "好东西很多时用いっぱい。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF158",
+   "label": "〜っぱなし",
+   "gist": {
+    "en": "Done and then just left that way.",
+    "de": "Getan und dann einfach so gelassen.",
+    "zh": "做了之后就那么放着。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っぱなし"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Carelessness: 開けっぱなし, つけっぱなし",
+     "de": "Nachlässigkeit: 開けっぱなし, つけっぱなし",
+     "zh": "疏忽：開けっぱなし、つけっぱなし"
+    },
+    {
+     "en": "A tiring state that goes on: 立ちっぱなし",
+     "de": "Lästiger Dauerzustand: 立ちっぱなし",
+     "zh": "持续的累人状态：立ちっぱなし"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF158#1",
+     "tl": "出張中、ホテルの部屋の電気をつけっぱなしにしていました。",
+     "tr": {
+      "en": "During the business trip, I left the light on in my hotel room.",
+      "de": "Während der Dienstreise habe ich das Licht im Hotelzimmer brennen lassen.",
+      "zh": "出差期间，我一直开着酒店房间的灯没关。"
+     },
+     "clip": "a78bba9e4fdb9534438c49224ee5bb21"
+    },
+    {
+     "ctx": "ja.gram.GF158#2",
+     "tl": "朝の電車が混んでて、一時間ずっと立ちっぱなしだったよ。",
+     "tr": {
+      "en": "The morning train was packed, so I stood the whole hour.",
+      "de": "Der Morgenzug war voll, ich musste die ganze Stunde stehen.",
+      "zh": "早上的电车太挤了，我一直站了一个小时。"
+     },
+     "clip": "c783f8f5793d52b197c8343ca5efd6de"
+    },
+    {
+     "ctx": "ja.gram.GF158#5",
+     "tl": "倉庫のドア、開けっぱなしだったって連絡が来たよ。",
+     "tr": {
+      "en": "I got a message saying the warehouse door had been left open.",
+      "de": "Ich habe die Nachricht bekommen, dass die Lagertür offen gelassen wurde.",
+      "zh": "有人联系说仓库的门一直开着没关。"
+     },
+     "clip": "3c84e9974b47e0609af10eb09ecfe923"
+    }
+   ],
+   "match": [
+    "っぱなし"
+   ],
+   "mistake": {
+    "wrong": "電気をつけるっぱなしにしました。",
+    "right": "電気をつけっぱなしにしました。",
+    "why": {
+     "en": "っぱなし takes the ます-stem: つけます → つけ.",
+     "de": "っぱなし steht am ます-Stamm: つけます → つけ.",
+     "zh": "っぱなし接ます形词干：つけます→つけ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G157",
+    "label": "〜かけ",
+    "text": {
+     "en": "開けっぱなし: left open. 開けかけ: only partly opened.",
+     "de": "開けっぱなし: offen gelassen. 開けかけ: erst halb geöffnet.",
+     "zh": "開けっぱなし是开着不管；開けかけ是刚开到一半。"
+    }
+   },
+   "note": {
+    "en": "On purpose and in order: たままにする or ておく.",
+    "de": "Absichtlich und in Ordnung: たままにする oder ておく.",
+    "zh": "有意保持某状态用たままにする或ておく。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF159",
+   "label": "〜一方だ",
+   "gist": {
+    "en": "Keeps getting more so, in one direction only.",
+    "de": "Nimmt immer weiter zu (oder ab).",
+    "zh": "一个劲儿地……、越来越……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "change verb (dictionary)",
+       "de": "Änderungsverb (Grundform)",
+       "zh": "表变化的动词（辞书形）"
+      }
+     },
+     {
+      "tl": "一方だ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A trend with no turn in sight",
+     "de": "Ein Trend ohne Wende in Sicht",
+     "zh": "看不到转机的趋势"
+    },
+    {
+     "en": "With 増える, 上がる, 減る, 〜くなる",
+     "de": "Mit 増える, 上がる, 減る, 〜くなる",
+     "zh": "常接増える、上がる、減る、〜くなる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF159#1",
+     "tl": "駅の利用者は、毎年増える一方です。",
+     "tr": {
+      "en": "The number of station users keeps rising every year.",
+      "de": "Die Zahl der Bahnhofsnutzer steigt Jahr für Jahr immer weiter.",
+      "zh": "车站的使用者每年都在不断增加。"
+     },
+     "clip": "d0e8fa9e2753df316aaef222b1ca7559"
+    },
+    {
+     "ctx": "ja.gram.GF159#4",
+     "tl": "原料価格は、昨年から上がる一方です。",
+     "tr": {
+      "en": "Raw material prices have kept rising since last year.",
+      "de": "Die Rohstoffpreise steigen seit letztem Jahr unaufhörlich.",
+      "zh": "原料价格从去年开始一直在上涨。"
+     },
+     "clip": "770723bddb62a9877c27bb7c25073c35"
+    },
+    {
+     "ctx": "ja.gram.GF159#3",
+     "tl": "練習を休むうちに、彼の腕は落ちる一方だった。",
+     "tr": {
+      "en": "While he skipped practice, his skills kept getting worse.",
+      "de": "Während er das Training ausfallen ließ, wurde er immer schlechter.",
+      "zh": "在他不去练习的期间，他的水平一路下滑。"
+     },
+     "clip": "cc6ad06bd14abd9aa5b054448286ac6a"
+    }
+   ],
+   "match": [
+    "一方"
+   ],
+   "mistake": {
+    "wrong": "駅の利用者は増えている一方です。",
+    "right": "駅の利用者は増える一方です。",
+    "why": {
+     "en": "Before 一方だ use the dictionary form, not ている.",
+     "de": "Vor 一方だ steht die Grundform, nicht ている.",
+     "zh": "一方だ前用辞书形，不用ている。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF155",
+    "label": "ば〜ほど",
+    "text": {
+     "en": "一方だ is a trend over time; ば…ほど ties it to a cause.",
+     "de": "一方だ ist ein Trend; ば…ほど koppelt ihn an eine Bedingung.",
+     "zh": "一方だ是趋势；ば…ほど是随条件变化。"
+    }
+   },
+   "note": {
+    "en": "Mostly bad news. 一方で in mid-sentence means “on the other hand”.",
+    "de": "Meist Ungünstiges. 一方で im Satz heißt „andererseits“.",
+    "zh": "多用于不好的事。句中的一方で是“另一方面”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G144",
+   "label": "〜がちな・になりがち",
+   "gist": {
+    "en": "A recurring slip: easily ends up …",
+    "de": "Ein wiederkehrender Patzer: passiert leicht.",
+    "zh": "容易变得……、常常会……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / な-adj",
+       "de": "Nomen / な-Adj",
+       "zh": "名词／な形"
+      }
+     },
+     {
+      "tl": "になりがち"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "がちな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "〜になりがち: slide into a state",
+     "de": "〜になりがち: in einen Zustand rutschen",
+     "zh": "〜になりがち：容易陷入某状态"
+    },
+    {
+     "en": "Gentle apology or warning at work",
+     "de": "Sanfte Entschuldigung oder Warnung im Beruf",
+     "zh": "工作中委婉道歉或提醒"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G144#1",
+     "tl": "出張が続くと、どうしても食事が不規則になりがちです。",
+     "tr": {
+      "en": "When business trips keep coming, my meals tend to become irregular.",
+      "de": "Wenn eine Dienstreise auf die andere folgt, werden die Mahlzeiten leicht unregelmäßig.",
+      "zh": "出差一多，饮食就容易变得不规律。"
+     },
+     "clip": "5d2e0766a2584d3d9891e2935a647f6b"
+    },
+    {
+     "ctx": "ja.gram.G144#2",
+     "tl": "雨の日の朝は電車が遅れがちだから、早めに家を出よう。",
+     "tr": {
+      "en": "Trains tend to run late on rainy mornings, so let's leave home early.",
+      "de": "An Regenmorgen haben die Züge oft Verspätung, also lass uns früher losgehen.",
+      "zh": "下雨天的早上电车容易晚点，我们早点出门吧。"
+     },
+     "clip": "2be0ea8d2f3683bfe739458e3d86912d"
+    },
+    {
+     "ctx": "ja.gram.G144#4",
+     "tl": "練習が忙しいと、つい道具の手入れを忘れがちです。",
+     "tr": {
+      "en": "When practice gets busy, I tend to forget to look after my equipment.",
+      "de": "Wenn das Training stressig ist, vergesse ich leicht, meine Ausrüstung zu pflegen.",
+      "zh": "练习一忙，就容易忘记保养工具。"
+     },
+     "clip": "1e33995a86d32e9168cf987dc1ef041e"
+    }
+   ],
+   "match": [
+    "がち"
+   ],
+   "mistake": {
+    "wrong": "最近、食事が不規則になるがちです。",
+    "right": "最近、食事が不規則になりがちです。",
+    "why": {
+     "en": "なる becomes its ます-stem なり before がち.",
+     "de": "なる steht vor がち im ます-Stamm なり.",
+     "zh": "なる接がち时要用ます形词干なり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G145",
+    "label": "〜気味",
+    "text": {
+     "en": "がち: how often. 気味: a slight state right now.",
+     "de": "がち: wie oft. 気味: leichter Zustand im Moment.",
+     "zh": "がち说频率；気味说眼下的轻微状态。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G145",
+   "label": "〜気味（ぎみ）",
+   "gist": {
+    "en": "A touch of it: slightly, these days.",
+    "de": "Ein Hauch davon: leicht, zurzeit.",
+    "zh": "有点儿……的感觉。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "気味"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "気味"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Body and mood: 風邪気味, 疲れ気味",
+     "de": "Körper und Laune: 風邪気味, 疲れ気味",
+     "zh": "身体和心情：風邪気味、疲れ気味"
+    },
+    {
+     "en": "Trends: 上がり気味, 遅れ気味",
+     "de": "Trends: 上がり気味, 遅れ気味",
+     "zh": "趋势：上がり気味、遅れ気味"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G145#4",
+     "tl": "昨日から風邪気味なので、明日の午前に診察の予約をお願いできますか。",
+     "tr": {
+      "en": "I've had a slight cold since yesterday, so could I book an appointment for tomorrow morning?",
+      "de": "Ich bin seit gestern leicht erkältet. Könnte ich für morgen Vormittag einen Termin bekommen?",
+      "zh": "我从昨天开始有点感冒，可以预约明天上午的门诊吗？"
+     },
+     "clip": "dd71e0802a48cddd5cb27553befcbeca"
+    },
+    {
+     "ctx": "ja.gram.G145#3",
+     "tl": "最近また物価が上がり気味だって、ニュースで言ってたよ。",
+     "tr": {
+      "en": "The news said prices have been creeping up again lately.",
+      "de": "In den Nachrichten hieß es, die Preise ziehen in letzter Zeit wieder leicht an.",
+      "zh": "新闻里说最近物价又有点上涨的趋势。"
+     },
+     "clip": "076d73f92d8fbeb8751fb2249fd1da50"
+    },
+    {
+     "ctx": "ja.gram.G145#5",
+     "tl": "ここのところ寝不足気味でしたが、この枕にしてからよく眠れます。",
+     "tr": {
+      "en": "I'd been a bit short on sleep lately, but since switching to this pillow I sleep well.",
+      "de": "Ich hatte in letzter Zeit eher zu wenig Schlaf, aber seit ich dieses Kissen habe, schlafe ich gut.",
+      "zh": "最近我有点睡眠不足，但换了这个枕头以后睡得很好。"
+     },
+     "clip": "5a002523e581d8ff32c050e8ed5cd753"
+    }
+   ],
+   "match": [
+    "気味"
+   ],
+   "mistake": {
+    "wrong": "最近、ちょっと太る気味です。",
+    "right": "最近、ちょっと太り気味です。",
+    "why": {
+     "en": "気味 attaches to the ます-stem: 太ります → 太り.",
+     "de": "気味 hängt am ます-Stamm: 太ります → 太り.",
+     "zh": "気味接ます形词干：太ります→太り。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G144",
+    "label": "〜がち",
+    "text": {
+     "en": "風邪気味: slightly ill now. 風邪をひきがち: often catches colds.",
+     "de": "風邪気味: etwas angeschlagen. 風邪をひきがち: oft erkältet.",
+     "zh": "風邪気味是有点感冒；風邪をひきがち是常感冒。"
+    }
+   },
+   "note": {
+    "en": "Not for strong states, and mostly unwelcome ones.",
+    "de": "Nicht für starke Zustände; meist Unerwünschtes.",
+    "zh": "不用于程度很重的状态，多指不理想的情况。"
+   }
+  },
+  {
+   "unit": "ja.gram.G146",
+   "label": "〜げ",
+   "gist": {
+    "en": "With an air of …: how someone seems to feel.",
+    "de": "Mit …er Miene: wie jemand wirkt.",
+    "zh": "带着……的神情。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "adjective stem",
+       "de": "Adjektivstamm",
+       "zh": "形容词词干"
+      }
+     },
+     {
+      "tl": "げに"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective stem",
+       "de": "Adjektivstamm",
+       "zh": "形容词词干"
+      }
+     },
+     {
+      "tl": "げな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Looks and voices: 不安げな声",
+     "de": "Blicke und Stimmen: 不安げな声",
+     "zh": "神情和声音：不安げな声"
+    },
+    {
+     "en": "Narrative and polished writing",
+     "de": "Erzählungen und gehobene Texte",
+     "zh": "叙述和书面语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G146#1",
+     "tl": "隣のおばあさんは、満開の桜を見て嬉しげにほほえみました。",
+     "tr": {
+      "en": "The old lady next door smiled happily at the cherry trees in full bloom.",
+      "de": "Die alte Dame von nebenan lächelte fröhlich beim Anblick der voll blühenden Kirschbäume.",
+      "zh": "邻居老奶奶看着盛开的樱花，开心地笑了。"
+     },
+     "clip": "5551bd3f9ce04bb2b313eb4fe8d7b922"
+    },
+    {
+     "ctx": "ja.gram.G146#2",
+     "tl": "電話の向こうの担当者は、どこか不安げな声だったらしい。",
+     "tr": {
+      "en": "Apparently the person on the other end of the phone sounded somewhat uneasy.",
+      "de": "Der Ansprechpartner am Telefon klang offenbar etwas besorgt.",
+      "zh": "听说电话那头的负责人声音有些不安。"
+     },
+     "clip": "2a4f419f4cda635add6abe0178769e1f"
+    },
+    {
+     "ctx": "ja.gram.G146#8",
+     "tl": "受付の方は、何か言いたげな表情をしておりました。",
+     "tr": {
+      "en": "The receptionist had a look as if she wanted to say something.",
+      "de": "Die Dame am Empfang sah aus, als wolle sie etwas sagen.",
+      "zh": "前台的人露出一副欲言又止的表情。"
+     },
+     "clip": "c38bbb21b54c7172f8194fcb4ac707ed"
+    }
+   ],
+   "match": [
+    "げ[なに]"
+   ],
+   "mistake": {
+    "wrong": "彼は寂しいげに笑いました。",
+    "right": "彼は寂しげに笑いました。",
+    "why": {
+     "en": "The い-adjective loses い before げ.",
+     "de": "Das い-Adjektiv verliert vor げ sein い.",
+     "zh": "い形容词去掉い再接げ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF137",
+    "label": "stem＋そう",
+    "text": {
+     "en": "そう is everyday “looks”; げ is literary and about inner feelings.",
+     "de": "そう ist alltäglich; げ ist gehoben und meint innere Gefühle.",
+     "zh": "そう是日常的“看起来”；げ较文雅，多写内心情绪。"
+    }
+   },
+   "note": {
+    "en": "Use it about others, not about your own feelings.",
+    "de": "Nur über andere, nicht über eigene Gefühle.",
+    "zh": "用于描写别人，不用于说自己的感受。"
+   }
+  },
+  {
+   "unit": "ja.gram.G147",
+   "label": "〜っぽい（性質）",
+   "gist": {
+    "en": "How something feels, or what someone is prone to.",
+    "de": "Wie sich etwas anfühlt oder wozu man neigt.",
+    "zh": "某种质感或性格倾向。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "っぽい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っぽい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Taste and feel: 油っぽい, 湿っぽい",
+     "de": "Geschmack und Gefühl: 油っぽい, 湿っぽい",
+     "zh": "口感和触感：油っぽい、湿っぽい"
+    },
+    {
+     "en": "Character: 忘れっぽい, 飽きっぽい, 怒りっぽい",
+     "de": "Charakter: 忘れっぽい, 飽きっぽい, 怒りっぽい",
+     "zh": "性格：忘れっぽい、飽きっぽい、怒りっぽい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G147#1",
+     "tl": "検査室で袋を開けると、茶葉が少し湿っぽかった。",
+     "tr": {
+      "en": "When I opened the bag in the lab, the tea leaves were a bit damp.",
+      "de": "Als ich die Tüte im Prüflabor öffnete, waren die Teeblätter etwas feucht.",
+      "zh": "在检验室打开袋子时，茶叶有点潮。"
+     },
+     "clip": "9bf6624e6a525399849f619a76506e66"
+    },
+    {
+     "ctx": "ja.gram.G147#3",
+     "tl": "このスープ、ちょっと油っぽいので、次は少なめにしてもらえますか。",
+     "tr": {
+      "en": "This soup is a bit oily, so could you make it lighter next time?",
+      "de": "Die Suppe ist etwas fettig. Könnten Sie beim nächsten Mal weniger Öl nehmen?",
+      "zh": "这汤有点油腻，下次能少放点吗？"
+     },
+     "clip": "3208a737f72af63775ca9f287c1004f5"
+    },
+    {
+     "ctx": "ja.gram.G147#5",
+     "tl": "ご依頼の『春っぽい』パッケージ案を三点添付いたします。",
+     "tr": {
+      "en": "Please find attached three \"spring-like\" package designs as requested.",
+      "de": "Anbei erhalten Sie wie gewünscht drei Verpackungsentwürfe mit „frühlingshafter“ Anmutung.",
+      "zh": "附上您要求的三款“有春天感”的包装方案。"
+     },
+     "clip": "c36e9e2814bfbd722ffd2475c3e342e4"
+    }
+   ],
+   "match": [
+    "っぽ"
+   ],
+   "mistake": {
+    "wrong": "彼は飽きっぽいな性格です。",
+    "right": "彼は飽きっぽい性格です。",
+    "why": {
+     "en": "っぽい words are い-adjectives: no な before a noun.",
+     "de": "っぽい-Wörter sind い-Adjektive: kein な vor Nomen.",
+     "zh": "っぽい构成い形容词，修饰名词不加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G144",
+    "label": "〜がち",
+    "text": {
+     "en": "忘れっぽい: a forgetful character. 忘れがち: tends to get forgotten.",
+     "de": "忘れっぽい: vergesslicher Charakter. 忘れがち: wird leicht vergessen.",
+     "zh": "忘れっぽい是性格健忘；忘れがち是容易忘掉（某事）。"
+    }
+   },
+   "note": {
+    "en": "Casual in tone; in formal writing choose another wording.",
+    "de": "Locker im Ton; förmlich besser anders formulieren.",
+    "zh": "偏口语，正式文章宜换说法。"
+   }
+  },
+  {
+   "unit": "ja.gram.G148",
+   "label": "Nまみれ",
+   "gist": {
+    "en": "Coated all over in something messy.",
+    "de": "Von oben bis unten beschmiert.",
+    "zh": "浑身沾满（脏东西）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まみれになる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まみれの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Sweat, mud, dust, sauce, blood",
+     "de": "Schweiß, Schlamm, Staub, Soße, Blut",
+     "zh": "汗、泥、灰尘、酱汁、血等"
+    },
+    {
+     "en": "Figurative in set phrases: 借金まみれ",
+     "de": "Übertragen in Wendungen: 借金まみれ",
+     "zh": "固定说法中可作比喻：借金まみれ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G148#4",
+     "tl": "猛暑の中、作業員は汗まみれで作業を続けています。",
+     "tr": {
+      "en": "In the scorching heat, the workers carry on, drenched in sweat.",
+      "de": "In der Gluthitze arbeiten die Arbeiter schweißgebadet weiter.",
+      "zh": "酷暑中，工人们汗流浃背地继续作业。"
+     },
+     "clip": "cee3504280c370b3f63b57e318e5d09e"
+    },
+    {
+     "ctx": "ja.gram.G148#3",
+     "tl": "雨の中を歩いたせいで、新しい靴が泥まみれになってしまいました。",
+     "tr": {
+      "en": "Because I walked in the rain, my new shoes got covered in mud.",
+      "de": "Weil ich im Regen gelaufen bin, waren meine neuen Schuhe voller Schlamm.",
+      "zh": "因为在雨中走路，新鞋沾满了泥。"
+     },
+     "clip": "790501348b141ad45bb7401d8e8e32a2"
+    },
+    {
+     "ctx": "ja.gram.G148#1",
+     "tl": "引っ越しの片付けで、週末はほこりまみれでした。",
+     "tr": {
+      "en": "Clearing up after the move, I was covered in dust all weekend.",
+      "de": "Beim Aufräumen nach dem Umzug war ich das ganze Wochenende voller Staub.",
+      "zh": "搬家收拾东西，整个周末都满身是灰。"
+     },
+     "clip": "b44c87c63de68ac1b8b4d9c9583adfa4"
+    }
+   ],
+   "match": [
+    "まみれ"
+   ],
+   "mistake": {
+    "wrong": "汗のまみれになって働きました。",
+    "right": "汗まみれになって働きました。",
+    "why": {
+     "en": "まみれ is joined straight to the noun.",
+     "de": "まみれ wird direkt ans Nomen gehängt.",
+     "zh": "まみれ直接接在名词后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G149",
+    "label": "だらけ",
+    "text": {
+     "en": "泥まみれ: smeared with mud. Scratches are usually 傷だらけ, not まみれ.",
+     "de": "泥まみれ: verschmiert. Kratzer sind meist 傷だらけ, nicht まみれ.",
+     "zh": "泥まみれ是沾满泥；划痕一般说傷だらけ，不说まみれ。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G149",
+   "label": "Nだらけの",
+   "gist": {
+    "en": "Riddled with it: many of them, everywhere.",
+    "de": "Übersät: überall und viel zu viel davon.",
+    "zh": "到处都是、一大堆。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だらけの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だらけだった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Describing a bad condition: 傷だらけの箱",
+     "de": "Mängel beschreiben: 傷だらけの箱",
+     "zh": "描述糟糕状态：傷だらけの箱"
+    },
+    {
+     "en": "In complaints and reports",
+     "de": "In Reklamationen und Berichten",
+     "zh": "用于投诉和报告"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G149#1",
+     "tl": "届いた箱が傷だらけだったため、写真を添付いたします。",
+     "tr": {
+      "en": "The box arrived covered in damage, so I am attaching photos.",
+      "de": "Der Karton kam voller Beschädigungen an, daher hänge ich Fotos an.",
+      "zh": "收到的箱子满是破损，现附上照片。"
+     },
+     "clip": "b40c57a546e22f304f08c275c3909f96"
+    },
+    {
+     "ctx": "ja.gram.G149#2",
+     "tl": "試飲会が終わると、テーブルの上は茶葉だらけだった。",
+     "tr": {
+      "en": "When the tasting was over, the table was strewn with tea leaves.",
+      "de": "Als die Verkostung vorbei war, lagen überall auf dem Tisch Teeblätter.",
+      "zh": "试饮会结束后，桌子上到处都是茶叶。"
+     },
+     "clip": "94a3d0772e298157c68da3a12e7fd688"
+    },
+    {
+     "ctx": "ja.gram.G149#3",
+     "tl": "台風の後、道路は泥だらけとなり、出張者の移動にも影響が出た。",
+     "tr": {
+      "en": "After the typhoon the roads were covered in mud, which also affected business travellers.",
+      "de": "Nach dem Taifun waren die Straßen voller Schlamm, was auch Geschäftsreisende beeinträchtigte.",
+      "zh": "台风过后道路满是泥泞，出差人员的行程也受到了影响。"
+     },
+     "clip": "64e26726cfec74646e8091e1a6177e3d"
+    }
+   ],
+   "match": [
+    "だらけ"
+   ],
+   "mistake": {
+    "wrong": "道路は泥がだらけになりました。",
+    "right": "道路は泥だらけになりました。",
+    "why": {
+     "en": "No particle between the noun and だらけ.",
+     "de": "Zwischen Nomen und だらけ steht keine Partikel.",
+     "zh": "名词和だらけ之间不加助词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G148",
+    "label": "まみれ",
+    "text": {
+     "en": "だらけ: scattered all over. まみれ: stuck to a surface.",
+     "de": "だらけ: überall verteilt. まみれ: an der Oberfläche klebend.",
+     "zh": "だらけ是到处都有；まみれ是沾在表面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G150",
+   "label": "Nずくめ",
+   "gist": {
+    "en": "Nothing but: from start to end all the same.",
+    "de": "Nichts als; durch und durch.",
+    "zh": "清一色、尽是……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ずくめ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Fixed words: いいことずくめ, 黒ずくめ",
+     "de": "Feste Wörter: いいことずくめ, 黒ずくめ",
+     "zh": "固定搭配：いいことずくめ、黒ずくめ"
+    },
+    {
+     "en": "Also 規則ずくめ (rules everywhere), ごちそうずくめ",
+     "de": "Auch 規則ずくめ (lauter Regeln), ごちそうずくめ",
+     "zh": "还有規則ずくめ（净是规定）、ごちそうずくめ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G150#4",
+     "tl": "今日はいいことずくめで、電車も座れたんだ。",
+     "tr": {
+      "en": "Today was all good things—I even got a seat on the train.",
+      "de": "Heute lief alles gut, ich habe sogar einen Sitzplatz im Zug bekommen.",
+      "zh": "今天净是好事，连电车上都有座位。"
+     },
+     "clip": "3e22c9762fead90b841ae11088978479"
+    },
+    {
+     "ctx": "ja.gram.G150#7",
+     "tl": "昨日は結婚式で、おめでたいことずくめの一日でした。",
+     "tr": {
+      "en": "Yesterday was a wedding, a day full of nothing but happy events.",
+      "de": "Gestern war eine Hochzeit, ein Tag voller freudiger Ereignisse.",
+      "zh": "昨天是婚礼，满是喜事的一天。"
+     },
+     "clip": "4ab3728685a741fb41da424f788f1ae9"
+    },
+    {
+     "ctx": "ja.gram.G150#8",
+     "tl": "彼はいつも黒ずくめの服を着ています。",
+     "tr": {
+      "en": "He always dresses entirely in black.",
+      "de": "Er trägt immer ganz in Schwarz.",
+      "zh": "他总是穿一身黑。"
+     },
+     "clip": "8f936948c0e1d6bd5691d9ca2de798ae"
+    }
+   ],
+   "match": [
+    "ずくめ"
+   ],
+   "mistake": {
+    "wrong": "彼はいつも黒いずくめの服を着ています。",
+    "right": "彼はいつも黒ずくめの服を着ています。",
+    "why": {
+     "en": "ずくめ needs a noun: the colour is 黒, not 黒い.",
+     "de": "ずくめ braucht ein Nomen: die Farbe ist 黒, nicht 黒い.",
+     "zh": "ずくめ接名词：颜色要用黒，不用黒い。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G149",
+    "label": "だらけ",
+    "text": {
+     "en": "いいことずくめ: all good. 傷だらけ: messy and bad.",
+     "de": "いいことずくめ: nur Gutes. 傷だらけ: unschön und schlecht.",
+     "zh": "いいことずくめ尽是好事；傷だらけ是糟糕的杂乱。"
+    }
+   },
+   "note": {
+    "en": "Works only with certain nouns, so learn the common pairs.",
+    "de": "Geht nur mit bestimmten Nomen; lerne die üblichen.",
+    "zh": "只能接部分名词，宜记常用搭配。"
+   }
+  },
+  {
+   "unit": "ja.gram.G151",
+   "label": "Nめく",
+   "gist": {
+    "en": "Begins to have the air of …",
+    "de": "Bekommt einen Hauch von …",
+    "zh": "带有……的气息。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "めく"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "めいた"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Seasons arriving: 春めく, 秋めく",
+     "de": "Nahende Jahreszeit: 春めく, 秋めく",
+     "zh": "季节将至：春めく、秋めく"
+    },
+    {
+     "en": "A manner: 謎めいた, 冗談めいた",
+     "de": "Eine Art: 謎めいた, 冗談めいた",
+     "zh": "某种意味：謎めいた、冗談めいた"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "日差しがだいぶ春めいてきましたね。",
+     "tr": {
+      "en": "The sunshine is starting to feel like spring.",
+      "de": "Die Sonne fühlt sich schon recht frühlingshaft an.",
+      "zh": "阳光已经很有春天的感觉了。"
+     }
+    },
+    {
+     "tl": "彼の話し方には、どこか謎めいたところがある。",
+     "tr": {
+      "en": "There is something mysterious about the way he talks.",
+      "de": "Seine Art zu reden hat etwas Rätselhaftes.",
+      "zh": "他说话的方式带着几分神秘。"
+     }
+    },
+    {
+     "tl": "部長は冗談めいた口調で注意した。",
+     "tr": {
+      "en": "The manager gave the warning in a half-joking tone.",
+      "de": "Der Chef rügte in halb scherzhaftem Ton.",
+      "zh": "部长用半开玩笑的口气提醒了一下。"
+     }
+    }
+   ],
+   "match": [
+    "めい|めく|めき"
+   ],
+   "mistake": {
+    "wrong": "日差しが春のめいてきました。",
+    "right": "日差しが春めいてきました。",
+    "why": {
+     "en": "めく fuses with the noun; nothing comes between.",
+     "de": "めく verschmilzt mit dem Nomen; nichts steht dazwischen.",
+     "zh": "めく和名词连成一个词，中间不加任何成分。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G134",
+    "label": "らしい",
+    "text": {
+     "en": "春らしい: properly spring-like. 春めく: spring is just showing.",
+     "de": "春らしい: typisch Frühling. 春めく: Der Frühling kündigt sich an.",
+     "zh": "春らしい是很像春天；春めく是渐渐有了春意。"
+    }
+   },
+   "note": {
+    "en": "Only some nouns allow it, and it sounds literary.",
+    "de": "Nur bei wenigen Nomen; klingt gehoben.",
+    "zh": "只接少数名词，偏书面。"
+   }
+  },
+  {
+   "unit": "ja.gram.G152",
+   "label": "〜ぶり",
+   "gist": {
+    "en": "After a gap of …; also: the way someone does it.",
+    "de": "Nach …; auch: die Art, etwas zu tun.",
+    "zh": "时隔……；也指做事的样子。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "length of time",
+       "de": "Zeitspanne",
+       "zh": "时间长度"
+      }
+     },
+     {
+      "tl": "ぶりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ぶり"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Again after a long break: 五年ぶり",
+     "de": "Nach langer Pause wieder: 五年ぶり",
+     "zh": "时隔很久再次：五年ぶり"
+    },
+    {
+     "en": "Manner: 働きぶり, 話しぶり",
+     "de": "Art und Weise: 働きぶり, 話しぶり",
+     "zh": "样子：働きぶり、話しぶり"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G152#4",
+     "tl": "昨日、高校の友だちに五年ぶりに会ったよ！",
+     "tr": {
+      "en": "Yesterday I met a high school friend for the first time in five years!",
+      "de": "Gestern habe ich einen Schulfreund nach fünf Jahren wiedergesehen!",
+      "zh": "昨天我见到了五年没见的高中朋友！"
+     },
+     "clip": "45d23a5d5a18d55b74c66cbcf5132a70"
+    },
+    {
+     "ctx": "ja.gram.G152#7",
+     "tl": "先週、三年ぶりに故郷へ帰りました。",
+     "tr": {
+      "en": "Last week I went back to my hometown for the first time in three years.",
+      "de": "Letzte Woche bin ich zum ersten Mal seit drei Jahren in meine Heimat gefahren.",
+      "zh": "上周我时隔三年回了老家。"
+     },
+     "clip": "a53f89c269261f5769cfae7e4cd3dd7b"
+    },
+    {
+     "ctx": "ja.gram.G152#8",
+     "tl": "祖父の元気な働きぶりには、いつも驚かされます。",
+     "tr": {
+      "en": "I'm always amazed at how energetically my grandfather works.",
+      "de": "Ich staune immer wieder, wie tatkräftig mein Großvater arbeitet.",
+      "zh": "爷爷那精神抖擞的工作劲头总是让我吃惊。"
+     },
+     "clip": "c4eeefe52009fd8b492c412d3a3edc08"
+    }
+   ],
+   "match": [
+    "ぶり"
+   ],
+   "mistake": {
+    "wrong": "五年の間ぶりに友だちに会いました。",
+    "right": "五年ぶりに友だちに会いました。",
+    "why": {
+     "en": "ぶり follows the length of time directly.",
+     "de": "ぶり folgt direkt auf die Zeitspanne.",
+     "zh": "时间长度后直接接ぶり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G153",
+    "label": "〜きり",
+    "text": {
+     "en": "五年ぶりに会った: met again. 五年前に会ったきり: not since.",
+     "de": "五年ぶりに: wieder getroffen. 会ったきり: seither nicht mehr.",
+     "zh": "五年ぶり是时隔五年又见；会ったきり是此后再没见。"
+    }
+   },
+   "note": {
+    "en": "It is not “every”: once every three days is 三日に一回. 久しぶり: long time no see.",
+    "de": "Nicht „alle“: alle drei Tage ist 三日に一回. 久しぶり: lange her.",
+    "zh": "不表示“每”：三天一次是三日に一回。久しぶり是好久不见。"
+   }
+  },
+  {
+   "unit": "ja.gram.G153",
+   "label": "〜たきり・Nきり",
+   "gist": {
+    "en": "Since then nothing more; or: only this.",
+    "de": "Seitdem nichts mehr; oder: nur das.",
+    "zh": "……之后就再没有；仅仅。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "V (た-form)"
+     },
+     {
+      "tl": "きり"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "きり / っきり"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "〜たきり: the expected next step never came",
+     "de": "〜たきり: Der erwartete nächste Schritt blieb aus",
+     "zh": "〜たきり：该有的后续一直没有"
+    },
+    {
+     "en": "Nきり: just this: 一本きり",
+     "de": "Nきり: nur das: 一本きり",
+     "zh": "Nきり：只有：一本きり"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G153#1",
+     "tl": "その装置は、一度修理したきり、誰も点検していなかった。",
+     "tr": {
+      "en": "That device had been repaired once and never inspected by anyone since.",
+      "de": "Das Gerät wurde einmal repariert und danach von niemandem mehr geprüft.",
+      "zh": "那台装置只修过一次，之后就再没人检查过。"
+     },
+     "clip": "93f21065b7a5e52e45ddb9d5b5f79cfa"
+    },
+    {
+     "ctx": "ja.gram.G153#2",
+     "tl": "課長、朝出かけたきり、まだ戻ってないんだって。",
+     "tr": {
+      "en": "The section chief went out this morning and apparently still hasn't come back.",
+      "de": "Der Gruppenleiter ist heute Morgen weggegangen und angeblich noch nicht zurück.",
+      "zh": "听说科长早上出去以后就一直没回来。"
+     },
+     "clip": "83dfc74b050084c47bbb4e6722071260"
+    },
+    {
+     "ctx": "ja.gram.G153#5",
+     "tl": "去年の冬に一回降ったきり、今年はまだ雪を見てないよ。",
+     "tr": {
+      "en": "It snowed once last winter and that was it; I haven't seen snow this year.",
+      "de": "Letzten Winter hat es einmal geschneit, und seitdem habe ich keinen Schnee mehr gesehen.",
+      "zh": "去年冬天只下过一次雪，今年还没见过雪呢。"
+     },
+     "clip": "3eaea8821181906a85fb44c887e817d8"
+    }
+   ],
+   "match": [
+    "きり"
+   ],
+   "mistake": {
+    "wrong": "彼とは去年会うきり、連絡がありません。",
+    "right": "彼とは去年会ったきり、連絡がありません。",
+    "why": {
+     "en": "“Since” needs the past form: 会ったきり.",
+     "de": "„Seit“ verlangt die Vergangenheitsform: 会ったきり.",
+     "zh": "表示“之后再没”要用た形：会ったきり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G154",
+    "label": "〜っぱなし",
+    "text": {
+     "en": "きり: nothing followed. っぱなし: something was left as it was.",
+     "de": "きり: Danach kam nichts. っぱなし: Etwas blieb liegen.",
+     "zh": "きり是此后没有下文；っぱなし是放着不管。"
+    }
+   },
+   "note": {
+    "en": "Speech often has っきり.",
+    "de": "Gesprochen oft っきり.",
+    "zh": "口语常说っきり。"
+   }
+  },
+  {
+   "unit": "ja.gram.G154",
+   "label": "〜っぱなし（継続）",
+   "gist": {
+    "en": "Still left so, or going on and on.",
+    "de": "Noch immer so gelassen oder pausenlos.",
+    "zh": "一直放着，或持续不停。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っぱなし"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っぱなしにする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Left unattended: 水を出しっぱなし",
+     "de": "Unbeaufsichtigt: 水を出しっぱなし",
+     "zh": "放着不管：水を出しっぱなし"
+    },
+    {
+     "en": "Going on non-stop: 上がりっぱなし, 動きっぱなし",
+     "de": "Pausenlos: 上がりっぱなし, 動きっぱなし",
+     "zh": "不停地：上がりっぱなし、動きっぱなし"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G154#2",
+     "tl": "工場の機械が夜も動きっぱなしなので、点検の日程を決めましょう。",
+     "tr": {
+      "en": "The factory machines run nonstop even at night, so let's set a date for maintenance.",
+      "de": "Die Maschinen in der Fabrik laufen auch nachts ununterbrochen, legen wir also einen Wartungstermin fest.",
+      "zh": "工厂的机器晚上也一直开着，我们定一下检修日程吧。"
+     },
+     "clip": "a1974d02f72d3ccd60c98cc4c74546c1"
+    },
+    {
+     "ctx": "ja.gram.G154#3",
+     "tl": "最近は物価が上がりっぱなしで、本当に困るよ。",
+     "tr": {
+      "en": "Lately prices just keep going up. It's a real problem.",
+      "de": "In letzter Zeit steigen die Preise ständig, das ist echt ärgerlich.",
+      "zh": "最近物价一直涨个不停，真让人头疼。"
+     },
+     "clip": "6f1f190ce0a70c8a32497a59cd468d17"
+    },
+    {
+     "ctx": "ja.gram.G154#7",
+     "tl": "また水を出しっぱなしにしてたよ。気をつけてね。",
+     "tr": {
+      "en": "You left the water running again. Be careful.",
+      "de": "Du hast schon wieder das Wasser laufen lassen. Pass auf.",
+      "zh": "你又把水开着没关了，注意点啊。"
+     },
+     "clip": "0b732d9f30c559c19eaf68622f4ed231"
+    }
+   ],
+   "match": [
+    "っぱなし"
+   ],
+   "mistake": {
+    "wrong": "窓を開けたっぱなしで寝ました。",
+    "right": "窓を開けっぱなしで寝ました。",
+    "why": {
+     "en": "Use the ます-stem 開け, not the た-form.",
+     "de": "Nimm den ます-Stamm 開け, nicht die た-Form.",
+     "zh": "要用ます形词干開け，不用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G153",
+    "label": "〜きり",
+    "text": {
+     "en": "出しっぱなし: still running, unattended. 出たきり: left and not back.",
+     "de": "出しっぱなし: läuft unbeachtet weiter. 出たきり: weg und nicht zurück.",
+     "zh": "っぱなし是状态一直持续；たきり是之后再无下文。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G155",
+   "label": "〜がたい",
+   "gist": {
+    "en": "Hard to accept or imagine; near impossible.",
+    "de": "Kaum zu glauben oder hinzunehmen.",
+    "zh": "难以……（心理上几乎做不到）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "がたい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Feelings and judgement: 信じがたい, 許しがたい",
+     "de": "Gefühl und Urteil: 信じがたい, 許しがたい",
+     "zh": "情感与判断：信じがたい、許しがたい"
+    },
+    {
+     "en": "Praise: 忘れがたい, 代えがたい",
+     "de": "Auch als Lob: 忘れがたい, 代えがたい",
+     "zh": "称赞：忘れがたい、代えがたい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G155#2",
+     "tl": "二時間も止まったままなんて、ちょっと信じがたいニュースだ。",
+     "tr": {
+      "en": "Being stopped for two whole hours is pretty hard-to-believe news.",
+      "de": "Zwei Stunden Stillstand, das ist eine ziemlich unglaubliche Nachricht.",
+      "zh": "整整停了两个小时，真是难以置信的新闻。"
+     },
+     "clip": "9e7d0fb3daa26a121870663fe5d79b22"
+    },
+    {
+     "ctx": "ja.gram.G155#3",
+     "tl": "このようなミスは、弊社として許しがたいことでございます。",
+     "tr": {
+      "en": "Such a mistake is something our company finds unforgivable.",
+      "de": "Ein solcher Fehler ist für unser Unternehmen unverzeihlich.",
+      "zh": "这样的失误，对本公司来说是难以容忍的。"
+     },
+     "clip": "fda641dec064f68050025947bae8323f"
+    },
+    {
+     "ctx": "ja.gram.G155#7",
+     "tl": "若いうちに海外で働いた経験は、何にも代えがたいものでございます。",
+     "tr": {
+      "en": "The experience of working abroad while young is something nothing can replace.",
+      "de": "Die Erfahrung, in jungen Jahren im Ausland gearbeitet zu haben, ist durch nichts zu ersetzen.",
+      "zh": "年轻时在海外工作的经历，是任何东西都难以替代的。"
+     },
+     "clip": "e8bbef24e9bb176064c22f4bec3762bd"
+    }
+   ],
+   "match": [
+    "がた"
+   ],
+   "mistake": {
+    "wrong": "それは信じるがたい話です。",
+    "right": "それは信じがたい話です。",
+    "why": {
+     "en": "がたい joins the ます-stem: 信じます → 信じ.",
+     "de": "がたい steht am ます-Stamm: 信じます → 信じ.",
+     "zh": "がたい接ます形词干：信じます→信じ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G156",
+    "label": "〜づらい・にくい",
+    "text": {
+     "en": "がたい is about the mind; physical trouble takes にくい or づらい.",
+     "de": "がたい betrifft den Kopf; Körperliches nimmt にくい oder づらい.",
+     "zh": "がたい指心理上；身体上的困难用にくい或づらい。"
+    }
+   },
+   "note": {
+    "en": "Mostly formal, with a limited set of verbs.",
+    "de": "Meist gehoben, nur mit bestimmten Verben.",
+    "zh": "多用于书面，能接的动词有限。"
+   }
+  },
+  {
+   "unit": "ja.gram.G156",
+   "label": "〜づらい／にくい",
+   "gist": {
+    "en": "Hard to do: uncomfortable, or just awkward.",
+    "de": "Schwer zu tun: unangenehm oder unhandlich.",
+    "zh": "不好做：心里别扭或操作不便。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "づらい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "にくい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "づらい: you feel the strain: 断りづらい",
+     "de": "づらい: Man spürt die Überwindung: 断りづらい",
+     "zh": "づらい：自己感到为难：断りづらい"
+    },
+    {
+     "en": "にくい: the thing makes it hard: つながりにくい",
+     "de": "にくい: Es liegt an der Sache: つながりにくい",
+     "zh": "にくい：客观上不易：つながりにくい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G156#1",
+     "tl": "友達の誘いは、どうしても断りづらいです。",
+     "tr": {
+      "en": "I always find it hard to turn down invitations from friends.",
+      "de": "Einladungen von Freunden kann ich einfach schlecht ablehnen.",
+      "zh": "朋友的邀请，我总是很难拒绝。"
+     },
+     "clip": "df1c7ca0f663d147d1abdd30cb78f9b9"
+    },
+    {
+     "ctx": "ja.gram.G156#2",
+     "tl": "あの病院、電話がつながりにくいんだよね。",
+     "tr": {
+      "en": "That clinic's phone line is hard to get through to.",
+      "de": "Bei dieser Praxis kommt man telefonisch schwer durch.",
+      "zh": "那家医院的电话很难打通。"
+     },
+     "clip": "b1d77675c38ca8e7b7f215d07219cd25"
+    },
+    {
+     "ctx": "ja.gram.G156#3",
+     "tl": "文字が小さく、説明書がたいへん読みづらいです。",
+     "tr": {
+      "en": "The print is small, so the manual is very hard to read.",
+      "de": "Die Schrift ist klein, daher ist die Anleitung sehr schwer zu lesen.",
+      "zh": "字太小，说明书非常难读。"
+     },
+     "clip": "fa20970a3f1c2263d3019573e2a4c23e"
+    }
+   ],
+   "match": [
+    "づら|にく"
+   ],
+   "mistake": {
+    "wrong": "友達の誘いは断るづらいです。",
+    "right": "友達の誘いは断りづらいです。",
+    "why": {
+     "en": "づらい follows the ます-stem: 断り.",
+     "de": "づらい folgt dem ます-Stamm: 断り.",
+     "zh": "づらい接ます形词干：断り。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G155",
+    "label": "〜がたい",
+    "text": {
+     "en": "断りづらい: awkward to refuse. 信じがたい: can hardly be believed.",
+     "de": "断りづらい: Absagen fällt schwer. 信じがたい: kaum zu glauben.",
+     "zh": "断りづらい是不好开口拒绝；信じがたい是难以置信。"
+    }
+   },
+   "note": {
+    "en": "Events without will take only にくい: 雨が降りにくい.",
+    "de": "Willenlose Vorgänge nur にくい: 雨が降りにくい.",
+    "zh": "无意志的现象只用にくい：雨が降りにくい。"
+   }
+  },
+  {
+   "unit": "ja.gram.G157",
+   "label": "〜かけ・かける",
+   "gist": {
+    "en": "Started but not finished; about to.",
+    "de": "Angefangen, nicht fertig; gerade dabei.",
+    "zh": "做到一半；刚要……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かけの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かける"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Half done: 飲みかけのお茶",
+     "de": "Halb fertig: 飲みかけのお茶",
+     "zh": "做到一半：飲みかけのお茶"
+    },
+    {
+     "en": "Just beginning: 何か言いかけた",
+     "de": "Gerade ansetzen: 何か言いかけた",
+     "zh": "刚开了个头：何か言いかけた"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G157#5",
+     "tl": "飲みかけのお茶は、冷めないうちにどうぞ。",
+     "tr": {
+      "en": "Please finish your half-drunk tea before it gets cold.",
+      "de": "Trinken Sie Ihren angefangenen Tee doch, bevor er kalt wird.",
+      "zh": "喝了一半的茶，请趁热喝完。"
+     },
+     "clip": "bb290a79d8d91e4db395ec64c33e12b3"
+    },
+    {
+     "ctx": "ja.gram.G157#3",
+     "tl": "この本、一度は読みかけでやめたけど、後半がすごく面白い。",
+     "tr": {
+      "en": "I once gave up on this book halfway, but the second half is really good.",
+      "de": "Dieses Buch hatte ich einmal halb gelesen liegen lassen, aber die zweite Hälfte ist super spannend.",
+      "zh": "这本书我曾读到一半放下了，可后半部分特别有意思。"
+     },
+     "clip": "fe57a05731886ce51f84b9d9646dc528"
+    },
+    {
+     "ctx": "ja.gram.G157#1",
+     "tl": "友人に何か言いかけて、私はそのまま黙りました。",
+     "tr": {
+      "en": "I started to say something to my friend, then fell silent.",
+      "de": "Ich setzte an, meinem Freund etwas zu sagen, und verstummte dann.",
+      "zh": "我刚要对朋友说什么，就沉默了。"
+     },
+     "clip": "8d98cac6bd79b513a30eef6061c7d4a2"
+    }
+   ],
+   "match": [
+    "かけ"
+   ],
+   "mistake": {
+    "wrong": "これは飲むかけのお茶です。",
+    "right": "これは飲みかけのお茶です。",
+    "why": {
+     "en": "かけ is added to the ます-stem: 飲みます → 飲み.",
+     "de": "かけ kommt an den ます-Stamm: 飲みます → 飲み.",
+     "zh": "かけ接ます形词干：飲みます→飲み。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF148",
+    "label": "〜始める",
+    "text": {
+     "en": "始める: it gets going. かける: it breaks off or has only just begun.",
+     "de": "始める: Es geht los. かける: Es bricht früh ab oder beginnt erst.",
+     "zh": "始める表示开始进行；かける表示刚开头或中途停下。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,2259 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C05",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Only, about, as far as",
+  "de": "Nur, etwa, bis",
+  "zh": "限定与范围"
+ },
+ "purpose": {
+  "en": "Words that set limits and ranges: only, about, from … to, and formal ways to say how far something reaches.",
+  "de": "Wörter für Grenzen und Spannen: nur, etwa, von … bis und förmliche Arten zu sagen, wie weit etwas reicht.",
+  "zh": "表示限定和范围：只、大约、从……到，以及说明“波及多远”的书面说法。"
+ },
+ "table": {
+  "head": [
+   {
+    "tl": "だけ"
+   },
+   {
+    "tl": "しか～ない"
+   },
+   {
+    "tl": "ばかり"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "a plain limit",
+     "de": "schlichte Grenze",
+     "zh": "单纯限定"
+    },
+    {
+     "en": "too little",
+     "de": "zu wenig",
+     "zh": "嫌少"
+    },
+    {
+     "en": "too much of one",
+     "de": "zu viel vom Gleichen",
+     "zh": "过于偏重"
+    }
+   ],
+   [
+    {
+     "en": "positive verb",
+     "de": "bejaht",
+     "zh": "多接肯定"
+    },
+    {
+     "en": "negative verb",
+     "de": "verneint",
+     "zh": "接否定"
+    },
+    {
+     "en": "often a complaint",
+     "de": "oft Kritik",
+     "zh": "常带不满"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF092",
+   "label": "から～まで",
+   "gist": {
+    "en": "From a starting point to an end point.",
+    "de": "Von einem Start bis zu einem Ende.",
+    "zh": "从……到……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "まで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Time, place or range",
+     "de": "Zeit, Ort oder Spanne",
+     "zh": "时间、地点或范围"
+    },
+    {
+     "en": "Either half can stand alone",
+     "de": "Jede Hälfte geht auch allein",
+     "zh": "两部分也可单独使用"
+    },
+    {
+     "en": "Before a noun add の: からまでの",
+     "de": "Vor einem Nomen mit の: からまでの",
+     "zh": "修饰名词时加の：～から～までの"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF092#1",
+     "tl": "出張は、月曜日から金曜日までの五日間でした。",
+     "tr": {
+      "en": "The business trip was five days, from Monday to Friday.",
+      "de": "Die Geschäftsreise dauerte fünf Tage, von Montag bis Freitag.",
+      "zh": "出差从星期一到星期五，共五天。"
+     },
+     "clip": "57c3389d8af352277ee0ece6b2383fd1"
+    },
+    {
+     "ctx": "ja.gram.GF092#2",
+     "tl": "この電車は、次の駅から終点まで各駅に止まります。",
+     "tr": {
+      "en": "From the next station to the last stop, this train stops at every station.",
+      "de": "Ab der nächsten Station bis zur Endstation hält dieser Zug an jedem Bahnhof.",
+      "zh": "本次电车从下一站到终点站每站都停。"
+     },
+     "clip": "d69b4432bdc21023f13ef079baecc9e9"
+    },
+    {
+     "ctx": "ja.gram.GF092#4",
+     "tl": "練習は、毎週土曜日の一時から三時までです。",
+     "tr": {
+      "en": "Practice is every Saturday from one to three o'clock.",
+      "de": "Das Training ist jeden Samstag von eins bis drei.",
+      "zh": "练习时间是每周六一点到三点。"
+     },
+     "clip": "14c9bcf8530d2883be5685655984446c"
+    }
+   ],
+   "match": [
+    "まで"
+   ],
+   "mistake": {
+    "wrong": "五時まで書類を出してください。締め切りです。",
+    "right": "五時までに書類を出してください。締め切りです。",
+    "why": {
+     "en": "A deadline needs までに. まで means “the whole time until”.",
+     "de": "Eine Frist braucht までに. まで heißt „die ganze Zeit bis“.",
+     "zh": "截止时间要用までに；まで表示一直持续到。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G060",
+    "label": "～に至るまで",
+    "text": {
+     "en": "に至るまで stresses that even the far end is included.",
+     "de": "に至るまで betont: sogar das äußerste Ende zählt.",
+     "zh": "に至るまで强调连最末端也包括在内。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF093",
+   "label": "～だけ",
+   "gist": {
+    "en": "Only this, nothing more.",
+    "de": "Nur das, nicht mehr.",
+    "zh": "只、仅。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "だけ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけ"
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "tl": "/"
+     },
+     {
+      "tl": "に"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A plain limit, usually with a positive verb",
+     "de": "Schlichte Grenze, meist mit bejahtem Verb",
+     "zh": "单纯的限定，多接肯定"
+    },
+    {
+     "en": "が and を may follow it or drop; に, で go before or after",
+     "de": "が, を folgen danach oder entfallen; に, で davor oder danach",
+     "zh": "が、を接在后面或省略；に、で可前可后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF093#1",
+     "tl": "その日、友達は水だけ飲んで、何も食べませんでした。",
+     "tr": {
+      "en": "That day, my friend only drank water and ate nothing.",
+      "de": "An dem Tag hat mein Freund nur Wasser getrunken und nichts gegessen.",
+      "zh": "那天朋友只喝了水，什么也没吃。"
+     },
+     "clip": "d7aef8e73527569f5f137eaf26efdbe4"
+    },
+    {
+     "ctx": "ja.gram.GF093#2",
+     "tl": "この病院は、午前中だけ予約ができます。",
+     "tr": {
+      "en": "At this hospital, you can book appointments only in the morning.",
+      "de": "In diesem Krankenhaus kann man nur vormittags Termine buchen.",
+      "zh": "这家医院只有上午可以预约。"
+     },
+     "clip": "e184b2d4a8541d6615f7a3c868ff716b"
+    },
+    {
+     "ctx": "ja.gram.GF093#3",
+     "tl": "このアプリ、無料なのは最初の一か月だけだよ。",
+     "tr": {
+      "en": "This app is only free for the first month.",
+      "de": "Die App ist nur im ersten Monat kostenlos.",
+      "zh": "这个应用只有第一个月免费哦。"
+     },
+     "clip": "ffcb2d05937fbce4f725014f82199b65"
+    }
+   ],
+   "match": [
+    "だけ"
+   ],
+   "mistake": {
+    "wrong": "水をだけ飲みました。",
+    "right": "水だけを飲みました。",
+    "why": {
+     "en": "を comes after だけ, never before it.",
+     "de": "を steht nach だけ, nie davor.",
+     "zh": "を要放在だけ后面，不能在前。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF095",
+    "label": "～しか～ない",
+    "text": {
+     "en": "しか needs a negative and feels like “too little”.",
+     "de": "しか verlangt Verneinung und klingt nach „zu wenig“.",
+     "zh": "しか要接否定，带“太少”的语气。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF094",
+   "label": "～ぐらい・くらい",
+   "gist": {
+    "en": "About this much; to this degree.",
+    "de": "Ungefähr so viel; in diesem Maß.",
+    "zh": "大约；到……程度。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     },
+     {
+      "tl": "ぐらい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     },
+     {
+      "tl": "くらい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rough amounts: time spans, counts, weight",
+     "de": "Ungefähre Mengen: Dauer, Anzahl, Gewicht",
+     "zh": "大概的量：时长、数量、重量"
+    },
+    {
+     "en": "For a clock time, ごろ is the careful choice",
+     "de": "Für Uhrzeiten ist ごろ die saubere Wahl",
+     "zh": "表示几点时，规范说法用ごろ"
+    },
+    {
+     "en": "ぐらい and くらい mean the same",
+     "de": "ぐらい und くらい sind gleich",
+     "zh": "ぐらい和くらい意思相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF094#1",
+     "tl": "おばあちゃんの家まで、車で一時間ぐらいだよ。",
+     "tr": {
+      "en": "It's about an hour by car to Grandma's house.",
+      "de": "Bis zu Omas Haus sind es mit dem Auto etwa eine Stunde.",
+      "zh": "到奶奶家开车大约一个小时。"
+     },
+     "clip": "2c246947d59ba6cbbe03b924a5915f1e"
+    },
+    {
+     "ctx": "ja.gram.GF094#2",
+     "tl": "駅に着くまで、あと十分くらいかかります。",
+     "tr": {
+      "en": "It will take about ten more minutes to get to the station.",
+      "de": "Bis zum Bahnhof dauert es noch etwa zehn Minuten.",
+      "zh": "到车站还要大约十分钟。"
+     },
+     "clip": "fe9486a8fc9ba1405d122ae04067b75a"
+    },
+    {
+     "ctx": "ja.gram.GF094#3",
+     "tl": "予約の時間の十五分ぐらい前に来てください。",
+     "tr": {
+      "en": "Please come about fifteen minutes before your appointment time.",
+      "de": "Bitte kommen Sie etwa fünfzehn Minuten vor Ihrem Termin.",
+      "zh": "请在预约时间前十五分钟左右到。"
+     },
+     "clip": "2e787147362587305b1cf719eaca062f"
+    }
+   ],
+   "match": [
+    "ぐらい",
+    "くらい"
+   ],
+   "mistake": {
+    "wrong": "昨日は三時間ごろ勉強しました。",
+    "right": "昨日は三時間ぐらい勉強しました。",
+    "why": {
+     "en": "ごろ is for a point in time; a length takes ぐらい.",
+     "de": "ごろ ist für Zeitpunkte; Dauer braucht ぐらい.",
+     "zh": "ごろ指时间点，时长要用ぐらい。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF105",
+    "label": "数量＋も",
+    "text": {
+     "en": "も says “that is a lot”; ぐらい just estimates.",
+     "de": "も heißt „so viel!“; ぐらい schätzt nur.",
+     "zh": "も表示“竟有这么多”，ぐらい只是估计。"
+    }
+   },
+   "note": {
+    "en": "三時ぐらい for “around three” is common in casual speech.",
+    "de": "三時ぐらい („gegen drei“) ist umgangssprachlich üblich.",
+    "zh": "口语中常说三時ぐらい（三点左右）。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF095",
+   "label": "～しか～ない",
+   "gist": {
+    "en": "Nothing but this, and that feels too little.",
+    "de": "Nichts außer dem, und das ist wenig.",
+    "zh": "只有……（嫌少）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "しか"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "しかない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Always with a negative verb",
+     "de": "Immer mit verneintem Verb",
+     "zh": "必须接否定形"
+    },
+    {
+     "en": "Replaces が and を",
+     "de": "Ersetzt が und を",
+     "zh": "代替が、を"
+    },
+    {
+     "en": "Verb + しかない: no other choice",
+     "de": "Verb + しかない: es bleibt nichts anderes",
+     "zh": "动词＋しかない：只好"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF095#1",
+     "tl": "サンプルは、もう三つしかなかった。",
+     "tr": {
+      "en": "There were only three samples left.",
+      "de": "Es waren nur noch drei Proben übrig.",
+      "zh": "样品只剩三个了。"
+     },
+     "clip": "988039ec6112a888bf72aee7358b556c"
+    },
+    {
+     "ctx": "ja.gram.GF095#2",
+     "tl": "社内の会議室は、二つしかありません。",
+     "tr": {
+      "en": "There are only two meeting rooms in the office.",
+      "de": "Im Büro gibt es nur zwei Besprechungsräume.",
+      "zh": "公司里只有两个会议室。"
+     },
+     "clip": "c3a64c53e2ef249675c56385b0f9833b"
+    },
+    {
+     "ctx": "ja.gram.GF095#3",
+     "tl": "すみません、今日はカレーしかないんです。",
+     "tr": {
+      "en": "Sorry, today we only have curry.",
+      "de": "Entschuldigung, heute haben wir nur Curry.",
+      "zh": "不好意思，今天只有咖喱。"
+     },
+     "clip": "85cdbe56a561e3decd0dcf4bf6a72d31"
+    }
+   ],
+   "match": [
+    "しか"
+   ],
+   "mistake": {
+    "wrong": "財布に百円しかあります。",
+    "right": "財布に百円しかありません。",
+    "why": {
+     "en": "しか cannot take a positive verb.",
+     "de": "しか verträgt kein bejahtes Verb.",
+     "zh": "しか后面不能用肯定形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "だけ is neutral; しか complains about the amount.",
+     "de": "だけ ist neutral; しか bedauert die Menge.",
+     "zh": "だけ中性，しか嫌数量少。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF096",
+   "label": "～ずつ",
+   "gist": {
+    "en": "The same amount each time or for each one.",
+    "de": "Jedes Mal oder pro Person gleich viel.",
+    "zh": "每次／每人各……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     },
+     {
+      "tl": "ずつ"
+     }
+    ],
+    [
+     {
+      "tl": "少し"
+     },
+     {
+      "tl": "ずつ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Share out: two per person",
+     "de": "Verteilen: zwei pro Person",
+     "zh": "分配：每人两个"
+    },
+    {
+     "en": "Step by step: 少しずつ",
+     "de": "Schritt für Schritt: 少しずつ",
+     "zh": "逐步：少しずつ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF096#1",
+     "tl": "ケーキを買って、友達と半分ずつ食べた。",
+     "tr": {
+      "en": "I bought a cake and shared it half-and-half with a friend.",
+      "de": "Ich kaufte einen Kuchen und teilte ihn mit einem Freund halbe-halbe.",
+      "zh": "我买了蛋糕，和朋友一人一半吃了。"
+     },
+     "clip": "f2a998f7f3dbb59ea9f6862c1713648b"
+    },
+    {
+     "ctx": "ja.gram.GF096#3",
+     "tl": "毎日少しずつ使っていますが、まだ半分残っています。",
+     "tr": {
+      "en": "I use it a little each day, but half is still left.",
+      "de": "Ich benutze es jeden Tag ein bisschen, aber die Hälfte ist noch übrig.",
+      "zh": "我每天用一点，但还剩一半。"
+     },
+     "clip": "9bd989a3612a1c84f5d0db9565cbee66"
+    },
+    {
+     "ctx": "ja.gram.GF096#5",
+     "tl": "当日は、三種類のお茶を一杯ずつお出しします。",
+     "tr": {
+      "en": "On the day, we will serve one cup each of three kinds of tea.",
+      "de": "Am Tag servieren wir je eine Tasse von drei Teesorten.",
+      "zh": "当天会给每位端上三种茶各一杯。"
+     },
+     "clip": "5a822d035a6c3468a251e75511f38dc7"
+    }
+   ],
+   "match": [
+    "ずつ"
+   ],
+   "mistake": {
+    "wrong": "一人に二つをずつ配ります。",
+    "right": "一人に二つずつ配ります。",
+    "why": {
+     "en": "ずつ sits directly after the number; no を between.",
+     "de": "ずつ steht direkt hinter der Zahl, ohne を.",
+     "zh": "ずつ直接接在数量后，中间不加を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "一つずつ: one each time. 一つだけ: only one in all.",
+     "de": "一つずつ: jeweils eins. 一つだけ: insgesamt nur eins.",
+     "zh": "一つずつ是每次一个，一つだけ是总共只有一个。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF097",
+   "label": "～ばかり",
+   "gist": {
+    "en": "Nothing but this, again and again.",
+    "de": "Immer nur das.",
+    "zh": "净是、老是……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ばかり"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "ばかりいる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Too much of one thing, often with a complaint",
+     "de": "Zu viel vom Gleichen, oft mit Kritik",
+     "zh": "某事过多，常带不满"
+    },
+    {
+     "en": "V-て + ばかりいる: does nothing else",
+     "de": "V-て + ばかりいる: tut nichts anderes",
+     "zh": "て形＋ばかりいる：光做……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF097#1",
+     "tl": "弟は週末、ゲームばかりしています。",
+     "tr": {
+      "en": "My little brother does nothing but play games on weekends.",
+      "de": "Mein kleiner Bruder spielt am Wochenende nur Videospiele.",
+      "zh": "弟弟周末光玩游戏。"
+     },
+     "clip": "d44c0d89c1e0b30678f51c585244f296"
+    },
+    {
+     "ctx": "ja.gram.GF097#2",
+     "tl": "最近、コンビニの弁当ばかり食べてるよ。",
+     "tr": {
+      "en": "Lately I've been eating nothing but convenience-store lunches.",
+      "de": "In letzter Zeit esse ich nur Fertigessen aus dem Supermarkt.",
+      "zh": "最近我老是吃便利店的便当。"
+     },
+     "clip": "ddbae40263d5a5cdc0144afee6ea3b83"
+    },
+    {
+     "ctx": "ja.gram.GF097#3",
+     "tl": "夜は眠れなくて、甘いものばかり食べてしまいます。",
+     "tr": {
+      "en": "I can't sleep at night and end up eating only sweets.",
+      "de": "Nachts kann ich nicht schlafen und esse dann nur Süßes.",
+      "zh": "晚上睡不着，总是吃甜食。"
+     },
+     "clip": "58c12b37129c3172214171f222b8258d"
+    }
+   ],
+   "match": [
+    "ばかり"
+   ],
+   "mistake": {
+    "wrong": "弟は漫画を読むてばかりいる。",
+    "right": "弟は漫画を読んでばかりいる。",
+    "why": {
+     "en": "ばかりいる follows the て-form: 読んで.",
+     "de": "ばかりいる folgt auf die て-Form: 読んで.",
+     "zh": "ばかりいる要接て形：読んで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "だけ states a limit; ばかり judges a habit.",
+     "de": "だけ nennt eine Grenze; ばかり bewertet eine Gewohnheit.",
+     "zh": "だけ只说范围，ばかり评价某种倾向。"
+    }
+   },
+   "note": {
+    "en": "V-た + ばかり is another pattern: “just did”.",
+    "de": "V-た + ばかり ist etwas anderes: „gerade eben“.",
+    "zh": "た形＋ばかり是另一个意思：“刚刚”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF098",
+   "label": "できるだけ",
+   "gist": {
+    "en": "As much as possible / as much as you can.",
+    "de": "So viel wie möglich / wie man kann.",
+    "zh": "尽量；能……多少就……多少。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "できるだけ"
+     },
+     {
+      "slot": {
+       "en": "adverb / verb",
+       "de": "Adverb / Verb",
+       "zh": "副词／动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "potential verb",
+       "de": "Potenzialverb",
+       "zh": "可能动词"
+      }
+     },
+     {
+      "tl": "だけ"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "できるだけ: as … as possible",
+     "de": "できるだけ: möglichst",
+     "zh": "できるだけ：尽可能"
+    },
+    {
+     "en": "食べられるだけ食べる: eat all you can",
+     "de": "食べられるだけ食べる: essen, so viel geht",
+     "zh": "食べられるだけ食べる：能吃多少吃多少"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF098#1",
+     "tl": "できるだけ早く帰るようにしています。",
+     "tr": {
+      "en": "I try to go home as early as I can.",
+      "de": "Ich versuche, so früh wie möglich nach Hause zu gehen.",
+      "zh": "我尽量早点回家。"
+     },
+     "clip": "c177dffd0196581a0abdfa9769e7302e"
+    },
+    {
+     "ctx": "ja.gram.GF098#2",
+     "tl": "今日は、食べられるだけ食べよう！",
+     "tr": {
+      "en": "Today let's eat as much as we can!",
+      "de": "Heute essen wir, so viel wir können!",
+      "zh": "今天能吃多少就吃多少吧！"
+     },
+     "clip": "885b93abd2e13a9547896925bf6e5494"
+    },
+    {
+     "ctx": "ja.gram.GF098#3",
+     "tl": "お客様のご希望に、できるだけお応えします。",
+     "tr": {
+      "en": "We will meet your wishes as far as we possibly can.",
+      "de": "Wir erfüllen Ihre Wünsche, so gut wir können.",
+      "zh": "我们会尽量满足您的要求。"
+     },
+     "clip": "3881c815a815ac25ae7d3950cd10db03"
+    }
+   ],
+   "match": [
+    "だけ"
+   ],
+   "mistake": {
+    "wrong": "できるまで早く返事します。",
+    "right": "できるだけ早く返事します。",
+    "why": {
+     "en": "“As … as possible” is だけ; まで means “until”.",
+     "de": "„Möglichst“ ist だけ; まで heißt „bis“.",
+     "zh": "“尽可能”用だけ，まで是“直到”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "After a potential verb, だけ means “to the limit”, not “only”.",
+     "de": "Nach Potenzialverben heißt だけ „bis zur Grenze“, nicht „nur“.",
+     "zh": "可能动词后的だけ表示“到极限”，不是“只”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF099",
+   "label": "～に限る・限り・限って",
+   "gist": {
+    "en": "Three uses: nothing beats it, only for, of all times.",
+    "de": "Dreierlei: nichts geht darüber, nur für, ausgerechnet.",
+    "zh": "三种用法：最好、仅限、偏偏。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / verb",
+       "de": "Nomen / Verb",
+       "zh": "名词／动词"
+      }
+     },
+     {
+      "tl": "に限る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限り"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限って"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "に限る: my favourite choice",
+     "de": "に限る: am besten ist …",
+     "zh": "に限る：最好是……"
+    },
+    {
+     "en": "に限り: a rule for one group or day",
+     "de": "に限り: Regel für Gruppe oder Tag",
+     "zh": "に限り：限定对象或日期"
+    },
+    {
+     "en": "に限って: bad luck strikes just then",
+     "de": "に限って: Pech genau dann",
+     "zh": "に限って：偏偏那时出事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF099#1",
+     "tl": "疲れた週末は、近所の温泉でのんびりするに限るね。",
+     "tr": {
+      "en": "On a tiring weekend, nothing beats relaxing at the local hot spring.",
+      "de": "Wenn man am Wochenende erschöpft ist, geht nichts über Entspannung im Onsen in der Nähe.",
+      "zh": "累了的周末，最好就是去附近的温泉悠闲一下。"
+     },
+     "clip": "b387f4f5279f116aa538f878611289dd"
+    },
+    {
+     "ctx": "ja.gram.GF099#2",
+     "tl": "初回のご注文に限り、送料を無料とさせていただきます。",
+     "tr": {
+      "en": "For first orders only, we offer free shipping.",
+      "de": "Nur für Erstbestellungen ist der Versand kostenlos.",
+      "zh": "仅限首次订购，免收运费。"
+     },
+     "clip": "827e8254c460c317fa7d2724b2bb5473"
+    },
+    {
+     "ctx": "ja.gram.GF099#3",
+     "tl": "急いでいる日に限って、検査装置が止まるんです。",
+     "tr": {
+      "en": "Of all days, the inspection machine stops on the days we are in a hurry.",
+      "de": "Ausgerechnet an Tagen, an denen wir es eilig haben, fällt das Prüfgerät aus.",
+      "zh": "偏偏在赶时间的日子，检测设备就停了。"
+     },
+     "clip": "d1ed9b4a6778f9441c9511f4c13eca4c"
+    }
+   ],
+   "match": [
+    "限"
+   ],
+   "mistake": {
+    "wrong": "暑い日は冷たい麦茶が限る。",
+    "right": "暑い日は冷たい麦茶に限る。",
+    "why": {
+     "en": "The thing you recommend takes に before 限る.",
+     "de": "Das Empfohlene steht mit に vor 限る.",
+     "zh": "推荐的事物要用に接限る。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "だけ only limits; these add praise, a rule or annoyance.",
+     "de": "だけ begrenzt nur; diese loben, regeln oder klagen.",
+     "zh": "だけ只表限定；这些还带称赞、规定或抱怨。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G054",
+   "label": "～に限って",
+   "gist": {
+    "en": "Just when or just who it should not be.",
+    "de": "Ausgerechnet dann oder der.",
+    "zh": "偏偏……；唯独……不会。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限って"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Bad timing: 急いでいる日に限って",
+     "de": "Schlechtes Timing: 急いでいる日に限って",
+     "zh": "时机不巧：急いでいる日に限って"
+    },
+    {
+     "en": "Also firm trust that someone would never do that: うちの子に限って",
+     "de": "Auch festes Vertrauen, dass jemand so etwas nie täte: うちの子に限って",
+     "zh": "也可表示深信某人绝不会那样：うちの子に限って"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G054#2",
+     "tl": "検査を減らした週に限って、不良品が見つかるんですよね。",
+     "tr": {
+      "en": "It's always the very week we cut back on inspections that defective products turn up.",
+      "de": "Ausgerechnet in der Woche, in der wir weniger prüfen, werden fehlerhafte Produkte gefunden.",
+      "zh": "偏偏在减少检验的那一周，就会发现不良品。"
+     },
+     "clip": "6b783895ea23f8ffc2a96655d0b78664"
+    },
+    {
+     "ctx": "ja.gram.G054#3",
+     "tl": "早く帰りたい日に限って、急な会議が入るんだよね。",
+     "tr": {
+      "en": "Of all days, it's always when I want to go home early that a sudden meeting comes up.",
+      "de": "Ausgerechnet an den Tagen, an denen ich früh nach Hause will, kommt ein spontanes Meeting dazwischen.",
+      "zh": "偏偏在想早点回家的日子，就会突然多出一个会议。"
+     },
+     "clip": "b48ad228c91dbf671f2ea9027efc75d9"
+    },
+    {
+     "ctx": "ja.gram.G054#4",
+     "tl": "大切なお客様をお連れした日に限って、その店は臨時休業でした。",
+     "tr": {
+      "en": "On the very day I brought an important client, that restaurant happened to be closed.",
+      "de": "Ausgerechnet an dem Tag, an dem ich einen wichtigen Kunden mitbrachte, hatte das Restaurant geschlossen.",
+      "zh": "偏偏在我带重要客户去的那天，那家店临时停业了。"
+     },
+     "clip": "2804d7f5cd0041c98fe002113c83566f"
+    }
+   ],
+   "match": [
+    "に限って"
+   ],
+   "mistake": {
+    "wrong": "急いでいる時が限って、電車が遅れる。",
+    "right": "急いでいる時に限って、電車が遅れる。",
+    "why": {
+     "en": "The set form is に限って.",
+     "de": "Die feste Form ist に限って.",
+     "zh": "固定说法是に限って。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G055",
+    "label": "～に限り",
+    "text": {
+     "en": "に限り states a rule; に限って tells of bad luck or trust.",
+     "de": "に限り nennt eine Regel; に限って Pech oder Vertrauen.",
+     "zh": "に限り说规定，に限って说不巧或信任。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G055",
+   "label": "～に限り",
+   "gist": {
+    "en": "Valid only for this group, day or case.",
+    "de": "Gilt nur für diese Gruppe, diesen Tag oder Fall.",
+    "zh": "仅限于……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限り"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Notices, offers and rules",
+     "de": "Aushänge, Angebote, Regeln",
+     "zh": "告示、优惠、规定"
+    },
+    {
+     "en": "You will often see it as 本日に限り (today only)",
+     "de": "Man sieht oft 本日に限り (nur heute)",
+     "zh": "常见的有本日に限り（仅限今天）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G055#1",
+     "tl": "本日に限り、この特急は次の駅にも停車します。",
+     "tr": {
+      "en": "Today only, this limited express will also stop at the next station.",
+      "de": "Nur heute hält dieser Expresszug auch am nächsten Bahnhof.",
+      "zh": "仅限今天，这趟特快列车在下一站也停车。"
+     },
+     "clip": "fc8f44f5ec7e3d853f6a59a808eb1788"
+    },
+    {
+     "ctx": "ja.gram.G055#3",
+     "tl": "会員の方に限り、練習場を無料でご利用いただけます。",
+     "tr": {
+      "en": "Members only may use the practice ground free of charge.",
+      "de": "Nur Mitglieder können den Übungsplatz kostenlos nutzen.",
+      "zh": "仅限会员可免费使用练习场。"
+     },
+     "clip": "64fe8399979b4d69a344b0daf47b05a0"
+    },
+    {
+     "ctx": "ja.gram.G055#4",
+     "tl": "今月中にご発注いただいた場合に限り、送料は無料となります。",
+     "tr": {
+      "en": "Shipping is free only for orders placed within this month.",
+      "de": "Nur bei Bestellungen innerhalb dieses Monats entfallen die Versandkosten.",
+      "zh": "仅限本月内下单，免收运费。"
+     },
+     "clip": "ba2766b525191aeeb89efec472a07beb"
+    }
+   ],
+   "match": [
+    "限り"
+   ],
+   "mistake": {
+    "wrong": "会員の方を限り、無料です。",
+    "right": "会員の方に限り、無料です。",
+    "why": {
+     "en": "The limited group takes に.",
+     "de": "Die begrenzte Gruppe steht mit に.",
+     "zh": "被限定的对象用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G054",
+    "label": "～に限って",
+    "text": {
+     "en": "に限って is about luck or trust, not eligibility.",
+     "de": "に限って meint Pech oder Vertrauen, keine Berechtigung.",
+     "zh": "に限って讲运气或信任，不讲资格。"
+    }
+   },
+   "note": {
+    "en": "It sounds formal; in chat people say だけ.",
+    "de": "Klingt förmlich; im Gespräch sagt man だけ.",
+    "zh": "语气正式，日常对话多用だけ。"
+   }
+  },
+  {
+   "unit": "ja.gram.G056",
+   "label": "～に限らず",
+   "gist": {
+    "en": "Not only A; others too.",
+    "de": "Nicht nur A, auch anderes.",
+    "zh": "不限于……，其他也一样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に限らず"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Widens the range beyond A",
+     "de": "Erweitert den Kreis über A hinaus",
+     "zh": "把范围扩大到A以外"
+    },
+    {
+     "en": "The second part often has も",
+     "de": "Der zweite Teil hat oft も",
+     "zh": "后半句常带も"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G056#1",
+     "tl": "彼女は日本の音楽に限らず、海外の音楽にも詳しいです。",
+     "tr": {
+      "en": "She knows a lot not only about Japanese music but also about music from abroad.",
+      "de": "Sie kennt sich nicht nur mit japanischer, sondern auch mit ausländischer Musik gut aus.",
+      "zh": "她不仅对日本音乐，对国外音乐也很熟悉。"
+     },
+     "clip": "20e19840c17eab90f220ea9a0cb0325c"
+    },
+    {
+     "ctx": "ja.gram.G056#3",
+     "tl": "この製品は、ご家庭に限らず、オフィスでもご使用いただけます。",
+     "tr": {
+      "en": "This product can be used not only at home but also in the office.",
+      "de": "Dieses Produkt lässt sich nicht nur zu Hause, sondern auch im Büro verwenden.",
+      "zh": "本产品不仅限于家庭，在办公室也可以使用。"
+     },
+     "clip": "01c74b06b74236e9586e9c49646697f1"
+    },
+    {
+     "ctx": "ja.gram.G056#4",
+     "tl": "国内に限らず、海外への配送も承っています。",
+     "tr": {
+      "en": "We accept deliveries not only within the country but also overseas.",
+      "de": "Wir liefern nicht nur im Inland, sondern auch ins Ausland.",
+      "zh": "我们不仅承接国内配送，也承接海外配送。"
+     },
+     "clip": "58ceb3a606d895e0594d0f7578d3f6ec"
+    }
+   ],
+   "match": [
+    "に限らず"
+   ],
+   "mistake": {
+    "wrong": "若者を限らず、高齢者にも人気だ。",
+    "right": "若者に限らず、高齢者にも人気だ。",
+    "why": {
+     "en": "The pattern is に限らず, not を.",
+     "de": "Es heißt に限らず, nicht を.",
+     "zh": "应说に限らず，不用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G059",
+    "label": "～にとどまらず",
+    "text": {
+     "en": "に限らず: others too. にとどまらず: it spreads further.",
+     "de": "に限らず: auch andere. にとどまらず: greift weiter aus.",
+     "zh": "に限らず是“其他也”，にとどまらず是“进一步扩展”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G057",
+   "label": "～かぎり(は)",
+   "gist": {
+    "en": "As long as, or as far as, A holds.",
+    "de": "Solange oder soweit A gilt.",
+    "zh": "只要／在……范围内。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "かぎり"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "であるかぎり"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "While a state lasts: いるかぎり",
+     "de": "Solange ein Zustand anhält: いるかぎり",
+     "zh": "状态持续期间：いるかぎり"
+    },
+    {
+     "en": "Up to a limit: 時間が許すかぎり",
+     "de": "Bis zur Grenze: 時間が許すかぎり",
+     "zh": "到极限：時間が許すかぎり"
+    },
+    {
+     "en": "Knowledge: 私の知るかぎり",
+     "de": "Wissen: 私の知るかぎり",
+     "zh": "所知范围：私の知るかぎり"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G057#2",
+     "tl": "食材の在庫があるかぎり、季節限定のメニューを提供いたします。",
+     "tr": {
+      "en": "We will serve the seasonal menu for as long as ingredients last.",
+      "de": "Solange der Vorrat reicht, bieten wir das saisonale Menü an.",
+      "zh": "只要食材还有库存，我们就会提供季节限定菜单。"
+     },
+     "clip": "4e82d74209bbf94868e1d99f4a87a3bd"
+    },
+    {
+     "ctx": "ja.gram.G057#3",
+     "tl": "私の知るかぎり、この商店街でいちばん安いのはあの八百屋だ。",
+     "tr": {
+      "en": "As far as I know, the cheapest shop on this street is that greengrocer.",
+      "de": "Soweit ich weiß, ist der Gemüseladen dort der günstigste in dieser Einkaufsstraße.",
+      "zh": "据我所知，这条商店街上最便宜的就是那家蔬菜店。"
+     },
+     "clip": "6ff7f35af4d311c170867835f385edf1"
+    },
+    {
+     "ctx": "ja.gram.G057#4",
+     "tl": "天気予報を見るかぎり、週末はずっと晴れるみたい。",
+     "tr": {
+      "en": "Judging from the weather forecast, it looks like it'll be sunny all weekend.",
+      "de": "Laut Wettervorhersage soll es wohl das ganze Wochenende sonnig bleiben.",
+      "zh": "从天气预报来看，周末好像会一直放晴。"
+     },
+     "clip": "029c730402bde5b41b0d94f60e6bb584"
+    }
+   ],
+   "match": [
+    "かぎり"
+   ],
+   "mistake": {
+    "wrong": "私の知るのかぎり、この店がいちばん安い。",
+    "right": "私の知るかぎり、この店がいちばん安い。",
+    "why": {
+     "en": "The verb joins かぎり directly, without の.",
+     "de": "Das Verb steht direkt vor かぎり, ohne の.",
+     "zh": "动词直接接かぎり，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G044",
+    "label": "～ない限り",
+    "text": {
+     "en": "かぎり: as long as. ない限り: unless.",
+     "de": "かぎり: solange. ない限り: solange nicht.",
+     "zh": "かぎり是“只要”，ない限り是“除非”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G058",
+   "label": "～かぎりでは",
+   "gist": {
+    "en": "Judging only by what I know or saw.",
+    "de": "Nach dem, was ich weiß oder sah.",
+    "zh": "就……所及而言。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "かぎりでは"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "かぎりでは"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With verbs of knowing: 知る, 見る, 聞く, 調べる",
+     "de": "Mit Verben des Wissens: 知る, 見る, 聞く, 調べる",
+     "zh": "接认知类动词：知る、見る、聞く、調べる"
+    },
+    {
+     "en": "Keeps the claim cautious",
+     "de": "Hält die Aussage vorsichtig",
+     "zh": "让说法留有余地"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G058#1",
+     "tl": "私が確認したかぎりでは、発注書はまだ届いていません。",
+     "tr": {
+      "en": "As far as I have checked, the purchase order hasn't arrived yet.",
+      "de": "Soweit ich nachgesehen habe, ist die Bestellung noch nicht eingegangen.",
+      "zh": "就我确认的情况来看，订单还没有到。"
+     },
+     "clip": "b6ddcac106377e9edde6f4273b3d1b4e"
+    },
+    {
+     "ctx": "ja.gram.G058#2",
+     "tl": "僕が聞いたかぎりでは、来月の生産計画は変わらないみたい。",
+     "tr": {
+      "en": "From what I've heard, next month's production plan isn't going to change.",
+      "de": "Soweit ich gehört habe, ändert sich der Produktionsplan für nächsten Monat nicht.",
+      "zh": "据我听说，下个月的生产计划好像不会变。"
+     },
+     "clip": "256068fb29016fc20d9f9c593b736c6e"
+    },
+    {
+     "ctx": "ja.gram.G058#3",
+     "tl": "記者が調べたかぎりでは、その企業に倒産の心配はなかった。",
+     "tr": {
+      "en": "As far as the reporter could find out, there was no risk of that company going bankrupt.",
+      "de": "Soweit der Reporter recherchieren konnte, bestand für das Unternehmen keine Insolvenzgefahr.",
+      "zh": "就记者调查所知，那家企业并没有破产的担忧。"
+     },
+     "clip": "75edb1fcfee34869e66b8b7c1da0cb1e"
+    }
+   ],
+   "match": [
+    "かぎりでは"
+   ],
+   "mistake": {
+    "wrong": "私が確認したのかぎりでは、問題はありません。",
+    "right": "私が確認したかぎりでは、問題はありません。",
+    "why": {
+     "en": "No の between the verb and かぎり.",
+     "de": "Kein の zwischen Verb und かぎり.",
+     "zh": "动词和かぎり之间不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G057",
+    "label": "～かぎり",
+    "text": {
+     "en": "かぎり can mean “as long as”; かぎりでは only limits the source.",
+     "de": "かぎり heißt auch „solange“; かぎりでは nennt nur die Quelle.",
+     "zh": "かぎり可表“只要”，かぎりでは只限定信息来源。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G059",
+   "label": "～にとどまらず",
+   "gist": {
+    "en": "It does not stop at A but goes further.",
+    "de": "Es bleibt nicht bei A, sondern geht weiter.",
+    "zh": "不止于……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にとどまらず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Spread of an effect or activity",
+     "de": "Ausbreitung von Wirkung oder Tätigkeit",
+     "zh": "影响或活动的扩展"
+    },
+    {
+     "en": "Mostly written and news style",
+     "de": "Vor allem Schrift- und Nachrichtenstil",
+     "zh": "多用于书面和新闻"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G059#1",
+     "tl": "苦情は店頭にとどまらず、インターネット上にも広がっています。",
+     "tr": {
+      "en": "The complaints are not confined to the shop but are spreading online too.",
+      "de": "Die Beschwerden beschränken sich nicht auf den Laden, sondern verbreiten sich auch im Internet.",
+      "zh": "投诉不止于店面，还扩散到了网上。"
+     },
+     "clip": "cdacb6f88ffd2d71424536c949fa587f"
+    },
+    {
+     "ctx": "ja.gram.G059#2",
+     "tl": "この会の活動は練習にとどまらず、地域の行事にも広がっています。",
+     "tr": {
+      "en": "This club's activities are not limited to practice but extend to local events.",
+      "de": "Die Aktivitäten des Vereins beschränken sich nicht aufs Üben, sondern umfassen auch lokale Veranstaltungen.",
+      "zh": "这个会的活动不止于练习，还扩展到了地区活动。"
+     },
+     "clip": "8b7734850037a828ebb388d271cc5b70"
+    },
+    {
+     "ctx": "ja.gram.G059#4",
+     "tl": "今回の不具合は一つの工程にとどまらず、複数の工程に関係しております。",
+     "tr": {
+      "en": "This fault is not limited to one process but involves several processes.",
+      "de": "Dieser Fehler beschränkt sich nicht auf einen Prozessschritt, sondern betrifft mehrere.",
+      "zh": "此次故障不止于一道工序，还涉及多道工序。"
+     },
+     "clip": "f65c3ce21d47e5a86cca96ce39a839f2"
+    }
+   ],
+   "match": [
+    "にとどまらず"
+   ],
+   "mistake": {
+    "wrong": "苦情は店をとどまらず、ネットにも広がった。",
+    "right": "苦情は店にとどまらず、ネットにも広がった。",
+    "why": {
+     "en": "とどまる takes に for the place where something stays.",
+     "de": "とどまる nimmt に für den Ort, wo etwas bleibt.",
+     "zh": "とどまる停留的范围用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G056",
+    "label": "～に限らず",
+    "text": {
+     "en": "に限らず is about scope; にとどまらず about spreading.",
+     "de": "に限らず meint den Kreis; にとどまらず das Ausgreifen.",
+     "zh": "に限らず讲范围，にとどまらず讲扩散。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G060",
+   "label": "～に至るまで",
+   "gist": {
+    "en": "Right down to even this: a wide range.",
+    "de": "Bis hin zu: eine sehr breite Spanne.",
+    "zh": "直到……（范围很广）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に至るまで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Shows how complete something is",
+     "de": "Zeigt, wie vollständig etwas ist",
+     "zh": "表示无所不包"
+    },
+    {
+     "en": "The end point is far or surprising",
+     "de": "Der Endpunkt liegt weit oder überrascht",
+     "zh": "终点很远或出人意料"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G060#2",
+     "tl": "新しい規則は、社長から新入社員に至るまで全員に適用されます。",
+     "tr": {
+      "en": "The new rules apply to everyone, from the president down to new employees.",
+      "de": "Die neuen Regeln gelten für alle, vom Präsidenten bis zu den neuen Mitarbeitern.",
+      "zh": "新规定适用于所有人，从社长到新员工无一例外。"
+     },
+     "clip": "8104cce81e10d4d56cce5de8e45b4426"
+    },
+    {
+     "ctx": "ja.gram.G060#3",
+     "tl": "この店は、前菜からデザートに至るまで、すべて手作りです。",
+     "tr": {
+      "en": "At this restaurant everything, from starters to dessert, is handmade.",
+      "de": "In diesem Restaurant ist alles hausgemacht, von der Vorspeise bis zum Dessert.",
+      "zh": "这家店从前菜到甜点全部都是手工制作的。"
+     },
+     "clip": "150c02bac9de329fd3ee313f75ece469"
+    },
+    {
+     "ctx": "ja.gram.G060#4",
+     "tl": "あの店、文房具から家具に至るまで何でも売ってるよ。",
+     "tr": {
+      "en": "That shop sells everything, from stationery all the way to furniture.",
+      "de": "Der Laden verkauft alles, von Schreibwaren bis zu Möbeln.",
+      "zh": "那家店从文具到家具什么都卖。"
+     },
+     "clip": "28f28eedeee45a78f339c4597da291c2"
+    }
+   ],
+   "match": [
+    "に至るまで"
+   ],
+   "mistake": {
+    "wrong": "子どもからお年寄りを至るまで楽しめる。",
+    "right": "子どもからお年寄りに至るまで楽しめる。",
+    "why": {
+     "en": "至る takes に for the point you reach.",
+     "de": "至る nimmt に für den erreichten Punkt.",
+     "zh": "到达的终点用に接至る。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF092",
+    "label": "から～まで",
+    "text": {
+     "en": "まで gives the bounds; に至るまで stresses “even that far”.",
+     "de": "まで nennt Grenzen; に至るまで betont „sogar bis dahin“.",
+     "zh": "まで只说界限，に至るまで强调连那里都算。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G061",
+   "label": "～にわたって",
+   "gist": {
+    "en": "All the way through a long span or wide area.",
+    "de": "Über eine lange Zeit oder weite Fläche.",
+    "zh": "历时／遍及……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "period / area",
+       "de": "Zeit / Gebiet",
+       "zh": "期间／范围"
+      }
+     },
+     {
+      "tl": "にわたって"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にわたる"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A large span of time, space or items",
+     "de": "Große Spanne: Zeit, Raum, Anzahl",
+     "zh": "时间、空间、次数跨度大"
+    },
+    {
+     "en": "にわたり is the more formal form",
+     "de": "にわたり ist förmlicher",
+     "zh": "にわたり更正式"
+    },
+    {
+     "en": "Before a noun: にわたる",
+     "de": "Vor einem Nomen: にわたる",
+     "zh": "修饰名词：にわたる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G061#1",
+     "tl": "先方とは、三時間にわたって価格の交渉をしました。",
+     "tr": {
+      "en": "We negotiated prices with the other party for three hours.",
+      "de": "Wir haben drei Stunden lang mit der Gegenseite über Preise verhandelt.",
+      "zh": "我们和对方进行了长达三个小时的价格谈判。"
+     },
+     "clip": "0d43200ebd93ba2bb67c088de95e88cf"
+    },
+    {
+     "ctx": "ja.gram.G061#3",
+     "tl": "来週は、二日間にわたり社内研修を実施いたします。",
+     "tr": {
+      "en": "Next week we will hold in-house training over two days.",
+      "de": "Nächste Woche führen wir über zwei Tage eine interne Schulung durch.",
+      "zh": "下周我们将进行为期两天的公司内部培训。"
+     },
+     "clip": "2b276fe65f45bc4d32e49cdce386dc79"
+    },
+    {
+     "ctx": "ja.gram.G061#4",
+     "tl": "その店は、三代にわたって同じ味を守ってきた。",
+     "tr": {
+      "en": "That restaurant has kept the same flavour over three generations.",
+      "de": "Das Restaurant hat über drei Generationen denselben Geschmack bewahrt.",
+      "zh": "那家店三代人一直守护着同样的味道。"
+     },
+     "clip": "796c6bbc773e7c3bd95de858449d70d5"
+    }
+   ],
+   "match": [
+    "にわた"
+   ],
+   "mistake": {
+    "wrong": "会議は三日間をわたって行われた。",
+    "right": "会議は三日間にわたって行われた。",
+    "why": {
+     "en": "The span takes に before わたって.",
+     "de": "Die Spanne steht mit に vor わたって.",
+     "zh": "跨度用に接わたって。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G062",
+    "label": "～を通じて",
+    "text": {
+     "en": "にわたって stresses length; を通じて covers a whole period evenly.",
+     "de": "にわたって betont die Länge; を通じて: die ganze Zeit hindurch gleich.",
+     "zh": "にわたって强调跨度大，を通じて表示整个期间一贯。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G062",
+   "label": "～を通じて・通して",
+   "gist": {
+    "en": "All through a period, or by way of something.",
+    "de": "Die ganze Zeit über, oder mithilfe von etwas.",
+    "zh": "整个期间；通过……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を通じて"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を通して"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Period: 一年を通じて",
+     "de": "Zeitraum: 一年を通じて",
+     "zh": "期间：一年を通じて"
+    },
+    {
+     "en": "A way or channel, as in メールを通じて (by email)",
+     "de": "Weg oder Kanal, etwa メールを通じて (per E-Mail)",
+     "zh": "途径或渠道，如メールを通じて（通过邮件）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G062#1",
+     "tl": "仕入先とはメールを通じて、毎週在庫を確認しております。",
+     "tr": {
+      "en": "We check stock with our supplier every week by email.",
+      "de": "Mit dem Lieferanten prüfen wir den Lagerbestand jede Woche per E-Mail.",
+      "zh": "我们每周通过邮件与供应商确认库存。"
+     },
+     "clip": "5d504ceb3062411166f7fa84ec8c574d"
+    },
+    {
+     "ctx": "ja.gram.G062#3",
+     "tl": "同期とは、新人研修を通じて仲良くなったんだ。",
+     "tr": {
+      "en": "I became friends with my cohort through the new-employee training.",
+      "de": "Mit meinen Jahrgangskollegen habe ich mich über die Einführungsschulung angefreundet.",
+      "zh": "我和同期是通过新员工培训成为好朋友的。"
+     },
+     "clip": "7a0fb769e29ee7a128658fbe6cfac086"
+    },
+    {
+     "ctx": "ja.gram.G062#4",
+     "tl": "当店では一年を通じて、旬の魚をご用意しております。",
+     "tr": {
+      "en": "At our restaurant we serve seasonal fish all year round.",
+      "de": "In unserem Restaurant bieten wir das ganze Jahr über Fisch der Saison an.",
+      "zh": "本店全年都为您准备时令鲜鱼。"
+     },
+     "clip": "b860774bdf7120cf4541836ee0ec2f83"
+    }
+   ],
+   "match": [
+    "を通じて",
+    "を通して"
+   ],
+   "mistake": {
+    "wrong": "この地域は一年に通じて暖かい。",
+    "right": "この地域は一年を通じて暖かい。",
+    "why": {
+     "en": "The period takes を here.",
+     "de": "Der Zeitraum steht hier mit を.",
+     "zh": "这里表示期间要用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G061",
+    "label": "～にわたって",
+    "text": {
+     "en": "にわたって measures a span; を通じて can also mean “via”.",
+     "de": "にわたって misst eine Spanne; を通じて heißt auch „über“.",
+     "zh": "にわたって说跨度，を通じて还可表“经由”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G063",
+   "label": "～にかけては",
+   "gist": {
+    "en": "When it comes to this skill, nobody beats them.",
+    "de": "Geht es um diese Fähigkeit, ist er vorn.",
+    "zh": "论……，（谁）最拿手。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にかけては"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことにかけては"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Praises a strength or confidence",
+     "de": "Lobt eine Stärke oder Selbstvertrauen",
+     "zh": "夸长处或自信"
+    },
+    {
+     "en": "Followed by praise such as 一番 (the best) or 天才",
+     "de": "Danach folgt Lob wie 一番 (am besten) oder 天才",
+     "zh": "后接称赞，如一番（第一）、天才"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G063#1",
+     "tl": "写真の腕にかけては、部長の右に出る人はいません。",
+     "tr": {
+      "en": "When it comes to photography skills, no one surpasses our club leader.",
+      "de": "In Sachen Fotografie kann niemand unserem Clubleiter das Wasser reichen.",
+      "zh": "论摄影技术，没有人比得上部长。"
+     },
+     "clip": "2a2d8c52d044aa594950c67ff886b956"
+    },
+    {
+     "ctx": "ja.gram.G063#2",
+     "tl": "あの仕入先は、納期の正確さにかけては一番だ。",
+     "tr": {
+      "en": "When it comes to punctual delivery, that supplier is the best.",
+      "de": "Was pünktliche Lieferung angeht, ist dieser Lieferant der beste.",
+      "zh": "论交期准确，那家供应商是第一。"
+     },
+     "clip": "11712303ff6e2ce8298851bbda1c5da8"
+    },
+    {
+     "ctx": "ja.gram.G063#5",
+     "tl": "あの店の大将は、魚をさばくことにかけては天才だよ。",
+     "tr": {
+      "en": "When it comes to filleting fish, the owner of that place is a genius.",
+      "de": "Beim Filetieren von Fisch ist der Wirt dort ein Genie.",
+      "zh": "那家店的老板在处理鱼方面是个天才。"
+     },
+     "clip": "e419e2125400076477b4b280ae93f7af"
+    }
+   ],
+   "match": [
+    "にかけては"
+   ],
+   "mistake": {
+    "wrong": "料理をかけては、彼が一番だ。",
+    "right": "料理にかけては、彼が一番だ。",
+    "why": {
+     "en": "The set form is にかけては.",
+     "de": "Die feste Form ist にかけては.",
+     "zh": "固定说法是にかけては。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G064",
+    "label": "～だけは",
+    "text": {
+     "en": "にかけては names a field of skill; だけは singles out one minimum.",
+     "de": "にかけては nennt ein Fachgebiet; だけは ein Minimum.",
+     "zh": "にかけては指擅长领域，だけは指唯独这一点。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G064",
+   "label": "～だけは",
+   "gist": {
+    "en": "At least this one, whatever else happens.",
+    "de": "Wenigstens das, egal was sonst.",
+    "zh": "至少……；唯独……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけは"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "だけは"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Picks out the one thing that counts",
+     "de": "Hebt das eine Wichtige hervor",
+     "zh": "突出唯一要紧的事"
+    },
+    {
+     "en": "Contrast: the rest may be weaker",
+     "de": "Kontrast: der Rest darf schwächer sein",
+     "zh": "对比：其他可以不计较"
+    },
+    {
+     "en": "言うだけは言う: at least say it",
+     "de": "言うだけは言う: wenigstens sagen",
+     "zh": "言うだけは言う：至少说一声"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G064#1",
+     "tl": "病院に行くときは、保険証だけは忘れないでね。",
+     "tr": {
+      "en": "When you go to the clinic, at least don't forget your insurance card.",
+      "de": "Wenn du zum Arzt gehst, vergiss wenigstens deine Versicherungskarte nicht.",
+      "zh": "去医院的时候，至少别忘了带医保卡。"
+     },
+     "clip": "34fa2bdd3e59639babc1a75b191c72fc"
+    },
+    {
+     "ctx": "ja.gram.G064#2",
+     "tl": "デザインはいまひとつですが、音の良さだけは高く評価できます。",
+     "tr": {
+      "en": "The design is so-so, but the sound quality at least deserves high marks.",
+      "de": "Das Design ist mäßig, aber zumindest die Klangqualität verdient großes Lob.",
+      "zh": "设计一般，但至少音质值得好评。"
+     },
+     "clip": "13d1ee2f863d2ae9065b2491988c5629"
+    },
+    {
+     "ctx": "ja.gram.G064#4",
+     "tl": "抹茶は苦手だけど、このお茶だけは毎日飲めるよ。",
+     "tr": {
+      "en": "I'm not keen on matcha, but this tea at least I could drink every day.",
+      "de": "Ich mag Matcha eigentlich nicht, aber diesen Tee könnte ich jeden Tag trinken.",
+      "zh": "我不太喜欢抹茶，但至少这款茶我每天都能喝。"
+     },
+     "clip": "983187cd4958b0acabd2d3579e92d9b8"
+    }
+   ],
+   "match": [
+    "だけは",
+    "だけ"
+   ],
+   "mistake": {
+    "wrong": "これはだけ忘れないでください。",
+    "right": "これだけは忘れないでください。",
+    "why": {
+     "en": "The order is だけ, then は.",
+     "de": "Erst だけ, dann は.",
+     "zh": "顺序是先だけ后は。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF093",
+    "label": "～だけ",
+    "text": {
+     "en": "だけ is “only”; だけは is “at least this”.",
+     "de": "だけ heißt „nur“; だけは heißt „wenigstens das“.",
+     "zh": "だけ是“只”，だけは是“唯独这个要”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G065",
+   "label": "～なりに",
+   "gist": {
+    "en": "In its own way, within its limits.",
+    "de": "Auf die eigene Art, im Rahmen des Möglichen.",
+    "zh": "以……自己的方式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "なりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なりの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Credits an effort while admitting limits",
+     "de": "Würdigt Mühe und gibt Grenzen zu",
+     "zh": "承认有局限，但肯定努力"
+    },
+    {
+     "en": "私なりに: as best I can",
+     "de": "私なりに: so gut ich kann",
+     "zh": "私なりに：尽我所能"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G065#2",
+     "tl": "予算は少ないけど、学生は学生なりに買い物を楽しんでいます。",
+     "tr": {
+      "en": "Their budget is small, but students enjoy shopping in their own way.",
+      "de": "Das Budget ist klein, aber Studenten genießen das Einkaufen auf ihre Art.",
+      "zh": "虽然预算不多，学生也有学生的方式享受购物。"
+     },
+     "clip": "3154e092770a85b0dac3b6b497dbbbba"
+    },
+    {
+     "ctx": "ja.gram.G065#3",
+     "tl": "雨の日には雨の日なりの楽しみ方があるよね。",
+     "tr": {
+      "en": "Rainy days have their own ways to have fun.",
+      "de": "Regentage haben ihre eigene Art, Spaß zu machen.",
+      "zh": "下雨天也有下雨天的乐趣。"
+     },
+     "clip": "eb04bf23e12d28755df5712e8a1e7375"
+    },
+    {
+     "ctx": "ja.gram.G065#4",
+     "tl": "越してきたばかりですが、私なりに町の行事に参加しております。",
+     "tr": {
+      "en": "I've only just moved here, but I take part in local events in my own way.",
+      "de": "Ich bin gerade erst hergezogen, nehme aber auf meine Weise an den Veranstaltungen teil.",
+      "zh": "我刚搬来不久，但也以自己的方式参加镇上的活动。"
+     },
+     "clip": "e366ac0abfe5b9ef6c16d5df5dea9f5b"
+    }
+   ],
+   "match": [
+    "なり"
+   ],
+   "mistake": {
+    "wrong": "子どもだなりに考えている。",
+    "right": "子どもなりに考えている。",
+    "why": {
+     "en": "Nouns join なりに directly, without だ.",
+     "de": "Nomen vor なりに ohne だ.",
+     "zh": "名词直接接なりに，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G066",
+    "label": "～ほどでもない",
+    "text": {
+     "en": "なりに is about a personal way; ほど about degree.",
+     "de": "なりに meint die eigene Art; ほど das Ausmaß.",
+     "zh": "なりに讲各人的方式，ほど讲程度。"
+    }
+   },
+   "note": {
+    "en": "About a superior’s effort it can sound condescending.",
+    "de": "Über Höhergestellte kann es herablassend klingen.",
+    "zh": "用来评价上级时可能显得居高临下。"
+   }
+  },
+  {
+   "unit": "ja.gram.G066",
+   "label": "～ほどの・ほどでもない",
+   "gist": {
+    "en": "Not serious or big enough for that.",
+    "de": "Nicht schlimm oder groß genug dafür.",
+    "zh": "还不到……的程度。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ほどのことではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ほどでもない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plays something down",
+     "de": "Spielt etwas herunter",
+     "zh": "把事情说得不严重"
+    },
+    {
+     "en": "ほどの + noun: that much of a …",
+     "de": "ほどの + Nomen: so ein großes …",
+     "zh": "ほどの＋名词：到那种程度的……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G066#1",
+     "tl": "この遅れは、計画を変えるほどでもないよ。",
+     "tr": {
+      "en": "This delay isn't bad enough to change the plan.",
+      "de": "Diese Verzögerung ist nicht so schlimm, dass wir den Plan ändern müssten.",
+      "zh": "这点延误还不至于要改计划。"
+     },
+     "clip": "febaaaae8f65231ec74414c9cde50843"
+    },
+    {
+     "ctx": "ja.gram.G066#2",
+     "tl": "今回の物価の上昇は、心配するほどのことではございません。",
+     "tr": {
+      "en": "The current rise in prices is not something to worry about.",
+      "de": "Der aktuelle Preisanstieg ist kein Grund zur Sorge.",
+      "zh": "这次物价上涨并不是值得担心的事。"
+     },
+     "clip": "f7b6475ad4ac47240f719477c75af3cd"
+    },
+    {
+     "ctx": "ja.gram.G066#4",
+     "tl": "その映画、わざわざ映画館で見るほどでもないと思う。",
+     "tr": {
+      "en": "I don't think that film is worth going to the cinema for.",
+      "de": "Ich finde, der Film lohnt sich nicht extra fürs Kino.",
+      "zh": "我觉得那部电影不值得特意去电影院看。"
+     },
+     "clip": "d78a3d441ab4ce93942766700775eb3a"
+    }
+   ],
+   "match": [
+    "ほど"
+   ],
+   "mistake": {
+    "wrong": "心配ほどでもありません。",
+    "right": "心配するほどでもありません。",
+    "why": {
+     "en": "ほど needs a verb here: 心配する.",
+     "de": "ほど braucht hier ein Verb: 心配する.",
+     "zh": "这里ほど前要用动词：心配する。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF094",
+    "label": "～くらい",
+    "text": {
+     "en": "くらい estimates; ほどでもない says the bar is not reached.",
+     "de": "くらい schätzt; ほどでもない: die Schwelle ist nicht erreicht.",
+     "zh": "くらい表大概，ほどでもない表达不到那个程度。"
+    }
+   }
+  }
+ ]
+}

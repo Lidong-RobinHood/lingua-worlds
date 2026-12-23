@@ -1,0 +1,1446 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.DR",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Reporting what others say",
+  "de": "Wiedergeben, was andere sagen",
+  "zh": "转述别人的话"
+ },
+ "purpose": {
+  "en": "Pass on statements, questions and orders, and show how far you stand behind them.",
+  "de": "Aussagen, Fragen und Aufforderungen weitergeben und zeigen, wie sehr du dahinterstehst.",
+  "zh": "转述陈述、问题和命令，并表明你认同几分。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Said",
+    "de": "Gesagt",
+    "zh": "原话"
+   },
+   {
+    "en": "Reported",
+    "de": "Wiedergegeben",
+    "zh": "转述"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "« Je viens. »"
+    },
+    {
+     "tl": "il dit qu'il vient"
+    }
+   ],
+   [
+    {
+     "tl": "« Tu viens ? »"
+    },
+    {
+     "tl": "il demande si je viens"
+    }
+   ],
+   [
+    {
+     "tl": "« Que veux-tu ? »"
+    },
+    {
+     "tl": "il demande ce que je veux"
+    }
+   ],
+   [
+    {
+     "tl": "« Viens ! »"
+    },
+    {
+     "tl": "il me dit de venir"
+    }
+   ],
+   [
+    {
+     "tl": "« Je viendrai. »"
+    },
+    {
+     "tl": "il a dit qu'il viendrait"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF050",
+   "label": "il dit que…",
+   "gist": {
+    "en": "Passing on what someone says or thinks now.",
+    "de": "Weitergeben, was jemand gerade sagt oder denkt.",
+    "zh": "转述某人现在说的话或想法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il dit / il pense"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The verb after que is in the indicative, as in direct speech",
+     "de": "Nach que steht der Indikativ, wie in der direkten Rede",
+     "zh": "que 后用直陈式，和直接引语一样"
+    },
+    {
+     "en": "After a present reporting verb, the tense stays",
+     "de": "Nach einem Präsens bleibt die Zeit unverändert",
+     "zh": "引述动词是现在时，时态不变"
+    },
+    {
+     "en": "que is never left out; je and tu change to fit the speaker",
+     "de": "que fällt nie weg; je und tu werden angepasst",
+     "zh": "que 不能省略；人称按说话人调整"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF050#3",
+     "tl": "Léo dit qu'il vient ce soir avec sa nouvelle amie.",
+     "tr": {
+      "en": "Léo says he's coming tonight with his new girlfriend.",
+      "de": "Léo sagt, dass er heute Abend mit seiner neuen Freundin kommt.",
+      "zh": "莱奥说他今晚带新女朋友来。"
+     },
+     "clip": "5a531547f8320774f16599e042daeb71"
+    },
+    {
+     "ctx": "fr.gram.FF050#4",
+     "tl": "Docteur, ma fille dit qu'elle a mal à la tête depuis hier.",
+     "tr": {
+      "en": "Doctor, my daughter says she has had a headache since yesterday.",
+      "de": "Herr Doktor, meine Tochter sagt, dass sie seit gestern Kopfschmerzen hat.",
+      "zh": "医生，我女儿说她从昨天开始头疼。"
+     },
+     "clip": "fefea4ee6c822e6fda1a4a294025710a"
+    },
+    {
+     "ctx": "fr.gram.FF050#2",
+     "tl": "Ma mère pense que le jardin est trop grand pour elle.",
+     "tr": {
+      "en": "My mother thinks that the garden is too big for her.",
+      "de": "Meine Mutter denkt, dass der Garten zu groß für sie ist.",
+      "zh": "我妈妈觉得这个花园对她来说太大了。"
+     },
+     "clip": "7f3c956558f91e2823ecbee913c5b5c9"
+    }
+   ],
+   "match": [
+    "\\b(dit|pense|pensent|disent)\\b qu"
+   ],
+   "mistake": {
+    "wrong": "Il dit qu'il soit malade.",
+    "right": "Il dit qu'il est malade.",
+    "why": {
+     "en": "French reported speech does not take the subjunctive.",
+     "de": "Die indirekte Rede steht nicht im Subjonctif, anders als im Deutschen der Konjunktiv.",
+     "zh": "法语转述别人的话不用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR01",
+    "label": "il a dit que…",
+    "text": {
+     "en": "After a past il a dit, the tense inside usually moves back.",
+     "de": "Nach il a dit verschiebt sich meist die Zeit im Nebensatz.",
+     "zh": "主句是过去的 il a dit 时，从句时态通常后移。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF051",
+   "label": "demander si",
+   "gist": {
+    "en": "Reporting a yes-or-no question with si.",
+    "de": "Ja-Nein-Fragen mit si weitergeben.",
+    "zh": "用 si 转述是非问句。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il demande"
+     },
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "si = whether; before il and ils it becomes s'",
+     "de": "si = ob; vor il und ils wird es zu s'",
+     "zh": "si 意为“是否”；在 il、ils 前写成 s'"
+    },
+    {
+     "en": "Normal word order: no inversion, no est-ce que",
+     "de": "Normale Wortstellung: keine Inversion, kein est-ce que",
+     "zh": "正常语序：不倒装，也不用 est-ce que"
+    },
+    {
+     "en": "Also after savoir and se demander",
+     "de": "Auch nach savoir und se demander",
+     "zh": "savoir、se demander 后也这样用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF051#1",
+     "tl": "Marie demande si tu viens au café après le travail.",
+     "tr": {
+      "en": "Marie is asking if you're coming to the café after work.",
+      "de": "Marie fragt, ob du nach der Arbeit mit ins Café kommst.",
+      "zh": "玛丽问你下班后来不来咖啡馆。"
+     },
+     "clip": "1fd6030649a42e374d6af25a74b66f96"
+    },
+    {
+     "ctx": "fr.gram.FF051#4",
+     "tl": "Tout le monde se demande s'il va faire beau ce week-end.",
+     "tr": {
+      "en": "Everyone is wondering if the weather will be nice this weekend.",
+      "de": "Alle fragen sich, ob das Wetter am Wochenende schön wird.",
+      "zh": "大家都在想这个周末会不会是好天气。"
+     },
+     "clip": "f7d3afc7c20372fca7ced39ae34c5612"
+    },
+    {
+     "ctx": "fr.gram.FF051#7",
+     "tl": "Mon voisin me demande si je peux arroser ses plantes.",
+     "tr": {
+      "en": "My neighbour is asking whether I can water his plants.",
+      "de": "Mein Nachbar fragt mich, ob ich seine Pflanzen gießen kann.",
+      "zh": "邻居问我能不能帮他浇花。"
+     },
+     "clip": "dd417f29817ead4e5313c512a9e22467"
+    }
+   ],
+   "match": [
+    "\\b(si\\b|s'il)"
+   ],
+   "mistake": {
+    "wrong": "Il demande est-ce que tu viens.",
+    "right": "Il demande si tu viens.",
+    "why": {
+     "en": "est-ce que belongs to direct questions; inside a sentence use si.",
+     "de": "est-ce que gehört zur direkten Frage; im Nebensatz steht si.",
+     "zh": "est-ce que 只用于直接问句；嵌在句子里用 si。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR03",
+    "label": "ce que / ce qui",
+    "text": {
+     "en": "Questions with “what” become ce que or ce qui, not si.",
+     "de": "Fragen mit „was“ werden zu ce que oder ce qui, nicht zu si.",
+     "zh": "含“什么”的问题变成 ce que 或 ce qui，不用 si。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.DR01",
+   "label": "présent → imparfait",
+   "gist": {
+    "en": "After a past reporting verb, the tenses step back.",
+    "de": "Nach einem Verb in der Vergangenheit rücken die Zeiten zurück.",
+    "zh": "引述动词是过去时，从句时态往后退一步。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "présent"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "imparfait"
+     }
+    ],
+    [
+     {
+      "tl": "passé composé"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "plus-que-parfait"
+     }
+    ],
+    [
+     {
+      "tl": "futur"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "conditionnel"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After il a dit, il a annoncé, il m'a assuré…",
+     "de": "Nach il a dit, il a annoncé, il m'a assuré …",
+     "zh": "用在 il a dit、il a annoncé、il m'a assuré 等之后"
+    },
+    {
+     "en": "The imparfait and the conditionnel do not move any further",
+     "de": "Imparfait und Conditionnel verschieben sich nicht weiter",
+     "zh": "未完成过去时和条件式不再变化"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR01#1",
+     "tl": "Le chef a déclaré que son restaurant fermerait pendant tout le mois d'août.",
+     "tr": {
+      "en": "The chef stated that his restaurant would close for the whole of August.",
+      "de": "Der Koch erklärte, sein Restaurant werde den ganzen August über schließen.",
+      "zh": "主厨表示，他的餐厅整个八月都将停业。"
+     },
+     "clip": "b94fadad8c3b4f97a7cdbf6277c4448c"
+    },
+    {
+     "ctx": "fr.gram.DR01#2",
+     "tl": "La vendeuse m'a dit que la taille au-dessus était en rupture de stock.",
+     "tr": {
+      "en": "The shop assistant told me that the next size up was out of stock.",
+      "de": "Die Verkäuferin hat mir gesagt, dass die nächste Größe ausverkauft sei.",
+      "zh": "店员告诉我大一号的已经缺货了。"
+     },
+     "clip": "940e2bc05c4e84b13c97910bedcfb889"
+    },
+    {
+     "ctx": "fr.gram.DR01#4",
+     "tl": "Le maire nous a annoncé que les travaux dans le quartier avaient pris du retard.",
+     "tr": {
+      "en": "The mayor informed us that the works in the neighbourhood had fallen behind schedule.",
+      "de": "Der Bürgermeister hat uns mitgeteilt, dass sich die Bauarbeiten im Viertel verzögert hätten.",
+      "zh": "市长通知我们，街区的施工已经延误了。"
+     },
+     "clip": "6881de73ca7ba68b88b5f49812d59d35"
+    }
+   ],
+   "match": [
+    "(rait|raient|ait|aient)\\b"
+   ],
+   "mistake": {
+    "wrong": "Il m'a dit qu'il viendra le lendemain.",
+    "right": "Il m'a dit qu'il viendrait le lendemain.",
+    "why": {
+     "en": "Seen from the past, a later event takes the conditional.",
+     "de": "Was von damals aus später kommt, steht im Conditionnel.",
+     "zh": "从过去看之后发生的事，用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF050",
+    "label": "il dit que…",
+    "text": {
+     "en": "With a present reporting verb nothing shifts.",
+     "de": "Nach einem Verb im Präsens verschiebt sich nichts.",
+     "zh": "引述动词是现在时，时态不变。"
+    }
+   },
+   "note": {
+    "en": "If it is still true or still ahead, the shift is often left out: il a dit qu'il viendra.",
+    "de": "Gilt es noch oder steht es noch bevor, unterbleibt die Verschiebung oft: il a dit qu'il viendra.",
+    "zh": "如果事情仍然成立或尚未发生，常常不后移：il a dit qu'il viendra。"
+   }
+  },
+  {
+   "unit": "fr.gram.DR02",
+   "label": "demain → le lendemain",
+   "gist": {
+    "en": "Time and place words are seen from the new moment.",
+    "de": "Zeit- und Ortswörter werden vom neuen Zeitpunkt aus gesehen.",
+    "zh": "时间和地点词要从转述时的角度改换。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "demain → le lendemain"
+     }
+    ],
+    [
+     {
+      "tl": "hier → la veille"
+     }
+    ],
+    [
+     {
+      "tl": "aujourd'hui → ce jour-là"
+     }
+    ],
+    [
+     {
+      "tl": "ici → là"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Shift when the words were said at another time or place",
+     "de": "Verschieben, wenn damals oder anderswo gesprochen wurde",
+     "zh": "原话在另一时间或地点说出时要改"
+    },
+    {
+     "en": "With ce and dernier: cette année-là, la semaine précédente",
+     "de": "Bei ce und dernier: cette année-là, la semaine précédente",
+     "zh": "含 ce、dernier 的说法改为 cette année-là、la semaine précédente"
+    },
+    {
+     "en": "If you report on the same day, demain can stay",
+     "de": "Berichtest du am selben Tag, kann demain bleiben",
+     "zh": "如果当天转述，demain 可以保留"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR02#1",
+     "tl": "Paul m'a dit qu'il prendrait l'avion le lendemain matin.",
+     "tr": {
+      "en": "Paul told me he would take the plane the next morning.",
+      "de": "Paul sagte mir, dass er am nächsten Morgen fliegen würde.",
+      "zh": "保罗跟我说他第二天早上坐飞机。"
+     },
+     "clip": "87513c7211030a3f51d64a14a527e2a8"
+    },
+    {
+     "ctx": "fr.gram.DR02#3",
+     "tl": "Le client a expliqué qu'il avait déjà appelé la veille sans réponse.",
+     "tr": {
+      "en": "The customer explained that he had already called the day before without an answer.",
+      "de": "Der Kunde erklärte, dass er schon am Vortag angerufen hatte, ohne Antwort.",
+      "zh": "客户解释说他前一天已经打过电话，但没人接。"
+     },
+     "clip": "c9000b5cf404b134b6bfdb77c86902c2"
+    },
+    {
+     "ctx": "fr.gram.DR02#2",
+     "tl": "La compagnie a annoncé qu'aucun train ne circulerait ce jour-là.",
+     "tr": {
+      "en": "The company announced that no trains would run that day.",
+      "de": "Die Gesellschaft gab bekannt, dass an jenem Tag keine Züge fahren würden.",
+      "zh": "铁路公司宣布那天不会有任何列车运行。"
+     },
+     "clip": "8682a3b962288856ec9cc751eb46e342"
+    }
+   ],
+   "match": [
+    "(le lendemain|la veille|ce jour-là|\\blà\\b|-là|précédente)"
+   ],
+   "mistake": {
+    "wrong": "Le mois dernier, il m'a dit qu'il partirait demain.",
+    "right": "Le mois dernier, il m'a dit qu'il partirait le lendemain.",
+    "why": {
+     "en": "demain means the day after today, not after that day last month.",
+     "de": "demain ist der Tag nach heute, nicht der Tag nach damals.",
+     "zh": "demain 指今天的明天，不是上个月那天的第二天。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR01",
+    "label": "viendrait",
+    "text": {
+     "en": "The verb tense shifts too; both changes usually go together.",
+     "de": "Auch die Zeitform verschiebt sich; meist kommt beides zusammen.",
+     "zh": "动词时态也要变，两种变化通常同时出现。"
+    }
+   },
+   "hook": {
+    "en": "Ask: whose today is it?",
+    "de": "Frag dich: Wessen „heute“ ist gemeint?",
+    "zh": "先问一句：这是谁的“今天”？"
+   }
+  },
+  {
+   "unit": "fr.gram.DR03",
+   "label": "ce que · ce qui · si",
+   "gist": {
+    "en": "Reporting questions: statement order, no est-ce que.",
+    "de": "Fragen weitergeben: Aussagestellung, kein est-ce que.",
+    "zh": "转述问句：用陈述语序，不用 est-ce que。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce qui"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "yes/no question",
+       "de": "Ja-Nein-Frage",
+       "zh": "是非问题"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "où / quand / comment"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "qu'est-ce que → ce que (object of the question)",
+     "de": "qu'est-ce que → ce que (Objekt)",
+     "zh": "qu'est-ce que → ce que（宾语）"
+    },
+    {
+     "en": "qu'est-ce qui → ce qui (subject of the question)",
+     "de": "qu'est-ce qui → ce qui (Subjekt)",
+     "zh": "qu'est-ce qui → ce qui（主语）"
+    },
+    {
+     "en": "After a past verb, shift the tense: ce que je cherchais",
+     "de": "Nach Vergangenheit auch die Zeit anpassen: ce que je cherchais",
+     "zh": "主句是过去时，时态也要后移：ce que je cherchais"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR03#1",
+     "tl": "La vendeuse m'a demandé ce que je cherchais exactement.",
+     "tr": {
+      "en": "The saleswoman asked me what exactly I was looking for.",
+      "de": "Die Verkäuferin fragte mich, was ich genau suchte.",
+      "zh": "店员问我具体在找什么。"
+     },
+     "clip": "40c407fe2f6f47cc6f27f6bca4261bf4"
+    },
+    {
+     "ctx": "fr.gram.DR03#3",
+     "tl": "Les habitants veulent savoir ce qui va remplacer l'ancienne école.",
+     "tr": {
+      "en": "The residents want to know what is going to replace the old school.",
+      "de": "Die Bewohner wollen wissen, was die alte Schule ersetzen wird.",
+      "zh": "居民们想知道什么会取代那所旧学校。"
+     },
+     "clip": "0711b031d32327f298c70326c16311a7"
+    },
+    {
+     "ctx": "fr.gram.DR03#2",
+     "tl": "Le voyageur a demandé au guide s'il ferait beau le lendemain.",
+     "tr": {
+      "en": "The traveller asked the guide whether the weather would be nice the next day.",
+      "de": "Der Reisende fragte den Führer, ob am nächsten Tag schönes Wetter sein würde.",
+      "zh": "游客问导游第二天天气好不好。"
+     },
+     "clip": "cb7657c5e0eda3e30eb0744f8ee2506b"
+    }
+   ],
+   "match": [
+    "(\\bce que\\b|\\bce qu'|\\bce qui\\b|\\bs'il\\b|\\bsi\\b)"
+   ],
+   "mistake": {
+    "wrong": "Il demande qu'est-ce que tu veux.",
+    "right": "Il demande ce que tu veux.",
+    "why": {
+     "en": "Inside another sentence qu'est-ce que becomes ce que.",
+     "de": "Im Nebensatz wird qu'est-ce que zu ce que.",
+     "zh": "嵌在句子里时，qu'est-ce que 变成 ce que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF051",
+    "label": "demander si",
+    "text": {
+     "en": "si covers only yes-or-no questions.",
+     "de": "si steht nur für Ja-Nein-Fragen.",
+     "zh": "si 只用于是非问题。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.DR04",
+   "label": "dire de + infinitif",
+   "gist": {
+    "en": "Passing on an order, request or piece of advice.",
+    "de": "Aufforderungen, Bitten und Ratschläge weitergeben.",
+    "zh": "转述命令、请求和建议。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dire / demander"
+     },
+     {
+      "slot": {
+       "en": "à someone",
+       "de": "à + Person",
+       "zh": "à + 某人"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "conseiller"
+     },
+     {
+      "slot": {
+       "en": "à someone",
+       "de": "à + Person",
+       "zh": "à + 某人"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The imperative turns into de + infinitive",
+     "de": "Aus dem Imperativ wird de + Infinitiv",
+     "zh": "命令式变成 de + 不定式"
+    },
+    {
+     "en": "The person: me, te, nous, vous, lui, leur, or à + noun",
+     "de": "Die Person: me, te, nous, vous, lui, leur oder à + Nomen",
+     "zh": "人用 me、te、nous、vous、lui、leur 或 à + 名词"
+    },
+    {
+     "en": "A negative command: de ne pas + infinitive",
+     "de": "Verneint: de ne pas + Infinitiv",
+     "zh": "否定命令：de ne pas + 不定式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR04#1",
+     "tl": "La responsable nous a dit de refaire tous les tests.",
+     "tr": {
+      "en": "The manager told us to redo all the tests.",
+      "de": "Die Verantwortliche hat uns gesagt, alle Tests zu wiederholen.",
+      "zh": "负责人让我们把所有测试重做一遍。"
+     },
+     "clip": "c1f86681b62a35076a47c3d18bd57a0c"
+    },
+    {
+     "ctx": "fr.gram.DR04#3",
+     "tl": "Le serveur nous a conseillé de goûter le plat du jour.",
+     "tr": {
+      "en": "The waiter advised us to try the dish of the day.",
+      "de": "Der Kellner hat uns empfohlen, das Tagesgericht zu probieren.",
+      "zh": "服务员建议我们尝尝今日特色菜。"
+     },
+     "clip": "1e94450f48234453a8e68aac31fa42f6"
+    },
+    {
+     "ctx": "fr.gram.DR04#2",
+     "tl": "La direction a demandé aux salariés de limiter leurs déplacements.",
+     "tr": {
+      "en": "Management asked employees to limit their travel.",
+      "de": "Die Geschäftsleitung hat die Mitarbeiter gebeten, ihre Reisen einzuschränken.",
+      "zh": "管理层要求员工减少出差。"
+     },
+     "clip": "16e44e757be59bb550c077dbe4fbff79"
+    }
+   ],
+   "match": [
+    "(\\bde |\\bd')\\S+(er|ir|re|oir)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je lui ai dit venir.",
+    "right": "Je lui ai dit de venir.",
+    "why": {
+     "en": "dire needs de before the infinitive when it gives an order.",
+     "de": "Bei Aufforderungen braucht dire ein de vor dem Infinitiv.",
+     "zh": "dire 表示吩咐时，不定式前要加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR01",
+    "label": "il a dit qu'il…",
+    "text": {
+     "en": "A statement takes que + verb; an order takes de + infinitive.",
+     "de": "Eine Aussage nimmt que + Verb, eine Aufforderung de + Infinitiv.",
+     "zh": "陈述用 que + 从句，命令用 de + 不定式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.DR05",
+   "label": "affirmer · prétendre · nier",
+   "gist": {
+    "en": "The reporting verb shows how much you believe it.",
+    "de": "Das Verb zeigt, wie sehr du der Aussage glaubst.",
+    "zh": "引述动词透露出你信几分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "affirmer / soutenir"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "claim",
+       "de": "Behauptung",
+       "zh": "主张"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avouer / reconnaître"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "admission",
+       "de": "Eingeständnis",
+       "zh": "承认的事"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nier"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "affirmer, soutenir: states firmly",
+     "de": "affirmer, soutenir: mit Nachdruck behaupten",
+     "zh": "affirmer、soutenir：坚称"
+    },
+    {
+     "en": "prétendre: claims, and you doubt it",
+     "de": "prétendre: behaupten, wobei du zweifelst",
+     "zh": "prétendre：声称（你并不相信）"
+    },
+    {
+     "en": "avouer, reconnaître: admits; nier: denies",
+     "de": "avouer, reconnaître: zugeben; nier: bestreiten",
+     "zh": "avouer、reconnaître：承认；nier：否认"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR05#2",
+     "tl": "Le trésorier prétend qu'il n'était pas au courant de la réunion.",
+     "tr": {
+      "en": "The treasurer claims he didn't know about the meeting.",
+      "de": "Der Kassenwart behauptet, er habe von der Versammlung nichts gewusst.",
+      "zh": "财务主管声称他不知道开会的事。"
+     },
+     "clip": "ce166d3d78461968bcc93ba2c5200e76"
+    },
+    {
+     "ctx": "fr.gram.DR05#3",
+     "tl": "Le fournisseur reconnaît qu'il s'est trompé dans la facture.",
+     "tr": {
+      "en": "The supplier admits he made a mistake on the invoice.",
+      "de": "Der Lieferant gibt zu, dass er sich bei der Rechnung geirrt hat.",
+      "zh": "供应商承认发票开错了。"
+     },
+     "clip": "4d89d7f7f02f8351c28f91d5949b4391"
+    },
+    {
+     "ctx": "fr.gram.DR05#4",
+     "tl": "Le sous-traitant nie toute responsabilité dans ce défaut.",
+     "tr": {
+      "en": "The subcontractor denies any responsibility for this defect.",
+      "de": "Der Subunternehmer bestreitet jede Verantwortung für diesen Mangel.",
+      "zh": "分包商否认对这个缺陷负有任何责任。"
+     },
+     "clip": "23159c5f2a0d2d0aca48c3639919fc3c"
+    }
+   ],
+   "match": [
+    "\\b(affirm|soutien|prétend|avou|reconn|ni[eé])"
+   ],
+   "mistake": {
+    "wrong": "Il a avoué d'avoir oublié.",
+    "right": "Il a avoué avoir oublié.",
+    "why": {
+     "en": "avouer takes the infinitive directly, without de.",
+     "de": "Nach avouer folgt der Infinitiv ohne de.",
+     "zh": "avouer 后直接接不定式，不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR08",
+    "label": "selon · d'après",
+    "text": {
+     "en": "selon reports a source neutrally; these verbs take a stance.",
+     "de": "selon nennt neutral die Quelle; diese Verben werten.",
+     "zh": "selon 只是客观标明来源；这些动词带有态度。"
+    }
+   },
+   "note": {
+    "en": "prétendre is not “to pretend”: that is faire semblant.",
+    "de": "prétendre heißt nicht „so tun als ob“: das ist faire semblant.",
+    "zh": "prétendre 不是“假装”；“假装”是 faire semblant。"
+   }
+  },
+  {
+   "unit": "fr.gram.DR06",
+   "label": "il savait qu'il avait…",
+   "gist": {
+    "en": "A past main verb pulls the next verb into the past.",
+    "de": "Ein Hauptverb in der Vergangenheit zieht den Nebensatz mit.",
+    "zh": "主句是过去时，从句时态也跟着走。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "at the same time",
+       "de": "gleichzeitig",
+       "zh": "同时"
+      }
+     },
+     {
+      "tl": "imparfait"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "earlier",
+       "de": "vorher",
+       "zh": "之前"
+      }
+     },
+     {
+      "tl": "plus-que-parfait"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "later",
+       "de": "später",
+       "zh": "之后"
+      }
+     },
+     {
+      "tl": "conditionnel"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After savoir, penser, dire, confirmer… in a past tense",
+     "de": "Nach savoir, penser, dire, confirmer … in der Vergangenheit",
+     "zh": "用在过去时的 savoir、penser、dire、confirmer 等之后"
+    },
+    {
+     "en": "Choose the tense by when it happens compared with the main verb",
+     "de": "Die Zeit richtet sich danach, wann es im Vergleich geschieht",
+     "zh": "按它与主句动作的先后选时态"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR06#2",
+     "tl": "Elle ne savait pas que ce thé vert venait de si loin.",
+     "tr": {
+      "en": "She didn't know that this green tea came from so far away.",
+      "de": "Sie wusste nicht, dass dieser grüne Tee von so weit her kam.",
+      "zh": "她不知道这款绿茶来自那么远的地方。"
+     },
+     "clip": "61cfd30c77f6494df38ddc37c2c237f3"
+    },
+    {
+     "ctx": "fr.gram.DR06#3",
+     "tl": "Il m'a dit qu'il avait raté son train la veille.",
+     "tr": {
+      "en": "He told me he had missed his train the day before.",
+      "de": "Er hat mir gesagt, dass er am Vortag seinen Zug verpasst hatte.",
+      "zh": "他告诉我他前一天错过了火车。"
+     },
+     "clip": "24c86c447a54a8729b42f8f7f993786b"
+    },
+    {
+     "ctx": "fr.gram.DR06#4",
+     "tl": "L'agent a annoncé que le train partirait de la voie trois.",
+     "tr": {
+      "en": "The agent announced that the train would leave from platform three.",
+      "de": "Der Mitarbeiter hat angekündigt, dass der Zug von Gleis drei abfahren würde.",
+      "zh": "工作人员宣布火车将从三号站台出发。"
+     },
+     "clip": "9a8a2bf2025fe9c363f44c280d6c990f"
+    }
+   ],
+   "match": [
+    "(ait|aient|ais)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je croyais qu'il est malade, mais pas du tout.",
+    "right": "Je croyais qu'il était malade, mais pas du tout.",
+    "why": {
+     "en": "A past belief, now shown wrong, takes a past tense.",
+     "de": "Eine frühere, widerlegte Annahme steht in der Vergangenheit.",
+     "zh": "过去的、已被推翻的想法要用过去时态。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR01",
+    "label": "il a dit qu'il viendrait",
+    "text": {
+     "en": "DR01 is reported speech; this rule also covers knowing and thinking.",
+     "de": "Das gilt nicht nur für Rede, sondern auch für Wissen und Denken.",
+     "zh": "这条规则不限于转述，知道、认为之后同样适用。"
+    }
+   },
+   "note": {
+    "en": "A lasting fact may stay in the present: il savait que l'eau bout à 100 degrés.",
+    "de": "Dauerhaft Gültiges kann im Präsens bleiben: il savait que l'eau bout à 100 degrés.",
+    "zh": "恒定事实可以保留现在时：il savait que l'eau bout à 100 degrés。"
+   }
+  },
+  {
+   "unit": "fr.gram.DR07",
+   "label": "Partirait-il enfin ?",
+   "gist": {
+    "en": "A character's thoughts inside the narration, with no “she thought”.",
+    "de": "Gedanken einer Figur mitten in der Erzählung, ohne „dachte sie“.",
+    "zh": "不写“她想”，直接把人物心声融进叙述。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "past narration",
+       "de": "Erzählung im Passé",
+       "zh": "过去时叙述"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "question, -ait / -rait",
+       "de": "Frage auf -ait / -rait",
+       "zh": "-ait/-rait 形式的问句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The question is the character's, not the narrator's",
+     "de": "Die Frage stellt die Figur, nicht der Erzähler",
+     "zh": "发问的是人物，不是叙述者"
+    },
+    {
+     "en": "il or elle instead of je, past tenses as in reporting",
+     "de": "il oder elle statt je, Zeiten wie in der indirekten Rede",
+     "zh": "用 il、elle 代替 je，时态同间接引语"
+    },
+    {
+     "en": "Direct questions, inversion and ? are kept",
+     "de": "Frageform, Inversion und ? bleiben erhalten",
+     "zh": "保留直接问句的倒装和问号"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR07#1",
+     "tl": "Il regardait le tableau d'affichage. Son train partirait-il enfin?",
+     "tr": {
+      "en": "He was looking at the departures board. Would his train leave at last?",
+      "de": "Er blickte auf die Anzeigetafel. Würde sein Zug endlich abfahren?",
+      "zh": "他看着时刻显示屏。他的火车终于要开了吗？"
+     },
+     "clip": "88e6eb0995c392e6e9764c8c8a1f6f0e"
+    },
+    {
+     "ctx": "fr.gram.DR07#2",
+     "tl": "La cliente relut la facture. Comment pouvait-on lui demander un tel montant?",
+     "tr": {
+      "en": "The customer reread the invoice. How could they ask her for such an amount?",
+      "de": "Die Kundin las die Rechnung noch einmal. Wie konnte man einen solchen Betrag von ihr verlangen?",
+      "zh": "女顾客又看了一遍账单。怎么能向她要这么多钱？"
+     },
+     "clip": "dcedcc9d28829c8dfdf9772802ae04dd"
+    },
+    {
+     "ctx": "fr.gram.DR07#4",
+     "tl": "Elle fixait l'écran. Le fournisseur avait-il enfin répondu à son message?",
+     "tr": {
+      "en": "She stared at the screen. Had the supplier finally answered her message?",
+      "de": "Sie starrte auf den Bildschirm. Hatte der Lieferant endlich auf ihre Nachricht geantwortet?",
+      "zh": "她盯着屏幕。供应商终于回复她的消息了吗？"
+     },
+     "clip": "2487062759bedcac77980e6508a4e61c"
+    }
+   ],
+   "match": [
+    "(rait|ait)[- ]"
+   ],
+   "mistake": {
+    "wrong": "Elle se demandait où était-il.",
+    "right": "Elle se demandait où il était.",
+    "why": {
+     "en": "After se demandait it is indirect speech: no inversion with il.",
+     "de": "Nach se demandait ist es indirekte Rede: keine Inversion mit il.",
+     "zh": "se demandait 之后是间接引语，不能用 il 倒装。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR03",
+    "label": "il demanda s'il…",
+    "text": {
+     "en": "Reported questions are announced by a verb; free ones are not.",
+     "de": "Indirekte Fragen haben ein einleitendes Verb, diese hier nicht.",
+     "zh": "间接问句有引述动词，自由间接引语没有。"
+    }
+   },
+   "hook": {
+    "en": "A question with no one asking it: look for the character.",
+    "de": "Eine Frage ohne Fragenden: Such die Figur.",
+    "zh": "看到没人问出口的问题，就去找那个人物。"
+   }
+  },
+  {
+   "unit": "fr.gram.DR08",
+   "label": "selon · d'après",
+   "gist": {
+    "en": "Saying in writing who a piece of information comes from.",
+    "de": "Schriftlich angeben, von wem eine Information stammt.",
+    "zh": "书面说明信息出自谁。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "selon / d'après"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "comme l'indique"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "tl": "soutient que"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "selon, d'après: according to, at the start or end",
+     "de": "selon, d'après: laut, am Anfang oder Ende",
+     "zh": "selon、d'après：据……，可放句首或句末"
+    },
+    {
+     "en": "comme l'indique + subject: as … shows",
+     "de": "comme l'indique + Subjekt: wie … zeigt",
+     "zh": "comme l'indique + 主语：正如……指出"
+    },
+    {
+     "en": "The conditional adds that it is not confirmed",
+     "de": "Der Conditionnel zeigt: nicht bestätigt",
+     "zh": "用条件式表示尚未证实"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR08#1",
+     "tl": "Selon la banque centrale, l'inflation devrait ralentir l'année prochaine.",
+     "tr": {
+      "en": "According to the central bank, inflation should slow down next year.",
+      "de": "Laut der Zentralbank dürfte sich die Inflation im nächsten Jahr verlangsamen.",
+      "zh": "据央行称，明年通胀应该会放缓。"
+     },
+     "clip": "32120488d608d37dd101a26817ba3423"
+    },
+    {
+     "ctx": "fr.gram.DR08#2",
+     "tl": "D'après ma grand-mère, ce gîte était autrefois une ferme.",
+     "tr": {
+      "en": "According to my grandmother, this holiday cottage used to be a farm.",
+      "de": "Meiner Großmutter zufolge war dieses Ferienhaus früher ein Bauernhof.",
+      "zh": "据我奶奶说，这间度假屋以前是个农场。"
+     },
+     "clip": "09aa290f5d2f37d64fba15e17db06780"
+    },
+    {
+     "ctx": "fr.gram.DR08#3",
+     "tl": "Comme l'indique l'article, les loyers ont encore augmenté dans le quartier.",
+     "tr": {
+      "en": "As the article indicates, rents have gone up again in the neighbourhood.",
+      "de": "Wie der Artikel zeigt, sind die Mieten im Viertel erneut gestiegen.",
+      "zh": "正如文章所指出的，这个街区的房租又涨了。"
+     },
+     "clip": "ade48ec7c33e5d7ce8c12eeb5f1f572b"
+    }
+   ],
+   "match": [
+    "(\\b[Ss]elon\\b|\\b[Dd]'après\\b|\\b[Cc]omme l'indique\\b|soutient que)"
+   ],
+   "mistake": {
+    "wrong": "Selon à l'auteur, la crise était évitable.",
+    "right": "Selon l'auteur, la crise était évitable.",
+    "why": {
+     "en": "selon is followed directly by the noun, with no à.",
+     "de": "Nach selon folgt das Nomen direkt, ohne à.",
+     "zh": "selon 后直接接名词，不加 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR05",
+    "label": "prétend que",
+    "text": {
+     "en": "A verb like prétend judges the source; selon stays neutral.",
+     "de": "Ein Verb wie prétend wertet; selon bleibt neutral.",
+     "zh": "prétend 之类带评判，selon 保持中立。"
+    }
+   },
+   "note": {
+    "en": "selon moi, d'après moi = in my opinion; do not add je pense.",
+    "de": "selon moi, d'après moi = meiner Meinung nach; kein je pense dazu.",
+    "zh": "selon moi、d'après moi 即“依我看”，不要再加 je pense。"
+   }
+  },
+  {
+   "unit": "fr.gram.DR09",
+   "label": "Il déclare : « … »",
+   "gist": {
+    "en": "Quoting exact words and saying who spoke them.",
+    "de": "Wörtlich zitieren und die Sprecherin oder den Sprecher nennen.",
+    "zh": "引用原话并注明是谁说的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "who + verb",
+       "de": "wer + Verb",
+       "zh": "人+动词"
+      }
+     },
+     {
+      "tl": ":"
+     },
+     {
+      "tl": "«"
+     },
+     {
+      "slot": {
+       "en": "exact words",
+       "de": "Wortlaut",
+       "zh": "原话"
+      }
+     },
+     {
+      "tl": "»"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Verbs: déclare, précise, souligne, répond, promet",
+     "de": "Verben: déclare, précise, souligne, répond, promet",
+     "zh": "常用动词：déclare、précise、souligne、répond、promet"
+    },
+    {
+     "en": "A whole quoted sentence: colon, « », no que",
+     "de": "Ganzer zitierter Satz: Doppelpunkt, « », kein que",
+     "zh": "引用整句：冒号加 « »，不加 que"
+    },
+    {
+     "en": "In print, a space goes before : and inside « »",
+     "de": "Im Druck steht ein Leerzeichen vor : und innerhalb der « »",
+     "zh": "排版上，冒号前和 « » 内侧要留空格"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.DR09#1",
+     "tl": "Le ministre déclare: «La croissance reprendra dès l'an prochain.»",
+     "tr": {
+      "en": "The minister states: 'Growth will resume as early as next year.'",
+      "de": "Der Minister erklärt: „Das Wachstum wird ab nächstem Jahr wieder anziehen.“",
+      "zh": "部长表示：“经济增长明年就会恢复。”"
+     },
+     "clip": "76e189def3e9273f0abc442db45c6c9d"
+    },
+    {
+     "ctx": "fr.gram.DR09#3",
+     "tl": "Selon le compte rendu, l'organisatrice a souligné: «Tous les amis sont les bienvenus.»",
+     "tr": {
+      "en": "According to the minutes, the organiser stressed: 'All friends are welcome.'",
+      "de": "Laut Protokoll betonte die Organisatorin: „Alle Freunde sind willkommen.“",
+      "zh": "据会议纪要，组织者强调：“欢迎所有朋友参加。”"
+     },
+     "clip": "b3746f34dee1a518eeb480b27cc0bf80"
+    },
+    {
+     "ctx": "fr.gram.DR09#4",
+     "tl": "La secrétaire m'a répondu: «Le docteur peut vous recevoir jeudi à dix heures.»",
+     "tr": {
+      "en": "The secretary answered me: 'The doctor can see you on Thursday at ten.'",
+      "de": "Die Sekretärin antwortete mir: „Der Arzt kann Sie am Donnerstag um zehn empfangen.“",
+      "zh": "秘书回答我：“医生周四十点可以给您看。”"
+     },
+     "clip": "4edb555819b16ff425d2655e7a00aec4"
+    }
+   ],
+   "match": [
+    "«"
+   ],
+   "mistake": {
+    "wrong": "Il déclare que : « Je reviendrai. »",
+    "right": "Il déclare : « Je reviendrai. »",
+    "why": {
+     "en": "Before a full quotation with a colon there is no que.",
+     "de": "Vor einem ganzen Zitat mit Doppelpunkt steht kein que.",
+     "zh": "冒号引出完整原话时，前面不加 que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR08",
+    "label": "selon l'auteur",
+    "text": {
+     "en": "Paraphrase uses your words; a quotation keeps theirs.",
+     "de": "Die Wiedergabe nutzt deine Worte, das Zitat die fremden.",
+     "zh": "转述用你的话，引语保留原话。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP03",
+   "label": "à en croire · il semblerait",
+   "gist": {
+    "en": "Passing on information while keeping your distance.",
+    "de": "Informationen weitergeben und Abstand halten.",
+    "zh": "转述信息，同时保持距离。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à en croire"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Conditionnel",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "selon X,"
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Conditionnel",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il semblerait que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive / indicative",
+       "de": "Subjonctif / Indikativ",
+       "zh": "虚拟式/直陈式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "à en croire X: if we are to believe X (with doubt)",
+     "de": "à en croire X: wenn man X glauben darf",
+     "zh": "à en croire X：要是信 X 的话（存疑）"
+    },
+    {
+     "en": "X aurait déclaré: X is said to have stated",
+     "de": "X aurait déclaré: X soll gesagt haben",
+     "zh": "X aurait déclaré：据称 X 说过"
+    },
+    {
+     "en": "The writer does not vouch for the fact",
+     "de": "Die Verfasserin verbürgt sich nicht dafür",
+     "zh": "写作者不为此担保"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP03#1",
+     "tl": "À en croire le président, le club aurait assez d'argent pour un nouveau local.",
+     "tr": {
+      "en": "If the president is to be believed, the club has enough money for new premises.",
+      "de": "Wenn man dem Präsidenten glaubt, hat der Verein genug Geld für einen neuen Raum.",
+      "zh": "照主席的说法，俱乐部的钱够租新场地了。"
+     },
+     "clip": "4973c42bb340bb2610c191c7a4e3572f"
+    },
+    {
+     "ctx": "fr.gram.FRP03#2",
+     "tl": "Selon le transporteur, la marchandise aurait été endommagée pendant le déchargement.",
+     "tr": {
+      "en": "According to the carrier, the goods were reportedly damaged during unloading.",
+      "de": "Laut dem Spediteur soll die Ware beim Entladen beschädigt worden sein.",
+      "zh": "据承运商称，货物据说是在卸货时损坏的。"
+     },
+     "clip": "cdd1cc1e6e7550e3e22411df533b85b4"
+    },
+    {
+     "ctx": "fr.gram.FRP03#3",
+     "tl": "Il semblerait que le défaut provienne d'un mauvais réglage de la machine.",
+     "tr": {
+      "en": "It would seem that the defect comes from a faulty machine setting.",
+      "de": "Es scheint, dass der Fehler von einer falschen Maschineneinstellung herrührt.",
+      "zh": "缺陷似乎源于机器设置不当。"
+     },
+     "clip": "b63107db66a23fcc0e42cb30df135e82"
+    }
+   ],
+   "match": [
+    "([Àà] en croire|aurait|[Ii]l semblerait)"
+   ],
+   "mistake": {
+    "wrong": "À croire la presse, le ministre aurait démissionné.",
+    "right": "À en croire la presse, le ministre aurait démissionné.",
+    "why": {
+     "en": "The fixed expression is à en croire, with en.",
+     "de": "Die feste Wendung heißt à en croire, mit en.",
+     "zh": "固定说法是 à en croire，要带 en。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FU04",
+    "label": "il serait…",
+    "text": {
+     "en": "FU04 is the conditional alone; here the source phrase frames it.",
+     "de": "Dort der bloße Conditionnel, hier mit Quellenformel.",
+     "zh": "FU04 只讲条件式，这里再配上来源表达。"
+    }
+   },
+   "note": {
+    "en": "After il semblerait que the subjunctive is common; the indicative also occurs.",
+    "de": "Nach il semblerait que meist Subjonctif; auch Indikativ kommt vor.",
+    "zh": "il semblerait que 后常用虚拟式，也可见直陈式。"
+   }
+  }
+ ]
+}

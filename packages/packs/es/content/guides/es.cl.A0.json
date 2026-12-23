@@ -1,0 +1,379 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.A0",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "First steps",
+  "de": "Erste Schritte",
+  "zh": "入门第一步"
+ },
+ "purpose": {
+  "en": "Spell your name, greet people politely and recognise words you half know already.",
+  "de": "Deinen Namen buchstabieren, höflich grüßen und Wörter erkennen, die du halb schon kennst.",
+  "zh": "学会拼读名字、礼貌问好，认出似曾相识的词。"
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES147",
+   "label": "be, ce, hache, jota, eñe …",
+   "gist": {
+    "en": "Spanish letter names, for spelling a name or a code aloud.",
+    "de": "Die Namen der Buchstaben, um Namen und Codes zu buchstabieren.",
+    "zh": "西语字母的名称，用来拼读姓名和编号。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "con"
+     },
+     {
+      "slot": {
+       "en": "letter name",
+       "de": "Buchstabenname",
+       "zh": "字母名称"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "letter",
+       "de": "Buchstabe",
+       "zh": "字母"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "a known word",
+       "de": "ein bekanntes Wort",
+       "zh": "熟悉的词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "b = be, v = uve: both sound the same, so people ask which one",
+     "de": "b = be, v = uve: Beide klingen gleich, daher fragt man nach",
+     "zh": "b 读作 be，v 读作 uve：发音相同，所以常要问是哪一个"
+    },
+    {
+     "en": "h = hache is silent; j = jota is a rough h, as in Jiménez",
+     "de": "h = hache ist stumm; j = jota klingt wie „ch“ in „Bach“",
+     "zh": "h 叫 hache，不发音；j 叫 jota，发喉部摩擦音，如 Jiménez"
+    },
+    {
+     "en": "¿Me deletrea su apellido? asks someone to spell their surname",
+     "de": "¿Me deletrea su apellido? bittet, den Nachnamen zu buchstabieren",
+     "zh": "¿Me deletrea su apellido? 是请对方拼出姓氏"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES147#2",
+     "tl": "¿El código del lote es con be o con uve? —Con uve, uve de Valencia.",
+     "tr": {
+      "en": "Is the batch code with a B or a V? —With a V, V as in Valencia.",
+      "de": "Schreibt sich der Chargencode mit B oder mit V? —Mit V, V wie Valencia.",
+      "zh": "批次代码是 B 还是 V？——是 V，Valencia 的 V。"
+     },
+     "clip": "f5359c6e8c17a40c35ff08c684987d69"
+    },
+    {
+     "ctx": "es.gram.ES147#3",
+     "tl": "Por cierto, mi nombre es Héctor, con hache: hache, e, ce, te, o, ere. ¡Hasta luego!",
+     "tr": {
+      "en": "By the way, my name is Héctor, with an H: H, E, C, T, O, R. See you later!",
+      "de": "Übrigens, ich heiße Héctor, mit H: H, E, C, T, O, R. Bis später!",
+      "zh": "顺便说一下，我叫 Héctor，带 H：H、E、C、T、O、R。回头见！"
+     },
+     "clip": "2a2af0d004304d79ddcf08b6bb353f54"
+    },
+    {
+     "ctx": "es.gram.ES147#4",
+     "tl": "«¿Me deletrea su apellido, por favor?», preguntó el camarero, y la señora contestó: «Ese, a, ene, zeta».",
+     "tr": {
+      "en": "'Could you spell your surname, please?' asked the waiter, and the lady answered: 'S, A, N, Z.'",
+      "de": "„Buchstabieren Sie mir bitte Ihren Nachnamen?“, fragte der Kellner, und die Dame antwortete: „S, A, N, Z.“",
+      "zh": "“请您拼一下您的姓好吗？”服务员问。那位女士回答：“S、A、N、Z。”"
+     },
+     "clip": "c54ea7454639712816c00a5a51e6921d"
+    }
+   ],
+   "match": [
+    "(\\b(be|uve|hache)\\b|deletrea|\\bese\\b)"
+   ],
+   "mistake": {
+    "wrong": "Valencia se escribe con el uve.",
+    "right": "Valencia se escribe con uve.",
+    "why": {
+     "en": "Letter names are feminine (la uve); after con they usually need no article.",
+     "de": "Buchstabennamen sind feminin (la uve); nach con meist ohne Artikel.",
+     "zh": "字母名称是阴性（la uve）；con 后一般不加冠词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES129",
+    "label": "b/v, g/j, h …",
+    "text": {
+     "en": "Letter names say the letters; spelling rules say which one a word needs.",
+     "de": "Die Namen benennen die Buchstaben; die Rechtschreibung sagt, welcher ins Wort gehört.",
+     "zh": "字母名称用来念字母；拼写规则决定单词里用哪个。"
+    }
+   },
+   "hook": {
+    "en": "Same sound, two names: be and uve.",
+    "de": "Ein Laut, zwei Namen: be und uve.",
+    "zh": "一个音，两个名字：be 和 uve。"
+   },
+   "note": {
+    "en": "In much of Latin America v is called ve (be larga, ve corta), w is often doble ve or doble u, and y may be i griega or ye.",
+    "de": "In weiten Teilen Lateinamerikas heißt v ve (be larga, ve corta), w oft doble ve oder doble u, und y heißt i griega oder ye.",
+    "zh": "拉美很多地方把 v 叫作 ve（be larga、ve corta），w 常叫 doble ve 或 doble u，y 叫 i griega 或 ye。"
+   }
+  },
+  {
+   "unit": "es.gram.ES148",
+   "label": "hola · gracias · perdón",
+   "gist": {
+    "en": "Hello, please, thank you and sorry: the words that open every talk.",
+    "de": "Hallo, bitte, danke und Entschuldigung: Damit beginnt jedes Gespräch.",
+    "zh": "问好、请、谢谢、对不起：每次交谈都用得上。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "buenos días"
+     }
+    ],
+    [
+     {
+      "tl": "buenas tardes"
+     }
+    ],
+    [
+     {
+      "tl": "buenas noches"
+     }
+    ],
+    [
+     {
+      "tl": "gracias"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "de nada"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "buenos días until lunch, buenas tardes until dark, then buenas noches",
+     "de": "buenos días bis zum Mittagessen, buenas tardes bis es dunkel ist, dann buenas noches",
+     "zh": "午饭前说 buenos días，天黑前说 buenas tardes，之后说 buenas noches"
+    },
+    {
+     "en": "por favor = please; perdón = sorry, or excuse me",
+     "de": "por favor = bitte; perdón = Entschuldigung, Verzeihung",
+     "zh": "por favor 是“请”；perdón 是“对不起”或“打扰一下”"
+    },
+    {
+     "en": "Thanks are answered with de nada",
+     "de": "Auf gracias antwortet man de nada",
+     "zh": "别人道谢时回答 de nada"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES148#2",
+     "tl": "El sábado los niños llegaron a casa de la abuela y gritaron: «¡Hola, abuela!».",
+     "tr": {
+      "en": "On Saturday the children arrived at their grandmother's house and shouted: 'Hi, Grandma!'",
+      "de": "Am Samstag kamen die Kinder bei der Oma an und riefen: „Hallo, Oma!“",
+      "zh": "星期六孩子们到了奶奶家，大喊：“奶奶好！”"
+     },
+     "clip": "771288124f74d339fe5965fd5773c464"
+    },
+    {
+     "ctx": "es.gram.ES148#4",
+     "tl": "Buenos días, quería pedir cita con la doctora para el jueves por la tarde, por favor.",
+     "tr": {
+      "en": "Good morning, I'd like to make an appointment with the doctor for Thursday afternoon, please.",
+      "de": "Guten Morgen, ich hätte gern einen Termin bei der Ärztin für Donnerstagnachmittag, bitte.",
+      "zh": "早上好，我想预约周四下午看医生，谢谢。"
+     },
+     "clip": "eccb1ef38041f03e555b66f6d5100d9a"
+    },
+    {
+     "ctx": "es.gram.ES148#5",
+     "tl": "Hola a todos, compré esta cafetera y es muy buena. ¡Gracias por los consejos!",
+     "tr": {
+      "en": "Hi everyone, I bought this coffee maker and it's very good. Thanks for the tips!",
+      "de": "Hallo zusammen, ich habe diese Kaffeemaschine gekauft und sie ist sehr gut. Danke für die Tipps!",
+      "zh": "大家好，我买了这台咖啡机，非常好用。谢谢大家的建议！"
+     },
+     "clip": "e9c238fd6200d0bf214465cf246e4356"
+    }
+   ],
+   "match": [
+    "(hola|buen[oa]s (días|tardes|noches)|gracias|por favor)"
+   ],
+   "mistake": {
+    "wrong": "Buenos tardes, señor Gil.",
+    "right": "Buenas tardes, señor Gil.",
+    "why": {
+     "en": "tardes and noches are feminine (buenas); días is masculine (buenos).",
+     "de": "tardes und noches sind feminin (buenas), días ist maskulin (buenos).",
+     "zh": "tardes、noches 是阴性，用 buenas；días 是阳性，用 buenos。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES143",
+    "label": "señor, señora",
+    "text": {
+     "en": "Greetings stay the same; the title after them changes with the person.",
+     "de": "Der Gruß bleibt gleich; die Anrede danach richtet sich nach der Person.",
+     "zh": "问候语不变；后面的称呼随对象而变。"
+    }
+   },
+   "note": {
+    "en": "buenas noches is both a greeting in the evening and a goodbye at night. A short buenas works at any time in relaxed speech.",
+    "de": "buenas noches ist abends Gruß und Abschied zugleich. Locker geht zu jeder Tageszeit auch nur buenas.",
+    "zh": "buenas noches 在晚上既可问好也可道别。随意场合任何时间都可以只说 buenas。"
+   }
+  },
+  {
+   "unit": "es.gram.ES149",
+   "label": "-ción · -dad · -oso",
+   "gist": {
+    "en": "Many Spanish words look like English ones once you know the endings.",
+    "de": "Viele spanische Wörter erkennt man an ihren Endungen wieder.",
+    "zh": "认得几个词尾，就能猜出很多和英语相近的词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "stem",
+       "de": "Stamm",
+       "zh": "词干"
+      }
+     },
+     {
+      "tl": "-ción"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "stem",
+       "de": "Stamm",
+       "zh": "词干"
+      }
+     },
+     {
+      "tl": "-dad"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "stem",
+       "de": "Stamm",
+       "zh": "词干"
+      }
+     },
+     {
+      "tl": "-oso / -osa"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-ción is English -tion: información, organización; these words are feminine",
+     "de": "-ción entspricht „-tion“: información, organización; alle feminin",
+     "zh": "-ción 相当于英语 -tion：información、organización；都是阴性"
+    },
+    {
+     "en": "-dad is often English -ty: calidad, claridad, oportunidad; also feminine",
+     "de": "-dad ist oft „-tät“ oder englisch -ty: calidad, claridad; auch feminin",
+     "zh": "-dad 常对应英语 -ty：calidad、oportunidad；也是阴性"
+    },
+    {
+     "en": "-oso is often English -ous: famoso, famosa",
+     "de": "-oso ist oft englisch -ous: famoso, famosa (berühmt)",
+     "zh": "-oso 常对应英语 -ous：famoso、famosa"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES149#3",
+     "tl": "¿Tienes la información del proveedor? Necesito saber la cantidad exacta.",
+     "tr": {
+      "en": "Do you have the supplier's information? I need to know the exact quantity.",
+      "de": "Hast du die Informationen vom Lieferanten? Ich muss die genaue Menge wissen.",
+      "zh": "你有供应商的信息吗？我需要知道确切的数量。"
+     },
+     "clip": "7e25796d9b765fee0adf2623ebba296c"
+    },
+    {
+     "ctx": "es.gram.ES149#4",
+     "tl": "Hola, equipo: la calidad del producto es buena, pero la presentación es un poco confusa.",
+     "tr": {
+      "en": "Hi team: the product quality is good, but the presentation is a bit confusing.",
+      "de": "Hallo Team: Die Produktqualität ist gut, aber die Präsentation ist etwas verwirrend.",
+      "zh": "大家好：产品质量不错，但展示有点混乱。"
+     },
+     "clip": "870b3604b0264ed7bb8099bfa1bb6115"
+    },
+    {
+     "ctx": "es.gram.ES149#8",
+     "tl": "Es una oportunidad muy interesante para la empresa.",
+     "tr": {
+      "en": "It's a very interesting opportunity for the company.",
+      "de": "Das ist eine sehr interessante Chance für das Unternehmen.",
+      "zh": "这对公司来说是一个很好的机会。"
+     },
+     "clip": "110806ed75d73c1d62bcfb73a13e9d8c"
+    }
+   ],
+   "match": [
+    "(ción|sión|dad\\b|os[oa]\\b)"
+   ],
+   "mistake": {
+    "wrong": "Necesito el información del proveedor.",
+    "right": "Necesito la información del proveedor.",
+    "why": {
+     "en": "Words ending in -ción are feminine: la, una.",
+     "de": "Wörter auf -ción sind feminin: la, una.",
+     "zh": "以 -ción 结尾的词是阴性，用 la、una。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES131",
+    "label": "-ción, -miento, -dad …",
+    "text": {
+     "en": "This point is about recognising words; the other one about building them.",
+     "de": "Hier geht es ums Erkennen der Wörter, dort ums Bilden.",
+     "zh": "这里是认词；那一条讲如何构词。"
+    }
+   },
+   "hook": {
+    "en": "Guess first, then check the meaning.",
+    "de": "Erst raten, dann die Bedeutung prüfen.",
+    "zh": "先猜，再核对意思。"
+   },
+   "note": {
+    "en": "Some look-alikes mislead: embarazada means pregnant, not embarrassed; éxito means success, not exit.",
+    "de": "Manche Wörter täuschen: embarazada heißt schwanger, nicht verlegen; éxito heißt Erfolg, nicht Ausgang.",
+    "zh": "有些形近词会误导：embarazada 是“怀孕的”，不是“尴尬的”；éxito 是“成功”，不是“出口”。"
+   }
+  }
+ ]
+}

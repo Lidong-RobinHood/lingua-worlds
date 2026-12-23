@@ -1,0 +1,1170 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.MR",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Putting things in the spotlight",
+  "de": "Etwas hervorheben",
+  "zh": "突出重点"
+ },
+ "purpose": {
+  "en": "Choose what the listener notices first: present it, move it forward or frame it with c'est.",
+  "de": "Lenke die Aufmerksamkeit: vorstellen, voranstellen oder mit c'est rahmen.",
+  "zh": "决定听者先注意什么：引出、前置或用 c'est 框出。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Way",
+    "de": "Mittel",
+    "zh": "方式"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "plain",
+     "de": "neutral",
+     "zh": "平铺直叙"
+    },
+    {
+     "tl": "Paul paie."
+    }
+   ],
+   [
+    {
+     "tl": "c'est … qui"
+    },
+    {
+     "tl": "C'est Paul qui paie."
+    }
+   ],
+   [
+    {
+     "en": "topic first",
+     "de": "Thema zuerst",
+     "zh": "话题提前"
+    },
+    {
+     "tl": "Paul, il paie."
+    }
+   ],
+   [
+    {
+     "tl": "ce que …, c'est"
+    },
+    {
+     "tl": "Ce que Paul paie, c'est le café."
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF052",
+   "label": "c'est · voilà",
+   "gist": {
+    "en": "Presenting a person or thing.",
+    "de": "Jemanden oder etwas vorstellen oder zeigen.",
+    "zh": "介绍或指出人和物。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "c'est"
+     },
+     {
+      "slot": {
+       "en": "noun with article",
+       "de": "Nomen mit Artikel",
+       "zh": "带冠词的名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce sont"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "voici / voilà"
+     },
+     {
+      "slot": {
+       "en": "person or thing",
+       "de": "Person / Sache",
+       "zh": "人或物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "c'est + one; ce sont + several",
+     "de": "c'est + Einzahl; ce sont + Mehrzahl",
+     "zh": "单数用 c'est，复数用 ce sont"
+    },
+    {
+     "en": "voici: here is; voilà: there is, or “here you are”",
+     "de": "voici: hier ist; voilà: da ist, „bitte schön“",
+     "zh": "voici：这是；voilà：那是，或“给你”"
+    },
+    {
+     "en": "Before a noun with un, le, mon, say c'est, not il est",
+     "de": "Vor Nomen mit un, le, mon: c'est, nicht il est",
+     "zh": "名词前有 un、le、mon 时用 c'est，不用 il est"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF052#1",
+     "tl": "Le chef montre une pièce et dit : « C'est le nouveau modèle. »",
+     "tr": {
+      "en": "The manager shows a part and says: \"This is the new model.\"",
+      "de": "Der Chef zeigt ein Teil und sagt: „Das ist das neue Modell.“",
+      "zh": "主管拿出一个零件说：“这是新型号。”"
+     },
+     "clip": "7918f66b5791f0126792e100c51d6080"
+    },
+    {
+     "ctx": "fr.gram.FF052#2",
+     "tl": "Voici notre nouvelle collègue, elle commence aujourd'hui.",
+     "tr": {
+      "en": "Here is our new colleague, she starts today.",
+      "de": "Hier ist unsere neue Kollegin, sie fängt heute an.",
+      "zh": "这是我们的新同事，她今天开始上班。"
+     },
+     "clip": "c89d92e3e4614d0baf6375840a70269b"
+    },
+    {
+     "ctx": "fr.gram.FF052#4",
+     "tl": "Madame, ce sont les dernières tailles disponibles.",
+     "tr": {
+      "en": "Madam, these are the last sizes available.",
+      "de": "Das sind die letzten verfügbaren Größen.",
+      "zh": "女士，这些是最后剩下的尺码。"
+     },
+     "clip": "8cddf24e5df3b1817fb2ce0ea8122b84"
+    }
+   ],
+   "match": [
+    "([Cc]'est|[Cc]e sont|[Vv]oici|[Vv]oilà)"
+   ],
+   "mistake": {
+    "wrong": "Il est un ami de Paul.",
+    "right": "C'est un ami de Paul.",
+    "why": {
+     "en": "Before un + noun French uses c'est.",
+     "de": "Vor un + Nomen steht c'est.",
+     "zh": "un + 名词前用 c'est。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF041",
+    "label": "il est médecin",
+    "text": {
+     "en": "il est + bare adjective or job; c'est + article + noun.",
+     "de": "il est + Adjektiv oder Beruf; c'est + Artikel + Nomen.",
+     "zh": "il est + 形容词或职业；c'est + 冠词 + 名词。"
+    }
+   },
+   "note": {
+    "en": "In speech c'est is often used with plurals too.",
+    "de": "Gesprochen steht c'est oft auch vor dem Plural.",
+    "zh": "口语中复数前也常说 c'est。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF053",
+   "label": "Moi, je…",
+   "gist": {
+    "en": "Putting “me” or “you” first, to contrast or stress.",
+    "de": "„Ich“ oder „du“ voranstellen, um abzuheben.",
+    "zh": "把“我”“你”提前，表示对比或强调。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "moi,"
+     },
+     {
+      "tl": "je …"
+     }
+    ],
+    [
+     {
+      "tl": "toi,"
+     },
+     {
+      "tl": "tu …"
+     }
+    ],
+    [
+     {
+      "tl": "lui, / elle,"
+     },
+     {
+      "tl": "il / elle …"
+     }
+    ],
+    [
+     {
+      "tl": "nous, · vous, · eux, · elles,"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The stressed form adds to je; it does not replace it",
+     "de": "Die betonte Form ergänzt je, ersetzt es nicht",
+     "zh": "重读代词是附加的，不能代替 je"
+    },
+    {
+     "en": "Useful to compare: Moi, je lave et toi, tu ranges",
+     "de": "Zum Gegenüberstellen: Moi, je lave et toi, tu ranges",
+     "zh": "常用于对比：Moi, je lave et toi, tu ranges"
+    },
+    {
+     "en": "Very common in speech",
+     "de": "Gesprochen sehr häufig",
+     "zh": "口语里非常常见"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF053#1",
+     "tl": "Moi, je propose une sortie au musée pour le mois prochain.",
+     "tr": {
+      "en": "Personally, I suggest an outing to the museum next month.",
+      "de": "Ich für meinen Teil schlage für nächsten Monat einen Museumsbesuch vor.",
+      "zh": "我呢，建议下个月去参观博物馆。"
+     },
+     "clip": "d52cff314e8148bb132ac8fdb7df4b03"
+    },
+    {
+     "ctx": "fr.gram.FF053#7",
+     "tl": "Toi, tu veux du café ou du thé?",
+     "tr": {
+      "en": "What about you, do you want coffee or tea?",
+      "de": "Und du, willst du Kaffee oder Tee?",
+      "zh": "你呢，要咖啡还是茶？"
+     },
+     "clip": "65877e5cb77699ff85d2a1bb364655d3"
+    },
+    {
+     "ctx": "fr.gram.FF053#8",
+     "tl": "Eux, ils partent toujours en vacances en août.",
+     "tr": {
+      "en": "As for them, they always go on holiday in August.",
+      "de": "Die fahren immer im August in Urlaub.",
+      "zh": "他们啊，总是八月去度假。"
+     },
+     "clip": "e2212ab448530947e8a11f2af9be1385"
+    }
+   ],
+   "match": [
+    "\\b(Moi|Toi|Lui|Elle|Nous|Vous|Eux|Elles),"
+   ],
+   "mistake": {
+    "wrong": "Moi aime le thé.",
+    "right": "Moi, j'aime le thé.",
+    "why": {
+     "en": "moi cannot be the subject alone; je is still needed.",
+     "de": "moi kann nicht allein Subjekt sein; je muss bleiben.",
+     "zh": "moi 不能单独作主语，还要加 je。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR03",
+    "label": "Ce film, je l'ai vu",
+    "text": {
+     "en": "A moved object is picked up again by le, la, les.",
+     "de": "Ein vorgezogenes Objekt wird mit le, la, les aufgenommen.",
+     "zh": "提前的宾语要用 le、la、les 复指。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR01",
+   "label": "c'est … qui / que",
+   "gist": {
+    "en": "Spotlighting one part of the sentence.",
+    "de": "Einen Satzteil hervorheben.",
+    "zh": "突出句子中的某一部分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "c'est"
+     },
+     {
+      "slot": {
+       "en": "who / what",
+       "de": "wer / was",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "c'est"
+     },
+     {
+      "slot": {
+       "en": "other part",
+       "de": "anderer Satzteil",
+       "zh": "其他成分"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "qui if the highlighted part is the subject",
+     "de": "qui, wenn das Hervorgehobene Subjekt ist",
+     "zh": "强调主语时用 qui"
+    },
+    {
+     "en": "que for object, time or place",
+     "de": "que bei Objekt, Zeit oder Ort",
+     "zh": "强调宾语、时间、地点时用 que"
+    },
+    {
+     "en": "The verb agrees with the focus: c'est moi qui suis…",
+     "de": "Das Verb richtet sich nach ihm: c'est moi qui suis …",
+     "zh": "动词与被强调者一致：c'est moi qui suis…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR01#1",
+     "tl": "C'est jeudi que j'ai rendez-vous chez le médecin, pas mercredi.",
+     "tr": {
+      "en": "It's on Thursday that I have my doctor's appointment, not Wednesday.",
+      "de": "Am Donnerstag habe ich den Arzttermin, nicht am Mittwoch.",
+      "zh": "我是周四去看医生，不是周三。"
+     },
+     "clip": "f0abd61e13f10fcf3b1ec3762a116bfe"
+    },
+    {
+     "ctx": "fr.gram.MR01#3",
+     "tl": "C'est le transporteur qui a égaré les deux palettes, et non notre entrepôt.",
+     "tr": {
+      "en": "It was the carrier that lost the two pallets, not our warehouse.",
+      "de": "Der Spediteur hat die zwei Paletten verlegt, nicht unser Lager.",
+      "zh": "弄丢那两个托盘的是承运商，而不是我们的仓库。"
+     },
+     "clip": "5ee982d3a2f866fc7e1c33fa8556f9a1"
+    },
+    {
+     "ctx": "fr.gram.MR01#4",
+     "tl": "C'est en mai que le thé vert de la nouvelle récolte arrive sur le marché.",
+     "tr": {
+      "en": "It is in May that green tea from the new harvest comes onto the market.",
+      "de": "Im Mai kommt der grüne Tee der neuen Ernte auf den Markt.",
+      "zh": "新一季的绿茶是在五月上市的。"
+     },
+     "clip": "32be8875d8257cba28ed8c056059e983"
+    }
+   ],
+   "match": [
+    "C'est .+ (qui|que|qu')"
+   ],
+   "mistake": {
+    "wrong": "C'est demain qui je pars.",
+    "right": "C'est demain que je pars.",
+    "why": {
+     "en": "demain is not the subject, so que.",
+     "de": "demain ist nicht Subjekt, also que.",
+     "zh": "demain 不是主语，用 que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR02",
+    "label": "ce qui …, c'est",
+    "text": {
+     "en": "c'est … qui puts the focus first; ce qui keeps it for the end.",
+     "de": "c'est … qui nennt es zuerst; ce qui hebt es fürs Ende auf.",
+     "zh": "c'est … qui 先亮重点；ce qui 把重点放最后。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR02",
+   "label": "Ce qui…, c'est…",
+   "gist": {
+    "en": "Build up first, then name the point.",
+    "de": "Erst Spannung aufbauen, dann das Wichtige nennen.",
+    "zh": "先铺垫，再点出重点。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce qui"
+     },
+     {
+      "slot": {
+       "en": "verb …",
+       "de": "Verb …",
+       "zh": "动词……"
+      }
+     },
+     {
+      "tl": ", c'est"
+     },
+     {
+      "slot": {
+       "en": "point",
+       "de": "Kern",
+       "zh": "重点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     },
+     {
+      "tl": ", c'est"
+     },
+     {
+      "slot": {
+       "en": "point",
+       "de": "Kern",
+       "zh": "重点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce dont"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语+动词"
+      }
+     },
+     {
+      "tl": ", c'est de"
+     },
+     {
+      "slot": {
+       "en": "point",
+       "de": "Kern",
+       "zh": "重点"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ce qui: subject; ce que: object; ce dont: with de",
+     "de": "ce qui: Subjekt; ce que: Objekt; ce dont: mit de",
+     "zh": "ce qui 作主语，ce que 作宾语，ce dont 对应 de"
+    },
+    {
+     "en": "Before a plural: ce sont",
+     "de": "Vor einem Plural: ce sont",
+     "zh": "后接复数时用 ce sont"
+    },
+    {
+     "en": "Before a verb: c'est de + infinitive is common",
+     "de": "Vor Verben oft: c'est de + Infinitiv",
+     "zh": "后接动词时常用 c'est de + 不定式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR02#1",
+     "tl": "Ce qui me plaît dans ce club, c'est l'ambiance.",
+     "tr": {
+      "en": "What I like about this club is the atmosphere.",
+      "de": "Was mir an diesem Verein gefällt, ist die Atmosphäre.",
+      "zh": "我喜欢这个俱乐部的是它的氛围。"
+     },
+     "clip": "7c543d8093efc0cf0e0a77d7eb4f3300"
+    },
+    {
+     "ctx": "fr.gram.MR02#3",
+     "tl": "Ce qui inquiète la direction, c'est le nombre de retours.",
+     "tr": {
+      "en": "What worries management is the number of returns.",
+      "de": "Was der Geschäftsleitung Sorgen macht, ist die Zahl der Rücksendungen.",
+      "zh": "让管理层担心的是退货数量。"
+     },
+     "clip": "ce85721c2c04e6f2b01924ef963fddd1"
+    },
+    {
+     "ctx": "fr.gram.MR02#5",
+     "tl": "Ce que j'adore ici, c'est le dessert au chocolat.",
+     "tr": {
+      "en": "What I love here is the chocolate dessert.",
+      "de": "Was ich hier liebe, ist das Schokoladendessert.",
+      "zh": "我最喜欢这里的是巧克力甜点。"
+     },
+     "clip": "5b3aa4604bc2aec3a590a5b8cb7dcfd7"
+    }
+   ],
+   "match": [
+    "Ce (qui|que|qu'|dont) .+, c'est"
+   ],
+   "mistake": {
+    "wrong": "Ce que j'ai besoin, c'est de vacances.",
+    "right": "Ce dont j'ai besoin, c'est de vacances.",
+    "why": {
+     "en": "avoir besoin de needs dont, not que.",
+     "de": "avoir besoin de verlangt dont, nicht que.",
+     "zh": "avoir besoin de 要用 dont，不用 que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR01",
+    "label": "c'est … qui",
+    "text": {
+     "en": "MR01 starts with c'est; here c'est comes in the middle.",
+     "de": "Dort steht c'est am Anfang, hier in der Mitte.",
+     "zh": "MR01 以 c'est 开头，这里 c'est 在中间。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR03",
+   "label": "Ce film, je l'ai adoré",
+   "gist": {
+    "en": "Name the topic first, then comment with a pronoun.",
+    "de": "Erst das Thema nennen, dann mit Pronomen darüber reden.",
+    "zh": "先提话题，再用代词接着说。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "topic",
+       "de": "Thema",
+       "zh": "话题"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "le / la / les / en"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The pronoun matches the noun's gender and number",
+     "de": "Das Pronomen richtet sich nach dem Nomen",
+     "zh": "代词的性数随名词"
+    },
+    {
+     "en": "Past participle agrees with la, les: la robe, je l'ai mise",
+     "de": "Angleichung nach la, les: la robe, je l'ai mise",
+     "zh": "la、les 在前时分词配合：la robe, je l'ai mise"
+    },
+    {
+     "en": "Mostly speech; sometimes the noun comes at the end",
+     "de": "Vor allem mündlich; das Nomen kann auch hinten stehen",
+     "zh": "多用于口语；名词也可放句末"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR03#1",
+     "tl": "Ce planning, personne ne l'a encore validé.",
+     "tr": {
+      "en": "Nobody has approved this schedule yet.",
+      "de": "Diesen Plan hat noch niemand freigegeben.",
+      "zh": "这份计划还没有人批准。"
+     },
+     "clip": "8a6dd76a143c4ded65d9858d5886a010"
+    },
+    {
+     "ctx": "fr.gram.MR03#2",
+     "tl": "La croissance, le gouvernement la prévoit faible cette année.",
+     "tr": {
+      "en": "The government expects growth to be weak this year.",
+      "de": "Das Wachstum schätzt die Regierung dieses Jahr als schwach ein.",
+      "zh": "政府预计今年经济增长疲软。"
+     },
+     "clip": "e0f6829121c092d9ff47876956cbfc55"
+    },
+    {
+     "ctx": "fr.gram.MR03#5",
+     "tl": "Ce rendez-vous, elle l'avait pris trois mois à l'avance.",
+     "tr": {
+      "en": "She had made this appointment three months in advance.",
+      "de": "Diesen Termin hatte sie drei Monate im Voraus gemacht.",
+      "zh": "这个预约，她三个月前就定好了。"
+     },
+     "clip": "50270bf18758d6f49914028ce0a2d1bd"
+    }
+   ],
+   "match": [
+    ", .*\\b(l'|le |la |les |en )"
+   ],
+   "mistake": {
+    "wrong": "Ce film, j'ai vu hier.",
+    "right": "Ce film, je l'ai vu hier.",
+    "why": {
+     "en": "The fronted noun is taken up again by a pronoun: je l'ai vu.",
+     "de": "Das vorgezogene Nomen wird durch ein Pronomen aufgenommen: je l'ai vu.",
+     "zh": "提前的名词要用代词复指：je l'ai vu。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF053",
+    "label": "Moi, je…",
+    "text": {
+     "en": "Same move; with people the stressed pronoun leads.",
+     "de": "Gleiches Muster; bei Personen führt moi, toi.",
+     "zh": "同样的手法；指人时用 moi、toi 开头。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR04",
+   "label": "c'est à / de … que",
+   "gist": {
+    "en": "Spotlighting a part that starts with à, de or another preposition.",
+    "de": "Einen Teil mit à, de oder anderer Präposition hervorheben.",
+    "zh": "强调带 à、de 等介词的成分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "c'est à"
+     },
+     {
+      "slot": {
+       "en": "person / place",
+       "de": "Person / Ort",
+       "zh": "人/地点"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ],
+    [
+     {
+      "tl": "c'est de"
+     },
+     {
+      "slot": {
+       "en": "thing / origin",
+       "de": "Sache / Herkunft",
+       "zh": "事物/来源"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ],
+    [
+     {
+      "tl": "c'est en / dans"
+     },
+     {
+      "slot": {
+       "en": "time / place",
+       "de": "Zeit / Ort",
+       "zh": "时间/地点"
+      }
+     },
+     {
+      "tl": "que …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The preposition moves to the front with its noun",
+     "de": "Die Präposition wandert mit dem Nomen nach vorn",
+     "zh": "介词随名词一起前移"
+    },
+    {
+     "en": "After it, always plain que",
+     "de": "Danach folgt einfaches que",
+     "zh": "后面只用 que"
+    },
+    {
+     "en": "c'est à vous que = it is you I must …",
+     "de": "c'est à vous que = bei Ihnen (und sonst niemandem)",
+     "zh": "c'est à vous que = 正是要向您……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR04#1",
+     "tl": "C'est à Lyon que la délégation a finalement signé le contrat.",
+     "tr": {
+      "en": "It was in Lyon that the delegation finally signed the contract.",
+      "de": "In Lyon hat die Delegation den Vertrag schließlich unterzeichnet.",
+      "zh": "代表团最终是在里昂签署了合同。"
+     },
+     "clip": "5a657800f852c9bbbbbb8eeddc908757"
+    },
+    {
+     "ctx": "fr.gram.MR04#2",
+     "tl": "C'est de la voie trois que partira le train de dix heures.",
+     "tr": {
+      "en": "It is from platform three that the ten o'clock train will leave.",
+      "de": "Von Gleis drei fährt der Zug um zehn Uhr ab.",
+      "zh": "十点的火车将从三号站台发车。"
+     },
+     "clip": "c958e1c117cce631bd06f0678f8e1fa0"
+    },
+    {
+     "ctx": "fr.gram.MR04#3",
+     "tl": "C'est de ce problème que je vous parle depuis une semaine!",
+     "tr": {
+      "en": "This is the problem I've been telling you about for a week!",
+      "de": "Genau von diesem Problem rede ich seit einer Woche mit Ihnen!",
+      "zh": "我跟您说的就是这个问题，已经说了一个星期了！"
+     },
+     "clip": "ba7165604f71431687dc26f2fe1efa89"
+    }
+   ],
+   "match": [
+    "C'est (à|de|en|dans) .+ que"
+   ],
+   "mistake": {
+    "wrong": "C'est de ça dont je parle.",
+    "right": "C'est de ça que je parle.",
+    "why": {
+     "en": "de is already there, so dont would say it twice.",
+     "de": "de steht schon da; dont würde es doppeln.",
+     "zh": "前面已有 de，再用 dont 就重复了。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR01",
+    "label": "c'est … qui / que",
+    "text": {
+     "en": "A subject takes qui; a prepositional part takes que.",
+     "de": "Ein Subjekt nimmt qui, eine Präpositionalgruppe que.",
+     "zh": "强调主语用 qui，强调介词短语用 que。"
+    }
+   },
+   "note": {
+    "en": "You often hear c'est de ça dont…; careful French avoids it.",
+    "de": "Man hört oft c'est de ça dont …; gepflegt meidet man es.",
+    "zh": "口语常听到 c'est de ça dont…，规范法语应避免。"
+   }
+  },
+  {
+   "unit": "fr.gram.MR05",
+   "label": "ce n'est pas … c'est",
+   "gist": {
+    "en": "Correcting a wrong idea by naming the right one.",
+    "de": "Eine falsche Annahme berichtigen.",
+    "zh": "纠正错误说法，给出正确的。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce n'est pas"
+     },
+     {
+      "slot": {
+       "en": "wrong one",
+       "de": "das Falsche",
+       "zh": "错的"
+      }
+     },
+     {
+      "tl": "qui / que …"
+     }
+    ],
+    [
+     {
+      "tl": "c'est / ce sont"
+     },
+     {
+      "slot": {
+       "en": "right one",
+       "de": "das Richtige",
+       "zh": "对的"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both halves speak about the same thing",
+     "de": "Beide Hälften sprechen über dasselbe",
+     "zh": "前后两半针对同一件事"
+    },
+    {
+     "en": "celui, celle avoid repeating the noun",
+     "de": "celui, celle ersparen die Wiederholung",
+     "zh": "用 celui、celle 避免重复名词"
+    },
+    {
+     "en": "il y a … qui introduces something new",
+     "de": "il y a … qui führt Neues ein",
+     "zh": "il y a … qui 引出新信息"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR05#7",
+     "tl": "Ce n'est pas le prix qui me gêne, c'est la distance.",
+     "tr": {
+      "en": "It's not the price that bothers me, it's the distance.",
+      "de": "Nicht der Preis stört mich, sondern die Entfernung.",
+      "zh": "让我介意的不是价格，而是距离。"
+     },
+     "clip": "4b46f682fe7d0b5c387a18aeaf43b71e"
+    },
+    {
+     "ctx": "fr.gram.MR05#8",
+     "tl": "Ce n'est pas Paul qui a cassé le vase, c'est son petit frère.",
+     "tr": {
+      "en": "It wasn't Paul who broke the vase, it was his little brother.",
+      "de": "Nicht Paul hat die Vase zerbrochen, sondern sein kleiner Bruder.",
+      "zh": "打碎花瓶的不是保罗，是他弟弟。"
+     },
+     "clip": "5771148ae3c00956d6e42fc13c3881be"
+    },
+    {
+     "ctx": "fr.gram.MR05#5",
+     "tl": "Ce n'est pas votre prix qui nous inquiète, ce sont vos délais de livraison.",
+     "tr": {
+      "en": "It is not your price that worries us, it is your delivery times.",
+      "de": "Nicht Ihr Preis beunruhigt uns, sondern Ihre Lieferzeiten.",
+      "zh": "让我们担心的不是您的价格，而是您的交货期。"
+     },
+     "clip": "918f211473dd61399aea31d1ed2bcacb"
+    }
+   ],
+   "match": [
+    "(n'est pas|n'y a pas)"
+   ],
+   "mistake": {
+    "wrong": "Ce n'est pas le prix qui me gêne, il est la distance.",
+    "right": "Ce n'est pas le prix qui me gêne, c'est la distance.",
+    "why": {
+     "en": "The correction takes c'est, not il est.",
+     "de": "Die Berichtigung steht mit c'est, nicht il est.",
+     "zh": "纠正部分用 c'est，不用 il est。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR01",
+    "label": "c'est … qui",
+    "text": {
+     "en": "MR01 stresses; here you also reject the other option.",
+     "de": "MR01 betont; hier weist man zugleich etwas zurück.",
+     "zh": "MR01 只强调；这里同时否定另一项。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR06",
+   "label": "justement · tout de même",
+   "gist": {
+    "en": "Small adverbs that add stress or attitude.",
+    "de": "Kleine Adverbien, die betonen oder Haltung zeigen.",
+    "zh": "加强语气、表明态度的小副词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "justement"
+     },
+     {
+      "slot": {
+       "en": "exactly / as it happens",
+       "de": "gerade / eben",
+       "zh": "正好、恰恰"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "bel et bien"
+     },
+     {
+      "slot": {
+       "en": "really, truly",
+       "de": "tatsächlich",
+       "zh": "确确实实"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tout de même"
+     },
+     {
+      "slot": {
+       "en": "still, all the same",
+       "de": "trotzdem",
+       "zh": "还是、毕竟"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "justement: that fits or is just the point",
+     "de": "justement: passt genau oder eben deshalb",
+     "zh": "justement：正巧，或正因如此"
+    },
+    {
+     "en": "précisément: exactly this, more formal",
+     "de": "précisément: genau dies, förmlicher",
+     "zh": "précisément：恰恰是这个，较正式"
+    },
+    {
+     "en": "Mid-sentence: right after the conjugated verb. justement can also open a reply",
+     "de": "Im Satz: direkt nach dem gebeugten Verb. justement kann auch eine Antwort eröffnen",
+     "zh": "句中：紧跟变位动词；justement 也可放在答话开头"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR06#1",
+     "tl": "Il pleut? Justement, je voulais rester à la maison aujourd'hui.",
+     "tr": {
+      "en": "It's raining? That's fine, as it happens I wanted to stay at home today.",
+      "de": "Es regnet? Na eben, ich wollte heute sowieso zu Hause bleiben.",
+      "zh": "下雨了？正好，我今天本来就想待在家里。"
+     },
+     "clip": "7d6b356ec5b658d58ca38438e679a16b"
+    },
+    {
+     "ctx": "fr.gram.MR06#2",
+     "tl": "Le voisin s'excuse, mais il fait tout de même beaucoup de bruit le soir.",
+     "tr": {
+      "en": "The neighbour apologises, but he still makes a lot of noise in the evening.",
+      "de": "Der Nachbar entschuldigt sich, aber er macht abends trotzdem viel Lärm.",
+      "zh": "邻居道了歉，但他晚上还是很吵。"
+     },
+     "clip": "e5e3e49bf8674f11999d037ba29b3f4d"
+    },
+    {
+     "ctx": "fr.gram.MR06#3",
+     "tl": "C'est précisément ce point du contrat que nous souhaitons revoir avec vous.",
+     "tr": {
+      "en": "It is precisely this point of the contract that we wish to review with you.",
+      "de": "Genau diesen Punkt des Vertrags möchten wir mit Ihnen überarbeiten.",
+      "zh": "我们想和您重新商讨的正是合同的这一条。"
+     },
+     "clip": "7a74493c5a3839925d918d5d4fa56604"
+    }
+   ],
+   "match": [
+    "([Jj]ustement|tout de même|précisément|bel et bien)"
+   ],
+   "mistake": {
+    "wrong": "Il l'a bien et bel dit.",
+    "right": "Il l'a bel et bien dit.",
+    "why": {
+     "en": "The expression is fixed: bel et bien.",
+     "de": "Die Wendung ist fest: bel et bien.",
+     "zh": "固定说法是 bel et bien。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN05",
+    "label": "pourtant · cependant",
+    "text": {
+     "en": "tout de même is common in speech; cependant suits written arguments.",
+     "de": "tout de même ist auch mündlich üblich; cependant passt in Texte.",
+     "zh": "tout de même 口语常用；cependant 适合书面论证。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MR07",
+   "label": "Rares sont ceux qui…",
+   "gist": {
+    "en": "Formal writing moves the key word to the front.",
+    "de": "Gehobene Schriftsprache stellt das Schlüsselwort voran.",
+    "zh": "书面语把关键词提到句首。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "rares sont"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     },
+     {
+      "tl": "qui …"
+     }
+    ],
+    [
+     {
+      "tl": "nombreux sont"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     },
+     {
+      "tl": "qui …"
+     }
+    ],
+    [
+     {
+      "tl": "peu à peu,"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rares sont les clients qui… = few customers …",
+     "de": "Rares sont les clients qui … = nur wenige Kunden …",
+     "zh": "Rares sont les clients qui… = 很少有顾客……"
+    },
+    {
+     "en": "Adjective and être agree with the noun",
+     "de": "Adjektiv und être richten sich nach dem Nomen",
+     "zh": "形容词和 être 与名词配合"
+    },
+    {
+     "en": "For articles and speeches; in chat say peu de",
+     "de": "Für Texte und Reden; mündlich peu de",
+     "zh": "用于文章和演讲；口语说 peu de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MR07#1",
+     "tl": "Rares sont les thés qui gardent autant d'arôme après trois infusions.",
+     "tr": {
+      "en": "Few teas keep so much aroma after three infusions.",
+      "de": "Nur wenige Tees behalten nach drei Aufgüssen so viel Aroma.",
+      "zh": "很少有茶在冲泡三次后还能保留这么浓的香气。"
+     },
+     "clip": "4ca8268213d019566e7ff60a772adb1f"
+    },
+    {
+     "ctx": "fr.gram.MR07#3",
+     "tl": "Nombreux sont les voyageurs qui ont raté leur correspondance ce matin.",
+     "tr": {
+      "en": "Many travellers missed their connection this morning.",
+      "de": "Zahlreich sind die Reisenden, die heute Morgen ihren Anschluss verpasst haben.",
+      "zh": "今天早上有很多旅客错过了转车。"
+     },
+     "clip": "e9ba8f2788d0a452702eade7cf5a65f4"
+    },
+    {
+     "ctx": "fr.gram.MR07#2",
+     "tl": "Peu à peu, l'équipe s'est habituée aux voyages fréquents.",
+     "tr": {
+      "en": "Little by little, the team got used to frequent travel.",
+      "de": "Nach und nach hat sich das Team an die häufigen Reisen gewöhnt.",
+      "zh": "团队渐渐习惯了频繁出差。"
+     },
+     "clip": "2265fe0914a1b214e215dc9f3bb42221"
+    }
+   ],
+   "match": [
+    "(Rares sont|Nombreux sont|Peu à peu)"
+   ],
+   "mistake": {
+    "wrong": "Rare sont les clients qui écrivent.",
+    "right": "Rares sont les clients qui écrivent.",
+    "why": {
+     "en": "rare describes les clients, so it takes -s.",
+     "de": "rare bezieht sich auf les clients und bekommt -s.",
+     "zh": "rare 修饰 les clients，要加 -s。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MR01",
+    "label": "c'est … qui",
+    "text": {
+     "en": "c'est … qui works in any register; this one is formal.",
+     "de": "c'est … qui passt überall; dies nur in gehobenem Stil.",
+     "zh": "c'est … qui 通用；本结构只用于正式文体。"
+    }
+   }
+  }
+ ]
+}

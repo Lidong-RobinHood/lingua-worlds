@@ -1,0 +1,1506 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.MD",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Want, can, must and opinions",
+  "de": "Wollen, können, müssen, meinen",
+  "zh": "想要、能够、必须与看法"
+ },
+ "purpose": {
+  "en": "Say what you want, can, need and think, how many roughly, and since when.",
+  "de": "Sag, was du willst, kannst, brauchst und denkst, ungefähr wie viele und seit wann.",
+  "zh": "表达想要、能力、需要和看法，以及大概数量与时间。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Verb",
+    "de": "Verb",
+    "zh": "动词"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "je peux"
+    },
+    {
+     "en": "it is possible / allowed",
+     "de": "es geht / ich darf",
+     "zh": "可以、有条件做"
+    }
+   ],
+   [
+    {
+     "tl": "je sais"
+    },
+    {
+     "en": "I have learned how",
+     "de": "ich habe es gelernt",
+     "zh": "学会了"
+    }
+   ],
+   [
+    {
+     "tl": "je veux"
+    },
+    {
+     "en": "I want",
+     "de": "ich will",
+     "zh": "想要"
+    }
+   ],
+   [
+    {
+     "tl": "je dois"
+    },
+    {
+     "en": "I must / I probably",
+     "de": "ich muss / wohl",
+     "zh": "必须／想必"
+    }
+   ],
+   [
+    {
+     "tl": "il faut"
+    },
+    {
+     "en": "it is necessary",
+     "de": "man muss",
+     "zh": "需要、必须"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF099",
+   "label": "je veux / je peux + inf.",
+   "gist": {
+    "en": "Want and can: conjugate only the first verb.",
+    "de": "Wollen und können: Nur das erste Verb wird gebeugt.",
+    "zh": "想要与能够：只有第一个动词变位。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je veux · tu veux · il veut"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je peux · tu peux · il peut"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nous voulons / pouvons"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "vouloir: want to",
+     "de": "vouloir: wollen",
+     "zh": "vouloir：想要"
+    },
+    {
+     "en": "pouvoir: can, may",
+     "de": "pouvoir: können, dürfen",
+     "zh": "pouvoir：能够、可以"
+    },
+    {
+     "en": "To ask politely: je voudrais …",
+     "de": "Höflich bitten: je voudrais …",
+     "zh": "客气地提要求：je voudrais……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF099#2",
+     "tl": "Tu veux venir boire un café chez moi ?",
+     "tr": {
+      "en": "Do you want to come for a coffee at my place?",
+      "de": "Willst du auf einen Kaffee zu mir kommen?",
+      "zh": "你想来我家喝杯咖啡吗？"
+     },
+     "clip": "e3a3df2256a0b0a18afb9c4ce81a333d"
+    },
+    {
+     "ctx": "fr.gram.FF099#1",
+     "tl": "S'il fait beau demain, nous pouvons manger dehors.",
+     "tr": {
+      "en": "If the weather is nice tomorrow, we can eat outside.",
+      "de": "Wenn morgen schönes Wetter ist, können wir draußen essen.",
+      "zh": "如果明天天气好，我们可以在外面吃饭。"
+     },
+     "clip": "25e41f42bcbda02e67a458e33be33b83"
+    },
+    {
+     "ctx": "fr.gram.FF099#4",
+     "tl": "Cette semaine, l'usine peut produire deux mille bouteilles par jour.",
+     "tr": {
+      "en": "This week the factory can produce two thousand bottles a day.",
+      "de": "Diese Woche kann die Fabrik zweitausend Flaschen pro Tag herstellen.",
+      "zh": "本周工厂每天能生产两千瓶。"
+     },
+     "clip": "9e0dca3d5be2b19302511acac2749cef"
+    }
+   ],
+   "match": [
+    "\\b(veux|veut|voulons|voulez|veulent|peux|peut|pouvons|pouvez|peuvent)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je veux mange.",
+    "right": "Je veux manger.",
+    "why": {
+     "en": "The second verb stays in the infinitive.",
+     "de": "Das zweite Verb bleibt im Infinitiv.",
+     "zh": "第二个动词保持原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF103",
+    "label": "savoir + inf.",
+    "text": {
+     "en": "pouvoir: the situation allows it; savoir: you have learned it.",
+     "de": "pouvoir: Die Lage erlaubt es; savoir: Man hat es gelernt.",
+     "zh": "pouvoir 指条件允许；savoir 指学会了。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF100",
+   "label": "aimer · adorer · détester",
+   "gist": {
+    "en": "Saying what you love or hate.",
+    "de": "Sagen, was man mag oder nicht ausstehen kann.",
+    "zh": "说喜欢和讨厌什么。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "j'aime / j'adore / je déteste"
+     },
+     {
+      "slot": {
+       "en": "le, la, les + noun",
+       "de": "le, la, les + Nomen",
+       "zh": "le/la/les + 名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "j'aime / j'adore / je déteste"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For things in general, keep le, la, les",
+     "de": "Allgemeines steht mit le, la, les",
+     "zh": "泛指某类事物时要带 le、la、les"
+    },
+    {
+     "en": "The article stays after ne … pas: je n'aime pas le froid",
+     "de": "Der Artikel bleibt auch verneint: je n'aime pas le froid",
+     "zh": "否定时冠词不变：je n'aime pas le froid"
+    },
+    {
+     "en": "With an activity, use the infinitive: j'adore lire",
+     "de": "Tätigkeiten im Infinitiv: j'adore lire",
+     "zh": "活动用不定式：j'adore lire"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF100#3",
+     "tl": "Mon père adore le jardinage, il passe ses samedis dehors.",
+     "tr": {
+      "en": "My father loves gardening, he spends his Saturdays outside.",
+      "de": "Mein Vater liebt Gartenarbeit, er verbringt seine Samstage draußen.",
+      "zh": "我爸爸特别喜欢园艺，每个星期六都待在外面。"
+     },
+     "clip": "703646db3db281a2c5751658b8504237"
+    },
+    {
+     "ctx": "fr.gram.FF100#7",
+     "tl": "Ma grand-mère adore les fleurs de son jardin.",
+     "tr": {
+      "en": "My grandmother loves the flowers in her garden.",
+      "de": "Meine Großmutter liebt die Blumen in ihrem Garten.",
+      "zh": "我奶奶特别喜欢她花园里的花。"
+     },
+     "clip": "d7c4d0e7398acbc43842c3b8a9f60fc6"
+    },
+    {
+     "ctx": "fr.gram.FF100#8",
+     "tl": "Mon mari déteste la pluie et le vent.",
+     "tr": {
+      "en": "My husband hates rain and wind.",
+      "de": "Mein Mann hasst Regen und Wind.",
+      "zh": "我丈夫讨厌刮风下雨。"
+     },
+     "clip": "580f2e506c8be0bb9d973f68d8caecb4"
+    }
+   ],
+   "match": [
+    "\\b(aim|ador|détest)"
+   ],
+   "mistake": {
+    "wrong": "J'adore thé.",
+    "right": "J'adore le thé.",
+    "why": {
+     "en": "French needs the article for something in general.",
+     "de": "Allgemein Gemeintes braucht im Französischen den Artikel.",
+     "zh": "法语泛指时也要加冠词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF055",
+    "label": "pas de",
+    "text": {
+     "en": "je n'ai pas de thé, but je n'aime pas le thé.",
+     "de": "je n'ai pas de thé, aber je n'aime pas le thé.",
+     "zh": "说 je n'ai pas de thé，但说 je n'aime pas le thé。"
+    }
+   },
+   "note": {
+    "en": "aimer bien is milder: “I quite like”.",
+    "de": "aimer bien ist schwächer: „ganz gern mögen“.",
+    "zh": "aimer bien 语气较弱，相当于“还挺喜欢”。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF101",
+   "label": "j'ai faim · j'ai froid",
+   "gist": {
+    "en": "Hunger, thirst, cold and age are things you “have”.",
+    "de": "Hunger, Durst, Kälte und Alter „hat“ man.",
+    "zh": "饿、渴、冷和年龄都用“有”来说。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avoir"
+     },
+     {
+      "tl": "faim · soif · sommeil"
+     }
+    ],
+    [
+     {
+      "tl": "avoir"
+     },
+     {
+      "tl": "chaud · froid · peur"
+     }
+    ],
+    [
+     {
+      "tl": "avoir"
+     },
+     {
+      "slot": {
+       "en": "number + ans",
+       "de": "Zahl + ans",
+       "zh": "数字 + ans"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Conjugate avoir: j'ai, tu as, il a, nous avons",
+     "de": "avoir beugen: j'ai, tu as, il a, nous avons",
+     "zh": "avoir 要变位：j'ai、tu as、il a、nous avons"
+    },
+    {
+     "en": "These words do not change for gender or number",
+     "de": "Diese Wörter bleiben unverändert",
+     "zh": "这些词不随性数变化"
+    },
+    {
+     "en": "Stronger with très: j'ai très faim",
+     "de": "Verstärkt mit très: j'ai très faim",
+     "zh": "加强用 très：j'ai très faim"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF101#1",
+     "tl": "Deux heures dehors à attendre le camion, j'ai froid !",
+     "tr": {
+      "en": "Two hours outside waiting for the truck, I'm cold!",
+      "de": "Zwei Stunden draußen auf den Lkw warten, mir ist kalt!",
+      "zh": "在外面等了卡车两个小时，我好冷！"
+     },
+     "clip": "5662055762f15526995f375c2d8b4521"
+    },
+    {
+     "ctx": "fr.gram.FF101#4",
+     "tl": "Le train est encore en retard et les enfants ont faim.",
+     "tr": {
+      "en": "The train is late again and the children are hungry.",
+      "de": "Der Zug hat schon wieder Verspätung und die Kinder haben Hunger.",
+      "zh": "火车又晚点了，孩子们饿了。"
+     },
+     "clip": "6deeaee488df00ad37d89f5077d4f683"
+    },
+    {
+     "ctx": "fr.gram.FF101#8",
+     "tl": "Nous avons faim, on mange quand?",
+     "tr": {
+      "en": "We're hungry, when are we eating?",
+      "de": "Wir haben Hunger, wann essen wir?",
+      "zh": "我们饿了，什么时候吃饭？"
+     },
+     "clip": "820c706401d02a8855a8a31166aac58d"
+    }
+   ],
+   "match": [
+    "\\b(ai|as|a|avons|avez|ont) (faim|soif|chaud|froid|peur)"
+   ],
+   "mistake": {
+    "wrong": "Je suis faim.",
+    "right": "J'ai faim.",
+    "why": {
+     "en": "French “has” hunger: use avoir, not être.",
+     "de": "Hunger „hat“ man: avoir, nicht être.",
+     "zh": "法语说“有”饿意：用 avoir，不用 être。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF102",
+    "label": "il fait froid",
+    "text": {
+     "en": "j'ai froid: I feel it; il fait froid: the weather.",
+     "de": "j'ai froid: Mir ist kalt; il fait froid: das Wetter.",
+     "zh": "j'ai froid 是我觉得冷；il fait froid 是天气冷。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF102",
+   "label": "il fait · il pleut",
+   "gist": {
+    "en": "Weather uses an il that stands for nobody.",
+    "de": "Das Wetter steht mit einem unpersönlichen il.",
+    "zh": "说天气用无人称的 il。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il fait"
+     },
+     {
+      "tl": "beau · mauvais · chaud · froid"
+     }
+    ],
+    [
+     {
+      "tl": "il pleut · il neige · il gèle"
+     }
+    ],
+    [
+     {
+      "tl": "il y a"
+     },
+     {
+      "tl": "du vent · du soleil"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il fait + adjective for how it feels outside",
+     "de": "il fait + Adjektiv: wie es draußen ist",
+     "zh": "il fait + 形容词：天气怎么样"
+    },
+    {
+     "en": "il pleut, il neige: the verb says it all",
+     "de": "il pleut, il neige: Das Verb genügt",
+     "zh": "il pleut、il neige 动词本身就够了"
+    },
+    {
+     "en": "il y a + du / de la for wind, fog, sun",
+     "de": "il y a + du / de la bei Wind, Nebel, Sonne",
+     "zh": "风、雾、太阳用 il y a + du/de la"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF102#1",
+     "tl": "Le premier jour du voyage, il pleut toute la journée.",
+     "tr": {
+      "en": "On the first day of the trip, it rains all day.",
+      "de": "Am ersten Tag der Reise regnet es den ganzen Tag.",
+      "zh": "旅行的第一天，下了一整天雨。"
+     },
+     "clip": "ce7a08b234c4ddb07aa63bca3ebddcb0"
+    },
+    {
+     "ctx": "fr.gram.FF102#4",
+     "tl": "On va au lac ? Il fait beau aujourd'hui !",
+     "tr": {
+      "en": "Shall we go to the lake? The weather's lovely today!",
+      "de": "Fahren wir an den See? Heute ist schönes Wetter!",
+      "zh": "我们去湖边吧？今天天气真好！"
+     },
+     "clip": "19c3efb1feb7d6970cf37e2535af3dd3"
+    },
+    {
+     "ctx": "fr.gram.FF102#7",
+     "tl": "Prends ton manteau, il fait froid ce matin.",
+     "tr": {
+      "en": "Take your coat, it's cold this morning.",
+      "de": "Nimm deinen Mantel, es ist kalt heute Morgen.",
+      "zh": "穿上大衣，今天早上很冷。"
+     },
+     "clip": "174145b44be48df6a66c07ee4778dfbf"
+    }
+   ],
+   "match": [
+    "\\b[Ii]l (pleut|neige|fait|gèle)"
+   ],
+   "mistake": {
+    "wrong": "Il fait pleut.",
+    "right": "Il pleut.",
+    "why": {
+     "en": "pleuvoir is already the verb; no fait is added.",
+     "de": "pleuvoir ist selbst das Verb, ohne fait.",
+     "zh": "pleuvoir 本身就是动词，不加 fait。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF052",
+    "label": "c'est",
+    "text": {
+     "en": "c'est comments on a thing or place; weather takes il fait.",
+     "de": "c'est kommentiert Dinge oder Orte; Wetter nimmt il fait.",
+     "zh": "c'est 评价事物或地方；天气用 il fait。"
+    }
+   },
+   "note": {
+    "en": "In casual speech you also hear c'est with chaud or froid.",
+    "de": "Umgangssprachlich hört man auch c'est chaud, c'est froid.",
+    "zh": "口语里也能听到 c'est chaud、c'est froid。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF103",
+   "label": "devoir · savoir + inf.",
+   "gist": {
+    "en": "Must do it, or know how to do it.",
+    "de": "Etwas tun müssen oder etwas tun können (gelernt).",
+    "zh": "必须做某事，或会做某事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je dois · il doit · nous devons"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je sais · il sait · nous savons"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "devoir: an obligation",
+     "de": "devoir: eine Pflicht",
+     "zh": "devoir：义务、必须"
+    },
+    {
+     "en": "savoir: a learned skill (swim, drive, speak)",
+     "de": "savoir: Gelerntes (schwimmen, fahren, sprechen)",
+     "zh": "savoir：学会的技能（游泳、开车、说话）"
+    },
+    {
+     "en": "No preposition before the infinitive",
+     "de": "Keine Präposition vor dem Infinitiv",
+     "zh": "不定式前不加介词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF103#1",
+     "tl": "Tu sais jouer de la guitare? On cherche quelqu'un pour le club.",
+     "tr": {
+      "en": "Do you know how to play the guitar? We're looking for someone for the club.",
+      "de": "Kannst du Gitarre spielen? Wir suchen jemanden für den Verein.",
+      "zh": "你会弹吉他吗？我们俱乐部在找人。"
+     },
+     "clip": "fe6fed5060fdbe936e34e3a8d28c86a8"
+    },
+    {
+     "ctx": "fr.gram.FF103#3",
+     "tl": "Chaque technicien doit vérifier les pièces avant le départ du camion.",
+     "tr": {
+      "en": "Every technician must check the parts before the truck leaves.",
+      "de": "Jeder Techniker muss die Teile vor der Abfahrt des Lkw prüfen.",
+      "zh": "每个技术员都必须在卡车出发前检查零件。"
+     },
+     "clip": "6db473910c4fdcb0f1e5c561ba20bb01"
+    },
+    {
+     "ctx": "fr.gram.FF103#7",
+     "tl": "Mon fils sait nager depuis l'été dernier.",
+     "tr": {
+      "en": "My son has been able to swim since last summer.",
+      "de": "Mein Sohn kann seit letztem Sommer schwimmen.",
+      "zh": "我儿子从去年夏天起就会游泳了。"
+     },
+     "clip": "1a2aeee7fea4fb8b5e491fc7b5146d34"
+    }
+   ],
+   "match": [
+    "\\b(dois|doit|devons|devez|doivent|sais|sait|savons|savez|savent)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je sais à nager.",
+    "right": "Je sais nager.",
+    "why": {
+     "en": "savoir takes the infinitive directly.",
+     "de": "Nach savoir folgt der Infinitiv direkt.",
+     "zh": "savoir 后直接接不定式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF099",
+    "label": "pouvoir + inf.",
+    "text": {
+     "en": "je peux nager: possible now; je sais nager: I learned it.",
+     "de": "je peux nager: jetzt möglich; je sais nager: gelernt.",
+     "zh": "je peux nager 是现在可以游；je sais nager 是会游。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF104",
+   "label": "besoin de · envie de",
+   "gist": {
+    "en": "Saying what you need or feel like.",
+    "de": "Sagen, was man braucht oder worauf man Lust hat.",
+    "zh": "说需要什么、想要什么。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avoir besoin de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avoir envie de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avoir besoin / envie de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "de stays before nouns and verbs; d' before a vowel",
+     "de": "de steht vor Nomen und Verb; d' vor Vokal",
+     "zh": "名词和动词前都要 de；元音前用 d'"
+    },
+    {
+     "en": "besoin: necessary; envie: wished for",
+     "de": "besoin: nötig; envie: man hat Lust",
+     "zh": "besoin 是必需，envie 是想要"
+    },
+    {
+     "en": "Before a noun with du or de la, only de remains",
+     "de": "Statt du oder de la bleibt nur de",
+     "zh": "原本带 du、de la 的名词只保留 de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF104#1",
+     "tl": "Ce sac est parfait si tu as besoin d'un sac léger pour voyager.",
+     "tr": {
+      "en": "This bag is perfect if you need a light bag for travelling.",
+      "de": "Diese Tasche ist perfekt, wenn du eine leichte Reisetasche brauchst.",
+      "zh": "如果你需要一个轻便的旅行包，这个包再合适不过了。"
+     },
+     "clip": "2fe85c1ebc436f7c59d7a439b49ba5d2"
+    },
+    {
+     "ctx": "fr.gram.FF104#7",
+     "tl": "J'ai besoin d'un stylo, tu peux m'en prêter un?",
+     "tr": {
+      "en": "I need a pen, can you lend me one?",
+      "de": "Ich brauche einen Stift, kannst du mir einen leihen?",
+      "zh": "我需要一支笔，你能借我一支吗？"
+     },
+     "clip": "577da680768d42c4bed74442ba572294"
+    },
+    {
+     "ctx": "fr.gram.FF104#8",
+     "tl": "Il fait chaud, j'ai envie d'une glace.",
+     "tr": {
+      "en": "It's hot, I feel like an ice cream.",
+      "de": "Es ist heiß, ich habe Lust auf ein Eis.",
+      "zh": "天好热，我想吃冰淇淋。"
+     },
+     "clip": "102f549e61525bd384cd5a5a35ed7cb1"
+    }
+   ],
+   "match": [
+    "(besoin|envie) (de|d')"
+   ],
+   "mistake": {
+    "wrong": "J'ai besoin un stylo.",
+    "right": "J'ai besoin d'un stylo.",
+    "why": {
+     "en": "The expression is avoir besoin de; de cannot be dropped.",
+     "de": "Es heißt avoir besoin de; de darf nicht fehlen.",
+     "zh": "固定搭配 avoir besoin de，de 不能省。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF099",
+    "label": "je veux",
+    "text": {
+     "en": "j'ai envie de sounds softer than je veux.",
+     "de": "j'ai envie de klingt weicher als je veux.",
+     "zh": "j'ai envie de 比 je veux 委婉。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MD01",
+   "label": "il doit être…",
+   "gist": {
+    "en": "devoir can mean “must” or “probably”.",
+    "de": "devoir heißt „müssen“ oder „wohl, wahrscheinlich“.",
+    "zh": "devoir 既表示“必须”，也表示“想必”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "devoir"
+     },
+     {
+      "tl": "être / avoir"
+     },
+     {
+      "slot": {
+       "en": "adjective or noun",
+       "de": "Adjektiv / Nomen",
+       "zh": "形容词或名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "devoir"
+     },
+     {
+      "tl": "être / avoir"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Duty: les automobilistes doivent rester prudents",
+     "de": "Pflicht: les automobilistes doivent rester prudents",
+     "zh": "义务：les automobilistes doivent rester prudents"
+    },
+    {
+     "en": "Guess: il doit être fatigué",
+     "de": "Vermutung: il doit être fatigué",
+     "zh": "推测：il doit être fatigué"
+    },
+    {
+     "en": "Past guess: ils doivent être partis",
+     "de": "Über Früheres: ils doivent être partis",
+     "zh": "推测过去：ils doivent être partis"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD01#1",
+     "tl": "Monsieur Durand n'est pas encore arrivé ; il doit être bloqué dans les embouteillages.",
+     "tr": {
+      "en": "Mr Durand hasn't arrived yet; he must be stuck in traffic.",
+      "de": "Herr Durand ist noch nicht da; er steckt bestimmt im Stau.",
+      "zh": "杜兰先生还没到，他一定是堵在路上了。"
+     },
+     "clip": "768e14efe535c7debfedfe5cf4ee65f3"
+    },
+    {
+     "ctx": "fr.gram.MD01#4",
+     "tl": "Les automobilistes doivent rester prudents : des chutes de neige sont prévues cette nuit.",
+     "tr": {
+      "en": "Drivers must remain careful: snowfall is forecast tonight.",
+      "de": "Autofahrer müssen vorsichtig bleiben: Für heute Nacht sind Schneefälle angekündigt.",
+      "zh": "司机们务必谨慎驾驶：今晚预计有降雪。"
+     },
+     "clip": "a7e690f7773924ce9bb14c018c0ec677"
+    },
+    {
+     "ctx": "fr.gram.MD01#5",
+     "tl": "Les voisins ne répondent pas ; ils doivent être partis en vacances.",
+     "tr": {
+      "en": "The neighbours aren't answering; they must have gone on holiday.",
+      "de": "Die Nachbarn machen nicht auf; sie sind wohl in den Urlaub gefahren.",
+      "zh": "邻居没人应门，他们一定是去度假了。"
+     },
+     "clip": "927278012f2f1e7882574e5362224aad"
+    }
+   ],
+   "match": [
+    "\\b(doit|doivent) "
+   ],
+   "mistake": {
+    "wrong": "Il doit d'être fatigué.",
+    "right": "Il doit être fatigué.",
+    "why": {
+     "en": "devoir takes the infinitive without de.",
+     "de": "devoir steht ohne de vor dem Infinitiv.",
+     "zh": "devoir 后接不定式，不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MD02",
+    "label": "il faut",
+    "text": {
+     "en": "il faut names a need in general; devoir names who must.",
+     "de": "il faut nennt ein allgemeines Muss; devoir nennt, wer muss.",
+     "zh": "il faut 泛指必要性；devoir 点明谁必须做。"
+    }
+   },
+   "hook": {
+    "en": "Context decides: rule or guess?",
+    "de": "Der Kontext entscheidet: Regel oder Vermutung?",
+    "zh": "看语境：是规定还是猜测？"
+   },
+   "note": {
+    "en": "For polite requests use pourriez-vous; devriez gives advice.",
+    "de": "Höflich bitten: pourriez-vous; devriez gibt einen Rat.",
+    "zh": "礼貌请求用 pourriez-vous；devriez 是建议。"
+   }
+  },
+  {
+   "unit": "fr.gram.MD02",
+   "label": "il faut · il vaut mieux",
+   "gist": {
+    "en": "What is necessary, and what would be wiser.",
+    "de": "Was nötig ist und was klüger wäre.",
+    "zh": "什么是必要的，什么是更好的。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il faut"
+     },
+     {
+      "slot": {
+       "en": "infinitive / noun",
+       "de": "Infinitiv / Nomen",
+       "zh": "不定式/名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il me faut"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il vaut mieux"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il faut: necessary, for anyone",
+     "de": "il faut: nötig, allgemein gesagt",
+     "zh": "il faut：一般性的“必须”"
+    },
+    {
+     "en": "il me faut un rendez-vous = j'ai besoin d'un rendez-vous",
+     "de": "il me faut un rendez-vous = ich brauche einen Termin",
+     "zh": "il me faut un rendez-vous = 我需要预约"
+    },
+    {
+     "en": "il vaut mieux: advice, “better to”",
+     "de": "il vaut mieux: Rat, „lieber, besser“",
+     "zh": "il vaut mieux：建议“最好”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD02#4",
+     "tl": "Selon les experts, il faut laisser infuser le thé vert trois minutes à 80 degrés.",
+     "tr": {
+      "en": "According to experts, green tea should be steeped for three minutes at 80 degrees.",
+      "de": "Laut Experten muss man grünen Tee drei Minuten bei 80 Grad ziehen lassen.",
+      "zh": "据专家说，绿茶要用80度的水泡三分钟。"
+     },
+     "clip": "cec2bccb24639abadc746f9b06c27d5b"
+    },
+    {
+     "ctx": "fr.gram.MD02#2",
+     "tl": "Il vaut mieux lire la notice avant d'utiliser cet appareil, elle est très claire.",
+     "tr": {
+      "en": "It's better to read the instructions before using this device; they are very clear.",
+      "de": "Man sollte lieber die Anleitung lesen, bevor man dieses Gerät benutzt; sie ist sehr klar.",
+      "zh": "使用这台设备前最好先看说明书，写得很清楚。"
+     },
+     "clip": "8b0daa937c843284cf8aa504674f7168"
+    },
+    {
+     "ctx": "fr.gram.MD02#1",
+     "tl": "Bonjour, il me faut un rendez-vous avec le médecin cette semaine, est-ce possible?",
+     "tr": {
+      "en": "Hello, I need an appointment with the doctor this week, is that possible?",
+      "de": "Guten Tag, ich brauche diese Woche einen Termin beim Arzt, ist das möglich?",
+      "zh": "您好，我这周需要预约看医生，可以吗？"
+     },
+     "clip": "3490ef3dca878314696bea86fb78cab8"
+    }
+   ],
+   "match": [
+    "(il faut|il me faut|[Ii]l vaut mieux)"
+   ],
+   "mistake": {
+    "wrong": "Il faut de partir maintenant.",
+    "right": "Il faut partir maintenant.",
+    "why": {
+     "en": "No preposition between il faut and the infinitive.",
+     "de": "Zwischen il faut und Infinitiv steht nichts.",
+     "zh": "il faut 和不定式之间不加介词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF104",
+    "label": "avoir besoin de",
+    "text": {
+     "en": "avoir besoin has a person as subject and needs de.",
+     "de": "avoir besoin hat eine Person als Subjekt und braucht de.",
+     "zh": "avoir besoin 以人为主语，并要带 de。"
+    }
+   },
+   "note": {
+    "en": "il ne faut pas means “must not”, not “need not”.",
+    "de": "il ne faut pas heißt „man darf nicht“, nicht „man muss nicht“.",
+    "zh": "il ne faut pas 意为“不可以”，不是“不必”。"
+   }
+  },
+  {
+   "unit": "fr.gram.MD03",
+   "label": "je pense que · je trouve que",
+   "gist": {
+    "en": "Giving or reporting an opinion with que.",
+    "de": "Eine Meinung mit que äußern oder wiedergeben.",
+    "zh": "用 que 表达或转述看法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "penser / croire / trouver"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estimer / assurer"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In a positive statement, the indicative follows",
+     "de": "In bejahten Sätzen folgt der Indikativ",
+     "zh": "肯定句中用直陈式"
+    },
+    {
+     "en": "trouver: an opinion from experience",
+     "de": "trouver: Meinung aus eigener Erfahrung",
+     "zh": "trouver：来自亲身感受的看法"
+    },
+    {
+     "en": "estimer: a considered view, more formal",
+     "de": "estimer: überlegte Einschätzung, förmlicher",
+     "zh": "estimer：经过考量的判断，较正式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD03#1",
+     "tl": "La direction estime que la nouvelle chaîne sera prête en mai.",
+     "tr": {
+      "en": "Management believes the new line will be ready in May.",
+      "de": "Die Geschäftsleitung schätzt, dass die neue Linie im Mai fertig sein wird.",
+      "zh": "管理层认为新生产线将在五月准备就绪。"
+     },
+     "clip": "c6c3871dd471bd50ea556248a0d0a35e"
+    },
+    {
+     "ctx": "fr.gram.MD03#3",
+     "tl": "Ma sœur trouve que les repas de famille sont trop longs.",
+     "tr": {
+      "en": "My sister finds family meals too long.",
+      "de": "Meine Schwester findet, dass die Familienessen zu lang sind.",
+      "zh": "我姐姐觉得家庭聚餐时间太长了。"
+     },
+     "clip": "7f58be62263734b91f505b5b4897d62b"
+    },
+    {
+     "ctx": "fr.gram.MD03#4",
+     "tl": "Je crois que vous avez raison au sujet de ce voyage.",
+     "tr": {
+      "en": "I believe you are right about this trip.",
+      "de": "Ich glaube, dass Sie bei dieser Reise recht haben.",
+      "zh": "我认为关于这次旅行您说得对。"
+     },
+     "clip": "26b4f48671be6c96bf3f97753f5c24aa"
+    }
+   ],
+   "match": [
+    "\\b(estime|pense|trouve|crois|assuré)"
+   ],
+   "mistake": {
+    "wrong": "Je pense que ce soit utile.",
+    "right": "Je pense que c'est utile.",
+    "why": {
+     "en": "A positive “I think” takes the indicative.",
+     "de": "Nach bejahtem „ich denke“ steht der Indikativ.",
+     "zh": "肯定的“我认为”后用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ06",
+    "label": "je ne pense pas que",
+    "text": {
+     "en": "Negated or asked with inversion, the subjunctive often follows.",
+     "de": "Verneint oder mit Inversionsfrage folgt oft der Subjonctif.",
+     "zh": "否定或倒装疑问时，常用虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MD04",
+   "label": "demander à qn de",
+   "gist": {
+    "en": "Telling, asking or teaching someone to do something.",
+    "de": "Jemanden bitten, erinnern oder lehren, etwas zu tun.",
+    "zh": "请求、提醒或教某人做某事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "demander"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "rappeler"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "apprendre"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The person is indirect: lui, leur",
+     "de": "Die Person ist indirekt: lui, leur",
+     "zh": "人是间接宾语：用 lui、leur"
+    },
+    {
+     "en": "demander, rappeler link with de",
+     "de": "demander, rappeler mit de",
+     "zh": "demander、rappeler 接 de"
+    },
+    {
+     "en": "apprendre links with à",
+     "de": "apprendre mit à",
+     "zh": "apprendre 接 à"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD04#2",
+     "tl": "J'ai écrit au vendeur pour lui demander de remplacer l'appareil défectueux.",
+     "tr": {
+      "en": "I wrote to the seller to ask him to replace the faulty device.",
+      "de": "Ich habe dem Verkäufer geschrieben, um ihn zu bitten, das defekte Gerät zu ersetzen.",
+      "zh": "我写信给卖家，请他更换有缺陷的设备。"
+     },
+     "clip": "04223a8bd03f38230ecc7a47dd904626"
+    },
+    {
+     "ctx": "fr.gram.MD04#3",
+     "tl": "Le chef d'entrepôt a rappelé aux chauffeurs de vérifier les palettes avant le départ.",
+     "tr": {
+      "en": "The warehouse manager reminded the drivers to check the pallets before leaving.",
+      "de": "Der Lagerleiter erinnerte die Fahrer daran, die Paletten vor der Abfahrt zu prüfen.",
+      "zh": "仓库主管提醒司机们出发前检查托盘。"
+     },
+     "clip": "ea21d3c31af0670383bc6105b41012c6"
+    },
+    {
+     "ctx": "fr.gram.MD04#4",
+     "tl": "Ma tante m'a appris à préparer le thé vert à la bonne température.",
+     "tr": {
+      "en": "My aunt taught me how to make green tea at the right temperature.",
+      "de": "Meine Tante hat mir beigebracht, grünen Tee mit der richtigen Temperatur zuzubereiten.",
+      "zh": "我姑姑教我用合适的水温泡绿茶。"
+     },
+     "clip": "8fa8f7d8c8e7126409199e0f0cd1f15b"
+    }
+   ],
+   "match": [
+    "(demand|rappel|appris)"
+   ],
+   "mistake": {
+    "wrong": "Je l'ai demandé de venir.",
+    "right": "Je lui ai demandé de venir.",
+    "why": {
+     "en": "demander à quelqu'un: the person takes lui, not le.",
+     "de": "demander à quelqu'un: also lui, nicht le.",
+     "zh": "demander à quelqu'un：人用 lui，不用 le。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR04",
+    "label": "dire de + inf.",
+    "text": {
+     "en": "The same pattern passes on an order someone gave.",
+     "de": "Dasselbe Muster gibt Aufforderungen wieder.",
+     "zh": "同样的结构可用来转述命令。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MD05",
+   "label": "une dizaine de",
+   "gist": {
+    "en": "Round numbers: about ten, hundreds, thousands.",
+    "de": "Ungefähre Mengen: etwa zehn, Hunderte, Tausende.",
+    "zh": "大概的数量：十来个、几百、上千。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "une dizaine / centaine"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "des milliers"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "environ"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-aine = about: une vingtaine, une centaine",
+     "de": "-aine = ungefähr: une vingtaine, une centaine",
+     "zh": "-aine 表示“大约”：une vingtaine、une centaine"
+    },
+    {
+     "en": "mille has no -aine: un millier",
+     "de": "Zu mille heißt es un millier",
+     "zh": "mille 对应的是 un millier"
+    },
+    {
+     "en": "de links the amount to the noun",
+     "de": "de verbindet Menge und Nomen",
+     "zh": "数量与名词之间用 de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD05#1",
+     "tl": "Une centaine de clients ont déposé une réclamation après la panne du site.",
+     "tr": {
+      "en": "About a hundred customers filed a complaint after the website outage.",
+      "de": "Etwa hundert Kunden reichten nach dem Ausfall der Website eine Reklamation ein.",
+      "zh": "网站故障后，大约一百名客户提出了投诉。"
+     },
+     "clip": "24a1ba87934d770e210fbf694975b735"
+    },
+    {
+     "ctx": "fr.gram.MD05#2",
+     "tl": "On était une dizaine au club de photo hier soir, c'était sympa.",
+     "tr": {
+      "en": "There were about ten of us at the photo club last night, it was nice.",
+      "de": "Wir waren gestern Abend etwa zehn Leute im Fotoclub, es war nett.",
+      "zh": "昨晚摄影俱乐部来了十来个人，挺开心的。"
+     },
+     "clip": "3878d0db641b3daec22be7f46a96fac5"
+    },
+    {
+     "ctx": "fr.gram.MD05#4",
+     "tl": "Le laboratoire a analysé des milliers d'échantillons cette année.",
+     "tr": {
+      "en": "The laboratory analysed thousands of samples this year.",
+      "de": "Das Labor hat dieses Jahr Tausende von Proben analysiert.",
+      "zh": "实验室今年分析了数千份样品。"
+     },
+     "clip": "7ba64743c3c9951668ca2c7185f8aa16"
+    }
+   ],
+   "match": [
+    "(dizaine|centaine|vingtaine|milliers|[Ee]nviron)"
+   ],
+   "mistake": {
+    "wrong": "Des milles de personnes sont venues.",
+    "right": "Des milliers de personnes sont venues.",
+    "why": {
+     "en": "mille never takes -s; “thousands of” is des milliers de.",
+     "de": "mille bekommt nie ein -s; „Tausende“ heißt des milliers de.",
+     "zh": "mille 从不加 -s；“成千上万”是 des milliers de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF073",
+    "label": "beaucoup de",
+    "text": {
+     "en": "Like beaucoup de, these take plain de; an exact number takes none.",
+     "de": "Wie beaucoup de mit de; eine genaue Zahl steht ohne.",
+     "zh": "同 beaucoup de 一样接 de；确切数字则不接。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.MD06",
+   "label": "désormais · jadis",
+   "gist": {
+    "en": "Words that place events: long ago, not long ago, from now on.",
+    "de": "Zeitwörter: einst, vor Kurzem, von nun an.",
+    "zh": "表时间的词：从前、不久前、从今以后。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "jadis"
+     },
+     {
+      "slot": {
+       "en": "far past",
+       "de": "ferne Vergangenheit",
+       "zh": "遥远的过去"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "naguère"
+     },
+     {
+      "slot": {
+       "en": "not so long ago",
+       "de": "noch vor Kurzem",
+       "zh": "不久以前"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "désormais"
+     },
+     {
+      "slot": {
+       "en": "from now on",
+       "de": "von nun an",
+       "zh": "从今以后"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "désormais marks a change that lasts",
+     "de": "désormais markiert eine dauerhafte Änderung",
+     "zh": "désormais 表示从此改变"
+    },
+    {
+     "en": "il y a longtemps is the everyday “long ago”",
+     "de": "il y a longtemps ist das alltägliche „vor langer Zeit“",
+     "zh": "日常说“很久以前”用 il y a longtemps"
+    },
+    {
+     "en": "jadis and naguère are literary",
+     "de": "jadis und naguère sind gehoben",
+     "zh": "jadis、naguère 是书面语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.MD06#1",
+     "tl": "Désormais, on passe toutes les commandes le mardi, c'est plus simple.",
+     "tr": {
+      "en": "From now on, we place all orders on Tuesdays, it's simpler.",
+      "de": "Ab jetzt geben wir alle Bestellungen dienstags auf, das ist einfacher.",
+      "zh": "从现在起，我们所有订单都在周二下，这样更简单。"
+     },
+     "clip": "51c7f5153acfabd43d7c454dc6efc638"
+    },
+    {
+     "ctx": "fr.gram.MD06#3",
+     "tl": "Jadis, la petite ville vivait surtout de son usine textile.",
+     "tr": {
+      "en": "In days gone by, the small town lived mainly from its textile factory.",
+      "de": "Einst lebte die kleine Stadt vor allem von ihrer Textilfabrik.",
+      "zh": "从前，这座小城主要靠它的纺织厂为生。"
+     },
+     "clip": "2ce721bbc722bb8bd6442312290b7a68"
+    },
+    {
+     "ctx": "fr.gram.MD06#5",
+     "tl": "Naguère encore, nous nous retrouvions chaque semaine dans ce café.",
+     "tr": {
+      "en": "Not so long ago, we still used to meet every week in this café.",
+      "de": "Bis vor kurzem trafen wir uns noch jede Woche in diesem Café.",
+      "zh": "不久前，我们还每周都在这家咖啡馆碰面。"
+     },
+     "clip": "f5114e43e5ca2fc78ec3ea8efa2266fe"
+    }
+   ],
+   "match": [
+    "([Dd]ésormais|[Jj]adis|[Nn]aguère|[Ii]l y a longtemps)"
+   ],
+   "mistake": {
+    "wrong": "Nouvelle règle : déjà, on livre le lundi.",
+    "right": "Nouvelle règle : désormais, on livre le lundi.",
+    "why": {
+     "en": "A change from now on is désormais; déjà means “already”.",
+     "de": "„Von nun an“ heißt désormais; déjà heißt „schon“.",
+     "zh": "“从今以后”用 désormais；déjà 是“已经”。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT08",
+    "label": "depuis · il y a",
+    "text": {
+     "en": "il y a + time span looks back to a point; depuis goes on.",
+     "de": "il y a + Zeitspanne nennt einen Zeitpunkt; depuis dauert an.",
+     "zh": "il y a + 时间段指过去某时；depuis 持续至今。"
+    }
+   }
+  }
+ ]
+}

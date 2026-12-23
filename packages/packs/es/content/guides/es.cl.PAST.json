@@ -1,0 +1,2072 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.PAST",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Talking about the past",
+  "de": "Über Vergangenes sprechen",
+  "zh": "讲述过去"
+ },
+ "purpose": {
+  "en": "Tell what happened, what it was like, and what had happened before. Spain and America choose some tenses differently.",
+  "de": "Erzählen, was geschah, wie es war und was davor war. Spanien und Amerika wählen teils anders.",
+  "zh": "讲发生了什么、当时怎样、此前如何。西班牙与美洲部分用法不同。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Tense",
+    "de": "Zeit",
+    "zh": "时态"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   },
+   {
+    "en": "tells",
+    "de": "erzählt",
+    "zh": "表示"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "perfect",
+     "de": "Perfekt",
+     "zh": "现在完成时"
+    },
+    {
+     "tl": "hoy he comido"
+    },
+    {
+     "en": "up to now",
+     "de": "bis jetzt",
+     "zh": "延续到现在"
+    }
+   ],
+   [
+    {
+     "en": "simple past",
+     "de": "Indefinido",
+     "zh": "简单过去时"
+    },
+    {
+     "tl": "ayer comí"
+    },
+    {
+     "en": "finished event",
+     "de": "abgeschlossen",
+     "zh": "已完成的事"
+    }
+   ],
+   [
+    {
+     "en": "imperfect",
+     "de": "Imperfekt",
+     "zh": "未完成过去时"
+    },
+    {
+     "tl": "antes comía"
+    },
+    {
+     "en": "habit, scene",
+     "de": "Gewohnheit, Szene",
+     "zh": "习惯、场景"
+    }
+   ],
+   [
+    {
+     "en": "past perfect",
+     "de": "Plusquamperfekt",
+     "zh": "过去完成时"
+    },
+    {
+     "tl": "ya había comido"
+    },
+    {
+     "en": "earlier still",
+     "de": "noch früher",
+     "zh": "更早"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES053",
+   "label": "-ado · -ido · hecho, visto",
+   "gist": {
+    "en": "The participle: the second half of “have done”, or an adjective.",
+    "de": "Das Partizip: der zweite Teil von „habe getan“ oder ein Adjektiv.",
+    "zh": "过去分词：构成“做过”，也可当形容词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-ado"
+     }
+    ],
+    [
+     {
+      "tl": "-er / -ir"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-ido"
+     }
+    ],
+    [
+     {
+      "tl": "hecho · dicho · visto · puesto"
+     }
+    ],
+    [
+     {
+      "tl": "escrito · abierto · roto · muerto"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After haber it never changes: he escrito, hemos revisado",
+     "de": "Nach haber unveränderlich: he escrito, hemos revisado",
+     "zh": "haber 后不变化：he escrito、hemos revisado"
+    },
+    {
+     "en": "With ser or estar it agrees: la puerta estaba abierta",
+     "de": "Mit ser oder estar angeglichen: la puerta estaba abierta",
+     "zh": "与 ser、estar 连用要配合：la puerta estaba abierta"
+    },
+    {
+     "en": "After a, e or o the i takes an accent: traído, leído, oído",
+     "de": "Nach a, e, o bekommt das i einen Akzent: traído, leído, oído",
+     "zh": "a、e、o 后的 i 要标重音：traído、leído、oído"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES053#1",
+     "tl": "He escrito el informe, pero no lo he enviado todavía.",
+     "tr": {
+      "en": "I've written the report, but I haven't sent it yet.",
+      "de": "Ich habe den Bericht geschrieben, aber noch nicht geschickt.",
+      "zh": "我写好了报告，但还没发出去。"
+     },
+     "clip": "d6fb72f5acaceabd714c11dfc02aaa86"
+    },
+    {
+     "ctx": "es.gram.ES053#2",
+     "tl": "Hemos revisado las piezas y dos están rotas.",
+     "tr": {
+      "en": "We have checked the parts and two are broken.",
+      "de": "Wir haben die Teile geprüft, und zwei sind kaputt.",
+      "zh": "我们检查了零件，有两个是坏的。"
+     },
+     "clip": "c4ecf9cdbc3759f09426a0b168d59891"
+    },
+    {
+     "ctx": "es.gram.ES053#3",
+     "tl": "¿Has visto la película que te dije?",
+     "tr": {
+      "en": "Have you seen the film I told you about?",
+      "de": "Hast du den Film gesehen, von dem ich dir erzählt habe?",
+      "zh": "你看了我跟你说的那部电影吗？"
+     },
+     "clip": "02d51bfb82bb6f25452a5cd50979b458"
+    }
+   ],
+   "match": [
+    "(ado|ido|escrito|roto|rotas|visto|abierta|puesta|vuelto)"
+   ],
+   "mistake": {
+    "wrong": "He escribido el informe.",
+    "right": "He escrito el informe.",
+    "why": {
+     "en": "escribir has an irregular participle: escrito.",
+     "de": "escribir hat ein unregelmäßiges Partizip: escrito.",
+     "zh": "escribir 的过去分词不规则：escrito。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES054",
+    "label": "he comido",
+    "text": {
+     "en": "There the participle is used to form a past tense.",
+     "de": "Dort bildet das Partizip eine Vergangenheitszeit.",
+     "zh": "那一条用分词构成过去时。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES054",
+   "label": "he · has · ha + -ado / -ido",
+   "gist": {
+    "en": "Says what has happened in a time that still reaches to now.",
+    "de": "Sagt, was in einem Zeitraum bis jetzt geschehen ist.",
+    "zh": "说在延续到现在的时间里发生过的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "he / has / ha"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hemos / habéis / han"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "haber and participle stay together: ya lo he visto",
+     "de": "haber und Partizip bleiben zusammen: ya lo he visto",
+     "zh": "haber 和分词不分开：ya lo he visto"
+    },
+    {
+     "en": "The participle never changes here: ella ha llegado",
+     "de": "Das Partizip bleibt hier gleich: ella ha llegado",
+     "zh": "此时分词不变：ella ha llegado"
+    },
+    {
+     "en": "Common with hoy, esta semana, ya, nunca (especially in Spain)",
+     "de": "Oft mit hoy, esta semana, ya, nunca (besonders in Spanien)",
+     "zh": "常与 hoy、esta semana、ya、nunca 连用（尤其在西班牙）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES054#1",
+     "tl": "Esta mañana he tenido tres reuniones seguidas.",
+     "tr": {
+      "en": "This morning I've had three meetings in a row.",
+      "de": "Heute Morgen hatte ich drei Besprechungen hintereinander.",
+      "zh": "今天上午我连着开了三个会。"
+     },
+     "clip": "5e36a1648b3a06b3fdc47604eb81fe08"
+    },
+    {
+     "ctx": "es.gram.ES054#2",
+     "tl": "Hemos recibido su pedido y lo enviaremos mañana.",
+     "tr": {
+      "en": "We have received your order and will send it tomorrow.",
+      "de": "Wir haben Ihre Bestellung erhalten und versenden sie morgen.",
+      "zh": "我们已收到您的订单，明天发货。"
+     },
+     "clip": "2e22ce5358c587d0f15c784af4f389fc"
+    },
+    {
+     "ctx": "es.gram.ES054#5",
+     "tl": "El paro ha bajado en todas las regiones este trimestre.",
+     "tr": {
+      "en": "Unemployment has fallen in all regions this quarter.",
+      "de": "Die Arbeitslosigkeit ist in diesem Quartal in allen Regionen gesunken.",
+      "zh": "本季度各地区失业率都有所下降。"
+     },
+     "clip": "2cf4728724ef0f57ba73aca5ef78a258"
+    }
+   ],
+   "match": [
+    "\\b(he|has|ha|hemos|habéis|han)\\b"
+   ],
+   "mistake": {
+    "wrong": "Hoy he comida en casa.",
+    "right": "Hoy he comido en casa.",
+    "why": {
+     "en": "After haber the participle always ends in -o.",
+     "de": "Nach haber endet das Partizip immer auf -o.",
+     "zh": "haber 后分词总以 -o 结尾。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES059",
+    "label": "he ido / fui",
+    "text": {
+     "en": "When to use this and when the simple past: next step.",
+     "de": "Wann diese Form und wann die einfache Vergangenheit: der nächste Schritt.",
+     "zh": "什么时候用它、什么时候用简单过去时，见下一步。"
+    }
+   },
+   "note": {
+    "en": "Much of Latin America often uses the simple past (hoy comí) where Spain says hoy he comido.",
+    "de": "In weiten Teilen Lateinamerikas heißt es oft hoy comí, in Spanien hoy he comido.",
+    "zh": "西班牙说 hoy he comido，拉美很多地方常说 hoy comí。"
+   }
+  },
+  {
+   "unit": "es.gram.ES055",
+   "label": "hablé · comí · viví",
+   "gist": {
+    "en": "The simple past for actions that are finished.",
+    "de": "Die einfache Vergangenheit für Abgeschlossenes.",
+    "zh": "表示已完成动作的简单过去时。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-é · -aste · -ó"
+     }
+    ],
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-amos · -asteis · -aron"
+     }
+    ],
+    [
+     {
+      "tl": "-er / -ir"
+     },
+     {
+      "tl": "-í · -iste · -ió"
+     }
+    ],
+    [
+     {
+      "tl": "-er / -ir"
+     },
+     {
+      "tl": "-imos · -isteis · -ieron"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use it with ayer, anoche, a past year: ayer hablé, en 2019 compraron",
+     "de": "Mit ayer, anoche, Jahreszahl: ayer hablé, en 2019 compraron",
+     "zh": "常与 ayer、anoche、过去的年份连用：ayer hablé、en 2019 compraron"
+    },
+    {
+     "en": "The accent matters: hablé (I spoke), habló (he spoke)",
+     "de": "Der Akzent zählt: hablé (ich), habló (er)",
+     "zh": "重音很重要：hablé 是我说了，habló 是他说了"
+    },
+    {
+     "en": "No -s after -ste: tú llegaste",
+     "de": "Kein -s nach -ste: tú llegaste",
+     "zh": "-ste 后不加 s：tú llegaste"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES055#1",
+     "tl": "Ayer hablé con el director sobre el presupuesto.",
+     "tr": {
+      "en": "Yesterday I spoke to the director about the budget.",
+      "de": "Gestern habe ich mit dem Direktor über das Budget gesprochen.",
+      "zh": "昨天我和主任谈了预算的事。"
+     },
+     "clip": "ab87dcd5c361ffcfb3166eee3d1d8ac6"
+    },
+    {
+     "ctx": "es.gram.ES055#3",
+     "tl": "¿A qué hora llegaste anoche? Yo terminé a las once.",
+     "tr": {
+      "en": "What time did you get in last night? I finished at eleven.",
+      "de": "Wann bist du gestern Abend angekommen? Ich war um elf fertig.",
+      "zh": "你昨晚几点到的？我十一点才结束。"
+     },
+     "clip": "f9bb299bacd726afc978d3b2b3832a8d"
+    },
+    {
+     "ctx": "es.gram.ES055#4",
+     "tl": "En 2019 mis padres compraron una casa en el pueblo.",
+     "tr": {
+      "en": "In 2019 my parents bought a house in the village.",
+      "de": "2019 haben meine Eltern ein Haus im Dorf gekauft.",
+      "zh": "2019年我父母在村里买了一栋房子。"
+     },
+     "clip": "899ac5bb49565bbb8eaf1abf7a10eadd"
+    }
+   ],
+   "match": [
+    "(hablé|llegaste|terminé|compraron)"
+   ],
+   "mistake": {
+    "wrong": "Ayer yo hable con el director.",
+    "right": "Ayer yo hablé con el director.",
+    "why": {
+     "en": "Without the accent it is a different form; the past is hablé.",
+     "de": "Ohne Akzent ist es eine andere Form; Vergangenheit: hablé.",
+     "zh": "不带重音是另一个形式；过去时是 hablé。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES058",
+    "label": "hablaba, comía",
+    "text": {
+     "en": "The imperfect paints the background; this tense tells what happened.",
+     "de": "Das Imperfekt malt den Hintergrund; diese Zeit erzählt das Geschehen.",
+     "zh": "未完成过去时描背景，这个时态讲事件。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES056",
+   "label": "fui · hice · tuve · dije",
+   "gist": {
+    "en": "Very common verbs have their own stem in the simple past.",
+    "de": "Sehr häufige Verben haben in dieser Zeit einen eigenen Stamm.",
+    "zh": "很多常用动词在简单过去时有特殊词干。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tuv- · pud- · pus- · vin- …"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "tl": "-e -iste -o -imos -isteis -ieron"
+     }
+    ],
+    [
+     {
+      "tl": "dij- / traj-"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "tl": "-eron"
+     }
+    ],
+    [
+     {
+      "tl": "hacer:"
+     },
+     {
+      "tl": "hice · hiciste · hizo"
+     }
+    ],
+    [
+     {
+      "tl": "ser / ir:"
+     },
+     {
+      "tl": "fui · fuiste · fue"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No accents on these: tuve, vino, hizo",
+     "de": "Ohne Akzent: tuve, vino, hizo",
+     "zh": "这些都不带重音：tuve、vino、hizo"
+    },
+    {
+     "en": "fui is both “I was” and “I went”",
+     "de": "fui heißt „ich war“ und „ich ging“",
+     "zh": "fui 既是“我是”也是“我去”"
+    },
+    {
+     "en": "dar and ver: di, dio; vi, vio",
+     "de": "dar und ver: di, dio; vi, vio",
+     "zh": "dar 和 ver：di、dio；vi、vio"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES056#1",
+     "tl": "El lunes tuve una reunión larguísima con los proveedores.",
+     "tr": {
+      "en": "On Monday I had a very long meeting with the suppliers.",
+      "de": "Am Montag hatte ich eine sehr lange Besprechung mit den Lieferanten.",
+      "zh": "周一我和供应商开了一个超长的会。"
+     },
+     "clip": "3663710a9ca198772200d23a6456b652"
+    },
+    {
+     "ctx": "es.gram.ES056#2",
+     "tl": "El técnico vino el martes y pudo reparar la máquina.",
+     "tr": {
+      "en": "The technician came on Tuesday and was able to repair the machine.",
+      "de": "Der Techniker kam am Dienstag und konnte die Maschine reparieren.",
+      "zh": "技术员周二来了，修好了机器。"
+     },
+     "clip": "bcb88abdef960b211768cd1bc4e5ce71"
+    },
+    {
+     "ctx": "es.gram.ES056#3",
+     "tl": "Anoche fui al cine y vi una película buenísima.",
+     "tr": {
+      "en": "Last night I went to the cinema and saw a great film.",
+      "de": "Gestern Abend war ich im Kino und habe einen tollen Film gesehen.",
+      "zh": "昨晚我去了电影院，看了一部超好看的电影。"
+     },
+     "clip": "948a6a699cf2c51b06479bb762e00e52"
+    }
+   ],
+   "match": [
+    "(tuve|vino|pudo|fui|hice|vi)"
+   ],
+   "mistake": {
+    "wrong": "Anoche hací la cena.",
+    "right": "Anoche hice la cena.",
+    "why": {
+     "en": "hacer changes its stem to hic-: hice.",
+     "de": "hacer hat den Stamm hic-: hice.",
+     "zh": "hacer 的词干变为 hic-：hice。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES055",
+    "label": "hablé, comí",
+    "text": {
+     "en": "Regular verbs stress the ending and write the accent.",
+     "de": "Regelmäßige Verben betonen die Endung und setzen den Akzent.",
+     "zh": "规则动词重音在词尾，要标出。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES057",
+   "label": "busqué · pidió · leyó",
+   "gist": {
+    "en": "Small spelling and vowel changes in some past forms.",
+    "de": "Kleine Schreib- und Vokalwechsel in einigen Formen.",
+    "zh": "部分变位要改拼写或元音。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-car / -gar / -zar"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-qué · -gué · -cé"
+     }
+    ],
+    [
+     {
+      "tl": "pedir, dormir"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "pidió · durmieron"
+     }
+    ],
+    [
+     {
+      "tl": "leer, construir"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "leyó · construyeron"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only yo changes for sound: busqué, llegué, empecé",
+     "de": "Nur ich-Form, wegen der Aussprache: busqué, llegué, empecé",
+     "zh": "只有第一人称为保持发音而改：busqué、llegué、empecé"
+    },
+    {
+     "en": "-ir verbs with e → i or o → u: only in él and ellos",
+     "de": "-ir-Verben mit e → i, o → u: nur él und ellos",
+     "zh": "-ir 动词的 e → i、o → u 只出现在第三人称"
+    },
+    {
+     "en": "i between vowels becomes y: leyó, creyeron",
+     "de": "i zwischen Vokalen wird y: leyó, creyeron",
+     "zh": "元音之间的 i 变 y：leyó、creyeron"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES057#1",
+     "tl": "Llegué tarde porque busqué aparcamiento media hora.",
+     "tr": {
+      "en": "I arrived late because I looked for parking for half an hour.",
+      "de": "Ich kam zu spät, weil ich eine halbe Stunde einen Parkplatz gesucht habe.",
+      "zh": "我迟到了，因为找车位找了半个小时。"
+     },
+     "clip": "34c3e56e140e2d0643ab5fab59907baf"
+    },
+    {
+     "ctx": "es.gram.ES057#2",
+     "tl": "El cliente pidió un descuento y le ofrecimos un cinco por ciento.",
+     "tr": {
+      "en": "The client asked for a discount and we offered him five percent.",
+      "de": "Der Kunde bat um einen Rabatt und wir boten ihm fünf Prozent an.",
+      "zh": "客户要求打折，我们给了百分之五。"
+     },
+     "clip": "fe5062c3c6f9ba0498223cf2d236c32b"
+    },
+    {
+     "ctx": "es.gram.ES057#4",
+     "tl": "Mi abuelo leyó el cuento y los niños se durmieron enseguida.",
+     "tr": {
+      "en": "My grandad read the story and the children fell asleep straight away.",
+      "de": "Mein Opa las die Geschichte vor und die Kinder schliefen sofort ein.",
+      "zh": "爷爷讲了故事，孩子们马上就睡着了。"
+     },
+     "clip": "f68950045c0529c4568252c27edec98b"
+    }
+   ],
+   "match": [
+    "(llegué|busqué|pidió|leyó|durmieron)"
+   ],
+   "mistake": {
+    "wrong": "El cliente pedió un descuento.",
+    "right": "El cliente pidió un descuento.",
+    "why": {
+     "en": "pedir changes e to i in the third person.",
+     "de": "pedir wechselt in der dritten Person e zu i.",
+     "zh": "pedir 在第三人称 e 变 i。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES056",
+    "label": "tuve, hice",
+    "text": {
+     "en": "Those have a whole new stem; these only adjust a letter.",
+     "de": "Jene haben einen neuen Stamm; diese ändern nur einen Buchstaben.",
+     "zh": "那些换了整个词干，这些只改一个字母。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES058",
+   "label": "-aba · -ía · era · iba · veía",
+   "gist": {
+    "en": "The past for descriptions, habits and what was going on.",
+    "de": "Die Vergangenheit für Beschreibung, Gewohnheit und Laufendes.",
+    "zh": "用于描述、习惯和当时正在进行的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-aba · -abas · -aba"
+     }
+    ],
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-ábamos · -abais · -aban"
+     }
+    ],
+    [
+     {
+      "tl": "-er / -ir"
+     },
+     {
+      "tl": "-ía · -ías · -ía · -íamos · -ían"
+     }
+    ],
+    [
+     {
+      "tl": "era · iba · veía"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Habit: salíamos todos los jueves (we used to go out)",
+     "de": "Gewohnheit: salíamos todos los jueves",
+     "zh": "习惯：salíamos todos los jueves（那时常出门）"
+    },
+    {
+     "en": "State: la oficina estaba en el centro",
+     "de": "Zustand: la oficina estaba en el centro",
+     "zh": "状态：la oficina estaba en el centro"
+    },
+    {
+     "en": "Only three irregular verbs: ser, ir, ver",
+     "de": "Nur drei unregelmäßige: ser, ir, ver",
+     "zh": "不规则的只有 ser、ir、ver"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES058#5",
+     "tl": "Hace veinte años la gente compraba más en las tiendas del barrio.",
+     "tr": {
+      "en": "Twenty years ago people bought more in local shops.",
+      "de": "Vor zwanzig Jahren kauften die Leute mehr in den Läden im Viertel.",
+      "zh": "二十年前，人们更多地在街坊小店买东西。"
+     },
+     "clip": "3595490a9d1a93ea0c720c4f2f17e501"
+    },
+    {
+     "ctx": "es.gram.ES058#2",
+     "tl": "Antes la oficina estaba en el centro y todos veníamos en metro.",
+     "tr": {
+      "en": "The office used to be in the centre and we all came by metro.",
+      "de": "Früher war das Büro im Zentrum und wir kamen alle mit der U-Bahn.",
+      "zh": "以前办公室在市中心，我们都坐地铁来。"
+     },
+     "clip": "f102f7199e5a2a092bbcd1d07c5a5886"
+    },
+    {
+     "ctx": "es.gram.ES058#3",
+     "tl": "Cuando éramos estudiantes, salíamos todos los jueves.",
+     "tr": {
+      "en": "When we were students, we went out every Thursday.",
+      "de": "Als wir Studenten waren, gingen wir jeden Donnerstag aus.",
+      "zh": "我们上学的时候，每周四都出去玩。"
+     },
+     "clip": "048c6710b49c6dfb971cb2a799cdc9cc"
+    }
+   ],
+   "match": [
+    "(compraba|estaba|éramos|salíamos|hablaba)"
+   ],
+   "mistake": {
+    "wrong": "Antes yo hablía mucho por teléfono.",
+    "right": "Antes yo hablaba mucho por teléfono.",
+    "why": {
+     "en": "-ar verbs take -aba, not -ía.",
+     "de": "-ar-Verben bekommen -aba, nicht -ía.",
+     "zh": "-ar 动词用 -aba，不用 -ía。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES060",
+    "label": "llovió / llovía",
+    "text": {
+     "en": "How this tense works together with the simple past.",
+     "de": "Wie diese Zeit mit der einfachen Vergangenheit zusammenspielt.",
+     "zh": "它和简单过去时怎样配合。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES059",
+   "label": "he ido (hoy) / fui (ayer)",
+   "gist": {
+    "en": "In Spain the time word decides: still running or already over.",
+    "de": "In Spanien entscheidet die Zeitangabe: läuft noch oder vorbei.",
+    "zh": "在西班牙看时间词：时段还没过去，还是已结束。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hoy / esta semana / ya / nunca"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "tl": "he ido"
+     }
+    ],
+    [
+     {
+      "tl": "ayer / anoche / en 2022"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "tl": "fui"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Perfect: the period includes now: este año hemos ampliado",
+     "de": "Perfekt: Zeitraum bis jetzt: este año hemos ampliado",
+     "zh": "现在完成时：时段含现在：este año hemos ampliado"
+    },
+    {
+     "en": "Simple past: the period is closed: ayer salí pronto",
+     "de": "Einfache Vergangenheit: abgeschlossen: ayer salí pronto",
+     "zh": "简单过去时：时段已结束：ayer salí pronto"
+    },
+    {
+     "en": "Life experience without a date: ¿has estado en Asturias?",
+     "de": "Lebenserfahrung ohne Datum: ¿has estado en Asturias?",
+     "zh": "不说时间的经历：¿has estado en Asturias?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES059#1",
+     "tl": "Esta semana he trabajado mucho, pero ayer salí pronto.",
+     "tr": {
+      "en": "This week I've worked a lot, but yesterday I left early.",
+      "de": "Diese Woche habe ich viel gearbeitet, aber gestern bin ich früh gegangen.",
+      "zh": "这周我工作很多，但昨天早下班了。"
+     },
+     "clip": "1fc3b88c8b2c97ed069e8f22c210e7da"
+    },
+    {
+     "ctx": "es.gram.ES059#3",
+     "tl": "¿Has estado alguna vez en Asturias? Yo fui el verano pasado.",
+     "tr": {
+      "en": "Have you ever been to Asturias? I went last summer.",
+      "de": "Warst du schon mal in Asturien? Ich war letzten Sommer dort.",
+      "zh": "你去过阿斯图里亚斯吗？我去年夏天去了。"
+     },
+     "clip": "0a0095dc344b5a615a2ab5d429e92183"
+    },
+    {
+     "ctx": "es.gram.ES059#4",
+     "tl": "Hoy hemos comido en casa de los abuelos; anoche cenamos fuera.",
+     "tr": {
+      "en": "Today we had lunch at our grandparents'; last night we ate out.",
+      "de": "Heute haben wir bei den Großeltern gegessen; gestern Abend waren wir auswärts essen.",
+      "zh": "今天我们在爷爷奶奶家吃的午饭，昨晚我们在外面吃的。"
+     },
+     "clip": "24ebe416ff0856d611e6da842cf43113"
+    }
+   ],
+   "match": [
+    "(he |has |hemos |ayer|fui|anoche|viví)"
+   ],
+   "mistake": {
+    "wrong": "En 2010 he vivido en Berlín.",
+    "right": "En 2010 viví en Berlín.",
+    "why": {
+     "en": "In standard use a closed past date takes the simple past.",
+     "de": "In der Standardsprache: abgeschlossenes Datum, einfache Vergangenheit.",
+     "zh": "规范用法中，已结束的年份用简单过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES321",
+    "label": "hoy fui",
+    "text": {
+     "en": "Other regions draw this line differently, and are right to.",
+     "de": "Andere Regionen ziehen die Grenze anders, ebenso richtig.",
+     "zh": "其他地区的分界不同，同样正确。"
+    }
+   },
+   "hook": {
+    "en": "Is the time still open? Then he.",
+    "de": "Ist die Zeit noch offen? Dann he.",
+    "zh": "时间段还没结束？用 he。"
+   },
+   "note": {
+    "en": "In most of Latin America and parts of Spain, hoy fui is normal.",
+    "de": "In den meisten Ländern Lateinamerikas und Teilen Spaniens ist hoy fui normal.",
+    "zh": "拉美多数地区和西班牙部分地区说 hoy fui 很正常。"
+   }
+  },
+  {
+   "unit": "es.gram.ES060",
+   "label": "llegó / llovía",
+   "gist": {
+    "en": "Simple past for events, imperfect for the scene around them.",
+    "de": "Einfache Vergangenheit für Ereignisse, Imperfekt für die Szene.",
+    "zh": "事件用简单过去时，背景用未完成过去时。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "background: -aba, -ía",
+       "de": "Kulisse: -aba, -ía",
+       "zh": "背景：-aba、-ía"
+      }
+     },
+     {
+      "tl": "cuando"
+     },
+     {
+      "slot": {
+       "en": "event",
+       "de": "Ereignis",
+       "zh": "事件"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Interrupted: estaba escribiendo cuando se fue la luz",
+     "de": "Unterbrochen: estaba escribiendo cuando se fue la luz",
+     "zh": "被打断：estaba escribiendo cuando se fue la luz"
+    },
+    {
+     "en": "Habit vs once: de niños íbamos al río, un año fuimos a la playa",
+     "de": "Gewohnheit / einmal: íbamos al río, un año fuimos a la playa",
+     "zh": "习惯与一次：以前常去河边，有一年去了海边"
+    },
+    {
+     "en": "Turning point: funcionaba bien hasta que subió el precio",
+     "de": "Wendepunkt: funcionaba bien hasta que subió el precio",
+     "zh": "转折点：原本运转良好，直到价格上涨"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES060#1",
+     "tl": "Estaba escribiendo el informe cuando se fue la luz.",
+     "tr": {
+      "en": "I was writing the report when the power went off.",
+      "de": "Ich schrieb gerade den Bericht, als der Strom ausfiel.",
+      "zh": "我正在写报告时停电了。"
+     },
+     "clip": "a420ca93402e4f30bfa16ec6d71c50f3"
+    },
+    {
+     "ctx": "es.gram.ES060#2",
+     "tl": "El camión esperaba en la aduana cuando por fin llegaron los papeles.",
+     "tr": {
+      "en": "The lorry was waiting at customs when the papers finally arrived.",
+      "de": "Der Lkw wartete beim Zoll, als endlich die Papiere ankamen.",
+      "zh": "卡车在海关等着，这时文件终于到了。"
+     },
+     "clip": "80acaac8a5b25e11c95fb77f2dea0e18"
+    },
+    {
+     "ctx": "es.gram.ES060#5",
+     "tl": "La fábrica funcionaba bien hasta que subió el precio de la energía.",
+     "tr": {
+      "en": "The factory was running well until energy prices went up.",
+      "de": "Die Fabrik lief gut, bis die Energiepreise stiegen.",
+      "zh": "在能源价格上涨之前，这家工厂运转良好。"
+     },
+     "clip": "33c091df0b94abb56b8ef968911b1476"
+    }
+   ],
+   "match": [
+    "(estaba|esperaba|funcionaba|cenaba|fue|llegaron|subió)"
+   ],
+   "mistake": {
+    "wrong": "Mientras cené, sonó el teléfono.",
+    "right": "Mientras cenaba, sonó el teléfono.",
+    "why": {
+     "en": "The action that was going on and got interrupted takes the imperfect.",
+     "de": "Die laufende, unterbrochene Handlung steht im Imperfekt.",
+     "zh": "正在进行、被打断的动作用未完成过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES406",
+    "label": "estaba / estuve + -ando",
+    "text": {
+     "en": "The progressive stresses that the action was in progress.",
+     "de": "Die Verlaufsform betont, dass es gerade lief.",
+     "zh": "进行时强调动作当时正在进行。"
+    }
+   },
+   "hook": {
+    "en": "What happened? Simple past. What was it like? Imperfect.",
+    "de": "Was geschah? Indefinido. Wie war es? Imperfecto.",
+    "zh": "发生了什么用简单过去；当时怎样用未完成。"
+   }
+  },
+  {
+   "unit": "es.gram.ES406",
+   "label": "estaba / estuve + -ando, -iendo",
+   "gist": {
+    "en": "“Was doing”: as a background, or as a stretch that is over.",
+    "de": "„War gerade dabei“: als Kulisse oder als beendete Zeitspanne.",
+    "zh": "“当时正在做”：作背景，或指一段完结的时间。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "estaba"
+     },
+     {
+      "slot": {
+       "en": "-ando / -iendo",
+       "de": "-ando / -iendo",
+       "zh": "副动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estuve"
+     },
+     {
+      "slot": {
+       "en": "-ando / -iendo",
+       "de": "-ando / -iendo",
+       "zh": "副动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "how long",
+       "de": "wie lange",
+       "zh": "时长"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "estaba: something else happens during it",
+     "de": "estaba: währenddessen passiert etwas",
+     "zh": "estaba：过程中发生了别的事"
+    },
+    {
+     "en": "estuve: a closed stretch, often with its length: toda la tarde",
+     "de": "estuve: abgeschlossene Spanne, oft mit Dauer: toda la tarde",
+     "zh": "estuve：一段完结的时间，常带时长：toda la tarde"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES406#1",
+     "tl": "Los clientes estaban cenando cuando se fue la luz en el restaurante.",
+     "tr": {
+      "en": "The customers were having dinner when the power went out in the restaurant.",
+      "de": "Die Gäste waren gerade beim Abendessen, als im Restaurant der Strom ausfiel.",
+      "zh": "餐厅停电的时候，客人们正在吃晚饭。"
+     },
+     "clip": "661a3e744179f1bba7f0b4703f9ddc40"
+    },
+    {
+     "ctx": "es.gram.ES406#2",
+     "tl": "Ayer estuve mirando zapatillas toda la tarde, pero no compré nada.",
+     "tr": {
+      "en": "Yesterday I spent the whole afternoon looking at trainers, but I didn't buy anything.",
+      "de": "Gestern habe ich den ganzen Nachmittag Turnschuhe angeschaut, aber nichts gekauft.",
+      "zh": "昨天我看了一下午运动鞋，但什么也没买。"
+     },
+     "clip": "4e7d3500915159877c69f28d705fc145"
+    },
+    {
+     "ctx": "es.gram.ES406#3",
+     "tl": "Estuvo lloviendo sin parar desde las seis hasta medianoche.",
+     "tr": {
+      "en": "It rained non-stop from six until midnight.",
+      "de": "Es hat von sechs Uhr bis Mitternacht ununterbrochen geregnet.",
+      "zh": "从六点到午夜，雨一直下个不停。"
+     },
+     "clip": "a1e1b9ecc8224a7883e7819a54d05ab0"
+    }
+   ],
+   "match": [
+    "(estaba|estaban|estuve|estuvo)"
+   ],
+   "mistake": {
+    "wrong": "Estuve cocinando cuando sonó el timbre.",
+    "right": "Estaba cocinando cuando sonó el timbre.",
+    "why": {
+     "en": "A background that gets interrupted takes estaba.",
+     "de": "Unterbrochener Hintergrund: estaba.",
+     "zh": "被打断的背景动作用 estaba。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES060",
+    "label": "cenaba",
+    "text": {
+     "en": "The plain imperfect often works too; estar + -ando is more vivid.",
+     "de": "Oft reicht das Imperfekt; estar + -ando ist anschaulicher.",
+     "zh": "单用未完成过去时常也可以；进行时更生动。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES061",
+   "label": "supe · conocí · pude · quise",
+   "gist": {
+    "en": "In the simple past some verbs mean the moment it started or the result.",
+    "de": "Im Indefinido meinen einige Verben den Beginn oder das Ergebnis.",
+    "zh": "有些动词用简单过去时表示开始或结果。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "sabía"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "supe"
+     }
+    ],
+    [
+     {
+      "tl": "conocía"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "conocí"
+     }
+    ],
+    [
+     {
+      "tl": "quería"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "no quise"
+     }
+    ],
+    [
+     {
+      "tl": "tenía que"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "tuve que"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "supe = I found out; conocí = I met for the first time",
+     "de": "supe = ich erfuhr; conocí = ich lernte kennen",
+     "zh": "supe 是“得知”；conocí 是“初次认识”"
+    },
+    {
+     "en": "no quise = I refused; no pude = I tried and failed",
+     "de": "no quise = ich weigerte mich; no pude = es gelang nicht",
+     "zh": "no quise 是“不肯”；no pude 是“没能做到”"
+    },
+    {
+     "en": "tuve que = I had to, and usually did",
+     "de": "tuve que = ich musste (und tat es meist)",
+     "zh": "tuve que 是“不得不”（通常也做了）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES061#1",
+     "tl": "Supe ayer que Marta deja la empresa.",
+     "tr": {
+      "en": "I found out yesterday that Marta is leaving the company.",
+      "de": "Ich habe gestern erfahren, dass Marta die Firma verlässt.",
+      "zh": "我昨天得知玛尔塔要离开公司。"
+     },
+     "clip": "e54a89d6783d03d23ccc03b321c07ecd"
+    },
+    {
+     "ctx": "es.gram.ES061#3",
+     "tl": "Conocí a mi novio en una boda en Cádiz.",
+     "tr": {
+      "en": "I met my boyfriend at a wedding in Cádiz.",
+      "de": "Ich habe meinen Freund auf einer Hochzeit in Cádiz kennengelernt.",
+      "zh": "我是在加的斯的一场婚礼上认识我男朋友的。"
+     },
+     "clip": "d0fd99a1428f495e7a60802c1fe8ad92"
+    },
+    {
+     "ctx": "es.gram.ES061#4",
+     "tl": "Mi hermano no quiso venir a la comida familiar.",
+     "tr": {
+      "en": "My brother refused to come to the family lunch.",
+      "de": "Mein Bruder wollte nicht zum Familienessen kommen.",
+      "zh": "我弟弟不肯来参加家庭聚餐。"
+     },
+     "clip": "8075d04b6e0c03a3aaf993e6c42f2a5d"
+    }
+   ],
+   "match": [
+    "(supe|conocí|quiso|pudimos|tuvimos)"
+   ],
+   "mistake": {
+    "wrong": "Ayer conocía a tu hermana por primera vez.",
+    "right": "Ayer conocí a tu hermana por primera vez.",
+    "why": {
+     "en": "Meeting someone for the first time is one event: conocí.",
+     "de": "Das erste Kennenlernen ist ein Ereignis: conocí.",
+     "zh": "初次见面是一次性事件：conocí。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES058",
+    "label": "sabía, conocía",
+    "text": {
+     "en": "The imperfect of these verbs is the ongoing state: I knew.",
+     "de": "Das Imperfekt meint den Zustand: ich wusste, ich kannte.",
+     "zh": "未完成过去时表示状态：知道、认识。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES062",
+   "label": "había + -ado / -ido",
+   "gist": {
+    "en": "“Had done”: something earlier than another past moment.",
+    "de": "„Hatte getan“: vor einem anderen Zeitpunkt der Vergangenheit.",
+    "zh": "“早已做了”：过去某时之前发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "había / habías / había"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "habíamos / habíais / habían"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cuando llegué, ya habían empezado",
+     "de": "cuando llegué, ya habían empezado: hatten schon begonnen",
+     "zh": "cuando llegué, ya habían empezado：我到时已经开始了"
+    },
+    {
+     "en": "nunca había visto: before that moment, never",
+     "de": "nunca había visto: bis dahin nie",
+     "zh": "nunca había visto：此前从没见过"
+    },
+    {
+     "en": "Often with ya, todavía no, antes",
+     "de": "Oft mit ya, todavía no, antes",
+     "zh": "常与 ya、todavía no、antes 连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES062#1",
+     "tl": "Cuando llegué a la reunión, ya habían empezado.",
+     "tr": {
+      "en": "When I got to the meeting, they had already started.",
+      "de": "Als ich zur Besprechung kam, hatten sie schon angefangen.",
+      "zh": "我到会场时，他们已经开始了。"
+     },
+     "clip": "9636ff7e3447e2a21501d1e03d8c3d54"
+    },
+    {
+     "ctx": "es.gram.ES062#2",
+     "tl": "Ya habíamos enviado la mercancía cuando recibimos su correo.",
+     "tr": {
+      "en": "We had already sent the goods when we received your email.",
+      "de": "Wir hatten die Ware bereits verschickt, als wir Ihre E-Mail erhielten.",
+      "zh": "我们收到您的邮件时，货物已经发出了。"
+     },
+     "clip": "e3a606a6f0a5bfdf8f729a7d9ca3d370"
+    },
+    {
+     "ctx": "es.gram.ES062#3",
+     "tl": "Nunca había visto un concierto tan bueno.",
+     "tr": {
+      "en": "I had never seen such a good concert.",
+      "de": "Ich hatte noch nie ein so gutes Konzert gesehen.",
+      "zh": "我从来没看过这么好的演唱会。"
+     },
+     "clip": "3580ed61bb1bdd943286c2a31309d139"
+    }
+   ],
+   "match": [
+    "(había|habían|habíamos)"
+   ],
+   "mistake": {
+    "wrong": "Las ventas habían bajadas antes.",
+    "right": "Las ventas habían bajado antes.",
+    "why": {
+     "en": "With haber the participle does not agree.",
+     "de": "Nach haber wird das Partizip nicht angeglichen.",
+     "zh": "haber 后分词不做性数配合。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES054",
+    "label": "he empezado",
+    "text": {
+     "en": "The same pattern, but measured from now: he, has, ha.",
+     "de": "Gleiches Muster, aber von jetzt aus: he, has, ha.",
+     "zh": "结构相同，但以现在为基准：he、has、ha。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES063",
+   "label": "hacía … que · acababa de",
+   "gist": {
+    "en": "Show how long something had gone on, or that it had only just happened.",
+    "de": "Zeigen, wie lange etwas schon lief oder dass es eben geschah.",
+    "zh": "表示持续了多久，或刚刚发生。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hacía"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "imperfect",
+       "de": "Imperfekt",
+       "zh": "未完成过去时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "llevaba"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "tl": "acababa de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hacía una hora que esperaba = I had been waiting for an hour",
+     "de": "hacía una hora que esperaba = ich wartete seit einer Stunde",
+     "zh": "hacía una hora que esperaba：已经等了一小时"
+    },
+    {
+     "en": "acababa de salir = had just left",
+     "de": "acababa de salir = war gerade abgefahren",
+     "zh": "acababa de salir：刚刚出发"
+    },
+    {
+     "en": "al + infinitive = on doing; mientras = while",
+     "de": "al + Infinitiv = als, beim; mientras = während",
+     "zh": "al + 原形：一……就；mientras：在……时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES063#1",
+     "tl": "Hacía una hora que esperaba al cliente cuando por fin llamó.",
+     "tr": {
+      "en": "I had been waiting for the client for an hour when he finally called.",
+      "de": "Ich wartete schon eine Stunde auf den Kunden, als er endlich anrief.",
+      "zh": "我等客户等了一个小时，他终于打来了电话。"
+     },
+     "clip": "94b72cb5c9a4a9ed1f77a726b9d1f542"
+    },
+    {
+     "ctx": "es.gram.ES063#2",
+     "tl": "El camión acababa de salir cuando recibimos el cambio de dirección.",
+     "tr": {
+      "en": "The lorry had just left when we received the change of address.",
+      "de": "Der Lkw war gerade abgefahren, als wir die Adressänderung erhielten.",
+      "zh": "卡车刚出发，我们就收到了地址变更。"
+     },
+     "clip": "c5f51056ea3221928bb63fe14058be11"
+    },
+    {
+     "ctx": "es.gram.ES063#3",
+     "tl": "Llevaba tres años viviendo en Londres cuando decidí volver.",
+     "tr": {
+      "en": "I had been living in London for three years when I decided to come back.",
+      "de": "Ich lebte schon drei Jahre in London, als ich beschloss zurückzukommen.",
+      "zh": "我在伦敦住了三年后决定回来。"
+     },
+     "clip": "1e24358496620f660958b8c66b07fa60"
+    }
+   ],
+   "match": [
+    "(hacía|acababa de|llevaba)"
+   ],
+   "mistake": {
+    "wrong": "Hacía una hora que esperé al cliente.",
+    "right": "Hacía una hora que esperaba al cliente.",
+    "why": {
+     "en": "Something still going on at that point is in the imperfect.",
+     "de": "Was damals noch andauerte, steht im Imperfekt.",
+     "zh": "到那时仍在继续的事用未完成过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES062",
+    "label": "había esperado",
+    "text": {
+     "en": "The past perfect places an action earlier; these also show duration.",
+     "de": "Das Plusquamperfekt ordnet davor ein; diese zeigen auch die Dauer.",
+     "zh": "过去完成时只表先后；这些还表示持续。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES064",
+   "label": "hoy comí · hoy he comido",
+   "gist": {
+    "en": "The past tenses vary by place, and hace … que counts time up to now.",
+    "de": "Die Vergangenheit variiert regional; hace … que zählt bis heute.",
+    "zh": "过去时因地而异；hace … que 计算到现在的时间。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "hoy"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "tl": "comí / he comido"
+     }
+    ],
+    [
+     {
+      "tl": "hace"
+     },
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeit",
+       "zh": "时间"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mexico, Lima, Argentina: hoy comí is normal",
+     "de": "Mexiko, Lima, Argentinien: hoy comí ist normal",
+     "zh": "墨西哥、利马、阿根廷常说 hoy comí"
+    },
+    {
+     "en": "hace tres años que viven allí: and they still do",
+     "de": "hace tres años que viven allí: und leben noch dort",
+     "zh": "hace tres años que viven allí：现在仍住着"
+    },
+    {
+     "en": "News writing: ayer aprobó, simple past",
+     "de": "Nachrichtenstil: ayer aprobó, Indefinido",
+     "zh": "新闻写法：ayer aprobó，用简单过去时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES064#1",
+     "tl": "Mi colega de México me dijo: «Hoy comí con el cliente».",
+     "tr": {
+      "en": "My colleague from Mexico told me: \"Today I had lunch with the client\".",
+      "de": "Mein Kollege aus Mexiko sagte mir: „Heute habe ich mit dem Kunden gegessen.“",
+      "zh": "我的墨西哥同事跟我说：“今天我和客户吃了饭。”"
+     },
+     "clip": "ba1a75ed1202335e5e32b4e56fe8f7c4"
+    },
+    {
+     "ctx": "es.gram.ES064#2",
+     "tl": "Desde Lima nos escriben: «Esta mañana enviamos la factura».",
+     "tr": {
+      "en": "They write to us from Lima: \"This morning we sent the invoice\".",
+      "de": "Aus Lima schreibt man uns: „Heute Morgen haben wir die Rechnung geschickt.“",
+      "zh": "利马方面来信说：“今天上午我们寄出了发票。”"
+     },
+     "clip": "4510a83aa97ed886635eb9628a2f6ce9"
+    },
+    {
+     "ctx": "es.gram.ES064#4",
+     "tl": "Hace tres años que mis tíos viven en Colombia.",
+     "tr": {
+      "en": "My aunt and uncle have been living in Colombia for three years.",
+      "de": "Meine Tante und mein Onkel leben seit drei Jahren in Kolumbien.",
+      "zh": "我叔叔阿姨在哥伦比亚住了三年了。"
+     },
+     "clip": "ec67cfaa27c40ca299619077e001dd4a"
+    }
+   ],
+   "match": [
+    "(comí|enviamos|hace)"
+   ],
+   "mistake": {
+    "wrong": "Mis tíos viven en Lima para tres años.",
+    "right": "Mis tíos viven en Lima desde hace tres años.",
+    "why": {
+     "en": "For a time that runs up to now, use desde hace or hace … que.",
+     "de": "Für eine Dauer bis heute: desde hace oder hace … que.",
+     "zh": "持续到现在的时间用 desde hace 或 hace … que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES059",
+    "label": "he ido / fui",
+    "text": {
+     "en": "That is the Spain pattern; this point shows the wider picture.",
+     "de": "Das ist das Muster Spaniens; hier das größere Bild.",
+     "zh": "那是西班牙的用法；这里看更大的范围。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES321",
+   "label": "hoy fui = hoy he ido",
+   "gist": {
+    "en": "Both past tenses are used differently across the Spanish-speaking world.",
+    "de": "Die zwei Vergangenheiten werden je nach Region verschieden genutzt.",
+    "zh": "两种过去时在西语世界各地用法不同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "central Spain",
+       "de": "Zentralspanien",
+       "zh": "西班牙中部"
+      }
+     },
+     {
+      "tl": "hoy he ido"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "much of America",
+       "de": "viel Amerika",
+       "zh": "美洲多地"
+      }
+     },
+     {
+      "tl": "hoy fui"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "Andes",
+       "de": "Anden",
+       "zh": "安第斯地区"
+      }
+     },
+     {
+      "tl": "ayer ha llegado"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The Canaries, Galicia and Asturias prefer the simple past too",
+     "de": "Auch Kanaren, Galicien, Asturien bevorzugen das Indefinido",
+     "zh": "加那利、加利西亚、阿斯图里亚斯也偏爱简单过去时"
+    },
+    {
+     "en": "In Andean Spanish the perfect can tell past events",
+     "de": "Im Andenraum kann das Perfekt Vergangenes erzählen",
+     "zh": "安第斯地区可用现在完成时叙述往事"
+    },
+    {
+     "en": "Understand them all; keep one consistently yourself",
+     "de": "Alle verstehen; selbst bei einer Linie bleiben",
+     "zh": "都要听得懂；自己说时保持一种习惯"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "«Esta mañana desayuné en el aeropuerto», me cuenta mi amiga de Bogotá.",
+     "tr": {
+      "en": "“I had breakfast at the airport this morning,” my friend from Bogotá tells me.",
+      "de": "„Ich habe heute Morgen am Flughafen gefrühstückt“, erzählt mir meine Freundin aus Bogotá.",
+      "zh": "我波哥大的朋友告诉我：“今早我在机场吃的早饭。”"
+     }
+    },
+    {
+     "tl": "«Hoy he madrugado mucho», dice mi compañero de Madrid.",
+     "tr": {
+      "en": "“I got up really early today,” says my colleague from Madrid.",
+      "de": "„Heute bin ich sehr früh aufgestanden“, sagt mein Kollege aus Madrid.",
+      "zh": "我马德里的同事说：“我今天起得特别早。”"
+     }
+    },
+    {
+     "tl": "En Tenerife me preguntaron: «¿Ya comiste?».",
+     "tr": {
+      "en": "In Tenerife they asked me: “Have you eaten yet?”",
+      "de": "Auf Teneriffa fragte man mich: „Hast du schon gegessen?“",
+      "zh": "在特内里费有人问我：“吃过了吗？”"
+     }
+    }
+   ],
+   "match": [
+    "(desayuné|he madrugado|comiste|comí)"
+   ],
+   "mistake": {
+    "wrong": "Hoy he comí con Ana.",
+    "right": "Hoy comí con Ana.",
+    "why": {
+     "en": "Choose one tense: comí or he comido; he takes a participle.",
+     "de": "Eine Form wählen: comí oder he comido; nach he steht das Partizip.",
+     "zh": "只能选一种：comí 或 he comido；he 后要接分词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES059",
+    "label": "he ido / fui",
+    "text": {
+     "en": "There the Spain standard in detail.",
+     "de": "Dort der spanische Standard im Einzelnen.",
+     "zh": "那一条详讲西班牙的规范。"
+    }
+   },
+   "note": {
+    "en": "ayer he ido is heard colloquially in parts of Spain; careful speech there says ayer fui.",
+    "de": "ayer he ido hört man in Teilen Spaniens umgangssprachlich; sorgfältig: ayer fui.",
+    "zh": "西班牙部分口语中有 ayer he ido；规范说法是 ayer fui。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP11",
+   "label": "en 1492 llega …",
+   "gist": {
+    "en": "News, biographies and stories may tell the past in the present.",
+    "de": "Nachrichten, Biografien und Erzählungen nutzen für Vergangenes das Präsens.",
+    "zh": "新闻、传记和故事可用现在时讲过去。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "past date",
+       "de": "Zeitpunkt früher",
+       "zh": "过去的时间"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A date or an earlier sentence makes the past clear",
+     "de": "Ein Datum oder der Kontext zeigt: vergangen",
+     "zh": "靠日期或上下文表明是过去的事"
+    },
+    {
+     "en": "It brings events close, as if you were watching",
+     "de": "Es rückt das Geschehen nah, als sähe man zu",
+     "zh": "让事件如在眼前"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP11#3",
+     "tl": "La empresa firma su primer gran pedido en 2005 y empieza a exportar al año siguiente.",
+     "tr": {
+      "en": "The company signs its first big order in 2005 and starts exporting the following year.",
+      "de": "Das Unternehmen unterzeichnet 2005 seinen ersten großen Auftrag und beginnt im folgenden Jahr zu exportieren.",
+      "zh": "公司于2005年签下第一笔大订单，次年开始出口。"
+     },
+     "clip": "59183a2dfb5b44e67c30332ded74703d"
+    },
+    {
+     "ctx": "es.gram.ESP11#4",
+     "tl": "Mi abuelo entra en la fábrica con quince años y trabaja allí toda su vida.",
+     "tr": {
+      "en": "My grandfather starts at the factory at fifteen and works there all his life.",
+      "de": "Mein Großvater fängt mit fünfzehn in der Fabrik an und arbeitet dort sein ganzes Leben lang.",
+      "zh": "我爷爷十五岁进厂，在那里干了一辈子。"
+     },
+     "clip": "671182a9a32f50f97ee28ec427bc0012"
+    },
+    {
+     "ctx": "es.gram.ESP11#7",
+     "tl": "La escritora publica su primera novela a los veinte años y se convierte en un éxito.",
+     "tr": {
+      "en": "The writer publishes her first novel at twenty and it becomes a success.",
+      "de": "Die Schriftstellerin veröffentlicht mit zwanzig ihren ersten Roman, und er wird ein Erfolg.",
+      "zh": "这位女作家二十岁出版了第一部小说，并一举成功。"
+     },
+     "clip": "757cb3b0b8c9a61baec7e3ba6d4cfa80"
+    }
+   ],
+   "match": [
+    "(firma|entra|publica)"
+   ],
+   "mistake": {
+    "wrong": "Mi abuelo entra en la fábrica en 1950 y trabaja allí hasta que se jubile.",
+    "right": "Mi abuelo entra en la fábrica en 1950 y trabaja allí hasta que se jubila.",
+    "why": {
+     "en": "In a story about the past, jubile would point to the future: keep the present.",
+     "de": "In der Erzählung wiese jubile in die Zukunft: Es bleibt beim Präsens.",
+     "zh": "讲往事时 jubile 会指向将来；应继续用现在时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES055",
+    "label": "entró, firmó",
+    "text": {
+     "en": "The simple past tells the same events at a distance.",
+     "de": "Das Indefinido erzählt dasselbe mit Abstand.",
+     "zh": "简单过去时讲同样的事，但有距离感。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES065",
+   "label": "apenas hubo + -ado / -ido",
+   "gist": {
+    "en": "A literary past: “as soon as he had …”. Recognising it is enough.",
+    "de": "Eine literarische Zeit: „kaum hatte er …“. Erkennen genügt.",
+    "zh": "书面过去时：“刚一……就”。能认出即可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "apenas / en cuanto"
+     },
+     {
+      "tl": "hubo"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hube, hubiste, hubo … + participle, after apenas, cuando, en cuanto",
+     "de": "hube, hubiste, hubo … + Partizip nach apenas, cuando, en cuanto",
+     "zh": "hube、hubiste、hubo 等 + 分词，用在 apenas、cuando、en cuanto 后"
+    },
+    {
+     "en": "Found in novels; in speech people say había or the simple past",
+     "de": "In Romanen; gesprochen sagt man había oder Indefinido",
+     "zh": "见于小说；口语用 había 式或简单过去时"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Apenas hubo terminado la cena, se levantó de la mesa.",
+     "tr": {
+      "en": "As soon as he had finished dinner, he got up from the table.",
+      "de": "Kaum hatte er zu Ende gegessen, stand er vom Tisch auf.",
+      "zh": "他刚吃完晚饭，就从桌边站了起来。"
+     }
+    },
+    {
+     "tl": "Cuando hubo leído la carta, la guardó en un cajón.",
+     "tr": {
+      "en": "When she had read the letter, she put it away in a drawer.",
+      "de": "Als sie den Brief gelesen hatte, legte sie ihn in eine Schublade.",
+      "zh": "读完信后，她把它收进了抽屉。"
+     }
+    },
+    {
+     "tl": "En cuanto hubieron salido los invitados, cerró la puerta.",
+     "tr": {
+      "en": "As soon as the guests had left, he closed the door.",
+      "de": "Sobald die Gäste gegangen waren, schloss er die Tür.",
+      "zh": "客人们一走，他就关上了门。"
+     }
+    }
+   ],
+   "match": [
+    "(hubo|hubieron)"
+   ],
+   "mistake": {
+    "wrong": "Apenas hubo llegó, llamó a casa.",
+    "right": "Apenas hubo llegado, llamó a casa.",
+    "why": {
+     "en": "hubo is followed by the participle.",
+     "de": "Auf hubo folgt das Partizip.",
+     "zh": "hubo 后接过去分词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES062",
+    "label": "había llegado",
+    "text": {
+     "en": "Same meaning of “earlier”; había is the everyday form.",
+     "de": "Gleiche Vorzeitigkeit; había ist die Alltagsform.",
+     "zh": "同样表示“在先”；日常用 había。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES235",
+   "label": "quería · íbamos a …",
+   "gist": {
+    "en": "The imperfect also softens requests and marks plans that may not happen.",
+    "de": "Das Imperfekt macht Bitten weicher und nennt geplatzte Pläne.",
+    "zh": "未完成过去时还能使请求委婉，或表落空的计划。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quería"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "iba(mos) a"
+     },
+     {
+      "slot": {
+       "en": "place or infinitive",
+       "de": "Ort, Infinitiv",
+       "zh": "地点或原形"
+      }
+     },
+     {
+      "tl": "pero …"
+     }
+    ],
+    [
+     {
+      "tl": "¿cómo se llamaba?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quería unos zapatos = I’d like some shoes (polite, now)",
+     "de": "quería unos zapatos = ich hätte gern Schuhe (höflich, jetzt)",
+     "zh": "quería unos zapatos：我想要双鞋（客气，指现在）"
+    },
+    {
+     "en": "íbamos a la playa, pero llueve: the plan is off",
+     "de": "íbamos a la playa, pero llueve: Plan geplatzt",
+     "zh": "íbamos a la playa, pero…：本打算去，但不去了"
+    },
+    {
+     "en": "¿cómo se llamaba usted? asks again, gently",
+     "de": "¿cómo se llamaba usted? fragt höflich nach",
+     "zh": "¿cómo se llamaba usted? 是客气地再问一次"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES235#2",
+     "tl": "Buenos días, quería unos zapatos negros como los del escaparate.",
+     "tr": {
+      "en": "Good morning, I'd like some black shoes like the ones in the window.",
+      "de": "Guten Tag, ich hätte gern schwarze Schuhe wie die im Schaufenster.",
+      "zh": "早上好，我想要一双跟橱窗里那双一样的黑鞋。"
+     },
+     "clip": "013a867b788ac229a0172439c56d3594"
+    },
+    {
+     "ctx": "es.gram.ES235#3",
+     "tl": "Mañana íbamos a la playa, pero con esta lluvia mejor nos quedamos en casa.",
+     "tr": {
+      "en": "We were going to the beach tomorrow, but with this rain we'd better stay at home.",
+      "de": "Morgen wollten wir an den Strand, aber bei diesem Regen bleiben wir lieber zu Hause.",
+      "zh": "我们本来明天要去海边，可下这么大的雨，还是待在家里吧。"
+     },
+     "clip": "cdb1ddee9a95e6ea01c0fd5b274bc7c4"
+    },
+    {
+     "ctx": "es.gram.ES235#4",
+     "tl": "Estimados vecinos: les escribía para pedirles que no dejen bicicletas en el portal.",
+     "tr": {
+      "en": "Dear neighbours, I am writing to ask you not to leave bicycles in the entrance hall.",
+      "de": "Liebe Nachbarn, ich schreibe Ihnen, um Sie zu bitten, keine Fahrräder im Hauseingang abzustellen.",
+      "zh": "各位邻居：我写信是想请大家不要把自行车放在门厅里。"
+     },
+     "clip": "beef6516c3f91b5340a212962b762870"
+    }
+   ],
+   "match": [
+    "(quería|íbamos|escribía)"
+   ],
+   "mistake": {
+    "wrong": "Quería te pedir un favor.",
+    "right": "Quería pedirte un favor.",
+    "why": {
+     "en": "The pronoun joins the infinitive, or goes before quería.",
+     "de": "Das Pronomen hängt am Infinitiv oder steht vor quería.",
+     "zh": "代词接在原形后，或放在 quería 前。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES060",
+    "label": "quería (background)",
+    "text": {
+     "en": "There the imperfect is past scenery; here it is about tone or plans.",
+     "de": "Dort ist es Kulisse der Vergangenheit; hier geht es um Ton und Pläne.",
+     "zh": "那里是过去的背景；这里关乎语气和计划。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES320",
+   "label": "años después ganaba …",
+   "gist": {
+    "en": "Writers use the imperfect for a single event to make it feel unfolding.",
+    "de": "Autoren setzen das Imperfekt für ein Einzelereignis, um es lebendig zu machen.",
+    "zh": "作者用未完成过去时写单次事件，使其如正在展开。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "time jump",
+       "de": "Zeitsprung",
+       "zh": "时间跳转"
+      }
+     },
+     {
+      "slot": {
+       "en": "-aba / -ía",
+       "de": "-aba / -ía",
+       "zh": "-aba / -ía 形式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical: diez años después, ganaba el premio (= ganó)",
+     "de": "Typisch: diez años después ganaba el premio (= ganó)",
+     "zh": "典型：diez años después ganaba el premio（即 ganó）"
+    },
+    {
+     "en": "Read it as a completed event; in your own talk use ganó",
+     "de": "Als abgeschlossen verstehen; selbst ganó sagen",
+     "zh": "理解为已完成的事；自己说话时用 ganó"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Diez años después, aquel joven ganaba el premio más importante del país.",
+     "tr": {
+      "en": "Ten years later, that young man won the country's most important prize.",
+      "de": "Zehn Jahre später gewann jener junge Mann den wichtigsten Preis des Landes.",
+      "zh": "十年后，那个年轻人获得了全国最重要的奖项。"
+     }
+    },
+    {
+     "tl": "En 1998 cerraba sus puertas el último cine del barrio.",
+     "tr": {
+      "en": "In 1998 the neighbourhood's last cinema closed its doors.",
+      "de": "1998 schloss das letzte Kino des Viertels seine Türen.",
+      "zh": "1998年，街区最后一家电影院关门了。"
+     }
+    },
+    {
+     "tl": "Horas más tarde, el equipo confirmaba la noticia.",
+     "tr": {
+      "en": "Hours later, the team confirmed the news.",
+      "de": "Stunden später bestätigte das Team die Nachricht.",
+      "zh": "数小时后，球队证实了这一消息。"
+     }
+    }
+   ],
+   "match": [
+    "(ganaba|cerraba|confirmaba|caí)"
+   ],
+   "mistake": {
+    "wrong": "Ayer me caía en la calle y me rompí el brazo.",
+    "right": "Ayer me caí en la calle y me rompí el brazo.",
+    "why": {
+     "en": "In everyday speech a single finished event takes the simple past.",
+     "de": "Im Alltag steht ein einzelnes Ereignis im Indefinido.",
+     "zh": "日常说话时，单次完成的事用简单过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES060",
+    "label": "ganó / ganaba",
+    "text": {
+     "en": "Normally the imperfect is background; here it is a style effect.",
+     "de": "Normal ist das Imperfekt Hintergrund; hier ein Stilmittel.",
+     "zh": "通常它表背景；这里是修辞效果。"
+    }
+   }
+  }
+ ]
+}

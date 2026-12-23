@@ -1,0 +1,1480 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.IM",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Commands and verb forms without a person",
+  "de": "Imperativ und Formen ohne Person",
+  "zh": "命令式与非人称动词形式"
+ },
+ "purpose": {
+  "en": "Asking and telling people to do things, and using the infinitive, gerund and participle.",
+  "de": "Jemanden bitten oder auffordern, und Infinitiv, Gerundium und Partizip richtig verwenden.",
+  "zh": "请人做事、发指令，以及原形、副动词和分词的用法。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "To whom",
+    "de": "An wen",
+    "zh": "对谁"
+   },
+   {
+    "en": "Do it!",
+    "de": "Tu es!",
+    "zh": "肯定"
+   },
+   {
+    "en": "Don't!",
+    "de": "Nicht!",
+    "zh": "否定"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "tú"
+    },
+    {
+     "tl": "habla"
+    },
+    {
+     "tl": "no hables"
+    }
+   ],
+   [
+    {
+     "tl": "usted"
+    },
+    {
+     "tl": "hable"
+    },
+    {
+     "tl": "no hable"
+    }
+   ],
+   [
+    {
+     "tl": "vosotros"
+    },
+    {
+     "tl": "hablad"
+    },
+    {
+     "tl": "no habléis"
+    }
+   ],
+   [
+    {
+     "tl": "ustedes"
+    },
+    {
+     "tl": "hablen"
+    },
+    {
+     "tl": "no hablen"
+    }
+   ],
+   [
+    {
+     "tl": "nosotros"
+    },
+    {
+     "tl": "hablemos"
+    },
+    {
+     "tl": "no hablemos"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES092",
+   "label": "ven, haz, dime",
+   "gist": {
+    "en": "A “do it” to tú usually equals the él form; a few verbs are short.",
+    "de": "Die bejahte tú-Aufforderung ist meist die él-Form; wenige Verben sind kurz.",
+    "zh": "对 tú 的肯定命令多用第三人称单数现在时，少数动词不规则。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "él form of present",
+       "de": "él-Form im Präsens",
+       "zh": "第三人称现在时"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "di / haz / ve / pon"
+     }
+    ],
+    [
+     {
+      "tl": "sal / sé / ten / ven"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "habla, come, escribe; with stem changes too: cuenta, pide.",
+     "de": "habla, come, escribe; mit Stammwechsel: cuenta, pide.",
+     "zh": "habla、come、escribe；变词根的如 cuenta、pide。"
+    },
+    {
+     "en": "Eight short ones: di, haz, ve, pon, sal, sé, ten, ven.",
+     "de": "Acht kurze: di, haz, ve, pon, sal, sé, ten, ven.",
+     "zh": "八个特殊形式：di、haz、ve、pon、sal、sé、ten、ven。"
+    },
+    {
+     "en": "Pronouns are glued on: dime, ponlo.",
+     "de": "Pronomen werden angehängt: dime, ponlo.",
+     "zh": "代词连写在后：dime、ponlo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES092#1",
+     "tl": "Ven a casa esta noche y trae tu guitarra.",
+     "tr": {
+      "en": "Come round tonight and bring your guitar.",
+      "de": "Komm heute Abend vorbei und bring deine Gitarre mit.",
+      "zh": "今晚来我家，带上你的吉他。"
+     },
+     "clip": "7a1a80edcfa4da3b967d0ce236452c9c"
+    },
+    {
+     "ctx": "es.gram.ES092#3",
+     "tl": "Pon la mesa, por favor, que ya está la cena.",
+     "tr": {
+      "en": "Lay the table, please, dinner's ready.",
+      "de": "Deck bitte den Tisch, das Essen ist fertig.",
+      "zh": "请摆好餐桌，晚饭好了。"
+     },
+     "clip": "ad4898c74bb84e395522985252707777"
+    },
+    {
+     "ctx": "es.gram.ES092#5",
+     "tl": "Sal diez minutos antes, que hay obras en la calle del club.",
+     "tr": {
+      "en": "Leave ten minutes earlier, there are roadworks on the club's street.",
+      "de": "Geh zehn Minuten früher los, in der Straße des Vereins gibt es eine Baustelle.",
+      "zh": "提前十分钟出门，俱乐部那条街在施工。"
+     },
+     "clip": "bf09aec73e899f08bbe266d75f1e1577"
+    }
+   ],
+   "match": [
+    "\\b(ven|trae|pon|sal|haz)\\b"
+   ],
+   "mistake": {
+    "wrong": "¡Hace la maleta ahora, que salimos ya!",
+    "right": "¡Haz la maleta ahora, que salimos ya!",
+    "why": {
+     "en": "hacer is irregular in the tú command: haz.",
+     "de": "hacer ist im tú-Imperativ unregelmäßig: haz.",
+     "zh": "hacer 对 tú 的命令式不规则：haz。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES093",
+    "label": "pase, no hables",
+    "text": {
+     "en": "tú uses its own forms only when positive; usted and all “don't” use the subjunctive.",
+     "de": "Nur die bejahte tú-Form ist eigen; usted und jedes Verbot nehmen den Subjuntivo.",
+     "zh": "只有 tú 肯定式特殊；usted 及一切否定命令用虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES093",
+   "label": "pase, no hables",
+   "gist": {
+    "en": "usted, ustedes and every “don't” use the present subjunctive.",
+    "de": "usted, ustedes und jedes Verbot: Präsens des Subjuntivo.",
+    "zh": "usted、ustedes 和所有否定命令都用现在时虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "usted / ustedes"
+     },
+     {
+      "tl": "hable(n) / coma(n)"
+     }
+    ],
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "tl": "hables / hable / habléis / hablen"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-ar verbs take -e, -er and -ir verbs take -a: hable, coma.",
+     "de": "-ar-Verben mit -e, -er/-ir mit -a: hable, coma.",
+     "zh": "-ar 动词用 -e，-er/-ir 动词用 -a：hable、coma。"
+    },
+    {
+     "en": "Before “don't” commands the pronoun comes first: no lo toques.",
+     "de": "Beim Verbot steht das Pronomen davor: no lo toques.",
+     "zh": "否定命令中代词放前面：no lo toques。"
+    },
+    {
+     "en": "Politeness with usted: Pase, por favor, y siéntese.",
+     "de": "Höflich mit usted: Pase, por favor, y siéntese.",
+     "zh": "用 usted 更客气：Pase, por favor, y siéntese。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES093#1",
+     "tl": "Pase, por favor, y siéntese; el director viene enseguida.",
+     "tr": {
+      "en": "Come in, please, and sit down; the director is coming right away.",
+      "de": "Kommen Sie bitte herein und nehmen Sie Platz; der Direktor kommt gleich.",
+      "zh": "请进，请坐，主任马上就来。"
+     },
+     "clip": "883092a307d7f2a0c3942135e6b538aa"
+    },
+    {
+     "ctx": "es.gram.ES093#3",
+     "tl": "No te preocupes, yo llevo las bebidas.",
+     "tr": {
+      "en": "Don't worry, I'll bring the drinks.",
+      "de": "Mach dir keine Sorgen, ich bringe die Getränke mit.",
+      "zh": "别担心，我带饮料。"
+     },
+     "clip": "9aef1631aa00aae59625d44d4bf258d0"
+    },
+    {
+     "ctx": "es.gram.ES093#5",
+     "tl": "Señores pasajeros, no dejen su equipaje sin vigilancia.",
+     "tr": {
+      "en": "Passengers, do not leave your luggage unattended.",
+      "de": "Sehr geehrte Fahrgäste, lassen Sie Ihr Gepäck nicht unbeaufsichtigt.",
+      "zh": "各位乘客，请勿将行李无人看管。"
+     },
+     "clip": "e9ff7b18fe6aadd6145bf1b05e24517f"
+    }
+   ],
+   "match": [
+    "(\\bpase\\b|\\bno (te |os |lo |se )?\\w+)"
+   ],
+   "mistake": {
+    "wrong": "Por favor, no habla tan alto.",
+    "right": "Por favor, no hables tan alto.",
+    "why": {
+     "en": "A negative command to tú takes the subjunctive: no hables.",
+     "de": "Ein Verbot an tú steht im Subjuntivo: no hables.",
+     "zh": "对 tú 的否定命令用虚拟式：no hables。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES092",
+    "label": "ven, haz",
+    "text": {
+     "en": "Say ven, but no vengas: only the positive tú form differs.",
+     "de": "Man sagt ven, aber no vengas: nur die bejahte tú-Form ist anders.",
+     "zh": "说 ven，但否定是 no vengas：只有 tú 肯定式不同。"
+    }
+   },
+   "hook": {
+    "en": "Saying no changes the verb.",
+    "de": "Das Nein ändert die Verbform.",
+    "zh": "一加 no，动词就换形。"
+   }
+  },
+  {
+   "unit": "es.gram.ES094",
+   "label": "hablad, sentaos",
+   "gist": {
+    "en": "Spain's informal plural: swap the -r of the infinitive for -d.",
+    "de": "Spaniens Mehrzahl für du: beim Infinitiv -r durch -d ersetzen.",
+    "zh": "西班牙非正式复数：把原形的 -r 换成 -d。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ad / -ed / -id"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb without -d",
+       "de": "Verb ohne -d",
+       "zh": "去掉 -d"
+      }
+     },
+     {
+      "tl": "-os"
+     }
+    ],
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "tl": "habléis / comáis"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hablad, comed, venid; with os the d drops: sentaos (but idos).",
+     "de": "hablad, comed, venid; vor os fällt d weg: sentaos (aber idos).",
+     "zh": "hablad、comed、venid；加 os 时去掉 d：sentaos（但 idos）。"
+    },
+    {
+     "en": "“Don't” takes the subjunctive: no habléis.",
+     "de": "Verbot: Subjuntivo: no habléis.",
+     "zh": "否定用虚拟式：no habléis。"
+    },
+    {
+     "en": "Latin America says hablen to everyone.",
+     "de": "In Lateinamerika sagt man zu allen hablen.",
+     "zh": "拉美对所有人都说 hablen。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES094#1",
+     "tl": "Chicos, traed algo de comer a la fiesta.",
+     "tr": {
+      "en": "Guys, bring something to eat to the party.",
+      "de": "Leute, bringt etwas zu essen zur Party mit.",
+      "zh": "伙计们，带点吃的来派对。"
+     },
+     "clip": "792c879ee6b2bc466a9d396478567948"
+    },
+    {
+     "ctx": "es.gram.ES094#2",
+     "tl": "Mirad este gráfico: las ventas han subido.",
+     "tr": {
+      "en": "Look at this chart: sales have gone up.",
+      "de": "Schaut euch diese Grafik an: Der Umsatz ist gestiegen.",
+      "zh": "你们看这张图表：销量上升了。"
+     },
+     "clip": "9397aa55933a26b6d93db1ee7eb680c1"
+    },
+    {
+     "ctx": "es.gram.ES094#3",
+     "tl": "¡Sentaos, que la comida se enfría!",
+     "tr": {
+      "en": "Sit down, the food is getting cold!",
+      "de": "Setzt euch, das Essen wird kalt!",
+      "zh": "快坐下，饭要凉了！"
+     },
+     "clip": "79cd962ee9d0d8f59cc4aa4cb62b036e"
+    }
+   ],
+   "match": [
+    "(traed|mirad|sentaos|habléis|corráis|\\bid\\b)"
+   ],
+   "mistake": {
+    "wrong": "Chicos, no corred por aquí.",
+    "right": "Chicos, no corráis por aquí.",
+    "why": {
+     "en": "The -d form exists only in positive commands.",
+     "de": "Die -d-Form gibt es nur bejaht.",
+     "zh": "-d 形式只用于肯定命令。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES093",
+    "label": "hablen (ustedes)",
+    "text": {
+     "en": "In Spain ustedes is the polite plural, vosotros the familiar one.",
+     "de": "In Spanien ist ustedes höflich, vosotros vertraut.",
+     "zh": "在西班牙 ustedes 礼貌，vosotros 亲近。"
+    }
+   },
+   "note": {
+    "en": "¡Hablar! for hablad is common in speech but avoided in writing.",
+    "de": "Mündlich oft ¡Hablar! statt hablad, schriftlich meidet man das.",
+    "zh": "口语常用原形代替 hablad，书面应避免。"
+   }
+  },
+  {
+   "unit": "es.gram.ES095",
+   "label": "dámelo, no me lo des",
+   "gist": {
+    "en": "Yes-commands glue pronouns on and add an accent; “don't” puts them in front.",
+    "de": "Bejaht: Pronomen anhängen, meist mit Akzent; verneint: davor.",
+    "zh": "肯定命令代词连写并常加重音；否定时放前面。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "command",
+       "de": "Imperativ",
+       "zh": "命令式"
+      }
+     },
+     {
+      "tl": "me / te / nos"
+     },
+     {
+      "tl": "lo / la"
+     }
+    ],
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "tl": "me / se"
+     },
+     {
+      "tl": "lo"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The stress stays put, so write it: da → dámelo, di → díselo.",
+     "de": "Die Betonung bleibt, also Akzent: da → dámelo, di → díselo.",
+     "zh": "重读位置不变，需标重音：da → dámelo，di → díselo。"
+    },
+    {
+     "en": "Person before thing: pásamelas, tráiganoslo.",
+     "de": "Person vor Sache: pásamelas, tráiganoslo.",
+     "zh": "先人后物：pásamelas、tráiganoslo。"
+    },
+    {
+     "en": "Negative: no se lo digas.",
+     "de": "Verneint: no se lo digas.",
+     "zh": "否定：no se lo digas。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES095#1",
+     "tl": "El informe, mándamelo cuando lo termines.",
+     "tr": {
+      "en": "The report, send it to me when you finish it.",
+      "de": "Den Bericht schick ihn mir, wenn du fertig bist.",
+      "zh": "报告写完就发给我。"
+     },
+     "clip": "14adeaf532e936847c5b26fb63d1cd16"
+    },
+    {
+     "ctx": "es.gram.ES095#3",
+     "tl": "¿Las fotos? Pásamelas por el móvil.",
+     "tr": {
+      "en": "The photos? Send them to me on my phone.",
+      "de": "Die Fotos? Schick sie mir aufs Handy.",
+      "zh": "照片？用手机发给我。"
+     },
+     "clip": "51ba326f9cea8dec0cfdf9e687bbba7b"
+    },
+    {
+     "ctx": "es.gram.ES095#4",
+     "tl": "Es un secreto: no se lo digas a la abuela.",
+     "tr": {
+      "en": "It's a secret: don't tell grandma.",
+      "de": "Es ist ein Geheimnis: Sag es Oma nicht.",
+      "zh": "这是个秘密，别告诉奶奶。"
+     },
+     "clip": "9221586001e31db1c50cf0e692f53aa2"
+    }
+   ],
+   "match": [
+    "(mándamelo|pásamelas|no se lo)"
+   ],
+   "mistake": {
+    "wrong": "¿El informe? Mandamelo hoy.",
+    "right": "¿El informe? Mándamelo hoy.",
+    "why": {
+     "en": "The stress stays on man-, now far from the end, so it needs a written accent.",
+     "de": "Betont bleibt man-, nun weit vom Wortende, also mit Akzent.",
+     "zh": "重音仍在 man-，离词尾很远，必须标出重音符号。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES023",
+    "label": "se lo",
+    "text": {
+     "en": "Same pronoun order as usual; only the place depends on yes or no.",
+     "de": "Die Reihenfolge ist wie immer; nur der Platz hängt von ja oder nein ab.",
+     "zh": "代词顺序不变；位置取决于肯定还是否定。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES096",
+   "label": "vamos a…, revisemos, hablá",
+   "gist": {
+    "en": "“Let’s”: vamos a + infinitive or a subjunctive; vos has its own commands.",
+    "de": "„Lass uns“: vamos a + Infinitiv oder Subjuntivo; vos hat eigene Formen.",
+    "zh": "“咱们”用 vamos a + 原形或虚拟式；vos 有自己的形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "vamos a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "nosotros subjunctive",
+       "de": "nosotros im Subjuntivo",
+       "zh": "第一人称复数虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vos:"
+     },
+     {
+      "tl": "hablá / comé / vení"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Vamos a empezar is the everyday way; empecemos sounds a bit more formal.",
+     "de": "Vamos a empezar ist alltäglich; empecemos klingt etwas förmlicher.",
+     "zh": "Vamos a empezar 最日常；empecemos 稍正式。"
+    },
+    {
+     "en": "Plain “let's go” is ¡Vamos!",
+     "de": "„Los, gehen wir“ ist ¡Vamos!",
+     "zh": "“走吧”说 ¡Vamos!"
+    },
+    {
+     "en": "In Argentina and elsewhere: hablá = habla, vení = ven.",
+     "de": "In Argentinien u. a.: hablá = habla, vení = ven.",
+     "zh": "阿根廷等地：hablá＝habla，vení＝ven。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES096#1",
+     "tl": "Vamos a empezar la reunión; ya estamos todos.",
+     "tr": {
+      "en": "Let's start the meeting; we're all here.",
+      "de": "Fangen wir mit der Besprechung an; wir sind alle da.",
+      "zh": "我们开会吧，人都到齐了。"
+     },
+     "clip": "f26f91043db3166517348a7c20d0c262"
+    },
+    {
+     "ctx": "es.gram.ES096#2",
+     "tl": "Revisemos juntos el contrato antes de firmarlo.",
+     "tr": {
+      "en": "Let's review the contract together before signing it.",
+      "de": "Lassen Sie uns den Vertrag gemeinsam prüfen, bevor wir ihn unterschreiben.",
+      "zh": "签字前我们一起审一下合同。"
+     },
+     "clip": "41357811902b992957f63505052fdade"
+    },
+    {
+     "ctx": "es.gram.ES096#4",
+     "tl": "Mi amiga de Buenos Aires siempre dice: «Hablá más despacio».",
+     "tr": {
+      "en": "My friend from Buenos Aires always says: \"Speak more slowly\" (vos form).",
+      "de": "Meine Freundin aus Buenos Aires sagt immer: „Sprich langsamer“ (vos-Form).",
+      "zh": "我布宜诺斯艾利斯的朋友总说：“说慢点”（vos形式）。"
+     },
+     "clip": "3cb4ad675a942dddf02d0f140e86c132"
+    }
+   ],
+   "match": [
+    "(vamos a|vámonos|revisemos|hablá)"
+   ],
+   "mistake": {
+    "wrong": "Ya es tarde. ¡Vámosnos!",
+    "right": "Ya es tarde. ¡Vámonos!",
+    "why": {
+     "en": "Before nos the final s of vamos drops.",
+     "de": "Vor nos fällt das s von vamos weg.",
+     "zh": "vamos 加 nos 时去掉词尾 s。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES092",
+    "label": "habla (tú)",
+    "text": {
+     "en": "habla is the tú command; hablá is the vos one, heard in much of Latin America.",
+     "de": "habla ist der tú-Imperativ; hablá der von vos, in Teilen Lateinamerikas.",
+     "zh": "habla 对 tú；hablá 对 vos，见于拉美多地。"
+    }
+   },
+   "note": {
+    "en": "vos forms are normal speech in several countries; understand them.",
+    "de": "vos-Formen sind in mehreren Ländern normal; man sollte sie verstehen.",
+    "zh": "vos 形式在多国是日常说法；要能听懂。"
+   }
+  },
+  {
+   "unit": "es.gram.ES097",
+   "label": "al llegar, sin cenar",
+   "gist": {
+    "en": "After a preposition Spanish uses the infinitive, not the gerund.",
+    "de": "Nach Präpositionen steht im Spanischen der Infinitiv, nicht das Gerundium.",
+    "zh": "介词后用原形动词，不用副动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "antes de / después de / sin"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "al"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "al + infinitive = when / on doing: al recibir la mercancía.",
+     "de": "al + Infinitiv = beim / sobald: al recibir la mercancía.",
+     "zh": "al + 原形＝在……时：al recibir la mercancía。"
+    },
+    {
+     "en": "Pronouns join the infinitive: antes de irte.",
+     "de": "Pronomen an den Infinitiv: antes de irte.",
+     "zh": "代词接在原形后：antes de irte。"
+    },
+    {
+     "en": "sin + infinitive = without -ing: sin decir nada.",
+     "de": "sin + Infinitiv = ohne zu: sin decir nada.",
+     "zh": "sin + 原形＝不……就：sin decir nada。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES097#1",
+     "tl": "Antes de irte, apaga el ordenador, por favor.",
+     "tr": {
+      "en": "Before you leave, switch off the computer, please.",
+      "de": "Bevor du gehst, schalte bitte den Computer aus.",
+      "zh": "走之前，请关掉电脑。"
+     },
+     "clip": "46631af4066e9f1fa2bc1edae966a529"
+    },
+    {
+     "ctx": "es.gram.ES097#2",
+     "tl": "Al recibir la mercancía, revise el albarán.",
+     "tr": {
+      "en": "On receiving the goods, check the delivery note.",
+      "de": "Prüfen Sie bei Erhalt der Ware den Lieferschein.",
+      "zh": "收到货物时，请核对送货单。"
+     },
+     "clip": "fd1cf4b7a7852a3d5cec3166839e23e8"
+    },
+    {
+     "ctx": "es.gram.ES097#3",
+     "tl": "Se fue sin decir nada a nadie.",
+     "tr": {
+      "en": "He left without saying anything to anyone.",
+      "de": "Er ging, ohne jemandem etwas zu sagen.",
+      "zh": "他什么也没跟别人说就走了。"
+     },
+     "clip": "c16184f83809505750c42cc66bd26951"
+    }
+   ],
+   "match": [
+    "(antes de \\w+r|al \\w+r|sin \\w+r)"
+   ],
+   "mistake": {
+    "wrong": "Antes de saliendo, cierra la ventana.",
+    "right": "Antes de salir, cierra la ventana.",
+    "why": {
+     "en": "After antes de comes the infinitive.",
+     "de": "Nach antes de steht der Infinitiv.",
+     "zh": "antes de 后用原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES098",
+    "label": "aprendo escuchando",
+    "text": {
+     "en": "Preposition → infinitive; gerund alone says how or while.",
+     "de": "Nach Präposition Infinitiv; das Gerundium allein sagt wie oder während.",
+     "zh": "介词后用原形；副动词单用表方式或同时。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES098",
+   "label": "aprendo viendo · fumar es malo",
+   "gist": {
+    "en": "The -ando / -iendo form says how or while; as a noun use the infinitive.",
+    "de": "-ando / -iendo sagt wie oder während; als Nomen steht der Infinitiv.",
+    "zh": "-ando/-iendo 表方式或同时；作名词用原形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "-ando / -iendo"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": "es / es la …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "How: Aprendí viendo vídeos (by watching).",
+     "de": "Wie: Aprendí viendo vídeos (indem ich sah).",
+     "zh": "方式：Aprendí viendo vídeos（通过看视频）。"
+    },
+    {
+     "en": "As a subject: Revisar cada pieza es imprescindible.",
+     "de": "Als Subjekt: Revisar cada pieza es imprescindible.",
+     "zh": "作主语：Revisar cada pieza es imprescindible。"
+    },
+    {
+     "en": "Don't use en + gerund for “by”: just the gerund.",
+     "de": "Für „indem“ kein en + Gerundium, nur das Gerundium.",
+     "zh": "“通过”不用 en + 副动词，直接用副动词。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES098#1",
+     "tl": "Aprendí Excel viendo vídeos en internet.",
+     "tr": {
+      "en": "I learnt Excel by watching videos online.",
+      "de": "Ich habe Excel gelernt, indem ich Videos im Internet angeschaut habe.",
+      "zh": "我是看网上的视频学会Excel的。"
+     },
+     "clip": "68cbff52637f45359c4e9cc177e451ec"
+    },
+    {
+     "ctx": "es.gram.ES098#2",
+     "tl": "Revisar cada pieza es imprescindible antes del envío.",
+     "tr": {
+      "en": "Checking each part is essential before shipping.",
+      "de": "Jedes Teil zu prüfen ist vor dem Versand unerlässlich.",
+      "zh": "发货前检查每个零件是必不可少的。"
+     },
+     "clip": "a10c3fd6b8a1c4b81d4e441437aede27"
+    },
+    {
+     "ctx": "es.gram.ES098#4",
+     "tl": "Mi abuelo se relaja cuidando el huerto.",
+     "tr": {
+      "en": "My grandad relaxes by looking after the vegetable garden.",
+      "de": "Mein Opa entspannt sich, indem er den Gemüsegarten pflegt.",
+      "zh": "我爷爷靠打理菜园来放松。"
+     },
+     "clip": "9f83e5357e8563065b3c2f8de67a68c1"
+    }
+   ],
+   "match": [
+    "(viendo|revisar|cuidando|cocinar)"
+   ],
+   "mistake": {
+    "wrong": "Cocinando es mi afición favorita.",
+    "right": "Cocinar es mi afición favorita.",
+    "why": {
+     "en": "A verb used as the subject is the infinitive.",
+     "de": "Ein Verb als Subjekt steht im Infinitiv.",
+     "zh": "动词作主语用原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES097",
+    "label": "antes de salir",
+    "text": {
+     "en": "After prepositions the infinitive; the gerund only without one.",
+     "de": "Nach Präpositionen Infinitiv; Gerundium nur ohne.",
+     "zh": "介词后用原形；副动词不跟介词。"
+    }
+   },
+   "note": {
+    "en": "A gerund after a noun (una caja conteniendo…) is avoided; use que contiene.",
+    "de": "Gerundium beim Nomen (una caja conteniendo…) meidet man: que contiene.",
+    "zh": "副动词修饰名词（una caja conteniendo…）应避免，改用 que contiene。"
+   }
+  },
+  {
+   "unit": "es.gram.ES099",
+   "label": "quiero ir / que vayas",
+   "gist": {
+    "en": "Same subject: infinitive. New subject: que + subjunctive.",
+    "de": "Gleiches Subjekt: Infinitiv. Neues Subjekt: que + Subjuntivo.",
+    "zh": "同一主语用原形；换主语用 que + 虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb of wishing",
+       "de": "Wunschverb",
+       "zh": "表愿望动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb of wishing",
+       "de": "Wunschverb",
+       "zh": "表愿望动词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Quiero terminar: I finish. Quiero que me ayudes: you help.",
+     "de": "Quiero terminar: ich. Quiero que me ayudes: du.",
+     "zh": "Quiero terminar：我来做；Quiero que me ayudes：你来做。"
+    },
+    {
+     "en": "Same pattern with preferir, necesitar, esperar.",
+     "de": "Genauso preferir, necesitar, esperar.",
+     "zh": "preferir、necesitar、esperar 同理。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES099#1",
+     "tl": "Quiero terminar hoy, pero quiero que me ayudes.",
+     "tr": {
+      "en": "I want to finish today, but I want you to help me.",
+      "de": "Ich will heute fertig werden, aber ich möchte, dass du mir hilfst.",
+      "zh": "我想今天做完，但希望你帮我。"
+     },
+     "clip": "659a83b32fc01fc240847e4042f3b1b0"
+    },
+    {
+     "ctx": "es.gram.ES099#3",
+     "tl": "Necesito que me llames antes de las ocho.",
+     "tr": {
+      "en": "I need you to call me before eight.",
+      "de": "Du musst mich bitte vor acht anrufen.",
+      "zh": "我需要你八点前给我打电话。"
+     },
+     "clip": "e4f60080ca8efa9c8cb7a0bdacf1843a"
+    },
+    {
+     "ctx": "es.gram.ES099#4",
+     "tl": "Mi madre prefiere que comamos en casa los domingos.",
+     "tr": {
+      "en": "My mother prefers us to eat at home on Sundays.",
+      "de": "Meine Mutter möchte lieber, dass wir sonntags zu Hause essen.",
+      "zh": "我妈妈更希望我们周日在家吃饭。"
+     },
+     "clip": "b79f1986340fcb14c5fdd327b0198a5d"
+    }
+   ],
+   "match": [
+    "(quiero terminar|necesito (que|descansar)|prefiere que)"
+   ],
+   "mistake": {
+    "wrong": "Necesito que yo descanse un poco.",
+    "right": "Necesito descansar un poco.",
+    "why": {
+     "en": "The same person needs and rests, so no que: just the infinitive.",
+     "de": "Gleiche Person, also ohne que: nur Infinitiv.",
+     "zh": "同一人，不用 que，直接用原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES077",
+    "label": "quiero que vengas",
+    "text": {
+     "en": "Here the choice is infinitive or que; the forms after que have their own point.",
+     "de": "Hier die Wahl zwischen Infinitiv und que; die Formen nach que sind ein eigener Punkt.",
+     "zh": "这里讲原形还是 que；que 后的动词形式另有专项。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES100",
+   "label": "una vez terminado…",
+   "gist": {
+    "en": "A participle can open a sentence: “once X was done”. It agrees with its noun.",
+    "de": "Ein Partizip kann den Satz öffnen: „sobald X fertig war“; es passt zum Nomen.",
+    "zh": "分词可置句首表“……完成后”，并与名词一致。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "(una vez)"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The participle takes gender and number: Hecha la reserva, Cargados los camiones.",
+     "de": "Genus und Zahl wie beim Nomen: Hecha la reserva, Cargados los camiones.",
+     "zh": "性数随名词：Hecha la reserva、Cargados los camiones。"
+    },
+    {
+     "en": "It replaces cuando or después de que + verb; it is rather formal.",
+     "de": "Es ersetzt cuando / después de que + Verb; eher förmlich.",
+     "zh": "代替 cuando 或 después de que + 动词；偏正式。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES100#1",
+     "tl": "Una vez terminados los exámenes, nos fuimos todos a la playa.",
+     "tr": {
+      "en": "Once the exams were over, we all went to the beach.",
+      "de": "Nachdem die Prüfungen vorbei waren, fuhren wir alle an den Strand.",
+      "zh": "考试一结束，我们就都去海边了。"
+     },
+     "clip": "382edc75bf9a409f3ed58883dc84a998"
+    },
+    {
+     "ctx": "es.gram.ES100#2",
+     "tl": "Hecha la reserva, recibirá un mensaje con la hora de la cita.",
+     "tr": {
+      "en": "Once the booking is made, you will receive a message with the appointment time.",
+      "de": "Nach der Buchung erhalten Sie eine Nachricht mit der Uhrzeit des Termins.",
+      "zh": "预约完成后，您会收到一条告知就诊时间的短信。"
+     },
+     "clip": "2b4a37d9bec1f6ae8bfd29cc02852c27"
+    },
+    {
+     "ctx": "es.gram.ES100#4",
+     "tl": "Cargados los camiones, saldrán hacia el almacén central.",
+     "tr": {
+      "en": "Once the lorries are loaded, they will leave for the central warehouse.",
+      "de": "Sobald die Lkw beladen sind, fahren sie zum Zentrallager.",
+      "zh": "卡车装好货后，就会开往中央仓库。"
+     },
+     "clip": "24dd725eb7000caddb8cfd6ba1e3fdea"
+    }
+   ],
+   "match": [
+    "\\b(terminados|hecha|cargados|abierta|servido|firmadas)\\b"
+   ],
+   "mistake": {
+    "wrong": "Una vez firmado las actas, se archivan.",
+    "right": "Una vez firmadas las actas, se archivan.",
+    "why": {
+     "en": "actas is feminine plural, so firmadas.",
+     "de": "actas ist weiblich Plural, also firmadas.",
+     "zh": "actas 是阴性复数，分词用 firmadas。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES070",
+    "label": "habrá salido",
+    "text": {
+     "en": "After haber the participle is fixed; on its own it agrees.",
+     "de": "Nach haber unveränderlich; allein passt es sich an.",
+     "zh": "haber 后分词不变；单独使用时要一致。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP09",
+   "label": "tras haber revisado",
+   "gist": {
+    "en": "Formal style: preposition + haber + participle for what happened first.",
+    "de": "Förmlich: Vorzeitiges mit haber + Partizip nach einer Präposition.",
+    "zh": "正式文体：介词后用 haber + 分词表示先发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tras / después de / al"
+     },
+     {
+      "tl": "haber"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "First the check, then the change: Tras haber revisado el plan, añadió un turno.",
+     "de": "Erst prüfen, dann ändern: Tras haber revisado el plan, añadió un turno.",
+     "zh": "先检查后改动：Tras haber revisado el plan, añadió un turno。"
+    },
+    {
+     "en": "al haber + participle often gives the reason: al haber llegado tarde.",
+     "de": "al haber + Partizip nennt oft den Grund: al haber llegado tarde.",
+     "zh": "al haber + 分词常表原因：al haber llegado tarde。"
+    },
+    {
+     "en": "Careful writing avoids a gerund for something that happens later.",
+     "de": "Für etwas, das erst später geschieht, meidet man in sorgfältigen Texten das Gerundium.",
+     "zh": "规范写作不用副动词表示之后才发生的事。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP09#1",
+     "tl": "Tras haber llovido toda la noche, las calles amanecieron limpias.",
+     "tr": {
+      "en": "After it had rained all night, the streets were clean in the morning.",
+      "de": "Nachdem es die ganze Nacht geregnet hatte, waren die Straßen am Morgen sauber.",
+      "zh": "下了一整夜的雨后，早上街道干干净净。"
+     },
+     "clip": "bf659eb3dcc48a162ff7bcd8cee213ea"
+    },
+    {
+     "ctx": "es.gram.ESP09#3",
+     "tl": "Al haber recibido su pedido tarde, no podremos enviarlo hasta el lunes.",
+     "tr": {
+      "en": "Having received your order late, we will not be able to send it until Monday.",
+      "de": "Da wir Ihre Bestellung spät erhalten haben, können wir sie erst am Montag versenden.",
+      "zh": "由于我们收到您的订单较晚，周一之前无法发货。"
+     },
+     "clip": "5ed086b32b0f6e80dca56d7ccb37bc31"
+    },
+    {
+     "ctx": "es.gram.ESP09#4",
+     "tl": "Tras haber revisado el plan, la jefa añadió un turno de noche.",
+     "tr": {
+      "en": "After reviewing the plan, the manager added a night shift.",
+      "de": "Nachdem sie den Plan überprüft hatte, fügte die Leiterin eine Nachtschicht hinzu.",
+      "zh": "审核完计划后，主管增加了一个夜班。"
+     },
+     "clip": "2f573cc7868228e93ab6c375d4b589e8"
+    }
+   ],
+   "match": [
+    "(\\bhaber \\w+|y fue detenido)"
+   ],
+   "mistake": {
+    "wrong": "El ladrón huyó, siendo detenido dos días después.",
+    "right": "El ladrón huyó y fue detenido dos días después.",
+    "why": {
+     "en": "The arrest came two days later, so it needs its own conjugated verb, not a gerund.",
+     "de": "Die Festnahme kam erst zwei Tage später: eigenes konjugiertes Verb, kein Gerundium.",
+     "zh": "被捕发生在两天之后，要用单独的变位动词，不能用副动词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES098",
+    "label": "aprendo viendo",
+    "text": {
+     "en": "The plain gerund gives the manner; these forms order events in formal text.",
+     "de": "Das einfache Gerundium sagt wie; hier geht es um die Reihenfolge.",
+     "zh": "普通副动词表方式；这里表事件先后。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES234",
+   "label": "le hice repetirlo, la vi cruzar",
+   "gist": {
+    "en": "hacer, dejar, mandar, ver, oír take an infinitive, even with a new doer.",
+    "de": "Nach hacer, dejar, mandar, ver, oír folgt der Infinitiv, auch bei anderem Täter.",
+    "zh": "hacer、dejar、mandar、ver、oír 后接原形，即使做事者不同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "tl": "hizo / dejó / vi / oí"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The person who does it goes before the main verb: la vi llegar.",
+     "de": "Wer handelt, steht vor dem Hauptverb: la vi llegar.",
+     "zh": "做事者的代词放在主动词前：la vi llegar。"
+    },
+    {
+     "en": "No a and no que before the infinitive: la vi cruzar.",
+     "de": "Weder a noch que vor dem Infinitiv: la vi cruzar.",
+     "zh": "原形前不加 a 也不用 que：la vi cruzar。"
+    },
+    {
+     "en": "The thing done stays with the infinitive: me hizo repetirlo.",
+     "de": "Das Objekt bleibt beim Infinitiv: me hizo repetirlo.",
+     "zh": "被做的事可接在原形后：me hizo repetirlo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES234#1",
+     "tl": "El proveedor nos hizo repetir el pedido dos veces por un fallo en su sistema.",
+     "tr": {
+      "en": "The supplier made us repeat the order twice because of a fault in their system.",
+      "de": "Der Lieferant ließ uns die Bestellung wegen eines Fehlers in seinem System zweimal wiederholen.",
+      "zh": "由于他们系统出了故障，供应商让我们把订单重复下了两次。"
+     },
+     "clip": "b976204c2d72fe0dc04d35c0eb30b8f6"
+    },
+    {
+     "ctx": "es.gram.ES234#3",
+     "tl": "Esta mañana la vi llegar a la oficina muy temprano; supongo que tenía mucho trabajo pendiente.",
+     "tr": {
+      "en": "This morning I saw her arrive at the office very early; I suppose she had a lot of work pending.",
+      "de": "Heute Morgen habe ich sie sehr früh ins Büro kommen sehen; ich nehme an, sie hatte noch viel Arbeit zu erledigen.",
+      "zh": "今天早上我看见她很早就到了办公室，我想她手头有很多工作没做完。"
+     },
+     "clip": "c2828ad8bb3156798ccbb5bf76d116a8"
+    },
+    {
+     "ctx": "es.gram.ES234#4",
+     "tl": "Cuando el camarero tropezó con la alfombra, lo oímos caer con toda la bandeja.",
+     "tr": {
+      "en": "When the waiter tripped on the rug, we heard him fall with the whole tray.",
+      "de": "Als der Kellner über den Teppich stolperte, hörten wir ihn mit dem ganzen Tablett hinfallen.",
+      "zh": "服务员被地毯绊了一下，我们听见他连同整个托盘一起摔倒了。"
+     },
+     "clip": "d7c0639a67f1d4c9b31319cf447b9f1b"
+    }
+   ],
+   "match": [
+    "(hizo repetir|vi llegar|oímos caer)"
+   ],
+   "mistake": {
+    "wrong": "Ayer la vi a llegar muy tarde.",
+    "right": "Ayer la vi llegar muy tarde.",
+    "why": {
+     "en": "ver takes the infinitive directly, with no preposition.",
+     "de": "ver nimmt den Infinitiv ohne Präposition.",
+     "zh": "ver 后直接接原形，不加介词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES099",
+    "label": "quiero que vayas",
+    "text": {
+     "en": "querer switches to que + subjunctive for a new subject; these verbs keep the infinitive.",
+     "de": "querer braucht bei neuem Subjekt que + Subjuntivo; diese Verben nicht.",
+     "zh": "querer 换主语要用 que + 虚拟式；这些动词仍用原形。"
+    }
+   },
+   "note": {
+    "en": "dejar and hacer also allow que + subjunctive: deja que te ayude.",
+    "de": "dejar und hacer erlauben auch que + Subjuntivo: deja que te ayude.",
+    "zh": "dejar、hacer 也可用 que + 虚拟式：deja que te ayude。"
+   }
+  },
+  {
+   "unit": "es.gram.ES324",
+   "label": "aun siendo…, siguiendo así",
+   "gist": {
+    "en": "A gerund clause can mean “even though”, “if” or “since”.",
+    "de": "Ein Gerundialsatz kann „obwohl“, „wenn“ oder „da“ bedeuten.",
+    "zh": "副动词短语可表“即使”“如果”“既然”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aun"
+     },
+     {
+      "slot": {
+       "en": "gerund",
+       "de": "Gerundium",
+       "zh": "副动词"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "gerund",
+       "de": "Gerundium",
+       "zh": "副动词"
+      }
+     },
+     {
+      "tl": "(así, antes…)"
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aun + gerund = although: Aun lloviendo, salimos.",
+     "de": "aun + Gerundium = obwohl: Aun lloviendo, salimos.",
+     "zh": "aun + 副动词＝尽管：Aun lloviendo, salimos。"
+    },
+    {
+     "en": "Siguiendo así, … = if we go on like this.",
+     "de": "Siguiendo así … = wenn das so weitergeht.",
+     "zh": "Siguiendo así…＝照这样下去。"
+    },
+    {
+     "en": "Its own subject follows the gerund: siendo tantos los afectados.",
+     "de": "Ein eigenes Subjekt folgt: siendo tantos los afectados.",
+     "zh": "自带主语放在副动词后：siendo tantos los afectados。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES324#1",
+     "tl": "Aun lloviendo, salimos a correr, que ya lo teníamos planeado.",
+     "tr": {
+      "en": "Even though it was raining, we went out running, since we'd already planned it.",
+      "de": "Obwohl es regnete, sind wir laufen gegangen, wir hatten es ja schon geplant.",
+      "zh": "虽然下着雨，我们还是出去跑步了，毕竟早就计划好了。"
+     },
+     "clip": "8b99d92a9e9b96fd9c04933f6a9e17f1"
+    },
+    {
+     "ctx": "es.gram.ES324#2",
+     "tl": "Siendo tantos los vecinos afectados, el ayuntamiento debería convocar una reunión.",
+     "tr": {
+      "en": "Since so many residents are affected, the town council should call a meeting.",
+      "de": "Da so viele Anwohner betroffen sind, sollte die Stadtverwaltung eine Versammlung einberufen.",
+      "zh": "既然受影响的居民这么多，市政府应该召开一次会议。"
+     },
+     "clip": "009989518bcbe809aceab8bb9ce73afc"
+    },
+    {
+     "ctx": "es.gram.ES324#4",
+     "tl": "«Siguiendo así, terminaremos el pedido antes del viernes», dijo el encargado.",
+     "tr": {
+      "en": "'If we keep going like this, we'll finish the order before Friday,' said the foreman.",
+      "de": "„Wenn wir so weitermachen, sind wir vor Freitag mit dem Auftrag fertig“, sagte der Vorarbeiter.",
+      "zh": "领班说：“照这样下去，我们周五之前就能完成订单。”"
+     },
+     "clip": "c19dd3ceea05aaa4a446e054db2dce49"
+    }
+   ],
+   "match": [
+    "\\b(lloviendo|siendo|siguiendo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Aunque siendo tarde, seguimos trabajando.",
+    "right": "Aun siendo tarde, seguimos trabajando.",
+    "why": {
+     "en": "Careful Spanish puts aun before a gerund; aunque wants a conjugated verb.",
+     "de": "Sorgfältig steht vor dem Gerundium aun; aunque will ein konjugiertes Verb.",
+     "zh": "规范说法副动词前用 aun；aunque 后要接变位动词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES098",
+    "label": "viendo vídeos",
+    "text": {
+     "en": "Plain gerund: how or while. With aun or an opening clause it argues.",
+     "de": "Einfach: wie oder während. Mit aun oder am Anfang wird begründet oder eingeräumt.",
+     "zh": "普通用法表方式；带 aun 或置句首时表让步、条件等。"
+    }
+   },
+   "note": {
+    "en": "aun (= even) has no accent here; aún means “still”.",
+    "de": "aun (= selbst) ohne Akzent; aún heißt „noch“.",
+    "zh": "表“即使”的 aun 不带重音；aún 表“仍然”。"
+   }
+  },
+  {
+   "unit": "es.gram.ES325",
+   "label": "dicho esto, visto lo visto",
+   "gist": {
+    "en": "Fixed participle phrases that steer a talk or a text.",
+    "de": "Feste Partizip-Wendungen, die Rede und Text lenken.",
+    "zh": "用来组织话语和文章的固定分词短语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun / lo",
+       "de": "Nomen / lo",
+       "zh": "名词或 lo"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dicho esto = that said; visto lo visto = given all we've seen.",
+     "de": "dicho esto = dies gesagt; visto lo visto = nach allem, was war.",
+     "zh": "dicho esto＝话虽如此；visto lo visto＝鉴于所见种种。"
+    },
+    {
+     "en": "The participle agrees: hecha esta salvedad, vistas las cifras.",
+     "de": "Das Partizip passt: hecha esta salvedad, vistas las cifras.",
+     "zh": "分词要一致：hecha esta salvedad、vistas las cifras。"
+    },
+    {
+     "en": "dicho sea de paso = by the way.",
+     "de": "dicho sea de paso = nebenbei gesagt.",
+     "zh": "dicho sea de paso＝顺便一提。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES325#1",
+     "tl": "Visto lo visto, el cliente ha decidido pedir que le devuelvan el dinero.",
+     "tr": {
+      "en": "Given the way things have gone, the customer has decided to ask for his money back.",
+      "de": "Angesichts dessen, was passiert ist, hat der Kunde beschlossen, sein Geld zurückzuverlangen.",
+      "zh": "鉴于这种情况，顾客决定要求退款。"
+     },
+     "clip": "74d3a52efa7f0946436a1ec4251204b4"
+    },
+    {
+     "ctx": "es.gram.ES325#3",
+     "tl": "Vistas las cifras del último trimestre, tendremos que renegociar los plazos de entrega.",
+     "tr": {
+      "en": "In view of last quarter's figures, we will have to renegotiate the delivery times.",
+      "de": "Angesichts der Zahlen des letzten Quartals müssen wir die Lieferfristen neu verhandeln.",
+      "zh": "鉴于上一季度的数据，我们得重新商定交货期限。"
+     },
+     "clip": "0bd68664b99b7069aee3d0fb9acdbed1"
+    },
+    {
+     "ctx": "es.gram.ES325#5",
+     "tl": "Hecha esta salvedad, la directora pasó a hablar de las vacaciones de verano.",
+     "tr": {
+      "en": "With that caveat made, the director moved on to talk about the summer holidays.",
+      "de": "Nach dieser Einschränkung kam die Direktorin auf den Sommerurlaub zu sprechen.",
+      "zh": "作了这点说明之后，主任接着谈起了暑假的安排。"
+     },
+     "clip": "65339eb4ca99501da54f6c7f1dc0696b"
+    }
+   ],
+   "match": [
+    "(visto lo visto|vistas las|hecha esta)"
+   ],
+   "mistake": {
+    "wrong": "Visto las pruebas, cambiamos el plan.",
+    "right": "Vistas las pruebas, cambiamos el plan.",
+    "why": {
+     "en": "pruebas is feminine plural: vistas.",
+     "de": "pruebas ist weiblich Plural: vistas.",
+     "zh": "pruebas 是阴性复数，用 vistas。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES100",
+    "label": "una vez terminado",
+    "text": {
+     "en": "These are set phrases; a free participle clause can be built with almost any verb.",
+     "de": "Hier feste Formeln; freie Partizipsätze lassen sich mit fast jedem Verb bilden.",
+     "zh": "这些是固定短语；一般分词从句几乎可用任何动词构成。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,2429 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C15",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Topic, relation, viewpoint",
+  "de": "Thema, Bezug, Blickwinkel",
+  "zh": "话题、关系与立场"
+ },
+ "purpose": {
+  "en": "Say what you are talking about, whom something is aimed at, and from whose side you judge it.",
+  "de": "Sagen, worum es geht, an wen sich etwas richtet und aus wessen Sicht man urteilt.",
+  "zh": "说明在谈什么、针对谁、从谁的角度评价。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "Tone",
+    "de": "Ton",
+    "zh": "语体"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "について"
+    },
+    {
+     "en": "about a topic",
+     "de": "über ein Thema",
+     "zh": "关于话题"
+    },
+    {
+     "en": "everyday",
+     "de": "alltäglich",
+     "zh": "日常"
+    }
+   ],
+   [
+    {
+     "tl": "に関して"
+    },
+    {
+     "en": "regarding",
+     "de": "bezüglich",
+     "zh": "有关"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    }
+   ],
+   [
+    {
+     "tl": "に対して"
+    },
+    {
+     "en": "towards a target",
+     "de": "gegenüber",
+     "zh": "针对对象"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "にとって"
+    },
+    {
+     "en": "from X’s view",
+     "de": "aus Sicht von",
+     "zh": "对…来说"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "として"
+    },
+    {
+     "en": "in the role of",
+     "de": "in der Rolle",
+     "zh": "作为"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF186",
+   "label": "Nは（対比）",
+   "gist": {
+    "en": "X yes, but Y no: は sets two things side by side.",
+    "de": "X ja, Y nein: は stellt zwei Dinge gegenüber.",
+    "zh": "X这样，Y那样：は把两者摆在一起对比。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing A",
+       "de": "Sache A",
+       "zh": "事物A"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "predicate",
+       "de": "Aussage",
+       "zh": "谓语"
+      }
+     },
+     {
+      "tl": "が／けど"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing B",
+       "de": "Sache B",
+       "zh": "事物B"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "predicate",
+       "de": "Aussage",
+       "zh": "谓语"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "は replaces を or が: コーヒーは飲む",
+     "de": "は ersetzt を oder が: コーヒーは飲む",
+     "zh": "は代替を或が：コーヒーは飲む"
+    },
+    {
+     "en": "After に, で, から it is added: 日曜日には",
+     "de": "Nach に, で, から kommt es dazu: 日曜日には",
+     "zh": "接在に、で、から之后：日曜日には"
+    },
+    {
+     "en": "Even alone, は can hint “but not the others”",
+     "de": "Auch allein klingt oft „anderes aber nicht“ mit",
+     "zh": "单独用时也常暗示“别的不一定”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF186#1",
+     "tl": "コーヒーは飲むけど、紅茶は飲まないんだ。",
+     "tr": {
+      "en": "I drink coffee, but not black tea.",
+      "de": "Kaffee trinke ich, aber Schwarztee nicht.",
+      "zh": "咖啡我喝，红茶我不喝。"
+     },
+     "clip": "cbe35a0242d40776161a1f901d280fb8"
+    },
+    {
+     "ctx": "ja.gram.GF186#7",
+     "tl": "肉は食べますが、魚はあまり食べません。",
+     "tr": {
+      "en": "I eat meat, but fish I do not eat much.",
+      "de": "Fleisch esse ich, aber Fisch esse ich kaum.",
+      "zh": "肉我吃，但鱼不怎么吃。"
+     },
+     "clip": "ad878fc8a26c277eb8f19ba8799f7bcc"
+    },
+    {
+     "ctx": "ja.gram.GF186#3",
+     "tl": "その店に靴はあったが、私のサイズはなかった。",
+     "tr": {
+      "en": "That shop had shoes, but not in my size.",
+      "de": "Der Laden hatte Schuhe, aber nicht in meiner Größe.",
+      "zh": "那家店有鞋，但没有我的尺码。"
+     },
+     "clip": "5baef46448fc7614a42687ef62060c4d"
+    }
+   ],
+   "match": [
+    "は"
+   ],
+   "mistake": {
+    "wrong": "コーヒーをは飲みますが、紅茶をは飲みません。",
+    "right": "コーヒーは飲みますが、紅茶は飲みません。",
+    "why": {
+     "en": "は takes the place of を; the two are never stacked.",
+     "de": "は tritt an die Stelle von を; beide stehen nie zusammen.",
+     "zh": "は直接代替を，两者不能叠用。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF002",
+    "label": "は（主題）",
+    "text": {
+     "en": "Topic は just says what you are talking about; contrastive は picks one thing against another.",
+     "de": "Themen-は nennt nur, worum es geht; Kontrast-は setzt eines gegen ein anderes.",
+     "zh": "主题は只说明在谈什么；对比は是拿一个跟另一个比。"
+    }
+   },
+   "hook": {
+    "en": "Two は in one breath almost always mean a contrast.",
+    "de": "Zwei は in einem Zug heißen fast immer: Gegensatz.",
+    "zh": "一句话里前后两个は，多半是对比。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF187",
+   "label": "～について",
+   "gist": {
+    "en": "About a topic: what you talk, ask or research.",
+    "de": "Über ein Thema: worüber man spricht, fragt, forscht.",
+    "zh": "关于某个话题：谈论、询问、研究的内容。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "について"
+     },
+     {
+      "slot": {
+       "en": "talk, ask, know …",
+       "de": "reden, fragen …",
+       "zh": "说、问、了解…"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "についての"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Goes with 話す, 聞く, 調べる, 考える, 相談する",
+     "de": "Passt zu 話す, 聞く, 調べる, 考える, 相談する",
+     "zh": "常接話す、聞く、調べる、考える、相談する"
+    },
+    {
+     "en": "Before a noun: についての",
+     "de": "Vor einem Nomen: についての",
+     "zh": "修饰名词时用についての"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF187#2",
+     "tl": "先生が、お茶の淹れ方について話してくれた。",
+     "tr": {
+      "en": "The teacher told us about how to brew tea.",
+      "de": "Die Lehrerin hat uns erklärt, wie man Tee aufgießt.",
+      "zh": "老师给我们讲了泡茶的方法。"
+     },
+     "clip": "3396390882e3997d33f4dda29871a9c8"
+    },
+    {
+     "ctx": "ja.gram.GF187#4",
+     "tl": "電車の遅れについて、お知らせします。",
+     "tr": {
+      "en": "Here is an announcement about the train delay.",
+      "de": "Wir informieren Sie über die Zugverspätung.",
+      "zh": "现在通知关于电车晚点的情况。"
+     },
+     "clip": "b33829bb75093c38a0be013fded006c8"
+    },
+    {
+     "ctx": "ja.gram.GF187#5",
+     "tl": "お客さんの苦情について、ちょっと相談したいんだけど。",
+     "tr": {
+      "en": "I'd like to talk to you about the customer's complaint.",
+      "de": "Ich würde gern kurz über die Kundenbeschwerde reden.",
+      "zh": "关于客人的投诉，我想跟你商量一下。"
+     },
+     "clip": "a843e22cbb5b98fce98f611499c8363f"
+    }
+   ],
+   "match": [
+    "について"
+   ],
+   "mistake": {
+    "wrong": "これは日本の歴史について本です。",
+    "right": "これは日本の歴史についての本です。",
+    "why": {
+     "en": "Between について and a noun you need の.",
+     "de": "Zwischen について und Nomen braucht es の.",
+     "zh": "について修饰名词时要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF192",
+    "label": "～に対して",
+    "text": {
+     "en": "に対して is “towards” someone; について only names the subject.",
+     "de": "に対して heißt „gegenüber“; について nennt nur das Thema.",
+     "zh": "に対して是“对、针对”某人；について只表示话题。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF188",
+   "label": "～というのは",
+   "gist": {
+    "en": "“X means …”: explain a word or idea.",
+    "de": "„X heißt …“: ein Wort oder einen Begriff erklären.",
+    "zh": "“所谓X，就是……”：解释词语或概念。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "word",
+       "de": "Wort",
+       "zh": "词语"
+      }
+     },
+     {
+      "tl": "というのは"
+     },
+     {
+      "slot": {
+       "en": "explanation",
+       "de": "Erklärung",
+       "zh": "解释"
+      }
+     },
+     {
+      "tl": "のことです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "word",
+       "de": "Wort",
+       "zh": "词语"
+      }
+     },
+     {
+      "tl": "というのは"
+     },
+     {
+      "slot": {
+       "en": "plain verb",
+       "de": "Verb (Grundform)",
+       "zh": "动词简体"
+      }
+     },
+     {
+      "tl": "ことです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Explain a word the listener may not know",
+     "de": "Ein Wort erklären, das man vielleicht nicht kennt",
+     "zh": "解释对方可能不懂的词"
+    },
+    {
+     "en": "Usually close with のことだ for a thing, ことだ after a verb",
+     "de": "Meist Schluss mit のことだ bei Dingen, ことだ nach Verben",
+     "zh": "通常名词以のことだ收尾，动词后用ことだ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF188#1",
+     "tl": "「回覧板」というのは、近所で回す連絡の板のことです。",
+     "tr": {
+      "en": "A \"kairanban\" is a notice board that is passed around the neighbourhood.",
+      "de": "Ein „Kairanban“ ist ein Mitteilungsbrett, das in der Nachbarschaft herumgereicht wird.",
+      "zh": "“传阅板”就是在邻里间传阅的通知板。"
+     },
+     "clip": "573f3b64d94764d9a4548e51992063eb"
+    },
+    {
+     "ctx": "ja.gram.GF188#3",
+     "tl": "「段取り」というのは、準備のことだよ。",
+     "tr": {
+      "en": "\"Dandori\" just means preparation.",
+      "de": "„Dandori“ bedeutet einfach Vorbereitung.",
+      "zh": "“段取り”就是准备的意思。"
+     },
+     "clip": "27b818ba370fb62468d984574a520273"
+    },
+    {
+     "ctx": "ja.gram.GF188#5",
+     "tl": "「ブランチ」というのは、朝ご飯と昼ご飯を一緒に食べることです。",
+     "tr": {
+      "en": "\"Brunch\" means eating breakfast and lunch together.",
+      "de": "„Brunch“ heißt, Frühstück und Mittagessen zusammen zu essen.",
+      "zh": "“早午餐”就是把早饭和午饭一起吃。"
+     },
+     "clip": "4c7669a60441a8643163f7188f2953d4"
+    }
+   ],
+   "match": [
+    "というのは"
+   ],
+   "mistake": {
+    "wrong": "「積ん読」というのは、本を買って読まないです。",
+    "right": "「積ん読」というのは、本を買って読まないことです。",
+    "why": {
+     "en": "A definition must end as a noun: add こと before です.",
+     "de": "Eine Definition endet nominal: こと vor です setzen.",
+     "zh": "下定义要以名词收尾：です前加こと。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G194",
+    "label": "～というと",
+    "text": {
+     "en": "というと / といえば picks up a word to talk on about it, not to define it.",
+     "de": "というと / といえば greift ein Wort auf, um weiterzureden, nicht zu definieren.",
+     "zh": "というと／といえば是顺着某个词聊下去，不是下定义。"
+    }
+   },
+   "note": {
+    "en": "In writing とは is the shorter, stiffer form. In chat you often hear って.",
+    "de": "Schriftlich knapper und steifer: とは. Im Gespräch oft nur って.",
+    "zh": "书面语常用更简练的とは；口语常说って。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF189",
+   "label": "～にとって",
+   "gist": {
+    "en": "From someone’s point of view: what it means to them.",
+    "de": "Aus jemandes Sicht: was es für diese Person bedeutet.",
+    "zh": "从某人的角度看：对他来说怎样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person, group",
+       "de": "Person, Gruppe",
+       "zh": "人、团体"
+      }
+     },
+     {
+      "tl": "にとって"
+     },
+     {
+      "slot": {
+       "en": "judgement",
+       "de": "Bewertung",
+       "zh": "评价"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person, group",
+       "de": "Person, Gruppe",
+       "zh": "人、团体"
+      }
+     },
+     {
+      "tl": "にとっての"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Follows with an assessment: 大切, 難しい, 負担, 問題",
+     "de": "Danach eine Bewertung: 大切, 難しい, 負担, 問題",
+     "zh": "后接评价：大切、難しい、負担、問題"
+    },
+    {
+     "en": "Works for people, companies and groups",
+     "de": "Für Personen, Firmen und Gruppen",
+     "zh": "可用于个人、公司、群体"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF189#2",
+     "tl": "品質は、当社にとって最も重要な課題です。",
+     "tr": {
+      "en": "Quality is the most important issue for our company.",
+      "de": "Qualität ist für unser Unternehmen das wichtigste Thema.",
+      "zh": "质量对本公司来说是最重要的课题。"
+     },
+     "clip": "c12b9d02c9b0b33b13d5fcf4c2a3dd37"
+    },
+    {
+     "ctx": "ja.gram.GF189#4",
+     "tl": "あの小さな食堂は、私にとって特別な場所だった。",
+     "tr": {
+      "en": "That little diner was a special place for me.",
+      "de": "Dieses kleine Lokal war für mich ein besonderer Ort.",
+      "zh": "那家小食堂对我来说是个特别的地方。"
+     },
+     "clip": "d05faa4f771591e8de5b9033ba835ebb"
+    },
+    {
+     "ctx": "ja.gram.GF189#8",
+     "tl": "駅から遠いのは、お年寄りにとって不便です。",
+     "tr": {
+      "en": "Being far from the station is inconvenient for elderly people.",
+      "de": "Weit vom Bahnhof entfernt zu sein, ist für ältere Menschen unpraktisch.",
+      "zh": "离车站远，对老人来说很不方便。"
+     },
+     "clip": "b8fa4bf6e56abd192e4e36b79cb42971"
+    }
+   ],
+   "match": [
+    "にとって"
+   ],
+   "mistake": {
+    "wrong": "この辞書は学生にとっての役に立ちます。",
+    "right": "この辞書は学生にとって役に立ちます。",
+    "why": {
+     "en": "Before a verb or adjective there is no の; にとっての is only for nouns.",
+     "de": "Vor Verb oder Adjektiv kein の; にとっての steht nur vor Nomen.",
+     "zh": "修饰动词、形容词时不加の；にとっての只修饰名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF192",
+    "label": "～に対して",
+    "text": {
+     "en": "にとって: how X sees it. に対して: what is done or felt towards X.",
+     "de": "にとって: wie X es sieht. に対して: was man X gegenüber tut.",
+     "zh": "にとって是X怎么看；に対して是对X做什么。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF190",
+   "label": "～として",
+   "gist": {
+    "en": "As: the role, status or use of someone or something.",
+    "de": "Als: Rolle, Status oder Verwendung von jemandem oder etwas.",
+    "zh": "作为：表示身份、立场或用途。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "role",
+       "de": "Rolle",
+       "zh": "身份"
+      }
+     },
+     {
+      "tl": "として"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "动作"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "role",
+       "de": "Rolle",
+       "zh": "身份"
+      }
+     },
+     {
+      "tl": "としての"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The role someone acts in: 代表, 通訳",
+     "de": "Die Rolle, in der man handelt: 代表, 通訳",
+     "zh": "行动时的身份：代表、通訳"
+    },
+    {
+     "en": "What a thing is used as: 日記として使う (as a diary)",
+     "de": "Wozu etwas dient: 日記として使う (als Tagebuch)",
+     "zh": "东西的用途：日記として使う（当日记用）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF190#2",
+     "tl": "週末は、姉の結婚式に家族の代表として出席しました。",
+     "tr": {
+      "en": "At the weekend I attended my sister's wedding as the family's representative.",
+      "de": "Am Wochenende nahm ich als Vertreter der Familie an der Hochzeit meiner Schwester teil.",
+      "zh": "周末我作为家人代表出席了姐姐的婚礼。"
+     },
+     "clip": "ee234b37e978d3523bd1ff0e9d038e19"
+    },
+    {
+     "ctx": "ja.gram.GF190#3",
+     "tl": "高校の友達が、プロの選手としてデビューしたんだって！",
+     "tr": {
+      "en": "I heard a friend from high school made his debut as a professional player!",
+      "de": "Ein Freund aus der Oberschule hat wohl als Profispieler debütiert!",
+      "zh": "听说高中的朋友作为职业选手出道了！"
+     },
+     "clip": "810f4c8c0d8342181a366da1952c301e"
+    },
+    {
+     "ctx": "ja.gram.GF190#5",
+     "tl": "このアプリは、日記としても使えて便利です。",
+     "tr": {
+      "en": "This app is handy because you can also use it as a diary.",
+      "de": "Diese App ist praktisch, weil man sie auch als Tagebuch nutzen kann.",
+      "zh": "这个应用还可以当日记用，很方便。"
+     },
+     "clip": "08539a1f7b5c6cac5b61f98e33c9e787"
+    }
+   ],
+   "match": [
+    "として"
+   ],
+   "mistake": {
+    "wrong": "通訳者にとして会議に出ました。",
+    "right": "通訳者として会議に出ました。",
+    "why": {
+     "en": "として follows the noun directly, without に.",
+     "de": "として folgt direkt auf das Nomen, ohne に.",
+     "zh": "として直接接名词，中间不加に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF189",
+    "label": "～にとって",
+    "text": {
+     "en": "として is the role you act in; にとって is whose view a judgement is.",
+     "de": "として ist die Rolle beim Handeln; にとって, aus wessen Sicht bewertet wird.",
+     "zh": "として是行动时的身份；にとって是评价出自谁的角度。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF191",
+   "label": "～に関して・に関する",
+   "gist": {
+    "en": "Regarding: a more formal “about”.",
+    "de": "Bezüglich: ein förmlicheres „über“.",
+    "zh": "关于、有关：比について更正式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関して"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関する"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関しては"
+     },
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "叙述"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common in business mail and announcements",
+     "de": "Häufig in Geschäftsmails und Durchsagen",
+     "zh": "常见于商务邮件和通知"
+    },
+    {
+     "en": "Before a noun use に関する",
+     "de": "Vor einem Nomen: に関する",
+     "zh": "修饰名词用に関する"
+    },
+    {
+     "en": "に関しては: “as for this point”",
+     "de": "に関しては: „was diesen Punkt angeht“",
+     "zh": "に関しては：“至于这一点”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF191#1",
+     "tl": "ご注文の商品に関して、確認させていただきたい点がございます。",
+     "tr": {
+      "en": "There are a few points regarding your order that we would like to confirm.",
+      "de": "Zu Ihrer Bestellung gibt es einige Punkte, die wir gern klären möchten.",
+      "zh": "关于您订购的商品，有几点想跟您确认一下。"
+     },
+     "clip": "051378ceea9cfc8a177b960971fb1fc7"
+    },
+    {
+     "ctx": "ja.gram.GF191#4",
+     "tl": "納期に関しては、改めてご連絡いたします。",
+     "tr": {
+      "en": "Regarding the delivery date, we will contact you again.",
+      "de": "Bezüglich des Liefertermins melden wir uns noch einmal bei Ihnen.",
+      "zh": "关于交货期，我们会再次与您联系。"
+     },
+     "clip": "33e631f60bfe4bac1588fd404457e5a1"
+    },
+    {
+     "ctx": "ja.gram.GF191#5",
+     "tl": "生産計画に関する資料は、共有フォルダに入れておきました。",
+     "tr": {
+      "en": "I've put the documents on the production plan in the shared folder.",
+      "de": "Die Unterlagen zum Produktionsplan habe ich in den gemeinsamen Ordner gelegt.",
+      "zh": "有关生产计划的资料，我已经放进共享文件夹了。"
+     },
+     "clip": "56504098446b78c1ca3a6732010ef5e2"
+    }
+   ],
+   "match": [
+    "に関(して|する)"
+   ],
+   "mistake": {
+    "wrong": "これは生産計画に関して資料です。",
+    "right": "これは生産計画に関する資料です。",
+    "why": {
+     "en": "To describe a noun, change に関して to に関する.",
+     "de": "Vor einem Nomen wird aus に関して に関する.",
+     "zh": "修饰名词时要把に関して改为に関する。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF187",
+    "label": "～について",
+    "text": {
+     "en": "Same meaning; について is the everyday choice with friends.",
+     "de": "Gleiche Bedeutung; unter Freunden sagt man について.",
+     "zh": "意思相同；朋友间一般用について。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF192",
+   "label": "～に対して・に対する",
+   "gist": {
+    "en": "Towards: the person or thing an attitude or action is aimed at.",
+    "de": "Gegenüber: worauf sich Haltung oder Handlung richtet.",
+    "zh": "对、对于：态度或行为指向的对象。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "target",
+       "de": "Ziel",
+       "zh": "对象"
+      }
+     },
+     {
+      "tl": "に対して"
+     },
+     {
+      "slot": {
+       "en": "action, attitude",
+       "de": "Verhalten, Haltung",
+       "zh": "行为、态度"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "target",
+       "de": "Ziel",
+       "zh": "对象"
+      }
+     },
+     {
+      "tl": "に対する"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Attitude: 客に対して丁寧だ",
+     "de": "Haltung: 客に対して丁寧だ",
+     "zh": "态度：客に対して丁寧だ"
+    },
+    {
+     "en": "Reaction: 評価, 苦情, 意見",
+     "de": "Reaktion: 評価, 苦情, 意見",
+     "zh": "反应：評価、苦情、意見"
+    },
+    {
+     "en": "With も: “even towards …”",
+     "de": "Mit も: „selbst gegenüber …“",
+     "zh": "加も表示“即使对……也”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF192#1",
+     "tl": "この製品に対して、厳しい評価が多く寄せられています。",
+     "tr": {
+      "en": "Many harsh reviews have been posted about this product.",
+      "de": "Zu diesem Produkt sind viele kritische Bewertungen eingegangen.",
+      "zh": "针对这款产品，有很多严厉的评价。"
+     },
+     "clip": "699bc297909a42349048f0a1671af900"
+    },
+    {
+     "ctx": "ja.gram.GF192#3",
+     "tl": "先生は、どの生徒に対しても丁寧に作法を教えてくださいます。",
+     "tr": {
+      "en": "The teacher kindly teaches etiquette carefully to every student.",
+      "de": "Die Lehrerin bringt jedem Schüler die Etikette geduldig bei.",
+      "zh": "老师对每个学生都耐心地传授礼法。"
+     },
+     "clip": "515a83f63d18b7f9fcb97e953917da89"
+    },
+    {
+     "ctx": "ja.gram.GF192#5",
+     "tl": "その駅員さんは、怒っている客に対しても笑顔で話していた。",
+     "tr": {
+      "en": "That station attendant kept smiling even when talking to angry passengers.",
+      "de": "Der Bahnangestellte sprach selbst mit verärgerten Fahrgästen mit einem Lächeln.",
+      "zh": "那位站务员即使面对生气的乘客也面带笑容。"
+     },
+     "clip": "40cad9f81c4436c694c9ae5c87525a1e"
+    }
+   ],
+   "match": [
+    "に対(して|しても|する)"
+   ],
+   "mistake": {
+    "wrong": "彼は私についてとても親切です。",
+    "right": "彼は私に対してとても親切です。",
+    "why": {
+     "en": "Kindness is aimed at someone, so it takes に対して, not について.",
+     "de": "Freundlichkeit richtet sich an jemanden: に対して, nicht について.",
+     "zh": "和气是对着某人的，用に対して，不用について。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF187",
+    "label": "～について",
+    "text": {
+     "en": "について names the subject you discuss; に対して faces its target.",
+     "de": "について nennt das Gesprächsthema; に対して zielt auf ein Gegenüber.",
+     "zh": "について是谈论的话题；に対して是面向的对象。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G185",
+   "label": "に関する＋名詞",
+   "gist": {
+    "en": "Formal “concerning …”, typical before a noun in official text.",
+    "de": "Förmliches „betreffend“, typisch vor Nomen in amtlichen Texten.",
+    "zh": "正式的“有关……的”，公文中常修饰名词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関する"
+     },
+     {
+      "tl": "質問・書類・発表"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関しまして"
+     },
+     {
+      "slot": {
+       "en": "(very polite)",
+       "de": "(sehr höflich)",
+       "zh": "（很客气）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Labels for forms, documents, announcements",
+     "de": "Für Formulare, Unterlagen, Ankündigungen",
+     "zh": "用于表格、文件、公告的名称"
+    },
+    {
+     "en": "For a service voice: に関しまして",
+     "de": "Im Kundendienstton: に関しまして",
+     "zh": "服务用语可说に関しまして"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G185#1",
+     "tl": "来年の生産計画に関する発表が、明日あるんだって。",
+     "tr": {
+      "en": "I hear there's an announcement about next year's production plan tomorrow.",
+      "de": "Morgen gibt es angeblich eine Ankündigung zum Produktionsplan für nächstes Jahr.",
+      "zh": "听说明天会发布关于明年生产计划的消息。"
+     },
+     "clip": "0875c609392dad2852c5fc015ca33a0b"
+    },
+    {
+     "ctx": "ja.gram.G185#3",
+     "tl": "週末の旅行に関して、何か希望があったら教えてください。",
+     "tr": {
+      "en": "If you have any wishes regarding the weekend trip, please let me know.",
+      "de": "Wenn ihr Wünsche zum Wochenendausflug habt, sagt mir bitte Bescheid.",
+      "zh": "关于周末旅行，有什么想法请告诉我。"
+     },
+     "clip": "22a6c075214f8312d59c8cf93546e682"
+    },
+    {
+     "ctx": "ja.gram.G185#4",
+     "tl": "引っ越しに関する書類、メールに添付しておいたよ。",
+     "tr": {
+      "en": "I've attached the documents about the move to the email.",
+      "de": "Die Unterlagen zum Umzug habe ich an die Mail angehängt.",
+      "zh": "关于搬家的文件，我已经附在邮件里了。"
+     },
+     "clip": "119331f0c5ee73d7a801218dcf729c11"
+    }
+   ],
+   "match": [
+    "に関(して|する|しまして)"
+   ],
+   "mistake": {
+    "wrong": "新製品に関するの質問を受け付けます。",
+    "right": "新製品に関する質問を受け付けます。",
+    "why": {
+     "en": "に関する already links to the noun; no の.",
+     "de": "に関する schließt selbst ans Nomen an; kein の.",
+     "zh": "に関する本身就能修饰名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF192",
+    "label": "～に対する",
+    "text": {
+     "en": "に関する = on the subject of; に対する = aimed at, in response to.",
+     "de": "に関する = zum Thema; に対する = gerichtet an, als Antwort auf.",
+     "zh": "に関する是“有关”；に対する是“针对、回应”。"
+    }
+   },
+   "note": {
+    "en": "In casual talk について sounds more natural, though you will hear に関して too.",
+    "de": "Locker klingt について natürlicher, auch wenn man に関して hört.",
+    "zh": "闲聊时用について更自然，虽然也能听到に関して。"
+   }
+  },
+  {
+   "unit": "ja.gram.G186",
+   "label": "～をめぐって",
+   "gist": {
+    "en": "Over an issue: people disagree or negotiate about it.",
+    "de": "Um eine Streitfrage: Man ist uneins oder verhandelt darüber.",
+    "zh": "围绕某个问题：各方争论或协商。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "issue",
+       "de": "Streitpunkt",
+       "zh": "争议点"
+      }
+     },
+     {
+      "tl": "をめぐって"
+     },
+     {
+      "slot": {
+       "en": "dispute, talks",
+       "de": "Streit, Gespräche",
+       "zh": "争论、协商"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "issue",
+       "de": "Streitpunkt",
+       "zh": "争议点"
+      }
+     },
+     {
+      "tl": "をめぐる"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Needs several sides: 対立, 議論, 争い, 協議",
+     "de": "Braucht mehrere Seiten: 対立, 議論, 争い, 協議",
+     "zh": "须有多方：対立、議論、争い、協議"
+    },
+    {
+     "en": "Before a noun: をめぐる問題",
+     "de": "Vor einem Nomen: をめぐる問題",
+     "zh": "修饰名词：をめぐる問題"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G186#1",
+     "tl": "人気店の営業時間をめぐって、近所の住民と店側の意見が分かれています。",
+     "tr": {
+      "en": "Local residents and a popular restaurant are divided over its opening hours.",
+      "de": "Über die Öffnungszeiten eines beliebten Lokals sind Anwohner und Betreiber geteilter Meinung.",
+      "zh": "围绕人气餐厅的营业时间，附近居民与店方意见分歧。"
+     },
+     "clip": "bfdd1f4c1dd0890de2c7cc5b4a464b58"
+    },
+    {
+     "ctx": "ja.gram.G186#2",
+     "tl": "最後の一個をめぐって、二人の客が言い合いになってたよ。",
+     "tr": {
+      "en": "Two customers were arguing over the last one.",
+      "de": "Zwei Kunden haben sich um das letzte Stück gestritten.",
+      "zh": "两位顾客为了最后一个争吵起来了。"
+     },
+     "clip": "99541037775b904ddbebea12bc405655"
+    },
+    {
+     "ctx": "ja.gram.G186#4",
+     "tl": "ごみ出しのルールをめぐって、町内会で意見が対立しています。",
+     "tr": {
+      "en": "Opinions are clashing in the neighbourhood association over the rules for putting out rubbish.",
+      "de": "Im Nachbarschaftsverein gehen die Meinungen über die Regeln zur Müllentsorgung auseinander.",
+      "zh": "围绕倒垃圾的规则，町内会里意见对立。"
+     },
+     "clip": "b202e9bdd3b0313ebf8c6519a0d698f2"
+    }
+   ],
+   "match": [
+    "をめぐ(って|り|る)"
+   ],
+   "mistake": {
+    "wrong": "遺産にめぐって、兄弟が争った。",
+    "right": "遺産をめぐって、兄弟が争った。",
+    "why": {
+     "en": "めぐる takes its topic with を, not に.",
+     "de": "めぐる nimmt das Thema mit を, nicht に.",
+     "zh": "めぐる的对象用を提示，不用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF187",
+    "label": "～について",
+    "text": {
+     "en": "について fits any topic; をめぐって only one that people fight over or debate.",
+     "de": "について passt zu jedem Thema; をめぐって nur zu umstrittenen.",
+     "zh": "について可用于任何话题；をめぐって只用于有争议的事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G187",
+   "label": "～に対して（反応・対象）",
+   "gist": {
+    "en": "In response to, or directed at: a reply, measure or attitude.",
+    "de": "Als Antwort auf oder gerichtet an: Reaktion, Maßnahme, Haltung.",
+    "zh": "针对：回应、措施或态度的对象。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に対して"
+     },
+     {
+      "slot": {
+       "en": "reply, action",
+       "de": "Antwort, Handeln",
+       "zh": "回应、行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に対する"
+     },
+     {
+      "tl": "回答・対策"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Answering a complaint, proposal or problem",
+     "de": "Auf Beschwerde, Vorschlag oder Problem reagieren",
+     "zh": "回应投诉、提议或问题"
+    },
+    {
+     "en": "For how strict or kind someone is to others",
+     "de": "Wie streng oder nett jemand zu anderen ist",
+     "zh": "表示对人严格或温和"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G187#3",
+     "tl": "先日の値上げのご提案に対して、弊社としての回答をお送りします。",
+     "tr": {
+      "en": "We are sending our company's response to your recent price increase proposal.",
+      "de": "Wir übersenden Ihnen unsere Antwort auf Ihren kürzlichen Vorschlag zur Preiserhöhung.",
+      "zh": "现就贵方日前提出的涨价提议，发送我司的答复。"
+     },
+     "clip": "df45ef7078f6ac476ac0d8293a161d6a"
+    },
+    {
+     "ctx": "ja.gram.G187#4",
+     "tl": "前回の不具合に対して、どのような対策を取ったか報告してください。",
+     "tr": {
+      "en": "Please report what measures you took in response to the last defect.",
+      "de": "Bitte berichten Sie, welche Maßnahmen Sie gegen den letzten Mangel ergriffen haben.",
+      "zh": "请报告针对上次的故障采取了哪些对策。"
+     },
+     "clip": "18f4c2a5b81a9f9a0bcab8da3be06514"
+    },
+    {
+     "ctx": "ja.gram.G187#5",
+     "tl": "部長は部下に対しては優しいのに、自分に対してはすごく厳しい。",
+     "tr": {
+      "en": "The department head is kind to his staff, but very strict with himself.",
+      "de": "Der Abteilungsleiter ist zu seinen Mitarbeitern freundlich, aber zu sich selbst sehr streng.",
+      "zh": "部长对下属很温和，对自己却非常严格。"
+     },
+     "clip": "b47dbdedb8b0cfb49b7e4f2a60e85bcc"
+    }
+   ],
+   "match": [
+    "に対(して|しては|する)"
+   ],
+   "mistake": {
+    "wrong": "これはお客様の苦情に対して回答です。",
+    "right": "これはお客様の苦情に対する回答です。",
+    "why": {
+     "en": "Before a noun use に対する.",
+     "de": "Vor einem Nomen steht に対する.",
+     "zh": "修饰名词时用に対する。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G189",
+    "label": "～にとって",
+    "text": {
+     "en": "に対して points at a target; にとって gives a viewpoint: 子どもにとって大切だ.",
+     "de": "に対して zielt auf jemanden; にとって gibt die Sicht: 子どもにとって大切だ.",
+     "zh": "に対して指向对象；にとって表示立场：子どもにとって大切だ。"
+    }
+   },
+   "note": {
+    "en": "The same form also means “whereas”: 兄は静かなのに対して、弟はよく話す.",
+    "de": "Dieselbe Form heißt auch „während dagegen“: 兄は静かなのに対して、弟はよく話す.",
+    "zh": "同一形式还能表示对比：兄は静かなのに対して、弟はよく話す。"
+   }
+  },
+  {
+   "unit": "ja.gram.G188",
+   "label": "～に関わる",
+   "gist": {
+    "en": "It affects something serious: life, safety, trust.",
+    "de": "Es berührt etwas Ernstes: Leben, Sicherheit, Vertrauen.",
+    "zh": "关系到重大事项：性命、安全、信誉。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "命・安全・信用"
+     },
+     {
+      "tl": "に関わる"
+     },
+     {
+      "tl": "問題・こと"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に関わる"
+     },
+     {
+      "slot": {
+       "en": "(ends a sentence)",
+       "de": "(am Satzende)",
+       "zh": "（句末）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For high stakes: 命に関わる, 信用に関わる",
+     "de": "Wenn viel auf dem Spiel steht: 命に関わる",
+     "zh": "用于事关重大：命に関わる"
+    },
+    {
+     "en": "It is a verb: it can end the sentence or modify a noun",
+     "de": "Ein Verb: am Satzende oder vor einem Nomen",
+     "zh": "它是动词：可结句，也可修饰名词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G188#1",
+     "tl": "微生物の検査結果は会社の信用に関わる問題だと、部長は言った。",
+     "tr": {
+      "en": "The manager said the microbial test results were a matter affecting the company's credibility.",
+      "de": "Der Abteilungsleiter sagte, die mikrobiologischen Prüfergebnisse beträfen die Glaubwürdigkeit der Firma.",
+      "zh": "部长说，微生物检测结果关系到公司的信誉。"
+     },
+     "clip": "a46dc191b4c887c5d06a05999027796b"
+    },
+    {
+     "ctx": "ja.gram.G188#2",
+     "tl": "残業続きって健康に関わるから、ほんとに気をつけてね。",
+     "tr": {
+      "en": "Constant overtime affects your health, so really take care.",
+      "de": "Ständige Überstunden gehen auf die Gesundheit, also pass bitte gut auf dich auf.",
+      "zh": "一直加班会影响健康，真的要注意啊。"
+     },
+     "clip": "a4ffbc81440b8bc065de44693905ceb2"
+    },
+    {
+     "ctx": "ja.gram.G188#3",
+     "tl": "食品の衛生はお客様の命に関わることですので、徹底しております。",
+     "tr": {
+      "en": "Food hygiene can affect our customers' lives, so we are thorough about it.",
+      "de": "Lebensmittelhygiene betrifft das Leben unserer Gäste, deshalb nehmen wir sie sehr genau.",
+      "zh": "食品卫生关系到顾客的生命，所以我们严格执行。"
+     },
+     "clip": "464e6365fdc3561f77bda26df878aaa9"
+    }
+   ],
+   "match": [
+    "に(関|かか)わ(る|り)"
+   ],
+   "mistake": {
+    "wrong": "これは命に関わるの問題だ。",
+    "right": "これは命に関わる問題だ。",
+    "why": {
+     "en": "A verb in plain form goes straight before the noun.",
+     "de": "Ein Verb in der Grundform steht direkt vor dem Nomen.",
+     "zh": "动词简体直接修饰名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G185",
+    "label": "～に関する",
+    "text": {
+     "en": "に関する only names the subject; に関わる says it has serious consequences.",
+     "de": "に関する nennt nur das Thema; に関わる heißt: ernste Folgen.",
+     "zh": "に関する只表示话题；に関わる表示影响重大。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G189",
+   "label": "～にとって（価値・重み）",
+   "gist": {
+    "en": "What something is worth or means to a person or group.",
+    "de": "Was etwas für eine Person oder Gruppe bedeutet.",
+    "zh": "某事对某人或某群体的意义与分量。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "who",
+       "de": "wer",
+       "zh": "谁"
+      }
+     },
+     {
+      "tl": "にとって"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "judgement",
+       "de": "Bewertung",
+       "zh": "评价"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "who",
+       "de": "wer",
+       "zh": "谁"
+      }
+     },
+     {
+      "tl": "にとっては"
+     },
+     {
+      "slot": {
+       "en": "judgement",
+       "de": "Bewertung",
+       "zh": "评价"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "欠かせない, 重要, 励み, 存在: weight and value",
+     "de": "欠かせない, 重要, 励み, 存在: Gewicht und Wert",
+     "zh": "欠かせない、重要、励み、存在：分量与价值"
+    },
+    {
+     "en": "にとっては sets this view against others",
+     "de": "にとっては hebt diese Sicht von anderen ab",
+     "zh": "にとっては强调这个立场与别人不同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G189#1",
+     "tl": "私にとって、朝の一杯の抹茶は欠かせないんだ。",
+     "tr": {
+      "en": "For me, a cup of matcha in the morning is indispensable.",
+      "de": "Für mich ist eine Tasse Matcha am Morgen unverzichtbar.",
+      "zh": "对我来说，早上的一杯抹茶必不可少。"
+     },
+     "clip": "bec6ef55a956b8f352c14bcdec5a251c"
+    },
+    {
+     "ctx": "ja.gram.G189#3",
+     "tl": "この路線は、通勤客にとってなくてはならない存在です。",
+     "tr": {
+      "en": "This line is indispensable for commuters.",
+      "de": "Diese Linie ist für Pendler unverzichtbar.",
+      "zh": "这条线路对通勤的人来说不可或缺。"
+     },
+     "clip": "b2e251770da66c59cf25dfb19ac8da8a"
+    },
+    {
+     "ctx": "ja.gram.G189#7",
+     "tl": "祖母にとって、毎朝の散歩は大切な楽しみです。",
+     "tr": {
+      "en": "For my grandmother, her morning walk is an important pleasure.",
+      "de": "Für meine Großmutter ist der Morgenspaziergang eine wichtige Freude.",
+      "zh": "对奶奶来说，每天早上的散步是重要的乐趣。"
+     },
+     "clip": "70f8fb4aea842d00e3c3d1f7bab6b48a"
+    }
+   ],
+   "match": [
+    "にとって"
+   ],
+   "mistake": {
+    "wrong": "祖母にとって、毎朝散歩します。",
+    "right": "祖母にとって、朝の散歩は楽しみです。",
+    "why": {
+     "en": "After にとって comes a judgement, not what the person does.",
+     "de": "Nach にとって folgt eine Bewertung, nicht das, was die Person tut.",
+     "zh": "にとって后面接评价，不接此人的动作。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G187",
+    "label": "～に対して",
+    "text": {
+     "en": "にとって: to X it is …. に対して: towards X someone does ….",
+     "de": "にとって: für X ist es …. に対して: X gegenüber tut man ….",
+     "zh": "にとって：对X来说是……；に対して：对X做……。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G190",
+   "label": "～としては",
+   "gist": {
+    "en": "Speaking for a role: “as far as I / we are concerned”.",
+    "de": "Aus einer Rolle heraus: „was mich / uns betrifft“.",
+    "zh": "从自身立场表态：“就我／我方而言”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "私・会社・政府"
+     },
+     {
+      "tl": "としては"
+     },
+     {
+      "slot": {
+       "en": "opinion, wish",
+       "de": "Meinung, Wunsch",
+       "zh": "看法、意愿"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "State your position politely: 私としては",
+     "de": "Höflich die eigene Position nennen: 私としては",
+     "zh": "委婉表明立场：私としては"
+    },
+    {
+     "en": "Report what an organisation wants",
+     "de": "Wiedergeben, was eine Organisation will",
+     "zh": "转述某组织的意向"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G190#1",
+     "tl": "工場としては、今月中に新しい設備を稼働させたい考えです。",
+     "tr": {
+      "en": "The factory, for its part, wants to get the new equipment running this month.",
+      "de": "Das Werk möchte seinerseits die neuen Anlagen noch diesen Monat in Betrieb nehmen.",
+      "zh": "工厂方面希望在本月内让新设备投入运转。"
+     },
+     "clip": "06407dd5c5b3b726b397b7134b1ea1da"
+    },
+    {
+     "ctx": "ja.gram.G190#3",
+     "tl": "私としては、年末は実家で過ごすのがよいかと思います。",
+     "tr": {
+      "en": "As for me, I think spending the year-end at my parents' home would be good.",
+      "de": "Ich für meinen Teil finde, wir sollten den Jahreswechsel bei meinen Eltern verbringen.",
+      "zh": "就我而言，觉得年末在老家过比较好。"
+     },
+     "clip": "3d6306942cdddbb29df08ae0a4a1a066"
+    },
+    {
+     "ctx": "ja.gram.G190#4",
+     "tl": "私個人としては、その計画に賛成です。",
+     "tr": {
+      "en": "Personally, I am in favour of that plan.",
+      "de": "Ich persönlich bin für diesen Plan.",
+      "zh": "我个人是赞成那个计划的。"
+     },
+     "clip": "8f6531454f7d8c38402a2c79d14fd5df"
+    }
+   ],
+   "match": [
+    "としては"
+   ],
+   "mistake": {
+    "wrong": "私にとっては、その計画に賛成です。",
+    "right": "私としては、その計画に賛成です。",
+    "why": {
+     "en": "Taking a stand is a role you speak from: としては.",
+     "de": "Wer Stellung bezieht, spricht aus einer Rolle: としては.",
+     "zh": "表态是站在某个立场上说话，用としては。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G189",
+    "label": "～にとって",
+    "text": {
+     "en": "にとって goes with value: 私にとって大事だ. としては goes with a stance: 反対だ.",
+     "de": "にとって bei Bedeutung: 私にとって大事だ. としては bei Haltung: 反対だ.",
+     "zh": "にとって接价值判断：私にとって大事だ；としては接态度：反対だ。"
+    }
+   },
+   "note": {
+    "en": "としては also means “for a …”: 学生としてはよくできる (good, for a student).",
+    "de": "Auch „für einen …“: 学生としてはよくできる (gut für einen Studenten).",
+    "zh": "也可表示“作为……来说算”：学生としてはよくできる。"
+   }
+  },
+  {
+   "unit": "ja.gram.G191",
+   "label": "～からすると・から見て",
+   "gist": {
+    "en": "Judging from a clue: what you conclude from it.",
+    "de": "Nach einem Anzeichen zu urteilen: was man daraus schließt.",
+    "zh": "从某个线索来看：据此推断。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "clue",
+       "de": "Anhaltspunkt",
+       "zh": "依据"
+      }
+     },
+     {
+      "tl": "からすると"
+     },
+     {
+      "slot": {
+       "en": "guess",
+       "de": "Vermutung",
+       "zh": "推测"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "clue",
+       "de": "Anhaltspunkt",
+       "zh": "依据"
+      }
+     },
+     {
+      "tl": "からすれば／から見て"
+     },
+     {
+      "slot": {
+       "en": "guess",
+       "de": "Vermutung",
+       "zh": "推测"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "From looks, sounds, wording, behaviour",
+     "de": "Aus Aussehen, Klang, Wortwahl, Verhalten",
+     "zh": "依据外观、声音、措辞、举止"
+    },
+    {
+     "en": "Often ends in ようだ, みたい, だろう",
+     "de": "Endet oft auf ようだ, みたい, だろう",
+     "zh": "句末常接ようだ、みたい、だろう"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G191#2",
+     "tl": "このアナウンスからすると、電車はしばらく動かないね。",
+     "tr": {
+      "en": "Judging from this announcement, the train won't move for a while.",
+      "de": "Nach dieser Durchsage zu urteilen fährt der Zug so bald nicht.",
+      "zh": "从这个广播来看，电车暂时不会开了。"
+     },
+     "clip": "e1645f21526f0c3afd7374ba372577bc"
+    },
+    {
+     "ctx": "ja.gram.G191#3",
+     "tl": "お客様のお話からすると、配送中に破損したものと思われます。",
+     "tr": {
+      "en": "Judging from what you've told us, it seems the item was damaged in delivery.",
+      "de": "Nach Ihrer Schilderung wurde die Ware wohl beim Transport beschädigt.",
+      "zh": "从您所说的情况来看，应该是在配送途中损坏的。"
+     },
+     "clip": "b49c6bea770d709be5ec2791a48b67ea"
+    },
+    {
+     "ctx": "ja.gram.G191#4",
+     "tl": "あの方の腕前から見て、かなり長く続けているようです。",
+     "tr": {
+      "en": "Judging from her skill, she seems to have been doing it for quite a long time.",
+      "de": "Ihrem Können nach zu urteilen macht sie das schon ziemlich lange.",
+      "zh": "从那位的手艺来看，好像已经坚持很久了。"
+     },
+     "clip": "1d1958750bd734290c3e0f99d04643e5"
+    }
+   ],
+   "match": [
+    "から(すると|すれば|見て)"
+   ],
+   "mistake": {
+    "wrong": "彼の話し方をからすると、関西の出身でしょう。",
+    "right": "彼の話し方からすると、関西の出身でしょう。",
+    "why": {
+     "en": "からすると follows the noun directly; no を.",
+     "de": "からすると folgt direkt auf das Nomen; kein を.",
+     "zh": "からすると直接接名词，不加を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF140",
+    "label": "～によると",
+    "text": {
+     "en": "によると reports what a source said; からすると is your own inference.",
+     "de": "によると gibt eine Quelle wieder; からすると ist deine eigene Folgerung.",
+     "zh": "によると是转述消息来源；からすると是自己的推断。"
+    }
+   },
+   "note": {
+    "en": "It can also mean “from the side of”: 親からすると (for the parents).",
+    "de": "Auch „aus Sicht von“: 親からすると (für die Eltern).",
+    "zh": "也可表示“站在……角度”：親からすると。"
+   }
+  },
+  {
+   "unit": "ja.gram.G192",
+   "label": "～にしてみれば・にしたら",
+   "gist": {
+    "en": "Put yourself in X’s shoes: how it must feel to them.",
+    "de": "Sich in X hineinversetzen: wie es sich für X anfühlen muss.",
+    "zh": "设身处地：从X本人的角度体会。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "にしてみれば"
+     },
+     {
+      "slot": {
+       "en": "likely feeling",
+       "de": "vermutetes Empfinden",
+       "zh": "可能的感受"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "にしたら"
+     },
+     {
+      "slot": {
+       "en": "likely feeling",
+       "de": "vermutetes Empfinden",
+       "zh": "可能的感受"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often a guess: だろう, かもしれない, と思う",
+     "de": "Oft eine Vermutung: だろう, かもしれない, と思う",
+     "zh": "常带推测：だろう、かもしれない、と思う"
+    },
+    {
+     "en": "にしたら is the more spoken form",
+     "de": "にしたら ist die gesprochenere Form",
+     "zh": "にしたら更口语化"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G192#1",
+     "tl": "子どもにしてみれば、週末の買い物は退屈かもしれません。",
+     "tr": {
+      "en": "From the children's point of view, weekend shopping may be boring.",
+      "de": "Aus Sicht der Kinder ist der Wochenendeinkauf vielleicht langweilig.",
+      "zh": "在孩子看来，周末购物也许很无聊。"
+     },
+     "clip": "c762d0680d53013e7150c49d5ea3c94b"
+    },
+    {
+     "ctx": "ja.gram.G192#2",
+     "tl": "彼女にしたら、急に予定を変えられて困ったと思うよ。",
+     "tr": {
+      "en": "From her side, I think she was troubled by the sudden change of plans.",
+      "de": "Für sie war es bestimmt schwierig, dass die Pläne plötzlich geändert wurden.",
+      "zh": "站在她的角度，突然被改了计划一定很为难。"
+     },
+     "clip": "9813bf87f505de8e4b05ca270847ac41"
+    },
+    {
+     "ctx": "ja.gram.G192#5",
+     "tl": "運送会社にしてみれば、急な変更はかなり負担だろう。",
+     "tr": {
+      "en": "From the transport company's standpoint, sudden changes must be quite a burden.",
+      "de": "Für die Spedition sind kurzfristige Änderungen sicher eine große Belastung.",
+      "zh": "站在运输公司的角度，突然变更一定是很大的负担。"
+     },
+     "clip": "ac48ac16309bf6b914b3bf8f3ec644e5"
+    }
+   ],
+   "match": [
+    "にし(てみれば|たら)"
+   ],
+   "mistake": {
+    "wrong": "親にしてみれば、毎朝七時に起きます。",
+    "right": "親にしてみれば、心配するのは当然だ。",
+    "why": {
+     "en": "It introduces how X feels about something, not a plain fact about X.",
+     "de": "Es leitet ein, wie X etwas empfindet, keine bloße Tatsache über X.",
+     "zh": "它引出X的感受，不是关于X的客观事实。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G189",
+    "label": "～にとって",
+    "text": {
+     "en": "にとって states value calmly; にしてみれば imagines X’s feelings, often unlike yours.",
+     "de": "にとって nennt sachlich die Bedeutung; にしてみれば fühlt mit X mit.",
+     "zh": "にとって是客观说明意义；にしてみれば是体谅X的心情。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G193",
+   "label": "～ときたら",
+   "gist": {
+    "en": "“As for that …!”: bring up something to grumble about.",
+    "de": "„Und dieser …!“: etwas aufgreifen, um sich zu beschweren.",
+    "zh": "“要说那个……啊”：提起话题发牢骚。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person, thing",
+       "de": "Person, Sache",
+       "zh": "人、事物"
+      }
+     },
+     {
+      "tl": "ときたら"
+     },
+     {
+      "slot": {
+       "en": "complaint",
+       "de": "Klage",
+       "zh": "抱怨"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For someone or something close that annoys you",
+     "de": "Für Nahestehendes oder Bekanntes, das nervt",
+     "zh": "用于身边让人头疼的人或事"
+    },
+    {
+     "en": "The rest describes a habit or state",
+     "de": "Danach: eine Gewohnheit oder ein Zustand",
+     "zh": "后面说明其习惯或状态"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G193#3",
+     "tl": "今年の梅雨ときたら、全然終わる気配がありませんね。",
+     "tr": {
+      "en": "This year's rainy season shows no sign of ending at all.",
+      "de": "Diese Regenzeit will dieses Jahr einfach nicht enden.",
+      "zh": "说起今年的梅雨，一点也没有要结束的样子。"
+     },
+     "clip": "5a45371b51f4d64ef38bb6c67b7e69e3"
+    },
+    {
+     "ctx": "ja.gram.G193#4",
+     "tl": "隣の家の犬ときたら、毎朝五時にほえるんだよ。",
+     "tr": {
+      "en": "The dog next door barks at five every morning, I tell you.",
+      "de": "Der Hund nebenan bellt jeden Morgen um fünf, echt.",
+      "zh": "说起邻居家的狗，每天早上五点就叫。"
+     },
+     "clip": "1336313bf9c358872ee09cfb0c724b7e"
+    },
+    {
+     "ctx": "ja.gram.G193#5",
+     "tl": "あの取引先ときたら、毎回注文の数を変更してくるのです。",
+     "tr": {
+      "en": "That client changes the order quantity every single time.",
+      "de": "Dieser Kunde ändert jedes Mal die Bestellmenge.",
+      "zh": "说起那个客户，每次都要更改订货数量。"
+     },
+     "clip": "fee5752dd913c881d927f7aae80acc40"
+    }
+   ],
+   "match": [
+    "ときたら"
+   ],
+   "mistake": {
+    "wrong": "うちの息子ときたら、ゲームばかりしてください。",
+    "right": "うちの息子ときたら、ゲームばかりしている。",
+    "why": {
+     "en": "After ときたら you describe and complain; no requests.",
+     "de": "Nach ときたら wird beschrieben und geklagt, nicht gebeten.",
+     "zh": "ときたら后面是描述和抱怨，不能接请求。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G194",
+    "label": "～といえば",
+    "text": {
+     "en": "といえば brings up an association neutrally; ときたら carries irritation.",
+     "de": "といえば knüpft neutral an; ときたら klingt genervt.",
+     "zh": "といえば是中性联想；ときたら带着不满。"
+    }
+   },
+   "note": {
+    "en": "Mostly spoken. Now and then it is used for strong admiration too.",
+    "de": "Meist mündlich. Gelegentlich auch für starke Bewunderung.",
+    "zh": "多用于口语。偶尔也用于强烈的赞叹。"
+   }
+  },
+  {
+   "unit": "ja.gram.G194",
+   "label": "～といえば・というと",
+   "gist": {
+    "en": "“Speaking of …”: pick up a word and take the talk further.",
+    "de": "„Apropos …“: ein Wort aufgreifen und weiterreden.",
+    "zh": "“说到……”：接住一个词继续聊。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "word just said",
+       "de": "gehörtes Wort",
+       "zh": "刚提到的词"
+      }
+     },
+     {
+      "tl": "といえば"
+     },
+     {
+      "slot": {
+       "en": "association",
+       "de": "Assoziation",
+       "zh": "联想"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "word just said",
+       "de": "gehörtes Wort",
+       "zh": "刚提到的词"
+      }
+     },
+     {
+      "tl": "というと"
+     },
+     {
+      "tl": "…でしょうか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Change to a related subject: 釣りといえば…",
+     "de": "Zu Verwandtem überleiten: 釣りといえば…",
+     "zh": "转到相关话题：釣りといえば…"
+    },
+    {
+     "en": "Name what comes to mind: 夏といえば花火",
+     "de": "Typisches nennen: 夏といえば花火",
+     "zh": "说出代表性事物：夏といえば花火"
+    },
+    {
+     "en": "Check which one is meant: というと…でしょうか",
+     "de": "Nachfragen, was gemeint ist: というと…でしょうか",
+     "zh": "确认所指：というと…でしょうか"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G194#2",
+     "tl": "釣りといえば、来週の大会、一緒に行かない？",
+     "tr": {
+      "en": "Speaking of fishing, want to go to next week's contest together?",
+      "de": "Apropos Angeln, wollen wir nächste Woche zusammen zum Wettbewerb?",
+      "zh": "说到钓鱼，下周的比赛要不要一起去？"
+     },
+     "clip": "8833f3651e895967deec47d791ed7aeb"
+    },
+    {
+     "ctx": "ja.gram.G194#3",
+     "tl": "新しい仕入先というと、先月ご紹介いただいた会社でしょうか。",
+     "tr": {
+      "en": "By the new supplier, do you mean the company you introduced to us last month?",
+      "de": "Mit dem neuen Lieferanten meinen Sie die Firma, die Sie uns letzten Monat vorgestellt haben?",
+      "zh": "说到新的供应商，是指上个月您介绍的那家公司吗？"
+     },
+     "clip": "9dbf1285db70b10aecb53a57e0f778d0"
+    },
+    {
+     "ctx": "ja.gram.G194#4",
+     "tl": "品質といえば、来月から検査の基準が変わります。",
+     "tr": {
+      "en": "Speaking of quality, the inspection standards change from next month.",
+      "de": "Apropos Qualität: Ab nächstem Monat ändern sich die Prüfstandards.",
+      "zh": "说到质量，下个月起检查标准会改变。"
+     },
+     "clip": "7ee84a795bc03e13fb82f72ca8baf3ba"
+    }
+   ],
+   "match": [
+    "と(いえば|いうと)"
+   ],
+   "mistake": {
+    "wrong": "夏というえば、やっぱり花火ですね。",
+    "right": "夏といえば、やっぱり花火ですね。",
+    "why": {
+     "en": "The conditional of いう is いえば: といえば.",
+     "de": "Die ば-Form von いう ist いえば: といえば.",
+     "zh": "いう的ば形是いえば：といえば。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G193",
+    "label": "～ときたら",
+    "text": {
+     "en": "ときたら only leads into a complaint or strong reaction.",
+     "de": "ときたら führt nur zu Klage oder starker Reaktion.",
+     "zh": "ときたら只引出抱怨或强烈感受。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G195",
+   "label": "～において・における",
+   "gist": {
+    "en": "Formal “in, at” for places, times and fields.",
+    "de": "Förmliches „in, bei“ für Orte, Zeiten und Bereiche.",
+    "zh": "正式的“在……”，用于场所、时间、领域。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place, time, field",
+       "de": "Ort, Zeit, Bereich",
+       "zh": "场所、时间、领域"
+      }
+     },
+     {
+      "tl": "において"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "における"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Speeches, reports, notices",
+     "de": "Reden, Berichte, Bekanntmachungen",
+     "zh": "演讲、报告、通告"
+    },
+    {
+     "en": "Before a noun: における",
+     "de": "Vor einem Nomen: における",
+     "zh": "修饰名词：における"
+    },
+    {
+     "en": "においては: “when it comes to”",
+     "de": "においては: „was … angeht“",
+     "zh": "においては：“在……方面”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G195#2",
+     "tl": "来月の作品展は、市民会館において開かれます。",
+     "tr": {
+      "en": "Next month's exhibition will be held at the civic hall.",
+      "de": "Die Ausstellung nächsten Monat findet im Bürgerhaus statt.",
+      "zh": "下个月的作品展将在市民会馆举行。"
+     },
+     "clip": "fab84f313db6f03d83644cfdd393ef9a"
+    },
+    {
+     "ctx": "ja.gram.G195#4",
+     "tl": "本件において、検査の手順に不備がございました。",
+     "tr": {
+      "en": "In this matter, there was a flaw in the inspection procedure.",
+      "de": "In dieser Angelegenheit gab es einen Mangel im Prüfverfahren.",
+      "zh": "在本件中，检查程序存在疏漏。"
+     },
+     "clip": "4b1f0edb7c4a93fab554f7733509eed7"
+    },
+    {
+     "ctx": "ja.gram.G195#5",
+     "tl": "わが社においては、残業を減らす取り組みが進んでいます。",
+     "tr": {
+      "en": "At our company, efforts to reduce overtime are progressing.",
+      "de": "In unserem Unternehmen kommen die Maßnahmen zur Reduzierung von Überstunden voran.",
+      "zh": "在我们公司，减少加班的措施正在推进。"
+     },
+     "clip": "a5f651557da6db848da3ceae093456c2"
+    }
+   ],
+   "match": [
+    "(において|における)"
+   ],
+   "mistake": {
+    "wrong": "会議は本社においてで行われます。",
+    "right": "会議は本社において行われます。",
+    "why": {
+     "en": "において already does the job of で; do not add it.",
+     "de": "において ersetzt で bereits; nicht zusätzlich で.",
+     "zh": "において已相当于で，不能再加で。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF187",
+    "label": "～について",
+    "text": {
+     "en": "において says where or in what field; について says about what.",
+     "de": "において sagt, wo oder in welchem Bereich; について, worüber.",
+     "zh": "において表示场所或领域；について表示内容。"
+    }
+   },
+   "note": {
+    "en": "In everyday speech で is normal.",
+    "de": "Im Alltag sagt man で.",
+    "zh": "日常口语一般用で。"
+   }
+  },
+  {
+   "unit": "ja.gram.G196",
+   "label": "～に至っては",
+   "gist": {
+    "en": "“And as for X, it is even …”: the most extreme case.",
+    "de": "„Und X sogar …“: der krasseste Fall.",
+    "zh": "“至于X，甚至……”：举出最极端的例子。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "general state",
+       "de": "allgemeine Lage",
+       "zh": "总体情况"
+      }
+     },
+     {
+      "tl": "が、"
+     },
+     {
+      "slot": {
+       "en": "extreme case",
+       "de": "Extremfall",
+       "zh": "极端例子"
+      }
+     },
+     {
+      "tl": "に至っては"
+     },
+     {
+      "slot": {
+       "en": "even worse",
+       "de": "noch ärger",
+       "zh": "更甚"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "First the general situation, then the worst example",
+     "de": "Erst die allgemeine Lage, dann das stärkste Beispiel",
+     "zh": "先说整体，再举最甚者"
+    },
+    {
+     "en": "Mostly for bad things",
+     "de": "Meist bei Negativem",
+     "zh": "多用于不好的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G196#2",
+     "tl": "出張先はどこも寒かったけど、北の工場に至っては氷点下でした。",
+     "tr": {
+      "en": "It was cold everywhere on the trip, and at the northern plant it was even below freezing.",
+      "de": "Überall auf der Reise war es kalt, und im Werk im Norden lag die Temperatur sogar unter null.",
+      "zh": "出差的地方都很冷，北边的工厂甚至在零度以下。"
+     },
+     "clip": "5983da5955298f8458c70c9763f49595"
+    },
+    {
+     "ctx": "ja.gram.G196#3",
+     "tl": "朝の電車はどれも遅れてて、快速に至っては運休だって。",
+     "tr": {
+      "en": "All the morning trains are late, and the rapid service has even been cancelled.",
+      "de": "Alle Morgenzüge haben Verspätung, und der Eilzug fällt sogar ganz aus.",
+      "zh": "早上的电车都晚点了，快速列车甚至停运了。"
+     },
+     "clip": "9d824f5b94a3661ce608c1777eb9050a"
+    },
+    {
+     "ctx": "ja.gram.G196#5",
+     "tl": "部員の多くが初心者で、新入部員に至っては楽器に触ったこともないという。",
+     "tr": {
+      "en": "Many club members are beginners, and the newest ones have reportedly never even touched an instrument.",
+      "de": "Viele Mitglieder sind Anfänger, und die Neuen haben angeblich noch nie ein Instrument angefasst.",
+      "zh": "社员大多是新手，至于新社员，据说连乐器都没碰过。"
+     },
+     "clip": "a0605b30ee5638b416c9ed5d917dcfd7"
+    }
+   ],
+   "match": [
+    "に至っては"
+   ],
+   "mistake": {
+    "wrong": "兄も成績が悪いが、弟に至るは全科目不合格だ。",
+    "right": "兄も成績が悪いが、弟に至っては全科目不合格だ。",
+    "why": {
+     "en": "The fixed form is に至っては, with the て-form.",
+     "de": "Die feste Form lautet に至っては, mit て-Form.",
+     "zh": "固定形式是に至っては，要用て形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G193",
+    "label": "～ときたら",
+    "text": {
+     "en": "ときたら just complains about X; に至っては ranks X as the worst of several.",
+     "de": "ときたら klagt über X; に至っては nennt X als schlimmsten von mehreren.",
+     "zh": "ときたら是抱怨X；に至っては指X是其中最甚的。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G197",
+   "label": "ひいては",
+   "gist": {
+    "en": "And by extension: a small thing leads to a wider one.",
+    "de": "Und damit letztlich auch: Kleines wirkt ins Große.",
+    "zh": "进而：由小范围波及更大范围。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "near effect",
+       "de": "nähere Wirkung",
+       "zh": "直接影响"
+      }
+     },
+     {
+      "tl": "、ひいては"
+     },
+     {
+      "slot": {
+       "en": "wider effect",
+       "de": "weitere Wirkung",
+       "zh": "更大影响"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Ursache",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "が、ひいては"
+     },
+     {
+      "slot": {
+       "en": "wider good or harm",
+       "de": "größere Folge",
+       "zh": "更大的结果"
+      }
+     },
+     {
+      "tl": "につながる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Widening steps: person → company → society",
+     "de": "Stufen: Einzelner → Firma → Gesellschaft",
+     "zh": "逐层扩大：个人→公司→社会"
+    },
+    {
+     "en": "Formal speeches and business writing",
+     "de": "Reden und Geschäftstexte",
+     "zh": "正式演讲和商务文章"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G197#1",
+     "tl": "安全な運行が、ひいては地域の信頼につながると考えております。",
+     "tr": {
+      "en": "We believe that safe operation leads, by extension, to the trust of the community.",
+      "de": "Wir sind überzeugt, dass sicherer Betrieb letztlich zum Vertrauen der Region führt.",
+      "zh": "我们认为安全运行进而能赢得地区的信赖。"
+     },
+     "clip": "5dda7f95711a2a25da8c0a9a1ffd2a1e"
+    },
+    {
+     "ctx": "ja.gram.G197#2",
+     "tl": "一件の苦情への対応が、ひいては会社全体の評価を左右します。",
+     "tr": {
+      "en": "How one complaint is handled affects, by extension, the reputation of the whole company.",
+      "de": "Der Umgang mit einer einzigen Beschwerde beeinflusst letztlich den Ruf des ganzen Unternehmens.",
+      "zh": "对一件投诉的处理，进而会影响整个公司的评价。"
+     },
+     "clip": "a5237302f2863af274c001a7d4e01f6c"
+    },
+    {
+     "ctx": "ja.gram.G197#4",
+     "tl": "調達先の分散は、ひいては供給の安定につながるとされる。",
+     "tr": {
+      "en": "Diversifying suppliers is said to lead, by extension, to a stable supply.",
+      "de": "Eine breitere Lieferantenbasis soll letztlich zu einer stabilen Versorgung führen.",
+      "zh": "据称分散采购来源，进而有助于稳定供应。"
+     },
+     "clip": "2d5e0c94b013bb5875dd7a6e2b43da0b"
+    }
+   ],
+   "match": [
+    "ひいては"
+   ],
+   "mistake": {
+    "wrong": "個人の努力が、ひいてに社会の発展につながる。",
+    "right": "個人の努力が、ひいては社会の発展につながる。",
+    "why": {
+     "en": "The word is a fixed unit: ひいては.",
+     "de": "Das Wort ist fest: ひいては.",
+     "zh": "这是固定词：ひいては。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF101",
+    "label": "さらに",
+    "text": {
+     "en": "さらに just adds more; ひいては says the second follows from the first.",
+     "de": "さらに fügt nur hinzu; ひいては: das Zweite folgt aus dem Ersten.",
+     "zh": "さらに只是追加；ひいては表示后者由前者引出。"
+    }
+   }
+  }
+ ]
+}

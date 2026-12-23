@@ -1,0 +1,889 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.FU",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Talking about the future",
+  "de": "Über die Zukunft sprechen",
+  "zh": "谈论将来"
+ },
+ "purpose": {
+  "en": "French has a near future, a simple future and a future that looks back. Choose by how you see the event.",
+  "de": "Französisch hat ein nahes, ein einfaches und ein vollendetes Futur. Entscheidend ist, wie du das Ereignis siehst.",
+  "zh": "法语有最近将来时、简单将来时和先将来时，取决于你怎么看这件事。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "形式"
+   },
+   {
+    "en": "Feeling",
+    "de": "Wirkung",
+    "zh": "语感"
+   },
+   {
+    "tl": "il / elle"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "futur proche"
+    },
+    {
+     "en": "soon, planned",
+     "de": "bald, geplant",
+     "zh": "即将、已计划"
+    },
+    {
+     "tl": "il va finir"
+    }
+   ],
+   [
+    {
+     "tl": "futur simple"
+    },
+    {
+     "en": "promise, later",
+     "de": "Versprechen, später",
+     "zh": "承诺、较晚"
+    },
+    {
+     "tl": "il finira"
+    }
+   ],
+   [
+    {
+     "tl": "futur antérieur"
+    },
+    {
+     "en": "done by then",
+     "de": "bis dahin fertig",
+     "zh": "届时已完成"
+    },
+    {
+     "tl": "il aura fini"
+    }
+   ],
+   [
+    {
+     "tl": "conditionnel"
+    },
+    {
+     "en": "reportedly",
+     "de": "angeblich",
+     "zh": "据说"
+    },
+    {
+     "tl": "il finirait"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF021",
+   "label": "aller + infinitif",
+   "gist": {
+    "en": "What is about to happen or already planned.",
+    "de": "Was gleich passiert oder schon geplant ist.",
+    "zh": "即将发生或已经计划好的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "aller (present)",
+       "de": "aller (Präsens)",
+       "zh": "aller 现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je vais"
+     },
+     {
+      "tl": "partir"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plans: I have decided it",
+     "de": "Pläne: schon beschlossen",
+     "zh": "计划：已经决定的事"
+    },
+    {
+     "en": "Signs: you can see it coming",
+     "de": "Anzeichen: man sieht es kommen",
+     "zh": "迹象：眼看就要发生"
+    },
+    {
+     "en": "Normal choice in everyday speech",
+     "de": "Die übliche Wahl im Alltag",
+     "zh": "日常口语的常用说法"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF021#1",
+     "tl": "Notre boutique va fermer plus tôt le vingt-quatre décembre.",
+     "tr": {
+      "en": "Our shop is going to close earlier on the twenty-fourth of December.",
+      "de": "Unser Laden wird am vierundzwanzigsten Dezember früher schließen.",
+      "zh": "我们的商店十二月二十四日将提前关门。"
+     },
+     "clip": "aaefc9b32c89e3476c2e0cfe3010f578"
+    },
+    {
+     "ctx": "fr.gram.FF021#2",
+     "tl": "Regarde le ciel, il va pleuvoir cet après-midi.",
+     "tr": {
+      "en": "Look at the sky, it's going to rain this afternoon.",
+      "de": "Schau dir den Himmel an, heute Nachmittag wird es regnen.",
+      "zh": "看看天空，今天下午要下雨了。"
+     },
+     "clip": "f958e03728bcb81ee2ed9fd4139e35dc"
+    },
+    {
+     "ctx": "fr.gram.FF021#4",
+     "tl": "Nous allons livrer votre commande vendredi matin.",
+     "tr": {
+      "en": "We are going to deliver your order on Friday morning.",
+      "de": "Wir werden Ihre Bestellung am Freitagmorgen liefern.",
+      "zh": "我们将在星期五上午送达您的订单。"
+     },
+     "clip": "e617d556dce0dd4cfdba9e326e0ae48c"
+    }
+   ],
+   "match": [
+    "\\b(vais|vas|va|allons|allez|vont)\\b \\w+(er|ir|re|oir)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je vais à partir.",
+    "right": "Je vais partir.",
+    "why": {
+     "en": "No à between aller and the infinitive.",
+     "de": "Zwischen aller und Infinitiv steht kein à.",
+     "zh": "aller 和动词原形之间不加 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF023",
+    "label": "futur simple",
+    "text": {
+     "en": "futur simple is more distant, formal or a promise.",
+     "de": "Das futur simple ist ferner, förmlicher oder ein Versprechen.",
+     "zh": "简单将来时更远、更正式，或表示承诺。"
+    }
+   },
+   "hook": {
+    "en": "Go + verb: you are already on your way.",
+    "de": "Gehen + Verb: man ist schon unterwegs.",
+    "zh": "aller + 动词：事情已经在路上。"
+   },
+   "note": {
+    "en": "In speech both futures often fit. The difference is tone more than time.",
+    "de": "Gesprochen passen oft beide Formen. Der Unterschied ist eher der Ton als die Zeit.",
+    "zh": "口语中两种将来时常可互换，差别更多在语气而非时间。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF022",
+   "label": "demain · dans deux jours",
+   "gist": {
+    "en": "Words that say when in the future.",
+    "de": "Wörter, die sagen, wann in der Zukunft.",
+    "zh": "说明将来什么时候的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dans"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时间段"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "week, month…",
+       "de": "Woche, Monat …",
+       "zh": "周、月……"
+      }
+     },
+     {
+      "tl": "prochain(e)"
+     }
+    ],
+    [
+     {
+      "tl": "demain · dès janvier"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dans deux jours: two days from now",
+     "de": "dans deux jours: in zwei Tagen (von jetzt an)",
+     "zh": "dans deux jours：两天后"
+    },
+    {
+     "en": "en deux jours: it takes two days",
+     "de": "en deux jours: innerhalb von zwei Tagen",
+     "zh": "en deux jours：用两天时间"
+    },
+    {
+     "en": "la semaine prochaine: no preposition",
+     "de": "la semaine prochaine: ohne Präposition",
+     "zh": "la semaine prochaine：不加介词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF022#2",
+     "tl": "La nouvelle boulangerie ouvre lundi prochain, tu viens avec moi ?",
+     "tr": {
+      "en": "The new bakery opens next Monday, are you coming with me?",
+      "de": "Die neue Bäckerei öffnet nächsten Montag, kommst du mit?",
+      "zh": "新面包店下周一开业，你和我一起去吗？"
+     },
+     "clip": "f23091b0e84880002ca7fcb8fb29341e"
+    },
+    {
+     "ctx": "fr.gram.FF022#3",
+     "tl": "Je t'envoie la commande dans deux jours, d'accord ?",
+     "tr": {
+      "en": "I'll send you the order in two days, OK?",
+      "de": "Ich schicke dir die Bestellung in zwei Tagen, einverstanden?",
+      "zh": "我两天后把订单发给你，好吗？"
+     },
+     "clip": "b4f03e31744db66fadb150fd0e2d6d53"
+    },
+    {
+     "ctx": "fr.gram.FF022#4",
+     "tl": "La production du nouveau modèle commence l'année prochaine.",
+     "tr": {
+      "en": "Production of the new model starts next year.",
+      "de": "Die Produktion des neuen Modells beginnt nächstes Jahr.",
+      "zh": "新型号明年开始生产。"
+     },
+     "clip": "f170ca763f6dbc8ce528b22689f31184"
+    }
+   ],
+   "match": [
+    "\\b([Dd]emain|prochain\\w*|dans|[Cc]ette semaine)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je viens en deux jours.",
+    "right": "Je viens dans deux jours.",
+    "why": {
+     "en": "For “two days from now” French uses dans, not en.",
+     "de": "„In zwei Tagen“ (ab jetzt) heißt dans, nicht en.",
+     "zh": "表示“两天后”用 dans，不用 en。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF021",
+    "label": "futur proche",
+    "text": {
+     "en": "The time word can go with either future, or even the present.",
+     "de": "Die Zeitangabe passt zu beiden Futurformen, sogar zum Präsens.",
+     "zh": "时间词可搭配两种将来时，甚至现在时。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF023",
+   "label": "-ai, -as, -a",
+   "gist": {
+    "en": "A simple future for promises, forecasts and plans further off.",
+    "de": "Einfaches Futur für Versprechen, Prognosen und Fernes.",
+    "zh": "简单将来时：承诺、预测和较远的计划。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "-ai -as -a -ons -ez -ont"
+     }
+    ],
+    [
+     {
+      "tl": "être → ser-"
+     },
+     {
+      "tl": "avoir → aur-"
+     }
+    ],
+    [
+     {
+      "tl": "aller → ir-"
+     },
+     {
+      "tl": "faire → fer-"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Promises and announcements",
+     "de": "Versprechen und Ankündigungen",
+     "zh": "承诺和通告"
+    },
+    {
+     "en": "Forecasts, rules, formal writing",
+     "de": "Prognosen, Regeln, förmliche Texte",
+     "zh": "预报、规定、书面语"
+    },
+    {
+     "en": "-re verbs drop the e: vendre → je vendrai",
+     "de": "Verben auf -re verlieren das e: vendre → je vendrai",
+     "zh": "-re 动词去掉 e：vendre → je vendrai"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF023#2",
+     "tl": "Le fournisseur m'a promis: «Je vous livrerai les pièces demain.»",
+     "tr": {
+      "en": "The supplier promised me: 'I will deliver the parts to you tomorrow.'",
+      "de": "Der Lieferant hat mir versprochen: „Ich werde Ihnen die Teile morgen liefern.“",
+      "zh": "供应商向我保证：“我明天把零件给您送到。”"
+     },
+     "clip": "882d4c30e21c77b27bed157bdadbe234"
+    },
+    {
+     "ctx": "fr.gram.FF023#3",
+     "tl": "Le nouveau contrôle sera obligatoire pour tous les lots dès janvier.",
+     "tr": {
+      "en": "The new check will be mandatory for all batches from January.",
+      "de": "Die neue Kontrolle wird ab Januar für alle Chargen Pflicht sein.",
+      "zh": "从一月起，所有批次都必须进行这项新检验。"
+     },
+     "clip": "9e4bf857bc2fcd1bdd33b938a0571b5a"
+    },
+    {
+     "ctx": "fr.gram.FF023#4",
+     "tl": "L'année prochaine, nous travaillerons dans un bureau plus grand.",
+     "tr": {
+      "en": "Next year we will work in a bigger office.",
+      "de": "Nächstes Jahr werden wir in einem größeren Büro arbeiten.",
+      "zh": "明年我们将在更大的办公室工作。"
+     },
+     "clip": "40a6730ca5838c58bd160fe703d0d559"
+    }
+   ],
+   "match": [
+    "\\w+(rai|ras|ra|rons|rez|ront)\\b"
+   ],
+   "mistake": {
+    "wrong": "Demain, je travaillera.",
+    "right": "Demain, je travaillerai.",
+    "why": {
+     "en": "je takes -ai; -a is for il and elle.",
+     "de": "Zu je gehört -ai; -a zu il und elle.",
+     "zh": "je 用 -ai；-a 用于 il 和 elle。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF021",
+    "label": "futur proche",
+    "text": {
+     "en": "futur proche sounds closer and more everyday.",
+     "de": "Das futur proche klingt näher und alltäglicher.",
+     "zh": "最近将来时听起来更近、更口语。"
+    }
+   },
+   "hook": {
+    "en": "Infinitive + the endings of avoir.",
+    "de": "Infinitiv + Endungen von avoir.",
+    "zh": "动词原形 + avoir 的词尾。"
+   }
+  },
+  {
+   "unit": "fr.gram.FU01",
+   "label": "ser- aur- ir- fer-",
+   "gist": {
+    "en": "The frequent verbs with their own future stem.",
+    "de": "Häufige Verben mit eigenem Futurstamm.",
+    "zh": "常用动词的特殊将来时词干。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pouvoir → pourr-"
+     },
+     {
+      "tl": "vouloir → voudr-"
+     }
+    ],
+    [
+     {
+      "tl": "venir → viendr-"
+     },
+     {
+      "tl": "voir → verr-"
+     }
+    ],
+    [
+     {
+      "tl": "devoir → devr-"
+     },
+     {
+      "tl": "falloir → faudr-"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only the stem is irregular; the endings are always the same",
+     "de": "Nur der Stamm ist unregelmäßig, die Endungen nie",
+     "zh": "只有词干不规则，词尾不变"
+    },
+    {
+     "en": "The stem always ends in r",
+     "de": "Der Stamm endet immer auf r",
+     "zh": "词干总是以 r 结尾"
+    },
+    {
+     "en": "The conditional uses the same stems",
+     "de": "Der Konditional nutzt dieselben Stämme",
+     "zh": "条件式用同样的词干"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FU01#2",
+     "tl": "La marchandise sera prête jeudi, et le transporteur viendra la chercher à huit heures.",
+     "tr": {
+      "en": "The goods will be ready on Thursday, and the carrier will come to collect them at eight.",
+      "de": "Die Ware ist am Donnerstag fertig, und der Spediteur holt sie um acht Uhr ab.",
+      "zh": "货物周四备好，承运商八点来取货。"
+     },
+     "clip": "2060212a85b4f7289c9075a4351f4cd1"
+    },
+    {
+     "ctx": "fr.gram.FU01#4",
+     "tl": "Je serai à Bordeaux lundi et mardi, on pourra dîner ensemble si tu veux.",
+     "tr": {
+      "en": "I'll be in Bordeaux on Monday and Tuesday, we can have dinner together if you like.",
+      "de": "Ich bin Montag und Dienstag in Bordeaux, wir können zusammen zu Abend essen, wenn du willst.",
+      "zh": "我周一和周二在波尔多，你愿意的话我们可以一起吃晚饭。"
+     },
+     "clip": "88e8623341925f8052162557eb4e36fe"
+    },
+    {
+     "ctx": "fr.gram.FU01#7",
+     "tl": "Demain, il fera beau le matin, mais il y aura de la pluie le soir.",
+     "tr": {
+      "en": "Tomorrow it will be fine in the morning, but there will be rain in the evening.",
+      "de": "Morgen wird es vormittags schön, aber abends gibt es Regen.",
+      "zh": "明天上午天气晴朗，但晚上会下雨。"
+     },
+     "clip": "512c3439bb6f28df37c79270bba05f4c"
+    }
+   ],
+   "match": [
+    "\\b\\w*(ser|aur|ir|fer|pourr|voudr|viendr|verr|devr|faudr)(ai|as|a|ons|ez|ont)\\b"
+   ],
+   "mistake": {
+    "wrong": "Je pourrerai venir.",
+    "right": "Je pourrai venir.",
+    "why": {
+     "en": "pouvoir has the stem pourr-; add only -ai.",
+     "de": "pouvoir hat den Stamm pourr-; nur -ai anhängen.",
+     "zh": "pouvoir 的词干是 pourr-，只加 -ai。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF023",
+    "label": "futur simple",
+    "text": {
+     "en": "Regular verbs keep the infinitive as stem.",
+     "de": "Regelmäßige Verben behalten den Infinitiv als Stamm.",
+     "zh": "规则动词用原形作词干。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FU02",
+   "label": "aura fini · sera parti",
+   "gist": {
+    "en": "What will be finished by then, or what probably happened.",
+    "de": "Was bis dahin fertig ist oder wohl passiert ist.",
+    "zh": "到那时已完成的事，或对过去的推测。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "aur- / ser- form",
+       "de": "Form von aur-/ser-",
+       "zh": "aur-/ser- 形式"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il aura"
+     },
+     {
+      "tl": "fini"
+     }
+    ],
+    [
+     {
+      "tl": "ils seront"
+     },
+     {
+      "tl": "partis"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Done before another future moment",
+     "de": "Vor einem anderen künftigen Moment fertig",
+     "zh": "在另一个将来时刻之前完成"
+    },
+    {
+     "en": "A guess: Il aura oublié = he must have forgotten",
+     "de": "Vermutung: Il aura oublié = er hat es wohl vergessen",
+     "zh": "推测：Il aura oublié = 他大概忘了"
+    },
+    {
+     "en": "With être the participle agrees: elle sera partie",
+     "de": "Mit être wird angeglichen: elle sera partie",
+     "zh": "用 être 时分词要配合：elle sera partie"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FU02#2",
+     "tl": "Quand j'aurai trouvé une robe, on ira boire un café.",
+     "tr": {
+      "en": "When I've found a dress, we'll go and have a coffee.",
+      "de": "Wenn ich ein Kleid gefunden habe, gehen wir einen Kaffee trinken.",
+      "zh": "等我找到一条裙子，我们就去喝咖啡。"
+     },
+     "clip": "3d0548744a917250fd3c8743e465d365"
+    },
+    {
+     "ctx": "fr.gram.FU02#3",
+     "tl": "D'ici la fin de la semaine, la neige aura fondu.",
+     "tr": {
+      "en": "By the end of the week, the snow will have melted.",
+      "de": "Bis Ende der Woche wird der Schnee geschmolzen sein.",
+      "zh": "到本周末，雪就会融化了。"
+     },
+     "clip": "51db1bd682b6a549b8f2775652828c80"
+    },
+    {
+     "ctx": "fr.gram.FU02#4",
+     "tl": "Les voisins ne répondent pas, ils seront partis en vacances.",
+     "tr": {
+      "en": "The neighbours aren't answering; they must have gone on holiday.",
+      "de": "Die Nachbarn antworten nicht, sie werden wohl in den Urlaub gefahren sein.",
+      "zh": "邻居们没回应，大概是去度假了。"
+     },
+     "clip": "e630665cc0f261e12b87905e13930515"
+    }
+   ],
+   "match": [
+    "\\b(aurai|auras|aura|aurons|aurez|auront|serai|seras|sera|serons|serez|seront) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Quand il a fini, on mangera.",
+    "right": "Quand il aura fini, on mangera.",
+    "why": {
+     "en": "Finished before a future action: futur antérieur.",
+     "de": "Vor einer künftigen Handlung fertig: futur antérieur.",
+     "zh": "在将来动作前完成，用先将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF023",
+    "label": "futur simple",
+    "text": {
+     "en": "futur simple is the later event; this one comes first.",
+     "de": "Das futur simple ist das spätere Ereignis; dieses kommt zuerst.",
+     "zh": "简单将来时是后发生的事，先将来时是先发生的。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FU03",
+   "label": "quand + futur",
+   "gist": {
+    "en": "After quand, dès que and lorsque, a future event takes the future.",
+    "de": "Nach quand, dès que und lorsque steht für Künftiges das Futur.",
+    "zh": "quand、dès que、lorsque 后，将来的事用将来时。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quand / dès que"
+     },
+     {
+      "slot": {
+       "en": "future",
+       "de": "Futur",
+       "zh": "将来时"
+      }
+     },
+     {
+      "slot": {
+       "en": "future",
+       "de": "Futur",
+       "zh": "将来时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "future",
+       "de": "Futur",
+       "zh": "将来时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Triggers: quand, lorsque, dès que, aussitôt que, une fois que",
+     "de": "Auslöser: quand, lorsque, dès que, aussitôt que, une fois que",
+     "zh": "触发词：quand、lorsque、dès que、aussitôt que、une fois que"
+    },
+    {
+     "en": "English and German often use the present here; standard French uses the future",
+     "de": "Deutsch und Englisch nehmen oft das Präsens, Standardfranzösisch das Futur",
+     "zh": "英语、德语常用现在时，规范法语用将来时"
+    },
+    {
+     "en": "After si (if) there is no future",
+     "de": "Nach si (falls) steht kein Futur",
+     "zh": "si（如果）后不用将来时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FU03#1",
+     "tl": "Je t'appelle dès que le médecin me donnera un rendez-vous.",
+     "tr": {
+      "en": "I'll call you as soon as the doctor gives me an appointment.",
+      "de": "Ich rufe dich an, sobald der Arzt mir einen Termin gibt.",
+      "zh": "医生一给我预约，我就给你打电话。"
+     },
+     "clip": "1802257006641002bd05b77b6b3c0182"
+    },
+    {
+     "ctx": "fr.gram.FU03#3",
+     "tl": "Une fois que le camion sera chargé, le chauffeur partira pour Lyon.",
+     "tr": {
+      "en": "Once the truck is loaded, the driver will leave for Lyon.",
+      "de": "Sobald der Lkw beladen ist, fährt der Fahrer nach Lyon.",
+      "zh": "卡车一装好货，司机就会出发去里昂。"
+     },
+     "clip": "e57bb2f263beef599d64a666a324af9f"
+    },
+    {
+     "ctx": "fr.gram.FU03#4",
+     "tl": "Quand tu verras la couleur de ce thé, tu comprendras pourquoi je l'adore.",
+     "tr": {
+      "en": "When you see the colour of this tea, you'll understand why I love it.",
+      "de": "Wenn du die Farbe dieses Tees siehst, wirst du verstehen, warum ich ihn liebe.",
+      "zh": "等你看到这茶的颜色，你就会明白我为什么那么喜欢它。"
+     },
+     "clip": "992484f70f328ab0fb92b44e10debd57"
+    }
+   ],
+   "match": [
+    "\\b([Qq]uand|[Dd]ès que|[Ll]orsque|[Aa]ussitôt que|[Uu]ne fois que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quand je suis grand, je serai pilote.",
+    "right": "Quand je serai grand, je serai pilote.",
+    "why": {
+     "en": "Being grown up is still in the future, so the verb after quand is too.",
+     "de": "Das Großsein liegt noch in der Zukunft, also Futur nach quand.",
+     "zh": "长大是将来的事，quand 后也用将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FU02",
+    "label": "futur antérieur",
+    "text": {
+     "en": "If one action must be over first: dès que tu auras fini.",
+     "de": "Muss etwas erst abgeschlossen sein: dès que tu auras fini.",
+     "zh": "若一个动作须先完成：dès que tu auras fini。"
+    }
+   },
+   "hook": {
+    "en": "si never takes -rai.",
+    "de": "si nie mit -rai.",
+    "zh": "si 后面不接 -rai。"
+   },
+   "note": {
+    "en": "In casual speech you also hear the present for something close: Quand tu arrives, tu m'appelles.",
+    "de": "Locker gesprochen hört man für Nahes auch das Präsens: Quand tu arrives, tu m'appelles.",
+    "zh": "随意的口语里，近在眼前的事也会用现在时：Quand tu arrives, tu m'appelles."
+   }
+  },
+  {
+   "unit": "fr.gram.FU04",
+   "label": "il serait · il aurait",
+   "gist": {
+    "en": "The conditional reports news or guesses that are not confirmed.",
+    "de": "Der Konditional meldet Unbestätigtes und Vermutetes.",
+    "zh": "条件式表示未经证实的消息或推测。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     },
+     {
+      "slot": {
+       "en": "= reportedly (now)",
+       "de": "= angeblich (jetzt)",
+       "zh": "= 据说（现在）"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "aurait / serait"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "News: Le ministre serait en route",
+     "de": "Nachrichten: Le ministre serait en route",
+     "zh": "新闻：Le ministre serait en route"
+    },
+    {
+     "en": "Past rumour: auraient vendu = they apparently sold",
+     "de": "Gerücht über Früheres: auraient vendu = sollen verkauft haben",
+     "zh": "过去的传闻：auraient vendu = 据说卖了"
+    },
+    {
+     "en": "Often with selon, d’après, il paraît que",
+     "de": "Oft mit selon, d’après, il paraît que",
+     "zh": "常与 selon、d’après、il paraît que 连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FU04#1",
+     "tl": "D'après le commercial, la commande serait déjà partie de l'entrepôt ce matin.",
+     "tr": {
+      "en": "According to the sales rep, the order has reportedly already left the warehouse this morning.",
+      "de": "Laut dem Vertriebler soll die Bestellung heute Morgen schon das Lager verlassen haben.",
+      "zh": "据销售说，订单今天早上好像已经从仓库发出了。"
+     },
+     "clip": "e7c009675ada126bf0813e8b58d591be"
+    },
+    {
+     "ctx": "fr.gram.FU04#4",
+     "tl": "D'après ma sœur, nos cousins auraient vendu leur maison de campagne.",
+     "tr": {
+      "en": "According to my sister, our cousins have apparently sold their country house.",
+      "de": "Laut meiner Schwester sollen unsere Cousins ihr Landhaus verkauft haben.",
+      "zh": "听我姐姐说，我们的表亲好像把乡下的房子卖了。"
+     },
+     "clip": "3d66c0f4b213ff5d8dac322a2076f68b"
+    },
+    {
+     "ctx": "fr.gram.FU04#5",
+     "tl": "Il paraît que Léa aurait trouvé un nouveau poste à Bordeaux!",
+     "tr": {
+      "en": "Apparently Léa has found a new job in Bordeaux!",
+      "de": "Angeblich hat Léa eine neue Stelle in Bordeaux gefunden!",
+      "zh": "听说莱娅在波尔多找到了新工作！"
+     },
+     "clip": "edc026173c63bb4330a47315f7d9a297"
+    }
+   ],
+   "match": [
+    "\\b\\w*(r)(ais|ait|ions|iez|aient)\\b"
+   ],
+   "mistake": {
+    "wrong": "Selon la radio, il sera malade.",
+    "right": "Selon la radio, il serait malade.",
+    "why": {
+     "en": "An unconfirmed report takes the conditional, not the future.",
+     "de": "Eine unbestätigte Meldung steht im Konditional, nicht im Futur.",
+     "zh": "未证实的消息用条件式，不用将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FU02",
+    "label": "futur antérieur",
+    "text": {
+     "en": "Il aura oublié is your own guess; il aurait oublié passes on what others say.",
+     "de": "Il aura oublié ist die eigene Vermutung; il aurait oublié gibt Gehörtes weiter.",
+     "zh": "Il aura oublié 是自己的推测；il aurait oublié 是转述他人。"
+    }
+   },
+   "note": {
+    "en": "The conditional is also used for polite requests; the context tells which is meant.",
+    "de": "Der Konditional dient auch höflichen Bitten; der Kontext entscheidet.",
+    "zh": "条件式也用于礼貌请求，要看语境。"
+   }
+  }
+ ]
+}

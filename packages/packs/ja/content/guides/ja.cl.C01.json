@@ -1,0 +1,2570 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C01",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Giving reasons",
+  "de": "Gründe nennen",
+  "zh": "说明原因"
+ },
+ "purpose": {
+  "en": "How to say why: from everyday から and ので to formal and literary forms. The choice shows politeness, blame, thanks or style.",
+  "de": "Warum etwas so ist: von から und ので bis zu förmlichen Formen. Die Wahl zeigt Höflichkeit, Vorwurf, Dank oder Stil.",
+  "zh": "如何说明原因：从日常的から、ので到正式书面的说法。选哪个，体现礼貌、责怪、感谢或文体。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Tone",
+    "de": "Ton",
+    "zh": "语感"
+   },
+   {
+    "en": "Use it for",
+    "de": "Wofür",
+    "zh": "用途"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "から"
+    },
+    {
+     "en": "direct",
+     "de": "direkt",
+     "zh": "直接"
+    },
+    {
+     "en": "own reason, requests",
+     "de": "eigener Grund, Bitten",
+     "zh": "自己的理由、请求"
+    }
+   ],
+   [
+    {
+     "tl": "ので"
+    },
+    {
+     "en": "soft, polite",
+     "de": "sanft, höflich",
+     "zh": "委婉礼貌"
+    },
+    {
+     "en": "explaining, apologising",
+     "de": "Erklären, Entschuldigen",
+     "zh": "解释、道歉"
+    }
+   ],
+   [
+    {
+     "tl": "〜て"
+    },
+    {
+     "en": "light",
+     "de": "beiläufig",
+     "zh": "轻微"
+    },
+    {
+     "en": "feelings, trouble",
+     "de": "Gefühle, Probleme",
+     "zh": "心情、困难"
+    }
+   ],
+   [
+    {
+     "tl": "ため"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    },
+    {
+     "en": "notices, reports",
+     "de": "Meldungen, Berichte",
+     "zh": "通知、报告"
+    }
+   ],
+   [
+    {
+     "tl": "おかげで"
+    },
+    {
+     "en": "grateful",
+     "de": "dankbar",
+     "zh": "感激"
+    },
+    {
+     "en": "good results",
+     "de": "gute Folgen",
+     "zh": "好结果"
+    }
+   ],
+   [
+    {
+     "tl": "せいで"
+    },
+    {
+     "en": "blaming",
+     "de": "vorwurfsvoll",
+     "zh": "责怪"
+    },
+    {
+     "en": "bad results",
+     "de": "schlechte Folgen",
+     "zh": "坏结果"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF062",
+   "label": "〜から",
+   "gist": {
+    "en": "Because: your own reason, said directly.",
+    "de": "Weil: dein eigener Grund, direkt gesagt.",
+    "zh": "因为：直接说出自己的理由。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "から、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reason first, then から, then the result",
+     "de": "Erst der Grund, dann から, dann die Folge",
+     "zh": "先说原因，接から，再说结果"
+    },
+    {
+     "en": "Also fine before a request or suggestion",
+     "de": "Auch vor Bitte oder Vorschlag möglich",
+     "zh": "后面可以接请求或提议"
+    },
+    {
+     "en": "After a noun or な-adjective add だ (or です)",
+     "de": "Nach Nomen oder な-Adjektiv kommt だ (oder です)",
+     "zh": "名词、な形容词后要加だ（或です）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF062#1",
+     "tl": "色が少し違いますから、もう一度検査しましょう。",
+     "tr": {
+      "en": "The colour is slightly off, so let's inspect it again.",
+      "de": "Die Farbe weicht etwas ab, also prüfen wir noch einmal.",
+      "zh": "颜色有点不一样，所以再检查一次吧。"
+     },
+     "clip": "552d4f3f73baf9c3f035f8c8caed5c77"
+    },
+    {
+     "ctx": "ja.gram.GF062#3",
+     "tl": "こちらは辛いですから、お気をつけください。",
+     "tr": {
+      "en": "This one is spicy, so please be careful.",
+      "de": "Das hier ist scharf, seien Sie also bitte vorsichtig.",
+      "zh": "这个很辣，请注意。"
+     },
+     "clip": "cfbb5d775e63cf288d24c1a68bb00773"
+    },
+    {
+     "ctx": "ja.gram.GF062#5",
+     "tl": "明日は雪だから、気をつけて来てね。",
+     "tr": {
+      "en": "It's going to snow tomorrow, so be careful coming over.",
+      "de": "Morgen schneit es, also komm vorsichtig her.",
+      "zh": "明天下雪，来的时候小心点哦。"
+     },
+     "clip": "bae1aaf0469d509702cceb52bb961540"
+    }
+   ],
+   "match": [
+    "から"
+   ],
+   "mistake": {
+    "wrong": "今日は休みから、会議はないよ。",
+    "right": "今日は休みだから、会議はないよ。",
+    "why": {
+     "en": "A noun needs だ before から. Without it, から means “from”.",
+     "de": "Nach einem Nomen braucht から ein だ. Ohne だ heißt から „von, ab“.",
+     "zh": "名词接から要加だ；不加的话，から就成了“从”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF065",
+    "label": "ので",
+    "text": {
+     "en": "ので sounds softer and more matter-of-fact than から.",
+     "de": "ので klingt sanfter und sachlicher als から.",
+     "zh": "ので比から更委婉、更客观。"
+    }
+   },
+   "hook": {
+    "en": "Japanese puts から after the reason, not before it.",
+    "de": "から steht hinter dem Grund, nicht davor.",
+    "zh": "から放在原因后面，不像“因为”放前面。"
+   },
+   "note": {
+    "en": "In polite talk ですから or ますから is common too.",
+    "de": "Höflich sagt man auch ですから oder ますから.",
+    "zh": "礼貌场合也常说ですから、ますから。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF063",
+   "label": "だから・それで・そのため",
+   "gist": {
+    "en": "“So, therefore” at the start of a new sentence.",
+    "de": "„Deshalb“ am Anfang eines neuen Satzes.",
+    "zh": "放在句首的“所以、因此”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "。だから、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "。ですから、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "。それで、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "。そのため、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "だから: casual; ですから: polite",
+     "de": "だから: locker; ですから: höflich",
+     "zh": "だから：随意；ですから：礼貌"
+    },
+    {
+     "en": "それで: tells what happened as a result",
+     "de": "それで: erzählt, was daraus wurde",
+     "zh": "それで：叙述事情的结果"
+    },
+    {
+     "en": "そのため: written and formal",
+     "de": "そのため: schriftlich und förmlich",
+     "zh": "そのため：书面、正式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF063#1",
+     "tl": "大雨で電車が止まりました。それで、会議に遅れます。",
+     "tr": {
+      "en": "The trains stopped because of heavy rain. So I'll be late for the meeting.",
+      "de": "Wegen Starkregen fahren die Züge nicht. Deshalb komme ich zu spät zur Besprechung.",
+      "zh": "因为大雨电车停了，所以开会会迟到。"
+     },
+     "clip": "a2cd689c28c702b8a3cf0098d8e2460e"
+    },
+    {
+     "ctx": "ja.gram.GF063#3",
+     "tl": "会場の予約が取れませんでした。そのため、練習は中止になりました。",
+     "tr": {
+      "en": "We could not book the venue. For that reason, practice was cancelled.",
+      "de": "Wir konnten den Raum nicht buchen. Deshalb wurde das Training abgesagt.",
+      "zh": "没能预约到场地，因此练习取消了。"
+     },
+     "clip": "f3586067870075a38f52868da6df9d44"
+    },
+    {
+     "ctx": "ja.gram.GF063#5",
+     "tl": "このラインは古いんだよ。だから、ミスが多いんだ。",
+     "tr": {
+      "en": "This line is old. That's why there are so many mistakes.",
+      "de": "Diese Linie ist alt. Darum gibt es so viele Fehler.",
+      "zh": "这条线很旧，所以错误很多。"
+     },
+     "clip": "905f6965e66d45f1e3e008e8e81e550e"
+    }
+   ],
+   "match": [
+    "だから",
+    "ですから",
+    "それで",
+    "そのため"
+   ],
+   "mistake": {
+    "wrong": "雨が降っています。それで、傘を持っていってください。",
+    "right": "雨が降っています。ですから、傘を持っていってください。",
+    "why": {
+     "en": "それで reports a result; it does not lead into a request. Use ですから or だから.",
+     "de": "それで berichtet eine Folge und leitet keine Bitte ein. Nimm ですから oder だから.",
+     "zh": "それで只叙述结果，不能引出请求；要用ですから或だから。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF062",
+    "label": "〜から",
+    "text": {
+     "en": "から joins the reason into one sentence; these start a new one.",
+     "de": "から bindet den Grund in einen Satz ein; diese beginnen einen neuen.",
+     "zh": "から把原因和结果连成一句；这些词另起一句。"
+    }
+   },
+   "note": {
+    "en": "To a boss or customer, だから can sound blunt. ですから or そのため is safer.",
+    "de": "Gegenüber Chefs oder Kunden kann だから schroff wirken. Sicherer: ですから oder そのため.",
+    "zh": "对上司或客户说だから显得生硬，用ですから或そのため更稳妥。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF064",
+   "label": "N＋で",
+   "gist": {
+    "en": "A noun with で names what caused an event.",
+    "de": "Nomen + で nennt die Ursache eines Ereignisses.",
+    "zh": "名词加で表示事情的起因。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "cause (noun)",
+       "de": "Ursache (Nomen)",
+       "zh": "原因（名词）"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "what happened",
+       "de": "was passierte",
+       "zh": "发生的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For accidents, weather, illness, breakdowns",
+     "de": "Für Unfälle, Wetter, Krankheit, Defekte",
+     "zh": "用于事故、天气、生病、故障等"
+    },
+    {
+     "en": "The result is something that happens, not a plan you choose",
+     "de": "Die Folge passiert einfach; sie ist kein eigener Vorsatz",
+     "zh": "结果是客观发生的事，而非主观打算"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF064#1",
+     "tl": "配送ミスで、商品が三日遅れて届きました。",
+     "tr": {
+      "en": "Due to a delivery error, the goods arrived three days late.",
+      "de": "Wegen eines Lieferfehlers kam die Ware drei Tage zu spät an.",
+      "zh": "由于配送失误，商品晚到了三天。"
+     },
+     "clip": "24e0c2773dc56609b698fdaee8c6cda8"
+    },
+    {
+     "ctx": "ja.gram.GF064#3",
+     "tl": "台風で、出荷が一日遅れる見込みです。",
+     "tr": {
+      "en": "Because of the typhoon, shipping is expected to be one day late.",
+      "de": "Wegen des Taifuns verzögert sich der Versand voraussichtlich um einen Tag.",
+      "zh": "由于台风，发货预计会推迟一天。"
+     },
+     "clip": "123b98d80489df397fbd1ceae27188d8"
+    },
+    {
+     "ctx": "ja.gram.GF064#4",
+     "tl": "機械の故障で、昨日の検査は中止になりました。",
+     "tr": {
+      "en": "Because of a machine breakdown, yesterday's inspection was cancelled.",
+      "de": "Wegen eines Maschinenausfalls wurde die gestrige Prüfung abgesagt.",
+      "zh": "由于机器故障，昨天的检查取消了。"
+     },
+     "clip": "29db70e38b1671e934bcd3a66ea6d9a5"
+    }
+   ],
+   "match": [
+    "で"
+   ],
+   "mistake": {
+    "wrong": "台風から、出荷が一日遅れました。",
+    "right": "台風で、出荷が一日遅れました。",
+    "why": {
+     "en": "A noun that causes an event takes で here, not から.",
+     "de": "Ein Nomen als Ursache bekommt hier で, nicht から.",
+     "zh": "名词作事情的原因时，这里用で，不用から。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF068",
+    "label": "N＋のため",
+    "text": {
+     "en": "のため says the same in a more formal, written way.",
+     "de": "のため sagt dasselbe förmlicher und schriftlicher.",
+     "zh": "のため意思相同，但更正式、更书面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF065",
+   "label": "〜ので・〜なので",
+   "gist": {
+    "en": "Because: a soft, polite way to give a reason.",
+    "de": "Weil: ein Grund, sanft und höflich genannt.",
+    "zh": "因为：委婉、客气地说明理由。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ので、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "なので、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Good for explanations, apologies and requests",
+     "de": "Gut für Erklärungen, Entschuldigungen, Bitten",
+     "zh": "适合解释、道歉和请求"
+    },
+    {
+     "en": "Nouns and な-adjectives take な",
+     "de": "Nomen und な-Adjektive brauchen な",
+     "zh": "名词和な形容词后要加な"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF065#1",
+     "tl": "台風が近づいておりますので、本日は早めに閉店いたします。",
+     "tr": {
+      "en": "As a typhoon is approaching, we will close early today.",
+      "de": "Da sich ein Taifun nähert, schließen wir heute früher.",
+      "zh": "由于台风临近，今天将提前关门。"
+     },
+     "clip": "b449bb72d0e3f16480f0fe056aa0db46"
+    },
+    {
+     "ctx": "ja.gram.GF065#3",
+     "tl": "在庫が少ないので、早めに注文しておいて。",
+     "tr": {
+      "en": "Stock is low, so place the order early.",
+      "de": "Der Bestand ist knapp, also bestell bitte frühzeitig.",
+      "zh": "库存不多了，早点下单吧。"
+     },
+     "clip": "e80dd9e7c406e1823815b1f418cd1a8f"
+    },
+    {
+     "ctx": "ja.gram.GF065#5",
+     "tl": "ガソリンが高いので、電車を使う人が増えています。",
+     "tr": {
+      "en": "Because petrol is expensive, more people are using trains.",
+      "de": "Weil Benzin teuer ist, fahren mehr Menschen mit dem Zug.",
+      "zh": "由于汽油贵，坐电车的人增加了。"
+     },
+     "clip": "74a3b78d5d4799e83e74fb8ac57324d9"
+    }
+   ],
+   "match": [
+    "ので"
+   ],
+   "mistake": {
+    "wrong": "私は学生ので、平日は忙しいです。",
+    "right": "私は学生なので、平日は忙しいです。",
+    "why": {
+     "en": "Before ので a noun needs な.",
+     "de": "Vor ので braucht ein Nomen な.",
+     "zh": "名词接ので时要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF062",
+    "label": "〜から",
+    "text": {
+     "en": "から puts your own reason forward more strongly.",
+     "de": "から stellt deinen Grund stärker heraus.",
+     "zh": "から更强调说话人自己的理由。"
+    }
+   },
+   "note": {
+    "en": "In business speech you often hear ですので and ますので.",
+    "de": "Im Geschäftston hört man oft ですので und ますので.",
+    "zh": "商务场合常说ですので、ますので。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF066",
+   "label": "〜て・〜なくて",
+   "gist": {
+    "en": "The て-form gives the cause of a feeling or trouble.",
+    "de": "Die て-Form nennt den Grund für ein Gefühl oder Problem.",
+    "zh": "て形说明某种心情或困境的原因。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "cause: て-form",
+       "de": "Ursache: て-Form",
+       "zh": "原因：て形"
+      }
+     },
+     {
+      "tl": "、"
+     },
+     {
+      "slot": {
+       "en": "feeling / trouble",
+       "de": "Gefühl / Problem",
+       "zh": "心情／困难"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词ない形词干"
+      }
+     },
+     {
+      "tl": "なくて、"
+     },
+     {
+      "slot": {
+       "en": "feeling / trouble",
+       "de": "Gefühl / Problem",
+       "zh": "心情／困难"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical endings: すみません, うれしい, 困りました",
+     "de": "Typisch danach: すみません, うれしい, 困りました",
+     "zh": "后面常接すみません、うれしい、困りました"
+    },
+    {
+     "en": "Not before requests, invitations or your own plans",
+     "de": "Nicht vor Bitten, Einladungen oder eigenen Vorhaben",
+     "zh": "后面不能接请求、邀请或自己的打算"
+    },
+    {
+     "en": "い-adjectives: くて; nouns and な-adjectives: で",
+     "de": "い-Adjektive: くて; Nomen und な-Adjektive: で",
+     "zh": "い形容词用くて；名词和な形容词用で"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF066#1",
+     "tl": "荷物の到着が遅れて、申し訳ありません。",
+     "tr": {
+      "en": "We apologise that the delivery of the package is late.",
+      "de": "Wir entschuldigen uns, dass das Paket verspätet ankommt.",
+      "zh": "货物迟到了，非常抱歉。"
+     },
+     "clip": "034c9cb910d8227b17942aefcbe18202"
+    },
+    {
+     "ctx": "ja.gram.GF066#2",
+     "tl": "初めてのお茶がおいしくて、びっくりしました。",
+     "tr": {
+      "en": "I was surprised at how good the tea was the first time.",
+      "de": "Der Tee war beim ersten Mal so gut, dass ich überrascht war.",
+      "zh": "第一次喝的茶很好喝，我吃了一惊。"
+     },
+     "clip": "51af5f7e48e921d70efe0c3e007e1aab"
+    },
+    {
+     "ctx": "ja.gram.GF066#5",
+     "tl": "説明がよく分からなくて、とても困りました。",
+     "tr": {
+      "en": "I couldn't understand the explanation well and had real trouble.",
+      "de": "Ich habe die Erklärung nicht richtig verstanden und hatte große Probleme.",
+      "zh": "说明看不太懂，我很为难。"
+     },
+     "clip": "3c3692556de12b36dc21d1fae348bf20"
+    }
+   ],
+   "match": [
+    "て",
+    "で"
+   ],
+   "mistake": {
+    "wrong": "お茶がおいしいで、びっくりしました。",
+    "right": "お茶がおいしくて、びっくりしました。",
+    "why": {
+     "en": "An い-adjective links with くて, never with いで.",
+     "de": "Ein い-Adjektiv verbindet mit くて, nie mit いで.",
+     "zh": "い形容词要变成くて来连接，不能说いで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF065",
+    "label": "ので",
+    "text": {
+     "en": "Use ので when a request or decision follows.",
+     "de": "Folgt eine Bitte oder Entscheidung, nimm ので.",
+     "zh": "后面要接请求或决定时，用ので。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF067",
+   "label": "〜おかげで・〜せいで",
+   "gist": {
+    "en": "おかげで thanks for a good result; せいで blames for a bad one.",
+    "de": "おかげで dankt für Gutes; せいで gibt Schuld für Schlechtes.",
+    "zh": "おかげで表感谢，せいで表怪罪。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "おかげで、"
+     },
+     {
+      "slot": {
+       "en": "good result",
+       "de": "gute Folge",
+       "zh": "好结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "せいで、"
+     },
+     {
+      "slot": {
+       "en": "bad result",
+       "de": "schlechte Folge",
+       "zh": "坏结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のおかげで / のせいで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "おかげで: it helped, you are grateful",
+     "de": "おかげで: es hat geholfen, du bist dankbar",
+     "zh": "おかげで：多亏了，心怀感激"
+    },
+    {
+     "en": "せいで: it caused trouble",
+     "de": "せいで: es hat Ärger gemacht",
+     "zh": "せいで：都怪它，带来麻烦"
+    },
+    {
+     "en": "Nouns take の, な-adjectives take な",
+     "de": "Nomen mit の, な-Adjektive mit な",
+     "zh": "名词加の，な形容词加な"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF067#1",
+     "tl": "友達が手伝ってくれたおかげで、早く終わりました。",
+     "tr": {
+      "en": "Thanks to my friend's help, I finished early.",
+      "de": "Dank der Hilfe meines Freundes war ich früh fertig.",
+      "zh": "多亏朋友帮忙，很早就做完了。"
+     },
+     "clip": "807e64c714e94bc38b73a6bf3df1a299"
+    },
+    {
+     "ctx": "ja.gram.GF067#2",
+     "tl": "寝坊したせいで、予約の時間に遅れた。",
+     "tr": {
+      "en": "Because I overslept, I was late for my appointment.",
+      "de": "Weil ich verschlafen habe, kam ich zu spät zu meinem Termin.",
+      "zh": "因为睡过头，我比预约的时间晚到了。"
+     },
+     "clip": "8afa43731bd7cbc34b891db1cae170e0"
+    },
+    {
+     "ctx": "ja.gram.GF067#3",
+     "tl": "このソフトのおかげで、仕事がとても楽になりました。",
+     "tr": {
+      "en": "Thanks to this software, my work has become much easier.",
+      "de": "Dank dieser Software ist meine Arbeit viel leichter geworden.",
+      "zh": "多亏了这个软件，工作轻松多了。"
+     },
+     "clip": "2efce0c324b70bce48ecd7989eccfa31"
+    }
+   ],
+   "match": [
+    "おかげで",
+    "せいで"
+   ],
+   "mistake": {
+    "wrong": "友達おかげで、早く終わりました。",
+    "right": "友達のおかげで、早く終わりました。",
+    "why": {
+     "en": "おかげ is a noun, so a noun before it needs の.",
+     "de": "おかげ ist ein Nomen, davor braucht ein Nomen の.",
+     "zh": "おかげ本身是名词，前面的名词要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF065",
+    "label": "ので",
+    "text": {
+     "en": "ので gives the reason without thanks or blame.",
+     "de": "ので nennt den Grund ohne Dank oder Vorwurf.",
+     "zh": "ので只说原因，不带感谢或责怪。"
+    }
+   },
+   "note": {
+    "en": "おかげで for a bad result sounds ironic.",
+    "de": "おかげで bei etwas Schlechtem klingt ironisch.",
+    "zh": "坏结果用おかげで，会带讽刺意味。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF068",
+   "label": "〜ため（に）",
+   "gist": {
+    "en": "Because of: a factual reason in notices and reports.",
+    "de": "Aufgrund: ein sachlicher Grund in Meldungen und Berichten.",
+    "zh": "由于：通知、报告中的客观原因。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のため（に）、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ため（に）、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なため（に）、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common in announcements and business mail",
+     "de": "Häufig in Durchsagen und Geschäftsmails",
+     "zh": "常见于公告和商务邮件"
+    },
+    {
+     "en": "After a past or a state, ため means reason, not purpose",
+     "de": "Nach Vergangenheit oder Zustand heißt ため Grund, nicht Zweck",
+     "zh": "接过去式或状态时，ため表原因而非目的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF068#1",
+     "tl": "原料不足のため、納品が一週間遅れます。",
+     "tr": {
+      "en": "Due to a shortage of raw materials, delivery will be one week late.",
+      "de": "Aufgrund von Rohstoffmangel verzögert sich die Lieferung um eine Woche.",
+      "zh": "由于原料短缺，交货将推迟一周。"
+     },
+     "clip": "bce36f825efc49b752dd80e836f7c02d"
+    },
+    {
+     "ctx": "ja.gram.GF068#3",
+     "tl": "円安が続いたため、輸入品の値段がどんどん上がった。",
+     "tr": {
+      "en": "Because the weak yen continued, the prices of imported goods kept going up.",
+      "de": "Weil der Yen schwach blieb, stiegen die Preise für Importwaren immer weiter.",
+      "zh": "由于日元持续贬值，进口商品的价格不断上涨。"
+     },
+     "clip": "eb81008723305c83f3fb99a1bafe246e"
+    },
+    {
+     "ctx": "ja.gram.GF068#4",
+     "tl": "大雨のため、週末の地域の祭りは中止となりました。",
+     "tr": {
+      "en": "Due to heavy rain, this weekend's local festival has been cancelled.",
+      "de": "Wegen starken Regens wurde das Stadtteilfest am Wochenende abgesagt.",
+      "zh": "由于大雨，本周末的地区祭典取消了。"
+     },
+     "clip": "dda0a9a1b7f3e46d59a7e5faa00a3570"
+    }
+   ],
+   "match": [
+    "ため"
+   ],
+   "mistake": {
+    "wrong": "大雪ため、学校は休みになりました。",
+    "right": "大雪のため、学校は休みになりました。",
+    "why": {
+     "en": "ため follows a noun with の.",
+     "de": "ため folgt auf ein Nomen mit の.",
+     "zh": "名词接ため要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF064",
+    "label": "N＋で",
+    "text": {
+     "en": "で is the everyday way; のため sounds official.",
+     "de": "で ist alltäglich; のため klingt offiziell.",
+     "zh": "日常说で；のため更像官方用语。"
+    }
+   },
+   "note": {
+    "en": "After a plain verb for something not yet done, ため(に) usually means purpose.",
+    "de": "Nach der Grundform für noch nicht Getanes heißt ため(に) meist „um zu“.",
+    "zh": "接动词辞书形表示尚未实现的事时，ため（に）多表目的。"
+   }
+  },
+  {
+   "unit": "ja.gram.G001",
+   "label": "〜ばかりに",
+   "gist": {
+    "en": "Just because of this one thing, something bad happened.",
+    "de": "Nur wegen dieser einen Sache ging etwas schief.",
+    "zh": "就因为这一点，结果很糟。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "ばかりに、"
+     },
+     {
+      "slot": {
+       "en": "bad result",
+       "de": "schlechte Folge",
+       "zh": "坏结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adj.",
+       "de": "Nomen / な-Adj.",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "であるばかりに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Regret: a small cause, a painful result",
+     "de": "Bedauern: kleine Ursache, bittere Folge",
+     "zh": "带悔意：小原因，大麻烦"
+    },
+    {
+     "en": "Only for unwanted results",
+     "de": "Nur bei unerwünschten Folgen",
+     "zh": "只用于不希望发生的结果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G001#1",
+     "tl": "書類を一枚忘れたばかりに、出張先の会議に出られなかった。",
+     "tr": {
+      "en": "Just because I forgot one document, I couldn't attend the meeting on my business trip.",
+      "de": "Nur weil ich ein Dokument vergessen hatte, konnte ich auf der Dienstreise nicht an der Sitzung teilnehmen.",
+      "zh": "就因为忘带了一份文件，出差时没能参加会议。"
+     },
+     "clip": "708b5f96a232a019c3c1d96a5073c6c0"
+    },
+    {
+     "ctx": "ja.gram.G001#3",
+     "tl": "安いのを選んだばかりに、すぐ壊れちゃってさ。",
+     "tr": {
+      "en": "Just because I picked the cheap one, it broke right away.",
+      "de": "Nur weil ich das billige genommen habe, ist es sofort kaputtgegangen.",
+      "zh": "就因为选了便宜的，很快就坏了。"
+     },
+     "clip": "0a5f1d6383f1d032f2766f61e7063cb8"
+    },
+    {
+     "ctx": "ja.gram.G001#5",
+     "tl": "数字を一つ間違えたばかりに、注文数量が十倍になってしまいました。",
+     "tr": {
+      "en": "Just because one digit was wrong, the order quantity became ten times larger.",
+      "de": "Nur weil eine Ziffer falsch war, wurde die Bestellmenge verzehnfacht.",
+      "zh": "就因为写错了一个数字，订货数量变成了十倍。"
+     },
+     "clip": "05a3fc0be82ee50789c725950571946f"
+    }
+   ],
+   "match": [
+    "ばかりに"
+   ],
+   "mistake": {
+    "wrong": "朝寝坊したばかりに、電車に間に合いました。",
+    "right": "朝寝坊したばかりに、電車に乗り遅れました。",
+    "why": {
+     "en": "ばかりに leads only to something unfortunate.",
+     "de": "Auf ばかりに folgt nur etwas Unglückliches.",
+     "zh": "ばかりに后面只能接不好的结果。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF067",
+    "label": "〜せいで",
+    "text": {
+     "en": "せいで just blames; ばかりに adds “if only I had not”.",
+     "de": "せいで beschuldigt nur; ばかりに heißt „hätte ich doch nicht“.",
+     "zh": "せいで只是归咎；ばかりに还含“要是没……就好了”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G002",
+   "label": "〜あまり（に）",
+   "gist": {
+    "en": "So much of a feeling that it goes too far.",
+    "de": "So viel von etwas, dass es zu weit geht.",
+    "zh": "过于……，以致出现极端结果。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Grundform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "あまり（に）、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のあまり（に）、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With feelings and attitudes: worry, joy, care",
+     "de": "Bei Gefühlen und Haltungen: Sorge, Freude, Sorgfalt",
+     "zh": "常接心情、态度：担心、高兴、重视"
+    },
+    {
+     "en": "The result is extreme or unwanted",
+     "de": "Die Folge ist extrem oder unerwünscht",
+     "zh": "结果往往过度或不理想"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G002#1",
+     "tl": "緊張するあまり、自己紹介で名前を言い間違えちゃった。",
+     "tr": {
+      "en": "I was so nervous that I got my own name wrong in my self-introduction.",
+      "de": "Ich war so nervös, dass ich mich bei der Vorstellung im Namen versprochen habe.",
+      "zh": "我太紧张了，自我介绍时把名字说错了。"
+     },
+     "clip": "c8c180b0fb8ea58d95b27735445d7399"
+    },
+    {
+     "ctx": "ja.gram.G002#3",
+     "tl": "彼女は値段を気にするあまり、何も買えなかった。",
+     "tr": {
+      "en": "She worried so much about prices that she couldn't buy anything.",
+      "de": "Sie achtete so sehr auf die Preise, dass sie nichts kaufen konnte.",
+      "zh": "她太在意价格了，结果什么都没买成。"
+     },
+     "clip": "c48dc15421995bf997822f691958b0f9"
+    },
+    {
+     "ctx": "ja.gram.G002#4",
+     "tl": "暑さのあまり、外を歩く人がほとんどいなかったって。",
+     "tr": {
+      "en": "It was so hot that hardly anyone was walking outside, I heard.",
+      "de": "Es war so heiß, dass kaum jemand draußen unterwegs war, hieß es.",
+      "zh": "听说因为太热，外面几乎没有人走动。"
+     },
+     "clip": "93f46e6278eabbbff71a36eb59c3d099"
+    }
+   ],
+   "match": [
+    "あまり"
+   ],
+   "mistake": {
+    "wrong": "心配あまり、眠れませんでした。",
+    "right": "心配のあまり、眠れませんでした。",
+    "why": {
+     "en": "After a noun it is のあまり.",
+     "de": "Nach einem Nomen heißt es のあまり.",
+     "zh": "名词后要说のあまり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G001",
+    "label": "ばかりに",
+    "text": {
+     "en": "ばかりに blames one fact; あまり blames the strength of a feeling.",
+     "de": "ばかりに: eine Tatsache ist schuld; あまり: ein zu starkes Gefühl.",
+     "zh": "ばかりに归咎于某一件事；あまり归因于程度过强。"
+    }
+   },
+   "note": {
+    "en": "A written expression; in chat people more often use すぎて.",
+    "de": "Eher schriftlich; im Chat sagt man öfter すぎて.",
+    "zh": "偏书面；口语聊天更常用すぎて。"
+   }
+  },
+  {
+   "unit": "ja.gram.G003",
+   "label": "〜ことから",
+   "gist": {
+    "en": "From this fact: evidence for a conclusion, or where a name comes from.",
+    "de": "Aus dieser Tatsache: Beleg für einen Schluss oder Ursprung eines Namens.",
+    "zh": "由此：推断的依据，或名称的由来。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ことから、"
+     },
+     {
+      "slot": {
+       "en": "conclusion / name",
+       "de": "Schluss / Name",
+       "zh": "结论／名称"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "な / であることから"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "であることから"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "How a place or thing got its name",
+     "de": "Wie ein Ort oder Ding zu seinem Namen kam",
+     "zh": "说明地名、事物名称的来历"
+    },
+    {
+     "en": "What people can conclude from a visible fact",
+     "de": "Was man aus einer sichtbaren Tatsache schließt",
+     "zh": "根据看得见的事实作出判断"
+    },
+    {
+     "en": "Not for your personal motive",
+     "de": "Nicht für dein persönliches Motiv",
+     "zh": "不用于个人动机"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G003#1",
+     "tl": "彼は字がきれいなことから、案内の担当になりました。",
+     "tr": {
+      "en": "Because his handwriting is neat, he was put in charge of the signs.",
+      "de": "Weil er eine schöne Handschrift hat, wurde er für die Hinweisschilder zuständig.",
+      "zh": "因为他字写得漂亮，所以被安排负责指示牌。"
+     },
+     "clip": "d39981fd0b88323e83ee33479da96f65"
+    },
+    {
+     "ctx": "ja.gram.G003#3",
+     "tl": "その通りは靴の店が多いことから、靴通りと呼ばれている。",
+     "tr": {
+      "en": "That street is called Shoe Street because it has many shoe shops.",
+      "de": "Die Straße heißt Schuhstraße, weil es dort viele Schuhgeschäfte gibt.",
+      "zh": "那条街因为鞋店多，所以被称为“鞋街”。"
+     },
+     "clip": "74bdb5a29b4ecd743d87b85ebb5a9631"
+    },
+    {
+     "ctx": "ja.gram.G003#4",
+     "tl": "気温が高い日が続いていることから、今年は桜が早く咲くと見られています。",
+     "tr": {
+      "en": "Because warm days have continued, the cherry blossoms are expected to bloom early this year.",
+      "de": "Da es anhaltend warm ist, wird erwartet, dass die Kirschblüten dieses Jahr früh blühen.",
+      "zh": "由于气温偏高的日子持续，预计今年樱花会提早开放。"
+     },
+     "clip": "66511246f874c75b47aa8a4711929222"
+    }
+   ],
+   "match": [
+    "ことから"
+   ],
+   "mistake": {
+    "wrong": "彼は字がきれいだことから、案内の担当になりました。",
+    "right": "彼は字がきれいなことから、案内の担当になりました。",
+    "why": {
+     "en": "Before こと a な-adjective takes な, not だ.",
+     "de": "Vor こと bekommt ein な-Adjektiv な, nicht だ.",
+     "zh": "な形容词接こと时用な，不用だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF065",
+    "label": "ので",
+    "text": {
+     "en": "For your own reasons (“I'm tired, so …”) use ので.",
+     "de": "Für eigene Gründe („Ich bin müde, also …“) nimm ので.",
+     "zh": "说自己的理由（如“我累了”）要用ので。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G004",
+   "label": "〜だけに",
+   "gist": {
+    "en": "Precisely because of this, the feeling or effect is stronger.",
+    "de": "Gerade deshalb ist Gefühl oder Wirkung umso stärker.",
+    "zh": "正因为如此，感受或影响更强烈。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "だけに、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "（だった）だけに、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なだけに、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The result can be good or bad",
+     "de": "Die Folge kann gut oder schlecht sein",
+     "zh": "结果可好可坏"
+    },
+    {
+     "en": "Hopes, effort or history make it weigh more",
+     "de": "Erwartung, Mühe oder Geschichte verstärken es",
+     "zh": "期望、付出或渊源使分量更重"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G004#1",
+     "tl": "楽しみにしていた新商品だっただけに、売り切れで残念でした。",
+     "tr": {
+      "en": "Precisely because I had been looking forward to the new product, it was a shame it sold out.",
+      "de": "Gerade weil ich mich auf das neue Produkt gefreut hatte, war es schade, dass es ausverkauft war.",
+      "zh": "正因为一直期待这款新商品，卖完了才觉得特别遗憾。"
+     },
+     "clip": "c78dd3d3ffb0abc49f114bfba82a3aed"
+    },
+    {
+     "ctx": "ja.gram.G004#3",
+     "tl": "長年親しまれた商店街だけに、閉店を惜しむ声が多く聞かれます。",
+     "tr": {
+      "en": "As it is a shopping street loved for many years, many people regret the closures.",
+      "de": "Gerade weil die Einkaufsstraße seit Jahren beliebt ist, bedauern viele die Schließungen.",
+      "zh": "正因为是多年来深受喜爱的商店街，很多人对关店感到惋惜。"
+     },
+     "clip": "92e8a51880e1da0e3f0006f889ed1f3a"
+    },
+    {
+     "ctx": "ja.gram.G004#5",
+     "tl": "準備に時間をかけただけに、新しいラインがうまく動いてほっとしたよ。",
+     "tr": {
+      "en": "Because we spent so long preparing, I was relieved the new line ran smoothly.",
+      "de": "Gerade weil die Vorbereitung so lange dauerte, war ich erleichtert, dass die neue Linie gut lief.",
+      "zh": "正因为花了很多时间准备，新生产线顺利运转让我松了口气。"
+     },
+     "clip": "8dac0ab7dcf0af815947df6d072c60c2"
+    }
+   ],
+   "match": [
+    "だけに"
+   ],
+   "mistake": {
+    "wrong": "期待していただけ、がっかりしました。",
+    "right": "期待していただけに、がっかりしました。",
+    "why": {
+     "en": "Without に it says “I was only hoping”. “Precisely because” is だけに.",
+     "de": "Ohne に heißt es „ich hatte nur gehofft“. „Gerade weil“ ist だけに.",
+     "zh": "没有に就成了“只是期待”；“正因为”要说だけに。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G005",
+    "label": "だけあって",
+    "text": {
+     "en": "だけあって only praises: the quality matches the name.",
+     "de": "だけあって lobt nur: Die Qualität passt zum Ruf.",
+     "zh": "だけあって只用于称赞：名副其实。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G005",
+   "label": "〜だけあって",
+   "gist": {
+    "en": "As you would expect from this: praise that fits.",
+    "de": "Wie man es davon erwartet: verdientes Lob.",
+    "zh": "不愧是……：名副其实的称赞。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "だけあって、"
+     },
+     {
+      "slot": {
+       "en": "praise",
+       "de": "Lob",
+       "zh": "称赞"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけあって、"
+     },
+     {
+      "slot": {
+       "en": "praise",
+       "de": "Lob",
+       "zh": "称赞"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なだけあって"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Status, experience or fame explains the good quality",
+     "de": "Rang, Erfahrung oder Ruf erklären die gute Qualität",
+     "zh": "身份、经验或名声解释了好品质"
+    },
+    {
+     "en": "Often together with さすが",
+     "de": "Oft zusammen mit さすが",
+     "zh": "常与さすが连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G005#2",
+     "tl": "長年の取引先だけあって、急な発注にも迅速に対応していただきました。",
+     "tr": {
+      "en": "As befits a long-standing partner, they handled our rush order promptly.",
+      "de": "Wie es sich für einen langjährigen Partner gehört, haben sie unsere Eilbestellung schnell bearbeitet.",
+      "zh": "不愧是多年的合作伙伴，紧急订单也迅速处理了。"
+     },
+     "clip": "eaa96c85f458d58ad2ed9e9f98c24d74"
+    },
+    {
+     "ctx": "ja.gram.G005#4",
+     "tl": "さすが専門家だけあって、景気の説明が分かりやすかった。",
+     "tr": {
+      "en": "As expected of an expert, the explanation of the economy was easy to follow.",
+      "de": "Wie von einem Experten zu erwarten, war die Erklärung zur Konjunktur gut verständlich.",
+      "zh": "不愧是专家，关于经济形势的解说很好懂。"
+     },
+     "clip": "096084072a0919f2527084d9e965c955"
+    },
+    {
+     "ctx": "ja.gram.G005#7",
+     "tl": "駅前のパン屋は人気店だけあって、朝から行列ができていました。",
+     "tr": {
+      "en": "Just as you'd expect from such a popular shop, the bakery in front of the station had a queue from the morning.",
+      "de": "Wie es sich für einen so beliebten Laden gehört, hatte die Bäckerei am Bahnhof schon morgens eine Schlange.",
+      "zh": "车站前的面包店不愧是人气店，从早上就排起了长队。"
+     },
+     "clip": "4b41153eb9448ad28c2a9bebf048994d"
+    }
+   ],
+   "match": [
+    "だけあって"
+   ],
+   "mistake": {
+    "wrong": "プロだけあって、ひどい出来でした。",
+    "right": "プロだけあって、仕上がりがきれいです。",
+    "why": {
+     "en": "だけあって introduces praise, not disappointment.",
+     "de": "Auf だけあって folgt Lob, keine Enttäuschung.",
+     "zh": "だけあって后面接称赞，不接失望。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G004",
+    "label": "だけに",
+    "text": {
+     "en": "For disappointment or worry, use だけに.",
+     "de": "Bei Enttäuschung oder Sorge nimm だけに.",
+     "zh": "表示失望、担心时用だけに。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G006",
+   "label": "〜とあって",
+   "gist": {
+    "en": "Since it is such a special occasion, people react.",
+    "de": "Da der Anlass besonders ist, reagiert man entsprechend.",
+    "zh": "由于情况特殊，出现相应现象。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とあって、"
+     },
+     {
+      "slot": {
+       "en": "what you observe",
+       "de": "was man beobachtet",
+       "zh": "观察到的现象"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "とあって、"
+     },
+     {
+      "slot": {
+       "en": "what you observe",
+       "de": "was man beobachtet",
+       "zh": "观察到的现象"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Holidays, openings, sales, rare chances",
+     "de": "Feiertage, Eröffnungen, Aktionen, seltene Gelegenheiten",
+     "zh": "节假日、开业、促销、难得的机会"
+    },
+    {
+     "en": "Describes what you see, often in news style",
+     "de": "Beschreibt Beobachtetes, oft im Nachrichtenstil",
+     "zh": "描述所见情况，常为新闻文体"
+    },
+    {
+     "en": "Not for your own plans or requests",
+     "de": "Nicht für eigene Pläne oder Bitten",
+     "zh": "不用于自己的打算或请求"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G006#3",
+     "tl": "年に一度のセールとあって、店内は朝から客でにぎわっていた。",
+     "tr": {
+      "en": "As it was the once-a-year sale, the store was bustling with customers from the morning.",
+      "de": "Da es der jährliche Ausverkauf war, war der Laden schon morgens voller Kunden.",
+      "zh": "因为是一年一度的大促销，店里从早上就挤满了顾客。"
+     },
+     "clip": "9c89adc07093aea49f5f7fa3d9144d16"
+    },
+    {
+     "ctx": "ja.gram.G006#4",
+     "tl": "久しぶりの晴天とあって、公園は家族連れでにぎわいました。",
+     "tr": {
+      "en": "With the first sunny day in a while, the park was full of families.",
+      "de": "Wegen des ersten sonnigen Tages seit Langem war der Park voller Familien.",
+      "zh": "因为难得的晴天，公园里到处是全家出游的人。"
+     },
+     "clip": "9f507ce5098702257a5ad33ade427fed"
+    },
+    {
+     "ctx": "ja.gram.G006#7",
+     "tl": "連休初日とあって、空港は朝から大変混雑しております。",
+     "tr": {
+      "en": "Since it is the first day of the long holiday, the airport has been very crowded since the morning.",
+      "de": "Da heute der erste Tag der langen Feiertage ist, ist der Flughafen seit dem Morgen sehr voll.",
+      "zh": "因为是长假第一天，机场从早上起就非常拥挤。"
+     },
+     "clip": "c7efb737857bdb54e18471777ad6d438"
+    }
+   ],
+   "match": [
+    "とあって"
+   ],
+   "mistake": {
+    "wrong": "連休とあって、早めに予約してください。",
+    "right": "連休とあって、どの旅館も予約でいっぱいです。",
+    "why": {
+     "en": "とあって is followed by what is happening, not by a request.",
+     "de": "Auf とあって folgt, was geschieht, keine Bitte.",
+     "zh": "とあって后面接实际状况，不接请求。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G018",
+    "label": "とあれば",
+    "text": {
+     "en": "とあれば means “if it is for this, I am willing”.",
+     "de": "とあれば heißt „wenn es darum geht, gern“.",
+     "zh": "とあれば表示“如果是为了……就愿意”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G007",
+   "label": "〜ものだから・もので",
+   "gist": {
+    "en": "An excuse: it happened because …, so please understand.",
+    "de": "Eine Entschuldigung: Es kam so, weil …, bitte versteh das.",
+    "zh": "辩解理由：因为……，请谅解。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ものだから / もので、"
+     },
+     {
+      "slot": {
+       "en": "what happened",
+       "de": "was geschah",
+       "zh": "发生的事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "なものだから"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Explains a slip or something you could not help",
+     "de": "Erklärt ein Versehen oder Unvermeidliches",
+     "zh": "解释失误或身不由己的事"
+    },
+    {
+     "en": "Casual speech: もんだから",
+     "de": "Umgangssprachlich: もんだから",
+     "zh": "口语说もんだから"
+    },
+    {
+     "en": "No request or command after it",
+     "de": "Danach keine Bitte und kein Befehl",
+     "zh": "后面不接请求或命令"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G007#1",
+     "tl": "説明書をよく読まなかったものだから、最初は使い方を間違えちゃった。",
+     "tr": {
+      "en": "I didn't read the manual properly, you see, so I used it wrong at first.",
+      "de": "Ich hatte die Anleitung nicht richtig gelesen, deshalb habe ich es anfangs falsch benutzt.",
+      "zh": "因为我没好好看说明书，一开始用错了。"
+     },
+     "clip": "d751913ad9151e0eba0ef91f8ed635a2"
+    },
+    {
+     "ctx": "ja.gram.G007#2",
+     "tl": "道路が大変混雑していたもので、配送が遅れてしまいました。申し訳ございません。",
+     "tr": {
+      "en": "The roads were very congested, I'm afraid, so the delivery was delayed. We apologise.",
+      "de": "Die Straßen waren leider sehr verstopft, daher hat sich die Lieferung verzögert. Wir bitten um Entschuldigung.",
+      "zh": "由于道路非常拥堵，配送延误了。非常抱歉。"
+     },
+     "clip": "ba1c0ecd2c73e1a0dc7e0676be9565c7"
+    },
+    {
+     "ctx": "ja.gram.G007#5",
+     "tl": "電車が急に止まったものですから、大事な会議に遅れてしまいました。",
+     "tr": {
+      "en": "The train suddenly stopped, you see, so I was late for an important meeting.",
+      "de": "Der Zug ist plötzlich stehen geblieben, deshalb kam ich leider zu spät zu einer wichtigen Besprechung.",
+      "zh": "因为电车突然停了，我重要的会议迟到了。"
+     },
+     "clip": "be65b3287c0c0e2fe606690d2e70ea5b"
+    }
+   ],
+   "match": [
+    "ものだから",
+    "もので",
+    "ものですから",
+    "もんだから"
+   ],
+   "mistake": {
+    "wrong": "暑いものだから、窓を開けてください。",
+    "right": "暑かったものですから、窓を開けました。",
+    "why": {
+     "en": "ものだから excuses what happened; it cannot justify a request.",
+     "de": "ものだから entschuldigt Geschehenes; eine Bitte begründet es nicht.",
+     "zh": "ものだから用于为已做的事辩解，不能引出请求。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF065",
+    "label": "ので",
+    "text": {
+     "en": "ので states a reason neutrally; ものだから sounds defensive.",
+     "de": "ので nennt neutral den Grund; ものだから rechtfertigt sich.",
+     "zh": "ので客观说明；ものだから带辩解语气。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G008",
+   "label": "〜ことだし",
+   "gist": {
+    "en": "Now that this is so, how about …?",
+    "de": "Wo das nun so ist: Wie wäre es mit …?",
+    "zh": "既然如此，不如……吧。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "ことだし、"
+     },
+     {
+      "slot": {
+       "en": "suggestion / decision",
+       "de": "Vorschlag / Entschluss",
+       "zh": "提议／决定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なことだし"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の / であることだし"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "One good-enough reason for a suggestion or decision",
+     "de": "Ein hinreichender Anlass für Vorschlag oder Entschluss",
+     "zh": "举出一个理由，引出提议或决定"
+    },
+    {
+     "en": "Hints that there may be other reasons too",
+     "de": "Lässt andere Gründe mitschwingen",
+     "zh": "暗示还有其他理由"
+    },
+    {
+     "en": "Polite: ことですし",
+     "de": "Höflich: ことですし",
+     "zh": "礼貌说法：ことですし"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G008#2",
+     "tl": "レビューもいいことだし、このカメラ買っちゃおうかな。",
+     "tr": {
+      "en": "The reviews are good too, so maybe I'll just buy this camera.",
+      "de": "Die Bewertungen sind ja auch gut, vielleicht kaufe ich die Kamera einfach.",
+      "zh": "评价也不错，干脆买这台相机吧。"
+     },
+     "clip": "8c8ddd62a8665b8a29e0aeb0b21c4803"
+    },
+    {
+     "ctx": "ja.gram.G008#4",
+     "tl": "お茶も入ったことだし、試飲を始めましょう。",
+     "tr": {
+      "en": "The tea is ready, so let's start the tasting.",
+      "de": "Der Tee ist ja fertig, fangen wir mit der Verkostung an.",
+      "zh": "茶也泡好了，开始品尝吧。"
+     },
+     "clip": "544a5b60901292d9414a7cbf795b7cd2"
+    },
+    {
+     "ctx": "ja.gram.G008#5",
+     "tl": "仕事も早く終わったことだし、駅の近くで飲んでいこうよ。",
+     "tr": {
+      "en": "Work finished early, so let's grab a drink near the station.",
+      "de": "Die Arbeit ist früh fertig, lass uns noch am Bahnhof was trinken gehen.",
+      "zh": "工作也早早结束了，去车站附近喝一杯吧。"
+     },
+     "clip": "513db64ed3040d9094a1122cd2424d40"
+    }
+   ],
+   "match": [
+    "ことだし",
+    "ことですし"
+   ],
+   "mistake": {
+    "wrong": "雨もやんだことだし、空が青いです。",
+    "right": "雨もやんだことだし、散歩に行きましょう。",
+    "why": {
+     "en": "ことだし leads to a suggestion or decision, not to another fact.",
+     "de": "Auf ことだし folgt Vorschlag oder Entschluss, keine weitere Tatsache.",
+     "zh": "ことだし后面要接提议或决定，不是再陈述事实。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF062",
+    "label": "〜から",
+    "text": {
+     "en": "から gives any reason; ことだし gently sets up a proposal.",
+     "de": "から nennt jeden Grund; ことだし leitet sanft einen Vorschlag ein.",
+     "zh": "から可接任何理由；ことだし委婉地引出提议。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G009",
+   "label": "〜ゆえ（に）・がゆえに",
+   "gist": {
+    "en": "Because of: a literary, formal “owing to”.",
+    "de": "„Aufgrund“, gehoben und förmlich.",
+    "zh": "书面、郑重的“由于”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "（の）ゆえに、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "（が）ゆえに、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ゆえの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Writing, speeches, formal notices",
+     "de": "Texte, Reden, förmliche Hinweise",
+     "zh": "用于文章、演讲、正式告示"
+    },
+    {
+     "en": "ゆえの + noun: a … born of it",
+     "de": "ゆえの + Nomen: was daraus entsteht",
+     "zh": "ゆえの＋名词：因此而生的……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G009#3",
+     "tl": "小さな店ゆえ、予約は十名までとさせていただいています。",
+     "tr": {
+      "en": "As we are a small restaurant, we take bookings for up to ten people.",
+      "de": "Da wir ein kleines Lokal sind, nehmen wir Reservierungen nur bis zehn Personen an.",
+      "zh": "因为是小店，预约最多只接受十位。"
+     },
+     "clip": "d375630138e608887977334248b5d548"
+    },
+    {
+     "ctx": "ja.gram.G009#5",
+     "tl": "山間部ゆえ、冬は道路が凍結することがございます。",
+     "tr": {
+      "en": "As this is a mountain area, the roads sometimes freeze in winter.",
+      "de": "Da es sich um ein Berggebiet handelt, können die Straßen im Winter vereisen.",
+      "zh": "因为是山区，冬天道路有时会结冰。"
+     },
+     "clip": "5c16a629115678bf687b3b9d5f70f3c1"
+    },
+    {
+     "ctx": "ja.gram.G009#1",
+     "tl": "急いだがゆえに、検査を一つ飛ばしてしまった。",
+     "tr": {
+      "en": "Because I was in a hurry, I skipped one of the inspections.",
+      "de": "Weil ich es eilig hatte, habe ich eine Prüfung übersprungen.",
+      "zh": "因为太着急，漏掉了一项检查。"
+     },
+     "clip": "ae82125d4772e08d3c8738b2f21b237a"
+    }
+   ],
+   "match": [
+    "ゆえ"
+   ],
+   "mistake": {
+    "wrong": "経験不足だゆえに、失敗しました。",
+    "right": "経験不足ゆえに、失敗しました。",
+    "why": {
+     "en": "ゆえ follows a noun directly or with の, never with だ.",
+     "de": "ゆえ folgt direkt oder mit の auf ein Nomen, nie mit だ.",
+     "zh": "名词后直接接ゆえ或加の，不能加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF068",
+    "label": "ため",
+    "text": {
+     "en": "ため is normal formal Japanese; ゆえ is more literary.",
+     "de": "ため ist normales Schriftjapanisch; ゆえ klingt literarisch.",
+     "zh": "ため是一般书面语；ゆえ更文雅。"
+    }
+   },
+   "note": {
+    "en": "Set phrases such as それゆえ or 安さゆえに also turn up in speech.",
+    "de": "Wendungen wie それゆえ oder 安さゆえに hört man auch mündlich.",
+    "zh": "それゆえ、安さゆえに等固定说法口语中也能听到。"
+   }
+  },
+  {
+   "unit": "ja.gram.G010",
+   "label": "〜からこそ",
+   "gist": {
+    "en": "It is exactly for this reason.",
+    "de": "Gerade aus diesem Grund.",
+    "zh": "正是因为……才……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "からこそ、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だからこそ、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Picks out the real reason, often against expectation",
+     "de": "Hebt den wahren Grund hervor, oft gegen die Erwartung",
+     "zh": "强调真正的原因，常与常识相反"
+    },
+    {
+     "en": "Often ends in ね, のです or と思います",
+     "de": "Endet oft auf ね, のです oder と思います",
+     "zh": "句末常带ね、のです或と思います"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G010#1",
+     "tl": "大事なお客さんだからこそ、納期は絶対守らないとね。",
+     "tr": {
+      "en": "Precisely because they are an important customer, we absolutely must meet the deadline.",
+      "de": "Gerade weil es ein wichtiger Kunde ist, müssen wir die Frist unbedingt einhalten.",
+      "zh": "正因为是重要的客户，交货期绝对要遵守。"
+     },
+     "clip": "0479894b0e49a6929401a631314954fd"
+    },
+    {
+     "ctx": "ja.gram.G010#4",
+     "tl": "週末だからこそ、家族でゆっくり過ごしたいよね。",
+     "tr": {
+      "en": "It's exactly because it's the weekend that we want to relax as a family.",
+      "de": "Gerade weil Wochenende ist, wollen wir als Familie entspannen.",
+      "zh": "正因为是周末，才想和家人好好放松一下。"
+     },
+     "clip": "d40fe5af145edd708e786ddaa429ea8b"
+    },
+    {
+     "ctx": "ja.gram.G010#7",
+     "tl": "毎日少しずつ練習したからこそ、発表会でうまく弾けたのだと思います。",
+     "tr": {
+      "en": "I think it is precisely because I practised a little every day that I played well at the recital.",
+      "de": "Ich glaube, gerade weil ich jeden Tag ein bisschen geübt habe, konnte ich beim Vorspiel gut spielen.",
+      "zh": "我想正是因为每天一点点地练习，才在演奏会上弹得很好。"
+     },
+     "clip": "e89a579ce95d245d2fd646b132e8bd3a"
+    }
+   ],
+   "match": [
+    "からこそ"
+   ],
+   "mistake": {
+    "wrong": "友達だこそ、本当のことを言います。",
+    "right": "友達だからこそ、本当のことを言います。",
+    "why": {
+     "en": "こそ stresses から, so から cannot be dropped.",
+     "de": "こそ verstärkt から; から darf also nicht fehlen.",
+     "zh": "こそ是强调から的，から不能省。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G004",
+    "label": "だけに",
+    "text": {
+     "en": "だけに says the effect is greater; からこそ insists on the reason.",
+     "de": "だけに: die Wirkung ist größer; からこそ: genau dieser Grund.",
+     "zh": "だけに强调影响更大；からこそ强调原因本身。"
+    }
+   },
+   "note": {
+    "en": "It usually carries a positive attitude, not an excuse.",
+    "de": "Meist positiv gemeint, nicht als Ausrede.",
+    "zh": "多带积极态度，不用来找借口。"
+   }
+  },
+  {
+   "unit": "ja.gram.G011",
+   "label": "〜ばこそ",
+   "gist": {
+    "en": "Only because of this good reason (literary).",
+    "de": "Gerade weil es so ist (gehoben).",
+    "zh": "正因为……才（书面语）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     },
+     {
+      "tl": "こそ、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "であればこそ、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For caring, positive motives",
+     "de": "Für fürsorgliche, positive Motive",
+     "zh": "用于出于好意等积极动机"
+    },
+    {
+     "en": "Often closes with のです",
+     "de": "Schließt oft mit のです",
+     "zh": "句末常用のです"
+    },
+    {
+     "en": "Speeches and formal thanks",
+     "de": "Reden und förmlicher Dank",
+     "zh": "演讲、正式致谢"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "子を思えばこそ、親は厳しく叱るのです。",
+     "tr": {
+      "en": "It is because they care that parents scold strictly.",
+      "de": "Gerade weil Eltern an ihr Kind denken, sind sie streng.",
+      "zh": "正因为为孩子着想，父母才严厉管教。"
+     }
+    },
+    {
+     "tl": "健康であればこそ、好きな旅行も楽しめます。",
+     "tr": {
+      "en": "Only with good health can you enjoy the trips you love.",
+      "de": "Nur wenn man gesund ist, kann man Reisen genießen.",
+      "zh": "正因为身体健康，才能享受喜爱的旅行。"
+     }
+    },
+    {
+     "tl": "お客様の支えがあればこそ、ここまで続けてこられました。",
+     "tr": {
+      "en": "It is thanks to our customers' support that we have come this far.",
+      "de": "Nur dank unserer Kundschaft konnten wir so lange bestehen.",
+      "zh": "正因为有顾客的支持，我们才能走到今天。"
+     }
+    }
+   ],
+   "match": [
+    "ばこそ"
+   ],
+   "mistake": {
+    "wrong": "子を思うばこそ、厳しく叱るのです。",
+    "right": "子を思えばこそ、厳しく叱るのです。",
+    "why": {
+     "en": "ばこそ is built on the ば-form: 思う becomes 思えば.",
+     "de": "ばこそ braucht die ば-Form: 思う wird 思えば.",
+     "zh": "ばこそ要接ば形：思う变成思えば。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G010",
+    "label": "からこそ",
+    "text": {
+     "en": "からこそ is the everyday choice; ばこそ is stiff and literary.",
+     "de": "からこそ ist üblich; ばこそ ist steif und literarisch.",
+     "zh": "日常用からこそ；ばこそ生硬、书面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G012",
+   "label": "〜につき",
+   "gist": {
+    "en": "On account of: the wording of signs and notices.",
+    "de": "Wegen: die Sprache von Schildern und Aushängen.",
+    "zh": "因……：告示、通知用语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "につき、"
+     },
+     {
+      "slot": {
+       "en": "notice",
+       "de": "Hinweis",
+       "zh": "告知内容"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "On signs such as 工事中につき (under construction)",
+     "de": "Auf Schildern wie 工事中につき (Bauarbeiten)",
+     "zh": "常见于招牌，如工事中につき（施工中）"
+    },
+    {
+     "en": "Formal mail and announcements",
+     "de": "Förmliche Mails und Durchsagen",
+     "zh": "正式邮件和广播"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G012#2",
+     "tl": "在庫切れにつき、ご注文の商品は来週の発送となります。",
+     "tr": {
+      "en": "Due to being out of stock, your order will ship next week.",
+      "de": "Da der Artikel nicht vorrätig ist, wird Ihre Bestellung nächste Woche versandt.",
+      "zh": "由于缺货，您订购的商品将于下周发货。"
+     },
+     "clip": "8a8e010d9c4ee0a2c03bec38934f6f72"
+    },
+    {
+     "ctx": "ja.gram.G012#3",
+     "tl": "雨天につき、今日の練習は中止になりました。",
+     "tr": {
+      "en": "Because of rain, today's practice was cancelled.",
+      "de": "Wegen Regens wurde das heutige Training abgesagt.",
+      "zh": "因雨，今天的练习取消了。"
+     },
+     "clip": "21e8e36f2ec1645819d7517a411a1078"
+    },
+    {
+     "ctx": "ja.gram.G012#5",
+     "tl": "本件は調査中につき、詳細は後日ご報告いたします。",
+     "tr": {
+      "en": "As this matter is under investigation, we will report the details at a later date.",
+      "de": "Da die Angelegenheit noch untersucht wird, berichten wir die Einzelheiten später.",
+      "zh": "本案正在调查中，详情将于日后报告。"
+     },
+     "clip": "53249592328cd233fcd0c753244149ee"
+    }
+   ],
+   "match": [
+    "につき"
+   ],
+   "mistake": {
+    "wrong": "工事中だにつき、通行できません。",
+    "right": "工事中につき、通行できません。",
+    "why": {
+     "en": "につき attaches straight to the noun.",
+     "de": "につき hängt direkt am Nomen.",
+     "zh": "につき直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF064",
+    "label": "N＋で",
+    "text": {
+     "en": "In conversation say で: 雨で中止.",
+     "de": "Im Gespräch sagt man で: 雨で中止.",
+     "zh": "会话中用で：雨で中止。"
+    }
+   },
+   "note": {
+    "en": "につき can also mean “per”: 一人につき一つ (one per person).",
+    "de": "につき heißt auch „pro“: 一人につき一つ (eins pro Person).",
+    "zh": "につき还可表示“每”：一人につき一つ（每人一个）。"
+   }
+  },
+  {
+   "unit": "ja.gram.G013",
+   "label": "〜をもって",
+   "gist": {
+    "en": "As of this point, or by this means (ceremonial).",
+    "de": "Mit diesem Zeitpunkt oder mittels (feierlich).",
+    "zh": "以……为终点／以……方式（郑重）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "date / event",
+       "de": "Datum / Ereignis",
+       "zh": "日期／事件"
+      }
+     },
+     {
+      "tl": "をもって"
+     },
+     {
+      "slot": {
+       "en": "end or decision",
+       "de": "Ende oder Beschluss",
+       "zh": "结束或决定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をもって"
+     },
+     {
+      "slot": {
+       "en": "formal act",
+       "de": "förmlicher Akt",
+       "zh": "正式行为"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With a date: it takes effect as of then",
+     "de": "Mit Datum: gilt ab diesem Zeitpunkt",
+     "zh": "接日期：表示自该时点起生效"
+    },
+    {
+     "en": "Also the means: 書面をもって, in writing",
+     "de": "Auch Mittel: 書面をもって, schriftlich",
+     "zh": "也表方式：書面をもって（以书面形式）"
+    },
+    {
+     "en": "Closings, retirements, official decisions",
+     "de": "Schließungen, Abschiede, Beschlüsse",
+     "zh": "停业、退休、正式决定"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G013#2",
+     "tl": "本日の会議をもって、新しい検査基準を正式に確定いたします。",
+     "tr": {
+      "en": "With today's meeting, we will formally finalise the new inspection standards.",
+      "de": "Mit der heutigen Sitzung legen wir die neuen Prüfstandards offiziell fest.",
+      "zh": "我们将在今天的会议上正式确定新的检查标准。"
+     },
+     "clip": "33f3c73fb8dc0749973257e56eab2217"
+    },
+    {
+     "ctx": "ja.gram.G013#3",
+     "tl": "経理の先輩が、今月をもって退職されるそうです。",
+     "tr": {
+      "en": "I hear a senior colleague in accounting is retiring at the end of this month.",
+      "de": "Eine erfahrene Kollegin aus der Buchhaltung geht wohl Ende dieses Monats in den Ruhestand.",
+      "zh": "听说会计部的前辈到本月为止就要退休了。"
+     },
+     "clip": "10b7c036fd828de12d924b524ad9606a"
+    },
+    {
+     "ctx": "ja.gram.G013#5",
+     "tl": "当店のポイントサービスは、年内をもって終了いたします。",
+     "tr": {
+      "en": "Our store's points service will end at the close of this year.",
+      "de": "Das Punkteprogramm unseres Geschäfts endet zum Jahresende.",
+      "zh": "本店的积分服务将于年内终止。"
+     },
+     "clip": "b8aab33137c19cc317c8c1821f9207ce"
+    }
+   ],
+   "match": [
+    "をもって"
+   ],
+   "mistake": {
+    "wrong": "三時をもって会いましょう。",
+    "right": "三時をもって受付を終了いたします。",
+    "why": {
+     "en": "をもって marks an official end or start, not a time to meet. Say 三時に.",
+     "de": "をもって markiert Ende oder Beginn offiziell, keine Verabredung. Sag 三時に.",
+     "zh": "をもって用于正式的起止点，不用于约时间；约见要说三時に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF064",
+    "label": "N＋で",
+    "text": {
+     "en": "For everyday tools and means, use で.",
+     "de": "Für Alltagswerkzeuge und -mittel nimm で.",
+     "zh": "日常的工具、手段用で。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1753 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C06",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "“Not only … but also”",
+  "de": "„Nicht nur … sondern auch“",
+  "zh": "“不仅……而且”"
+ },
+ "purpose": {
+  "en": "Ways to add a point: from a simple “and” to formal “not only” patterns. They differ in tone and in how surprising the addition is.",
+  "de": "Wege, etwas hinzuzufügen: vom einfachen „und“ bis zum förmlichen „nicht nur“. Sie unterscheiden sich im Ton und im Überraschungsgrad.",
+  "zh": "补充内容的说法：从简单的“而且”到正式的“不仅”。区别在语气和出人意料的程度。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Feel",
+    "de": "Ton",
+    "zh": "语感"
+   },
+   {
+    "en": "Extra sense",
+    "de": "Besonderheit",
+    "zh": "特点"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "だけでなく"
+    },
+    {
+     "en": "everyday",
+     "de": "alltäglich",
+     "zh": "日常"
+    },
+    {
+     "en": "plain addition",
+     "de": "schlichtes „auch“",
+     "zh": "单纯添加"
+    }
+   ],
+   [
+    {
+     "tl": "ばかりでなく"
+    },
+    {
+     "en": "neutral, written",
+     "de": "neutral, schriftlich",
+     "zh": "中性偏书面"
+    },
+    {
+     "en": "plain addition",
+     "de": "schlichtes „auch“",
+     "zh": "单纯添加"
+    }
+   ],
+   [
+    {
+     "tl": "ばかりか"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    },
+    {
+     "en": "surprise: even",
+     "de": "Überraschung: sogar",
+     "zh": "惊讶：甚至"
+    }
+   ],
+   [
+    {
+     "tl": "のみならず"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    },
+    {
+     "en": "plain addition",
+     "de": "schlichtes „auch“",
+     "zh": "单纯添加"
+    }
+   ],
+   [
+    {
+     "tl": "はおろか"
+    },
+    {
+     "en": "written",
+     "de": "schriftlich",
+     "zh": "书面"
+    },
+    {
+     "en": "not even (negative)",
+     "de": "nicht einmal (verneint)",
+     "zh": "别说……连（否定）"
+    }
+   ],
+   [
+    {
+     "tl": "はもとより"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    },
+    {
+     "en": "A is obvious",
+     "de": "A ist klar",
+     "zh": "A 理所当然"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF100",
+   "label": "そして・それから・また",
+   "gist": {
+    "en": "Join two sentences: and, then, also.",
+    "de": "Zwei Sätze verbinden: und, dann, außerdem.",
+    "zh": "连接两个句子：而且、然后、另外。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。そして、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。それから、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。また、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "そして: plain “and (then)”",
+     "de": "そして: schlicht „und (dann)“",
+     "zh": "そして：普通的“而且、然后”"
+    },
+    {
+     "en": "それから: one after the other",
+     "de": "それから: eins nach dem anderen",
+     "zh": "それから：先后顺序"
+    },
+    {
+     "en": "また: one more point, often in formal text",
+     "de": "また: ein weiterer Punkt, oft förmlich",
+     "zh": "また：另加一点，常见于正式场合"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF100#1",
+     "tl": "サンプルを確認しました。それから、値段の表もお願いします。",
+     "tr": {
+      "en": "I have checked the samples. And then, please send the price list too.",
+      "de": "Ich habe die Muster geprüft. Danach bitte auch die Preisliste.",
+      "zh": "样品我确认过了。然后，也请把价格表发给我。"
+     },
+     "clip": "305ebf82d7bd2b78e4559077803d2ad6"
+    },
+    {
+     "ctx": "ja.gram.GF100#2",
+     "tl": "まず色を見て、それから重さもチェックしてね。",
+     "tr": {
+      "en": "First look at the colour, and then check the weight too.",
+      "de": "Schau dir zuerst die Farbe an und prüf danach auch das Gewicht.",
+      "zh": "先看颜色，然后再检查一下重量。"
+     },
+     "clip": "d43190e5c144a8df889545219b7af537"
+    },
+    {
+     "ctx": "ja.gram.GF100#4",
+     "tl": "私たちはスープを飲みました。そして、魚の料理を食べました。",
+     "tr": {
+      "en": "We had soup. And then we ate a fish dish.",
+      "de": "Wir haben Suppe gegessen. Und dann ein Fischgericht.",
+      "zh": "我们喝了汤，然后吃了鱼料理。"
+     },
+     "clip": "ea2c9ed57afc65d0fc5bfee5158dd877"
+    }
+   ],
+   "match": [
+    "そして",
+    "それから",
+    "また"
+   ],
+   "mistake": {
+    "wrong": "シャワーを浴びる、そして寝ます。",
+    "right": "シャワーを浴びます。それから寝ます。",
+    "why": {
+     "en": "A plain dictionary form cannot carry on into そして. End the sentence, or link with て: 浴びて、それから….",
+     "de": "Nach der Grundform geht es nicht mit そして weiter. Satz beenden oder mit て verbinden: 浴びて、それから….",
+     "zh": "辞书形后不能直接接そして。要么结束句子，要么用て连接：浴びて、それから……"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF101",
+    "label": "それに",
+    "text": {
+     "en": "それに adds one more point for the same judgement, not a step in time.",
+     "de": "それに ergänzt ein Argument, keinen Zeitschritt.",
+     "zh": "それに是为同一判断补充理由，不表示时间先后。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF101",
+   "label": "それに・その上・さらに",
+   "gist": {
+    "en": "Add one more point: besides, on top of that.",
+    "de": "Noch ein Punkt: außerdem, obendrein.",
+    "zh": "再补充一点：而且、再加上。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。それに、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。その上、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。さらに、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "それに: everyday “and besides”",
+     "de": "それに: alltäglich „und außerdem“",
+     "zh": "それに：日常的“而且”"
+    },
+    {
+     "en": "その上: a bit more deliberate",
+     "de": "その上: etwas nachdrücklicher",
+     "zh": "その上：语气稍郑重"
+    },
+    {
+     "en": "さらに: even more, also in reports",
+     "de": "さらに: noch mehr, auch in Berichten",
+     "zh": "さらに：更进一步，也用于报告"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF101#2",
+     "tl": "こちらは軽いです。その上、水にも強いです。",
+     "tr": {
+      "en": "This one is light. On top of that, it is water-resistant.",
+      "de": "Dieses Modell ist leicht. Außerdem ist es wasserfest.",
+      "zh": "这款很轻，而且还防水。"
+     },
+     "clip": "6511b5d59d5a0f772d1b4fd4d95fd7ca"
+    },
+    {
+     "ctx": "ja.gram.GF101#3",
+     "tl": "今日は風が強いです。それに、午後から雨が降るそうです。",
+     "tr": {
+      "en": "It's windy today. Besides, it's supposed to rain from the afternoon.",
+      "de": "Heute ist es windig. Außerdem soll es ab Nachmittag regnen.",
+      "zh": "今天风很大，而且听说下午开始下雨。"
+     },
+     "clip": "7be4218c280e18ee4b82bfb921673f41"
+    },
+    {
+     "ctx": "ja.gram.GF101#4",
+     "tl": "新しい家は駅に近いし、それに公園もあるよ。",
+     "tr": {
+      "en": "The new house is close to the station, and there's a park too.",
+      "de": "Das neue Haus ist nah am Bahnhof, und es gibt auch einen Park.",
+      "zh": "新家离车站近，而且还有公园。"
+     },
+     "clip": "b0334652cafae9e9ffe43cfc7de5f560"
+    }
+   ],
+   "match": [
+    "それに",
+    "その上",
+    "さらに"
+   ],
+   "mistake": {
+    "wrong": "この部屋は広いです。それに高くて困ります。",
+    "right": "この部屋は広いです。それに安いです。",
+    "why": {
+     "en": "Both points should lean the same way, here two good ones.",
+     "de": "Beide Punkte sollten in dieselbe Richtung zeigen, hier zwei gute.",
+     "zh": "两点的倾向应当一致，这里都是优点。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF103",
+    "label": "しかも",
+    "text": {
+     "en": "しかも stresses that the second point is remarkable.",
+     "de": "しかも betont, dass der zweite Punkt bemerkenswert ist.",
+     "zh": "しかも强调后一点格外突出。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF102",
+   "label": "〜し、〜し",
+   "gist": {
+    "en": "List reasons, and hint that there are more.",
+    "de": "Gründe aufzählen und andeuten, dass es mehr gibt.",
+    "zh": "列举理由，暗示还有别的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "し、"
+     },
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "し、"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / na-adj.",
+       "de": "Nomen / na-Adj.",
+       "zh": "名词／形容动词"
+      }
+     },
+     {
+      "tl": "だし"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reasons for a conclusion",
+     "de": "Gründe für einen Schluss",
+     "zh": "为结论列理由"
+    },
+    {
+     "en": "One し alone also suggests other reasons",
+     "de": "Auch ein einzelnes し deutet weitere Gründe an",
+     "zh": "只用一个し也暗示还有其他理由"
+    },
+    {
+     "en": "After nouns and na-adjectives: だし / ですし",
+     "de": "Nach Nomen und na-Adjektiven: だし / ですし",
+     "zh": "名词和形容动词后用 だし／ですし"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF102#2",
+     "tl": "価格も安いし、品質もいいので、この会社にお願いしましょう。",
+     "tr": {
+      "en": "The price is low and the quality is good, so let's go with this company.",
+      "de": "Der Preis ist niedrig und die Qualität gut, also beauftragen wir diese Firma.",
+      "zh": "价格便宜，质量也好，就交给这家公司吧。"
+     },
+     "clip": "f67c202e4106a9d63ec60a45f75ae425"
+    },
+    {
+     "ctx": "ja.gram.GF102#4",
+     "tl": "今日は雨だし、寒いし、早く帰りたいな。",
+     "tr": {
+      "en": "It's raining and cold today, so I want to go home early.",
+      "de": "Heute regnet es und es ist kalt, ich will früh nach Hause.",
+      "zh": "今天又下雨又冷，真想早点回家。"
+     },
+     "clip": "db07cccdb990437bf6b955d1d011e0eb"
+    },
+    {
+     "ctx": "ja.gram.GF102#7",
+     "tl": "この公園は広いし、木も多いし、散歩にちょうどいいです。",
+     "tr": {
+      "en": "This park is big, has lots of trees, and is just right for a walk.",
+      "de": "Dieser Park ist groß, hat viele Bäume und ist ideal zum Spazierengehen.",
+      "zh": "这个公园又大，树又多，很适合散步。"
+     },
+     "clip": "e781742330e6fda0dbb926a562b5f054"
+    }
+   ],
+   "match": [
+    "し、"
+   ],
+   "mistake": {
+    "wrong": "今日は雨し、寒いし、帰りたい。",
+    "right": "今日は雨だし、寒いし、帰りたい。",
+    "why": {
+     "en": "A noun needs だ before し.",
+     "de": "Nach einem Nomen braucht し ein だ.",
+     "zh": "名词后接し要加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF101",
+    "label": "それに",
+    "text": {
+     "en": "し links clauses inside one sentence; それに starts a new one.",
+     "de": "し verbindet Teilsätze; それに beginnt einen neuen Satz.",
+     "zh": "し在句内连接分句；それに另起一句。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF103",
+   "label": "しかも・そのうえ",
+   "gist": {
+    "en": "And what is more, the second point stands out.",
+    "de": "Und noch dazu: der zweite Punkt fällt auf.",
+    "zh": "而且还：后一点很突出。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。しかも、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。そのうえ、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "しかも: a surprising or strong extra point",
+     "de": "しかも: ein überraschender oder starker Zusatz",
+     "zh": "しかも：出乎意料或更强的补充"
+    },
+    {
+     "en": "Good or bad, but in the same direction",
+     "de": "Gut oder schlecht, aber gleiche Richtung",
+     "zh": "好坏皆可，但方向一致"
+    },
+    {
+     "en": "そのうえ: similar, a little calmer",
+     "de": "そのうえ: ähnlich, etwas ruhiger",
+     "zh": "そのうえ：相近，语气稍平"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF103#1",
+     "tl": "電車が遅れて、しかも車内はとても混んでいました。",
+     "tr": {
+      "en": "The train was late, and on top of that it was very crowded.",
+      "de": "Der Zug hatte Verspätung und war obendrein sehr voll.",
+      "zh": "电车晚点了，而且车厢里非常拥挤。"
+     },
+     "clip": "7f8c28f9c3fdb5caba5ef3d37b6cfaa7"
+    },
+    {
+     "ctx": "ja.gram.GF103#3",
+     "tl": "新しい部長は経験が豊富で、しかもとても丁寧な方です。",
+     "tr": {
+      "en": "The new club head is very experienced and, what's more, extremely courteous.",
+      "de": "Der neue Vorsitzende ist sehr erfahren und obendrein äußerst höflich.",
+      "zh": "新部长经验丰富，而且为人非常客气。"
+     },
+     "clip": "18bafac15d1a8b4edd6eb160d678e106"
+    },
+    {
+     "ctx": "ja.gram.GF103#5",
+     "tl": "この部品、軽いし、しかも丈夫なんだよ。",
+     "tr": {
+      "en": "This part is light, and what's more, it's really sturdy.",
+      "de": "Dieses Teil ist leicht und noch dazu richtig robust.",
+      "zh": "这个零件很轻，而且还很结实。"
+     },
+     "clip": "44261b80f7b7b9afbf9a5096822635f7"
+    }
+   ],
+   "match": [
+    "しかも",
+    "そのうえ"
+   ],
+   "mistake": {
+    "wrong": "このかばんは軽いです。しかも、値段が高くて困ります。",
+    "right": "このかばんは軽いです。しかも、丈夫です。",
+    "why": {
+     "en": "しかも cannot turn to a point that pulls the other way.",
+     "de": "しかも kann nicht zu einem gegenläufigen Punkt wechseln.",
+     "zh": "しかも后面不能接相反的内容。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF101",
+    "label": "それに",
+    "text": {
+     "en": "それに simply adds; しかも says “and, what is more!”.",
+     "de": "それに ergänzt nur; しかも sagt „und obendrein!“.",
+     "zh": "それに只是补充；しかも是“更难得的是”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF104",
+   "label": "〜だけでなく〜も",
+   "gist": {
+    "en": "Not only A, but B as well.",
+    "de": "Nicht nur A, sondern auch B.",
+    "zh": "不仅 A，而且 B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だけでなく"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "だけでなく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The everyday choice, spoken and written",
+     "de": "Die übliche Wahl, mündlich und schriftlich",
+     "zh": "口语书面都常用"
+    },
+    {
+     "en": "ばかりでなく is a little more written",
+     "de": "ばかりでなく klingt etwas schriftlicher",
+     "zh": "ばかりでなく稍书面"
+    },
+    {
+     "en": "Casual speech: だけじゃなくて",
+     "de": "Umgangssprachlich: だけじゃなくて",
+     "zh": "口语：だけじゃなくて"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF104#1",
+     "tl": "その店は、味だけでなく、サービスの良さでも評価されています。",
+     "tr": {
+      "en": "That restaurant is praised not only for its food but also for its good service.",
+      "de": "Das Restaurant wird nicht nur für sein Essen, sondern auch für seinen guten Service gelobt.",
+      "zh": "那家店不仅味道好，服务也备受好评。"
+     },
+     "clip": "c7dc7ebdf8a007d626e1149e48bc9de5"
+    },
+    {
+     "ctx": "ja.gram.GF104#2",
+     "tl": "この店は、食品だけでなく、日用品も安いです。",
+     "tr": {
+      "en": "This shop is cheap not only for food but also for everyday goods.",
+      "de": "In diesem Laden sind nicht nur Lebensmittel, sondern auch Haushaltswaren günstig.",
+      "zh": "这家店不仅食品便宜，日用品也便宜。"
+     },
+     "clip": "d1e14ad93106b1bcdf95a2a8497f2ad2"
+    },
+    {
+     "ctx": "ja.gram.GF104#3",
+     "tl": "今日は雨だけじゃなくて、風もすごいね。",
+     "tr": {
+      "en": "Today it's not just the rain, the wind is really strong too.",
+      "de": "Heute regnet es nicht nur, es ist auch richtig windig.",
+      "zh": "今天不光下雨，风也好大啊。"
+     },
+     "clip": "2ec04cd459b58e81668796107044497a"
+    }
+   ],
+   "match": [
+    "だけでなく",
+    "ばかりでなく",
+    "だけじゃなくて"
+   ],
+   "mistake": {
+    "wrong": "彼は英語だけなく、中国語も話せる。",
+    "right": "彼は英語だけでなく、中国語も話せる。",
+    "why": {
+     "en": "The pattern is だけでなく; do not drop で.",
+     "de": "Das Muster heißt だけでなく; で nicht weglassen.",
+     "zh": "句型是だけでなく，不能漏掉で。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G067",
+    "label": "のみならず",
+    "text": {
+     "en": "のみならず says the same in formal writing.",
+     "de": "のみならず sagt dasselbe in förmlicher Schrift.",
+     "zh": "のみならず是同义的书面语。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G067",
+   "label": "〜のみならず",
+   "gist": {
+    "en": "“Not only” for formal writing and speeches.",
+    "de": "„Nicht nur“ für förmliche Texte und Reden.",
+    "zh": "书面语、演讲中的“不仅”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のみならず"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "のみならず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reports, announcements, news",
+     "de": "Berichte, Ankündigungen, Nachrichten",
+     "zh": "报告、公告、新闻"
+    },
+    {
+     "en": "Sounds stiff in a chat with friends",
+     "de": "Unter Freunden klingt es steif",
+     "zh": "朋友聊天用显得生硬"
+    },
+    {
+     "en": "With nouns and na-adjectives in writing also: であるのみならず",
+     "de": "Schriftlich auch: であるのみならず",
+     "zh": "书面语中也说：であるのみならず"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G067#1",
+     "tl": "値上げは国内のみならず、海外の市場にも広がっています。",
+     "tr": {
+      "en": "Price increases are spreading not only in the domestic market but also to overseas markets.",
+      "de": "Die Preiserhöhungen breiten sich nicht nur im Inland, sondern auch auf ausländischen Märkten aus.",
+      "zh": "涨价不仅在国内，也蔓延到了海外市场。"
+     },
+     "clip": "294f383959f21f9ff32dd764c84d2556"
+    },
+    {
+     "ctx": "ja.gram.G067#3",
+     "tl": "健康志向の高まりにより、抹茶は若者のみならず高齢者にも人気です。",
+     "tr": {
+      "en": "With growing health awareness, matcha is popular not only with young people but also with older people.",
+      "de": "Durch das wachsende Gesundheitsbewusstsein ist Matcha nicht nur bei jungen, sondern auch bei älteren Menschen beliebt.",
+      "zh": "随着健康意识的提高，抹茶不仅受年轻人欢迎，也受老年人欢迎。"
+     },
+     "clip": "c975569746f72687cd18f3f98b4ededd"
+    },
+    {
+     "ctx": "ja.gram.G067#4",
+     "tl": "予約はお電話のみならず、ウェブからも受け付けております。",
+     "tr": {
+      "en": "We accept appointments not only by phone but also online.",
+      "de": "Termine nehmen wir nicht nur telefonisch, sondern auch über das Internet an.",
+      "zh": "预约不仅可以打电话，也可以在网上办理。"
+     },
+     "clip": "4ae624929d0fb406eed109578eef75a1"
+    }
+   ],
+   "match": [
+    "のみならず"
+   ],
+   "mistake": {
+    "wrong": "当社は国内だけのみならず、海外にも展開しています。",
+    "right": "当社は国内のみならず、海外にも展開しています。",
+    "why": {
+     "en": "のみ already means “only”: no だけ before it.",
+     "de": "のみ heißt schon „nur“: kein だけ davor.",
+     "zh": "のみ本身就是“只”，前面不加だけ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G069",
+    "label": "ばかりでなく",
+    "text": {
+     "en": "ばかりでなく is neutral; のみならず is written.",
+     "de": "ばかりでなく ist neutral; のみならず ist Schriftsprache.",
+     "zh": "ばかりでなく中性；のみならず书面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G068",
+   "label": "〜ばかりか",
+   "gist": {
+    "en": "Not only that, but even … (stronger than expected).",
+    "de": "Nicht nur das, sogar … (mehr als erwartet).",
+    "zh": "不但如此，甚至……（超出预料）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ばかりか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ばかりか"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "まで / も / さえ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The second part goes further than expected",
+     "de": "Der zweite Teil geht weiter als erwartet",
+     "zh": "后项比预料的更进一步"
+    },
+    {
+     "en": "Often with まで, さえ, も",
+     "de": "Oft mit まで, さえ, も",
+     "zh": "常与まで、さえ、も连用"
+    },
+    {
+     "en": "Not for requests or orders",
+     "de": "Nicht für Bitten oder Befehle",
+     "zh": "一般不用于请求或命令"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G068#1",
+     "tl": "あの調達先、納期に遅れたばかりか、連絡もくれなかったんだよ。",
+     "tr": {
+      "en": "That supplier not only missed the deadline, they didn't even contact us.",
+      "de": "Dieser Lieferant hat nicht nur den Liefertermin verpasst, er hat sich nicht einmal gemeldet.",
+      "zh": "那家供应商不仅延误了交货期，甚至连个联系都没有。"
+     },
+     "clip": "27bd371ddac2e90ccf9171a9ba8c25f0"
+    },
+    {
+     "ctx": "ja.gram.G068#4",
+     "tl": "その店は料理が遅かったばかりか、注文まで間違えた。",
+     "tr": {
+      "en": "Not only was the food at that restaurant slow, they even got the order wrong.",
+      "de": "In dem Restaurant kam das Essen nicht nur spät, sie haben sogar die Bestellung verwechselt.",
+      "zh": "那家店不仅上菜慢，连点的菜都弄错了。"
+     },
+     "clip": "4522018094c7bd00862221b5f7ca7107"
+    },
+    {
+     "ctx": "ja.gram.G068#5",
+     "tl": "物価の上昇で、食品ばかりか日用品の価格まで値上がりしています。",
+     "tr": {
+      "en": "With rising prices, not only food but even everyday goods are getting more expensive.",
+      "de": "Wegen der steigenden Preise werden nicht nur Lebensmittel, sondern sogar Alltagswaren teurer.",
+      "zh": "由于物价上涨，不仅是食品，连日用品的价格也在上涨。"
+     },
+     "clip": "10e2178649446b1863703e8a2be0d28d"
+    }
+   ],
+   "match": [
+    "ばかりか"
+   ],
+   "mistake": {
+    "wrong": "彼はうそをついたばかり、謝りもしなかった。",
+    "right": "彼はうそをついたばかりか、謝りもしなかった。",
+    "why": {
+     "en": "Without か, ばかり means “just did” something.",
+     "de": "Ohne か heißt ばかり „gerade eben getan“.",
+     "zh": "没有か时，ばかり表示“刚刚做完”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G069",
+    "label": "ばかりでなく",
+    "text": {
+     "en": "ばかりでなく simply adds; ばかりか adds surprise.",
+     "de": "ばかりでなく ergänzt nur; ばかりか mit Überraschung.",
+     "zh": "ばかりでなく只是添加；ばかりか带惊讶。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G069",
+   "label": "〜ばかりでなく",
+   "gist": {
+    "en": "Not only A, also B. Neutral, slightly written.",
+    "de": "Nicht nur A, auch B. Neutral, eher schriftlich.",
+    "zh": "不仅 A，还 B。中性偏书面。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ばかりでなく"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "ばかりでなく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Close to だけでなく",
+     "de": "Nah an だけでなく",
+     "zh": "与だけでなく相近"
+    },
+    {
+     "en": "Works with requests and suggestions",
+     "de": "Geht auch bei Bitten und Vorschlägen",
+     "zh": "可用于请求和建议"
+    },
+    {
+     "en": "A na-adjective takes な: 便利なばかりでなく",
+     "de": "na-Adjektive mit な: 便利なばかりでなく",
+     "zh": "形容动词加な：便利なばかりでなく"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G069#1",
+     "tl": "この商店街は地元の住民ばかりでなく、観光客にも人気がある。",
+     "tr": {
+      "en": "This shopping street is popular not only with local residents but also with tourists.",
+      "de": "Diese Einkaufsstraße ist nicht nur bei Anwohnern, sondern auch bei Touristen beliebt.",
+      "zh": "这条商店街不仅受当地居民欢迎，也很受游客欢迎。"
+     },
+     "clip": "bf6ee77658aad56d5d1e0a1c8f74dec2"
+    },
+    {
+     "ctx": "ja.gram.G069#2",
+     "tl": "部品の価格ばかりでなく、送料も上がっています。",
+     "tr": {
+      "en": "Not only parts prices but also shipping costs are rising.",
+      "de": "Nicht nur die Teilepreise, sondern auch die Versandkosten steigen.",
+      "zh": "不仅零件价格，运费也在上涨。"
+     },
+     "clip": "329d3b57477a00418d6f5824c9322ac1"
+    },
+    {
+     "ctx": "ja.gram.G069#5",
+     "tl": "週末は子どもたちが掃除ばかりでなく、料理も手伝ってくれました。",
+     "tr": {
+      "en": "At the weekend the children helped not only with the cleaning but also with the cooking.",
+      "de": "Am Wochenende haben die Kinder nicht nur beim Putzen, sondern auch beim Kochen geholfen.",
+      "zh": "周末孩子们不仅帮忙打扫，还帮忙做饭。"
+     },
+     "clip": "51f2b3e698440c88c6e6c403e55e5836"
+    }
+   ],
+   "match": [
+    "ばかりでなく"
+   ],
+   "mistake": {
+    "wrong": "この店は便利だばかりでなく、安い。",
+    "right": "この店は便利なばかりでなく、安い。",
+    "why": {
+     "en": "Before ばかりでなく a na-adjective ends in な, not だ.",
+     "de": "Vor ばかりでなく endet das na-Adjektiv auf な, nicht だ.",
+     "zh": "ばかりでなく前形容动词用な，不用だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G068",
+    "label": "ばかりか",
+    "text": {
+     "en": "ばかりか adds something surprising and takes no request.",
+     "de": "ばかりか fügt Überraschendes hinzu, ohne Bitten.",
+     "zh": "ばかりか添加出人意料的内容，不用于请求。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G070",
+   "label": "〜はおろか",
+   "gist": {
+    "en": "Let alone A: not even the smaller thing B.",
+    "de": "Geschweige denn A: nicht einmal B.",
+    "zh": "别说 A，连 B 都不。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "はおろか、"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も / さえ / すら"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A is the bigger, expected thing; B is the basic one",
+     "de": "A ist das Größere, B das Grundlegende",
+     "zh": "A 是更难的事，B 是最基本的"
+    },
+    {
+     "en": "Usually a negative or unwelcome sentence",
+     "de": "Meist verneint oder negativ",
+     "zh": "多用于否定或消极的句子"
+    },
+    {
+     "en": "Written and emphatic",
+     "de": "Schriftsprachlich und nachdrücklich",
+     "zh": "书面、语气强"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G070#2",
+     "tl": "先方からは、見積もりはおろか、返事すら来なかった。",
+     "tr": {
+      "en": "We didn't even get a reply from them, let alone a quotation.",
+      "de": "Von der Gegenseite kam nicht einmal eine Antwort, geschweige denn ein Angebot.",
+      "zh": "对方别说报价了，连回复都没有。"
+     },
+     "clip": "710616d30181d507567bc09ac48bf47e"
+    },
+    {
+     "ctx": "ja.gram.G070#3",
+     "tl": "不良品の数はおろか、ロット番号さえ記録されていませんでした。",
+     "tr": {
+      "en": "Not even the lot numbers had been recorded, let alone the number of defective items.",
+      "de": "Nicht einmal die Chargennummern waren erfasst, geschweige denn die Zahl der Fehlteile.",
+      "zh": "别说不良品的数量，连批号都没有记录。"
+     },
+     "clip": "65b0a24e9b3f508ab148dcb8a5bef795"
+    },
+    {
+     "ctx": "ja.gram.G070#4",
+     "tl": "忙しくて、旅行はおろか、映画に行く時間もありません。",
+     "tr": {
+      "en": "I'm so busy I don't even have time to go to a film, let alone travel.",
+      "de": "Ich bin so beschäftigt, dass ich nicht einmal Zeit fürs Kino habe, geschweige denn für eine Reise.",
+      "zh": "忙得别说旅行了，连看电影的时间都没有。"
+     },
+     "clip": "c260fb0db4f2a717a2b6a20cd7821891"
+    }
+   ],
+   "match": [
+    "はおろか"
+   ],
+   "mistake": {
+    "wrong": "ひらがなはおろか、漢字も書けない。",
+    "right": "漢字はおろか、ひらがなも書けない。",
+    "why": {
+     "en": "The harder thing comes before はおろか, the basic one after.",
+     "de": "Das Schwerere steht vor はおろか, das Grundlegende danach.",
+     "zh": "难的放在はおろか前，基本的放后面。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G072",
+    "label": "はもとより",
+    "text": {
+     "en": "はもとより says “of course A, and B too”, mostly positive.",
+     "de": "はもとより: „natürlich A, und auch B“, meist positiv.",
+     "zh": "はもとより是“A 自不必说，B 也”，多为积极。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G071",
+   "label": "〜もさることながら",
+   "gist": {
+    "en": "A is of course good, but B even more.",
+    "de": "A ist natürlich gut, B aber noch mehr.",
+    "zh": "A 固然不错，B 更突出。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "もさることながら、"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Accepts A, then highlights B",
+     "de": "Erkennt A an und hebt B hervor",
+     "zh": "先肯定 A，再突出 B"
+    },
+    {
+     "en": "After a noun",
+     "de": "Nach einem Nomen",
+     "zh": "接在名词后"
+    },
+    {
+     "en": "Polite, written style; often praise",
+     "de": "Höflich, gehoben; oft Lob",
+     "zh": "郑重书面，常用于称赞"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G071#1",
+     "tl": "この抹茶は、香りもさることながら、色合いが素晴らしいです。",
+     "tr": {
+      "en": "The aroma of this matcha is of course good, but its colour is even more wonderful.",
+      "de": "Dieser Matcha duftet natürlich gut, aber seine Farbe ist noch beeindruckender.",
+      "zh": "这款抹茶香气自不必说，色泽更是出色。"
+     },
+     "clip": "f4b091c8b8263960332843662d6bc07f"
+    },
+    {
+     "ctx": "ja.gram.G071#4",
+     "tl": "商品の不具合もさることながら、対応の遅さにお客様は怒っていました。",
+     "tr": {
+      "en": "The customer was angry about the product fault, but even more about the slow response.",
+      "de": "Der Kunde ärgerte sich über den Produktfehler, aber noch mehr über die langsame Reaktion.",
+      "zh": "商品故障自不必说，顾客更生气的是处理太慢。"
+     },
+     "clip": "c841d6646320a49e681990389897a67f"
+    },
+    {
+     "ctx": "ja.gram.G071#7",
+     "tl": "この旅館は、料理もさることながら、従業員の心遣いが素晴らしいです。",
+     "tr": {
+      "en": "At this inn the food is of course good, but the staff's attentiveness is even more wonderful.",
+      "de": "In diesem Gasthaus ist das Essen natürlich gut, aber die Aufmerksamkeit des Personals ist noch großartiger.",
+      "zh": "这家旅馆的饭菜自不必说，员工的周到服务更是出色。"
+     },
+     "clip": "ce3f6ed706244c7d7dfaa72aa22e69d1"
+    }
+   ],
+   "match": [
+    "もさることながら"
+   ],
+   "mistake": {
+    "wrong": "デザインのさることながら、機能がすばらしい。",
+    "right": "デザインもさることながら、機能がすばらしい。",
+    "why": {
+     "en": "It is a set phrase with も.",
+     "de": "Eine feste Wendung mit も.",
+     "zh": "这是带も的固定说法。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G072",
+    "label": "はもとより",
+    "text": {
+     "en": "はもとより treats A as obvious; さることながら gives A its due first.",
+     "de": "はもとより nimmt A als selbstverständlich; さることながら würdigt A erst.",
+     "zh": "はもとより认为 A 理所当然；さることながら先肯定 A。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G072",
+   "label": "〜はもとより",
+   "gist": {
+    "en": "Needless to say A, and B as well.",
+    "de": "A sowieso, und auch B.",
+    "zh": "A 自不必说，B 也。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "はもとより、"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Formal version of はもちろん",
+     "de": "Förmliche Form von はもちろん",
+     "zh": "はもちろん的书面说法"
+    },
+    {
+     "en": "A is obvious; B widens the picture",
+     "de": "A ist klar; B erweitert das Bild",
+     "zh": "A 是当然的，B 扩大范围"
+    },
+    {
+     "en": "Speeches, business, news",
+     "de": "Reden, Geschäft, Nachrichten",
+     "zh": "演讲、商务、新闻"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G072#2",
+     "tl": "品質はもとより、生産効率の改善にも取り組んでまいります。",
+     "tr": {
+      "en": "Quality goes without saying, and we will also work on improving production efficiency.",
+      "de": "Neben der Qualität arbeiten wir selbstverständlich auch an einer effizienteren Produktion.",
+      "zh": "品质自不必说，我们还将致力于提高生产效率。"
+     },
+     "clip": "d63f17a5a46fddfb6fc718d9c31e06c8"
+    },
+    {
+     "ctx": "ja.gram.G072#3",
+     "tl": "大企業はもとより、中小企業も為替の影響を受けている。",
+     "tr": {
+      "en": "Not only large corporations but also small and medium firms are affected by exchange rates.",
+      "de": "Nicht nur Großunternehmen, sondern auch Mittelständler sind von den Wechselkursen betroffen.",
+      "zh": "大企业自不必说，中小企业也受到了汇率的影响。"
+     },
+     "clip": "827a52d87d9d27e4bcb74bbda829aeab"
+    },
+    {
+     "ctx": "ja.gram.G072#5",
+     "tl": "友人はもとより、ご家族の皆様にも大変お世話になりました。",
+     "tr": {
+      "en": "I am greatly indebted not only to my friends but also to all of your families.",
+      "de": "Nicht nur meinen Freunden, sondern auch Ihren Familien bin ich zu großem Dank verpflichtet.",
+      "zh": "朋友们自不必说，各位的家人也给了我很多照顾。"
+     },
+     "clip": "769c034eb99ee863a19827596a523f95"
+    }
+   ],
+   "match": [
+    "はもとより"
+   ],
+   "mistake": {
+    "wrong": "品質はもとより、値段を見てください。",
+    "right": "品質はもとより、値段も見てください。",
+    "why": {
+     "en": "B takes も: it is added to A.",
+     "de": "B bekommt も: es kommt zu A dazu.",
+     "zh": "B 用も，表示在 A 之外再加。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G070",
+    "label": "はおろか",
+    "text": {
+     "en": "はおろか goes with a negative: not even B.",
+     "de": "はおろか steht mit Verneinung: nicht einmal B.",
+     "zh": "はおろか用于否定：连 B 都不。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G073",
+   "label": "〜上に",
+   "gist": {
+    "en": "On top of that: two points in the same direction.",
+    "de": "Obendrein: zwei Punkte in dieselbe Richtung.",
+    "zh": "不仅……而且：方向一致的两点。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form / い",
+       "de": "einfache Form / い",
+       "zh": "简体形／い"
+      }
+     },
+     {
+      "tl": "上に"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "na-adjective",
+       "de": "na-Adjektiv",
+       "zh": "形容动词"
+      }
+     },
+     {
+      "tl": "な上に"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の上に"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Good + good or bad + bad",
+     "de": "Gut + gut oder schlecht + schlecht",
+     "zh": "好上加好或坏上加坏"
+    },
+    {
+     "en": "Same subject as a rule",
+     "de": "In der Regel dasselbe Subjekt",
+     "zh": "一般是同一主题"
+    },
+    {
+     "en": "Not before requests or orders",
+     "de": "Nicht vor Bitten oder Befehlen",
+     "zh": "后面一般不接请求、命令"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G073#2",
+     "tl": "日曜は雨が降った上に、子どもが熱を出して大変だった。",
+     "tr": {
+      "en": "On Sunday it rained, and on top of that my child got a fever; it was tough.",
+      "de": "Am Sonntag hat es geregnet, und obendrein bekam mein Kind Fieber – das war anstrengend.",
+      "zh": "星期天下了雨，再加上孩子发烧，真够呛。"
+     },
+     "clip": "9445f122d6d9797156fbbd0951067231"
+    },
+    {
+     "ctx": "ja.gram.G073#3",
+     "tl": "その友人は料理が上手な上に、話もとても面白いです。",
+     "tr": {
+      "en": "That friend is a good cook and, besides that, very funny to talk to.",
+      "de": "Dieser Freund kocht gut und ist außerdem sehr unterhaltsam.",
+      "zh": "那位朋友不但菜做得好，说话也很有趣。"
+     },
+     "clip": "312e565b4ecc697cb53070f00a5c98f6"
+    },
+    {
+     "ctx": "ja.gram.G073#4",
+     "tl": "その病院は家から近い上に、土曜日も診てもらえます。",
+     "tr": {
+      "en": "That clinic is close to home and also sees patients on Saturdays.",
+      "de": "Die Praxis ist nah an meiner Wohnung und hat außerdem samstags geöffnet.",
+      "zh": "那家医院离家近，而且星期六也能看病。"
+     },
+     "clip": "68c53d0b229aa9f10500127df962caa2"
+    }
+   ],
+   "match": [
+    "上に"
+   ],
+   "mistake": {
+    "wrong": "この部屋は安い上に、狭くて困る。",
+    "right": "この部屋は狭い上に、暗くて困る。",
+    "why": {
+     "en": "Do not mix a plus and a minus with 上に.",
+     "de": "Plus und Minus passen nicht zu 上に.",
+     "zh": "上に不能把优点和缺点连在一起。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G074",
+    "label": "に加えて",
+    "text": {
+     "en": "に加えて follows nouns and may join neutral facts.",
+     "de": "に加えて folgt auf Nomen, auch für neutrale Fakten.",
+     "zh": "に加えて接名词，可连接中性事实。"
+    }
+   },
+   "note": {
+    "en": "上で (after doing) looks similar but means something else.",
+    "de": "上で (nachdem) sieht ähnlich aus, bedeutet aber etwas anderes.",
+    "zh": "上で（……之后）形似但意思不同。"
+   }
+  },
+  {
+   "unit": "ja.gram.G074",
+   "label": "〜に加えて",
+   "gist": {
+    "en": "In addition to A, B as well.",
+    "de": "Zusätzlich zu A auch B.",
+    "zh": "除了 A，再加上 B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に加えて"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に加え、"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After a noun",
+     "de": "Nach einem Nomen",
+     "zh": "接在名词后"
+    },
+    {
+     "en": "Common in reports and notices; に加え is more formal",
+     "de": "Häufig in Berichten; に加え ist förmlicher",
+     "zh": "常见于报告和通知；に加え更正式"
+    },
+    {
+     "en": "After a clause, use こと: 遅れたことに加えて",
+     "de": "Nach Teilsatz mit こと: 遅れたことに加えて",
+     "zh": "分句后加こと：遅れたことに加えて"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G074#1",
+     "tl": "大雨に加えて強風のため、運転を見合わせております。",
+     "tr": {
+      "en": "Due to heavy rain in addition to strong winds, service is suspended.",
+      "de": "Wegen Starkregen und zusätzlich starkem Wind ist der Betrieb eingestellt.",
+      "zh": "由于大雨加上强风，列车暂停运行。"
+     },
+     "clip": "fb669dca45059146531721973a483090"
+    },
+    {
+     "ctx": "ja.gram.G074#2",
+     "tl": "配送の遅れに加えて、商品に傷があったという苦情が届きました。",
+     "tr": {
+      "en": "In addition to the late delivery, we got a complaint that the item was scratched.",
+      "de": "Zusätzlich zur Lieferverspätung kam eine Beschwerde über Kratzer an der Ware.",
+      "zh": "除了配送延误，还收到了商品有划痕的投诉。"
+     },
+     "clip": "a27b3266be1fec694aebe6d787307eaa"
+    },
+    {
+     "ctx": "ja.gram.G074#5",
+     "tl": "目視検査に加えて、成分の分析も行います。",
+     "tr": {
+      "en": "In addition to visual inspection, we will also analyse the ingredients.",
+      "de": "Zusätzlich zur Sichtprüfung führen wir auch eine Inhaltsstoffanalyse durch.",
+      "zh": "除了目视检查，还要进行成分分析。"
+     },
+     "clip": "a1e449d94cbb69543896ca4b483f4dd9"
+    }
+   ],
+   "match": [
+    "に加え"
+   ],
+   "mistake": {
+    "wrong": "雨が降るに加えて、風も強い。",
+    "right": "雨に加えて、風も強い。",
+    "why": {
+     "en": "に加えて needs a noun before it.",
+     "de": "に加えて braucht ein Nomen davor.",
+     "zh": "に加えて前面要接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G073",
+    "label": "上に",
+    "text": {
+     "en": "上に follows clauses with the same direction of judgement.",
+     "de": "上に folgt auf Teilsätze mit gleicher Wertung.",
+     "zh": "上に接分句，且评价方向一致。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G075",
+   "label": "〜のみか",
+   "gist": {
+    "en": "“Not only, but even”: literary. Mainly to recognise.",
+    "de": "„Nicht nur, sogar“: literarisch. Vor allem erkennen.",
+    "zh": "“不但，甚至”：书面文学语。重在读懂。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のみか、"
+     },
+     {
+      "slot": {
+       "en": "another noun",
+       "de": "weiteres Nomen",
+       "zh": "另一个名词"
+      }
+     },
+     {
+      "tl": "も / まで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Old-fashioned and written",
+     "de": "Gehoben und altertümlich",
+     "zh": "书面、偏文言"
+    },
+    {
+     "en": "Meaning close to ばかりか",
+     "de": "Bedeutung nah an ばかりか",
+     "zh": "意思接近ばかりか"
+    },
+    {
+     "en": "In your own writing prefer ばかりか or だけでなく",
+     "de": "Selbst lieber ばかりか oder だけでなく",
+     "zh": "自己写时多用ばかりか或だけでなく"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "彼は地位のみか、友人まで失った。",
+     "tr": {
+      "en": "He lost not only his position but even his friends.",
+      "de": "Er verlor nicht nur seine Stellung, sondern sogar seine Freunde.",
+      "zh": "他不但失去了地位，连朋友也失去了。"
+     }
+    },
+    {
+     "tl": "その作品は国内のみか、海外でも高く評価された。",
+     "tr": {
+      "en": "The work was praised not only at home but abroad as well.",
+      "de": "Das Werk wurde nicht nur im Inland, sondern auch im Ausland gelobt.",
+      "zh": "那部作品不仅在国内，在海外也受到很高评价。"
+     }
+    },
+    {
+     "tl": "この町は便利さのみか、静けさまで備えている。",
+     "tr": {
+      "en": "This town offers not just convenience but even quiet.",
+      "de": "Diese Stadt bietet nicht nur Komfort, sondern sogar Ruhe.",
+      "zh": "这座城镇不仅方便，还很安静。"
+     }
+    }
+   ],
+   "match": [
+    "のみか"
+   ],
+   "mistake": {
+    "wrong": "彼は財産のみ、名誉も失った。",
+    "right": "彼は財産のみか、名誉も失った。",
+    "why": {
+     "en": "のみ alone means “only”; “not only” needs のみか.",
+     "de": "のみ allein heißt „nur“; „nicht nur“ braucht のみか.",
+     "zh": "单用のみ是“只”；“不仅”要用のみか。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G067",
+    "label": "のみならず",
+    "text": {
+     "en": "のみならず is formal and still common; のみか is rare and literary.",
+     "de": "のみならず ist förmlich und geläufig; のみか selten und literarisch.",
+     "zh": "のみならず正式且常用；のみか少见、文学性强。"
+    }
+   }
+  }
+ ]
+}

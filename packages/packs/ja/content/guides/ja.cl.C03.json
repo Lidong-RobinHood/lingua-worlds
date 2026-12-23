@@ -1,0 +1,3399 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C03",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "“But” and “although”",
+  "de": "„Aber“ und „obwohl“",
+  "zh": "转折与让步"
+ },
+ "purpose": {
+  "en": "From a plain “but” to complaint, reproach, concession and formal “despite”. The form shows how you feel about the clash.",
+  "de": "Vom schlichten „aber“ bis zu Klage, Vorwurf, Einräumung und förmlichem „trotz“. Die Form zeigt deine Haltung.",
+  "zh": "从简单的“但是”到抱怨、指责、让步和正式的“尽管”。选哪种说法，体现你的态度。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Tone",
+    "de": "Ton",
+    "zh": "语感"
+   },
+   {
+    "en": "Feeling",
+    "de": "Haltung",
+    "zh": "态度"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "が"
+    },
+    {
+     "en": "polite, written",
+     "de": "höflich, schriftlich",
+     "zh": "礼貌、书面"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "けど"
+    },
+    {
+     "en": "conversational",
+     "de": "mündlich",
+     "zh": "口语"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    }
+   ],
+   [
+    {
+     "tl": "のに"
+    },
+    {
+     "en": "everyday",
+     "de": "alltäglich",
+     "zh": "日常"
+    },
+    {
+     "en": "disappointed",
+     "de": "enttäuscht",
+     "zh": "失望、不满"
+    }
+   ],
+   [
+    {
+     "tl": "くせに"
+    },
+    {
+     "en": "rude",
+     "de": "grob",
+     "zh": "粗鲁"
+    },
+    {
+     "en": "blaming",
+     "de": "vorwurfsvoll",
+     "zh": "指责"
+    }
+   ],
+   [
+    {
+     "tl": "ものの"
+    },
+    {
+     "en": "written",
+     "de": "schriftlich",
+     "zh": "书面"
+    },
+    {
+     "en": "admits a fact",
+     "de": "räumt ein",
+     "zh": "承认事实"
+    }
+   ],
+   [
+    {
+     "tl": "にもかかわらず"
+    },
+    {
+     "en": "formal",
+     "de": "förmlich",
+     "zh": "正式"
+    },
+    {
+     "en": "factual",
+     "de": "sachlich",
+     "zh": "客观"
+    }
+   ],
+   [
+    {
+     "tl": "ても"
+    },
+    {
+     "en": "any",
+     "de": "überall",
+     "zh": "通用"
+    },
+    {
+     "en": "even if",
+     "de": "selbst wenn",
+     "zh": "即使"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF074",
+   "label": "〜が",
+   "gist": {
+    "en": "“But” between two clauses, or a soft opener before a question.",
+    "de": "„Aber“ zwischen zwei Sätzen oder ein sanfter Einstieg.",
+    "zh": "连接两句表“但是”，或作委婉的开场。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "clause A",
+       "de": "Satz A",
+       "zh": "前句"
+      }
+     },
+     {
+      "tl": "が、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "すみませんが、"
+     },
+     {
+      "slot": {
+       "en": "question / request",
+       "de": "Frage / Bitte",
+       "zh": "问题／请求"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Contrast: A is true, but B",
+     "de": "Gegensatz: A stimmt, aber B",
+     "zh": "转折：虽然A，但是B"
+    },
+    {
+     "en": "すみませんが, 失礼ですが: polite lead-in, no contrast",
+     "de": "すみませんが, 失礼ですが: höflicher Einstieg ohne Gegensatz",
+     "zh": "すみませんが、失礼ですが：礼貌开场，不表转折"
+    },
+    {
+     "en": "Sits at the end of clause A, never at the start",
+     "de": "Steht am Ende von Satz A, nie am Anfang",
+     "zh": "接在前句末尾，不放在句首"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF074#1",
+     "tl": "今日は忙しいですが、明日なら大丈夫ですよ。",
+     "tr": {
+      "en": "I'm busy today, but tomorrow is fine.",
+      "de": "Heute bin ich beschäftigt, aber morgen geht es.",
+      "zh": "今天很忙，不过明天可以哦。"
+     },
+     "clip": "6c4e949096d313065116977965b1bb4c"
+    },
+    {
+     "ctx": "ja.gram.GF074#2",
+     "tl": "すみませんが、土曜日の七時に予約できますか。",
+     "tr": {
+      "en": "Excuse me, but could I make a reservation for seven on Saturday?",
+      "de": "Entschuldigung, kann ich für Samstag um sieben reservieren?",
+      "zh": "不好意思，星期六七点可以预约吗？"
+     },
+     "clip": "599d5a7a87c93877b6cb803efbf47174"
+    },
+    {
+     "ctx": "ja.gram.GF074#3",
+     "tl": "そのくつは安かったですが、サイズが合いませんでした。",
+     "tr": {
+      "en": "Those shoes were cheap, but they didn't fit.",
+      "de": "Die Schuhe waren billig, aber sie passten nicht.",
+      "zh": "那双鞋很便宜，但是尺码不合适。"
+     },
+     "clip": "126c48cf6bb91a11f4451b5cc15f831e"
+    }
+   ],
+   "match": [
+    "が"
+   ],
+   "mistake": {
+    "wrong": "すみませんでも、駅はどこですか。",
+    "right": "すみませんが、駅はどこですか。",
+    "why": {
+     "en": "The polite lead-in before a question uses が, not でも.",
+     "de": "Der höfliche Einstieg vor einer Frage nimmt が, nicht でも.",
+     "zh": "提问前的礼貌开场用が，不用でも。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF076",
+    "label": "けど",
+    "text": {
+     "en": "けど does the same and sounds more conversational.",
+     "de": "けど tut dasselbe und klingt lockerer.",
+     "zh": "けど作用相同，但更口语。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF075",
+   "label": "でも・しかし・ところが",
+   "gist": {
+    "en": "“But, however” at the start of a new sentence.",
+    "de": "„Aber, jedoch“ am Anfang eines neuen Satzes.",
+    "zh": "放在新句子开头的“但是、然而”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。でも、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。しかし、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。ところが、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "でも: everyday speech",
+     "de": "でも: Alltagssprache",
+     "zh": "でも：日常口语"
+    },
+    {
+     "en": "しかし, だが: written or formal; だが is blunter",
+     "de": "しかし, だが: schriftlich oder förmlich; だが ist schroffer",
+     "zh": "しかし、だが：书面或正式；だが更直硬"
+    },
+    {
+     "en": "ところが: a surprising turn of events",
+     "de": "ところが: eine überraschende Wendung",
+     "zh": "ところが：事情出乎意料地转变"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF075#1",
+     "tl": "週末は海に行く予定でした。でも、雨で行けませんでした。",
+     "tr": {
+      "en": "We planned to go to the sea at the weekend. But we couldn't because of the rain.",
+      "de": "Wir wollten am Wochenende ans Meer fahren. Aber wegen des Regens ging es nicht.",
+      "zh": "周末本来打算去海边，但是因为下雨没去成。"
+     },
+     "clip": "d567919aa1cde089e05af2d73f2665d7"
+    },
+    {
+     "ctx": "ja.gram.GF075#3",
+     "tl": "予約は午前十時でした。しかし、急な仕事で伺えませんでした。",
+     "tr": {
+      "en": "My appointment was at 10 a.m. However, I could not come because of urgent work.",
+      "de": "Mein Termin war um 10 Uhr. Wegen dringender Arbeit konnte ich jedoch nicht kommen.",
+      "zh": "预约是上午十点，但是因为临时有工作没能去。"
+     },
+     "clip": "9c679c892a7c000546168174056c0aa9"
+    },
+    {
+     "ctx": "ja.gram.GF075#4",
+     "tl": "見た目はとてもきれいだった。ところが、すぐに壊れてしまった。",
+     "tr": {
+      "en": "It looked really nice. But then, unexpectedly, it broke right away.",
+      "de": "Es sah sehr schön aus. Doch dann ging es unerwartet sofort kaputt.",
+      "zh": "外观很漂亮，没想到很快就坏了。"
+     },
+     "clip": "02397f9ba8145afc4ce9fc0de3b53c4e"
+    }
+   ],
+   "match": [
+    "でも",
+    "しかし",
+    "ところが",
+    "だが"
+   ],
+   "mistake": {
+    "wrong": "雨が降っているでも、行きます。",
+    "right": "雨が降っています。でも、行きます。",
+    "why": {
+     "en": "でも starts a new sentence; finish the first one before it.",
+     "de": "でも beginnt einen neuen Satz; beende zuerst den ersten.",
+     "zh": "でも用于句首，要先把前一句结束。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF076",
+    "label": "けど",
+    "text": {
+     "en": "けど ties both halves into one sentence.",
+     "de": "けど verbindet beide Teile zu einem Satz.",
+     "zh": "けど把前后两部分连成一句。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF076",
+   "label": "〜けど・〜けれども",
+   "gist": {
+    "en": "“But” inside a sentence, or a trailing, gentle ending.",
+    "de": "„Aber“ im Satz oder ein offen ausklingendes Ende.",
+    "zh": "句中的“但是”，或句末委婉的收尾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "clause A",
+       "de": "Satz A",
+       "zh": "前句"
+      }
+     },
+     {
+      "tl": "けど、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "clause A",
+       "de": "Satz A",
+       "zh": "前句"
+      }
+     },
+     {
+      "tl": "けれども、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "んだけど"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "けど: talk; けれども: careful; が: formal writing",
+     "de": "けど: Gespräch; けれども: gepflegt; が: Schriftform",
+     "zh": "けど：口语；けれども：郑重；が：书面"
+    },
+    {
+     "en": "Ending on けど leaves the request unsaid and soft",
+     "de": "Ein Satzende auf けど lässt die Bitte sanft offen",
+     "zh": "以けど结尾，话不说尽，显得委婉"
+    },
+    {
+     "en": "Nouns and な-adjectives need だ or です",
+     "de": "Nomen und な-Adjektive brauchen だ oder です",
+     "zh": "名词和な形容词后要加だ或です"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF076#1",
+     "tl": "注文したいんだけど、まだ在庫ある？",
+     "tr": {
+      "en": "I'd like to order — do you still have stock?",
+      "de": "Ich würde gern bestellen – habt ihr noch was auf Lager?",
+      "zh": "我想订货，还有库存吗？"
+     },
+     "clip": "e2b35a02f6f2beaf6c587418e12e9819"
+    },
+    {
+     "ctx": "ja.gram.GF076#3",
+     "tl": "給料は上がったけれども、生活はあまり楽にならなかった。",
+     "tr": {
+      "en": "Wages went up, but life didn't get much easier.",
+      "de": "Die Löhne stiegen, aber das Leben wurde kaum leichter.",
+      "zh": "工资涨了，但生活并没有轻松多少。"
+     },
+     "clip": "75175503811272b0127f4fad3f3e9cd6"
+    },
+    {
+     "ctx": "ja.gram.GF076#4",
+     "tl": "週末は晴れるらしいけど、風は強いみたい。",
+     "tr": {
+      "en": "It's supposed to be sunny at the weekend, but it looks like it'll be windy.",
+      "de": "Am Wochenende soll es sonnig werden, aber es wird wohl windig.",
+      "zh": "听说周末会晴，不过风好像很大。"
+     },
+     "clip": "1d8fb2cd3560bbfe25df1e981ab143f6"
+    }
+   ],
+   "match": [
+    "けど",
+    "けれども",
+    "が"
+   ],
+   "mistake": {
+    "wrong": "行きたいだけど、時間がない。",
+    "right": "行きたいけど、時間がない。",
+    "why": {
+     "en": "〜たい behaves like an い-adjective, so no だ.",
+     "de": "〜たい beugt sich wie ein い-Adjektiv, also ohne だ.",
+     "zh": "〜たい按い形容词变化，后面不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF074",
+    "label": "〜が",
+    "text": {
+     "en": "が is the better choice in formal mail.",
+     "de": "In förmlichen Mails ist が die bessere Wahl.",
+     "zh": "正式邮件里用が更合适。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF077",
+   "label": "〜のに",
+   "gist": {
+    "en": "Although: it should be otherwise, and that annoys or surprises.",
+    "de": "Obwohl: Es müsste anders sein, das ärgert oder wundert.",
+    "zh": "明明……却……：带不满或意外。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "のに、"
+     },
+     {
+      "slot": {
+       "en": "unexpected result",
+       "de": "unerwartete Folge",
+       "zh": "意外结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "なのに、"
+     },
+     {
+      "slot": {
+       "en": "unexpected result",
+       "de": "unerwartete Folge",
+       "zh": "意外结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Real, known facts only",
+     "de": "Nur bei wirklichen Tatsachen",
+     "zh": "只用于已经发生或确定的事实"
+    },
+    {
+     "en": "Shows disappointment, complaint or surprise",
+     "de": "Zeigt Enttäuschung, Klage oder Staunen",
+     "zh": "流露失望、抱怨或惊讶"
+    },
+    {
+     "en": "Not before requests or plans",
+     "de": "Nicht vor Bitten oder Vorhaben",
+     "zh": "后面不接请求或打算"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF077#1",
+     "tl": "予約したのに、一時間も待ったよ。",
+     "tr": {
+      "en": "I had an appointment, yet I waited a whole hour.",
+      "de": "Ich hatte einen Termin und musste trotzdem eine ganze Stunde warten.",
+      "zh": "明明预约了，还是等了整整一个小时。"
+     },
+     "clip": "172acb8e48945b0757c756905338ca61"
+    },
+    {
+     "ctx": "ja.gram.GF077#2",
+     "tl": "高かったのに、すぐに壊れてしまいました。",
+     "tr": {
+      "en": "Even though it was expensive, it broke right away.",
+      "de": "Obwohl es teuer war, ist es sofort kaputtgegangen.",
+      "zh": "明明很贵，却很快就坏了。"
+     },
+     "clip": "447bf97303976e1f77ba26270210dab7"
+    },
+    {
+     "ctx": "ja.gram.GF077#7",
+     "tl": "傘を持ってきたのに、一度も雨が降りませんでした。",
+     "tr": {
+      "en": "Even though I brought an umbrella, it did not rain once.",
+      "de": "Obwohl ich einen Schirm mitgebracht hatte, hat es kein einziges Mal geregnet.",
+      "zh": "我明明带了伞，却一次雨都没下。"
+     },
+     "clip": "8963f0a46743eb036b78898dae410674"
+    }
+   ],
+   "match": [
+    "のに"
+   ],
+   "mistake": {
+    "wrong": "日曜日のに、会社に行きます。",
+    "right": "日曜日なのに、会社に行きます。",
+    "why": {
+     "en": "A noun needs な before のに.",
+     "de": "Ein Nomen braucht vor のに ein な.",
+     "zh": "名词接のに要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF076",
+    "label": "けど",
+    "text": {
+     "en": "けど is a neutral “but”; のに carries feeling.",
+     "de": "けど ist neutrales „aber“; のに trägt Gefühl.",
+     "zh": "けど是中性的“但是”；のに带情绪。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF078",
+   "label": "〜ても・〜でも",
+   "gist": {
+    "en": "Even if / even though: the result stays the same.",
+    "de": "Auch wenn: Das Ergebnis bleibt gleich.",
+    "zh": "即使／就算……也……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb, て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "も、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective without い",
+       "de": "い-Adjektiv ohne い",
+       "zh": "い形容词去い"
+      }
+     },
+     {
+      "tl": "くても、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "でも、"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Imagined cases: 雨が降っても",
+     "de": "Gedachte Fälle: 雨が降っても",
+     "zh": "假设：雨が降っても（就算下雨）"
+    },
+    {
+     "en": "General truths and facts",
+     "de": "Allgemeines und Tatsachen",
+     "zh": "也用于一般情况和事实"
+    },
+    {
+     "en": "Plans and requests may follow",
+     "de": "Vorhaben und Bitten können folgen",
+     "zh": "后面可以接打算或请求"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF078#1",
+     "tl": "夜遅くなっても、この道は明るいです。",
+     "tr": {
+      "en": "Even late at night, this road is bright.",
+      "de": "Auch spät in der Nacht ist diese Straße hell.",
+      "zh": "即使到了深夜，这条路也很亮。"
+     },
+     "clip": "2416ad0920c073613d85205be22de4fc"
+    },
+    {
+     "ctx": "ja.gram.GF078#2",
+     "tl": "値段が高くても、この部品は必要だ。",
+     "tr": {
+      "en": "Even if it's expensive, we need this part.",
+      "de": "Auch wenn es teuer ist, brauchen wir dieses Teil.",
+      "zh": "即使价格贵，这个零件也是必需的。"
+     },
+     "clip": "63266d1fba957f86e14575810ad52160"
+    },
+    {
+     "ctx": "ja.gram.GF078#5",
+     "tl": "雨でも、明日は動物園に行こう！",
+     "tr": {
+      "en": "Even if it rains, let's go to the zoo tomorrow!",
+      "de": "Auch wenn es regnet, gehen wir morgen in den Zoo!",
+      "zh": "就算下雨，明天也去动物园吧！"
+     },
+     "clip": "9096e8832bd80c22da45a1af6b421f8a"
+    }
+   ],
+   "match": [
+    "ても",
+    "でも"
+   ],
+   "mistake": {
+    "wrong": "学生ても、払わなければなりません。",
+    "right": "学生でも、払わなければなりません。",
+    "why": {
+     "en": "After a noun it is でも, not ても.",
+     "de": "Nach einem Nomen heißt es でも, nicht ても.",
+     "zh": "名词后用でも，不用ても。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF077",
+    "label": "〜のに",
+    "text": {
+     "en": "のに is about a fact and complains; ても also covers “if”.",
+     "de": "のに: Tatsache mit Klage; ても deckt auch „selbst wenn“ ab.",
+     "zh": "のに针对事实并带抱怨；ても还可表假设。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF079",
+   "label": "〜わりに（は）",
+   "gist": {
+    "en": "For that, surprisingly: more or less than you would expect.",
+    "de": "Dafür erstaunlich: mehr oder weniger als erwartet.",
+    "zh": "相对于……来说，却出乎意料。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のわりに"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "わりに"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なわりに"
+     },
+     {
+      "slot": {
+       "en": "clause B",
+       "de": "Satz B",
+       "zh": "后句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Measures against price, age, size, effort",
+     "de": "Gemessen an Preis, Alter, Größe, Aufwand",
+     "zh": "以价格、年龄、大小、付出等为尺度"
+    },
+    {
+     "en": "Good or bad surprise",
+     "de": "Positive oder negative Überraschung",
+     "zh": "惊喜或意外的落差都可以"
+    },
+    {
+     "en": "Conversational tone",
+     "de": "Eher mündlich",
+     "zh": "偏口语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF079#1",
+     "tl": "今回の荷物、大きいわりに軽かったよ。",
+     "tr": {
+      "en": "This shipment was light considering how big it was.",
+      "de": "Die Sendung war dafür, dass sie so groß war, ziemlich leicht.",
+      "zh": "这次的货物个头大，却挺轻的。"
+     },
+     "clip": "aa9a545c3426c0ae677db74d7c497972"
+    },
+    {
+     "ctx": "ja.gram.GF079#2",
+     "tl": "この抹茶は、手頃な値段のわりに香りが豊かでした。",
+     "tr": {
+      "en": "This matcha had a rich aroma considering its reasonable price.",
+      "de": "Dieser Matcha hatte für seinen günstigen Preis ein reiches Aroma.",
+      "zh": "这款抹茶价格实惠，香气却很浓郁。"
+     },
+     "clip": "1cb0a2a44c9e869319d839a4fff62499"
+    },
+    {
+     "ctx": "ja.gram.GF079#7",
+     "tl": "この店のラーメンは、安いわりに量が多いです。",
+     "tr": {
+      "en": "The ramen at this shop is generous for how cheap it is.",
+      "de": "Die Ramen in diesem Laden sind dafür, dass sie billig sind, eine große Portion.",
+      "zh": "这家店的拉面虽然便宜，量却很多。"
+     },
+     "clip": "2eff4e8a3b9c7f069fd5154194917611"
+    }
+   ],
+   "match": [
+    "わりに"
+   ],
+   "mistake": {
+    "wrong": "子どもわりに、よく知っています。",
+    "right": "子どものわりに、よく知っています。",
+    "why": {
+     "en": "A noun links to わりに with の.",
+     "de": "Ein Nomen verbindet sich mit の mit わりに.",
+     "zh": "名词接わりに要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF080",
+    "label": "〜にしては",
+    "text": {
+     "en": "にしては judges against one specific fact about someone or something.",
+     "de": "にしては misst an einer bestimmten Eigenschaft.",
+     "zh": "にしては以某个具体身份、条件为标准。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF080",
+   "label": "〜にしては",
+   "gist": {
+    "en": "For a …, surprisingly so.",
+    "de": "Für einen …/eine … erstaunlich.",
+    "zh": "作为……来说，（算是）很……了。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にしては、"
+     },
+     {
+      "slot": {
+       "en": "surprising judgement",
+       "de": "überraschendes Urteil",
+       "zh": "出乎意料的评价"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "にしては、"
+     },
+     {
+      "slot": {
+       "en": "surprising judgement",
+       "de": "überraschendes Urteil",
+       "zh": "出乎意料的评价"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The standard is concrete: a beginner, October, a child",
+     "de": "Der Maßstab ist konkret: Anfänger, Oktober, Kind",
+     "zh": "标准很具体：新手、十月、小学生"
+    },
+    {
+     "en": "Praise or doubt about someone else",
+     "de": "Lob oder Zweifel, meist über andere",
+     "zh": "多用于评价别人或事物"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF080#1",
+     "tl": "急ぎの注文にしては、ずいぶん早く届きましたね。",
+     "tr": {
+      "en": "Even for a rush order, that arrived remarkably quickly, didn't it?",
+      "de": "Selbst für eine Eilbestellung kam das erstaunlich schnell an.",
+      "zh": "就算是加急订单，也到得真快啊。"
+     },
+     "clip": "12ace8bd1934feb9742a9090f4033943"
+    },
+    {
+     "ctx": "ja.gram.GF080#2",
+     "tl": "新人にしては、よくできた生産計画だね。",
+     "tr": {
+      "en": "That's a well-made production plan for a newcomer.",
+      "de": "Für einen Neuling ist das ein gut gemachter Produktionsplan.",
+      "zh": "以新人来说，这份生产计划做得很好。"
+     },
+     "clip": "3b92331069d99eee50a8758b7d4e974b"
+    },
+    {
+     "ctx": "ja.gram.GF080#5",
+     "tl": "十月にしては、今日はずいぶん暑いね。",
+     "tr": {
+      "en": "It's really hot today for October, isn't it?",
+      "de": "Für Oktober ist es heute ganz schön heiß.",
+      "zh": "就十月来说，今天可真热啊。"
+     },
+     "clip": "b611f7a5a0892e6f3f8d0b163e2b4f63"
+    }
+   ],
+   "match": [
+    "にしては"
+   ],
+   "mistake": {
+    "wrong": "新人のにしては、よくできました。",
+    "right": "新人にしては、よくできました。",
+    "why": {
+     "en": "にしては attaches straight to the noun.",
+     "de": "にしては hängt direkt am Nomen.",
+     "zh": "にしては直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF079",
+    "label": "〜わりに",
+    "text": {
+     "en": "わりに measures a degree, such as price or size.",
+     "de": "わりに misst an einem Grad wie Preis oder Größe.",
+     "zh": "わりに以程度为尺度，如价格、大小。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF081",
+   "label": "〜くせに",
+   "gist": {
+    "en": "Although he or she …: an open reproach.",
+    "de": "Obwohl er/sie doch …: ein offener Vorwurf.",
+    "zh": "明明……却……：直接的指责。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "くせに、"
+     },
+     {
+      "slot": {
+       "en": "reproach",
+       "de": "Vorwurf",
+       "zh": "指责"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のくせに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なくせに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Scolds another person’s behaviour",
+     "de": "Tadelt das Verhalten anderer",
+     "zh": "指责别人的言行"
+    },
+    {
+     "en": "Both halves have the same subject",
+     "de": "Beide Teile haben dasselbe Subjekt",
+     "zh": "前后主语相同"
+    },
+    {
+     "en": "Rude: only with close people or about others",
+     "de": "Grob: nur unter Vertrauten oder über Dritte",
+     "zh": "很不客气：只对熟人或背后说第三者"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF081#3",
+     "tl": "あいつ、計画を立てたくせに、全然守らないんだよ。",
+     "tr": {
+      "en": "He's the one who made the plan, and yet he doesn't stick to it at all.",
+      "de": "Er hat den Plan selbst gemacht und hält sich trotzdem überhaupt nicht daran.",
+      "zh": "那家伙明明是自己定的计划，却一点都不遵守。"
+     },
+     "clip": "9b2f28757ff478b3b381ff24c2bc6ed4"
+    },
+    {
+     "ctx": "ja.gram.GF081#5",
+     "tl": "弟ったら、自分が汚したくせに、片付けを私に押し付けるんです。",
+     "tr": {
+      "en": "My little brother made the mess himself, yet he pushes the tidying up onto me.",
+      "de": "Mein kleiner Bruder hat selbst alles schmutzig gemacht und schiebt mir das Aufräumen zu.",
+      "zh": "我弟弟明明是自己弄脏的，却把收拾的活儿推给我。"
+     },
+     "clip": "e674d1f3d0fc2fa3447107fec3f340d8"
+    },
+    {
+     "ctx": "ja.gram.GF081#7",
+     "tl": "自分で誘ったくせに、遅れて来るなんてひどいよ。",
+     "tr": {
+      "en": "You invited me yourself and then you come late? That is awful.",
+      "de": "Du hast mich selbst eingeladen und kommst dann zu spät? Das ist echt mies.",
+      "zh": "明明是你自己约的，还迟到，太过分了。"
+     },
+     "clip": "dbf5e545cd15e00be405dd21c3434f52"
+    }
+   ],
+   "match": [
+    "くせに"
+   ],
+   "mistake": {
+    "wrong": "子どもくせに、生意気だ。",
+    "right": "子どものくせに、生意気だ。",
+    "why": {
+     "en": "くせ is a noun, so a noun before it needs の.",
+     "de": "くせ ist ein Nomen; davor braucht ein Nomen の.",
+     "zh": "くせ是名词，前面的名词要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF077",
+    "label": "〜のに",
+    "text": {
+     "en": "のに is disappointed; くせに attacks the person.",
+     "de": "のに ist enttäuscht; くせに greift die Person an.",
+     "zh": "のに表达遗憾；くせに是在数落人。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF082",
+   "label": "〜一方（で）",
+   "gist": {
+    "en": "On the one hand …, on the other …",
+    "de": "Einerseits …, andererseits …",
+    "zh": "一方面……，另一方面……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "一方（で）、"
+     },
+     {
+      "slot": {
+       "en": "other side",
+       "de": "andere Seite",
+       "zh": "另一面"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "な一方（で）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "である一方（で）"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two sides of one thing, or two things compared",
+     "de": "Zwei Seiten einer Sache oder zwei Dinge im Vergleich",
+     "zh": "同一事物的两面，或两者对比"
+    },
+    {
+     "en": "Balanced, typical of reports and descriptions",
+     "de": "Ausgewogen, typisch für Berichte und Beschreibungen",
+     "zh": "语气客观，常见于报告、介绍"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF082#1",
+     "tl": "姉は料理が得意な一方で、掃除は苦手です。",
+     "tr": {
+      "en": "My older sister is good at cooking, whereas she is bad at cleaning.",
+      "de": "Meine ältere Schwester kocht gut, putzt aber ungern.",
+      "zh": "姐姐擅长做饭，而另一方面却不擅长打扫。"
+     },
+     "clip": "a7ecbd85ce8bfa510727cf988caa6c14"
+    },
+    {
+     "ctx": "ja.gram.GF082#3",
+     "tl": "平日は予約が取りやすい一方で、土曜日は大変混み合っております。",
+     "tr": {
+      "en": "On weekdays it is easy to book, whereas Saturdays are very crowded.",
+      "de": "Unter der Woche bekommt man leicht einen Termin, samstags dagegen ist es sehr voll.",
+      "zh": "工作日很容易预约，而周六则非常拥挤。"
+     },
+     "clip": "6098afacdafed8efe08593455367d7aa"
+    },
+    {
+     "ctx": "ja.gram.GF082#8",
+     "tl": "当ホテルは駅から近い一方で、周辺は大変静かな環境でございます。",
+     "tr": {
+      "en": "Our hotel is close to the station, while the surroundings are very quiet.",
+      "de": "Unser Hotel liegt nahe am Bahnhof, die Umgebung ist dabei sehr ruhig.",
+      "zh": "本酒店离车站很近，同时周边环境非常安静。"
+     },
+     "clip": "e86682c577aca506b8d9f0df22420b0f"
+    }
+   ],
+   "match": [
+    "一方"
+   ],
+   "mistake": {
+    "wrong": "この町は便利だ一方で、家賃が高いです。",
+    "right": "この町は便利な一方で、家賃が高いです。",
+    "why": {
+     "en": "A な-adjective takes な before 一方.",
+     "de": "Ein な-Adjektiv bekommt vor 一方 ein な.",
+     "zh": "な形容词接一方要用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF075",
+    "label": "ところが",
+    "text": {
+     "en": "ところが signals surprise; 一方 just sets facts side by side.",
+     "de": "ところが überrascht; 一方 stellt nur gegenüber.",
+     "zh": "ところが表意外；一方只是并列对照。"
+    }
+   },
+   "note": {
+    "en": "Vる一方だ is another pattern: something keeps going one way.",
+    "de": "Vる一方だ ist ein anderes Muster: etwas nimmt immer weiter zu.",
+    "zh": "Vる一方だ是另一句型：表示一味朝某方向发展。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF083",
+   "label": "〜にもかかわらず",
+   "gist": {
+    "en": "In spite of: a formal, factual “despite”.",
+    "de": "Trotz: ein förmliches, sachliches „obwohl“.",
+    "zh": "尽管：正式、客观的说法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にもかかわらず、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "にもかかわらず、"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "（である）にもかかわらず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Business mail, news, speeches",
+     "de": "Geschäftsmails, Nachrichten, Reden",
+     "zh": "商务邮件、新闻、演讲"
+    },
+    {
+     "en": "Polite but firm reminders",
+     "de": "Höfliche, aber bestimmte Mahnungen",
+     "zh": "礼貌而坚决的催促"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF083#1",
+     "tl": "再三ご連絡したにもかかわらず、まだご回答をいただいておりません。",
+     "tr": {
+      "en": "Despite our repeated messages, we have not yet received your reply.",
+      "de": "Trotz wiederholter Nachrichten haben wir noch keine Antwort von Ihnen erhalten.",
+      "zh": "尽管我们多次联系，至今仍未收到您的答复。"
+     },
+     "clip": "bdec39d38bd6d73d8d112c8cd671190f"
+    },
+    {
+     "ctx": "ja.gram.GF083#2",
+     "tl": "検査を二回行ったにもかかわらず、不良品が見つかりました。",
+     "tr": {
+      "en": "Even though we inspected twice, defective products were found.",
+      "de": "Obwohl wir zweimal geprüft haben, wurden fehlerhafte Produkte gefunden.",
+      "zh": "尽管检查了两次，还是发现了不良品。"
+     },
+     "clip": "ab218f6c7d26436228835d1c73119d13"
+    },
+    {
+     "ctx": "ja.gram.GF083#4",
+     "tl": "その店は平日にもかかわらず、多くの客で混雑していた。",
+     "tr": {
+      "en": "Although it was a weekday, the restaurant was crowded with customers.",
+      "de": "Obwohl es ein Wochentag war, war das Restaurant voller Gäste.",
+      "zh": "尽管是工作日，那家店里还是挤满了客人。"
+     },
+     "clip": "b07d82b2a68147914c8a01d7fac5a066"
+    }
+   ],
+   "match": [
+    "にもかかわらず"
+   ],
+   "mistake": {
+    "wrong": "雨だにもかかわらず、試合は行われた。",
+    "right": "雨にもかかわらず、試合は行われた。",
+    "why": {
+     "en": "A noun joins にもかかわらず without だ.",
+     "de": "Ein Nomen steht ohne だ vor にもかかわらず.",
+     "zh": "名词直接接にもかかわらず，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF077",
+    "label": "〜のに",
+    "text": {
+     "en": "のに sounds personal; にもかかわらず sounds official.",
+     "de": "のに klingt persönlich; にもかかわらず amtlich.",
+     "zh": "のに带个人情绪；にもかかわらず公事公办。"
+    }
+   },
+   "note": {
+    "en": "For private grumbles it sounds stiff; use のに.",
+    "de": "Für private Klagen klingt es steif; nimm のに.",
+    "zh": "私下抱怨用它显得生硬，用のに。"
+   }
+  },
+  {
+   "unit": "ja.gram.G019",
+   "label": "N・普通形＋にもかかわらず",
+   "gist": {
+    "en": "Despite a hard fact, something still happens.",
+    "de": "Trotz eines Hindernisses geschieht es dennoch.",
+    "zh": "尽管条件如此，事情仍然发生。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にもかかわらず"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "である にもかかわらず"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "にもかかわらず"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stresses that the result goes against the odds",
+     "de": "Betont, dass das Ergebnis den Umständen trotzt",
+     "zh": "强调结果与条件相反"
+    },
+    {
+     "en": "Thanks to guests: ご多忙にもかかわらず",
+     "de": "Dank an Gäste: ご多忙にもかかわらず",
+     "zh": "向来宾致谢：ご多忙にもかかわらず"
+    },
+    {
+     "en": "Reports facts; no requests or commands after it",
+     "de": "Berichtet Fakten; danach keine Bitte, kein Befehl",
+     "zh": "只陈述事实，后面不接请求、命令"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G019#1",
+     "tl": "円安が続いているにもかかわらず、輸出企業の売上は伸びていません。",
+     "tr": {
+      "en": "Despite the continuing weak yen, sales at exporting companies are not growing.",
+      "de": "Trotz des anhaltend schwachen Yen steigen die Umsätze der Exportunternehmen nicht.",
+      "zh": "尽管日元持续贬值，出口企业的销售额却没有增长。"
+     },
+     "clip": "63a5e575915918542e3e01809dcd767c"
+    },
+    {
+     "ctx": "ja.gram.G019#7",
+     "tl": "平日にもかかわらず、展示会には大勢のお客様にお越しいただきました。",
+     "tr": {
+      "en": "Although it was a weekday, a great many visitors came to the exhibition.",
+      "de": "Obwohl es ein Wochentag war, kamen sehr viele Besucher zur Ausstellung.",
+      "zh": "尽管是工作日，展会还是来了很多客人。"
+     },
+     "clip": "2420f12af9f55c962fd77800e067376f"
+    },
+    {
+     "ctx": "ja.gram.G019#8",
+     "tl": "何度もご案内したにもかかわらず、まだお支払いが確認できておりません。",
+     "tr": {
+      "en": "Despite several reminders, we have not yet been able to confirm your payment.",
+      "de": "Trotz mehrfacher Hinweise konnten wir Ihre Zahlung noch nicht feststellen.",
+      "zh": "尽管已多次通知，我们仍未确认到您的付款。"
+     },
+     "clip": "1da4d6264391b59514fcb2ef3f4c4233"
+    }
+   ],
+   "match": [
+    "にもかかわらず"
+   ],
+   "mistake": {
+    "wrong": "雨にもかかわらず、ぜひ来てください。",
+    "right": "雨にもかかわらず、来てくださってありがとうございます。",
+    "why": {
+     "en": "It cannot lead into a request. It fits what has happened.",
+     "de": "Es leitet keine Bitte ein, sondern passt zu Geschehenem.",
+     "zh": "它不能引出请求，只用于已经发生的事实。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G025",
+    "label": "ながら",
+    "text": {
+     "en": "ながら(も) is used for one subject’s mixed state or attitude.",
+     "de": "ながら(も) zeigt den Zwiespalt eines einzigen Subjekts.",
+     "zh": "ながら（も）用于同一主语的矛盾状态。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G020",
+   "label": "〜ものの",
+   "gist": {
+    "en": "That is true, but the expected result is missing.",
+    "de": "Zwar stimmt das, doch das Erwartete bleibt aus.",
+    "zh": "虽然确实……，但结果不如预期。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "ものの、"
+     },
+     {
+      "slot": {
+       "en": "reality",
+       "de": "Wirklichkeit",
+       "zh": "实际情况"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なものの"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ではあるものの"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Admits something done or true, then the catch",
+     "de": "Räumt etwas ein, dann folgt der Haken",
+     "zh": "先承认事实，再说问题所在"
+    },
+    {
+     "en": "Often with た: 買ったものの",
+     "de": "Oft mit た: 買ったものの",
+     "zh": "常接过去式：買ったものの"
+    },
+    {
+     "en": "Not for imagined “even if” cases",
+     "de": "Nicht für gedachte „selbst wenn“-Fälle",
+     "zh": "不用于假设"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G020#1",
+     "tl": "研修には参加したものの、まだ新しいシステムに慣れておりません。",
+     "tr": {
+      "en": "Although I attended the training, I am not yet used to the new system.",
+      "de": "Ich habe zwar an der Schulung teilgenommen, bin aber mit dem neuen System noch nicht vertraut.",
+      "zh": "虽然参加了培训，但我还不太习惯新系统。"
+     },
+     "clip": "c4856f6399d726e8cc028e2096bf5306"
+    },
+    {
+     "ctx": "ja.gram.G020#3",
+     "tl": "セールで服を買ったものの、一度も着ていない。",
+     "tr": {
+      "en": "I bought clothes in the sale, but I haven't worn them even once.",
+      "de": "Ich habe im Ausverkauf Kleidung gekauft, sie aber noch kein einziges Mal getragen.",
+      "zh": "虽然在打折时买了衣服，却一次也没穿过。"
+     },
+     "clip": "87a964bb464855757c01a556ffec21d5"
+    },
+    {
+     "ctx": "ja.gram.G020#4",
+     "tl": "台風は通過したものの、各地で強い雨が続いています。",
+     "tr": {
+      "en": "Although the typhoon has passed, heavy rain continues in many areas.",
+      "de": "Der Taifun ist zwar vorübergezogen, doch in vielen Regionen regnet es weiter heftig.",
+      "zh": "台风虽然已经过去，但各地仍持续下着大雨。"
+     },
+     "clip": "48e323382603b58104b24f996f271c53"
+    }
+   ],
+   "match": [
+    "ものの"
+   ],
+   "mistake": {
+    "wrong": "この機械は便利だものの、値段が高いです。",
+    "right": "この機械は便利なものの、値段が高いです。",
+    "why": {
+     "en": "A な-adjective takes な before ものの.",
+     "de": "Ein な-Adjektiv bekommt vor ものの ein な.",
+     "zh": "な形容词接ものの要用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G021",
+    "label": "とはいえ",
+    "text": {
+     "en": "とはいえ questions what the label suggests; ものの admits a fact.",
+     "de": "とはいえ relativiert ein Etikett; ものの räumt eine Tatsache ein.",
+     "zh": "とはいえ打破对某种说法的预期；ものの承认事实。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G021",
+   "label": "〜とはいえ",
+   "gist": {
+    "en": "Granted it is …, still …",
+    "de": "Auch wenn es … heißt, so doch …",
+    "zh": "虽说是……，但……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とはいえ、"
+     },
+     {
+      "slot": {
+       "en": "still true",
+       "de": "dennoch gilt",
+       "zh": "实际上"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "とはいえ、"
+     },
+     {
+      "slot": {
+       "en": "still true",
+       "de": "dennoch gilt",
+       "zh": "实际上"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Accepts the label, limits what follows from it",
+     "de": "Akzeptiert das Etikett, schränkt die Folgerung ein",
+     "zh": "认可说法，但限定其结论"
+    },
+    {
+     "en": "Can also start a sentence: とはいえ、…",
+     "de": "Kann auch den Satz eröffnen: とはいえ、…",
+     "zh": "也可放在句首：とはいえ、……"
+    },
+    {
+     "en": "Written or considered speech",
+     "de": "Schriftlich oder überlegt gesprochen",
+     "zh": "书面或较郑重的话语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G021#1",
+     "tl": "趣味とはいえ、作品展には真剣に取り組んでおります。",
+     "tr": {
+      "en": "Although it's a hobby, I take the exhibition seriously.",
+      "de": "Auch wenn es nur ein Hobby ist, nehme ich die Ausstellung ernst.",
+      "zh": "虽说是爱好，但我对作品展是认真对待的。"
+     },
+     "clip": "6fd83c83317eb88ff14ae17102b79ad9"
+    },
+    {
+     "ctx": "ja.gram.G021#3",
+     "tl": "小さなミスとはいえ、同じことが続くとまずいよ。",
+     "tr": {
+      "en": "They may be small mistakes, but if the same thing keeps happening it's a problem.",
+      "de": "Es sind zwar kleine Fehler, aber wenn es so weitergeht, wird es kritisch.",
+      "zh": "虽说是小失误，但同样的事一再发生就不好了。"
+     },
+     "clip": "e80a1f972918efe42e542932ed1e7f17"
+    },
+    {
+     "ctx": "ja.gram.G021#4",
+     "tl": "四月とはいえ、朝晩はまだ冷え込みますね。",
+     "tr": {
+      "en": "Although it's April, mornings and evenings are still chilly.",
+      "de": "Es ist zwar April, aber morgens und abends ist es noch kalt.",
+      "zh": "虽说已经四月了，早晚还是很冷呢。"
+     },
+     "clip": "e7aa4b21b2fd7a10c3e1039806b3c2b6"
+    }
+   ],
+   "match": [
+    "とはいえ"
+   ],
+   "mistake": {
+    "wrong": "四月のとはいえ、朝はまだ寒いです。",
+    "right": "四月とはいえ、朝はまだ寒いです。",
+    "why": {
+     "en": "とはいえ follows a noun directly.",
+     "de": "とはいえ steht direkt nach dem Nomen.",
+     "zh": "とはいえ直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G023",
+    "label": "といっても",
+    "text": {
+     "en": "といっても plays down your own wording; とはいえ concedes a fact.",
+     "de": "といっても schwächt eine Aussage ab; とはいえ räumt ein.",
+     "zh": "といっても是把话往小里说；とはいえ是让步。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G022",
+   "label": "〜といえども",
+   "gist": {
+    "en": "Even a …: no exception (stiff, written).",
+    "de": "Selbst ein …: keine Ausnahme (gehoben).",
+    "zh": "即便是……也……（书面生硬）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "といえども、"
+     },
+     {
+      "slot": {
+       "en": "still applies",
+       "de": "gilt trotzdem",
+       "zh": "照样适用"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Principles, warnings, speeches",
+     "de": "Grundsätze, Mahnungen, Reden",
+     "zh": "讲原则、告诫、演说"
+    },
+    {
+     "en": "Often a high or surprising case: experts, friends",
+     "de": "Oft ein starker Fall: Fachleute, Freunde",
+     "zh": "常举极端的例子：专家、好友"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G022#1",
+     "tl": "休日といえども、家族の安全には気を配る必要があります。",
+     "tr": {
+      "en": "Even on holidays, you need to keep an eye on your family's safety.",
+      "de": "Auch an freien Tagen muss man auf die Sicherheit der Familie achten.",
+      "zh": "即便是假日，也需要注意家人的安全。"
+     },
+     "clip": "90f6ee34d7d88494d443041481865b14"
+    },
+    {
+     "ctx": "ja.gram.G022#2",
+     "tl": "親友といえども、言っていいことと悪いことがありますよ。",
+     "tr": {
+      "en": "Even with a best friend, there are things you can say and things you can't.",
+      "de": "Selbst unter besten Freunden gibt es Dinge, die man sagen darf, und solche, die man nicht sagen darf.",
+      "zh": "即便是好朋友，也有该说和不该说的话。"
+     },
+     "clip": "9c683ba69b48fa4fe24914305e8f4134"
+    },
+    {
+     "ctx": "ja.gram.G022#4",
+     "tl": "高級品といえども、すべての人に合うわけではありません。",
+     "tr": {
+      "en": "Even luxury goods do not suit everyone.",
+      "de": "Auch Luxusartikel passen nicht zu jedem.",
+      "zh": "即便是高档货，也不一定适合所有人。"
+     },
+     "clip": "385c0ee7a8c96d0c8da610fd2786e097"
+    }
+   ],
+   "match": [
+    "といえども"
+   ],
+   "mistake": {
+    "wrong": "子どものといえども、責任はあります。",
+    "right": "子どもといえども、責任はあります。",
+    "why": {
+     "en": "といえども follows the noun directly.",
+     "de": "といえども folgt direkt auf das Nomen.",
+     "zh": "といえども直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G033",
+    "label": "にしても",
+    "text": {
+     "en": "にしても says the same in ordinary speech.",
+     "de": "にしても sagt dasselbe in normaler Sprache.",
+     "zh": "にしても意思相近，用于一般场合。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G023",
+   "label": "〜といっても",
+   "gist": {
+    "en": "I say …, but don’t expect too much.",
+    "de": "Ich sage zwar …, aber es ist weniger, als du denkst.",
+    "zh": "虽说……，其实也只是……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "といっても、"
+     },
+     {
+      "slot": {
+       "en": "the modest reality",
+       "de": "die bescheidene Wirklichkeit",
+       "zh": "实际程度"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "といっても"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Corrects a too big impression",
+     "de": "Rückt einen zu großen Eindruck zurecht",
+     "zh": "纠正对方可能想得太高的印象"
+    },
+    {
+     "en": "The second half gives the limit: だけ, 程度",
+     "de": "Der zweite Teil nennt die Grenze: だけ, 程度",
+     "zh": "后半句说明限度，常用だけ、程度"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G023#1",
+     "tl": "友人と旅行したといっても、近くの温泉に一泊しただけです。",
+     "tr": {
+      "en": "I did travel with a friend, but we only stayed one night at a nearby hot spring.",
+      "de": "Ich bin zwar mit einem Freund verreist, aber wir waren nur eine Nacht in einer Therme in der Nähe.",
+      "zh": "虽说和朋友去旅行了，其实只是在附近的温泉住了一晚。"
+     },
+     "clip": "6fd00ed3ec594c5ebb4f09f9e9437015"
+    },
+    {
+     "ctx": "ja.gram.G023#2",
+     "tl": "予約が必要といっても、電話一本で簡単にできます。",
+     "tr": {
+      "en": "A reservation is required, but it is easy with a single phone call.",
+      "de": "Man braucht zwar eine Reservierung, aber ein Anruf genügt.",
+      "zh": "虽说需要预约，但只要打个电话就能轻松搞定。"
+     },
+     "clip": "1c916eea037bbf883538ac726e2944f7"
+    },
+    {
+     "ctx": "ja.gram.G023#5",
+     "tl": "茶道を習っているといっても、まだ三回しか行っていません。",
+     "tr": {
+      "en": "I do take tea ceremony lessons, but I have only been three times.",
+      "de": "Ich lerne zwar Teezeremonie, war aber erst dreimal da.",
+      "zh": "虽说在学茶道，其实才去了三次。"
+     },
+     "clip": "b41e2886d70806aa60278873a2da6210"
+    }
+   ],
+   "match": [
+    "といっても"
+   ],
+   "mistake": {
+    "wrong": "予約が必要なといっても、電話一本でできます。",
+    "right": "予約が必要といっても、電話一本でできます。",
+    "why": {
+     "en": "No な before といっても: use 必要 or 必要だ.",
+     "de": "Vor といっても steht kein な: 必要 oder 必要だ.",
+     "zh": "といっても前不加な，说必要或必要だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G024",
+    "label": "からといって",
+    "text": {
+     "en": "からといって rejects a conclusion and ends in a negative.",
+     "de": "からといって weist einen Schluss zurück und endet verneint.",
+     "zh": "からといって否定某种推论，以否定结尾。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G024",
+   "label": "〜からといって…ない",
+   "gist": {
+    "en": "Just because A, it does not follow that B.",
+    "de": "Nur weil A, folgt noch lange nicht B.",
+    "zh": "不能因为A就认为B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "からといって、"
+     },
+     {
+      "slot": {
+       "en": "negative ending",
+       "de": "verneintes Ende",
+       "zh": "否定结尾"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The sentence ends in a denial such as とは限らない",
+     "de": "Der Satz endet verneint, etwa mit とは限らない",
+     "zh": "句末用否定形式，如とは限らない、わけではない"
+    },
+    {
+     "en": "Casual: からって",
+     "de": "Umgangssprachlich: からって",
+     "zh": "口语说からって"
+    },
+    {
+     "en": "Warns against a quick conclusion",
+     "de": "Warnt vor einem voreiligen Schluss",
+     "zh": "提醒不要草率下结论"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G024#1",
+     "tl": "レビューの評価が高いからといって、自分に合うとは限りません。",
+     "tr": {
+      "en": "Just because a product has high review ratings doesn't mean it will suit you.",
+      "de": "Nur weil die Bewertungen gut sind, heißt das nicht, dass es zu einem passt.",
+      "zh": "评价高，并不意味着就一定适合自己。"
+     },
+     "clip": "abaa8f3c4ea6fc0aee93b94e53805415"
+    },
+    {
+     "ctx": "ja.gram.G024#2",
+     "tl": "出荷したからといって、すぐに届くわけじゃないよ。",
+     "tr": {
+      "en": "Just because it's been shipped doesn't mean it'll arrive right away.",
+      "de": "Nur weil es verschickt wurde, heißt das nicht, dass es gleich ankommt.",
+      "zh": "发货了也不代表马上就能到哦。"
+     },
+     "clip": "04b38a025138a0ceb01fd6ec89b8ea07"
+    },
+    {
+     "ctx": "ja.gram.G024#4",
+     "tl": "出張中だからといって、返信が遅れていいわけではありません。",
+     "tr": {
+      "en": "Being on a business trip doesn't mean it's fine to reply late.",
+      "de": "Nur weil man auf Geschäftsreise ist, darf man nicht verspätet antworten.",
+      "zh": "即使在出差，也不意味着可以晚回复。"
+     },
+     "clip": "2f2f839dd7859f026e2ccee68a9fa6a1"
+    }
+   ],
+   "match": [
+    "からといって"
+   ],
+   "mistake": {
+    "wrong": "安いからといって、品質が悪いです。",
+    "right": "安いからといって、品質が悪いとは限りません。",
+    "why": {
+     "en": "The second half must deny the conclusion.",
+     "de": "Der zweite Teil muss den Schluss verneinen.",
+     "zh": "后半句必须否定这一推论。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G023",
+    "label": "といっても",
+    "text": {
+     "en": "といっても makes a claim smaller; it needs no negative.",
+     "de": "といっても macht eine Aussage kleiner, ganz ohne Verneinung.",
+     "zh": "といっても是缩小说法，不需要否定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G025",
+   "label": "〜ながら（も）",
+   "gist": {
+    "en": "Although: two things that clash in one person or thing.",
+    "de": "Obwohl: zwei Widersprüche in einer Person oder Sache.",
+    "zh": "虽然……却……（同一主体）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "ながら（も）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "tl": "ながら（も）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "ながら（も）"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often with states: 狭い, 小さい, 知っている",
+     "de": "Oft bei Zuständen: 狭い, 小さい, 知っている",
+     "zh": "常接状态：狭い、小さい、知っている"
+    },
+    {
+     "en": "Set phrase: 残念ながら (unfortunately)",
+     "de": "Feste Wendung: 残念ながら (leider)",
+     "zh": "固定说法：残念ながら（很遗憾）"
+    },
+    {
+     "en": "The subject stays the same",
+     "de": "Das Subjekt bleibt dasselbe",
+     "zh": "前后主语一致"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G025#1",
+     "tl": "彼は文句を言いながらも、最後まで手伝ってくれた。",
+     "tr": {
+      "en": "Although he complained, he helped right to the end.",
+      "de": "Obwohl er sich beschwerte, half er bis zum Schluss.",
+      "zh": "他虽然嘴上抱怨，却一直帮忙到了最后。"
+     },
+     "clip": "07c196b42cd62217ba2eaadbbebc94c2"
+    },
+    {
+     "ctx": "ja.gram.G025#2",
+     "tl": "その病院は小さいながらも、地域で大切な役割を果たしています。",
+     "tr": {
+      "en": "Although that hospital is small, it plays an important role in the area.",
+      "de": "Obwohl das Krankenhaus klein ist, spielt es in der Region eine wichtige Rolle.",
+      "zh": "那家医院虽然规模小，却在当地发挥着重要作用。"
+     },
+     "clip": "19169ac7da9de47f4dc903ea0c400618"
+    },
+    {
+     "ctx": "ja.gram.G025#3",
+     "tl": "この製品は、安いながらも作りがしっかりしています。",
+     "tr": {
+      "en": "Although this product is cheap, it is solidly made.",
+      "de": "Obwohl dieses Produkt günstig ist, ist es solide verarbeitet.",
+      "zh": "这款产品虽然便宜，但做工很扎实。"
+     },
+     "clip": "523bdb19175fc607c3350f5871c7630d"
+    }
+   ],
+   "match": [
+    "ながら"
+   ],
+   "mistake": {
+    "wrong": "この部屋は狭いだながらも、快適です。",
+    "right": "この部屋は狭いながらも、快適です。",
+    "why": {
+     "en": "ながら follows an い-adjective directly, without だ.",
+     "de": "ながら folgt direkt auf das い-Adjektiv, ohne だ.",
+     "zh": "い形容词直接接ながら，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G026",
+    "label": "つつも",
+    "text": {
+     "en": "つつも is more bookish and mostly takes verbs of thinking.",
+     "de": "つつも ist schriftlicher, meist mit Verben des Denkens.",
+     "zh": "つつも更书面，多接思考类动词。"
+    }
+   },
+   "note": {
+    "en": "With an action verb, ながら can also mean “while doing”.",
+    "de": "Bei Handlungsverben kann ながら auch „während“ heißen.",
+    "zh": "接动作动词时，ながら也可表示“一边……一边……”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G026",
+   "label": "〜つつ（も）",
+   "gist": {
+    "en": "Although I know or think …, I still … (written).",
+    "de": "Obwohl man weiß oder denkt …, tut man doch … (gehoben).",
+    "zh": "明知／虽想……，却……（书面）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "つつ（も）、"
+     },
+     {
+      "slot": {
+       "en": "contrary action",
+       "de": "Gegenteiliges",
+       "zh": "相反的行为"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With 思う, 知る, 分かる, 感じる: inner conflict",
+     "de": "Mit 思う, 知る, 分かる, 感じる: innerer Zwiespalt",
+     "zh": "接思う、知る等，表内心矛盾"
+    },
+    {
+     "en": "Same subject in both halves",
+     "de": "Dasselbe Subjekt in beiden Teilen",
+     "zh": "前后主语相同"
+    },
+    {
+     "en": "Also “while doing” in formal speech",
+     "de": "Förmlich auch „während“",
+     "zh": "正式场合也表示“一边……”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G026#1",
+     "tl": "値上げはやむを得ないと思いつつも、なかなか受け入れられません。",
+     "tr": {
+      "en": "While I think the price rise is unavoidable, I find it hard to accept.",
+      "de": "Obwohl ich die Preiserhöhung für unvermeidlich halte, kann ich sie kaum akzeptieren.",
+      "zh": "虽然觉得涨价是不得已的，但还是很难接受。"
+     },
+     "clip": "8c117229e87932a8ead465f823cbd8a3"
+    },
+    {
+     "ctx": "ja.gram.G026#2",
+     "tl": "検査が大事だと分かりつつ、つい後回しにしちゃった。",
+     "tr": {
+      "en": "Even though I knew the inspection was important, I ended up putting it off.",
+      "de": "Obwohl ich wusste, dass die Prüfung wichtig ist, habe ich sie aufgeschoben.",
+      "zh": "明知道检查很重要，还是不知不觉往后拖了。"
+     },
+     "clip": "bba00bd20252592341cc33a4d05bbc35"
+    },
+    {
+     "ctx": "ja.gram.G026#4",
+     "tl": "食べすぎだと知りつつも、彼はデザートを注文しました。",
+     "tr": {
+      "en": "Although he knew he was overeating, he ordered dessert.",
+      "de": "Obwohl er wusste, dass er zu viel aß, bestellte er ein Dessert.",
+      "zh": "他明知吃多了，还是点了甜点。"
+     },
+     "clip": "c071679c7dc8d7a5945ecb9fdeb7f29d"
+    }
+   ],
+   "match": [
+    "つつ"
+   ],
+   "mistake": {
+    "wrong": "体に悪いと知るつつ、食べてしまいました。",
+    "right": "体に悪いと知りつつ、食べてしまいました。",
+    "why": {
+     "en": "つつ attaches to the verb stem: 知り, not 知る.",
+     "de": "つつ hängt am Verbstamm: 知り, nicht 知る.",
+     "zh": "つつ接动词连用形：知り，不是知る。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G025",
+    "label": "ながら",
+    "text": {
+     "en": "ながら is broader and also takes adjectives and nouns.",
+     "de": "ながら ist breiter und steht auch bei Adjektiv und Nomen.",
+     "zh": "ながら范围更广，也可接形容词、名词。"
+    }
+   },
+   "note": {
+    "en": "Vつつある is different: a change in progress.",
+    "de": "Vつつある ist etwas anderes: eine laufende Veränderung.",
+    "zh": "Vつつある是另一用法：表示变化正在进行。"
+   }
+  },
+  {
+   "unit": "ja.gram.G027",
+   "label": "〜くせに（非難）",
+   "gist": {
+    "en": "You knew, could or did it, and still … : blame.",
+    "de": "Du wusstest oder konntest es, und trotzdem …: Tadel.",
+    "zh": "明明知道／能做，却……：责备。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "くせに、"
+     },
+     {
+      "slot": {
+       "en": "what annoys",
+       "de": "was ärgert",
+       "zh": "令人不满之处"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-form",
+       "de": "ない-Form",
+       "zh": "ない形"
+      }
+     },
+     {
+      "tl": "くせに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なくせに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Complaints about someone’s behaviour",
+     "de": "Klagen über jemandes Verhalten",
+     "zh": "抱怨他人的做法"
+    },
+    {
+     "en": "Often quoted when reporting a complaint",
+     "de": "Oft als Zitat einer Beschwerde",
+     "zh": "转述投诉时常原样引用"
+    },
+    {
+     "en": "Never address a customer or superior with it",
+     "de": "Nie direkt an Kunden oder Vorgesetzte richten",
+     "zh": "绝不能当面对客户、上司使用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G027#1",
+     "tl": "遅れるって知ってたくせに、教えてくれなかったの?",
+     "tr": {
+      "en": "You knew it would be late, yet you didn't tell me?",
+      "de": "Du wusstest doch, dass es Verspätung gibt, und hast es mir nicht gesagt?",
+      "zh": "你明明知道会晚点，却没告诉我？"
+     },
+     "clip": "09525ed68ded0a728fe2a9db860e2493"
+    },
+    {
+     "ctx": "ja.gram.G027#3",
+     "tl": "彼は練習に来ないくせに、試合には出たがった。",
+     "tr": {
+      "en": "He never came to practice, yet he wanted to play in the matches.",
+      "de": "Er kam nie zum Training, wollte aber trotzdem bei den Spielen mitmachen.",
+      "zh": "他明明不来练习，却想上场比赛。"
+     },
+     "clip": "afa1fc813592fe532ffea830d300b2ef"
+    },
+    {
+     "ctx": "ja.gram.G027#4",
+     "tl": "あの業者、値段が高いくせに納期も守らないんだよ。",
+     "tr": {
+      "en": "That vendor charges high prices, and still doesn't even meet deadlines.",
+      "de": "Dieser Lieferant ist teuer und hält trotzdem nicht einmal die Liefertermine ein.",
+      "zh": "那家供应商价格那么贵，还不守交货期。"
+     },
+     "clip": "f44931e9a585626664586189bcb2f043"
+    }
+   ],
+   "match": [
+    "くせに"
+   ],
+   "mistake": {
+    "wrong": "暇だくせに、手伝ってくれない。",
+    "right": "暇なくせに、手伝ってくれない。",
+    "why": {
+     "en": "A な-adjective takes な before くせに.",
+     "de": "Ein な-Adjektiv bekommt vor くせに ein な.",
+     "zh": "な形容词接くせに要用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G019",
+    "label": "にもかかわらず",
+    "text": {
+     "en": "にもかかわらず reports without blaming.",
+     "de": "にもかかわらず berichtet ohne Vorwurf.",
+     "zh": "にもかかわらず只陈述，不带指责。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G028",
+   "label": "〜にしては（評価）",
+   "gist": {
+    "en": "Judged by what it is, this is better or worse than expected.",
+    "de": "Gemessen daran, was es ist: besser oder schlechter als erwartet.",
+    "zh": "就其身份或条件来看，出乎意料。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / number",
+       "de": "Nomen / Zahl",
+       "zh": "名词／数量"
+      }
+     },
+     {
+      "tl": "にしては、"
+     },
+     {
+      "slot": {
+       "en": "judgement",
+       "de": "Urteil",
+       "zh": "评价"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "にしては"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Numbers, ages, periods: 半年にしては",
+     "de": "Zahlen, Alter, Zeiträume: 半年にしては",
+     "zh": "数字、年龄、时长：半年にしては"
+    },
+    {
+     "en": "Kind of thing: 日帰りの出張にしては",
+     "de": "Art der Sache: 日帰りの出張にしては",
+     "zh": "事物类别：日帰りの出張にしては"
+    },
+    {
+     "en": "The judgement comes after it",
+     "de": "Danach folgt das Urteil",
+     "zh": "后面接评价"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G028#1",
+     "tl": "初めてにしては、とても上手にお茶をいれていらっしゃいます。",
+     "tr": {
+      "en": "For a first time, you are making the tea very skilfully.",
+      "de": "Für das erste Mal bereiten Sie den Tee sehr geschickt zu.",
+      "zh": "作为第一次来说，您泡茶泡得非常好。"
+     },
+     "clip": "d453e1039fed692a08d6f3cb0acd5897"
+    },
+    {
+     "ctx": "ja.gram.G028#2",
+     "tl": "日帰りの出張にしては、多くの取引先を回れました。",
+     "tr": {
+      "en": "For a day trip, I managed to visit a lot of business partners.",
+      "de": "Für eine Tagesreise konnte ich viele Geschäftspartner besuchen.",
+      "zh": "作为当天往返的出差来说，拜访了不少客户。"
+     },
+     "clip": "9ed42a6e71fa1bb5658d673740bdf75b"
+    },
+    {
+     "ctx": "ja.gram.G028#5",
+     "tl": "始めて半年にしては、彼の演奏はかなりのレベルです。",
+     "tr": {
+      "en": "For someone who started only six months ago, his playing is at quite a high level.",
+      "de": "Dafür, dass er erst vor einem halben Jahr angefangen hat, spielt er auf hohem Niveau.",
+      "zh": "作为才开始半年的人来说，他的演奏水平相当高。"
+     },
+     "clip": "a6347d740b73d0a253015b4aa282f658"
+    }
+   ],
+   "match": [
+    "にしては"
+   ],
+   "mistake": {
+    "wrong": "十歳だにしては、しっかりしています。",
+    "right": "十歳にしては、しっかりしています。",
+    "why": {
+     "en": "No だ between the noun and にしては.",
+     "de": "Zwischen Nomen und にしては steht kein だ.",
+     "zh": "名词与にしては之间不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G029",
+    "label": "わりに",
+    "text": {
+     "en": "わりに takes a scale such as price; にしては a concrete case.",
+     "de": "わりに braucht einen Maßstab wie Preis; にしては einen Einzelfall.",
+     "zh": "わりに以价格等尺度衡量；にしては以具体情况为准。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G029",
+   "label": "〜わりに（は）（比例）",
+   "gist": {
+    "en": "Out of proportion: the degree of A does not match B.",
+    "de": "Unverhältnismäßig: A und B passen im Maß nicht zusammen.",
+    "zh": "与……不成比例。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のわりに（は）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb / い-adjective",
+       "de": "Verb / い-Adjektiv",
+       "zh": "动词／い形容词"
+      }
+     },
+     {
+      "tl": "わりに（は）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なわりに（は）"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Price, demand, fame, size against the result",
+     "de": "Preis, Nachfrage, Ruf, Größe gegen das Ergebnis",
+     "zh": "价格、需求、名气、大小与结果对比"
+    },
+    {
+     "en": "は adds emphasis on the contrast",
+     "de": "は betont den Gegensatz",
+     "zh": "加は强调反差"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G029#1",
+     "tl": "週末に泊まった旅館は、値段のわりに部屋が広かったです。",
+     "tr": {
+      "en": "The inn we stayed at at the weekend had large rooms for the price.",
+      "de": "Das Gasthaus am Wochenende hatte für den Preis große Zimmer.",
+      "zh": "周末住的旅馆，就价格而言房间挺宽敞的。"
+     },
+     "clip": "437fc455f79bd3cb9c011b474d8d3b4b"
+    },
+    {
+     "ctx": "ja.gram.G029#4",
+     "tl": "この掃除機は小さいわりに、吸う力がとても強いです。",
+     "tr": {
+      "en": "For its small size, this vacuum cleaner has very strong suction.",
+      "de": "Dafür, dass er klein ist, hat dieser Staubsauger eine sehr starke Saugkraft.",
+      "zh": "这台吸尘器虽然小，吸力却很强。"
+     },
+     "clip": "de626e467b6165436a049bc7dfeee454"
+    },
+    {
+     "ctx": "ja.gram.G029#5",
+     "tl": "今年は需要のわりに、出荷量が少なかったと報じられています。",
+     "tr": {
+      "en": "It is reported that this year shipments were low relative to demand.",
+      "de": "Berichten zufolge waren die Liefermengen dieses Jahr im Verhältnis zur Nachfrage gering.",
+      "zh": "据报道，今年相对于需求，出货量偏少。"
+     },
+     "clip": "db4616fa3c5354275aa86efe3a39020a"
+    }
+   ],
+   "match": [
+    "わりに"
+   ],
+   "mistake": {
+    "wrong": "この病院は有名だわりに、予約が取りやすいです。",
+    "right": "この病院は有名なわりに、予約が取りやすいです。",
+    "why": {
+     "en": "A な-adjective takes な before わりに.",
+     "de": "Ein な-Adjektiv bekommt vor わりに ein な.",
+     "zh": "な形容词接わりに要用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G028",
+    "label": "にしては",
+    "text": {
+     "en": "With a particular person or case as the yardstick, use にしては.",
+     "de": "Ist eine Person oder ein Fall der Maßstab, nimm にしては.",
+     "zh": "以特定的人或情况为标准时用にしては。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G030",
+   "label": "〜ものを",
+   "gist": {
+    "en": "If only …! Regret that it went otherwise.",
+    "de": "Hätte man doch …! Bedauern, dass es anders kam.",
+    "zh": "本来……就好了，却……（惋惜、埋怨）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ば / たら clause",
+       "de": "ば-/たら-Satz",
+       "zh": "ば／たら从句"
+      }
+     },
+     {
+      "slot": {
+       "en": "good outcome",
+       "de": "guter Ausgang",
+       "zh": "好结果"
+      }
+     },
+     {
+      "tl": "ものを"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ends the sentence or leads to what really happened",
+     "de": "Beendet den Satz oder führt zum wirklichen Verlauf",
+     "zh": "可放句末，或接实际情况"
+    },
+    {
+     "en": "Carries reproach or regret; literary",
+     "de": "Vorwurf oder Bedauern; gehoben",
+     "zh": "带责备或遗憾，书面色彩"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "言ってくれれば手伝ったものを。",
+     "tr": {
+      "en": "If you had only told me, I would have helped.",
+      "de": "Hättest du doch etwas gesagt, ich hätte geholfen.",
+      "zh": "你要是说一声，我就帮你了。"
+     }
+    },
+    {
+     "tl": "早く病院へ行けば治ったものを、彼は放っておいた。",
+     "tr": {
+      "en": "It would have healed had he seen a doctor early, but he let it be.",
+      "de": "Früh beim Arzt wäre es geheilt, doch er ließ es laufen.",
+      "zh": "早点去医院本来能治好，他却放任不管。"
+     }
+    },
+    {
+     "tl": "素直に謝れば済むものを、どうして言い訳するのだろう。",
+     "tr": {
+      "en": "A plain apology would settle it, so why make excuses?",
+      "de": "Eine ehrliche Entschuldigung würde reichen. Wozu Ausreden?",
+      "zh": "老实道个歉就完了，为什么要找借口呢？"
+     }
+    }
+   ],
+   "match": [
+    "ものを"
+   ],
+   "mistake": {
+    "wrong": "呼んでくれれば行ったものの。",
+    "right": "呼んでくれれば行ったものを。",
+    "why": {
+     "en": "For “if only” regret at the end, use ものを, not ものの.",
+     "de": "Für bedauerndes „hätte doch“ steht ものを, nicht ものの.",
+     "zh": "句末表示惋惜要用ものを，不是ものの。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF077",
+    "label": "のに",
+    "text": {
+     "en": "のに is the everyday way: 言ってくれればよかったのに.",
+     "de": "Alltäglich sagt man のに: 言ってくれればよかったのに.",
+     "zh": "日常说のに：言ってくれればよかったのに。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G031",
+   "label": "〜たところで…ない",
+   "gist": {
+    "en": "Even if you do that now, it won’t help.",
+    "de": "Selbst wenn man es tut, bringt es nichts.",
+    "zh": "即使……也没用。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "た形"
+      }
+     },
+     {
+      "tl": "ところで、"
+     },
+     {
+      "slot": {
+       "en": "no use / negative",
+       "de": "zwecklos / verneint",
+       "zh": "无效／否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Predicts that effort will be wasted",
+     "de": "Sagt voraus, dass die Mühe umsonst ist",
+     "zh": "预言努力是白费"
+    },
+    {
+     "en": "Often with 今さら or いくら",
+     "de": "Oft mit 今さら oder いくら",
+     "zh": "常与今さら、いくら连用"
+    },
+    {
+     "en": "The ending is negative or says it is pointless",
+     "de": "Der Schluss ist verneint oder sagt: sinnlos",
+     "zh": "后句为否定或表示没有意义"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G031#1",
+     "tl": "今さら謝ったところで、あいつは許してくれないだろう。",
+     "tr": {
+      "en": "Even if I apologise now, he won't forgive me.",
+      "de": "Selbst wenn ich mich jetzt entschuldige, wird er mir nicht verzeihen.",
+      "zh": "事到如今就算道歉，他也不会原谅我吧。"
+     },
+     "clip": "0d1f2859d4620ac972b50c6c48ecb482"
+    },
+    {
+     "ctx": "ja.gram.G031#3",
+     "tl": "写真を見たところで、実際に使わないと良さは分かりません。",
+     "tr": {
+      "en": "Even if you look at photos, you won't know how good it is until you actually use it.",
+      "de": "Auch wenn man Fotos ansieht, erkennt man die Qualität erst beim Benutzen.",
+      "zh": "就算看了照片，不实际用也不知道好不好。"
+     },
+     "clip": "f93ecde4282638bf24c3e5875232a656"
+    },
+    {
+     "ctx": "ja.gram.G031#7",
+     "tl": "今さら後悔したところで、失くした財布は戻ってきません。",
+     "tr": {
+      "en": "Even if you regret it now, the wallet you lost will not come back.",
+      "de": "Auch wenn man es jetzt bereut, kommt die verlorene Geldbörse nicht zurück.",
+      "zh": "现在后悔也没用，丢了的钱包是回不来的。"
+     },
+     "clip": "2fc2a252e9b6c901a8ceece8618e83d2"
+    }
+   ],
+   "match": [
+    "たところで",
+    "だところで"
+   ],
+   "mistake": {
+    "wrong": "今から急いだところで、間に合います。",
+    "right": "今から急いだところで、間に合いません。",
+    "why": {
+     "en": "This pattern says the effort will fail, so the ending is negative.",
+     "de": "Das Muster sagt: vergeblich. Der Schluss ist also verneint.",
+     "zh": "该句型表示徒劳，后句须为否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF078",
+    "label": "ても",
+    "text": {
+     "en": "ても is neutral and can end positively.",
+     "de": "ても ist neutral und kann positiv enden.",
+     "zh": "ても是中性的，后句可以是肯定。"
+    }
+   },
+   "note": {
+    "en": "Vたところで after an event can also just mean “just when”.",
+    "de": "Vたところで kann auch schlicht „gerade als“ heißen.",
+    "zh": "Vたところで有时只表示“刚……的时候”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G032",
+   "label": "〜（か）と思いきや",
+   "gist": {
+    "en": "You would think A, but no: B.",
+    "de": "Man meint A, doch weit gefehlt: B.",
+    "zh": "本以为……，谁知……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "かと思いきや、"
+     },
+     {
+      "slot": {
+       "en": "the surprise",
+       "de": "die Überraschung",
+       "zh": "意外结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "と思いきや、"
+     },
+     {
+      "slot": {
+       "en": "the surprise",
+       "de": "die Überraschung",
+       "zh": "意外结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For twists, often a bit playful",
+     "de": "Für Wendungen, oft mit Augenzwinkern",
+     "zh": "用于反转，常带调侃"
+    },
+    {
+     "en": "B is the opposite of what was expected",
+     "de": "B ist das Gegenteil des Erwarteten",
+     "zh": "结果与预想相反"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G032#1",
+     "tl": "空き家かと思いきや、中から明かりが見えました。",
+     "tr": {
+      "en": "I thought it was an empty house, but then I saw a light inside.",
+      "de": "Ich dachte, das Haus stehe leer, doch dann sah ich drinnen Licht.",
+      "zh": "本以为是空房子，没想到里面亮着灯。"
+     },
+     "clip": "d7c9a3f6374b0641d28d34dc684d2ad3"
+    },
+    {
+     "ctx": "ja.gram.G032#2",
+     "tl": "注文が減るかと思いきや、むしろ増えているそうです。",
+     "tr": {
+      "en": "Orders were expected to fall, but apparently they are actually rising.",
+      "de": "Man rechnete mit weniger Bestellungen, doch angeblich nehmen sie sogar zu.",
+      "zh": "原以为订单会减少，据说反而在增加。"
+     },
+     "clip": "35d23903420b25688398aefca320ba9a"
+    },
+    {
+     "ctx": "ja.gram.G032#4",
+     "tl": "円高が進むかと思いきや、為替は大きく変わりませんでした。",
+     "tr": {
+      "en": "The yen was expected to strengthen further, but the exchange rate hardly changed.",
+      "de": "Man erwartete einen stärkeren Yen, doch der Wechselkurs blieb weitgehend gleich.",
+      "zh": "原以为日元会继续升值，结果汇率没有太大变化。"
+     },
+     "clip": "bdcc666ccb3202bb230547eef458e49d"
+    }
+   ],
+   "match": [
+    "と思いきや"
+   ],
+   "mistake": {
+    "wrong": "雨がやむかと思いきや、やっぱりやみました。",
+    "right": "雨がやむかと思いきや、もっと強くなりました。",
+    "why": {
+     "en": "What follows must go against the expectation.",
+     "de": "Was folgt, muss der Erwartung widersprechen.",
+     "zh": "后面必须是与预想相反的事。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF075",
+    "label": "ところが",
+    "text": {
+     "en": "ところが is a plain “but then”, starting a new sentence.",
+     "de": "ところが ist ein schlichtes „doch dann“ am Satzanfang.",
+     "zh": "ところが放句首，只是普通的“可是”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G033",
+   "label": "〜にせよ・にしろ・にしても",
+   "gist": {
+    "en": "Even if; or: whether A or B.",
+    "de": "Selbst wenn; oder: ob A oder B.",
+    "zh": "即使……；无论A还是B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "option A",
+       "de": "Fall A",
+       "zh": "情况A"
+      }
+     },
+     {
+      "tl": "にせよ、"
+     },
+     {
+      "slot": {
+       "en": "option B",
+       "de": "Fall B",
+       "zh": "情况B"
+      }
+     },
+     {
+      "tl": "にせよ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "にしても"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にしろ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Pairs: A にせよ B にせよ, whichever it is",
+     "de": "Paare: A にせよ B にせよ, egal was davon",
+     "zh": "成对使用：无论A还是B"
+    },
+    {
+     "en": "Single: even granting that …",
+     "de": "Einzeln: auch wenn man … zugesteht",
+     "zh": "单用：即使承认……"
+    },
+    {
+     "en": "にせよ: formal; にしろ, にしても: also spoken",
+     "de": "にせよ: förmlich; にしろ, にしても: auch mündlich",
+     "zh": "にせよ较正式；にしろ、にしても口语也用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G033#1",
+     "tl": "煎茶にせよ玉露にせよ、お湯の温度が大切でございます。",
+     "tr": {
+      "en": "Whether it is sencha or gyokuro, the water temperature is important.",
+      "de": "Ob Sencha oder Gyokuro, die Wassertemperatur ist wichtig.",
+      "zh": "无论是煎茶还是玉露，水温都很重要。"
+     },
+     "clip": "72b6322a7331d3d36b6e09fe11b8cbc6"
+    },
+    {
+     "ctx": "ja.gram.G033#4",
+     "tl": "いかなる理由があるにせよ、お客様にご迷惑をおかけしたことは事実です。",
+     "tr": {
+      "en": "Whatever the reason, it is a fact that we caused our customers trouble.",
+      "de": "Was auch immer der Grund war, es ist eine Tatsache, dass wir den Kunden Unannehmlichkeiten bereitet haben.",
+      "zh": "无论有什么理由，给顾客添了麻烦都是事实。"
+     },
+     "clip": "b79aa3600e53384539597ac6e4d562b6"
+    },
+    {
+     "ctx": "ja.gram.G033#5",
+     "tl": "参加するにしろしないにしろ、金曜までに返事をしてください。",
+     "tr": {
+      "en": "Whether you take part or not, please reply by Friday.",
+      "de": "Ob ihr teilnehmt oder nicht, antwortet bitte bis Freitag.",
+      "zh": "无论参加与否，请在周五前回复。"
+     },
+     "clip": "de288235e7c3216f0b5198abacac2c0f"
+    }
+   ],
+   "match": [
+    "にせよ",
+    "にしろ",
+    "にしても"
+   ],
+   "mistake": {
+    "wrong": "雨だにせよ、行きます。",
+    "right": "雨にせよ、行きます。",
+    "why": {
+     "en": "A noun takes にせよ directly, without だ.",
+     "de": "Ein Nomen steht ohne だ direkt vor にせよ.",
+     "zh": "名词直接接にせよ，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF078",
+    "label": "ても",
+    "text": {
+     "en": "ても covers one condition; にせよ … にせよ covers all options.",
+     "de": "ても nennt eine Bedingung; das Paar にせよ deckt alle Fälle ab.",
+     "zh": "ても针对一个条件；成对的にせよ涵盖各种情况。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G034",
+   "label": "〜といったところで",
+   "gist": {
+    "en": "Saying that changes nothing much.",
+    "de": "Auch wenn man das sagt, ändert es wenig.",
+    "zh": "就算说……，也没多大用／也不过如此。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "neutrale Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "といったところで、"
+     },
+     {
+      "slot": {
+       "en": "little changes",
+       "de": "wenig ändert sich",
+       "zh": "改变不了多少"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "といったところで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Dismisses a claim, excuse or offer",
+     "de": "Wischt eine Behauptung, Ausrede, ein Angebot beiseite",
+     "zh": "否定某个说法、借口或提议的作用"
+    },
+    {
+     "en": "Often with 今さら or せいぜい",
+     "de": "Oft mit 今さら oder せいぜい",
+     "zh": "常与今さら、せいぜい连用"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "今さら無理だといったところで、もう断れません。",
+     "tr": {
+      "en": "Saying now that it is impossible won't get us out of it.",
+      "de": "Jetzt „unmöglich“ zu sagen, hilft nichts mehr; wir können nicht absagen.",
+      "zh": "现在才说办不到，也已经推不掉了。"
+     }
+    },
+    {
+     "tl": "専門家といったところで、分からないこともあります。",
+     "tr": {
+      "en": "Expert or not, there are things they don't know.",
+      "de": "Fachleute hin oder her: Manches wissen auch sie nicht.",
+      "zh": "就算是专家，也有不懂的事。"
+     }
+    },
+    {
+     "tl": "値引きするといったところで、せいぜい数百円でしょう。",
+     "tr": {
+      "en": "They talk of a discount, but it will be a few hundred yen at most.",
+      "de": "Rabatt heißt hier wohl höchstens ein paar hundert Yen.",
+      "zh": "说是打折，顶多也就几百日元吧。"
+     }
+    }
+   ],
+   "match": [
+    "といったところで"
+   ],
+   "mistake": {
+    "wrong": "専門家のといったところで、分からないこともあります。",
+    "right": "専門家といったところで、分からないこともあります。",
+    "why": {
+     "en": "A noun goes straight before といったところで.",
+     "de": "Ein Nomen steht direkt vor といったところで.",
+     "zh": "名词直接接といったところで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G031",
+    "label": "たところで",
+    "text": {
+     "en": "たところで is about doing something; this is about saying it.",
+     "de": "たところで betrifft das Tun, dies hier das Sagen.",
+     "zh": "たところで针对行动；本句型针对说法。"
+    }
+   },
+   "note": {
+    "en": "N といったところだ at the end means “about N at most”.",
+    "de": "N といったところだ am Satzende heißt „höchstens etwa N“.",
+    "zh": "句末的Nといったところだ表示“大约也就N”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G035",
+   "label": "とはいうものの",
+   "gist": {
+    "en": "That said, …: opens the sentence that holds back.",
+    "de": "Dennoch …: eröffnet den einschränkenden Satz.",
+    "zh": "话虽如此……。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence 1",
+       "de": "Satz 1",
+       "zh": "句子一"
+      }
+     },
+     {
+      "tl": "。とはいうものの、"
+     },
+     {
+      "slot": {
+       "en": "sentence 2",
+       "de": "Satz 2",
+       "zh": "句子二"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "First state the plan or fact, then the catch",
+     "de": "Erst Plan oder Tatsache, dann der Haken",
+     "zh": "先说情况，再说难处"
+    },
+    {
+     "en": "Gives the reservation room as its own sentence",
+     "de": "Gibt dem Vorbehalt einen eigenen Satz",
+     "zh": "让保留意见独立成句"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G035#1",
+     "tl": "週末は家族で出かけたい。とはいうものの、疲れて動けないんです。",
+     "tr": {
+      "en": "I'd like to go out with my family at the weekend. All the same, I'm too tired to move.",
+      "de": "Am Wochenende möchte ich mit der Familie etwas unternehmen. Trotzdem bin ich zu müde, um mich zu bewegen.",
+      "zh": "周末想和家人出去玩。话虽如此，却累得动不了。"
+     },
+     "clip": "e96503e65f30f634deaf7b9babf9a7cb"
+    },
+    {
+     "ctx": "ja.gram.G035#2",
+     "tl": "ダイエット中だよ。とはいうものの、甘いものはやめられない。",
+     "tr": {
+      "en": "I'm on a diet. Even so, I can't give up sweets.",
+      "de": "Ich mache gerade Diät. Trotzdem kann ich die Süßigkeiten nicht lassen.",
+      "zh": "我在减肥。话虽这么说，甜食还是戒不掉。"
+     },
+     "clip": "e285436b192c77bec8524c22c8fb6fd3"
+    },
+    {
+     "ctx": "ja.gram.G035#4",
+     "tl": "デザインは気に入っている。とはいうものの、少し重いのが難点だ。",
+     "tr": {
+      "en": "I like the design. All the same, being a bit heavy is a drawback.",
+      "de": "Das Design gefällt mir. Trotzdem ist es ein Nachteil, dass es etwas schwer ist.",
+      "zh": "我很喜欢这个设计。不过，有点重是个缺点。"
+     },
+     "clip": "560a02d694f480e610f10432172e9cea"
+    }
+   ],
+   "match": [
+    "とはいうものの"
+   ],
+   "mistake": {
+    "wrong": "計画はいいです。とはいうものを、実行は難しいです。",
+    "right": "計画はいいです。とはいうものの、実行は難しいです。",
+    "why": {
+     "en": "The set phrase ends in ものの, not ものを.",
+     "de": "Die Wendung endet auf ものの, nicht ものを.",
+     "zh": "固定说法是ものの，不是ものを。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G021",
+    "label": "とはいえ",
+    "text": {
+     "en": "とはいえ is shorter and often attaches to a word.",
+     "de": "とはいえ ist kürzer und hängt oft an einem Wort.",
+     "zh": "とはいえ更简短，常直接接在词后。"
+    }
+   },
+   "note": {
+    "en": "It can also follow a noun: 春とはいうものの.",
+    "de": "Es kann auch an ein Nomen anschließen: 春とはいうものの.",
+    "zh": "也可接在名词后：春とはいうものの。"
+   }
+  },
+  {
+   "unit": "ja.gram.G036",
+   "label": "〜ながらも・〜ところを",
+   "gist": {
+    "en": "In spite of: ながらも states it, ところを thanks or apologises.",
+    "de": "Trotz: ながらも stellt fest, ところを dankt oder bittet um Verzeihung.",
+    "zh": "尽管：ながらも陈述，ところを用于致谢道歉。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb stem / adjective",
+       "de": "Verbstamm / Adjektiv",
+       "zh": "动词连用形／形容词"
+      }
+     },
+     {
+      "tl": "ながらも"
+     }
+    ],
+    [
+     {
+      "tl": "お忙しいところを"
+     }
+    ],
+    [
+     {
+      "tl": "お休みのところを"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ところを: set openers before ありがとう or すみません",
+     "de": "ところを: feste Einleitung vor Dank oder Entschuldigung",
+     "zh": "ところを：感谢、道歉前的固定开场"
+    },
+    {
+     "en": "ながらも: two opposing facts about one subject",
+     "de": "ながらも: zwei Gegensätze beim selben Subjekt",
+     "zh": "ながらも：同一主体的两个对立事实"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G036#2",
+     "tl": "父は疲れていながらも、週末は子どもと公園で遊んだ。",
+     "tr": {
+      "en": "Though he was tired, my father played in the park with the kids at the weekend.",
+      "de": "Obwohl er müde war, spielte mein Vater am Wochenende mit den Kindern im Park.",
+      "zh": "父亲虽然很累，周末还是和孩子们在公园玩了。"
+     },
+     "clip": "0808ceb405768f238b9f89ae9ebd6b71"
+    },
+    {
+     "ctx": "ja.gram.G036#4",
+     "tl": "お忙しいところを、急な予約に対応していただきありがとうございます。",
+     "tr": {
+      "en": "Thank you for fitting in my last-minute appointment when you are so busy.",
+      "de": "Vielen Dank, dass Sie trotz Ihres vollen Terminkalenders meinen kurzfristigen Termin ermöglicht haben.",
+      "zh": "在您百忙之中还为我安排临时预约，非常感谢。"
+     },
+     "clip": "98f012cb2e60ab9111edef650d9f6839"
+    },
+    {
+     "ctx": "ja.gram.G036#5",
+     "tl": "小さいながらも、このスピーカーは音がとてもいいです。",
+     "tr": {
+      "en": "Though it's small, this speaker has really good sound.",
+      "de": "Obwohl er klein ist, hat dieser Lautsprecher einen sehr guten Klang.",
+      "zh": "这个音箱虽然小，音质却非常好。"
+     },
+     "clip": "5084e4e8f7bdd85bf3522e12989817da"
+    }
+   ],
+   "match": [
+    "ながら",
+    "ところを"
+   ],
+   "mistake": {
+    "wrong": "お忙しいのところを、ありがとうございます。",
+    "right": "お忙しいところを、ありがとうございます。",
+    "why": {
+     "en": "An い-adjective goes straight before ところ.",
+     "de": "Ein い-Adjektiv steht ohne の vor ところ.",
+     "zh": "い形容词直接接ところ，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G019",
+    "label": "にもかかわらず",
+    "text": {
+     "en": "にもかかわらず is factual; ところを is humble and courteous.",
+     "de": "にもかかわらず ist sachlich; ところを bescheiden-höflich.",
+     "zh": "にもかかわらず客观；ところを谦恭客气。"
+    }
+   }
+  }
+ ]
+}

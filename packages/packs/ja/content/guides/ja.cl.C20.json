@@ -1,0 +1,2261 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C20",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Sentence endings",
+  "de": "Satzenden",
+  "zh": "句末表达"
+ },
+ "purpose": {
+  "en": "The end of a Japanese sentence shows attitude: asking, inviting, advising, judging or setting a rule.",
+  "de": "Das Satzende zeigt die Haltung: fragen, einladen, raten, urteilen oder Regeln setzen.",
+  "zh": "日语句尾表明态度：询问、邀请、劝告、判断或规定。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Ending",
+    "de": "Endung",
+    "zh": "句尾"
+   },
+   {
+    "en": "What it does",
+    "de": "Funktion",
+    "zh": "作用"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "ことだ"
+    },
+    {
+     "en": "advice",
+     "de": "Rat",
+     "zh": "忠告"
+    }
+   ],
+   [
+    {
+     "tl": "ものだ"
+    },
+    {
+     "en": "how things are",
+     "de": "wie es eben ist",
+     "zh": "常理"
+    }
+   ],
+   [
+    {
+     "tl": "ものではない"
+    },
+    {
+     "en": "one does not",
+     "de": "das tut man nicht",
+     "zh": "不应该"
+    }
+   ],
+   [
+    {
+     "tl": "ものがある"
+    },
+    {
+     "en": "impression",
+     "de": "Eindruck",
+     "zh": "感受"
+    }
+   ],
+   [
+    {
+     "tl": "ものとする"
+    },
+    {
+     "en": "legal rule",
+     "de": "Vertragsregel",
+     "zh": "条文规定"
+    }
+   ],
+   [
+    {
+     "tl": "に過ぎない"
+    },
+    {
+     "en": "only that",
+     "de": "nur das",
+     "zh": "只不过"
+    }
+   ],
+   [
+    {
+     "tl": "にほかならない"
+    },
+    {
+     "en": "exactly that",
+     "de": "genau das",
+     "zh": "正是"
+    }
+   ],
+   [
+    {
+     "tl": "と言える"
+    },
+    {
+     "en": "justified claim",
+     "de": "begründetes Urteil",
+     "zh": "有据评价"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF218",
+   "label": "～ね・よ・よね",
+   "gist": {
+    "en": "Endings that show how you share information.",
+    "de": "Satzenden, die zeigen, wie man etwas mitteilt.",
+    "zh": "表示如何与对方分享信息的句尾词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "ね"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "よ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "よね"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ね: we both see it — “isn't it?”",
+     "de": "ね: wir sehen es beide — „nicht wahr?“",
+     "zh": "ね：双方都知道，“是吧”。"
+    },
+    {
+     "en": "よ: I tell you something new to you.",
+     "de": "よ: ich sage dir etwas Neues.",
+     "zh": "よ：告诉对方不知道的事。"
+    },
+    {
+     "en": "よね: I think so, please confirm.",
+     "de": "よね: ich glaube schon, stimmt's?",
+     "zh": "よね：我这么认为，对吧？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF218#3",
+     "tl": "ここのラーメン、おいしいですよね。—ええ、スープがいいですね。",
+     "tr": {
+      "en": "The ramen here is good, isn't it? — Yes, the soup is great, isn't it.",
+      "de": "Die Ramen hier sind lecker, oder? — Ja, die Brühe ist gut, nicht wahr.",
+      "zh": "这里的拉面很好吃吧？——是啊，汤真不错。"
+     },
+     "clip": "3e27c805f73808202fc4c3489ccfdc1d"
+    },
+    {
+     "ctx": "ja.gram.GF218#7",
+     "tl": "あ、財布が落ちましたよ。",
+     "tr": {
+      "en": "Oh, you dropped your wallet.",
+      "de": "Oh, Ihnen ist der Geldbeutel heruntergefallen.",
+      "zh": "啊，你的钱包掉了哦。"
+     },
+     "clip": "029e74acc89fea3fbc8a83fd58e30e1b"
+    },
+    {
+     "ctx": "ja.gram.GF218#8",
+     "tl": "今日は本当にいい天気ですね。",
+     "tr": {
+      "en": "The weather is really nice today, isn't it?",
+      "de": "Heute ist wirklich schönes Wetter, nicht wahr?",
+      "zh": "今天天气真好啊。"
+     },
+     "clip": "d6a6bac70dd4d881f51d18a5b7d7b54f"
+    }
+   ],
+   "match": [
+    "(ね|よ)"
+   ],
+   "mistake": {
+    "wrong": "今日は本当に寒いですねよ。",
+    "right": "今日は本当に寒いですよね。",
+    "why": {
+     "en": "When the two combine, the order is always よね.",
+     "de": "Kombiniert heißt es immer よね, nie umgekehrt.",
+     "zh": "两个词连用时顺序固定为よね。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF222",
+    "label": "んです",
+    "text": {
+     "en": "よ hands over new information; んです explains the background of something.",
+     "de": "よ liefert Neues; んです erklärt, was dahintersteckt.",
+     "zh": "よ是告知新信息；んです是解释缘由。"
+    }
+   },
+   "note": {
+    "en": "Much よ towards a superior can sound pushy.",
+    "de": "Viel よ gegenüber Vorgesetzten wirkt aufdringlich.",
+    "zh": "对上级频繁用よ会显得强硬。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF219",
+   "label": "～ましょう・ませんか",
+   "gist": {
+    "en": "Invite, propose or offer help politely.",
+    "de": "Höflich einladen, vorschlagen, Hilfe anbieten.",
+    "zh": "礼貌地邀请、提议或主动帮忙。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "ませんか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "ましょう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "ましょうか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ませんか: would you like to? — leaves the choice.",
+     "de": "ませんか: Hast du Lust? — lässt die Wahl.",
+     "zh": "ませんか：要不要……？把决定权交给对方。"
+    },
+    {
+     "en": "ましょう: let's.",
+     "de": "ましょう: lass uns.",
+     "zh": "ましょう：我们……吧。"
+    },
+    {
+     "en": "ましょうか: shall I? / shall we?",
+     "de": "ましょうか: Soll ich? / Sollen wir?",
+     "zh": "ましょうか：我来……吧？／我们……好吗？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF219#2",
+     "tl": "今度、いっしょに買い物に行きませんか。",
+     "tr": {
+      "en": "Would you like to go shopping together sometime?",
+      "de": "Wollen wir mal zusammen einkaufen gehen?",
+      "zh": "下次要不要一起去买东西？"
+     },
+     "clip": "e764eba6a034ff5fe3753eb98f184261"
+    },
+    {
+     "ctx": "ja.gram.GF219#3",
+     "tl": "病院の予約、私がしておきましょうか？",
+     "tr": {
+      "en": "Shall I make the hospital appointment for you?",
+      "de": "Soll ich den Termin im Krankenhaus für dich machen?",
+      "zh": "医院的预约要我帮你约吗？"
+     },
+     "clip": "e8731f4020260861d534cccfe0dc0ba3"
+    },
+    {
+     "ctx": "ja.gram.GF219#5",
+     "tl": "荷物が多いので、二回に分けて運びましょう。",
+     "tr": {
+      "en": "There are a lot of packages, so let's carry them in two trips.",
+      "de": "Es sind viele Pakete, also tragen wir sie in zwei Fuhren.",
+      "zh": "货物很多，我们分两次搬吧。"
+     },
+     "clip": "9a620082c4753e9b07a389133f25a248"
+    }
+   ],
+   "match": [
+    "ませんか",
+    "ましょう"
+   ],
+   "mistake": {
+    "wrong": "重そうですね。持ちませんか。",
+    "right": "重そうですね。持ちましょうか。",
+    "why": {
+     "en": "To offer your own help use ましょうか. 持ちませんか asks them to carry it.",
+     "de": "Eigene Hilfe bietet man mit ましょうか an. 持ちませんか bittet den anderen zu tragen.",
+     "zh": "主动帮忙用ましょうか；持ちませんか是请对方拿。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF221",
+    "label": "よう",
+    "text": {
+     "en": "Plain “let's” is …よう (行こう); ましょう is the polite form.",
+     "de": "Locker heißt „lass uns“ …よう (行こう); ましょう ist höflich.",
+     "zh": "简体的“……吧”是意志形（行こう）；ましょう是敬体。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF220",
+   "label": "～かな・かしら・だろうか",
+   "gist": {
+    "en": "“I wonder …”: a question mainly to yourself.",
+    "de": "„Ob wohl …?“: eine Frage vor allem an sich selbst.",
+    "zh": "“不知道会不会……”，多为自问。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "かな"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "かしら"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "のだろうか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "かな: casual, everyone uses it.",
+     "de": "かな: locker, von allen benutzt.",
+     "zh": "かな：随意，男女通用。"
+    },
+    {
+     "en": "かしら: soft, today mostly heard from women.",
+     "de": "かしら: sanft, heute eher von Frauen.",
+     "zh": "かしら：柔和，如今多为女性使用。"
+    },
+    {
+     "en": "だろうか: also in writing and reflection.",
+     "de": "だろうか: auch schriftlich, nachdenklich.",
+     "zh": "だろうか：也用于书面和思考。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF220#1",
+     "tl": "この計画で、本当に生産が間に合うのだろうか。",
+     "tr": {
+      "en": "One wonders whether production will really be ready in time with this plan.",
+      "de": "Ob die Produktion mit diesem Plan wirklich rechtzeitig fertig wird?",
+      "zh": "按照这个计划，生产真的能赶得上吗？"
+     },
+     "clip": "5b441d6058bad434a145af9a10bf6976"
+    },
+    {
+     "ctx": "ja.gram.GF220#2",
+     "tl": "来年はみんなの給料、少しは上がるかな。",
+     "tr": {
+      "en": "I wonder if everyone's wages will go up a bit next year.",
+      "de": "Ob die Löhne nächstes Jahr wohl ein bisschen steigen?",
+      "zh": "明年大家的工资会涨一点吗？"
+     },
+     "clip": "522f7c4504fcc3a110e95935b510d2de"
+    },
+    {
+     "ctx": "ja.gram.GF220#4",
+     "tl": "彼女は、私のプレゼントを気に入ってくれるかな。",
+     "tr": {
+      "en": "I wonder if she'll like my present.",
+      "de": "Ob ihr mein Geschenk wohl gefällt?",
+      "zh": "不知道她会不会喜欢我的礼物。"
+     },
+     "clip": "60436cc9f531908e05a4c532d2d7cc84"
+    }
+   ],
+   "match": [
+    "かな",
+    "かしら",
+    "だろうか",
+    "でしょうか"
+   ],
+   "mistake": {
+    "wrong": "部長、明日は会社にいらっしゃるかな。",
+    "right": "部長、明日は会社にいらっしゃるでしょうか。",
+    "why": {
+     "en": "かな is half to yourself and too casual to ask a boss. Use でしょうか.",
+     "de": "かな ist halb zu sich gesagt, zum Chef zu lässig. Nimm でしょうか.",
+     "zh": "かな带自言自语的语气，问上司太随便，应用でしょうか。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF212",
+    "label": "かどうか",
+    "text": {
+     "en": "かな stands at the end; かどうか places “whether” inside a sentence.",
+     "de": "かな steht am Ende; かどうか baut „ob“ in den Satz ein.",
+     "zh": "かな在句末；かどうか把“是否”嵌进句子。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF221",
+   "label": "～よう・ようと思う",
+   "gist": {
+    "en": "Plain “let's”, and “I'm thinking of …”.",
+    "de": "Lockeres „lass uns“ und „ich habe vor …“.",
+    "zh": "简体的“……吧”和“我打算……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "volitional",
+       "de": "Willensform",
+       "zh": "动词意志形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "volitional",
+       "de": "Willensform",
+       "zh": "动词意志形"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "思います"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Godan: う-row → お-row + う: 行く → 行こう.",
+     "de": "Godan: Endlaut auf o + う: 行く → 行こう.",
+     "zh": "五段动词：词尾变お段 + う：行く→行こう。"
+    },
+    {
+     "en": "Ichidan: る → よう. する → しよう, 来る → 来よう.",
+     "de": "Ichidan: aus る wird よう. Unregelmäßig: しよう, 来よう.",
+     "zh": "一段：る→よう；する→しよう，来る→来よう（こよう）。"
+    },
+    {
+     "en": "ようと思う: a plan you are forming.",
+     "de": "ようと思う: ein Vorhaben, das man fasst.",
+     "zh": "ようと思う：正在打算做的事。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF221#1",
+     "tl": "電車が止まってるから、タクシーで帰ろう。",
+     "tr": {
+      "en": "The trains have stopped, so let's go home by taxi.",
+      "de": "Die Züge stehen, lass uns mit dem Taxi heimfahren.",
+      "zh": "电车停了，我们打车回去吧。"
+     },
+     "clip": "66ad17a43313533941dfcdf003ac4817"
+    },
+    {
+     "ctx": "ja.gram.GF221#7",
+     "tl": "夏休みに、北海道へ旅行に行こうと思っています。",
+     "tr": {
+      "en": "I am thinking of going on a trip to Hokkaido in the summer holidays.",
+      "de": "Ich habe vor, in den Sommerferien nach Hokkaido zu reisen.",
+      "zh": "暑假我打算去北海道旅行。"
+     },
+     "clip": "b30da4a2b9f9315597daec6bc660a9c3"
+    },
+    {
+     "ctx": "ja.gram.GF221#8",
+     "tl": "健康のために、来月からジョギングを始めようと思います。",
+     "tr": {
+      "en": "For my health, I think I will start jogging next month.",
+      "de": "Der Gesundheit zuliebe will ich nächsten Monat mit dem Joggen anfangen.",
+      "zh": "为了健康，我打算下个月开始慢跑。"
+     },
+     "clip": "3b430cc87d581bd9a9ddfbb6a346b27f"
+    }
+   ],
+   "match": [
+    "(こう|ごう|そう|とう|ぼう|もう|ろう|おう|よう)"
+   ],
+   "mistake": {
+    "wrong": "週末、映画を見に行きようと思います。",
+    "right": "週末、映画を見に行こうと思います。",
+    "why": {
+     "en": "行く is a godan verb: its volitional is 行こう.",
+     "de": "行く ist ein Godan-Verb: Die Willensform ist 行こう.",
+     "zh": "行く是五段动词，意志形是行こう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF070",
+    "label": "つもり",
+    "text": {
+     "en": "ようと思う: what I now mean to do; つもり: a firmer, settled plan.",
+     "de": "ようと思う: was ich gerade vorhabe; つもり: fester Plan.",
+     "zh": "ようと思う是现在的打算；つもり是较确定的计划。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF222",
+   "label": "～んです・のだ",
+   "gist": {
+    "en": "Explain, or ask for the explanation behind something.",
+    "de": "Etwas erklären oder nach der Erklärung fragen.",
+    "zh": "说明情况，或询问缘由。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "んです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "な"
+     },
+     {
+      "tl": "んです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "の？"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Links your words to a visible situation.",
+     "de": "Verknüpft die Aussage mit der Situation.",
+     "zh": "把话和眼前的情况联系起来。"
+    },
+    {
+     "en": "Nouns and な-adjectives take な: 出張なんです.",
+     "de": "Nomen und な-Adjektive mit な: 出張なんです.",
+     "zh": "名词、な形容词加な：出張なんです。"
+    },
+    {
+     "en": "Casual: の？ to ask, んだ to explain.",
+     "de": "Locker: の？ fragen, んだ erklären.",
+     "zh": "随意说法：问句用の？，说明用んだ。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF222#1",
+     "tl": "実は明日から大阪に出張なんです。",
+     "tr": {
+      "en": "Actually, you see, I'm going on a business trip to Osaka from tomorrow.",
+      "de": "Ich bin nämlich ab morgen auf Dienstreise in Osaka.",
+      "zh": "是这样的，我明天开始去大阪出差。"
+     },
+     "clip": "507999567800f65e4f4df2a8b7f16ae0"
+    },
+    {
+     "ctx": "ja.gram.GF222#2",
+     "tl": "電車、どうしてこんなに止まってるの？",
+     "tr": {
+      "en": "Why has the train been stopped so long?",
+      "de": "Warum steht der Zug denn so lange?",
+      "zh": "电车怎么停了这么久？"
+     },
+     "clip": "1f40a4b895945c01a547569c48d4cab5"
+    },
+    {
+     "ctx": "ja.gram.GF222#4",
+     "tl": "どうして昨日の練習に来なかったんですか。",
+     "tr": {
+      "en": "Why didn't you come to practice yesterday?",
+      "de": "Warum bist du gestern nicht zum Training gekommen?",
+      "zh": "你昨天为什么没来练习？"
+     },
+     "clip": "183d02ee5f4ddc0ea94a2adca57bbd83"
+    }
+   ],
+   "match": [
+    "んです",
+    "の"
+   ],
+   "mistake": {
+    "wrong": "明日から大阪に出張んです。",
+    "right": "明日から大阪に出張なんです。",
+    "why": {
+     "en": "Between a noun and んです put な.",
+     "de": "Zwischen Nomen und んです gehört な.",
+     "zh": "名词和んです之间要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF062",
+    "label": "から",
+    "text": {
+     "en": "から states a cause; んです offers background without saying “because”.",
+     "de": "から nennt die Ursache; んです gibt Hintergrund ohne „weil“.",
+     "zh": "から明说原因；んです只是交代背景。"
+    }
+   },
+   "note": {
+    "en": "Overused, it sounds defensive or prying.",
+    "de": "Zu oft wirkt es rechtfertigend oder bohrend.",
+    "zh": "用得过多会像辩解或追问。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF223",
+   "label": "～ない？",
+   "gist": {
+    "en": "A casual invitation: “won't you …?”",
+    "de": "Lockere Einladung: „Magst du nicht …?“",
+    "zh": "随意的邀请：“要不要……？”"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ない？"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ないか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Friends and family: rising tone on ない？",
+     "de": "Freunde und Familie: ない？ mit steigendem Ton.",
+     "zh": "用于朋友家人，ない？读升调。"
+    },
+    {
+     "en": "ないか is rougher, typical of older men or bosses.",
+     "de": "ないか ist derber, eher ältere Männer oder Chefs.",
+     "zh": "ないか较粗犷，多见于男性长辈、上司。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF223#1",
+     "tl": "天気がいいから、公園を歩かない？",
+     "tr": {
+      "en": "The weather is nice – shall we walk in the park?",
+      "de": "Das Wetter ist schön – wollen wir im Park spazieren gehen?",
+      "zh": "天气这么好，要不要去公园走走？"
+     },
+     "clip": "c18eeb5a1b16c0c685a0e81c578cdec3"
+    },
+    {
+     "ctx": "ja.gram.GF223#2",
+     "tl": "今度の日曜日、近所のお祭りに行かない？",
+     "tr": {
+      "en": "Do you want to go to the neighbourhood festival this Sunday?",
+      "de": "Hast du Lust, diesen Sonntag zum Fest in der Nachbarschaft zu gehen?",
+      "zh": "这个星期天，要不要去附近的庙会？"
+     },
+     "clip": "10f20135f5e4768c2161339d98194757"
+    },
+    {
+     "ctx": "ja.gram.GF223#3",
+     "tl": "注文の件、明日の朝に少し話さない？",
+     "tr": {
+      "en": "About the order – shall we talk a bit tomorrow morning?",
+      "de": "Wegen der Bestellung – wollen wir morgen früh kurz reden?",
+      "zh": "关于订单的事，明天早上要不要聊一下？"
+     },
+     "clip": "02bcff2608aaa5191361aee3c265ed8c"
+    }
+   ],
+   "match": [
+    "ない(？|か|\\?)",
+    "ませんか"
+   ],
+   "mistake": {
+    "wrong": "先生、明日、一緒に行かない？",
+    "right": "先生、明日、ご一緒にいらっしゃいませんか。",
+    "why": {
+     "en": "To a teacher the plain ない？ is too familiar. Use the polite ませんか.",
+     "de": "Gegenüber Lehrern ist ない？ zu vertraut. Höflich: ませんか.",
+     "zh": "对老师用ない？过于随便，应用ませんか。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF219",
+    "label": "ませんか",
+    "text": {
+     "en": "Same invitation: ない？ for friends, ませんか for polite situations.",
+     "de": "Gleiche Einladung: ない？ unter Freunden, ませんか höflich.",
+     "zh": "同样是邀请：ない？对朋友，ませんか用于礼貌场合。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF224",
+   "label": "～ことだ",
+   "gist": {
+    "en": "Advice: “the thing to do is …”.",
+    "de": "Ratschlag: „Am besten …“.",
+    "zh": "忠告：“最好就是……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ない"
+     },
+     {
+      "tl": "ことだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often after a goal or problem: …たいなら, …たら.",
+     "de": "Oft nach Ziel oder Problem: …たいなら, …たら.",
+     "zh": "常接在目标或问题之后：……たいなら、……たら。"
+    },
+    {
+     "en": "From someone who knows; not for your own duties.",
+     "de": "Von jemandem mit Erfahrung; nicht für eigene Pflichten.",
+     "zh": "出自有经验者之口，不说自己的义务。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF224#2",
+     "tl": "ラッシュを避けたいなら、一本早い電車に乗ることです。",
+     "tr": {
+      "en": "If you want to avoid the rush hour, your best bet is to take an earlier train.",
+      "de": "Wer dem Berufsverkehr entgehen will, sollte einen Zug früher nehmen.",
+      "zh": "想避开高峰的话，最好提前一班坐车。"
+     },
+     "clip": "0b9524e240766fb23de15bda76ce82bd"
+    },
+    {
+     "ctx": "ja.gram.GF224#3",
+     "tl": "クレームを受けたら、まず相手の話を最後まで聞くことだよ。",
+     "tr": {
+      "en": "When you get a complaint, the first thing to do is hear the person out.",
+      "de": "Wenn du eine Beschwerde bekommst, hör dir zuerst alles bis zum Ende an.",
+      "zh": "接到投诉时，首先要把对方的话听完。"
+     },
+     "clip": "0032e58661225da354632534cc24c4ec"
+    },
+    {
+     "ctx": "ja.gram.GF224#4",
+     "tl": "上達したいなら、毎日少しずつ練習することです。",
+     "tr": {
+      "en": "If you want to improve, you should practise a little every day.",
+      "de": "Wer besser werden will, sollte jeden Tag ein bisschen üben.",
+      "zh": "想进步的话，就要每天练习一点。"
+     },
+     "clip": "b53e474dc68471e604bc169a3552d0c6"
+    }
+   ],
+   "match": [
+    "ことです",
+    "ことだ"
+   ],
+   "mistake": {
+    "wrong": "上達したいなら、毎日練習したことです。",
+    "right": "上達したいなら、毎日練習することです。",
+    "why": {
+     "en": "Advice takes the plain non-past (or ない-form) before ことだ.",
+     "de": "Der Rat steht in der Grundform (oder ない-Form) vor ことだ.",
+     "zh": "忠告内容用辞书形（或ない形）接ことだ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G106",
+    "label": "べきだ",
+    "text": {
+     "en": "べきだ states a duty; ことだ gives practical advice.",
+     "de": "べきだ benennt eine Pflicht; ことだ gibt praktischen Rat.",
+     "zh": "べきだ强调应尽的义务；ことだ是实用的建议。"
+    }
+   },
+   "note": {
+    "en": "Said to a superior it sounds like lecturing.",
+    "de": "Zu Vorgesetzten klingt es belehrend.",
+    "zh": "对上级说像在说教。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF225",
+   "label": "～ものだ",
+   "gist": {
+    "en": "How things naturally are, or “we used to …”.",
+    "de": "Wie es eben ist, oder „früher haben wir …“.",
+    "zh": "事物的常理，或“从前常常……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ものだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Non-past + ものだ: what is generally true.",
+     "de": "Grundform + ものだ: was allgemein gilt.",
+     "zh": "辞书形 + ものだ：一般道理。"
+    },
+    {
+     "en": "Past + ものだ: fond memory of a habit.",
+     "de": "Vergangenheit + ものだ: Erinnerung an Gewohnheit.",
+     "zh": "た形 + ものだ：怀念过去的习惯。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF225#2",
+     "tl": "新しい職場では、誰でも最初は緊張するものです。",
+     "tr": {
+      "en": "Anyone gets nervous at first in a new workplace.",
+      "de": "An einem neuen Arbeitsplatz ist jeder anfangs nervös.",
+      "zh": "在新的工作单位，谁一开始都会紧张。"
+     },
+     "clip": "0b60fec9e1143929d2e4f7cc2296afc8"
+    },
+    {
+     "ctx": "ja.gram.GF225#3",
+     "tl": "学生のころは、この店で毎晩ラーメンを食べたものだよ。",
+     "tr": {
+      "en": "As a student, I used to eat ramen at this shop every night.",
+      "de": "Als Student habe ich hier jeden Abend Ramen gegessen.",
+      "zh": "学生时代，我常常每晚都在这家店吃拉面。"
+     },
+     "clip": "c1c12e37ff961e7c845e1772c7f2fcc8"
+    },
+    {
+     "ctx": "ja.gram.GF225#5",
+     "tl": "冬になると、昔はよく家族で雪だるまを作ったものです。",
+     "tr": {
+      "en": "In winter, we used to build snowmen as a family.",
+      "de": "Früher haben wir im Winter oft als Familie Schneemänner gebaut.",
+      "zh": "以前一到冬天，我们一家人常常堆雪人。"
+     },
+     "clip": "a339d0fecc4b871f4f847c80a85024a6"
+    }
+   ],
+   "match": [
+    "もの(だ|です)"
+   ],
+   "mistake": {
+    "wrong": "子どものころ、よくここで遊ぶものだ。",
+    "right": "子どものころ、よくここで遊んだものだ。",
+    "why": {
+     "en": "A memory of past habits needs the past: …たものだ.",
+     "de": "Erinnerungen an Gewohntes brauchen die Vergangenheit: …たものだ.",
+     "zh": "回忆过去的习惯要用过去形：……たものだ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF224",
+    "label": "ことだ",
+    "text": {
+     "en": "ものだ appeals to how things are; ことだ tells one person what to do.",
+     "de": "ものだ beruft sich auf das Übliche; ことだ rät einer Person.",
+     "zh": "ものだ讲常理；ことだ是给对方的建议。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G250",
+   "label": "～ものだ（本質）",
+   "gist": {
+    "en": "State a general nature, with a reflective tone.",
+    "de": "Eine allgemeine Natur benennen, nachdenklich.",
+    "zh": "带感慨地道出事物的本性。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "ものだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Truths about people and life.",
+     "de": "Wahrheiten über Menschen und Leben.",
+     "zh": "关于人和生活的道理。"
+    },
+    {
+     "en": "Also feeling: ～たくなるものです, 早いものだ.",
+     "de": "Auch Gefühl: 早いものだ (wie die Zeit vergeht).",
+     "zh": "也表感慨：早いものだ（时间真快啊）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G250#1",
+     "tl": "どれほど注意していても、検査の見落としは起きるものです。",
+     "tr": {
+      "en": "No matter how careful you are, oversights in inspection are bound to happen.",
+      "de": "Egal wie vorsichtig man ist, bei Prüfungen wird nun einmal etwas übersehen.",
+      "zh": "无论多么小心，检验中的疏漏总是难免的。"
+     },
+     "clip": "88473b072ac1dc97a921e77b1dd7e5f4"
+    },
+    {
+     "ctx": "ja.gram.G250#4",
+     "tl": "高価な品物ほど、購入前に慎重に比べたくなるものです。",
+     "tr": {
+      "en": "The more expensive an item is, the more one naturally wants to compare carefully before buying.",
+      "de": "Je teurer ein Artikel ist, desto mehr möchte man ihn vor dem Kauf natürlich sorgfältig vergleichen.",
+      "zh": "越是昂贵的东西，购买前就越想仔细比较。"
+     },
+     "clip": "64a54ca9d6ac556c191030d26e4119fb"
+    },
+    {
+     "ctx": "ja.gram.G250#5",
+     "tl": "季節の変わり目は体調を崩しやすいものですので、ご自愛ください。",
+     "tr": {
+      "en": "People tend to fall ill when the seasons change, so please take good care of yourself.",
+      "de": "Beim Wechsel der Jahreszeiten wird man leicht krank, also passen Sie bitte gut auf sich auf.",
+      "zh": "换季时节容易生病，请多保重身体。"
+     },
+     "clip": "813b9564b80d4b247c0b732c883f2960"
+    }
+   ],
+   "match": [
+    "もの(だ|です)"
+   ],
+   "mistake": {
+    "wrong": "昨日、私は疲れてミスをするものだ。",
+    "right": "人は疲れると、ミスをするものだ。",
+    "why": {
+     "en": "ものだ speaks of what happens generally, not of one single event.",
+     "de": "ものだ meint das Allgemeine, nicht ein einzelnes Ereignis.",
+     "zh": "ものだ说普遍规律，不用于一次性的事件。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G251",
+    "label": "ことだ",
+    "text": {
+     "en": "ものだ: that is how it is. ことだ: that is what you should do.",
+     "de": "ものだ: so ist es eben. ことだ: das solltest du tun.",
+     "zh": "ものだ是“本来如此”；ことだ是“你该这么做”。"
+    }
+   },
+   "note": {
+    "en": "In speech often もんだ.",
+    "de": "Gesprochen oft もんだ.",
+    "zh": "口语常说もんだ。"
+   }
+  },
+  {
+   "unit": "ja.gram.G251",
+   "label": "～ことだ（助言）",
+   "gist": {
+    "en": "Personal advice: “your best move is …”.",
+    "de": "Persönlicher Rat: „Das Beste ist …“.",
+    "zh": "针对个人的忠告：“最好……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ない"
+     },
+     {
+      "tl": "ことだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After a condition: 治したいなら…ことだ.",
+     "de": "Nach einer Bedingung: 治したいなら…ことだ.",
+     "zh": "常接条件之后：治したいなら……ことだ。"
+    },
+    {
+     "en": "In reported advice too: …ことだと言った.",
+     "de": "Auch wiedergegeben: …ことだと言った.",
+     "zh": "转述忠告也可：……ことだと言った。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G251#1",
+     "tl": "抹茶の味を知りたいなら、まずは何も入れずに飲んでみることだね。",
+     "tr": {
+      "en": "If you want to know what matcha tastes like, the best thing is to try it plain first.",
+      "de": "Wenn du wissen willst, wie Matcha schmeckt, solltest du ihn zuerst pur probieren.",
+      "zh": "想了解抹茶的味道，最好先什么都不加喝喝看。"
+     },
+     "clip": "47e762c743e4c5bca301a062064fa119"
+    },
+    {
+     "ctx": "ja.gram.G251#7",
+     "tl": "風邪を早く治したいなら、とにかくゆっくり休むことです。",
+     "tr": {
+      "en": "If you want to get over a cold quickly, the main thing is to rest properly.",
+      "de": "Wer eine Erkältung schnell loswerden will, sollte sich vor allem gut ausruhen.",
+      "zh": "想让感冒快点好，最重要的就是好好休息。"
+     },
+     "clip": "d50207d363ff3221e02a6f212fd49f39"
+    },
+    {
+     "ctx": "ja.gram.G251#8",
+     "tl": "道に迷ったら、無理に歩き回らずに近くの人に聞くことです。",
+     "tr": {
+      "en": "If you get lost, the best thing is to ask someone nearby instead of wandering around.",
+      "de": "Wenn man sich verlaufen hat, sollte man nicht planlos herumlaufen, sondern jemanden in der Nähe fragen.",
+      "zh": "如果迷了路，最好别到处乱走，问问附近的人。"
+     },
+     "clip": "a671bc82141209e15c5dd37af7e728a1"
+    }
+   ],
+   "match": [
+    "ことだ",
+    "ことです"
+   ],
+   "mistake": {
+    "wrong": "風邪を治したいなら、ゆっくり休んだことだ。",
+    "right": "風邪を治したいなら、ゆっくり休むことだ。",
+    "why": {
+     "en": "The recommended action stays in the plain non-past.",
+     "de": "Die empfohlene Handlung bleibt in der Grundform.",
+     "zh": "建议的动作要用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G106",
+    "label": "べきだ",
+    "text": {
+     "en": "べきだ judges what is right; ことだ recommends what works.",
+     "de": "べきだ urteilt, was richtig ist; ことだ empfiehlt, was hilft.",
+     "zh": "べきだ判断应当与否；ことだ推荐有效的做法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G252",
+   "label": "～ものがある",
+   "gist": {
+    "en": "“There is something … about it”: a strong impression.",
+    "de": "„Das hat etwas …“: ein starker Eindruck.",
+    "zh": "“确实有……之处”：强烈的感受。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものがある"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "ものがある"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Feelings: つらいものがある (that is hard to take).",
+     "de": "Gefühle: つらいものがある (das ist schon hart).",
+     "zh": "感受：つらいものがある、寂しいものがある。"
+    },
+    {
+     "en": "Qualities: 目を見張るものがある.",
+     "de": "Eigenschaften: 目を見張るものがある.",
+     "zh": "特质：目を見張るものがある（令人瞩目）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G252#1",
+     "tl": "予約が三週間先なんて、さすがにつらいものがあるね。",
+     "tr": {
+      "en": "An appointment three weeks away is really rather hard to take.",
+      "de": "Ein Termin erst in drei Wochen, das ist schon ziemlich hart.",
+      "zh": "预约要等到三周以后，确实让人有些难受。"
+     },
+     "clip": "c109b488c32ba3b0bdde5a750d8314c3"
+    },
+    {
+     "ctx": "ja.gram.G252#2",
+     "tl": "この急須の色合いには、心を引かれるものがあります。",
+     "tr": {
+      "en": "There is something captivating about the colour of this teapot.",
+      "de": "Die Farbe dieser Teekanne hat etwas Fesselndes.",
+      "zh": "这个茶壶的色调有一种吸引人的地方。"
+     },
+     "clip": "32ab2c37281517b5c71df00746be2e40"
+    },
+    {
+     "ctx": "ja.gram.G252#4",
+     "tl": "新茶の香りには、人をほっとさせるものがある。",
+     "tr": {
+      "en": "There is something about the aroma of new tea that puts people at ease.",
+      "de": "Der Duft von frischem Tee hat etwas, das Menschen entspannt.",
+      "zh": "新茶的香气有一种让人放松的感觉。"
+     },
+     "clip": "b7cf6479d303dd758656d4b1a6cf8046"
+    }
+   ],
+   "match": [
+    "ものがあ"
+   ],
+   "mistake": {
+    "wrong": "彼の演奏には心を打つものをある。",
+    "right": "彼の演奏には心を打つものがある。",
+    "why": {
+     "en": "The pattern is ものがある: what exists takes が, not を.",
+     "de": "Es heißt ものがある: Was vorhanden ist, steht mit が.",
+     "zh": "固定形式是ものがある，存在的内容用が，不用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF175",
+    "label": "ことがある",
+    "text": {
+     "en": "たことがある is experience (“have done”); ものがある is an impression.",
+     "de": "たことがある: Erfahrung („schon mal“); ものがある: Eindruck.",
+     "zh": "たことがある表示经历；ものがある表示感受。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G253",
+   "label": "～というものではない",
+   "gist": {
+    "en": "“It is not as simple as …”.",
+    "de": "„So einfach ist es nicht, dass …“.",
+    "zh": "“并不是说……就行”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "というものではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often after ば: …ばいいというものではない.",
+     "de": "Oft nach ば: …ばいいというものではない.",
+     "zh": "常与ば呼应：……ばいいというものではない。"
+    },
+    {
+     "en": "Rejects a too simple rule, not a single fact.",
+     "de": "Lehnt eine zu einfache Regel ab, keine Einzeltatsache.",
+     "zh": "否定过于简单的想法，而非个别事实。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G253#2",
+     "tl": "急いで運べばいいというものではないよ。壊れたら意味がない。",
+     "tr": {
+      "en": "It's not necessarily good to rush the delivery. It's pointless if it breaks.",
+      "de": "Schnell liefern allein reicht nicht. Wenn es kaputtgeht, bringt es nichts.",
+      "zh": "并不是运得快就好，坏了就没意义了。"
+     },
+     "clip": "e70e8f6192e27b116ca7c1adb6c19c2f"
+    },
+    {
+     "ctx": "ja.gram.G253#3",
+     "tl": "高価な茶葉ならおいしいというものではございません。",
+     "tr": {
+      "en": "Expensive tea leaves are not necessarily delicious.",
+      "de": "Teure Teeblätter sind nicht unbedingt schmackhaft.",
+      "zh": "并不是昂贵的茶叶就一定好喝。"
+     },
+     "clip": "d9dfc6550d01dc33974548327e6c5470"
+    },
+    {
+     "ctx": "ja.gram.G253#4",
+     "tl": "長く滞在すれば成果が出るというものではありません。",
+     "tr": {
+      "en": "Staying longer does not necessarily produce results.",
+      "de": "Ein längerer Aufenthalt bringt nicht unbedingt Ergebnisse.",
+      "zh": "并不是待得久就一定有成果。"
+     },
+     "clip": "2b8f7b72a3cbd20407a6aa80195a97e9"
+    }
+   ],
+   "match": [
+    "というものではな",
+    "というものではござい",
+    "というものではあり"
+   ],
+   "mistake": {
+    "wrong": "安ければいいというものがない。",
+    "right": "安ければいいというものではない。",
+    "why": {
+     "en": "The fixed ending is というものではない: you deny that it “is” so, with ではない, not がない.",
+     "de": "Die feste Endung ist というものではない: verneint wird mit ではない, nicht mit がない.",
+     "zh": "固定说法是というものではない：用ではない否定“是这样”，不能说成がない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G115",
+    "label": "わけではない",
+    "text": {
+     "en": "わけではない corrects an inference; というものではない rejects a principle.",
+     "de": "わけではない korrigiert einen Schluss; というものではない einen Grundsatz.",
+     "zh": "わけではない纠正推断；というものではない否定一种观念。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G254",
+   "label": "～に過ぎない",
+   "gist": {
+    "en": "“No more than …”: play something down.",
+    "de": "„Nichts weiter als …“: etwas kleinreden.",
+    "zh": "“只不过是……”：往小了说。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に過ぎない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "に過ぎない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Excuses, guesses, small parts: 一部に過ぎない.",
+     "de": "Ausreden, Vermutungen, Anteile: 一部に過ぎない.",
+     "zh": "借口、推测、一小部分：一部に過ぎない。"
+    },
+    {
+     "en": "Polite form for modesty: 過ぎません.",
+     "de": "Höflich-bescheiden: 過ぎません.",
+     "zh": "谦虚时用過ぎません。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G254#1",
+     "tl": "疲れてるっていうのは、出かけたくない言い訳に過ぎないでしょ。",
+     "tr": {
+      "en": "Saying you're tired is just an excuse for not wanting to go out, isn't it?",
+      "de": "Dass du müde bist, ist doch nur eine Ausrede, weil du nicht rausgehen willst.",
+      "zh": "说累了，不过是不想出门的借口罢了吧。"
+     },
+     "clip": "c2d311d8441293afc8beaf941722c2bc"
+    },
+    {
+     "ctx": "ja.gram.G254#2",
+     "tl": "私がお手伝いしたのは、ほんの一部に過ぎません。",
+     "tr": {
+      "en": "What I helped with was no more than a small part.",
+      "de": "Ich habe nur bei einem kleinen Teil geholfen.",
+      "zh": "我帮忙的不过是一小部分而已。"
+     },
+     "clip": "e5244e8afbb069c922eb582901a78bf8"
+    },
+    {
+     "ctx": "ja.gram.G254#5",
+     "tl": "今回の配送の遅れは一部の地域に過ぎず、全体への影響はない見通しです。",
+     "tr": {
+      "en": "This delivery delay affects no more than some areas and is not expected to have an overall impact.",
+      "de": "Die aktuelle Lieferverzögerung betrifft nur einige Regionen; insgesamt werden keine Auswirkungen erwartet.",
+      "zh": "此次配送延误仅限于部分地区，预计不会影响整体。"
+     },
+     "clip": "6ee07d3449470b9113fd0c7313d68cb4"
+    }
+   ],
+   "match": [
+    "に(過|す)ぎ"
+   ],
+   "mistake": {
+    "wrong": "これは私の想像だに過ぎない。",
+    "right": "これは私の想像に過ぎない。",
+    "why": {
+     "en": "Nouns attach directly: N + に過ぎない, without だ.",
+     "de": "Nomen direkt: N + に過ぎない, ohne だ.",
+     "zh": "名词直接接に過ぎない，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G261",
+    "label": "にほかならない",
+    "text": {
+     "en": "に過ぎない makes it small; にほかならない insists it is exactly that.",
+     "de": "に過ぎない verkleinert; にほかならない bekräftigt: genau das.",
+     "zh": "に過ぎない是贬小；にほかならない是强调“正是”。"
+    }
+   },
+   "note": {
+    "en": "Not for praise: it sounds dismissive.",
+    "de": "Nicht zum Loben: Es wirkt abwertend.",
+    "zh": "不宜用于称赞，带轻视语气。"
+   }
+  },
+  {
+   "unit": "ja.gram.G255",
+   "label": "ことになっている・している",
+   "gist": {
+    "en": "A rule that is set, or a habit you keep.",
+    "de": "Eine geltende Regel oder eine eigene Gewohnheit.",
+    "zh": "既定的规定，或自己坚持的习惯。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことになっている"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことにしている"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "なっている: rule, custom, arrangement from outside.",
+     "de": "なっている: Regel oder Absprache von außen.",
+     "zh": "なっている：外部的规定、安排。"
+    },
+    {
+     "en": "している: my own policy.",
+     "de": "している: mein eigener Vorsatz.",
+     "zh": "している：自己定的做法。"
+    },
+    {
+     "en": "ない + こと works too: 返品できないことに…",
+     "de": "Auch verneint: 返品できないことに…",
+     "zh": "否定也可：返品できないことに……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G255#1",
+     "tl": "セール品は、返品できないことになっております。",
+     "tr": {
+      "en": "Sale items cannot be returned, as a rule.",
+      "de": "Reduzierte Ware ist laut Regel vom Umtausch ausgeschlossen.",
+      "zh": "按规定，打折商品不能退货。"
+     },
+     "clip": "70804cc5ff9769f539a1904d55da12bd"
+    },
+    {
+     "ctx": "ja.gram.G255#3",
+     "tl": "このマンション、ゴミは朝八時までに出すことになってるんだって。",
+     "tr": {
+      "en": "In this building, the rule is apparently that rubbish goes out by eight in the morning.",
+      "de": "In diesem Haus muss der Müll wohl bis acht Uhr morgens rausgestellt werden.",
+      "zh": "听说这栋公寓规定垃圾要在早上八点前扔。"
+     },
+     "clip": "442afcb64d074308dbb609b27ccff333"
+    },
+    {
+     "ctx": "ja.gram.G255#5",
+     "tl": "毎朝、ラインを動かす前に機械を点検することにしています。",
+     "tr": {
+      "en": "Every morning I make a point of checking the machines before starting the line.",
+      "de": "Jeden Morgen prüfe ich grundsätzlich die Maschinen, bevor die Linie anläuft.",
+      "zh": "每天早上开动生产线之前，我都会坚持检查机器。"
+     },
+     "clip": "99d930d6909543ba90178a05877690a4"
+    }
+   ],
+   "match": [
+    "ことになって",
+    "ことにして"
+   ],
+   "mistake": {
+    "wrong": "自分で決めて、毎朝歩くことになっています。",
+    "right": "自分で決めて、毎朝歩くことにしています。",
+    "why": {
+     "en": "A habit you chose yourself is ことにしている.",
+     "de": "Eine selbst gewählte Gewohnheit: ことにしている.",
+     "zh": "自己决定坚持的习惯用ことにしている。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF072",
+    "label": "ことにする",
+    "text": {
+     "en": "ことにする is the moment of deciding; ことにしている the habit that follows.",
+     "de": "ことにする ist der Entschluss; ことにしている die Gewohnheit danach.",
+     "zh": "ことにする是做决定的一刻；ことにしている是此后的习惯。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G256",
+   "label": "～ものではない",
+   "gist": {
+    "en": "“One does not …”: a reproach based on manners.",
+    "de": "„So etwas tut man nicht“: ein Tadel.",
+    "zh": "“不应该……”：依常理加以告诫。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものじゃない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Advice on manners: 悪口を言うものではない.",
+     "de": "Benimm-Rat: 悪口を言うものではない.",
+     "zh": "礼仪上的告诫：悪口を言うものではない。"
+    },
+    {
+     "en": "After a potential verb: “cannot”: 予測できるものではない.",
+     "de": "Nach Potential: „lässt sich nicht“: 予測できるものではない.",
+     "zh": "接可能形表示“根本无法”：予測できるものではない。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G256#1",
+     "tl": "景気の先行きは、簡単に予測できるものではありません。",
+     "tr": {
+      "en": "The economic outlook is not something that can be easily predicted.",
+      "de": "Die wirtschaftliche Entwicklung lässt sich nicht so einfach vorhersagen.",
+      "zh": "经济前景并不是能轻易预测的。"
+     },
+     "clip": "51111415d7d53756b2f4b2ce03284f59"
+    },
+    {
+     "ctx": "ja.gram.G256#3",
+     "tl": "友人の秘密を、他人に話すものではありません。",
+     "tr": {
+      "en": "You should not tell other people a friend's secrets.",
+      "de": "Die Geheimnisse eines Freundes erzählt man anderen nicht.",
+      "zh": "不应该把朋友的秘密告诉别人。"
+     },
+     "clip": "261ba853f8006ef6000cd29b697a074f"
+    },
+    {
+     "ctx": "ja.gram.G256#4",
+     "tl": "予約をしたのに、連絡もなく休むものではないですよ。",
+     "tr": {
+      "en": "You shouldn't skip an appointment you booked without letting them know.",
+      "de": "Wenn man einen Termin gebucht hat, bleibt man nicht ohne Bescheid weg.",
+      "zh": "预约了就不应该不打招呼就不去。"
+     },
+     "clip": "5a9c3519b3111deafc8d7f29b52fd9ec"
+    }
+   ],
+   "match": [
+    "ものではな",
+    "ものではあり",
+    "ものじゃな"
+   ],
+   "mistake": {
+    "wrong": "人の秘密を話すのものではありません。",
+    "right": "人の秘密を話すものではありません。",
+    "why": {
+     "en": "The verb joins ものではない directly, without の.",
+     "de": "Das Verb steht direkt vor ものではない, ohne の.",
+     "zh": "动词直接接ものではない，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G251",
+    "label": "ことだ",
+    "text": {
+     "en": "ことだ recommends an action; ものではない warns against one.",
+     "de": "ことだ empfiehlt; ものではない rät als Regel ab.",
+     "zh": "ことだ是建议去做；ものではない是告诫别做。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G257",
+   "label": "～ものとする",
+   "gist": {
+    "en": "Legal wording: “shall …”, “is deemed …”.",
+    "de": "Vertragssprache: „gilt als …“, „hat zu …“.",
+    "zh": "法规合同用语：“视为……”“应……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ものとする"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ものとする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rules, contracts, terms of use.",
+     "de": "Regeln, Verträge, Nutzungsbedingungen.",
+     "zh": "规章、合同、使用条款。"
+    },
+    {
+     "en": "Dictionary form: duty. た-form: treated as having happened.",
+     "de": "Grundform: Pflicht. た-Form: gilt als geschehen.",
+     "zh": "辞书形表示义务；た形表示视为已发生。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G257#1",
+     "tl": "予約時刻を十五分過ぎた場合は、キャンセルしたものとします。",
+     "tr": {
+      "en": "If you are more than fifteen minutes late for your appointment, it will be treated as cancelled.",
+      "de": "Bei mehr als fünfzehn Minuten Verspätung gilt der Termin als storniert.",
+      "zh": "如超过预约时间十五分钟，将视为取消。"
+     },
+     "clip": "6d146a5ad0dcf80fda9710b5a5fbe645"
+    },
+    {
+     "ctx": "ja.gram.G257#3",
+     "tl": "契約書には、輸送中の破損は売主が負担するものとすると記されていた。",
+     "tr": {
+      "en": "The contract stated that damage in transit shall be borne by the seller.",
+      "de": "Im Vertrag stand, dass Transportschäden vom Verkäufer zu tragen sind.",
+      "zh": "合同上写明，运输途中的破损由卖方承担。"
+     },
+     "clip": "7262128b552af8c6383f6c3af56553e6"
+    },
+    {
+     "ctx": "ja.gram.G257#7",
+     "tl": "会費は毎月末日までに納めるものとします。",
+     "tr": {
+      "en": "Membership fees shall be paid by the last day of each month.",
+      "de": "Der Mitgliedsbeitrag ist bis zum letzten Tag jedes Monats zu entrichten.",
+      "zh": "会费应于每月最后一天之前缴纳。"
+     },
+     "clip": "82f6dd6cd770a54350bb7c65f896daf9"
+    }
+   ],
+   "match": [
+    "ものと(する|します|すると)"
+   ],
+   "mistake": {
+    "wrong": "期限を過ぎた場合は、辞退したことにものとする。",
+    "right": "期限を過ぎた場合は、辞退したものとする。",
+    "why": {
+     "en": "The verb joins ものとする directly, with nothing in between.",
+     "de": "Das Verb steht direkt vor ものとする.",
+     "zh": "动词直接接ものとする，中间不加别的。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G255",
+    "label": "ことになっている",
+    "text": {
+     "en": "ことになっている explains a rule to someone; ものとする lays it down in the text.",
+     "de": "ことになっている erklärt eine Regel; ものとする setzt sie fest.",
+     "zh": "ことになっている是说明规定；ものとする是条文本身。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G258",
+   "label": "～ではないだろうか",
+   "gist": {
+    "en": "A polite way to say “I think it is …”.",
+    "de": "Höflich für „ich meine, es ist …“.",
+    "zh": "委婉表达“我认为是……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ではないだろうか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "のではないでしょうか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Proposals and opinions in meetings and essays.",
+     "de": "Vorschläge und Meinungen in Sitzungen und Aufsätzen.",
+     "zh": "会议、文章中提建议、发表看法。"
+    },
+    {
+     "en": "Nouns directly; verbs and い-adjectives with の.",
+     "de": "Nomen direkt; Verben und い-Adjektive mit の.",
+     "zh": "名词直接接；动词、い形容词要加の。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G258#1",
+     "tl": "この抹茶は、もう少し低い温度で入れたほうがいいのではないでしょうか。",
+     "tr": {
+      "en": "Perhaps this matcha would be better made at a slightly lower temperature?",
+      "de": "Sollte man diesen Matcha nicht besser etwas kühler aufgießen?",
+      "zh": "这款抹茶用稍低一点的温度冲泡会不会更好呢？"
+     },
+     "clip": "657db25b91af11c417f819e9ffb02070"
+    },
+    {
+     "ctx": "ja.gram.G258#2",
+     "tl": "出張の日程、ちょっと詰めすぎではないだろうか。",
+     "tr": {
+      "en": "Isn't the business trip schedule a little too packed?",
+      "de": "Ist der Zeitplan der Dienstreise nicht etwas zu voll?",
+      "zh": "出差的日程是不是排得有点太满了？"
+     },
+     "clip": "26db5c89cfc296ab3b82242c122fe133"
+    },
+    {
+     "ctx": "ja.gram.G258#3",
+     "tl": "運行情報の案内方法には、改善の余地があるのではないでしょうか。",
+     "tr": {
+      "en": "Is there not room to improve how service information is announced?",
+      "de": "Gibt es bei der Ansage der Betriebsinformationen nicht Verbesserungsbedarf?",
+      "zh": "运行信息的通知方式是不是还有改进的余地呢？"
+     },
+     "clip": "358ec07c423088ffa2c708c0c45964f1"
+    }
+   ],
+   "match": [
+    "ではない(だろう|でしょう)か"
+   ],
+   "mistake": {
+    "wrong": "もう少し時間がかかるではないだろうか。",
+    "right": "もう少し時間がかかるのではないだろうか。",
+    "why": {
+     "en": "After a verb form, の is needed before ではないだろうか.",
+     "de": "Nach Verbformen braucht es の vor ではないだろうか.",
+     "zh": "动词类之后要先加の，再接ではないだろうか。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF145",
+    "label": "のではないか",
+    "text": {
+     "en": "The same hedge: だろうか and でしょうか soften it more than bare か.",
+     "de": "Dieselbe Absicherung; mit だろうか noch weicher als nur か.",
+     "zh": "同一类委婉说法；加だろうか比单用か更柔和。"
+    }
+   },
+   "note": {
+    "en": "It states the speaker's view; it does not mean “it is not”.",
+    "de": "Es drückt die eigene Ansicht aus, keine Verneinung.",
+    "zh": "它表达肯定看法，并非否定。"
+   }
+  },
+  {
+   "unit": "ja.gram.G259",
+   "label": "～と言える",
+   "gist": {
+    "en": "“It can be said that …”: a justified judgement.",
+    "de": "„Man kann sagen, dass …“: ein begründetes Urteil.",
+    "zh": "“可以说……”：有根据的评价。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と言える"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と言えよう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Back it with a reason or a standard.",
+     "de": "Mit Grund oder Maßstab stützen.",
+     "zh": "一般附带理由或标准。"
+    },
+    {
+     "en": "と言えよう: essay style, “we may say”.",
+     "de": "と言えよう: Aufsatzstil, „darf man wohl sagen“.",
+     "zh": "と言えよう：书面语，“可以说……吧”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G259#1",
+     "tl": "大きな契約につながった点で、今回の出張は成功だったと言えます。",
+     "tr": {
+      "en": "In that it led to a big contract, this business trip can be called a success.",
+      "de": "Da sie zu einem großen Vertrag geführt hat, kann man die Reise als Erfolg bezeichnen.",
+      "zh": "从促成了大合同这一点来看，这次出差可以说是成功的。"
+     },
+     "clip": "d96a3d986f8f9bab4894d74755dfe305"
+    },
+    {
+     "ctx": "ja.gram.G259#2",
+     "tl": "この路線は、都内でもっとも混雑する路線の一つと言えます。",
+     "tr": {
+      "en": "This line can be called one of the most crowded in the city.",
+      "de": "Diese Linie kann man als eine der vollsten der Stadt bezeichnen.",
+      "zh": "这条线路可以说是市内最拥挤的线路之一。"
+     },
+     "clip": "798a02afde0c7f997ae6ca7e9f1cd2d3"
+    },
+    {
+     "ctx": "ja.gram.G259#5",
+     "tl": "新しい仕入先の価格は、今の相場では適正と言えます。",
+     "tr": {
+      "en": "The new supplier's prices can be called fair at current market rates.",
+      "de": "Die Preise des neuen Lieferanten kann man bei den aktuellen Marktpreisen als angemessen bezeichnen.",
+      "zh": "按现在的行情，新供应商的价格可以说是合理的。"
+     },
+     "clip": "eeeda09fe354f5e9b670cb66fd7e3568"
+    }
+   ],
+   "match": [
+    "と言え"
+   ],
+   "mistake": {
+    "wrong": "今回の出張は成功だと言うできる。",
+    "right": "今回の出張は成功だと言える。",
+    "why": {
+     "en": "“Can say” is the potential form 言える, not 言うできる.",
+     "de": "„Man kann sagen“ ist die Potentialform 言える, nicht 言うできる.",
+     "zh": "“可以说”用可能形言える，不是言うできる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF207",
+    "label": "と思う",
+    "text": {
+     "en": "と思う is just my thought; と言える claims the facts support it.",
+     "de": "と思う ist nur meine Ansicht; と言える beruft sich auf Fakten.",
+     "zh": "と思う只是个人想法；と言える表示事实支持。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G260",
+   "label": "～ことは～が",
+   "gist": {
+    "en": "“It is …, yes, but …”.",
+    "de": "„… schon, aber …“.",
+    "zh": "“……是……，不过……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことは"
+     },
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "が"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "ことは"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "けど"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Repeat the same word, then give the limit.",
+     "de": "Dasselbe Wort wiederholen, dann die Einschränkung.",
+     "zh": "重复同一个词，再说不足之处。"
+    },
+    {
+     "en": "Past may stand on the second or both: 終わったことは終わりました.",
+     "de": "Vergangenheit etwa: 終わったことは終わりました.",
+     "zh": "过去时可两处都用：終わったことは終わりました。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G260#1",
+     "tl": "あの店、おいしいことはおいしいけど、ちょっと高いよね。",
+     "tr": {
+      "en": "That restaurant is tasty, sure, but it's a bit pricey.",
+      "de": "Das Lokal ist schon lecker, aber etwas teuer.",
+      "zh": "那家店好吃是好吃，就是有点贵。"
+     },
+     "clip": "deb344bea1eefa14d588db77be932165"
+    },
+    {
+     "ctx": "ja.gram.G260#2",
+     "tl": "在庫はあることはありますが、色が限られております。",
+     "tr": {
+      "en": "We do have stock, but the colours are limited.",
+      "de": "Wir haben zwar Ware auf Lager, aber nur in wenigen Farben.",
+      "zh": "库存有是有，但颜色有限。"
+     },
+     "clip": "3e04ccaa5f2c080bbbe3e54c22fee798"
+    },
+    {
+     "ctx": "ja.gram.G260#5",
+     "tl": "納期に間に合うことは間に合いますが、送料が高くなります。",
+     "tr": {
+      "en": "We can meet the deadline, it's true, but shipping will cost more.",
+      "de": "Den Liefertermin schaffen wir zwar, aber die Versandkosten steigen.",
+      "zh": "赶得上交货期是赶得上，但运费会变贵。"
+     },
+     "clip": "66f2941992fda7ad88db68d5926ecd2e"
+    }
+   ],
+   "match": [
+    "ことは"
+   ],
+   "mistake": {
+    "wrong": "行くことは参りますが、少し遅れます。",
+    "right": "行くことは行きますが、少し遅れます。",
+    "why": {
+     "en": "The word before ことは comes back after it; a different verb breaks the pattern.",
+     "de": "Vor und nach ことは steht dasselbe Verb.",
+     "zh": "ことは前后要用同一个词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF076",
+    "label": "けど",
+    "text": {
+     "en": "けど only contrasts; ことは…が first grants the point.",
+     "de": "けど stellt nur gegenüber; ことは…が räumt erst ein.",
+     "zh": "けど只表转折；ことは……が先承认再保留。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G261",
+   "label": "～にほかならない",
+   "gist": {
+    "en": "“Nothing other than …”: a firm conclusion.",
+    "de": "„Nichts anderes als …“: ein klares Fazit.",
+    "zh": "“无非是、正是……”：断然下结论。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "ほかならない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "ほかならない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Causes and meanings: 努力の成果にほかならない.",
+     "de": "Ursachen und Deutungen: 努力の成果にほかならない.",
+     "zh": "点明原因、本质：努力の成果にほかならない。"
+    },
+    {
+     "en": "Speeches, essays, formal thanks.",
+     "de": "Reden, Aufsätze, förmlicher Dank.",
+     "zh": "演讲、论文、正式致谢。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G261#1",
+     "tl": "今回の売上増加は、お客様のご支持の表れにほかなりません。",
+     "tr": {
+      "en": "This rise in sales is nothing other than a sign of our customers' support.",
+      "de": "Dieser Umsatzanstieg ist nichts anderes als ein Zeichen der Unterstützung unserer Kunden.",
+      "zh": "这次销售额的增长，正是顾客支持的体现。"
+     },
+     "clip": "7068ecfd49c8e177eecd7ffbf976992f"
+    },
+    {
+     "ctx": "ja.gram.G261#2",
+     "tl": "この大雪は、強い寒波の影響にほかならなかった。",
+     "tr": {
+      "en": "This heavy snow was nothing other than the effect of a strong cold wave.",
+      "de": "Dieser starke Schneefall war nichts anderes als die Folge einer heftigen Kältewelle.",
+      "zh": "这场大雪，正是强寒潮的影响所致。"
+     },
+     "clip": "4633ea1fdcd31e86fca1d67d1cecbcd7"
+    },
+    {
+     "ctx": "ja.gram.G261#4",
+     "tl": "今回の値上げは、原材料費の高騰によるものにほかなりません。",
+     "tr": {
+      "en": "This price increase is due to nothing other than the surge in raw material costs.",
+      "de": "Diese Preiserhöhung ist einzig und allein auf die gestiegenen Rohstoffkosten zurückzuführen.",
+      "zh": "这次涨价，完全是由于原材料成本的高涨。"
+     },
+     "clip": "20ece3e5f437c09abd9b3c28510394b4"
+    }
+   ],
+   "match": [
+    "にほかな"
+   ],
+   "mistake": {
+    "wrong": "この結果は努力の成果にほかでもない。",
+    "right": "この結果は努力の成果にほかならない。",
+    "why": {
+     "en": "The fixed ending is にほかならない.",
+     "de": "Die feste Wendung lautet にほかならない.",
+     "zh": "固定形式是にほかならない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G254",
+    "label": "に過ぎない",
+    "text": {
+     "en": "にほかならない affirms: exactly this. に過ぎない belittles: only this.",
+     "de": "にほかならない bekräftigt: genau das. に過ぎない: bloß das.",
+     "zh": "にほかならない是肯定“正是”；に過ぎない是“只不过”。"
+    }
+   }
+  }
+ ]
+}
