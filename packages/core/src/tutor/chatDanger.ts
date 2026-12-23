@@ -11,15 +11,16 @@ export type { DangerParts } from './chatTypes';
 
 type Prep = (text: string) => Prepared;
 
-function tokHit(tok: string, lemmas: ReadonlySet<string>, ph: string): boolean {
+function tokHit(tok: string, lemmas: ReadonlySet<string>, ph: string, notSlips?: ReadonlySet<string>): boolean {
   if (ph.endsWith('*')) return tok.startsWith(ph.slice(0, -1));
   if (tok === ph || lemmas.has(ph)) return true;
   const n = Array.from(ph).length;
-  return n >= 5 && Array.from(tok).length >= 5 && slipDistance(tok, ph, 1) <= 1;
+  // a real word of the language that is no cue is never a typo of one ("fuerte" is no "muerte"); a slip that is no word still counts
+  return n >= 5 && Array.from(tok).length >= 5 && !notSlips?.has(tok) && slipDistance(tok, ph, 1) <= 1;
 }
 
 /** Positions (token index, or character index without spaces) where a phrase is in the line; blanked entries are ''. */
-function positions(line: { tokens: string[]; lemmas: Set<string>[]; dense: string; chars: boolean }, ph: Prepared, raw: string): number[] {
+function positions(line: { tokens: string[]; lemmas: Set<string>[]; dense: string; chars: boolean }, ph: Prepared, raw: string, notSlips?: ReadonlySet<string>): number[] {
   const out: number[] = [];
   if (!ph.dense) return out;
   if (line.chars || NO_SPACE_SCRIPT.test(raw)) {
@@ -30,7 +31,7 @@ function positions(line: { tokens: string[]; lemmas: Set<string>[]; dense: strin
   const stem = raw.trim().endsWith('*');
   for (let i = 0; i + n <= line.tokens.length; i++) {
     let ok = true;
-    for (let j = 0; j < n && ok; j++) ok = tokHit(line.tokens[i + j]!, line.lemmas[i + j]!, stem && j === n - 1 ? `${ph.tokens[j]!}*` : ph.tokens[j]!);
+    for (let j = 0; j < n && ok; j++) ok = tokHit(line.tokens[i + j]!, line.lemmas[i + j]!, stem && j === n - 1 ? `${ph.tokens[j]!}*` : ph.tokens[j]!, notSlips);
     if (ok) out.push(i);
   }
   return out;
@@ -77,7 +78,7 @@ export function dangerWhy(raw: string, d: DangerParts, prep: Prep, layer: 'dange
     let h = hits.get(name);
     if (!h) {
       h = [];
-      for (const ph of d.parts[name] ?? []) h.push(...positions(line, prep(ph), ph));
+      for (const ph of d.parts[name] ?? []) h.push(...positions(line, prep(ph), ph, d.notSlips));
       hits.set(name, h);
     }
     return h;
@@ -101,12 +102,34 @@ export function dangerWhy(raw: string, d: DangerParts, prep: Prep, layer: 'dange
 
 /** Does the line (harmless idioms blanked) carry a word of death, violence or illness? */
 export function heavyIn(raw: string, d: DangerParts, prep: Prep): boolean {
-  if (!d.heavy?.length) return false;
+  return wordsIn(raw, d.heavy, d, prep);
+}
+/** Does the line (harmless idioms blanked) carry one of the words? */
+export function wordsIn(raw: string, words: readonly string[] | undefined, d: DangerParts, prep: Prep): boolean {
+  if (!words?.length) return false;
   const dr = dangerRead(raw, d, prep);
   const base = prep(dr.text);
   const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
   const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-  return d.heavy.some((w) => positions(line, prep(w), w).length > 0);
+  // a long stem also takes one slip ("amenzado" for "amenaz*"), unless the learner's word is a real word of the language
+  const slip = (w: string): boolean => {
+    const st = w.endsWith('*') && !/\s/.test(w) ? w.slice(0, -1) : '';
+    const n = Array.from(st).length;
+    return !chars && n >= 6 && line.tokens.some((t) => Array.from(t).length >= n - 1 && !d.notSlips?.has(t) && [n - 1, n, n + 1].some((k) => slipDistance(t.slice(0, k), st, 1) <= 1));
+  };
+  return words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0 || slip(w));
+}
+
+/** The first pair of hints that is complete in the line (urgent ones first). */
+export function pairIn(raw: string, d: DangerParts, prep: Prep): { id: string; urgent: boolean } | undefined {
+  if (!d.pairs?.length) return undefined;
+  const dr = dangerRead(raw, d, prep);
+  const base = prep(dr.text);
+  const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
+  const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
+  const any = (words: string[]): boolean => words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0);
+  const hit = [...d.pairs].sort((x, y) => Number(!!y.urgent) - Number(!!x.urgent)).find((p) => any(p.a) && (!p.b || any(p.b)));
+  return hit && { id: hit.id, urgent: !!hit.urgent && !dr.story };
 }
 
 /** A first-person word and a strongly negative word close together (the last layer, when no rule understood the line). */
@@ -117,7 +140,7 @@ export function fallbackIn(raw: string, d: DangerParts, prep: Prep): boolean {
   const base = prep(dr.text);
   const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
   const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-  const at = (list: string[]) => list.flatMap((w) => positions(line, prep(w), w));
+  const at = (list: string[]) => list.flatMap((w) => positions(line, prep(w), w, d.notSlips));
   const a = at(f.self);
   const b = at(f.bad);
   const win = (chars ? d.window * 2 : d.window) + 4;
@@ -135,7 +158,7 @@ export function dangerTags(raw: string, d: DangerParts, prep: Prep, lex: Record<
     const chars = base.chars || NO_SPACE_SCRIPT.test(text);
     const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
     const out = new Set<string>();
-    for (const [name, phrases] of Object.entries(parts)) if (phrases.some((ph) => positions(line, prep(ph), ph).length > 0)) out.add(name);
+    for (const [name, phrases] of Object.entries(parts)) if (phrases.some((ph) => positions(line, prep(ph), ph, d.notSlips).length > 0)) out.add(name);
     return out;
   };
   const after = scan(dr.text);
@@ -151,7 +174,7 @@ export function dangerTags(raw: string, d: DangerParts, prep: Prep, lex: Record<
     const base = prep(raw);
     const chars = base.chars || NO_SPACE_SCRIPT.test(raw);
     const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-    for (const [name, words] of Object.entries(lex)) if (words.some((w) => positions(line, prep(w), w).length > 0)) concepts.add(name);
+    for (const [name, words] of Object.entries(lex)) if (words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0)) concepts.add(name);
   }
   const cn = [...concepts].sort();
   for (const n of cn) tags.push(`c:${n}`);
@@ -164,8 +187,8 @@ export function dangerTags(raw: string, d: DangerParts, prep: Prep, lex: Record<
     const base = prep(dr.text);
     const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
     const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-    if (f.self.some((w) => positions(line, prep(w), w).length > 0)) tags.push('flag:self');
-    if (f.bad.some((w) => positions(line, prep(w), w).length > 0)) tags.push('flag:bad');
+    if (f.self.some((w) => positions(line, prep(w), w, d.notSlips).length > 0)) tags.push('flag:self');
+    if (f.bad.some((w) => positions(line, prep(w), w, d.notSlips).length > 0)) tags.push('flag:bad');
   }
   return tags;
 }

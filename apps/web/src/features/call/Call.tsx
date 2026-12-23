@@ -410,9 +410,13 @@ function CallView({ entry, data, kit, parts, gname, tp }: { entry: PackEntry; da
     <div className="call-danger" data-testid="call-danger">
       {lines.map((l, k) => (
         <div key={k}>
-          <p className="tl" lang={tl}>
-            <Phrased text={pack.text.typography.display(l.text)} lang={tl} />
-          </p>
+          {l.lang ? (
+            <p lang={l.lang}>{l.text}</p>
+          ) : (
+            <p className="tl" lang={tl}>
+              <Phrased text={pack.text.typography.display(l.text)} lang={tl} />
+            </p>
+          )}
           <p lang={sl} data-testid="chat-danger-gloss">
             {gloss(l)}
           </p>
@@ -443,7 +447,7 @@ function CallView({ entry, data, kit, parts, gname, tp }: { entry: PackEntry; da
         <div className="call-last" data-testid="chat-last" aria-live="polite">
           {lines.map((l, k) => (
             <div key={k}>
-              <TapText entry={entry} id={`call.last.${k}`} text={l.text} gloss={l.gloss} />
+              {l.lang ? <p lang={l.lang}>{l.text}</p> : <TapText entry={entry} id={`call.last.${k}`} text={l.text} gloss={l.gloss} />}
               {(danger || meaning) && (
                 <p className="small call-meaning" lang={sl} data-testid={danger ? 'chat-danger-gloss' : 'chat-meaning'}>
                   {gloss(l) || tp('partner.chat.noGloss')}

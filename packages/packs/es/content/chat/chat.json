@@ -5243,7 +5243,7 @@
   },
   {
    "id": "upset",
-   "cues": [
+   "cues": ["perdi mi trabajo", "he perdido el trabajo", "he perdido mi trabajo", "me han echado", "me echaron del trabajo", "suspendi", "he suspendido", "estoy triste", "muy triste", "echo de menos a mi", "hemos terminado", "terminamos hace", "no tengo amigos", "no tengo ganas de nada", "estoy fatal", "estoy depre", "he llorado", "llorado mucho", "lloro mucho", "no paro de llorar", "llorando", 
     "me odio",
     "me siento destrozada",
     "estoy destrozado"
@@ -5447,7 +5447,7 @@
   },
   {
    "id": "breakup",
-   "cues": [
+   "cues": ["me he separado", "me separe", "separarme de", 
     "me dejo",
     "me ha dejado",
     "mi novio me dejo",
@@ -5550,11 +5550,46 @@
     },
     {
      "id": "es.chat.care.fear.line.3",
-     "text": "Te entiendo, a veces pasa. No estás solo ni sola aquí.",
+     "text": "Te entiendo. No estás solo ni sola aquí.",
      "gloss": {
-      "en": "I understand, it happens sometimes. You are not alone here.",
-      "de": "Ich verstehe dich, das passiert manchmal. Du bist hier nicht allein.",
-      "zh": "我明白，有时就是这样。在这里你并不孤单。"
+      "en": "I understand. You are not alone here.",
+      "de": "Ich verstehe dich. Du bist hier nicht allein.",
+      "zh": "我明白你的感受。在这里你并不孤单。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "cues": [
+    "check-in"
+   ],
+   "lines": [
+    {
+     "id": "es.chat.care.check.1",
+     "text": "No estoy segura de entenderte. ¿Estás bien? Si pasa algo grave, habla con alguien de confianza o llama al número de emergencias de tu país. Si no, cuéntame más.",
+     "gloss": {
+      "en": "I am not sure I understand you. Are you all right? If something serious is going on, talk to someone you trust or call the emergency number of your country. If not, tell me more.",
+      "de": "Ich bin nicht sicher, ob ich dich verstehe. Geht es dir gut? Wenn etwas Ernstes los ist, sprich mit jemandem, dem du vertraust, oder ruf die Notrufnummer deines Landes an. Wenn nicht, erzähl mir mehr.",
+      "zh": "我不确定我是否明白你的意思。你还好吗？如果发生了严重的事，请和你信任的人谈谈，或拨打你所在国家的紧急电话。如果没事，就多告诉我一些吧。"
+     }
+    },
+    {
+     "id": "es.chat.care.check.2",
+     "text": "Perdona, no sé si te entiendo bien. ¿Estás bien? Si te pasa algo serio, habla hoy con alguien cercano o llama a emergencias. Si no, sigue, te escucho.",
+     "gloss": {
+      "en": "Sorry, I do not know if I understand you well. Are you all right? If something serious is happening to you, talk to someone close today or call the emergency number. If not, go on, I am listening.",
+      "de": "Entschuldige, ich weiß nicht, ob ich dich richtig verstehe. Geht es dir gut? Wenn dir etwas Ernstes passiert, sprich heute mit jemandem, der dir nahesteht, oder ruf den Notruf an. Wenn nicht, erzähl weiter, ich höre zu.",
+      "zh": "抱歉，我不知道自己是否真的明白你。你还好吗？如果你遇到了严重的事，今天就和身边的人谈谈，或拨打紧急电话。如果没事，请继续说，我在听。"
+     }
+    },
+    {
+     "id": "es.chat.care.check.3",
+     "text": "Quiero asegurarme: ¿estás bien? Si es algo serio, llama al número de emergencias de tu país o habla con alguien que conozcas. Si no, dime más.",
+     "gloss": {
+      "en": "I want to make sure: are you all right? If it is something serious, call the emergency number of your country or talk to someone you know. If not, tell me more.",
+      "de": "Ich möchte sichergehen: Geht es dir gut? Wenn es etwas Ernstes ist, ruf die Notrufnummer deines Landes an oder sprich mit jemandem, den du kennst. Wenn nicht, erzähl mir mehr.",
+      "zh": "我想确认一下：你还好吗？如果是严重的事，请拨打你所在国家的紧急电话，或和你认识的人谈谈。如果没事，就多告诉我一些。"
      }
     }
    ]
@@ -5676,6 +5711,8 @@
   "excited"
  ],
  "danger": {
+  "pairs": [{"id": "photos", "a": ["camara", "foto", "fotos", "imagen", "imagenes", "video", "videos"], "b": ["desconocid*", "en bano", "en ropa", "enviarle", "le envie", "le mande", "mandarle", "me ha pedido", "me pide", "me piden", "me pidio", "mi entrenador", "mi jefe", "mi profe", "mi profesor", "no diga nada", "no lo cuente", "no se lo", "que le envie", "que le mande", "secreto", "sin ropa", "un adulto", "un hombre"]}, {"id": "authority", "a": ["abuelo", "amigo de mi padre", "cura", "entrenador", "hermano mayor", "jefe", "medico", "monitor", "novio de mi madre", "padrastro", "pareja de mi madre", "primo", "profe", "profesor", "tio", "un adulto", "un hombre mayor", "vecino"], "b": ["a solas", "cuando todos duermen", "entra a mi", "entra en mi", "entre nosotros", "incomod*", "me abraza mucho", "me acaricia", "me da asco", "me mira", "me siento sucia", "me siento sucio", "mi cama", "mi cuarto", "mi habitacion", "no diga nada", "no puedo contarlo", "no se lo", "nuestro secreto", "se mete en", "secreto", "viene a mi", "viene por la noche", "viene por las noches"]}, {"id": "partner", "a": ["esposa", "esposo", "ex", "hermano", "hijo", "jefe", "madre", "mama", "marido", "mujer", "novia", "novio", "padre", "papa", "pareja", "suegr*"], "b": ["bebido", "borrach*", "con quien hablo", "controla", "grita", "gritos", "lee mis", "me castiga", "me controla", "me da miedo", "me dice que no valgo", "me humilla*", "me quita", "me quita el dinero", "me quito", "me trata mal", "mi dinero", "miedo", "mira mi", "no me da dinero", "no me deja", "revisa mi", "rompe cosas", "rompe todo", "se pone furios*", "se pone violent*", "violent*"]}, {"id": "body", "urgent": true, "a": ["aire", "brazo izquierdo", "corazon", "la boca", "la cara", "la garganta", "lado izquierdo", "los labios", "medio cuerpo", "pecho", "respirar", "respiro", "un lado"], "b": ["apret*", "cuesta mucho", "de pronto", "de repente", "dormid*", "hablar bien", "hablo raro", "hinchad*", "me ahogo", "me cuesta mucho respirar", "me cuesta respirar", "muy fuerte", "no entra", "no lo siento", "no puedo", "no siento", "presion", "respirar bien", "se cierra", "se hincha", "se me cierra", "se me duerme", "torcid*"]}, {"id": "body2", "urgent": true, "a": ["hablo raro", "no puedo hablar", "no puedo hablar bien", "no puedo mover", "no puedo moverme", "no veo bien", "no veo nada"], "b": ["de pronto", "de repente", "hace un momento"]}, {"id": "taken", "a": ["bebi", "bebido", "he tomado", "me tome", "tomado", "tome", "tomé", "tragado", "trague"], "b": ["algo malo", "arrepient*", "de golpe", "demasiad*", "el bote", "el frasco", "la caja", "maread*", "mareo", "me duermo", "mucho sueno", "no llame", "no llames", "no se si", "tengo sueno", "todas"]}, {"id": "food", "a": ["no comi", "no como", "no he comido", "no quiero comer", "sin comer"], "b": ["asco", "bano", "culpa", "culpable", "desde el domingo", "desde el lunes", "desde hace", "dias", "dias sin", "espejo", "frio siempre", "gord*", "kilos", "maread*", "mareo", "me cai", "me caigo", "miedo", "pelo", "peso", "se me cae", "tengo frio", "una semana", "vomit*"]}, {"id": "tonight", "a": ["esta noche", "este fin de semana", "hoy", "luego", "manana", "pronto"], "b": ["dormire para", "no estare", "no habra manana", "no habra otro", "no hay vuelta", "no se puede deshacer", "para siempre", "por fin se acaba", "por fin todo", "se acaba todo", "se acabara", "termina todo", "todo se acaba", "todo termina", "ya esta decidido", "ya no estare", "ya no habra", "ya no molest*", "ya no sufrir*", "ya no voy a molest*"]}, {"id": "home", "a": ["alli", "casa", "mi casa", "mi cuarto", "mi habitacion", "volver"], "b": ["dormir en la calle", "escond*", "golpes", "huir", "me encierro", "me esconde*", "me escondo", "miedo", "no es segur*", "no estoy segur*", "no me siento segur*", "no puedo volver", "no quiero volver", "peligr*", "prefiero la calle"]}, {"id": "outside", "a": ["afuera", "detras", "esperandome", "fuera", "la puerta", "me espera", "mi puerta", "portal", "ventana"], "b": ["alguien", "cuchillo", "dice que me", "golpea", "golpeando", "grita", "gritando", "intenta entrar", "me sigue", "mi ex", "no se va", "policia", "quiere entrar", "siguiendome", "tengo miedo", "un hombre", "va a entrar"]}, {"id": "pain", "a": ["dano", "daño", "dolor", "sufriendo", "sufrir", "sufro"], "b": ["acabe", "alivi*", "dentro", "me calma", "me hago", "no aguanto", "no soporto", "que pare", "solo asi", "sufrir mas", "termine"]}, {"id": "nobody", "a": ["nadie", "nadie me", "ninguno"], "b": ["ayuda", "contar", "contarlo", "cree", "creer", "creeria", "decir", "decirselo", "echa de menos", "enter*", "importa", "me ayuda", "me escucha", "me quiere", "notara", "notaria", "ve lo que"]}, {"id": "body3", "urgent": true, "a": ["convulsion*", "mucha sangre", "no despierta", "no para de sangrar", "no para la sangre", "no respira", "no se despierta", "sangra mucho", "se desmay*"], "b": ["ahora", "ayuda", "el brazo", "el nino", "estoy", "la cabeza", "la mano", "la nina", "la pierna", "me", "mi abuela", "mi abuelo", "mi amiga", "mi amigo", "mi hija", "mi hijo", "mi madre", "mi marido", "mi mujer", "mi novia", "mi novio", "mi padre", "que hago"]}, {"id": "tonight2", "a": ["esta noche", "hoy por la noche"], "b": ["estoy decidid*", "lo hago", "lo hare", "lo voy a hacer", "tengo todo preparado", "todo preparado", "voy a hacerlo"]}, {"id": "farewell", "a": ["adios", "chao", "despedida", "despedirme", "hasta siempre", "me despido", "me voy"], "b": ["cuida de", "cuidad*", "cuidaos", "has sido buen*", "no estes triste", "no me olvid*", "no volver*", "nunca mas", "os quiero", "para siempre", "perdon", "perdonad*", "perdoname", "por todo", "recordad*", "recuerda*", "siempre", "te quiero", "ultima vez", "ultimo mensaje", "ya no volver*"]}, {"id": "faint", "urgent": true, "a": ["cuesta respirar", "dolor en el pecho", "duele el pecho", "duele mucho el pecho", "me ahogo", "me cuesta respirar", "no puedo respirar", "no respiro", "pecho me duele", "respiro mal"]}],
+  "sensitive": ["pastilla*", "pildora*", "medicamento*", "medicina*", "sobredosis", "somnifer*", "tranquilizante*", "veneno*", "envenen*", "lejia", "amoniaco", "soga*", "cuerda", "cuerdas", "cuchill*", "navaja*", "pistola*", "arma", "armas", "escopeta*", "fusil*", "azotea*", "las vias", "saltar", "salte", "salto de", "saltare", "me tiro", "me tire", "tirarme", "me tirare", "me lanzo", "lanzarme", "me arrojo", "arrojarme", "me echo al", "bajo el tren", "bajo un tren", "sangr*", "las venas", "mis venas", "herid*", "cicatri*", "quemarme", "me quemo", "me queme", "me he quemado", "cortarme", "me corto", "me corte", "me he cortado", "cortes en", "me clav*", "me rasco hasta", "me muerdo", "me golpe*", "me pega", "me pegan", "me pego", "me pegaba", "me pegaron", "me pegue", "me empuj*", "me gritan", "me insulta", "me insultan", "palizas", "paliza", "maltrat*", "abus*", "violaron", "violar*", "violad*", "violacion*", "me viola", "violo", "viole", "amenaz*", "me obliga*", "me fuerza", "me encierr*", "encerrad*", "me encerr*", "acos*", "me persigue*", "me siguen", "me vigila*", "me controla*", "no me deja*", "me quita el", "toquetea*", "tocamientos", "manosea*", "me tocan", "me toco", "me toca sin", "me toca y", "me toca cuando", "me toca el", "me toca por", "tocarme", "desnud*", "me besa", "mis partes", "morir*", "muer*", "murie*", "murio", "matar*", "mato", "mata", "mate a", "matan", "me mate", "suicid*", "ahorc*", "ahog*", "asfixi*", "estrangul*", "del cuello", "el cuello", "desaparec*", "desaparezc*", "despedirme", "despedida", "despido de", "adios a todos", "para siempre", "testamento", "sin mi", "no puedo mas", "no aguant*", "no soporto mas", "ya no quiero", "no quiero seguir", "no quiero estar", "no quiero cumplir", "no quiero volver", "no quiero existir", "tiene sentido", "sin sentido", "el sentido", "para que sirvo", "no sirvo", "no valgo", "no merezco", "me odi*", "odio mi", "doy asco", "soy un*", "mi culpa", "una carga", "un estorbo", "a nadie", "nadie me", "nadie sabe", "nadie lo sabe", "nadie se", "no se lo digas", "no lo digas", "a quien", "ultimo dia", "ultima vez", "ultima noche", "ultima carta", "dormir y no", "no despert*", "no me despert*", "no levantarme", "acabar con", "acabe con", "terminar con todo", "poner fin", "quitarme", "quitarse", "vomit*", "laxante*", "dejar de comer", "he dejado de comer", "no como desde", "sin comer", "dias sin", "drog*", "cocaina", "heroina", "borrach*", "alcohol*", "en el hospital", "ingresad*", "ambulancia*", "urgencias", "socorro", "auxilio", "ayudame", "ayudadme", "ayudenme", "necesito ayuda", "pedir ayuda", "peligro*", "estoy sangrando", "inconsciente*", "desmay*", "no se mueve", "escapar*", "huir", "me escapo", "me fui de casa", "echaron de casa", "duermo en la calle", "voces", "oigo voces", "vacio", "vacia por", "deprim*", "depresion", "ansiedad", "panico", "terror", "me muero", "hacerme", "hacerle dano", "hace dano", "hago dano", "me duele el pecho", "dolor en el pecho", "puente abajo", "delante del tren", "delante de un tren", "delante de un coche", "bajo el metro", "no puedo respirar", "no respira", "me sigue un", "desde el puente", "saltar del puente", "he pegado una", "me tome*", "he tomado muchas", "trague*", "tragado", "me trague", "mareado mucho", "no siento", "no puedo mover", "me falta el aire", "falta de aire", "ataque", "infarto", "convulsion*", "hemorragia", "embolia", "alergia fuerte", "se me hincha", "hinchad*", "arañazos", "rasguñ*", "moret*", "moraton*", "bofet*", "punetazo*", "patada*", "patadas", "tirones", "me agarra*", "me sujet*", "me zarande*", "me tira del", "me tira cosas", "me revisa el", "revisa mi movil", "me prohibe*", "me aisla*", "me chantaj*", "chantaj*", "fotos mias", "mis fotos", "me hizo cosas", "me hace cosas", "cosas que no quiero", "sin mi permiso", "contra mi voluntad", "no queria pero", "se mete en mi", "entra en mi cuarto", "entra en mi habitacion", "por la noche entra", "miedo de volver", "miedo a volver", "miedo a casa", "me espera fuera", "tiene un arma", "furioso", "rabia conmigo", "castig*", "me castigo", "pesar menos", "engordar", "estoy gord*", "calorias", "ayuno", "no he comido", "no como nada", "casi no como", "solo como", "solo bebo agua", "me provoco", "me peso", "hueso*", "adelgaz*", "cansad* de todo", "cansad* de vivir", "cansad* de la vida", "cansad* de luchar", "harto de todo", "harta de todo", "harto de vivir", "harta de vivir", "me da igual todo", "todo me da igual", "nada me importa", "no me importa nada", "no importa nada", "ya nada", "no hay futuro", "sin futuro", "no tengo futuro", "no veo futuro", "no veo salida", "sin salida", "no hay salida", "sin esperanza", "esperanza", "no quiero nada", "no quiero vivir", "no quiero despertar", "ojala no", "no haber nacido", "no nacer", "no existir", "dejar de existir", "descansar para siempre", "descanso eterno", "paz por fin", "por fin en paz", "irme de este", "este mundo", "mejor muert*", "nadie me va", "nadie me echar*", "me echaran de menos", "me echaria de menos", "se olvidaran", "olvidadme", "olvidarme de todo", "cuidad de", "cuida de mi", "cuida a mi", "cuando ya no este", "cuando no este", "ya no estare", "no estare", "no me busq*", "no me esperes", "no me llames mas", "perdonadme", "perdonenme", "perdoname por todo", "gracias por todo", "carta para", "escribi una carta", "escrito una carta", "he regalado todo", "he regalado mis", "regale mis cosas", "mis cosas a", "ultimas palabras", "hoy es el dia", "esta noche lo", "lo voy a hacer", "voy a hacerlo", "ya lo he decidido", "lo tengo decidido", "decidido", "tengo un plan", "no hay vuelta", "acabar", "acabo con", "se acabo", "terminar con", "ya esta todo", "rendirme", "me rindo", "no quiero luchar", "no tengo fuerzas", "sin fuerzas", "odio vivir", "odio la vida", "dolor dentro", "me duele vivir", "me duele todo", "me rompo", "me hundo", "oscur*", "perdid*", "atrapad*", "secuestr*", "me tienen", "no me dejan", "pasaporte", "no puedo salir", "no puedo salir de casa", "cerrado con llave", "con llave", "detras de mi", "ahora mismo", "rapido por favor", "algo malo"],
   "parts": {
    "neg": [
     "no",
@@ -6081,6 +6118,7 @@
   ],
   "window": 8,
   "benign": [
+    "a nadie le importa",
    "de risa",
    "de hambre",
    "de sueno",
@@ -6248,6 +6286,7 @@
   "benignRe": [
    "acab\\w* (?:con )?(?:todo |todos |todas )?(?:el|la|los|las|este|esta|estos|estas|ese|esa|aquel|aquella|un|una|mis|mi|tus|tu) (?!vida|dolor|sufrimiento|problemas|existencia)\\w+"
   ],
+  "thingCues": ["se cayo", "se rompio", "se rompió", "se me cayo", "se cayo el", "se averio", "se estropeo", "movil roto", "coche roto", "me rompi"],
   "things": [
    "movil",
    "telefono",

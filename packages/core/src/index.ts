@@ -131,4 +131,5 @@ export * from './session/Listening';
 export * from './model/variety';
 export * from './tutor/types';
 export * from './tutor/chatTypes';
+export { loadSharedSafety } from './tutor/sharedSafety';
 export * from './tutor/PartnerRunner';

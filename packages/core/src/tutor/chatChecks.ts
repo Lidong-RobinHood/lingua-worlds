@@ -88,7 +88,7 @@ export function checkChat(data: PackChat, pack: TutorPackText, support: readonly
       if (r.meaning !== m.id && !r.topics.length && !r.feel && !r.greet && !r.thanks && !r.bye && !r.asks.length) bad.push(`meaning ${m.id}: example "${ex}" is not understood`);
     }
   }
-  for (const cr of data.care) for (const ph of cr.cues) if (e.read(ph).care !== cr.id && !(cr.id !== 'danger' && ['danger', ...(cr.id === 'upset' ? ['despair'] : [])].includes(e.read(ph).care ?? ''))) bad.push(`care ${cr.id}: cue "${ph}" is not recognised as ${cr.id}`);
+  for (const cr of data.care.filter((x) => x.id !== 'check')) for (const ph of cr.cues.filter((c) => !(data.danger?.thingCues ?? []).includes(c))) if (e.read(ph).care !== cr.id && !(cr.id !== 'danger' && ['danger', ...(cr.id === 'upset' ? ['despair'] : [])].includes(e.read(ph).care ?? ''))) bad.push(`care ${cr.id}: cue "${ph}" is not recognised as ${cr.id}`);
   // cue lists give their meaning
   for (const [cue, key] of [['like', 'mood'], ['dislike', 'mood'], ['greet', 'greet'], ['thanks', 'thanks'], ['bye', 'bye'], ['yes', 'yes'], ['no', 'no'], ['dunno', 'dunno']] as const) {
     for (const ph of data.cues[cue]) {
