@@ -358,7 +358,7 @@ test('call (JA): the app language shows her name as on Practice (Call Haruko), t
   await expect(page.getByTestId('call-gloss')).toBeVisible();
   // a subtitle never breaks inside a word: every phrase group is one unbreakable piece
   await page.getByTestId('chat-subs').click();
-  const broken = await page.getByTestId('call-bubble').evaluate((el) => [...el.querySelectorAll('span[style*="nowrap"]')].filter((n) => n.getClientRects().length > 1).length);
+  const broken = await page.getByTestId('call-bubble').evaluate((el) => Array.from(el.querySelectorAll('span[style*="nowrap"]')).filter((n) => n.getClientRects().length > 1).length);
   expect(broken).toBe(0);
   await shot(page, 'ja-subs-name-360');
 });
