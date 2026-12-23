@@ -75,7 +75,8 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Rig
   // which items a lesson draws is random: keep going with "One more mini-round?" until a recall with an accented
   // answer came up (CI flake 7 Dec 2026: a single 5-minute lesson sometimes had none)
   let rounds = 0;
-  for (let guard = 0; guard < 600 && !sawPartial; guard++) {
+  // (both parts are needed: a recall with an accent may come before the first pretest)
+  for (let guard = 0; guard < 600 && !(sawPartial && checkedBar); guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) {
       if (++rounds >= 8) break;
