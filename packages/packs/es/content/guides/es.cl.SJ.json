@@ -1,0 +1,4370 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.SJ",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Subjunctive",
+  "de": "Subjuntivo",
+  "zh": "虚拟式"
+ },
+ "purpose": {
+  "en": "The verb mood for wishes, reactions, doubts and things not yet real. Usually a second verb after que.",
+  "de": "Der Modus für Wünsche, Reaktionen, Zweifel und noch Offenes. Meist im zweiten Verb nach que.",
+  "zh": "用于愿望、反应、怀疑和尚未成真的事，多出现在 que 后的第二个动词上。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Clause",
+    "de": "Satz",
+    "zh": "句子"
+   },
+   {
+    "en": "Indicative",
+    "de": "Indikativ",
+    "zh": "陈述式"
+   },
+   {
+    "en": "Subjunctive",
+    "de": "Subjuntivo",
+    "zh": "虚拟式"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "cuando"
+    },
+    {
+     "en": "habit, past",
+     "de": "Gewohnheit, Vergangenes",
+     "zh": "习惯、过去"
+    },
+    {
+     "en": "still to come",
+     "de": "noch offen",
+     "zh": "尚未发生"
+    }
+   ],
+   [
+    {
+     "tl": "aunque"
+    },
+    {
+     "en": "stated as fact",
+     "de": "als Tatsache",
+     "zh": "陈述事实"
+    },
+    {
+     "en": "even if / so what",
+     "de": "selbst wenn / na und",
+     "zh": "即使、无所谓"
+    }
+   ],
+   [
+    {
+     "tl": "creo / no creo que"
+    },
+    {
+     "en": "I think so",
+     "de": "ich glaube es",
+     "zh": "我认为是"
+    },
+    {
+     "en": "I don't think so",
+     "de": "ich glaube es nicht",
+     "zh": "我不认为"
+    }
+   ],
+   [
+    {
+     "tl": "alguien que"
+    },
+    {
+     "en": "I know who",
+     "de": "bekannt",
+     "zh": "确有其人"
+    },
+    {
+     "en": "anyone who fits",
+     "de": "irgendwer Passendes",
+     "zh": "符合条件的人"
+    }
+   ],
+   [
+    {
+     "tl": "dice que"
+    },
+    {
+     "en": "passing on news",
+     "de": "Mitteilung",
+     "zh": "转告消息"
+    },
+    {
+     "en": "passing on a request",
+     "de": "Aufforderung",
+     "zh": "转达要求"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES075",
+   "label": "hable · coma · viva",
+   "gist": {
+    "en": "Take the yo form, drop -o, swap the vowel.",
+    "de": "Nimm die yo-Form, streiche -o, tausche den Vokal.",
+    "zh": "用 yo 的现在时去掉 -o，再换元音。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-ar"
+     },
+     {
+      "tl": "-e, -es, -e …"
+     }
+    ],
+    [
+     {
+      "tl": "-er / -ir"
+     },
+     {
+      "tl": "-a, -as, -a …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "yo and él share a form: hable, hables, hable, hablemos, habléis, hablen",
+     "de": "yo und él gleich: hable, hables, hable, hablemos, habléis, hablen",
+     "zh": "yo 和 él 同形：hable, hables, hable, hablemos, habléis, hablen"
+    },
+    {
+     "en": "after que when you wish, want or need something from someone",
+     "de": "nach que, wenn du etwas wünschst, willst oder verlangst",
+     "zh": "用在 que 后面：表示愿望、要求或必要"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES075#1",
+     "tl": "Espero que tengas un buen fin de semana.",
+     "tr": {
+      "en": "I hope you have a good weekend.",
+      "de": "Ich wünsche dir ein schönes Wochenende.",
+      "zh": "祝你周末愉快。"
+     },
+     "clip": "27166159416eca2d26e45373491f81e7"
+    },
+    {
+     "ctx": "es.gram.ES075#3",
+     "tl": "Ojalá ganemos el partido del domingo.",
+     "tr": {
+      "en": "I hope we win Sunday's match.",
+      "de": "Hoffentlich gewinnen wir das Spiel am Sonntag.",
+      "zh": "但愿我们赢下周日的比赛。"
+     },
+     "clip": "c7e6e9340c311374e0639b674e4d954a"
+    },
+    {
+     "ctx": "es.gram.ES075#4",
+     "tl": "Mi madre quiere que comamos juntos el domingo.",
+     "tr": {
+      "en": "My mother wants us to eat together on Sunday.",
+      "de": "Meine Mutter möchte, dass wir am Sonntag zusammen essen.",
+      "zh": "我妈妈希望我们周日一起吃饭。"
+     },
+     "clip": "0e788e80b6336a985d12a02e0a0d2d7e"
+    }
+   ],
+   "match": [
+    "\\b(tengas|hables|ganemos|comamos|cumpla|lean)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quiero que hablas con él.",
+    "right": "Quiero que hables con él.",
+    "why": {
+     "en": "-ar verbs take -e in the subjunctive.",
+     "de": "Verben auf -ar bekommen im Subjuntivo -e.",
+     "zh": "-ar 动词在虚拟式里用 -e。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES076",
+    "label": "sea, vaya, busque",
+    "text": {
+     "en": "Some verbs have their own stem or change their spelling; learn those apart.",
+     "de": "Manche Verben haben einen eigenen Stamm oder ändern die Schreibung.",
+     "zh": "有些动词词干特殊或拼写要变，需要单独记。"
+    }
+   },
+   "hook": {
+    "en": "-ar borrows e, -er and -ir borrow a.",
+    "de": "-ar leiht sich das e, -er und -ir das a.",
+    "zh": "-ar 借 e，-er、-ir 借 a。"
+   }
+  },
+  {
+   "unit": "es.gram.ES076",
+   "label": "sea · vaya · busque",
+   "gist": {
+    "en": "A few verbs are irregular; others change spelling to keep the sound.",
+    "de": "Einige Verben sind unregelmäßig, andere ändern die Schreibung für den Klang.",
+    "zh": "少数动词不规则，另一些为保持读音而改拼写。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "sea"
+     },
+     {
+      "tl": "esté"
+     },
+     {
+      "tl": "vaya"
+     },
+     {
+      "tl": "haya"
+     }
+    ],
+    [
+     {
+      "tl": "sepa"
+     },
+     {
+      "tl": "dé"
+     },
+     {
+      "tl": "vea"
+     }
+    ],
+    [
+     {
+      "tl": "-car → -que"
+     },
+     {
+      "tl": "-gar → -gue"
+     },
+     {
+      "tl": "-zar → -ce"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ser, estar, ir, haber, saber, dar, ver: learn these seven",
+     "de": "ser, estar, ir, haber, saber, dar, ver: diese sieben lernen",
+     "zh": "ser, estar, ir, haber, saber, dar, ver：这七个要单独记"
+    },
+    {
+     "en": "busque, pague, empiece: new spelling, same sound",
+     "de": "busque, pague, empiece: andere Schreibung, gleicher Klang",
+     "zh": "busque, pague, empiece：拼写变了，读音规则不变"
+    },
+    {
+     "en": "-ir stem verbs also change with nosotros: durmamos, pidamos",
+     "de": "-ir-Verben mit Stammwechsel auch bei nosotros: durmamos, pidamos",
+     "zh": "变词干的 -ir 动词在 nosotros 也变：durmamos, pidamos"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES076#3",
+     "tl": "Ojalá haya sitio en la terraza esta noche.",
+     "tr": {
+      "en": "I hope there's room on the terrace tonight.",
+      "de": "Hoffentlich ist heute Abend Platz auf der Terrasse.",
+      "zh": "但愿今晚露台上有位子。"
+     },
+     "clip": "24c5238f45607f54e48931fdfc95a85a"
+    },
+    {
+     "ctx": "es.gram.ES076#4",
+     "tl": "Mis padres quieren que vayamos al pueblo en agosto.",
+     "tr": {
+      "en": "My parents want us to go to the village in August.",
+      "de": "Meine Eltern möchten, dass wir im August ins Dorf fahren.",
+      "zh": "我父母希望我们八月回村里。"
+     },
+     "clip": "d1e49d5cc5f2c22176cbd9c3734be174"
+    },
+    {
+     "ctx": "es.gram.ES076#5",
+     "tl": "Es importante que todos sepan usar el nuevo sistema.",
+     "tr": {
+      "en": "It's important that everyone knows how to use the new system.",
+      "de": "Es ist wichtig, dass alle das neue System bedienen können.",
+      "zh": "每个人都会用新系统很重要。"
+     },
+     "clip": "a10f1897ee46235ca14b1a3a3fcda40c"
+    }
+   ],
+   "match": [
+    "\\b(haya|vayamos|sepan|sea|pague)\\b"
+   ],
+   "mistake": {
+    "wrong": "Ojalá es verdad.",
+    "right": "Ojalá sea verdad.",
+    "why": {
+     "en": "ojalá always takes the subjunctive; ser gives sea.",
+     "de": "ojalá steht immer mit Subjuntivo; ser wird zu sea.",
+     "zh": "ojalá 后总用虚拟式；ser 变成 sea。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES075",
+    "label": "hable, coma, viva",
+    "text": {
+     "en": "Regular verbs just take the yo stem and the opposite vowel.",
+     "de": "Regelmäßige Verben nehmen den yo-Stamm und den anderen Vokal.",
+     "zh": "规则动词只需用 yo 的词干加相反的元音。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES077",
+   "label": "quiero que + subj.",
+   "gist": {
+    "en": "I want someone else to do it: que plus subjunctive.",
+    "de": "Jemand anderes soll es tun: que und Subjuntivo.",
+    "zh": "想让别人做某事：que 加虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quiero que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ojalá"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "para que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "es mejor que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "two different people: quiero que vengas",
+     "de": "zwei verschiedene Personen: quiero que vengas",
+     "zh": "两个不同的主语：quiero que vengas"
+    },
+    {
+     "en": "same person: infinitive, quiero venir",
+     "de": "dieselbe Person: Infinitiv, quiero venir",
+     "zh": "主语相同：用原形，quiero venir"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES077#1",
+     "tl": "Quiero que revises estos números antes de la reunión.",
+     "tr": {
+      "en": "I want you to check these figures before the meeting.",
+      "de": "Ich möchte, dass du diese Zahlen vor der Besprechung prüfst.",
+      "zh": "我希望你在开会前核对一下这些数字。"
+     },
+     "clip": "6f53ff4bcd687106d4b79dc6f0175632"
+    },
+    {
+     "ctx": "es.gram.ES077#3",
+     "tl": "Ojalá haga buen tiempo el sábado para la excursión.",
+     "tr": {
+      "en": "I hope the weather is good on Saturday for the trip.",
+      "de": "Hoffentlich ist am Samstag gutes Wetter für den Ausflug.",
+      "zh": "但愿周六天气好，适合出游。"
+     },
+     "clip": "9192fa0d0e14973ca8f1bb5c75b1c150"
+    },
+    {
+     "ctx": "es.gram.ES077#4",
+     "tl": "Es mejor que salgamos temprano; hay mucho tráfico los viernes.",
+     "tr": {
+      "en": "It's better if we leave early; there's a lot of traffic on Fridays.",
+      "de": "Es ist besser, wenn wir früh losfahren; freitags ist viel Verkehr.",
+      "zh": "我们最好早点出发，周五车很多。"
+     },
+     "clip": "dfc74610e7f7f58100d9e90be2a24f28"
+    }
+   ],
+   "match": [
+    "\\b(revises|haga|salgamos|vengas)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quiero tú venir.",
+    "right": "Quiero que vengas.",
+    "why": {
+     "en": "Another subject needs que and a conjugated verb.",
+     "de": "Bei anderem Subjekt braucht es que und ein gebeugtes Verb.",
+     "zh": "主语不同时要用 que 加变位动词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES078",
+    "label": "pedir, alegrarse, dudar",
+    "text": {
+     "en": "The next step adds requests, feelings and doubt.",
+     "de": "Die nächste Stufe: Bitten, Gefühle und Zweifel.",
+     "zh": "下一步还有请求、情感和怀疑。"
+    }
+   },
+   "hook": {
+    "en": "New subject, new que.",
+    "de": "Neues Subjekt, neues que.",
+    "zh": "换主语，加 que。"
+   }
+  },
+  {
+   "unit": "es.gram.ES078",
+   "label": "me alegro de que · dudo que",
+   "gist": {
+    "en": "Influence, feelings and doubt call for the subjunctive.",
+    "de": "Einfluss, Gefühle und Zweifel verlangen den Subjuntivo.",
+    "zh": "要求、情感和怀疑都要用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ask or allow",
+       "de": "bitten, erlauben",
+       "zh": "请求或允许"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "feeling",
+       "de": "Gefühl",
+       "zh": "情感"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dudo que / no creo que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "creo que / sé que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pedir, aconsejar, permitir: you want to move someone",
+     "de": "pedir, aconsejar, permitir: du willst jemanden lenken",
+     "zh": "pedir, aconsejar, permitir：想影响别人"
+    },
+    {
+     "en": "me alegro de que, me molesta que: a reaction",
+     "de": "me alegro de que, me molesta que: eine Reaktion",
+     "zh": "me alegro de que, me molesta que：对事情的反应"
+    },
+    {
+     "en": "creo que, pienso que state a view: indicative",
+     "de": "creo que, pienso que sagen eine Meinung: Indikativ",
+     "zh": "creo que、pienso que 表达看法：用陈述式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES078#1",
+     "tl": "Me alegro de que te guste el nuevo puesto.",
+     "tr": {
+      "en": "I'm glad you like the new job.",
+      "de": "Ich freue mich, dass dir die neue Stelle gefällt.",
+      "zh": "我很高兴你喜欢新职位。"
+     },
+     "clip": "abeb59f8ef8d40bb72f639e9c3078105"
+    },
+    {
+     "ctx": "es.gram.ES078#3",
+     "tl": "No creo que venga Luis; está muy liado.",
+     "tr": {
+      "en": "I don't think Luis will come; he's really busy.",
+      "de": "Ich glaube nicht, dass Luis kommt; er hat viel zu tun.",
+      "zh": "我觉得路易斯不会来，他很忙。"
+     },
+     "clip": "fb7a33d3e7d6abde74e83c82108f0b63"
+    },
+    {
+     "ctx": "es.gram.ES078#5",
+     "tl": "Dudo que el proveedor pueda entregar antes del viernes.",
+     "tr": {
+      "en": "I doubt the supplier can deliver before Friday.",
+      "de": "Ich bezweifle, dass der Lieferant vor Freitag liefern kann.",
+      "zh": "我怀疑供应商能否在周五前交货。"
+     },
+     "clip": "080cb68d27ec0a458bec007734daebd8"
+    }
+   ],
+   "match": [
+    "\\b(guste|venga|pueda|sea|es)\\b"
+   ],
+   "mistake": {
+    "wrong": "Creo que sea tarde.",
+    "right": "Creo que es tarde.",
+    "why": {
+     "en": "Affirmed creo que presents a view as true: indicative.",
+     "de": "Bejahtes creo que stellt etwas als wahr hin: Indikativ.",
+     "zh": "肯定的 creo que 是认定事实：用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES205",
+    "label": "¿no crees que…?",
+    "text": {
+     "en": "Negative questions and commands do not follow the rule so strictly.",
+     "de": "Verneinte Fragen und Befehle folgen der Regel nicht so streng.",
+     "zh": "否定的问句和命令句并不严格照这条规则。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES079",
+   "label": "es importante que + subj.",
+   "gist": {
+    "en": "Judging takes the subjunctive; stating a fact does not.",
+    "de": "Bewerten verlangt Subjuntivo, Feststellen nicht.",
+    "zh": "评价用虚拟式，陈述事实用陈述式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "es importante / posible que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "es una pena que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "es verdad / está claro que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "need, chance, judgement: necesario, probable, raro",
+     "de": "Bedarf, Möglichkeit, Urteil: necesario, probable, raro",
+     "zh": "必要、可能、评价：necesario, probable, raro"
+    },
+    {
+     "en": "negated, the fact phrases switch: no es verdad que venga",
+     "de": "verneint kippt es: no es verdad que venga",
+     "zh": "否定后要改用虚拟式：no es verdad que venga"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES079#2",
+     "tl": "Es posible que el envío se retrase un día por la huelga.",
+     "tr": {
+      "en": "It's possible that the shipment will be delayed by a day because of the strike.",
+      "de": "Es ist möglich, dass sich die Lieferung wegen des Streiks um einen Tag verzögert.",
+      "zh": "由于罢工，发货可能会推迟一天。"
+     },
+     "clip": "e70636b77ec1f967b96f48cb56cb1d69"
+    },
+    {
+     "ctx": "es.gram.ES079#3",
+     "tl": "Es una pena que no puedas venir a la boda.",
+     "tr": {
+      "en": "It's a shame you can't come to the wedding.",
+      "de": "Schade, dass du nicht zur Hochzeit kommen kannst.",
+      "zh": "你不能来参加婚礼真遗憾。"
+     },
+     "clip": "677dbd8a236cb92d253866d6c86eea9b"
+    },
+    {
+     "ctx": "es.gram.ES079#4",
+     "tl": "Es verdad que el pueblo está más tranquilo en invierno.",
+     "tr": {
+      "en": "It's true that the village is quieter in winter.",
+      "de": "Es stimmt, dass das Dorf im Winter ruhiger ist.",
+      "zh": "冬天村里确实更安静。"
+     },
+     "clip": "731e272852be64f08f491f639f6cb7bd"
+    }
+   ],
+   "match": [
+    "\\b(retrase|puedas|está|llueve)"
+   ],
+   "mistake": {
+    "wrong": "Es verdad que llueva.",
+    "right": "Es verdad que llueve.",
+    "why": {
+     "en": "es verdad que states a fact: indicative.",
+     "de": "es verdad que stellt eine Tatsache fest: Indikativ.",
+     "zh": "es verdad que 是陈述事实：用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES078",
+    "label": "dudo que, creo que",
+    "text": {
+     "en": "The same split with personal verbs: doubt or affirm.",
+     "de": "Dieselbe Trennung mit persönlichen Verben: zweifeln oder behaupten.",
+     "zh": "人称动词也一样：怀疑还是肯定。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES080",
+   "label": "cuando + subj. (future)",
+   "gist": {
+    "en": "About the future, cuando and friends take the subjunctive.",
+    "de": "Geht es um die Zukunft, folgt auf cuando & Co. der Subjuntivo.",
+    "zh": "指将来时，cuando 等后面用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "cuando / en cuanto / hasta que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "slot": {
+       "en": "main clause",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cuando"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     },
+     {
+      "slot": {
+       "en": "habit or past",
+       "de": "Gewohnheit, Vergangenheit",
+       "zh": "习惯或过去"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "antes de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "not happened yet: cuando llegues",
+     "de": "noch nicht passiert: cuando llegues",
+     "zh": "还没发生：cuando llegues"
+    },
+    {
+     "en": "happens every time: cuando llego, ceno",
+     "de": "passiert jedes Mal: cuando llego, ceno",
+     "zh": "经常发生：cuando llego, ceno"
+    },
+    {
+     "en": "antes de que takes the subjunctive even about the past",
+     "de": "antes de que hat auch bei Vergangenem Subjuntivo",
+     "zh": "antes de que 即使讲过去也用虚拟式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES080#1",
+     "tl": "Cuando llegues a la oficina, llámame.",
+     "tr": {
+      "en": "When you get to the office, call me.",
+      "de": "Wenn du im Büro ankommst, ruf mich an.",
+      "zh": "你到办公室后给我打电话。"
+     },
+     "clip": "e5f3c954e2c57ed325e1886787cdcca7"
+    },
+    {
+     "ctx": "es.gram.ES080#3",
+     "tl": "Espérame aquí hasta que vuelva, ¿vale?",
+     "tr": {
+      "en": "Wait for me here until I come back, OK?",
+      "de": "Warte hier auf mich, bis ich zurückkomme, okay?",
+      "zh": "在这儿等我回来，好吗？"
+     },
+     "clip": "2088c27686822d5a04b255da04700e1e"
+    },
+    {
+     "ctx": "es.gram.ES080#5",
+     "tl": "Revisad las piezas antes de que salga el camión.",
+     "tr": {
+      "en": "Check the parts before the lorry leaves.",
+      "de": "Prüft die Teile, bevor der Lkw abfährt.",
+      "zh": "卡车出发前把零件检查一遍。"
+     },
+     "clip": "b30e454197a0066a9f7da07c17b084af"
+    }
+   ],
+   "match": [
+    "\\b(llegues|vuelva|salga)\\b"
+   ],
+   "mistake": {
+    "wrong": "Cuando llegarás, llámame.",
+    "right": "Cuando llegues, llámame.",
+    "why": {
+     "en": "No future tense after cuando here: use the subjunctive.",
+     "de": "Nach cuando kein Futur: hier steht der Subjuntivo.",
+     "zh": "这里 cuando 后不能用将来时，要用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES207",
+    "label": "mientras, tan pronto como",
+    "text": {
+     "en": "More time connectors with the same logic.",
+     "de": "Weitere Zeitwörter mit derselben Logik.",
+     "zh": "更多时间连接词，逻辑相同。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES081",
+   "label": "para que + subj.",
+   "gist": {
+    "en": "A goal takes the subjunctive; a result takes the indicative.",
+    "de": "Ein Ziel steht im Subjuntivo, eine Folge im Indikativ.",
+    "zh": "目的用虚拟式，结果用陈述式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "para que / a fin de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sin que / con tal de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de modo que"
+     },
+     {
+      "slot": {
+       "en": "indic.: result",
+       "de": "Indik.: Folge",
+       "zh": "陈述式：结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "para que: the aim for someone else",
+     "de": "para que: das Ziel für jemand anderen",
+     "zh": "para que：为了让别人……"
+    },
+    {
+     "en": "sin que: something does not happen alongside",
+     "de": "sin que: etwas geschieht dabei nicht",
+     "zh": "sin que：同时某事没有发生"
+    },
+    {
+     "en": "de modo que + subj. means “in such a way that”",
+     "de": "de modo que + Subj. heißt „so, dass“ (Absicht)",
+     "zh": "de modo que + 虚拟式表示“以便”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES081#1",
+     "tl": "Te lo explico otra vez para que lo entiendas bien.",
+     "tr": {
+      "en": "I'll explain it again so that you understand it properly.",
+      "de": "Ich erkläre es dir noch einmal, damit du es richtig verstehst.",
+      "zh": "我再给你解释一遍，让你好好理解。"
+     },
+     "clip": "22e5bbdae7aceefdd6ae32b427fbb3bd"
+    },
+    {
+     "ctx": "es.gram.ES081#3",
+     "tl": "Salí sin que me viera nadie.",
+     "tr": {
+      "en": "I left without anyone seeing me.",
+      "de": "Ich ging, ohne dass mich jemand sah.",
+      "zh": "我没让任何人看见就走了。"
+     },
+     "clip": "62525cdaef54105564c9f7a7fc862147"
+    },
+    {
+     "ctx": "es.gram.ES081#5",
+     "tl": "Llovió toda la semana, de modo que los embalses están llenos.",
+     "tr": {
+      "en": "It rained all week, so the reservoirs are full.",
+      "de": "Es regnete die ganze Woche, sodass die Stauseen voll sind.",
+      "zh": "下了整整一周的雨，所以水库都满了。"
+     },
+     "clip": "b9dfa20a82551b9ad69ef35e71e0eca8"
+    }
+   ],
+   "match": [
+    "\\b(para que|sin que|de modo que|a fin de que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Te lo explico para que lo entiendes.",
+    "right": "Te lo explico para que lo entiendas.",
+    "why": {
+     "en": "para que always takes the subjunctive.",
+     "de": "Auf para que folgt immer der Subjuntivo.",
+     "zh": "para que 后总用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES210",
+    "label": "con el fin de que, no sea que",
+    "text": {
+     "en": "Formal and precautionary versions of purpose.",
+     "de": "Förmliche Zweckwendungen und Vorsichtsformen.",
+     "zh": "更正式的目的表达，以及“以防”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES082",
+   "label": "alguien que + subj.",
+   "gist": {
+    "en": "Looking for someone who may not exist: subjunctive.",
+    "de": "Gesucht, aber vielleicht gar nicht da: Subjuntivo.",
+    "zh": "要找的人或物不确定是否存在：用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "unknown thing",
+       "de": "Unbekanntes",
+       "zh": "未知对象"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no hay nadie que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "known thing",
+       "de": "Bekanntes",
+       "zh": "已知对象"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "after busco, necesito, quiero, ¿conoces…?",
+     "de": "nach busco, necesito, quiero, ¿conoces…?",
+     "zh": "常见于 busco, necesito, quiero, ¿conoces…? 之后"
+    },
+    {
+     "en": "conozco a alguien que habla japonés: I know the person",
+     "de": "conozco a alguien que habla japonés: die Person gibt es",
+     "zh": "conozco a alguien que habla japonés：确有其人"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES082#1",
+     "tl": "Buscamos a alguien que hable alemán y francés.",
+     "tr": {
+      "en": "We are looking for someone who speaks German and French.",
+      "de": "Wir suchen jemanden, der Deutsch und Französisch spricht.",
+      "zh": "我们在找会说德语和法语的人。"
+     },
+     "clip": "d29536696f60e8527999a6935e59f4e8"
+    },
+    {
+     "ctx": "es.gram.ES082#3",
+     "tl": "¿Conoces algún bar que abra hasta tarde por aquí?",
+     "tr": {
+      "en": "Do you know any bar around here that's open late?",
+      "de": "Kennst du hier eine Bar, die bis spät geöffnet hat?",
+      "zh": "你知道这附近有开到很晚的酒吧吗？"
+     },
+     "clip": "40eeb93f6b2f7152dc552abb6455cf10"
+    },
+    {
+     "ctx": "es.gram.ES082#4",
+     "tl": "En la familia no hay nadie que cocine como mi abuela.",
+     "tr": {
+      "en": "There's nobody in the family who cooks like my grandmother.",
+      "de": "In der Familie gibt es niemanden, der so kocht wie meine Großmutter.",
+      "zh": "家里没人做饭能比得上我奶奶。"
+     },
+     "clip": "bc3cab9d9a59b898b79e703ea9ba6eed"
+    }
+   ],
+   "match": [
+    "\\b(hable|abra|cocine|sepa)\\b"
+   ],
+   "mistake": {
+    "wrong": "No hay nadie que sabe cocinar así.",
+    "right": "No hay nadie que sepa cocinar así.",
+    "why": {
+     "en": "The person does not exist: subjunctive.",
+     "de": "Diese Person gibt es nicht: Subjuntivo.",
+     "zh": "这样的人不存在：用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES203",
+    "label": "buscaba… que tuviera",
+    "text": {
+     "en": "In the past the same rule uses the imperfect subjunctive.",
+     "de": "In der Vergangenheit gilt dasselbe mit dem Imperfecto de Subjuntivo.",
+     "zh": "讲过去时，同一规则用过去未完成虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES083",
+   "label": "aunque + ind. / subj.",
+   "gist": {
+    "en": "Indicative reports a fact; subjunctive leaves it open or brushes it aside.",
+    "de": "Indikativ: Tatsache. Subjuntivo: offen oder egal.",
+    "zh": "陈述式讲事实；虚拟式表示未定或不在乎。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aunque"
+     },
+     {
+      "slot": {
+       "en": "indic.: a fact",
+       "de": "Indik.: Tatsache",
+       "zh": "陈述式：事实"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "aunque"
+     },
+     {
+      "slot": {
+       "en": "subj.: even if",
+       "de": "Subj.: selbst wenn",
+       "zh": "虚拟式：即使"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a pesar de que / por más que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aunque llueve: it is raining, I know",
+     "de": "aunque llueve: es regnet, das steht fest",
+     "zh": "aunque llueve：确实在下雨"
+    },
+    {
+     "en": "aunque llueva: even if it rains (or: I don't care that it does)",
+     "de": "aunque llueva: selbst wenn es regnet (oder: ist mir egal)",
+     "zh": "aunque llueva：就算下雨（下不下都无所谓）"
+    },
+    {
+     "en": "por mucho que insistan: however much they push",
+     "de": "por mucho que insistan: so sehr sie auch drängen",
+     "zh": "por mucho que insistan：无论他们怎么坚持"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES083#1",
+     "tl": "Aunque el vuelo salió con retraso, llegamos a tiempo a la reunión.",
+     "tr": {
+      "en": "Although the flight left late, we got to the meeting on time.",
+      "de": "Obwohl der Flug Verspätung hatte, kamen wir pünktlich zur Besprechung.",
+      "zh": "虽然航班晚点起飞，我们还是准时赶到了会议。"
+     },
+     "clip": "8b3712619c2a09be5a570983964d1ef2"
+    },
+    {
+     "ctx": "es.gram.ES083#3",
+     "tl": "Por mucho que insistan, no podemos devolver el dinero sin el recibo.",
+     "tr": {
+      "en": "However much you insist, we can't return the money without the receipt.",
+      "de": "So sehr Sie auch darauf bestehen, ohne Quittung können wir das Geld nicht zurückgeben.",
+      "zh": "不管你们怎么坚持，没有收据我们无法退款。"
+     },
+     "clip": "cbd659e906557e4081452c1eb48f474b"
+    },
+    {
+     "ctx": "es.gram.ES083#4",
+     "tl": "Mañana salimos con las bicis aunque llueva, así que traed chubasquero.",
+     "tr": {
+      "en": "We're going out on the bikes tomorrow even if it rains, so bring a raincoat.",
+      "de": "Wir fahren morgen mit den Rädern los, auch wenn es regnet, also bringt eine Regenjacke mit.",
+      "zh": "明天就算下雨我们也骑车出去，所以带上雨衣。"
+     },
+     "clip": "b92671e4d2cddb8b2c908f04e398cb6d"
+    }
+   ],
+   "match": [
+    "\\b(aunque|a pesar de que|por mucho que|por más que)\\b"
+   ],
+   "mistake": {
+    "wrong": "A pesar de hay obras, los trenes funcionan.",
+    "right": "A pesar de que hay obras, los trenes funcionan.",
+    "why": {
+     "en": "Before a conjugated verb it is a pesar de que.",
+     "de": "Vor einem gebeugten Verb heißt es a pesar de que.",
+     "zh": "后接变位动词时要说 a pesar de que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES307",
+    "label": "aunque sea tu jefe",
+    "text": {
+     "en": "In arguments the subjunctive can concede a known fact.",
+     "de": "Beim Argumentieren räumt der Subjuntivo auch Bekanntes ein.",
+     "zh": "议论中虚拟式也可让步承认已知事实。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES084",
+   "label": "fuera · hablara",
+   "gist": {
+    "en": "Take ellos of the simple past, swap -ron for -ra.",
+    "de": "Nimm die ellos-Form des Indefinido, -ron wird zu -ra.",
+    "zh": "取简单过去时 ellos 形式，把 -ron 换成 -ra。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "habla"
+     },
+     {
+      "tl": "-ra"
+     }
+    ],
+    [
+     {
+      "tl": "tuvie"
+     },
+     {
+      "tl": "-ra"
+     }
+    ],
+    [
+     {
+      "tl": "fue"
+     },
+     {
+      "tl": "-ra"
+     }
+    ],
+    [
+     {
+      "tl": "hablá / tuvié"
+     },
+     {
+      "tl": "-ramos"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "irregular pasts carry over: tuvieron → tuviera, fueron → fuera",
+     "de": "Unregelmäßiges bleibt: tuvieron → tuviera, fueron → fuera",
+     "zh": "不规则词干照搬：tuvieron → tuviera, fueron → fuera"
+    },
+    {
+     "en": "nosotros has a written accent: habláramos, fuéramos",
+     "de": "nosotros trägt Akzent: habláramos, fuéramos",
+     "zh": "nosotros 形式要加重音符：habláramos, fuéramos"
+    },
+    {
+     "en": "after a past verb: me pidió que fuera",
+     "de": "nach einem Verb der Vergangenheit: me pidió que fuera",
+     "zh": "用在过去时主句后：me pidió que fuera"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES084#1",
+     "tl": "El jefe me pidió que preparara la presentación.",
+     "tr": {
+      "en": "The boss asked me to prepare the presentation.",
+      "de": "Der Chef bat mich, die Präsentation vorzubereiten.",
+      "zh": "老板让我准备演示。"
+     },
+     "clip": "394359548b17fedbe4c6ee4140b8d6da"
+    },
+    {
+     "ctx": "es.gram.ES084#3",
+     "tl": "Me dijo que fuera con él al concierto.",
+     "tr": {
+      "en": "He told me to go to the concert with him.",
+      "de": "Er sagte mir, ich solle mit ihm zum Konzert gehen.",
+      "zh": "他叫我跟他一起去音乐会。"
+     },
+     "clip": "27f0518028d16985ec96f592ffac3029"
+    },
+    {
+     "ctx": "es.gram.ES084#4",
+     "tl": "Mi madre quería que estudiáramos idiomas desde pequeños.",
+     "tr": {
+      "en": "My mother wanted us to study languages from a young age.",
+      "de": "Meine Mutter wollte, dass wir von klein auf Sprachen lernen.",
+      "zh": "我妈妈希望我们从小学外语。"
+     },
+     "clip": "9b7be38b46fa8f3b0ba6e2859c45c44c"
+    }
+   ],
+   "match": [
+    "\\b(preparara|fuera|estudiáramos)\\b"
+   ],
+   "mistake": {
+    "wrong": "Me pidió que iba con él.",
+    "right": "Me pidió que fuera con él.",
+    "why": {
+     "en": "A request in the past takes the imperfect subjunctive.",
+     "de": "Eine Bitte in der Vergangenheit verlangt das Imperfecto de Subjuntivo.",
+     "zh": "过去的请求要用过去未完成虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES075",
+    "label": "hable (present)",
+    "text": {
+     "en": "Present after pide, past form after pidió.",
+     "de": "Präsens nach pide, Vergangenheitsform nach pidió.",
+     "zh": "pide 后用现在时虚拟式，pidió 后用过去形式。"
+    }
+   },
+   "note": {
+    "en": "A second set ends in -se (hablase, fuese). Both are correct; -ra is far more common in speech.",
+    "de": "Es gibt auch die Formen auf -se (hablase, fuese). Beide sind richtig; gesprochen überwiegt -ra.",
+    "zh": "另有 -se 形式（hablase, fuese），两者都对；口语中 -ra 常见得多。"
+   }
+  },
+  {
+   "unit": "es.gram.ES085",
+   "label": "quisiera · ojalá tuviera",
+   "gist": {
+    "en": "Polite wishes, unlikely wishes and requests told in the past.",
+    "de": "Höfliche Bitten, ferne Wünsche und Bitten im Rückblick.",
+    "zh": "客气请求、难实现的愿望、转述过去的要求。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quisiera"
+     },
+     {
+      "slot": {
+       "en": "noun or infinitive",
+       "de": "Nomen o. Infinitiv",
+       "zh": "名词或原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ojalá"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "past verb",
+       "de": "Vergangenheit",
+       "zh": "过去时动词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quisiera is softer than quiero: ordering, asking",
+     "de": "quisiera klingt weicher als quiero: bestellen, fragen",
+     "zh": "quisiera 比 quiero 客气：点单、询问"
+    },
+    {
+     "en": "ojalá tuviera: I don't have it, but I wish",
+     "de": "ojalá tuviera: habe ich nicht, wünsche ich mir",
+     "zh": "ojalá tuviera：现在没有，但很希望"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES085#1",
+     "tl": "Quisiera un café con leche y una tostada, por favor.",
+     "tr": {
+      "en": "I would like a white coffee and a piece of toast, please.",
+      "de": "Ich hätte gern einen Milchkaffee und einen Toast, bitte.",
+      "zh": "我想要一杯牛奶咖啡和一片吐司。"
+     },
+     "clip": "de052118dd189285c04bc7acfeeda46d"
+    },
+    {
+     "ctx": "es.gram.ES085#3",
+     "tl": "¡Ojalá tuviera vacaciones ya!",
+     "tr": {
+      "en": "I wish I were already on holiday!",
+      "de": "Ich wünschte, ich hätte schon Urlaub!",
+      "zh": "真希望我已经放假了！"
+     },
+     "clip": "aedbd569eef46486fe62f50bacbd6ff8"
+    },
+    {
+     "ctx": "es.gram.ES085#4",
+     "tl": "La abuela me pidió que la llamara más a menudo.",
+     "tr": {
+      "en": "Grandma asked me to call her more often.",
+      "de": "Oma bat mich, sie öfter anzurufen.",
+      "zh": "奶奶让我多给她打电话。"
+     },
+     "clip": "a33d48b6bdd80076110b2ee5b553bddd"
+    }
+   ],
+   "match": [
+    "\\b(quisiera|quisiéramos|tuviera|llamara|dijera)\\b"
+   ],
+   "mistake": {
+    "wrong": "Ojalá tendría vacaciones ya.",
+    "right": "Ojalá tuviera vacaciones ya.",
+    "why": {
+     "en": "ojalá never takes the conditional.",
+     "de": "Nach ojalá steht nie das Konditional.",
+     "zh": "ojalá 后不能用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES201",
+    "label": "me gustaría que + -ra",
+    "text": {
+     "en": "A conditional wish for someone else also leads to -ra.",
+     "de": "Auch ein Wunsch im Konditional an andere verlangt -ra.",
+     "zh": "用条件式表达对别人的愿望，后面也接 -ra。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES086",
+   "label": "haya + participio",
+   "gist": {
+    "en": "A finished action where the subjunctive is needed.",
+    "de": "Abgeschlossenes, wo der Subjuntivo nötig ist.",
+    "zh": "需要虚拟式且动作已完成时使用。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "haya / hayas / haya"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hayamos / hayáis / hayan"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "no creo que haya llegado: I doubt he has arrived",
+     "de": "no creo que haya llegado: ich glaube nicht, dass er da ist",
+     "zh": "no creo que haya llegado：我不认为他到了"
+    },
+    {
+     "en": "me alegro de que hayas aprobado: reaction to a result",
+     "de": "me alegro de que hayas aprobado: Reaktion aufs Ergebnis",
+     "zh": "me alegro de que hayas aprobado：对结果的反应"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES086#1",
+     "tl": "No creo que el director haya leído el informe todavía.",
+     "tr": {
+      "en": "I don't think the director has read the report yet.",
+      "de": "Ich glaube nicht, dass der Direktor den Bericht schon gelesen hat.",
+      "zh": "我觉得主任还没看报告。"
+     },
+     "clip": "ba896eea9b4fddb8408e99151b9ad865"
+    },
+    {
+     "ctx": "es.gram.ES086#3",
+     "tl": "Me alegro de que hayas aprobado el examen.",
+     "tr": {
+      "en": "I'm glad you've passed the exam.",
+      "de": "Ich freue mich, dass du die Prüfung bestanden hast.",
+      "zh": "很高兴你考试通过了。"
+     },
+     "clip": "606824c7038b030c80e0f693d27ef0df"
+    },
+    {
+     "ctx": "es.gram.ES086#4",
+     "tl": "Es raro que la abuela no haya llamado hoy.",
+     "tr": {
+      "en": "It's strange that Grandma hasn't called today.",
+      "de": "Es ist seltsam, dass Oma heute nicht angerufen hat.",
+      "zh": "奶奶今天没打电话，真奇怪。"
+     },
+     "clip": "355ac713f02b8729316790ecaa5f86c2"
+    }
+   ],
+   "match": [
+    "\\b(haya|hayas|hayan)\\s+\\w+"
+   ],
+   "mistake": {
+    "wrong": "No creo que ha llegado.",
+    "right": "No creo que haya llegado.",
+    "why": {
+     "en": "no creo que needs the subjunctive: haya, not ha.",
+     "de": "no creo que verlangt Subjuntivo: haya, nicht ha.",
+     "zh": "no creo que 要用虚拟式：haya 而不是 ha。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES087",
+    "label": "hubiera + participio",
+    "text": {
+     "en": "haya looks back from now; hubiera from a past moment.",
+     "de": "haya blickt von jetzt zurück, hubiera von damals.",
+     "zh": "haya 从现在回看；hubiera 从过去某时回看。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES087",
+   "label": "hubiera + participio",
+   "gist": {
+    "en": "What did not happen, or had happened before a past moment.",
+    "de": "Was nicht geschah, oder früher als ein Damals.",
+    "zh": "没发生的事，或过去某时之前已发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ojalá"
+     },
+     {
+      "tl": "hubiera"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "past verb",
+       "de": "Vergangenheit",
+       "zh": "过去时动词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "hubiera"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ojalá hubiera…: a regret you can't change",
+     "de": "ojalá hubiera…: Bedauern, nicht mehr zu ändern",
+     "zh": "ojalá hubiera…：无法挽回的遗憾"
+    },
+    {
+     "en": "me sorprendió que ya se hubieran ido: earlier past",
+     "de": "me sorprendió que ya se hubieran ido: Vorvergangenheit",
+     "zh": "me sorprendió que ya se hubieran ido：过去的过去"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES087#1",
+     "tl": "Ojalá hubiera traído la cámara a la excursión del club.",
+     "tr": {
+      "en": "I wish I had brought the camera on the club outing.",
+      "de": "Hätte ich doch die Kamera zum Vereinsausflug mitgebracht.",
+      "zh": "要是我把相机带去俱乐部郊游就好了。"
+     },
+     "clip": "329d8e98b0a492ed37fa33793c133039"
+    },
+    {
+     "ctx": "es.gram.ES087#2",
+     "tl": "Habríamos preferido que nos hubieran avisado del retraso con antelación.",
+     "tr": {
+      "en": "We would have preferred you to have warned us of the delay in advance.",
+      "de": "Wir hätten es vorgezogen, wenn Sie uns im Voraus über die Verspätung informiert hätten.",
+      "zh": "我们更希望你们能提前通知我们延误的事。"
+     },
+     "clip": "4921c38bdfc5053de2acca02ad2a1a4e"
+    },
+    {
+     "ctx": "es.gram.ES087#7",
+     "tl": "Ojalá no hubiera dicho eso delante de mi suegra.",
+     "tr": {
+      "en": "I wish I hadn't said that in front of my mother-in-law.",
+      "de": "Hätte ich das bloß nicht vor meiner Schwiegermutter gesagt.",
+      "zh": "真希望我没在婆婆面前说那句话。"
+     },
+     "clip": "868903fe69b53ba6ebd863ced3b4406e"
+    }
+   ],
+   "match": [
+    "\\bhubier[a-z]+\\s+\\w+"
+   ],
+   "mistake": {
+    "wrong": "Ojalá habría estudiado más.",
+    "right": "Ojalá hubiera estudiado más.",
+    "why": {
+     "en": "After ojalá use hubiera, not habría.",
+     "de": "Nach ojalá steht hubiera, nicht habría.",
+     "zh": "ojalá 后用 hubiera，不用 habría。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES086",
+    "label": "haya + participio",
+    "text": {
+     "en": "haya is for now or recently; hubiera for back then.",
+     "de": "haya für jetzt oder eben, hubiera für damals.",
+     "zh": "haya 用于现在或刚刚；hubiera 用于当时。"
+    }
+   },
+   "note": {
+    "en": "hubiese is equally correct.",
+    "de": "hubiese ist ebenso richtig.",
+    "zh": "用 hubiese 同样正确。"
+   }
+  },
+  {
+   "unit": "es.gram.ES088",
+   "label": "quiere que → quería que",
+   "gist": {
+    "en": "The main verb's time usually decides which subjunctive follows.",
+    "de": "Meist bestimmt die Zeit des Hauptverbs den Subjuntivo danach.",
+    "zh": "后面用哪种虚拟式，通常由主句时态决定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "venga / haya venido"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "past / cond.",
+       "de": "Verg. / Kond.",
+       "zh": "过去/条件"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "viniera / hubiera venido"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "after present or future: -ra only for a past event, dudo que fuera así",
+     "de": "nach Präsens/Futur: -ra nur für Vergangenes, dudo que fuera así",
+     "zh": "主句为现在或将来时，只有讲过去的事才用 -ra：dudo que fuera así"
+    },
+    {
+     "en": "past or conditional: -ra forms",
+     "de": "Vergangenheit oder Konditional: -ra-Formen",
+     "zh": "主句为过去或条件式：用 -ra 形式"
+    },
+    {
+     "en": "a later action looked at from the past is still -ra",
+     "de": "Auch Späteres, von damals gesehen, steht mit -ra",
+     "zh": "从过去看的后续动作也用 -ra"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES088#1",
+     "tl": "La organizadora pidió que probáramos cada té sin azúcar.",
+     "tr": {
+      "en": "The organiser asked us to taste each tea without sugar.",
+      "de": "Die Organisatorin bat darum, dass wir jeden Tee ohne Zucker probieren.",
+      "zh": "组织者请我们每种茶都不加糖品尝。"
+     },
+     "clip": "c4cdfd9b53351b2e642d0b1cff98c186"
+    },
+    {
+     "ctx": "es.gram.ES088#4",
+     "tl": "El cliente quería que le devolviéramos el dinero ese mismo día.",
+     "tr": {
+      "en": "The customer wanted us to give him his money back that same day.",
+      "de": "Der Kunde wollte, dass wir ihm das Geld noch am selben Tag zurückgeben.",
+      "zh": "顾客要求我们当天就把钱退给他。"
+     },
+     "clip": "7e3d29ad0a32fbe284f3b0086368d468"
+    },
+    {
+     "ctx": "es.gram.ES088#5",
+     "tl": "Me alegra que hayáis ganado el torneo de ajedrez del club.",
+     "tr": {
+      "en": "I'm glad you've won the club chess tournament.",
+      "de": "Es freut mich, dass ihr das Schachturnier des Vereins gewonnen habt.",
+      "zh": "很高兴你们赢得了俱乐部的象棋比赛。"
+     },
+     "clip": "de2c4449b358972b29d1d5b31b3f6730"
+    }
+   ],
+   "match": [
+    "\\b(probáramos|devolviéramos|hayáis)\\b"
+   ],
+   "mistake": {
+    "wrong": "El cliente quiso que le devolvemos el dinero.",
+    "right": "El cliente quiso que le devolviéramos el dinero.",
+    "why": {
+     "en": "quiso is past, so the verb after que is -ra.",
+     "de": "quiso ist Vergangenheit, danach steht die -ra-Form.",
+     "zh": "quiso 是过去时，que 后用 -ra 形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES085",
+    "label": "uses of -ra",
+    "text": {
+     "en": "There you learn when -ra is used; here how tenses match.",
+     "de": "Dort: wann -ra steht. Hier: wie die Zeiten zusammenpassen.",
+     "zh": "那里讲 -ra 的用途，这里讲时态呼应。"
+    }
+   },
+   "note": {
+    "en": "With a present result you may hear me pidió que te llame, especially in Latin America.",
+    "de": "Wirkt die Bitte noch, hört man auch me pidió que te llame, besonders in Lateinamerika.",
+    "zh": "若要求至今有效，也会听到 me pidió que te llame，拉美尤其常见。"
+   }
+  },
+  {
+   "unit": "es.gram.ES089",
+   "label": "quizá + subj. · sea como sea",
+   "gist": {
+    "en": "Maybe, whatever, however much: room for the subjunctive.",
+    "de": "Vielleicht, egal wie, so sehr auch: Platz für den Subjuntivo.",
+    "zh": "也许、无论如何、再怎么：虚拟式登场。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quizá / tal vez"
+     },
+     {
+      "slot": {
+       "en": "subj. or indic.",
+       "de": "Subj. o. Indik.",
+       "zh": "虚拟或陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sea como sea"
+     }
+    ],
+    [
+     {
+      "tl": "por muy"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a lo mejor"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quizá venga is less sure than quizá viene",
+     "de": "quizá venga klingt unsicherer als quizá viene",
+     "zh": "quizá venga 比 quizá viene 更没把握"
+    },
+    {
+     "en": "por muy caro que sea: however expensive",
+     "de": "por muy caro que sea: so teuer es auch sei",
+     "zh": "por muy caro que sea：再贵也……"
+    },
+    {
+     "en": "a lo mejor also means maybe, but takes the indicative",
+     "de": "a lo mejor heißt auch vielleicht, hat aber Indikativ",
+     "zh": "a lo mejor 也表示也许，但用陈述式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES089#2",
+     "tl": "Tal vez el envío llegue con un día de retraso por la nieve.",
+     "tr": {
+      "en": "The shipment may arrive a day late because of the snow.",
+      "de": "Vielleicht kommt die Sendung wegen des Schnees einen Tag später.",
+      "zh": "由于下雪，货物可能会晚到一天。"
+     },
+     "clip": "8d368f2c3928b891719a028ae1096327"
+    },
+    {
+     "ctx": "es.gram.ES089#3",
+     "tl": "Por muy caro que sea, este té merece la pena.",
+     "tr": {
+      "en": "However expensive it may be, this tea is worth it.",
+      "de": "So teuer er auch sein mag, dieser Tee lohnt sich.",
+      "zh": "不管多贵，这茶都值得。"
+     },
+     "clip": "423e1f8421974cdbcede35f3f3d6c85d"
+    },
+    {
+     "ctx": "es.gram.ES089#4",
+     "tl": "Sea como sea, tenemos que estar en Bilbao el lunes.",
+     "tr": {
+      "en": "Be that as it may, we have to be in Bilbao on Monday.",
+      "de": "Wie dem auch sei, wir müssen am Montag in Bilbao sein.",
+      "zh": "无论如何，我们周一必须到毕尔巴鄂。"
+     },
+     "clip": "f619c43d66f6a237f1bf29f79db66e3f"
+    }
+   ],
+   "match": [
+    "\\b(quizá|tal vez|sea como sea|por muy|a lo mejor)\\b"
+   ],
+   "mistake": {
+    "wrong": "A lo mejor venga mañana.",
+    "right": "A lo mejor viene mañana.",
+    "why": {
+     "en": "a lo mejor is followed by the indicative.",
+     "de": "Auf a lo mejor folgt der Indikativ.",
+     "zh": "a lo mejor 后用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES212",
+    "label": "pase lo que pase",
+    "text": {
+     "en": "The doubled pattern works with almost any verb.",
+     "de": "Das Doppelmuster geht mit fast jedem Verb.",
+     "zh": "叠用句型几乎可套任何动词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES090",
+   "label": "dice que viene / que vengas",
+   "gist": {
+    "en": "Same verb, two meanings: the mood tells them apart.",
+    "de": "Ein Verb, zwei Bedeutungen: Der Modus entscheidet.",
+    "zh": "同一动词两种意思，靠式来区分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dice que"
+     },
+     {
+      "slot": {
+       "en": "indic.: news",
+       "de": "Indik.: Mitteilung",
+       "zh": "陈述式：消息"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dice que"
+     },
+     {
+      "slot": {
+       "en": "subj.: request",
+       "de": "Subj.: Aufforderung",
+       "zh": "虚拟式：要求"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no es que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": ", es que"
+     },
+     {
+      "slot": {
+       "en": "indic.",
+       "de": "Indik.",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dice que viene: she says she is coming",
+     "de": "dice que viene: sie sagt, sie kommt",
+     "zh": "dice que viene：她说她会来"
+    },
+    {
+     "en": "dice que vengas: she wants you to come",
+     "de": "dice que vengas: du sollst kommen",
+     "zh": "dice que vengas：她叫你来"
+    },
+    {
+     "en": "no es que rejects a reason; es que gives the real one",
+     "de": "no es que weist einen Grund zurück, es que nennt den echten",
+     "zh": "no es que 否定一个理由，es que 给出真正原因"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES090#1",
+     "tl": "Mi madre dice que vengáis a comer el domingo.",
+     "tr": {
+      "en": "My mother says you should come for lunch on Sunday.",
+      "de": "Meine Mutter sagt, ihr sollt am Sonntag zum Essen kommen.",
+      "zh": "我妈妈让你们周日来吃饭。"
+     },
+     "clip": "3c0efede04a4533fdb16ce2a9d002d20"
+    },
+    {
+     "ctx": "es.gram.ES090#2",
+     "tl": "Lucía dice que viene a la fiesta, pero un poco tarde.",
+     "tr": {
+      "en": "Lucía says she's coming to the party, but a bit late.",
+      "de": "Lucía sagt, sie kommt zur Party, aber etwas später.",
+      "zh": "露西娅说她会来派对，不过会晚一点。"
+     },
+     "clip": "3d39bd2cef1b8f9885d7dd9d75c6d057"
+    },
+    {
+     "ctx": "es.gram.ES090#3",
+     "tl": "No es que no quiera ir, es que no tengo tiempo esta semana.",
+     "tr": {
+      "en": "It's not that I don't want to go; it's that I haven't got time this week.",
+      "de": "Es ist nicht so, dass ich nicht gehen will, ich habe nur diese Woche keine Zeit.",
+      "zh": "不是我不想去，而是这周没时间。"
+     },
+     "clip": "ab9ff8764cbbede7be7f1c90201f1a4e"
+    }
+   ],
+   "match": [
+    "\\b(dice que|no es que)\\b"
+   ],
+   "mistake": {
+    "wrong": "No es que no quiero ir.",
+    "right": "No es que no quiera ir.",
+    "why": {
+     "en": "A rejected reason takes the subjunctive.",
+     "de": "Ein zurückgewiesener Grund steht im Subjuntivo.",
+     "zh": "被否定的理由要用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES078",
+    "label": "pedir, dudar",
+    "text": {
+     "en": "There the verb fixes the mood; here the mood fixes the meaning.",
+     "de": "Dort bestimmt das Verb den Modus, hier der Modus den Sinn.",
+     "zh": "那里由动词定式，这里由式定意义。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES091",
+   "label": "tuviese = tuviera",
+   "gist": {
+    "en": "Recognise the -se forms: they mostly mean the same as -ra.",
+    "de": "Erkenne die -se-Formen: meist gleich wie -ra.",
+    "zh": "认得 -se 形式：大多与 -ra 同义。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "habla"
+     },
+     {
+      "tl": "-se"
+     }
+    ],
+    [
+     {
+      "tl": "tuvie"
+     },
+     {
+      "tl": "-se"
+     }
+    ],
+    [
+     {
+      "tl": "fue"
+     },
+     {
+      "tl": "-se"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "si tuviese means the same as si tuviera",
+     "de": "si tuviese heißt dasselbe wie si tuviera",
+     "zh": "si tuviese 和 si tuviera 意思相同"
+    },
+    {
+     "en": "frequent in writing and in Spain; rarer in much of Latin America",
+     "de": "häufig geschrieben und in Spanien, seltener in weiten Teilen Lateinamerikas",
+     "zh": "多见于书面语和西班牙，拉美许多地区较少用"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Si tuviese más tiempo, aprendería a tocar el piano.",
+     "tr": {
+      "en": "If I had more time, I would learn the piano.",
+      "de": "Wenn ich mehr Zeit hätte, würde ich Klavier lernen.",
+      "zh": "要是我时间多一些，就会学钢琴。"
+     }
+    },
+    {
+     "tl": "Me pidió que le enviase el informe antes del mediodía.",
+     "tr": {
+      "en": "He asked me to send him the report before noon.",
+      "de": "Er bat mich, ihm den Bericht vor Mittag zu schicken.",
+      "zh": "他让我中午前把报告发给他。"
+     }
+    },
+    {
+     "tl": "No había nadie que supiese la respuesta.",
+     "tr": {
+      "en": "There was nobody who knew the answer.",
+      "de": "Es gab niemanden, der die Antwort wusste.",
+      "zh": "没有一个人知道答案。"
+     }
+    }
+   ],
+   "match": [
+    "\\b\\w+(ase|iese)\\b"
+   ],
+   "mistake": {
+    "wrong": "Si tendría dinero, lo compraría.",
+    "right": "Si tuviese dinero, lo compraría.",
+    "why": {
+     "en": "After si use the -se or -ra form, not the conditional.",
+     "de": "Nach si steht die -se- oder -ra-Form, kein Konditional.",
+     "zh": "si 后用 -se 或 -ra 形式，不用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES304",
+    "label": "-ra only",
+    "text": {
+     "en": "In a few uses only -ra works.",
+     "de": "In einigen Fällen geht nur -ra.",
+     "zh": "少数用法只能用 -ra。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP10",
+   "label": "el que + subj. · de ahí que",
+   "gist": {
+    "en": "Phrases that weigh or explain an idea take the subjunctive.",
+    "de": "Wendungen, die eine Idee abwägen, verlangen Subjuntivo.",
+    "zh": "评判或推导某个观点时用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "de ahí que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "el que / que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "slot": {
+       "en": "comment",
+       "de": "Urteil",
+       "zh": "评论"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no porque"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": ", sino porque"
+     },
+     {
+      "slot": {
+       "en": "indic.",
+       "de": "Indik.",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "de ahí que = that is why (the reason comes first)",
+     "de": "de ahí que = daher (der Grund steht davor)",
+     "zh": "de ahí que＝因此（原因在前）"
+    },
+    {
+     "en": "el que algo sea caro…: the fact that it is expensive…",
+     "de": "el que algo sea caro…: dass etwas teuer ist…",
+     "zh": "el que algo sea caro…：某物贵这一点……"
+    },
+    {
+     "en": "no porque rejects a reason, sino porque gives yours",
+     "de": "no porque verwirft einen Grund, sino porque nennt deinen",
+     "zh": "no porque 否定一个原因，sino porque 给出真因"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP10#1",
+     "tl": "Los precios han subido; de ahí que muchos restaurantes cambien su menú.",
+     "tr": {
+      "en": "Prices have gone up; hence many restaurants are changing their menu.",
+      "de": "Die Preise sind gestiegen; deshalb ändern viele Restaurants ihre Speisekarte.",
+      "zh": "物价上涨了，因此许多餐厅都在更换菜单。"
+     },
+     "clip": "e6393fc05e86bc36e39f6dfdbd713f79"
+    },
+    {
+     "ctx": "es.gram.ESP10#2",
+     "tl": "El que algo sea caro no significa que sea mejor.",
+     "tr": {
+      "en": "The fact that something is expensive doesn't mean it's better.",
+      "de": "Dass etwas teuer ist, heißt nicht, dass es besser ist.",
+      "zh": "东西贵并不代表它更好。"
+     },
+     "clip": "813984546fa529bc52721237103646f5"
+    },
+    {
+     "ctx": "es.gram.ESP10#3",
+     "tl": "Me quedo en casa, no porque llueva, sino porque estoy cansado.",
+     "tr": {
+      "en": "I'm staying at home, not because it's raining, but because I'm tired.",
+      "de": "Ich bleibe zu Hause, nicht weil es regnet, sondern weil ich müde bin.",
+      "zh": "我待在家，不是因为下雨，而是因为我累了。"
+     },
+     "clip": "4e4cc54a84282476631941eb497a7d15"
+    }
+   ],
+   "match": [
+    "\\b(de ahí que|el que|no porque)\\b"
+   ],
+   "mistake": {
+    "wrong": "De ahí que muchos cambian su menú.",
+    "right": "De ahí que muchos cambien su menú.",
+    "why": {
+     "en": "de ahí que takes the subjunctive, even for facts.",
+     "de": "de ahí que verlangt Subjuntivo, auch bei Tatsachen.",
+     "zh": "即使是事实，de ahí que 后也用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES083",
+    "label": "aunque + subj.",
+    "text": {
+     "en": "aunque concedes a point; these comment or draw a conclusion.",
+     "de": "aunque räumt ein; diese bewerten oder folgern.",
+     "zh": "aunque 表让步；这些用于评论或推论。"
+    }
+   },
+   "note": {
+    "en": "After el que the indicative also appears when the fact is being stressed.",
+    "de": "Nach el que kommt auch Indikativ vor, wenn die Tatsache betont wird.",
+    "zh": "强调事实时，el que 后也会出现陈述式。"
+   }
+  },
+  {
+   "unit": "es.gram.ES201",
+   "label": "me gustaría que + -ra",
+   "gist": {
+    "en": "A polite wish about someone else: conditional, then -ra.",
+    "de": "Höflicher Wunsch an andere: Konditional, dann -ra.",
+    "zh": "对别人的委婉愿望：条件式后接 -ra。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me gustaría / preferiría"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sería mejor / haría falta"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "the time is now or later, although the form looks past",
+     "de": "gemeint ist jetzt oder später, trotz Vergangenheitsform",
+     "zh": "虽是过去形式，指的是现在或将来"
+    },
+    {
+     "en": "same person: infinitive, me gustaría venir",
+     "de": "dieselbe Person: Infinitiv, me gustaría venir",
+     "zh": "主语相同：用原形，me gustaría venir"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES201#1",
+     "tl": "Me gustaría que me acompañaras a la cita del médico el jueves.",
+     "tr": {
+      "en": "I'd like you to come with me to the doctor's appointment on Thursday.",
+      "de": "Ich hätte gern, dass du mich am Donnerstag zum Arzttermin begleitest.",
+      "zh": "我希望你星期四陪我去看医生。"
+     },
+     "clip": "414218afb9a52e322995fb1fce375b40"
+    },
+    {
+     "ctx": "es.gram.ES201#2",
+     "tl": "Preferiría que la próxima vez el producto llegara bien embalado.",
+     "tr": {
+      "en": "I would prefer the product to arrive properly packed next time.",
+      "de": "Mir wäre es lieber, wenn das Produkt beim nächsten Mal gut verpackt ankäme.",
+      "zh": "我希望下次产品能包装妥当再送到。"
+     },
+     "clip": "1236e0ef40c30ef1a37c55ed73b64c5a"
+    },
+    {
+     "ctx": "es.gram.ES201#7",
+     "tl": "Preferiría que no compraras más dulces para los niños esta semana.",
+     "tr": {
+      "en": "I'd rather you didn't buy any more sweets for the children this week.",
+      "de": "Mir wäre lieber, du würdest diese Woche keine Süßigkeiten mehr für die Kinder kaufen.",
+      "zh": "我希望你这周别再给孩子们买糖了。"
+     },
+     "clip": "acfc111abc1e8345db62fd0975100fed"
+    }
+   ],
+   "match": [
+    "\\b(acompañaras|llegara|compraras|vinieras)\\b"
+   ],
+   "mistake": {
+    "wrong": "Me gustaría tú venir a la cena.",
+    "right": "Me gustaría que vinieras a la cena.",
+    "why": {
+     "en": "Another subject needs que and the -ra form.",
+     "de": "Bei anderem Subjekt braucht es que und die -ra-Form.",
+     "zh": "主语不同时要用 que 加 -ra 形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES077",
+    "label": "quiero que + subj.",
+    "text": {
+     "en": "quiero is direct and takes the present; me gustaría is softer.",
+     "de": "quiero ist direkt und hat Präsens; me gustaría ist sanfter.",
+     "zh": "quiero 直接，接现在时；me gustaría 更委婉。"
+    }
+   },
+   "note": {
+    "en": "Me gustaría que vengas is heard, especially in Latin America; -ra is the careful choice.",
+    "de": "Me gustaría que vengas hört man auch, vor allem in Lateinamerika; sorgfältig ist -ra.",
+    "zh": "也能听到 me gustaría que vengas，拉美尤甚；规范说法用 -ra。"
+   }
+  },
+  {
+   "unit": "es.gram.ES202",
+   "label": "me extrañó que no hubiera…",
+   "gist": {
+    "en": "A past reaction to something even earlier.",
+    "de": "Damals reagiert auf etwas noch Früheres.",
+    "zh": "过去对更早之事的反应。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "past reaction",
+       "de": "Reaktion damals",
+       "zh": "过去的反应"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "hubiera"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "first it happened (or not), then came the feeling or doubt",
+     "de": "erst geschah es (oder nicht), dann kam Gefühl oder Zweifel",
+     "zh": "事情（未）发生在先，感受或怀疑在后"
+    },
+    {
+     "en": "after me extrañó que, lamenté que, no creía que",
+     "de": "nach me extrañó que, lamenté que, no creía que",
+     "zh": "用在 me extrañó que、lamenté que、no creía que 后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES202#1",
+     "tl": "Me extrañó que la clínica no me hubiera confirmado la cita por mensaje.",
+     "tr": {
+      "en": "I was surprised that the clinic had not confirmed my appointment by text.",
+      "de": "Es wunderte mich, dass die Praxis mir den Termin nicht per Nachricht bestätigt hatte.",
+      "zh": "我很奇怪诊所没有发短信给我确认预约。"
+     },
+     "clip": "53fa9a2ed5edf927de117b906c8d844d"
+    },
+    {
+     "ctx": "es.gram.ES202#2",
+     "tl": "Me decepcionó que el vendedor no hubiera incluido las instrucciones en español.",
+     "tr": {
+      "en": "I was disappointed that the seller had not included the instructions in Spanish.",
+      "de": "Ich war enttäuscht, dass der Verkäufer die Anleitung nicht auf Spanisch beigelegt hatte.",
+      "zh": "让我失望的是，卖家没有附上西班牙语说明书。"
+     },
+     "clip": "8cdc73d986b4a1170fc5f3e5eafda99e"
+    },
+    {
+     "ctx": "es.gram.ES202#4",
+     "tl": "Los organizadores lamentaron que la cata no hubiera atraído a más público.",
+     "tr": {
+      "en": "The organisers regretted that the tasting had not attracted a larger audience.",
+      "de": "Die Veranstalter bedauerten, dass die Verkostung nicht mehr Publikum angezogen hatte.",
+      "zh": "主办方对品鉴会没有吸引更多观众表示遗憾。"
+     },
+     "clip": "b7c8069e6b99f612a9eda0d4aeb56c39"
+    }
+   ],
+   "match": [
+    "\\bhubiera(n)?\\s+\\w+"
+   ],
+   "mistake": {
+    "wrong": "Me sorprendió que no habían avisado.",
+    "right": "Me sorprendió que no hubieran avisado.",
+    "why": {
+     "en": "A reaction takes the subjunctive: hubieran.",
+     "de": "Eine Gefühlsreaktion verlangt Subjuntivo: hubieran.",
+     "zh": "情感反应要用虚拟式：hubieran。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES087",
+    "label": "ojalá hubiera",
+    "text": {
+     "en": "There it is a wish; here a reaction to what really happened.",
+     "de": "Dort ein Wunsch, hier eine Reaktion auf Geschehenes.",
+     "zh": "那里是愿望，这里是对实事的反应。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES203",
+   "label": "buscaba… que tuviera",
+   "gist": {
+    "en": "Looked for, not found: imperfect subjunctive in the relative.",
+    "de": "Gesucht, nicht gefunden: Imperfecto de Subjuntivo.",
+    "zh": "当时在找、尚无着落：关系从句用过去虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "buscaba / quería"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "对象"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no había nadie que"
+     },
+     {
+      "slot": {
+       "en": "imp. subj.",
+       "de": "Imperf. Subj.",
+       "zh": "过去虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "buscaba una casa que tuviera jardín: any such house",
+     "de": "buscaba una casa que tuviera jardín: irgendein solches Haus",
+     "zh": "buscaba una casa que tuviera jardín：任一这样的房子"
+    },
+    {
+     "en": "…que tenía jardín: one particular house you know",
+     "de": "…que tenía jardín: ein bestimmtes, bekanntes Haus",
+     "zh": "…que tenía jardín：说话人知道的那一座"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES203#1",
+     "tl": "La empresa buscaba un socio que pudiera invertir en el mercado asiático.",
+     "tr": {
+      "en": "The company was looking for a partner who could invest in the Asian market.",
+      "de": "Das Unternehmen suchte einen Partner, der in den asiatischen Markt investieren könnte.",
+      "zh": "公司当时在寻找一个能投资亚洲市场的合作伙伴。"
+     },
+     "clip": "ac4807935534f5b587a91ff9e677acf1"
+    },
+    {
+     "ctx": "es.gram.ES203#2",
+     "tl": "Aquel verano buscábamos una casa rural que tuviera piscina y admitiera perros.",
+     "tr": {
+      "en": "That summer we were looking for a country house that had a pool and allowed dogs.",
+      "de": "In jenem Sommer suchten wir ein Landhaus, das einen Pool hatte und in dem Hunde erlaubt waren.",
+      "zh": "那年夏天，我们在找一栋带泳池、能带狗入住的乡村民宿。"
+     },
+     "clip": "79b924ec03c1ed773f03a37b8e73969a"
+    },
+    {
+     "ctx": "es.gram.ES203#3",
+     "tl": "No había nadie en la fiesta que conociera a la novia de Javi.",
+     "tr": {
+      "en": "There was nobody at the party who knew Javi's girlfriend.",
+      "de": "Auf der Party gab es niemanden, der Javis Freundin kannte.",
+      "zh": "派对上没有一个人认识哈维的女朋友。"
+     },
+     "clip": "63018f895d3877e5b557bcec0f8e0392"
+    }
+   ],
+   "match": [
+    "\\b(pudiera|tuviera|admitiera|conociera|supiera)\\b"
+   ],
+   "mistake": {
+    "wrong": "No había nadie que sabía la respuesta.",
+    "right": "No había nadie que supiera la respuesta.",
+    "why": {
+     "en": "Nobody existed who did: subjunctive.",
+     "de": "So jemanden gab es nicht: Subjuntivo.",
+     "zh": "这样的人不存在：用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES082",
+    "label": "busco… que tenga",
+    "text": {
+     "en": "Same rule in the present.",
+     "de": "Dieselbe Regel im Präsens.",
+     "zh": "现在时中的同一规则。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES204",
+   "label": "lo que quieras · donde tú digas",
+   "gist": {
+    "en": "The choice is still open: whatever, whoever, wherever.",
+    "de": "Die Wahl ist noch offen: was, wer, wo auch immer.",
+    "zh": "还没定：随便什么、谁、哪里。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "donde / como"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quien quiera"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": ", que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "haz lo que quieras: whatever you like",
+     "de": "haz lo que quieras: was immer du willst",
+     "zh": "haz lo que quieras：随你想做什么"
+    },
+    {
+     "en": "haz lo que quieres: that particular thing you want",
+     "de": "haz lo que quieres: das Bestimmte, das du willst",
+     "zh": "haz lo que quieres：做你已想做的那件事"
+    },
+    {
+     "en": "quien quiera venir, que avise: whoever wants to come",
+     "de": "quien quiera venir, que avise: wer kommen will",
+     "zh": "quien quiera venir, que avise：谁想来请说一声"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES204#1",
+     "tl": "En este hotel puedes pedir lo que quieras para desayunar.",
+     "tr": {
+      "en": "At this hotel you can order whatever you like for breakfast.",
+      "de": "In diesem Hotel kannst du zum Frühstück bestellen, was du willst.",
+      "zh": "在这家酒店，早餐你想点什么都可以。"
+     },
+     "clip": "3d8c0dfd8ef0b47debfa1862745578a6"
+    },
+    {
+     "ctx": "es.gram.ES204#4",
+     "tl": "Quien quiera venir a la cena del jueves, que me avise hoy.",
+     "tr": {
+      "en": "Whoever wants to come to Thursday's dinner, let me know today.",
+      "de": "Wer zum Abendessen am Donnerstag kommen möchte, sagt mir bitte heute Bescheid.",
+      "zh": "谁想参加星期四的晚餐，今天告诉我一声。"
+     },
+     "clip": "afeb57acf208150a543e10ad6e122edc"
+    },
+    {
+     "ctx": "es.gram.ES204#7",
+     "tl": "Para la cena del sábado, trae lo que puedas: vino, postre o pan.",
+     "tr": {
+      "en": "For Saturday's dinner, bring whatever you can: wine, dessert or bread.",
+      "de": "Bring zum Abendessen am Samstag mit, was du kannst: Wein, Nachtisch oder Brot.",
+      "zh": "周六的晚饭，你能带什么就带什么：葡萄酒、甜点或者面包都行。"
+     },
+     "clip": "fdd649a954c74a4b7200fa373b49ae96"
+    }
+   ],
+   "match": [
+    "\\b(quieras|puedas|avise|diga)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quien quiera venir, que me avisa.",
+    "right": "Quien quiera venir, que me avise.",
+    "why": {
+     "en": "This que passes on a request: subjunctive.",
+     "de": "Dieses que gibt eine Aufforderung: Subjuntivo.",
+     "zh": "这个 que 引出请求：用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES082",
+    "label": "alguien que hable",
+    "text": {
+     "en": "There a noun comes first; here lo que, quien, donde stand alone.",
+     "de": "Dort steht ein Nomen davor, hier stehen lo que, quien, donde allein.",
+     "zh": "那里前面有名词；这里 lo que 等单独使用。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES205",
+   "label": "¿no crees que…?",
+   "gist": {
+    "en": "A negative question or command need not mean subjunctive.",
+    "de": "Verneinte Frage oder Befehl heißt nicht automatisch Subjuntivo.",
+    "zh": "否定问句或命令句不一定要用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿no crees que"
+     },
+     {
+      "slot": {
+       "en": "indic.",
+       "de": "Indik.",
+       "zh": "陈述式"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "no pienses que"
+     },
+     {
+      "slot": {
+       "en": "subj. or indic.",
+       "de": "Subj. o. Indik.",
+       "zh": "虚拟或陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no niego que"
+     },
+     {
+      "slot": {
+       "en": "indic. or subj.",
+       "de": "Indik. o. Subj.",
+       "zh": "陈述或虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "¿no crees que es tarde? = it's late, isn't it?",
+     "de": "¿no crees que es tarde? = Es ist doch spät, oder?",
+     "zh": "¿no crees que es tarde?＝挺晚了，不是吗？"
+    },
+    {
+     "en": "no creas que…: mostly indicative (no creas que es fácil); subjunctive also occurs",
+     "de": "no creas que…: meist Indikativ (no creas que es fácil); Subjuntivo kommt auch vor",
+     "zh": "no creas que…：多用陈述式（no creas que es fácil），也可用虚拟式"
+    },
+    {
+     "en": "no niego que: indicative admits it more openly",
+     "de": "no niego que: Indikativ gibt es offener zu",
+     "zh": "no niego que：用陈述式是更直接地承认"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES205#7",
+     "tl": "¿No crees que este abrigo es muy caro para la calidad que tiene?",
+     "tr": {
+      "en": "Don't you think this coat is very expensive for its quality?",
+      "de": "Findest du nicht, dass dieser Mantel für seine Qualität sehr teuer ist?",
+      "zh": "你不觉得这件大衣就这质量来说太贵了吗？"
+     },
+     "clip": "632329e4e7fc2f2a9e2c6898616f1481"
+    },
+    {
+     "ctx": "es.gram.ES205#3",
+     "tl": "No pienses que me haya olvidado de tu cumpleaños; es que no he tenido ni un minuto.",
+     "tr": {
+      "en": "Don't think I've forgotten your birthday; I just haven't had a minute.",
+      "de": "Denk nicht, ich hätte deinen Geburtstag vergessen; ich hatte nur keine Minute Zeit.",
+      "zh": "别以为我忘了你的生日，我只是一分钟空都没有。"
+     },
+     "clip": "8f1012202578974ef4778e1346a23f9b"
+    },
+    {
+     "ctx": "es.gram.ES205#2",
+     "tl": "No niego que la situación ha mejorado, pero el paro sigue siendo muy alto.",
+     "tr": {
+      "en": "I don't deny that the situation has improved, but unemployment is still very high.",
+      "de": "Ich bestreite nicht, dass sich die Lage verbessert hat, aber die Arbeitslosigkeit ist immer noch sehr hoch.",
+      "zh": "我不否认形势有所好转，但失业率仍然很高。"
+     },
+     "clip": "b3d1f57e30944a83ff0923f0768b38d7"
+    }
+   ],
+   "match": [
+    "\\bno\\s+(crees|pienses|niego|te parece|crea)\\b"
+   ],
+   "mistake": {
+    "wrong": "No pienses de que me haya olvidado.",
+    "right": "No pienses que me haya olvidado.",
+    "why": {
+     "en": "pensar takes plain que, without de.",
+     "de": "pensar steht mit que allein, ohne de.",
+     "zh": "pensar 后直接接 que，不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES078",
+    "label": "no creo que + subj.",
+    "text": {
+     "en": "A plain statement of disbelief does take the subjunctive.",
+     "de": "Eine verneinte Aussage verlangt dagegen Subjuntivo.",
+     "zh": "否定的陈述句则要用虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES206",
+   "label": "siempre que · a no ser que",
+   "gist": {
+    "en": "Conditions and exceptions without si: subjunctive.",
+    "de": "Bedingungen und Ausnahmen ohne si: Subjuntivo.",
+    "zh": "不用 si 的条件和例外：用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "siempre que / con tal de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a no ser que / salvo que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en caso de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "siempre que + subj.: provided that",
+     "de": "siempre que + Subj.: vorausgesetzt, dass",
+     "zh": "siempre que + 虚拟式：只要"
+    },
+    {
+     "en": "siempre que + indicative: every time",
+     "de": "siempre que + Indikativ: immer wenn",
+     "zh": "siempre que + 陈述式：每当"
+    },
+    {
+     "en": "a no ser que, a menos que: unless",
+     "de": "a no ser que, a menos que: es sei denn",
+     "zh": "a no ser que, a menos que：除非"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES206#1",
+     "tl": "Le devolvemos el dinero siempre que conserve el tique de compra.",
+     "tr": {
+      "en": "We will refund your money provided that you keep the receipt.",
+      "de": "Wir erstatten Ihnen das Geld, sofern Sie den Kassenbon aufbewahren.",
+      "zh": "只要您保留购物小票，我们就给您退款。"
+     },
+     "clip": "6868ee5c12b7a938151bc0e7bccbb995"
+    },
+    {
+     "ctx": "es.gram.ES206#2",
+     "tl": "Saldremos de excursión el domingo a no ser que llueva.",
+     "tr": {
+      "en": "We'll go on an outing on Sunday unless it rains.",
+      "de": "Wir machen am Sonntag einen Ausflug, es sei denn, es regnet.",
+      "zh": "周日我们去郊游，除非下雨。"
+     },
+     "clip": "402502dca6398eb6111008ba4f6dce4c"
+    },
+    {
+     "ctx": "es.gram.ES206#4",
+     "tl": "Avísenos, por favor, en caso de que falte alguna caja en el pedido.",
+     "tr": {
+      "en": "Please let us know if any box is missing from the order.",
+      "de": "Bitte geben Sie uns Bescheid, falls in der Bestellung ein Karton fehlt.",
+      "zh": "如果订单中缺了箱子，请通知我们。"
+     },
+     "clip": "c5edfa1727da0fe25931d90b37b83935"
+    }
+   ],
+   "match": [
+    "\\b(siempre que|a no ser que|en caso de que|con tal de que|salvo que)\\b"
+   ],
+   "mistake": {
+    "wrong": "En caso de que llueve, llámame.",
+    "right": "En caso de que llueva, llámame.",
+    "why": {
+     "en": "en caso de que always takes the subjunctive.",
+     "de": "en caso de que steht immer mit Subjuntivo.",
+     "zh": "en caso de que 后总用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES071",
+    "label": "si + present",
+    "text": {
+     "en": "si takes the present indicative: si llueve, never si llueva.",
+     "de": "Nach si steht Präsens Indikativ: si llueve, nie si llueva.",
+     "zh": "si 后用陈述式现在时：si llueve，绝不说 si llueva。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES207",
+   "label": "mientras + subj. · nada más",
+   "gist": {
+    "en": "The mood of mientras changes its meaning.",
+    "de": "Der Modus nach mientras ändert den Sinn.",
+    "zh": "mientras 后的式改变意思。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mientras"
+     },
+     {
+      "slot": {
+       "en": "subj.: as long as",
+       "de": "Subj.: solange",
+       "zh": "虚拟式：只要"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "mientras"
+     },
+     {
+      "slot": {
+       "en": "indic.: while",
+       "de": "Indik.: während",
+       "zh": "陈述式：当…时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tan pronto como / una vez que"
+     },
+     {
+      "slot": {
+       "en": "subj. (future)",
+       "de": "Subj. (Zukunft)",
+       "zh": "虚拟式（将来）"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nada más"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "mientras estés fuera: for as long as you are away (future)",
+     "de": "mientras estés fuera: solange du weg bist (Zukunft)",
+     "zh": "mientras estés fuera：你外出期间（将来）"
+    },
+    {
+     "en": "past or habit: tan pronto como and una vez que take the indicative",
+     "de": "Vergangenes, Gewohntes: tan pronto como, una vez que mit Indikativ",
+     "zh": "过去或习惯：tan pronto como、una vez que 用陈述式"
+    },
+    {
+     "en": "nada más llegar: as soon as I/she arrived",
+     "de": "nada más llegar: gleich nach der Ankunft",
+     "zh": "nada más llegar：一到就……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES207#2",
+     "tl": "Mientras tengamos el local, los ensayos seguirán siendo los jueves.",
+     "tr": {
+      "en": "As long as we have the venue, rehearsals will still be on Thursdays.",
+      "de": "Solange wir den Raum haben, bleiben die Proben donnerstags.",
+      "zh": "只要场地还在，排练就照旧在周四。"
+     },
+     "clip": "a10fdb5186c5642015e03657c65517fc"
+    },
+    {
+     "ctx": "es.gram.ES207#3",
+     "tl": "Le enviaremos la confirmación tan pronto como recibamos el pago.",
+     "tr": {
+      "en": "We will send you the confirmation as soon as we receive the payment.",
+      "de": "Wir senden Ihnen die Bestätigung, sobald wir die Zahlung erhalten.",
+      "zh": "我们一收到付款，就会给您发送确认函。"
+     },
+     "clip": "987011695c5141ee86f53f6d4ec24027"
+    },
+    {
+     "ctx": "es.gram.ES207#5",
+     "tl": "Nada más llegar a la oficina, Marta se dio cuenta de que había olvidado las llaves.",
+     "tr": {
+      "en": "As soon as she got to the office, Marta realised she had forgotten her keys.",
+      "de": "Gleich nach ihrer Ankunft im Büro merkte Marta, dass sie die Schlüssel vergessen hatte.",
+      "zh": "玛尔塔一到办公室就发现自己忘带钥匙了。"
+     },
+     "clip": "9da122bdba54e26c6a8a9dc7fb0e96e6"
+    }
+   ],
+   "match": [
+    "\\b(mientras|tan pronto como|nada más|una vez que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Mientras estarás fuera, cuido yo la casa.",
+    "right": "Mientras estés fuera, cuido yo la casa.",
+    "why": {
+     "en": "No future after mientras: use the subjunctive.",
+     "de": "Nach mientras kein Futur: Subjuntivo.",
+     "zh": "mientras 后不用将来时，用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES080",
+    "label": "cuando + subj.",
+    "text": {
+     "en": "Same future logic; mientras adds “as long as”.",
+     "de": "Gleiche Zukunftslogik; mientras heißt zudem „solange“.",
+     "zh": "将来逻辑相同；mientras 还表示“只要”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES210",
+   "label": "con el fin de (que) · no sea que",
+   "gist": {
+    "en": "Formal “in order to”, and “in case something bad happens”.",
+    "de": "Förmliches „um … zu“ und „damit bloß nicht“.",
+    "zh": "正式的“为了”，以及“以免”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "con el fin de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "con el fin de que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no sea que / no vaya a ser que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "same subject: infinitive; new subject: que + subjunctive",
+     "de": "gleiches Subjekt: Infinitiv; neues: que + Subj.",
+     "zh": "主语相同用原形；不同用 que + 虚拟式"
+    },
+    {
+     "en": "con vistas a: with something ahead in mind",
+     "de": "con vistas a: im Hinblick auf Kommendes",
+     "zh": "con vistas a：着眼于将来的事"
+    },
+    {
+     "en": "no sea que: do it now to prevent this",
+     "de": "no sea que: jetzt handeln, damit das nicht passiert",
+     "zh": "no sea que：现在做点什么以防万一"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES210#2",
+     "tl": "Traed el chubasquero a la excursión, no vaya a ser que nos pille la lluvia en el monte.",
+     "tr": {
+      "en": "Bring your raincoat on the outing, in case the rain catches us on the mountain.",
+      "de": "Bringt eure Regenjacke zum Ausflug mit, nicht dass uns der Regen in den Bergen erwischt.",
+      "zh": "郊游带上雨衣吧，免得在山上被雨淋。"
+     },
+     "clip": "d3fd0763c9d94fef1a7d3664207ef9ce"
+    },
+    {
+     "ctx": "es.gram.ES210#4",
+     "tl": "Revisaremos todos los lotes con el fin de que el cliente reciba el material sin defectos.",
+     "tr": {
+      "en": "We will check all the batches so that the customer receives the material free of defects.",
+      "de": "Wir werden alle Chargen prüfen, damit der Kunde das Material fehlerfrei erhält.",
+      "zh": "我们将检查所有批次，以确保客户收到的材料没有缺陷。"
+     },
+     "clip": "3d4e9faa6a94d0b8443fdbabd864b612"
+    },
+    {
+     "ctx": "es.gram.ES210#5",
+     "tl": "Ana siempre guarda una copia del archivo, no sea que se le estropee el ordenador.",
+     "tr": {
+      "en": "Ana always keeps a copy of the file, in case her computer breaks down.",
+      "de": "Ana speichert immer eine Kopie der Datei, für den Fall, dass ihr Computer kaputtgeht.",
+      "zh": "安娜总是保存一份文件副本，以防电脑坏掉。"
+     },
+     "clip": "988ed227855a14aee647713bd025b193"
+    }
+   ],
+   "match": [
+    "\\b(con el fin de|con el objeto de|con vistas a|no sea que|no vaya a ser que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Lleva paraguas, no sea que llueve.",
+    "right": "Lleva paraguas, no sea que llueva.",
+    "why": {
+     "en": "no sea que always takes the subjunctive.",
+     "de": "no sea que steht immer mit Subjuntivo.",
+     "zh": "no sea que 后总用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES081",
+    "label": "para que + subj.",
+    "text": {
+     "en": "para que is the everyday choice; these are formal or add caution.",
+     "de": "para que ist Alltag; diese sind förmlich oder warnend.",
+     "zh": "para que 是日常说法；这些更正式或带防备意味。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES211",
+   "label": "si bien · y eso que · pese a",
+   "gist": {
+    "en": "Three ways to say “although”, from formal to chatty.",
+    "de": "Drei Arten „obwohl“, von förmlich bis locker.",
+    "zh": "三种“虽然”，从正式到口语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si bien"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "y eso que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pese a (que) / aun cuando"
+     },
+     {
+      "slot": {
+       "en": "noun or verb",
+       "de": "Nomen o. Verb",
+       "zh": "名词或动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "si bien: formal, admits a point",
+     "de": "si bien: förmlich, räumt etwas ein",
+     "zh": "si bien：正式，先承认一点"
+    },
+    {
+     "en": "y eso que comes second and adds surprise",
+     "de": "y eso que steht hinten und betont das Erstaunliche",
+     "zh": "y eso que 放在后面，带意外语气"
+    },
+    {
+     "en": "aun cuando: indicative for a fact, subjunctive for “even if”",
+     "de": "aun cuando: Indikativ Tatsache, Subj. „selbst wenn“",
+     "zh": "aun cuando：事实用陈述式，“即使”用虚拟式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES211#1",
+     "tl": "Le confirmo el pedido, si bien el plazo de entrega nos parece algo largo.",
+     "tr": {
+      "en": "I confirm the order, although the delivery time seems rather long to us.",
+      "de": "Ich bestätige Ihnen die Bestellung, wenngleich uns die Lieferzeit etwas lang erscheint.",
+      "zh": "我确认这份订单，尽管我们觉得交货期有点长。"
+     },
+     "clip": "46e8a4e51e4d7c6a78f5988a49f9a886"
+    },
+    {
+     "ctx": "es.gram.ES211#2",
+     "tl": "Al final terminamos el lote a tiempo, y eso que nos faltaban dos operarios.",
+     "tr": {
+      "en": "In the end we finished the batch on time, even though we were two workers short.",
+      "de": "Am Ende haben wir die Charge rechtzeitig fertig bekommen, und das, obwohl uns zwei Arbeiter fehlten.",
+      "zh": "最后我们按时完成了这批货，而且当时还缺了两名工人呢。"
+     },
+     "clip": "db9a055705d30469f1733ca7ae3a37bf"
+    },
+    {
+     "ctx": "es.gram.ES211#4",
+     "tl": "Aun cuando llueva, iremos a comer a casa de los abuelos el sábado.",
+     "tr": {
+      "en": "Even if it rains, we'll go to our grandparents' house for lunch on Saturday.",
+      "de": "Selbst wenn es regnet, gehen wir am Samstag zum Mittagessen zu den Großeltern.",
+      "zh": "即使下雨，我们星期六也会去爷爷奶奶家吃饭。"
+     },
+     "clip": "c4fc41344727ba876ce9caa2551889b4"
+    }
+   ],
+   "match": [
+    "\\b(si bien|y eso que|pese a|aun cuando)\\b"
+   ],
+   "mistake": {
+    "wrong": "Salimos a correr, y eso que lloviera.",
+    "right": "Salimos a correr, y eso que llovía.",
+    "why": {
+     "en": "y eso que reports a real fact: indicative.",
+     "de": "y eso que nennt eine Tatsache: Indikativ.",
+     "zh": "y eso que 说的是事实：用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES083",
+    "label": "aunque, a pesar de que",
+    "text": {
+     "en": "Those are neutral and allow both moods.",
+     "de": "Die sind neutral und erlauben beide Modi.",
+     "zh": "那些是中性说法，两种式都可用。"
+    }
+   },
+   "note": {
+    "en": "aun cuando has no accent: aun = even, aún = still.",
+    "de": "aun cuando ohne Akzent: aun = sogar, aún = noch.",
+    "zh": "aun cuando 不加重音：aun＝即使，aún＝还。"
+   }
+  },
+  {
+   "unit": "es.gram.ES212",
+   "label": "pase lo que pase",
+   "gist": {
+    "en": "Repeat the verb to say “it makes no difference”.",
+    "de": "Verb doppeln heißt: „ganz egal“.",
+    "zh": "重复动词表示“怎样都一样”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": "lo que"
+     },
+     {
+      "slot": {
+       "en": "same subj.",
+       "de": "gleicher Subj.",
+       "zh": "同一虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": "donde"
+     },
+     {
+      "slot": {
+       "en": "same subj.",
+       "de": "gleicher Subj.",
+       "zh": "同一虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": "o no"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pase lo que pase: whatever happens",
+     "de": "pase lo que pase: was auch passiert",
+     "zh": "pase lo que pase：无论发生什么"
+    },
+    {
+     "en": "digan lo que digan: whatever they say",
+     "de": "digan lo que digan: egal, was sie sagen",
+     "zh": "digan lo que digan：随他们怎么说"
+    },
+    {
+     "en": "queramos o no: like it or not",
+     "de": "queramos o no: ob wir wollen oder nicht",
+     "zh": "queramos o no：不管愿不愿意"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES212#3",
+     "tl": "Pase lo que pase con la auditoría, el viernes salimos a cenar todo el equipo.",
+     "tr": {
+      "en": "Whatever happens with the audit, on Friday the whole team is going out for dinner.",
+      "de": "Was auch immer bei dem Audit herauskommt, am Freitag geht das ganze Team essen.",
+      "zh": "不管审核结果如何，星期五全组都出去吃饭。"
+     },
+     "clip": "6e5344b62d70bb9bfabe9a7477390cae"
+    },
+    {
+     "ctx": "es.gram.ES212#2",
+     "tl": "Digan lo que digan en la reunión, el proveedor no podrá entregar antes de marzo.",
+     "tr": {
+      "en": "Whatever they say in the meeting, the supplier won't be able to deliver before March.",
+      "de": "Egal, was sie in der Besprechung sagen, der Lieferant kann nicht vor März liefern.",
+      "zh": "不管会上怎么说，供应商三月之前都没法交货。"
+     },
+     "clip": "c0644cd46a58ac4cdf3ef25d106713ba"
+    },
+    {
+     "ctx": "es.gram.ES212#4",
+     "tl": "Queramos o no, todos tendremos que usar el nuevo programa a partir de enero.",
+     "tr": {
+      "en": "Whether we like it or not, we will all have to use the new software from January.",
+      "de": "Ob wir wollen oder nicht, wir alle werden ab Januar das neue Programm benutzen müssen.",
+      "zh": "不管愿不愿意，从一月起我们都得用新软件。"
+     },
+     "clip": "9fe48b696d4274e3e1218c8fc6ad5553"
+    }
+   ],
+   "match": [
+    "\\b(pase lo que pase|digan lo que digan|queramos o no)\\b"
+   ],
+   "mistake": {
+    "wrong": "Pase lo que pasa, te llamo esta noche.",
+    "right": "Pase lo que pase, te llamo esta noche.",
+    "why": {
+     "en": "Both verbs are in the subjunctive, same form.",
+     "de": "Beide Verben stehen im Subjuntivo, in gleicher Form.",
+     "zh": "两个动词都用虚拟式，形式相同。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES089",
+    "label": "sea como sea",
+    "text": {
+     "en": "Those are set phrases; this pattern works with any verb.",
+     "de": "Das sind feste Wendungen; dieses Muster geht mit jedem Verb.",
+     "zh": "那些是固定短语；这个句型任何动词可用。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES213",
+   "label": "¡que te mejores!",
+   "gist": {
+    "en": "que + subjunctive alone: a wish or a passed-on order.",
+    "de": "que + Subjuntivo allein: Wunsch oder Auftrag.",
+    "zh": "que + 虚拟式单独成句：祝愿或指示。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ],
+    [
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "third person",
+       "de": "3. Person",
+       "zh": "第三人称"
+      }
+     },
+     {
+      "slot": {
+       "en": "order",
+       "de": "Auftrag",
+       "zh": "指示"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "wishes when parting: ¡que te mejores!, ¡que aproveche!",
+     "de": "Wünsche: ¡que te mejores!, ¡que aproveche!",
+     "zh": "祝福语：¡que te mejores!、¡que aproveche!"
+    },
+    {
+     "en": "orders for someone not addressed: que pase",
+     "de": "Aufträge für Dritte: que pase (er soll reinkommen)",
+     "zh": "对第三方的指示：que pase（请他进来）"
+    },
+    {
+     "en": "with a tone of impatience it insists: ¡que te calles!",
+     "de": "mit Nachdruck: ¡que te calles! (Still jetzt!)",
+     "zh": "带不耐烦时是再次强调：¡que te calles!"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES213#1",
+     "tl": "¡Que lo paséis muy bien en casa de los abuelos!",
+     "tr": {
+      "en": "Have a great time at your grandparents'!",
+      "de": "Viel Spaß bei den Großeltern!",
+      "zh": "祝你们在爷爷奶奶家玩得开心！"
+     },
+     "clip": "f77d07cd2ac8a74e92b9dc0a94f2a570"
+    },
+    {
+     "ctx": "es.gram.ES213#2",
+     "tl": "¿Mañana tienes el examen? ¡Que tengas mucha suerte!",
+     "tr": {
+      "en": "Is your exam tomorrow? Good luck!",
+      "de": "Hast du morgen die Prüfung? Viel Glück!",
+      "zh": "你明天考试吗？祝你好运！"
+     },
+     "clip": "10151619d42763f9d179bbd6f7ca8ca6"
+    },
+    {
+     "ctx": "es.gram.ES213#5",
+     "tl": "—El camionero está en la puerta. —Que espere un momento, ahora bajo.",
+     "tr": {
+      "en": "—The lorry driver is at the door. —Tell him to wait a moment, I'm coming down.",
+      "de": "—Der Lkw-Fahrer steht vor der Tür. —Er soll kurz warten, ich komme gleich runter.",
+      "zh": "——卡车司机在门口了。——让他稍等一下，我马上下去。"
+     },
+     "clip": "e835b65e4ceafca433d226e7d91f095d"
+    }
+   ],
+   "match": [
+    "\\b[Qq]ue\\s+(lo\\s+|me\\s+|te\\s+)?(paséis|tengas|avisen|mejoren|espere|diviertas)\\b"
+   ],
+   "mistake": {
+    "wrong": "¡Que te diviertes mucho!",
+    "right": "¡Que te diviertas mucho!",
+    "why": {
+     "en": "A wish takes the subjunctive.",
+     "de": "Ein Wunsch steht im Subjuntivo.",
+     "zh": "祝愿要用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES077",
+    "label": "ojalá + subj.",
+    "text": {
+     "en": "ojalá voices your hope; ¡que…! speaks it to someone.",
+     "de": "ojalá drückt Hoffnung aus; ¡que…! richtet sich an jemanden.",
+     "zh": "ojalá 抒发希望；¡que…! 是对人说的。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES240",
+   "label": "cualquiera que sea",
+   "gist": {
+    "en": "Formal “whatever, wherever, whoever” with -quiera.",
+    "de": "Förmliches „was/wo/wer auch immer“ mit -quiera.",
+    "zh": "用 -quiera 表达正式的“无论……”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "cualquiera que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dondequiera que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quienquiera que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "comoquiera que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cualquiera que sea la respuesta: whatever the answer",
+     "de": "cualquiera que sea la respuesta: wie auch die Antwort ist",
+     "zh": "cualquiera que sea la respuesta：无论答复如何"
+    },
+    {
+     "en": "plural: cualesquiera que sean",
+     "de": "Plural: cualesquiera que sean",
+     "zh": "复数：cualesquiera que sean"
+    },
+    {
+     "en": "mostly in writing and careful speech",
+     "de": "vor allem geschrieben und gehoben",
+     "zh": "多见于书面和正式谈话"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES240#1",
+     "tl": "Dondequiera que vayamos de vacaciones, la abuela siempre quiere venir con nosotros.",
+     "tr": {
+      "en": "Wherever we go on holiday, grandma always wants to come with us.",
+      "de": "Wohin wir auch in den Urlaub fahren, Oma will immer mitkommen.",
+      "zh": "无论我们去哪里度假，奶奶总想跟我们一起去。"
+     },
+     "clip": "dcf3d325c0fad5ba5443cf45437d9a3b"
+    },
+    {
+     "ctx": "es.gram.ES240#3",
+     "tl": "Cualquiera que sea el día disponible, le ruego que me reserve la primera hora de la mañana.",
+     "tr": {
+      "en": "Whatever day is available, please book me the first slot in the morning.",
+      "de": "Welcher Tag auch immer frei ist, bitte reservieren Sie mir den ersten Termin am Morgen.",
+      "zh": "无论哪天有空，请给我预约早上的第一个号。"
+     },
+     "clip": "7d797f5d7277852961dc6693c375cecf"
+    },
+    {
+     "ctx": "es.gram.ES240#5",
+     "tl": "Cualesquiera que sean las causas del retraso, la empresa asumirá los gastos de envío.",
+     "tr": {
+      "en": "Whatever the causes of the delay may be, the company will cover the shipping costs.",
+      "de": "Was auch immer die Gründe für die Verspätung sein mögen, das Unternehmen übernimmt die Versandkosten.",
+      "zh": "无论延误的原因是什么，公司都将承担运费。"
+     },
+     "clip": "24174c33de3ac0e19bd7eca63d818a90"
+    }
+   ],
+   "match": [
+    "\\b(cualquiera|cualesquiera|dondequiera|quienquiera|comoquiera)\\s+que\\b"
+   ],
+   "mistake": {
+    "wrong": "Cualquiera que es la respuesta, te apoyaremos.",
+    "right": "Cualquiera que sea la respuesta, te apoyaremos.",
+    "why": {
+     "en": "The answer is still open: subjunctive.",
+     "de": "Die Antwort ist offen: Subjuntivo.",
+     "zh": "答复未定：用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES204",
+    "label": "donde quieras",
+    "text": {
+     "en": "The everyday version: lo que, donde, quien + subjunctive.",
+     "de": "Die Alltagsform: lo que, donde, quien + Subjuntivo.",
+     "zh": "日常说法：lo que, donde, quien + 虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES302",
+   "label": "como + subj.",
+   "gist": {
+    "en": "Como + subjunctive: “if you…”, usually a warning.",
+    "de": "Como + Subjuntivo: „wenn du …“, meist eine Warnung.",
+    "zh": "como + 虚拟式：“要是……”，多为警告。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "como"
+     },
+     {
+      "slot": {
+       "en": "subj.: if",
+       "de": "Subj.: wenn",
+       "zh": "虚拟式：要是"
+      }
+     },
+     {
+      "slot": {
+       "en": "consequence",
+       "de": "Folge",
+       "zh": "后果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "como"
+     },
+     {
+      "slot": {
+       "en": "indic.: as",
+       "de": "Indik.: da",
+       "zh": "陈述式：因为"
+      }
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "como no llames, me enfado: if you don't call…",
+     "de": "como no llames, me enfado: wehe, du rufst nicht an",
+     "zh": "como no llames, me enfado：你敢不打我就生气"
+    },
+    {
+     "en": "como llovía, me quedé: since it was raining",
+     "de": "como llovía, me quedé: da es regnete",
+     "zh": "como llovía, me quedé：因为下雨"
+    },
+    {
+     "en": "como meaning “since” must open the sentence",
+     "de": "como im Sinn von „da“ steht am Satzanfang",
+     "zh": "表“因为”的 como 必须放句首"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES302#1",
+     "tl": "Como no me devuelvas el libro mañana, no te vuelvo a prestar nada.",
+     "tr": {
+      "en": "If you don't give me the book back tomorrow, I'm never lending you anything again.",
+      "de": "Wenn du mir das Buch morgen nicht zurückgibst, leihe ich dir nie wieder etwas.",
+      "zh": "你要是明天不把书还我，我就再也不借你东西了。"
+     },
+     "clip": "c0195de3b6fd3a95128dd19c416c4557"
+    },
+    {
+     "ctx": "es.gram.ES302#4",
+     "tl": "Como no salga hoy el pedido, el cliente lo cancela, ya te lo digo.",
+     "tr": {
+      "en": "If the order doesn't go out today, the customer will cancel it, I'm telling you.",
+      "de": "Wenn die Bestellung heute nicht rausgeht, storniert der Kunde sie, das sage ich dir.",
+      "zh": "我跟你说，订单今天要是发不出去，客户就会取消。"
+     },
+     "clip": "f24722ae5c49a8cf5075d15674b08c0f"
+    },
+    {
+     "ctx": "es.gram.ES302#7",
+     "tl": "Como no te abrigues, vas a coger un resfriado.",
+     "tr": {
+      "en": "If you don't wrap up warm, you're going to catch a cold.",
+      "de": "Wenn du dich nicht warm anziehst, wirst du dich erkälten.",
+      "zh": "你要是不穿暖和点，肯定会感冒的。"
+     },
+     "clip": "778f5d1c14364ba295e13352fef7416b"
+    }
+   ],
+   "match": [
+    "\\b[Cc]omo\\b"
+   ],
+   "mistake": {
+    "wrong": "Me quedé en casa como llovía.",
+    "right": "Como llovía, me quedé en casa.",
+    "why": {
+     "en": "Causal como must come first.",
+     "de": "Begründendes como steht am Satzanfang.",
+     "zh": "表原因的 como 必须放句首。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES117",
+    "label": "como (= since)",
+    "text": {
+     "en": "Indicative gives a reason; subjunctive sets a condition.",
+     "de": "Indikativ begründet, Subjuntivo stellt eine Bedingung.",
+     "zh": "陈述式给原因，虚拟式设条件。"
+    }
+   },
+   "note": {
+    "en": "Colloquial; very common in Spain.",
+    "de": "Umgangssprachlich; in Spanien sehr häufig.",
+    "zh": "口语用法，西班牙很常见。"
+   }
+  },
+  {
+   "unit": "es.gram.ES303",
+   "label": "hubiere · fuere",
+   "gist": {
+    "en": "A future subjunctive you only need to recognise.",
+    "de": "Ein Futur des Subjuntivo, nur zum Erkennen.",
+    "zh": "将来虚拟式：认得即可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "habla"
+     },
+     {
+      "tl": "-re"
+     }
+    ],
+    [
+     {
+      "tl": "fue"
+     },
+     {
+      "tl": "-re"
+     }
+    ],
+    [
+     {
+      "tl": "quien"
+     },
+     {
+      "slot": {
+       "en": "-re form",
+       "de": "-re-Form",
+       "zh": "-re 形式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "found in laws, contracts and official texts",
+     "de": "in Gesetzen, Verträgen und Amtstexten",
+     "zh": "见于法律、合同和公文"
+    },
+    {
+     "en": "set phrases: sea como fuere",
+     "de": "feste Wendungen: sea como fuere",
+     "zh": "固定说法：sea como fuere"
+    },
+    {
+     "en": "in your own sentences use the present subjunctive",
+     "de": "selbst sprichst du mit Präsens Subjuntivo",
+     "zh": "自己造句用现在时虚拟式"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Quien causare daños a terceros estará obligado a repararlos.",
+     "tr": {
+      "en": "Anyone who causes damage to third parties shall be obliged to repair it.",
+      "de": "Wer Dritten Schaden zufügt, ist zu dessen Ersatz verpflichtet.",
+      "zh": "凡给第三方造成损害者，应负责赔偿。"
+     }
+    },
+    {
+     "tl": "Sea como fuere, hay que tomar una decisión hoy.",
+     "tr": {
+      "en": "Be that as it may, a decision has to be taken today.",
+      "de": "Wie dem auch sei, heute muss entschieden werden.",
+      "zh": "无论如何，今天必须做出决定。"
+     }
+    },
+    {
+     "tl": "Adonde fueres, haz lo que vieres.",
+     "tr": {
+      "en": "When in Rome, do as the Romans do.",
+      "de": "Andere Länder, andere Sitten: Mach es wie die Einheimischen.",
+      "zh": "入乡随俗。"
+     }
+    }
+   ],
+   "match": [
+    "\\b(causare|fuere|fueres|vieres)\\b"
+   ],
+   "mistake": {
+    "wrong": "Sea como fueré, hay que decidir.",
+    "right": "Sea como fuere, hay que decidir.",
+    "why": {
+     "en": "fuere has no accent: the stress is on the first syllable.",
+     "de": "fuere hat keinen Akzent: betont wird die erste Silbe.",
+     "zh": "fuere 不加重音符，重读在第一音节。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES075",
+    "label": "quien cause",
+    "text": {
+     "en": "Modern Spanish uses the present subjunctive: quien cause.",
+     "de": "Heute sagt man im Präsens Subjuntivo: quien cause.",
+     "zh": "现代西语用现在时虚拟式：quien cause。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES304",
+   "label": "quisiera (not quisiese)",
+   "gist": {
+    "en": "A few uses accept -ra but not -se.",
+    "de": "Manches geht mit -ra, aber nicht mit -se.",
+    "zh": "有些用法只能用 -ra，不能用 -se。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quisiera / debiera / pudiera"
+     },
+     {
+      "slot": {
+       "en": "politeness",
+       "de": "Höflichkeit",
+       "zh": "客气"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la que fuera"
+     },
+     {
+      "slot": {
+       "en": "= had been / was",
+       "de": "= die … war",
+       "zh": "＝曾是"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "courtesy and advice: quisiera, debieras",
+     "de": "Höflichkeit und Rat: quisiera, debieras",
+     "zh": "客气与劝告：quisiera, debieras"
+    },
+    {
+     "en": "press and formal writing: fuera = who was",
+     "de": "Presse und Schriftsprache: fuera = der/die einst war",
+     "zh": "新闻和书面语：fuera＝曾经是"
+    },
+    {
+     "en": "in si and que clauses -ra and -se swap freely",
+     "de": "in si- und que-Sätzen sind -ra und -se austauschbar",
+     "zh": "在 si、que 从句中两者可互换"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES304#1",
+     "tl": "Quisiera comentarle una idea sobre el horario de verano, si tiene un minuto.",
+     "tr": {
+      "en": "I'd like to run an idea about the summer timetable past you, if you have a minute.",
+      "de": "Ich würde Ihnen gern eine Idee zur Sommerarbeitszeit vorstellen, wenn Sie eine Minute haben.",
+      "zh": "如果您有空，我想跟您聊聊关于夏季作息时间的一个想法。"
+     },
+     "clip": "68e9f511751a267b177acff46b18e941"
+    },
+    {
+     "ctx": "es.gram.ES304#3",
+     "tl": "Ese abrigo es precioso, pero debieras mirar el precio antes de enamorarte de él.",
+     "tr": {
+      "en": "That coat is gorgeous, but you ought to check the price before you fall in love with it.",
+      "de": "Der Mantel ist wunderschön, aber du solltest auf den Preis schauen, bevor du dich in ihn verliebst.",
+      "zh": "那件大衣很漂亮，不过你爱上它之前最好先看看价格。"
+     },
+     "clip": "448e4c91fe9c3389d09fcd4ec90329bd"
+    },
+    {
+     "ctx": "es.gram.ES304#5",
+     "tl": "Quien fuera concejal del distrito durante veinte años inaugura hoy la nueva biblioteca.",
+     "tr": {
+      "en": "The man who was the district's councillor for twenty years is opening the new library today.",
+      "de": "Der Mann, der zwanzig Jahre lang Stadtrat des Bezirks war, eröffnet heute die neue Bibliothek.",
+      "zh": "曾担任该区议员二十年的那位先生今天为新图书馆揭幕。"
+     },
+     "clip": "64a6a1e6781d0b9a8f40e69114d35f15"
+    }
+   ],
+   "match": [
+    "\\b(quisiera|debieras|fuera)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quisiese hablar con la directora.",
+    "right": "Quisiera hablar con la directora.",
+    "why": {
+     "en": "The polite request exists only with -ra.",
+     "de": "Die höfliche Bitte gibt es nur mit -ra.",
+     "zh": "客气请求只用 -ra 形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES091",
+    "label": "tuviese = tuviera",
+    "text": {
+     "en": "In ordinary subordinate clauses both forms work.",
+     "de": "Im normalen Nebensatz gehen beide Formen.",
+     "zh": "一般从句里两种形式都行。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES305",
+   "label": "el mejor… que haya",
+   "gist": {
+    "en": "After a superlative the subjunctive adds “ever”.",
+    "de": "Nach dem Superlativ klingt Subjuntivo nach „überhaupt je“.",
+    "zh": "最高级后用虚拟式，带“有史以来”的语气。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "superlative",
+       "de": "Superlativ",
+       "zh": "最高级"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj. or indic.",
+       "de": "Subj. o. Indik.",
+       "zh": "虚拟或陈述式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la primera vez que"
+     },
+     {
+      "slot": {
+       "en": "subj.: future",
+       "de": "Subj.: künftig",
+       "zh": "虚拟式：将来"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "el mejor que haya leído: the best I have ever read",
+     "de": "el mejor que haya leído: das beste, das ich je las",
+     "zh": "el mejor que haya leído：我读过最好的"
+    },
+    {
+     "en": "que he leído states the same as plain fact",
+     "de": "que he leído sagt es nüchtern als Tatsache",
+     "zh": "que he leído 是平实地陈述"
+    },
+    {
+     "en": "la primera vez que lo vea: when I first see it (not yet)",
+     "de": "la primera vez que lo vea: beim ersten Mal (noch offen)",
+     "zh": "la primera vez que lo vea：第一次见到时（尚未见）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES305#1",
+     "tl": "Es el pedido más grande que hayamos recibido nunca de un cliente nuevo.",
+     "tr": {
+      "en": "It's the biggest order we have ever received from a new customer.",
+      "de": "Es ist die größte Bestellung, die wir je von einem Neukunden erhalten haben.",
+      "zh": "这是我们从新客户那里收到过的最大一笔订单。"
+     },
+     "clip": "87a315a04adaf1269f5ed08eca723ea4"
+    },
+    {
+     "ctx": "es.gram.ES305#3",
+     "tl": "Mi padre dice que es la peor crisis que haya vivido en su vida.",
+     "tr": {
+      "en": "My father says it's the worst crisis he has ever lived through.",
+      "de": "Mein Vater sagt, es sei die schlimmste Krise, die er in seinem Leben erlebt habe.",
+      "zh": "我父亲说这是他一生中经历过的最严重的危机。"
+     },
+     "clip": "78a3e8265acd0278a8d10b10726a02f9"
+    },
+    {
+     "ctx": "es.gram.ES305#2",
+     "tl": "Avisadme la primera vez que la máquina nueva falle, por favor.",
+     "tr": {
+      "en": "Please let me know the first time the new machine breaks down.",
+      "de": "Sagt mir bitte Bescheid, wenn die neue Maschine das erste Mal ausfällt.",
+      "zh": "新机器第一次出故障时，请告诉我。"
+     },
+     "clip": "564819540b9eaffd97a372946e33143a"
+    }
+   ],
+   "match": [
+    "\\b(hayamos|haya|falle|recuerde)\\b"
+   ],
+   "mistake": {
+    "wrong": "Avísame la primera vez que fallará.",
+    "right": "Avísame la primera vez que falle.",
+    "why": {
+     "en": "A future “first time” takes the subjunctive.",
+     "de": "Ein künftiges „erstes Mal“ verlangt Subjuntivo.",
+     "zh": "将来的“第一次”用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES082",
+    "label": "alguien que sepa",
+    "text": {
+     "en": "There the thing is unknown; here it is definite.",
+     "de": "Dort ist das Gesuchte unbekannt, hier ist es bestimmt.",
+     "zh": "那里对象未知；这里对象确定。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES306",
+   "label": "siento que + ind. / subj.",
+   "gist": {
+    "en": "The mood chooses the meaning of sentir, comprender, temer.",
+    "de": "Der Modus wählt die Bedeutung von sentir, comprender, temer.",
+    "zh": "式决定 sentir、comprender、temer 的意思。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "siento que"
+     },
+     {
+      "slot": {
+       "en": "indic.: I sense",
+       "de": "Indik.: ich spüre",
+       "zh": "陈述式：感觉到"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "siento que"
+     },
+     {
+      "slot": {
+       "en": "subj.: I'm sorry",
+       "de": "Subj.: es tut mir leid",
+       "zh": "虚拟式：很遗憾"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "entiendo que"
+     },
+     {
+      "slot": {
+       "en": "indic.: I gather",
+       "de": "Indik.: ich schließe",
+       "zh": "陈述式：看来"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "entiendo que"
+     },
+     {
+      "slot": {
+       "en": "subj.: I can see why",
+       "de": "Subj.: verständlich",
+       "zh": "虚拟式：理解"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "siento que duermo mejor: I notice it",
+     "de": "siento que duermo mejor: ich merke es",
+     "zh": "siento que duermo mejor：我感觉到"
+    },
+    {
+     "en": "comprendo que quiera ahorrar: I see why",
+     "de": "comprendo que quiera ahorrar: ich verstehe das",
+     "zh": "comprendo que quiera ahorrar：想省钱可以理解"
+    },
+    {
+     "en": "me temo que + indicative: polite bad news",
+     "de": "me temo que + Indikativ: höflich schlechte Nachricht",
+     "zh": "me temo que + 陈述式：委婉报坏消息"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES306#1",
+     "tl": "Siento mucho que no puedas venir a mi cumpleaños este año.",
+     "tr": {
+      "en": "I'm really sorry you can't come to my birthday this year.",
+      "de": "Es tut mir sehr leid, dass du dieses Jahr nicht zu meinem Geburtstag kommen kannst.",
+      "zh": "很遗憾你今年不能来参加我的生日。"
+     },
+     "clip": "be6cf2148b89711128a33954068a8f0c"
+    },
+    {
+     "ctx": "es.gram.ES306#2",
+     "tl": "Desde la operación siento que duermo mucho mejor por las noches.",
+     "tr": {
+      "en": "Since the operation I feel I'm sleeping much better at night.",
+      "de": "Seit der Operation habe ich das Gefühl, dass ich nachts viel besser schlafe.",
+      "zh": "手术以后，我觉得晚上睡得好多了。"
+     },
+     "clip": "96bd92584de276699b89dfc6a3a7303e"
+    },
+    {
+     "ctx": "es.gram.ES306#3",
+     "tl": "Comprendo que el fabricante quiera ahorrar, pero el material es demasiado frágil.",
+     "tr": {
+      "en": "I can understand the manufacturer wanting to save money, but the material is far too fragile.",
+      "de": "Ich verstehe, dass der Hersteller sparen will, aber das Material ist viel zu zerbrechlich.",
+      "zh": "我理解厂家想省钱，但这材料也太脆弱了。"
+     },
+     "clip": "1339d76ba7f288f617b383ddc5c79865"
+    }
+   ],
+   "match": [
+    "\\b([Ss]iento( mucho)? que|[Cc]omprendo que|[Ee]ntiendo|[Mm]e temo que)"
+   ],
+   "mistake": {
+    "wrong": "Siento mucho que no puedes venir.",
+    "right": "Siento mucho que no puedas venir.",
+    "why": {
+     "en": "Regret takes the subjunctive.",
+     "de": "Bedauern verlangt den Subjuntivo.",
+     "zh": "表示遗憾要用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES090",
+    "label": "dice que viene / venga",
+    "text": {
+     "en": "Another verb whose meaning turns with the mood.",
+     "de": "Auch dort dreht der Modus die Bedeutung.",
+     "zh": "那里同样由式改变动词意思。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES307",
+   "label": "aunque sea · si bien es",
+   "gist": {
+    "en": "Conceding in an argument: granted, but it changes nothing.",
+    "de": "Beim Argumentieren einräumen: stimmt, aber egal.",
+    "zh": "议论中的让步：就算如此，也不改变结论。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aunque / pese a que"
+     },
+     {
+      "slot": {
+       "en": "subj.: so what",
+       "de": "Subj.: na und",
+       "zh": "虚拟式：那又怎样"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si bien"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "陈述式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aunque seas su hermano: you are, but it doesn't count",
+     "de": "aunque seas su hermano: bist du, zählt aber nicht",
+     "zh": "aunque seas su hermano：你是他哥哥也不行"
+    },
+    {
+     "en": "pese a que llovía: plain fact, indicative",
+     "de": "pese a que llovía: schlichte Tatsache, Indikativ",
+     "zh": "pese a que llovía：单纯事实，用陈述式"
+    },
+    {
+     "en": "si bien: formal, always indicative",
+     "de": "si bien: förmlich, immer Indikativ",
+     "zh": "si bien：正式，总用陈述式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES307#7",
+     "tl": "Aunque seas su hermano, no puedes entrar en su cuarto sin llamar.",
+     "tr": {
+      "en": "Even though you're her brother, you can't go into her room without knocking.",
+      "de": "Auch wenn du ihr Bruder bist, darfst du nicht ohne Anklopfen in ihr Zimmer gehen.",
+      "zh": "就算你是她哥哥，也不能不敲门就进她房间。"
+     },
+     "clip": "efd0ae7c7ea42b3bd812f6da57e86807"
+    },
+    {
+     "ctx": "es.gram.ES307#1",
+     "tl": "Si bien la doctora tiene la agenda llena, me ha hecho un hueco el jueves.",
+     "tr": {
+      "en": "Although the doctor's diary is full, she has squeezed me in on Thursday.",
+      "de": "Obwohl die Ärztin völlig ausgebucht ist, hat sie mir am Donnerstag einen Termin freigemacht.",
+      "zh": "虽然医生的预约已经排满了，她还是在周四给我挤出了时间。"
+     },
+     "clip": "e9befbb58d7d13a7266a1ad45a48a635"
+    },
+    {
+     "ctx": "es.gram.ES307#5",
+     "tl": "Aunque el viaje haya sido breve, hemos cerrado acuerdos con tres distribuidores.",
+     "tr": {
+      "en": "Even though the trip has been short, we have closed deals with three distributors.",
+      "de": "Auch wenn die Reise kurz war, haben wir Vereinbarungen mit drei Händlern abgeschlossen.",
+      "zh": "虽然这次出差时间很短，但我们已经和三家经销商达成了协议。"
+     },
+     "clip": "50d983ee08e459cc28af207ba94659a3"
+    }
+   ],
+   "match": [
+    "\\b([Aa]unque|[Ss]i bien|[Pp]ese a que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Si bien sea caro, merece la pena.",
+    "right": "Si bien es caro, merece la pena.",
+    "why": {
+     "en": "si bien takes only the indicative.",
+     "de": "si bien steht nur mit Indikativ.",
+     "zh": "si bien 只接陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES083",
+    "label": "aunque + ind. / subj.",
+    "text": {
+     "en": "There: fact or “even if”; here also a known fact brushed aside.",
+     "de": "Dort: Tatsache oder „selbst wenn“; hier auch Bekanntes abgetan.",
+     "zh": "那里分事实与假设；这里还可轻置已知事实。"
+    }
+   }
+  }
+ ]
+}

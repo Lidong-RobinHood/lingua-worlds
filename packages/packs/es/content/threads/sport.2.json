@@ -1,0 +1,1173 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "nadar",
+   "level": "A2",
+   "title": [
+    "Nadar",
+    "Swimming",
+    "Schwimmen",
+    "游泳"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta nadar",
+     "voy a la piscina",
+     "nado dos veces por semana",
+     "practico la natación",
+     "nado todos los sábados",
+     "no sé nadar bien",
+     "aprendí a nadar de niño",
+     "voy a la alberca los fines de semana",
+     "nado en una piscina cerca de casa",
+     "me encanta nadar",
+     "estoy aprendiendo a nadar"
+    ],
+    "react": [
+     [
+      "Yo nado como un perro pequeño: mucha agua y poca distancia.",
+      "I swim like a small dog: a lot of splashing and little distance.",
+      "Ich schwimme wie ein kleiner Hund: viel Wasser, wenig Strecke.",
+      "我游泳像只小狗：水花很大，没游多远。"
+     ],
+     [
+      "Mi madre me enseñó en el mar, con una mano debajo de la barriga.",
+      "My mother taught me in the sea, with one hand under my tummy.",
+      "Meine Mutter hat es mir im Meer beigebracht, mit einer Hand unter meinem Bauch.",
+      "我妈在海里教我的，用一只手托着我的肚子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "nadar",
+      "nado",
+      "natacion",
+      "piscina",
+      "alberca",
+      "pileta"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tranquilidad, que hasta las rodillas el agua también refresca.",
+      "Relax, up to the knees the water cools you too.",
+      "Keine Sorge, bis zu den Knien erfrischt das Wasser auch.",
+      "别担心，水到膝盖也一样凉快。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué prefieres, la piscina o el mar?",
+       "Which do you prefer, the pool or the sea?",
+       "Was magst du lieber, Schwimmbad oder Meer?",
+       "你更喜欢泳池还是大海？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Dónde nadas más a gusto?",
+       "Where do you most enjoy swimming?",
+       "Wo schwimmst du am liebsten?",
+       "你在哪儿游得最自在？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "pool",
+       "examples": [
+        "la piscina",
+        "en la piscina",
+        "prefiero la piscina",
+        "la alberca",
+        "la pileta",
+        "la piscina, porque no hay olas",
+        "en la piscina cubierta",
+        "la piscina, claro"
+       ],
+       "react": [
+        [
+         "Ahí al menos ves el fondo. Y no te roban la toalla las olas.",
+         "There at least you see the bottom. And the waves do not steal your towel.",
+         "Da siehst du wenigstens den Boden. Und keine Welle klaut dir das Handtuch.",
+         "至少看得见底，浪也不会卷走你的毛巾。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sea",
+       "examples": [
+        "el mar",
+        "en el mar",
+        "prefiero el mar",
+        "la playa",
+        "el mar, sin duda",
+        "el océano",
+        "me gustan las olas",
+        "en la playa"
+       ],
+       "react": [
+        [
+         "¡Choca esa mano! El cloro es para limpiar baños.",
+         "High five! Chlorine is for cleaning bathrooms.",
+         "Schlag ein! Chlor ist zum Badputzen da.",
+         "击个掌！氯水是用来刷浴室的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "lake",
+       "examples": [
+        "un lago",
+        "en el lago",
+        "en el río",
+        "el río",
+        "un lago cerca de casa",
+        "los lagos",
+        "en una laguna",
+        "en un cenote"
+       ],
+       "react": [
+        [
+         "¡Agua dulce y árboles alrededor! Eso aquí nos falta.",
+         "Fresh water with trees around it! We do not have that here.",
+         "Süßwasser und Bäume ringsum! Das fehlt uns hier.",
+         "淡水，周围都是树！我们这儿就缺这个。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "los dos",
+        "me gustan los dos",
+        "las dos cosas",
+        "me da igual",
+        "depende",
+        "en verano el mar",
+        "los dos por igual",
+        "donde haya agua"
+       ],
+       "react": [
+        [
+         "Tú, donde haya agua, al agua. Como los patos del parque.",
+         "Wherever there is water, in you go. Like the ducks in the park.",
+         "Wo Wasser ist, gehst du rein. Wie die Enten im Park.",
+         "你是见水就下，跟公园里的鸭子一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces hay que probar los dos otra vez, y con calma.",
+         "Then you must try both again, and slowly.",
+         "Dann musst du beides noch mal testen, ganz in Ruhe.",
+         "那就得两边都慢慢再试一次。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "El mar, aunque luego encuentro arena en los libros.",
+       "The sea, although later I find sand in my books.",
+       "Das Meer, auch wenn ich danach Sand in den Büchern finde.",
+       "大海，虽然之后书里都是沙子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi hermana entra en el agua dedo por dedo. Tarda media hora.",
+       "My sister gets into the water toe by toe. It takes her half an hour.",
+       "Meine Schwester geht Zeh für Zeh ins Wasser. Das dauert eine halbe Stunde.",
+       "我姐一个脚趾一个脚趾地下水，要半小时。"
+      ],
+      [
+       "Mi padre ni eso: él se queda con el sombrero y el periódico.",
+       "My father not even that: he stays with his hat and newspaper.",
+       "Mein Vater nicht mal das: Er bleibt bei Hut und Zeitung.",
+       "我爸连水都不下，就戴着帽子看报纸。"
+      ],
+      [
+       "Y al salir, siempre hay viento. Es una ley.",
+       "And when you get out, there is always wind. It is a law.",
+       "Und beim Rauskommen weht immer Wind. Das ist ein Gesetz.",
+       "一上岸总有风，这是定律。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuánto tiempo aguantas en el agua?",
+       "And how long do you last in the water?",
+       "Und wie lange hältst du es im Wasser aus?",
+       "你能在水里待多久？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuándo dices «basta, me salgo»?",
+       "When do you say \"enough, I am getting out\"?",
+       "Wann sagst du „genug, ich gehe raus“?",
+       "到什么时候你会说“够了，上岸”？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "diez minutos",
+        "quince minutos",
+        "cinco minutos",
+        "poco",
+        "muy poco",
+        "media hora",
+        "veinte minutos",
+        "un ratito",
+        "no mucho"
+       ],
+       "react": [
+        [
+         "Corto y bueno. Y luego una hora al sol, que es lo mejor.",
+         "Short and sweet. And then an hour in the sun, which is the best part.",
+         "Kurz und gut. Und dann eine Stunde in die Sonne, das ist das Beste.",
+         "短而精。然后晒一小时太阳，那才最棒。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "una hora",
+        "dos horas",
+        "más de una hora",
+        "mucho tiempo",
+        "horas",
+        "una hora y media",
+        "toda la tarde",
+        "todo el día"
+       ],
+       "react": [
+        [
+         "¡Tendrás los dedos como pasas!",
+         "Your fingers must be like raisins!",
+         "Da hast du bestimmt Finger wie Rosinen!",
+         "你的手指肯定泡得像葡萄干！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "signal",
+       "examples": [
+        "hasta que tengo frío",
+        "cuando tengo frío",
+        "cuando tengo hambre",
+        "hasta que me canso",
+        "cuando estoy cansado",
+        "cuando estoy cansada",
+        "hasta que cierran",
+        "cuando me aburro"
+       ],
+       "react": [
+        [
+         "Mi madre lo sabía por el color de los labios. ¡Fuera del agua y a comer!",
+         "My mother knew from the colour of our lips. Out of the water and time to eat!",
+         "Meine Mutter sah es an der Farbe der Lippen. Raus aus dem Wasser und essen!",
+         "我妈看嘴唇颜色就知道：上岸，吃东西！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Es que en el agua nadie mira el reloj.",
+         "In the water nobody looks at the clock.",
+         "Im Wasser schaut eben keiner auf die Uhr.",
+         "在水里谁也不看表。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Yo, hasta que alguien dice la palabra «bocadillo».",
+       "Until someone says the word \"sandwich\".",
+       "Bis jemand das Wort „Brot“ sagt.",
+       "直到有人说“三明治”这个词。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pablo de niño no salía ni para merendar.",
+       "As a boy Pablo did not even get out for a snack.",
+       "Pablo kam als Kind nicht mal zum Essen raus.",
+       "巴勃罗小时候连点心都不肯上岸吃。"
+      ],
+      [
+       "Después dormirás de maravilla, eso seguro.",
+       "You will sleep wonderfully afterwards, that is certain.",
+       "Danach schläfst du wunderbar, das ist sicher.",
+       "之后你肯定睡得特别香。"
+      ],
+      [
+       "Yo a los cinco minutos ya hablo con la señora de al lado.",
+       "After five minutes I am already chatting with the lady next to me.",
+       "Nach fünf Minuten rede ich schon mit der Frau neben mir.",
+       "五分钟后我就跟旁边的太太聊上了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correr",
+   "level": "A2",
+   "title": [
+    "Salir a correr",
+    "Going for a run",
+    "Laufen gehen",
+    "去跑步"
+   ],
+   "opener": {
+    "examples": [
+     "salgo a correr",
+     "corro por las mañanas",
+     "me gusta correr",
+     "corro tres veces por semana",
+     "he empezado a correr",
+     "hoy he salido a correr",
+     "salgo a trotar",
+     "no me gusta correr",
+     "corro cinco kilómetros",
+     "ayer corrí en el parque",
+     "empecé a correr hace un mes"
+    ],
+    "react": [
+     [
+      "Los domingos veo pasar a los corredores por el Turia. Yo voy con una naranja.",
+      "On Sundays I watch the runners go by in the Turia. I walk with an orange.",
+      "Sonntags sehe ich im Turia die Läufer vorbeiziehen. Ich gehe mit einer Orange.",
+      "星期天我在图里亚看跑步的人经过，而我拿着一个橙子散步。"
+     ],
+     [
+      "¡Con zapatillas y todo! Yo solo he corrido por un tren. Y lo perdí.",
+      "With trainers and everything! I have only ever run for a train. And I missed it.",
+      "Mit Laufschuhen und allem! Ich bin nur mal einem Zug nachgerannt. Und er war weg.",
+      "还穿着跑鞋呢！我只为赶火车跑过，还没赶上。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "correr",
+      "corro",
+      "corriendo",
+      "corri",
+      "running",
+      "trotar",
+      "troto"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ni a mí. Caminando también se llega, y se ven más balcones.",
+      "Me neither. Walking gets you there too, and you see more balconies.",
+      "Ich auch nicht. Zu Fuß kommt man auch an und sieht mehr Balkone.",
+      "我也不喜欢。走路也能到，还能多看几个阳台。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Por dónde corres normalmente?",
+       "Where do you usually run?",
+       "Wo läufst du normalerweise?",
+       "你一般在哪儿跑？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu ruta?",
+       "What is your route?",
+       "Welche Strecke läufst du?",
+       "你的路线是哪条？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "park",
+       "examples": [
+        "por el parque",
+        "en el parque",
+        "por el bosque",
+        "por el campo",
+        "en la montaña",
+        "por el jardín",
+        "en un parque cerca de casa",
+        "entre los árboles"
+       ],
+       "react": [
+        [
+         "¡Buen sitio! Los perros creen que juegas con ellos, eso sí.",
+         "Good place! The dogs do think you are playing with them.",
+         "Guter Ort! Nur denken die Hunde, du spielst mit ihnen.",
+         "好地方！不过狗会以为你在跟它们玩。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "por la ciudad",
+        "por la calle",
+        "por mi barrio",
+        "en la calle",
+        "por el centro",
+        "en mi colonia",
+        "por las calles vacías",
+        "alrededor de casa"
+       ],
+       "react": [
+        [
+         "Entonces ya conoces todos los semáforos por su nombre.",
+         "Then you know all the traffic lights by name.",
+         "Dann kennst du jede Ampel beim Namen.",
+         "那所有红绿灯你都叫得出名字了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "water",
+       "examples": [
+        "por la playa",
+        "junto al río",
+        "por el río",
+        "al lado del mar",
+        "por la orilla",
+        "alrededor del lago",
+        "en la playa",
+        "por el malecón"
+       ],
+       "react": [
+        [
+         "Con el agua al lado, uno se olvida un poco de las piernas.",
+         "With water beside you, you forget your legs a little.",
+         "Mit Wasser daneben vergisst man die Beine ein bisschen.",
+         "旁边有水，就会忘了腿累。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "indoor",
+       "examples": [
+        "en el gimnasio",
+        "en la cinta",
+        "en casa",
+        "en una pista",
+        "en la pista",
+        "en la caminadora",
+        "en el estadio",
+        "dentro, en la cinta"
+       ],
+       "react": [
+        [
+         "Muy práctico. Ni lluvia, ni perros, ni semáforos.",
+         "Very practical. No rain, no dogs, no traffic lights.",
+         "Sehr praktisch. Kein Regen, keine Hunde, keine Ampeln.",
+         "很实用。没有雨，没有狗，也没有红绿灯。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Sales por la puerta y las piernas deciden. Me gusta.",
+         "You go out the door and your legs decide. I like it.",
+         "Du gehst aus der Tür, und die Beine entscheiden. Gefällt mir.",
+         "出了门就让腿决定，我喜欢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Yo camino por el Turia. Los que corren me adelantan siempre.",
+       "I walk along the Turia. The runners always overtake me.",
+       "Ich gehe durch den Turia. Die Läufer überholen mich immer.",
+       "我在图里亚走路，跑步的人总是超过我。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Un día me cruzo contigo y te aplaudo desde el banco.",
+       "One day I will run into you and clap from the bench.",
+       "Eines Tages treffe ich dich und klatsche von der Bank aus.",
+       "哪天碰到你，我就坐在长椅上给你鼓掌。"
+      ],
+      [
+       "Yo haría la misma ruta, pero parando en cada panadería.",
+       "I would do the same route, but stopping at every bakery.",
+       "Ich würde dieselbe Strecke gehen, aber bei jeder Bäckerei halten.",
+       "同样的路线我也走，不过每家面包店都停一下。"
+      ],
+      [
+       "Clara me propuso correr una vez. Llegó cuando yo ya volvía.",
+       "Clara once suggested running together. She arrived when I was already coming back.",
+       "Clara wollte mal mit mir laufen. Sie kam, als ich schon zurückging.",
+       "克拉拉约过我一次跑步，她到的时候我都往回走了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué escuchas mientras corres?",
+       "And what do you listen to while you run?",
+       "Und was hörst du beim Laufen?",
+       "跑步时你听什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Llevas música o vas en silencio?",
+       "Do you take music or go in silence?",
+       "Nimmst du Musik mit oder läufst du in Stille?",
+       "你听音乐还是安静地跑？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "música",
+        "escucho música",
+        "música rápida",
+        "rock",
+        "mi lista",
+        "pop",
+        "reguetón",
+        "música electrónica",
+        "sí, música",
+        "salsa"
+       ],
+       "react": [
+        [
+         "Con buen ritmo se corre más. O se baila, que cansa igual.",
+         "With a good beat you run more. Or dance, which is just as tiring.",
+         "Mit gutem Rhythmus läuft man mehr. Oder man tanzt, das macht genauso müde.",
+         "节奏好就跑得多，或者跳起舞来，一样累。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "talk",
+       "examples": [
+        "un pódcast",
+        "pódcasts",
+        "un audiolibro",
+        "la radio",
+        "noticias",
+        "un podcast en español",
+        "pódcasts de historia",
+        "un libro"
+       ],
+       "react": [
+        [
+         "¡Eso sí! Con una buena historia, das otra vuelta para saber el final.",
+         "Yes! With a good story you do another lap to hear the end.",
+         "Ja! Bei einer guten Geschichte läuft man noch eine Runde, um das Ende zu hören.",
+         "对呀！故事好听的话，为了听结局会再跑一圈。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "silence",
+       "examples": [
+        "nada",
+        "en silencio",
+        "no escucho nada",
+        "los pájaros",
+        "mi respiración",
+        "el silencio",
+        "prefiero el silencio",
+        "sin música",
+        "la naturaleza"
+       ],
+       "react": [
+        [
+         "Qué bien. Así oyes a los pájaros, y también tus propias quejas.",
+         "Nice. That way you hear the birds, and your own complaints too.",
+         "Schön. So hörst du die Vögel, und auch dein eigenes Jammern.",
+         "真好。这样能听到鸟叫，还有你自己的抱怨。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces canta tú. Con poco aire, pero canta.",
+         "Then sing yourself. With little breath, but sing.",
+         "Dann sing selbst. Mit wenig Luft, aber sing.",
+         "那就自己唱吧，气不够也唱。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo, los tacones de la señora de delante. Es buen ritmo.",
+       "The heels of the lady in front. It is a good rhythm.",
+       "Die Absätze der Frau vor mir. Das ist ein guter Rhythmus.",
+       "听前面那位太太的高跟鞋声，节奏挺好。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi primo Pablo ensaya las canciones de la banda mientras camina. Pobres patos.",
+       "My cousin Pablo practises the band's songs while he walks. Poor ducks.",
+       "Mein Cousin Pablo übt beim Gehen die Stücke der Kapelle. Arme Enten.",
+       "我表哥巴勃罗边走边练乐队的曲子，可怜的鸭子。"
+      ],
+      [
+       "Cada uno necesita su empujón para el último kilómetro.",
+       "Everyone needs a push for the last kilometre.",
+       "Jeder braucht einen Schubs für den letzten Kilometer.",
+       "最后那一公里，人人都需要一点推力。"
+      ],
+      [
+       "Yo te mandaría un pasodoble. Verás qué paso.",
+       "I would send you a pasodoble. You will see what a pace.",
+       "Ich würde dir einen Pasodoble schicken. Du wirst sehen, was für ein Tempo.",
+       "我给你发一首斗牛舞曲，你看那步子。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "montar-en-bici",
+   "level": "A2",
+   "title": [
+    "Ir en bici",
+    "Cycling",
+    "Rad fahren",
+    "骑自行车"
+   ],
+   "opener": {
+    "examples": [
+     "voy en bici a todas partes",
+     "me gusta montar en bici",
+     "tengo una bicicleta nueva",
+     "monto en bici los domingos",
+     "me gusta andar en bicicleta",
+     "tengo una bici vieja",
+     "voy a comprar una bici",
+     "ando en bici por la ciudad",
+     "no sé montar en bici",
+     "ayer salí con la bici",
+     "me encanta la bicicleta"
+    ],
+    "react": [
+     [
+      "Yo tengo una verde, de mi madre, con cesta para libros y verdura.",
+      "I have a green one, my mother's, with a basket for books and vegetables.",
+      "Ich habe ein grünes, von meiner Mutter, mit Korb für Bücher und Gemüse.",
+      "我有一辆绿色的，是我妈的，篮子用来装书和菜。"
+     ],
+     [
+      "La mía frena cuando ella quiere. Vamos con cuidado las dos.",
+      "Mine brakes when it wants to. We both go carefully.",
+      "Meins bremst, wann es will. Wir fahren beide vorsichtig.",
+      "我那辆想刹车才刹车，我们俩都小心翼翼。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "bici",
+      "bicicleta",
+      "bicis",
+      "cicla"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Bueno, los pies tienen una ventaja: no se pinchan.",
+      "Well, feet have one advantage: they do not get punctures.",
+      "Na ja, Füße haben einen Vorteil: Sie bekommen keinen Platten.",
+      "好吧，脚有个优点：不会爆胎。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuál es tu paseo favorito en bici?",
+       "What is your favourite bike ride?",
+       "Was ist deine liebste Radtour?",
+       "你最喜欢骑去哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Adónde irías mañana en bici?",
+       "Where would you go by bike tomorrow?",
+       "Wohin würdest du morgen mit dem Rad fahren?",
+       "明天骑车你想去哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "nature",
+       "examples": [
+        "por el campo",
+        "al campo",
+        "por el parque",
+        "al bosque",
+        "por el bosque",
+        "a la montaña",
+        "por el río",
+        "junto al lago",
+        "a un pueblo"
+       ],
+       "react": [
+        [
+         "Eso es media vida: aire, árboles y ningún semáforo.",
+         "That is the good life: air, trees and no traffic lights.",
+         "So lässt es sich leben: Luft, Bäume und keine Ampel.",
+         "这才叫生活：空气、树木，没有红绿灯。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sea",
+       "examples": [
+        "a la playa",
+        "al mar",
+        "por la playa",
+        "por el paseo marítimo",
+        "hasta el mar",
+        "por la costa",
+        "al puerto",
+        "por el malecón"
+       ],
+       "react": [
+        [
+         "¡Y el viento en contra a la vuelta! Siempre es a la vuelta.",
+         "And headwind on the way back! It is always on the way back.",
+         "Und Gegenwind auf dem Rückweg! Immer auf dem Rückweg.",
+         "回来还顶着风！总是回来的时候。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "por la ciudad",
+        "al trabajo",
+        "por el centro",
+        "por mi barrio",
+        "al mercado",
+        "a la universidad",
+        "a clase",
+        "por el casco antiguo",
+        "al centro"
+       ],
+       "react": [
+        [
+         "En bici la ciudad parece más pequeña, y siempre encuentras sitio.",
+         "By bike the city seems smaller, and you always find a place to park.",
+         "Mit dem Rad wirkt die Stadt kleiner, und man findet immer einen Platz.",
+         "骑车时城市好像变小了，还总有地方停。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces, a la primera calle con sombra.",
+         "Then to the first street with shade.",
+         "Dann in die erste Straße mit Schatten.",
+         "那就骑到第一条有树荫的街上。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "person"
+     ],
+     "back": [
+      [
+       "Yo iría al mar por la huerta, entre alcachofas y naranjos.",
+       "I would go to the sea through the fields, between artichokes and orange trees.",
+       "Ich würde durch die Felder ans Meer fahren, zwischen Artischocken und Orangenbäumen.",
+       "我会穿过菜园骑到海边，两旁是洋蓟和橙树。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo paro cada diez minutos. Digo que es para mirar el paisaje.",
+       "I stop every ten minutes. I say it is to look at the view.",
+       "Ich halte alle zehn Minuten an. Ich sage, wegen der Aussicht.",
+       "我每十分钟停一次，说是为了看风景。"
+      ],
+      [
+       "Con una cesta delante, cualquier paseo acaba en compras.",
+       "With a basket in front, every ride ends in shopping.",
+       "Mit einem Korb vorn endet jede Fahrt beim Einkaufen.",
+       "车前有个篮子，每次骑车最后都变成买东西。"
+      ],
+      [
+       "Mi hermana llevaría el mapa, los parches y tres plátanos.",
+       "My sister would bring the map, the patches and three bananas.",
+       "Meine Schwester hätte Karte, Flickzeug und drei Bananen dabei.",
+       "我姐会带上地图、补胎片和三根香蕉。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y quién te enseñó a montar?",
+       "And who taught you to ride?",
+       "Und wer hat dir das Radfahren beigebracht?",
+       "是谁教你骑车的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿De quién lo aprendiste?",
+       "Who did you learn with?",
+       "Mit wem hast du es gelernt?",
+       "你跟谁学的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "parents",
+       "examples": [
+        "mi padre",
+        "mi madre",
+        "mis padres",
+        "mi papá",
+        "mi mamá",
+        "mi abuelo",
+        "me enseñó mi padre",
+        "mi papá, en el parque"
+       ],
+       "react": [
+        [
+         "¡Y seguro que corría detrás, con la mano en el sillín!",
+         "And surely ran behind you with a hand on the saddle!",
+         "Und lief bestimmt hinterher, die Hand am Sattel!",
+         "肯定还扶着车座在后面跟着跑吧！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "peers",
+       "examples": [
+        "mi hermano",
+        "mi hermana",
+        "mis amigos",
+        "un amigo",
+        "mis primos",
+        "mi primo",
+        "mi hermana mayor",
+        "los niños de mi calle",
+        "mi pareja"
+       ],
+       "react": [
+        [
+         "Uy, entonces fue por las malas, sin manos y a toda velocidad.",
+         "Oh dear, then it was the hard way, no hands and at full speed.",
+         "Oje, dann auf die harte Tour, freihändig und mit vollem Tempo.",
+         "哎哟，那肯定是硬来的：放开手，全速冲。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "solo",
+        "sola",
+        "nadie",
+        "aprendí solo",
+        "aprendí sola",
+        "yo solo",
+        "nadie, aprendí solo",
+        "sin ayuda"
+       ],
+       "react": [
+        [
+         "¡Con carácter! ¡Y con las rodillas llenas de tiritas, imagino!",
+         "With character! And knees full of plasters, I imagine!",
+         "Mit Charakter! Und die Knie voller Pflaster, nehme ich an!",
+         "有个性！膝盖上肯定贴满了创可贴吧！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "notyet",
+       "examples": [
+        "todavía no sé",
+        "no sé montar",
+        "nunca aprendí",
+        "aún no he aprendido",
+        "no aprendí",
+        "estoy aprendiendo",
+        "de adulto",
+        "de mayor, en una clase"
+       ],
+       "react": [
+        [
+         "Para eso no hay edad. Julia aprendió hace dos años, en un aparcamiento vacío.",
+         "There is no age for that. Julia learned two years ago, in an empty car park.",
+         "Dafür ist man nie zu alt. Julia hat es vor zwei Jahren gelernt, auf einem leeren Parkplatz.",
+         "学这个不分年龄。胡莉娅两年前才在空停车场学会。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "La memoria se cae antes que la bici.",
+         "Memory falls over before the bike does.",
+         "Das Gedächtnis kippt vor dem Rad um.",
+         "记忆比自行车倒得还快。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "time"
+     ],
+     "back": [
+      [
+       "Mi padre, corriendo detrás. Soltó la mano y no me avisó.",
+       "My father, running behind me. He let go and did not tell me.",
+       "Mein Vater, er lief hinterher. Er ließ los und sagte nichts.",
+       "我爸，在后面跟着跑。他松了手，却没告诉我。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo todavía le tengo respeto a las curvas.",
+       "I still respect the bends.",
+       "Vor Kurven habe ich immer noch Respekt.",
+       "我到现在过弯都很小心。"
+      ],
+      [
+       "En mi pueblo aprendimos todos en la plaza, y la fuente lo recuerda.",
+       "In my village we all learned in the square, and the fountain remembers it.",
+       "In meinem Dorf haben es alle auf dem Platz gelernt, und der Brunnen erinnert sich.",
+       "我们村里人都是在广场上学的，喷泉还记得呢。"
+      ],
+      [
+       "Esos primeros metros no se olvidan.",
+       "You do not forget those first metres.",
+       "Diese ersten Meter vergisst man nicht.",
+       "最初那几米是忘不了的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

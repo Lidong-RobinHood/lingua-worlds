@@ -1,0 +1,829 @@
+{
+ "version": 1,
+ "topic": "body",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "desconectar",
+   "level": "B1",
+   "title": [
+    "Desconectar del todo",
+    "Switching off completely",
+    "Richtig abschalten",
+    "彻底放松"
+   ],
+   "opener": {
+    "examples": [
+     "necesito desconectar",
+     "me cuesta desconectar",
+     "no sé desconectar",
+     "nunca desconecto del trabajo",
+     "quiero aprender a parar",
+     "me cuesta parar",
+     "intento desconectar los fines de semana",
+     "me cuesta relajarme",
+     "no consigo desconectar",
+     "por fin puedo desconectar",
+     "tengo que aprender a desconectar"
+    ],
+    "react": [
+     [
+      "Mi teléfono duerme en la cocina. El primer mes fui a verlo por las noches, a escondidas.",
+      "My phone sleeps in the kitchen. For the first month I secretly went to see it at night.",
+      "Mein Handy schläft in der Küche. Im ersten Monat habe ich es nachts heimlich besucht.",
+      "我的手机睡在厨房。头一个月我夜里还偷偷去看它。"
+     ],
+     [
+      "Mi padre es profesor de eso: silla, sombra y sombrero en la cara.",
+      "My father is a professor of that: chair, shade and hat over his face.",
+      "Mein Vater ist Professor darin: Stuhl, Schatten und Hut im Gesicht.",
+      "我爸在这方面是教授：椅子、树荫、帽子盖脸。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "desconectar",
+      "desconecto",
+      "parar",
+      "relajarme",
+      "desconectado"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Pues enséñame el botón, que yo no lo encuentro!",
+      "Then show me the button, because I cannot find it!",
+      "Dann zeig mir den Knopf, ich finde ihn nicht!",
+      "那告诉我开关在哪儿，我可找不着！"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué es lo que más te sigue dando vueltas en la cabeza?",
+       "What keeps going round in your head the most?",
+       "Was geht dir am meisten im Kopf herum?",
+       "什么事最常在你脑子里打转？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo más difícil de dejar fuera?",
+       "What do you find hardest to leave outside?",
+       "Was kannst du am schwersten draußen lassen?",
+       "什么最难放下？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "work",
+       "examples": [
+        "el trabajo",
+        "los correos",
+        "mi jefe",
+        "las reuniones",
+        "los correos del trabajo",
+        "los clientes",
+        "un proyecto",
+        "todo lo del trabajo",
+        "los pendientes"
+       ],
+       "react": [
+        [
+         "El trabajo se cuela en casa como el gato de Pilar: sin llamar.",
+         "Work gets into your home like Pilar's cat: without knocking.",
+         "Die Arbeit kommt ins Haus wie Pilars Kater: ohne anzuklopfen.",
+         "工作溜进家里就像皮拉尔的猫，从不敲门。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "el móvil",
+        "el teléfono",
+        "los mensajes",
+        "las redes sociales",
+        "internet",
+        "el celular",
+        "las noticias",
+        "mirar el móvil",
+        "los vídeos"
+       ],
+       "react": [
+        [
+         "Uno mira la hora y, media hora después, sigue sin saber qué hora es.",
+         "You check the time and, half an hour later, still do not know what time it is.",
+         "Man will nur auf die Uhr schauen und weiß eine halbe Stunde später immer noch nicht, wie spät es ist.",
+         "本来只想看个时间，半小时后还是不知道几点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tasks",
+       "examples": [
+        "la casa",
+        "las tareas",
+        "mis hijos",
+        "los exámenes",
+        "los estudios",
+        "todo lo que tengo que hacer",
+        "la lista de cosas",
+        "la limpieza",
+        "las clases"
+       ],
+       "react": [
+        [
+         "Esa lista crece sola por las noches, estoy segura.",
+         "That list grows by itself at night, I am sure of it.",
+         "Diese Liste wächst nachts von allein, da bin ich sicher.",
+         "我敢肯定，那张单子夜里会自己变长。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "thoughts",
+       "examples": [
+        "mis pensamientos",
+        "todo",
+        "mis planes",
+        "el futuro",
+        "pienso demasiado",
+        "la cabeza no para",
+        "pienso en todo",
+        "los planes para mañana",
+        "mil cosas"
+       ],
+       "react": [
+        [
+         "Mi cabeza hace lo mismo: a las once de la noche decide pintar la cocina.",
+         "My head does the same: at eleven at night it decides to paint the kitchen.",
+         "Mein Kopf macht das auch: Um elf Uhr nachts beschließt er, die Küche zu streichen.",
+         "我的脑袋也这样：晚上十一点忽然决定要刷厨房。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Será un poco de todo, bien mezclado, como mi cajón de la cocina.",
+         "It must be a bit of everything, well mixed, like my kitchen drawer.",
+         "Es wird von allem etwas sein, gut gemischt, wie meine Küchenschublade.",
+         "大概是什么都有一点，混在一起，像我厨房的抽屉。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí, los mensajes sin contestar. Los oigo aunque no suenen.",
+       "Unanswered messages, for me. I hear them even when they make no sound.",
+       "Bei mir unbeantwortete Nachrichten. Ich höre sie, auch wenn nichts klingelt.",
+       "没回的消息。它们不响我也能听见。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Julia lo apunta en un papel y cierra el papel en un libro. Dice que funciona.",
+       "Julia writes it on a piece of paper and shuts it in a book. She says it works.",
+       "Julia schreibt es auf einen Zettel und klappt ihn in ein Buch. Sie sagt, es hilft.",
+       "胡莉娅会写在纸上，夹进书里合上，她说管用。"
+      ],
+      [
+       "Yo eso lo resuelvo regando. Las plantas están ahogadas, pero yo bien.",
+       "I solve that by watering. The plants are flooded, but I am fine.",
+       "Ich löse das mit Gießen. Die Pflanzen stehen unter Wasser, aber mir geht es gut.",
+       "我靠浇花解决。花都快淹了，我倒挺好。"
+      ],
+      [
+       "Y siempre aparece justo cuando por fin te sientas.",
+       "And it always turns up just when you finally sit down.",
+       "Und es taucht immer genau dann auf, wenn man endlich sitzt.",
+       "而且总在你终于坐下来时冒出来。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué te ayuda a olvidarte de todo un rato?",
+       "And what helps you forget everything for a while?",
+       "Und was hilft dir, eine Weile alles zu vergessen?",
+       "什么能让你暂时忘掉一切？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Dónde o cómo descansas de verdad?",
+       "Where or how do you really rest?",
+       "Wo oder wie erholst du dich wirklich?",
+       "你在哪儿、怎样才能真正休息？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "outside",
+       "examples": [
+        "caminar",
+        "pasear",
+        "la naturaleza",
+        "el mar",
+        "salir al campo",
+        "la montaña",
+        "ir a la playa",
+        "un paseo largo",
+        "estar al aire libre",
+        "andar por el bosque"
+       ],
+       "react": [
+        [
+         "Donde no llega bien la cobertura es donde mejor se está.",
+         "Where the signal is bad is where life is best.",
+         "Wo der Empfang schlecht ist, da ist es am schönsten.",
+         "信号不好的地方，待着最舒服。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "hands",
+       "examples": [
+        "cocinar",
+        "pintar",
+        "tocar la guitarra",
+        "dibujar",
+        "la música",
+        "escuchar música",
+        "cuidar las plantas",
+        "hacer punto",
+        "tejer",
+        "jugar con mis hijos"
+       ],
+       "react": [
+        [
+         "Es que con las manos ocupadas, la cabeza por fin se sienta.",
+         "With busy hands, the head finally sits down.",
+         "Wenn die Hände zu tun haben, setzt sich der Kopf endlich hin.",
+         "手一忙起来，脑袋就终于肯坐下了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "still",
+       "examples": [
+        "leer",
+        "dormir",
+        "un libro",
+        "una serie",
+        "una película",
+        "el sofá",
+        "ver una película",
+        "no hacer nada",
+        "meditar",
+        "la siesta",
+        "respirar"
+       ],
+       "react": [
+        [
+         "Con un buen capítulo, una se muda de casa durante una hora.",
+         "With a good chapter, you move house for an hour.",
+         "Mit einem guten Kapitel zieht man für eine Stunde um.",
+         "遇上精彩的一章，就像搬家出去了一小时。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "estar con amigos",
+        "mis amigos",
+        "hablar con mi familia",
+        "mi pareja",
+        "mi perro",
+        "mi gato",
+        "reírme con mis amigos",
+        "cenar con amigos",
+        "hacer deporte"
+       ],
+       "react": [
+        [
+         "Una risa larga y ya no te acuerdas ni de qué día es.",
+         "One long laugh and you no longer even remember what day it is.",
+         "Einmal lange lachen, und man weiß nicht mal mehr, welcher Tag ist.",
+         "痛快笑一场，连今天星期几都忘了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces lo probamos todo, empezando por la siesta.",
+         "Then we will try everything, starting with the nap.",
+         "Dann probieren wir alles aus, angefangen mit der Siesta.",
+         "那就都试一遍，从午睡开始。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "Mezclar masa con las manos. Con harina hasta el codo no se puede contestar a nadie.",
+       "Kneading dough. With flour up to your elbows you cannot answer anyone.",
+       "Teig kneten. Mit Mehl bis zum Ellbogen kann man keinem antworten.",
+       "揉面团。满手面粉一直到胳膊肘，谁的消息也回不了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pues hazte un hueco en la agenda, con bolígrafo y no con lápiz.",
+       "Then make room for it in your diary, in pen and not in pencil.",
+       "Dann trag es in den Kalender ein, mit Kuli und nicht mit Bleistift.",
+       "那就在日程里留个空，用钢笔写，别用铅笔。"
+      ],
+      [
+       "A Marta la relaja ordenar mi casa. No me quejo.",
+       "Tidying my flat relaxes Marta. I am not complaining.",
+       "Marta entspannt sich, wenn sie meine Wohnung aufräumt. Ich beschwere mich nicht.",
+       "玛尔塔放松的方式是整理我家，我没意见。"
+      ],
+      [
+       "Me gusta. Y que el mundo espere un ratito sentado.",
+       "I like it. And let the world sit and wait for a while.",
+       "Gefällt mir. Und die Welt soll ruhig ein bisschen warten.",
+       "我喜欢。让世界坐着等一会儿吧。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infusion-noche",
+   "level": "B1",
+   "title": [
+    "La infusión de la noche",
+    "The evening herbal tea",
+    "Der Kräutertee am Abend",
+    "晚上的花草茶"
+   ],
+   "opener": {
+    "examples": [
+     "por la noche me tomo una infusión",
+     "me gusta tomar un té por la noche",
+     "bebo manzanilla antes de dormir",
+     "después de cenar me hago una infusión",
+     "tomo una infusión cada noche",
+     "mi infusión favorita es la de menta para la noche",
+     "me preparo un té antes de acostarme",
+     "por la noche bebo té",
+     "por las noches me tomo un tecito",
+     "me hago una tila antes de dormir"
+    ],
+    "react": [
+     [
+      "Yo la dejo enfriar siempre: me pongo a leer y a medianoche bebo té helado.",
+      "I always let mine go cold: I start reading and at midnight I drink iced tea.",
+      "Meiner wird immer kalt: Ich fange an zu lesen, und um Mitternacht trinke ich Eistee.",
+      "我的总放凉：一看书就忘，半夜喝成了冰茶。"
+     ],
+     [
+      "Esa hora es mi favorita, cuando ya no llama nadie.",
+      "That is my favourite hour, when nobody calls any more.",
+      "Das ist meine liebste Stunde, wenn keiner mehr anruft.",
+      "那是我最爱的时刻，再没有人打电话来。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "infusion",
+      "infusiones",
+      "manzanilla",
+      "tila",
+      "poleo",
+      "te",
+      "tisana",
+      "tecito"
+     ],
+     [
+      "noche",
+      "noches",
+      "dormir",
+      "cenar",
+      "cena",
+      "tarde",
+      "favorita",
+      "acostarme"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues un vaso de leche, o nada, que también quita platos de fregar.",
+      "Then a glass of milk, or nothing, which also means less washing-up.",
+      "Dann ein Glas Milch oder nichts, das spart auch Abwasch.",
+      "那就喝杯牛奶，或者什么都不喝，还省得洗杯子。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué hierba o qué té gana en tu cocina?",
+       "Which herb or tea wins in your kitchen?",
+       "Welches Kraut oder welcher Tee gewinnt in deiner Küche?",
+       "你家厨房里哪种花草或茶最受欢迎？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál preparas casi siempre?",
+       "Which one do you almost always make?",
+       "Welchen machst du fast immer?",
+       "你几乎总是泡哪一种？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "manzanilla",
+        "la manzanilla",
+        "tila",
+        "la tila",
+        "valeriana",
+        "melisa",
+        "manzanilla con miel",
+        "lavanda",
+        "hinojo"
+       ],
+       "react": [
+        [
+         "La de las abuelas. En casa de la mía servía para todo, hasta para limpiar gafas.",
+         "The grandmothers' one. At mine's house it was good for everything, even for cleaning glasses.",
+         "Der von den Großmüttern. Bei meiner half er bei allem, sogar beim Brillenputzen.",
+         "奶奶们最爱的。在我奶奶家它什么都管用，连擦眼镜也行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mint",
+       "examples": [
+        "menta",
+        "té de menta",
+        "poleo menta",
+        "la menta",
+        "hierbabuena",
+        "menta fresca",
+        "jengibre con limón",
+        "jengibre",
+        "hierbaluisa",
+        "limón y miel"
+       ],
+       "react": [
+        [
+         "¡Fresquita! Con ese olor la cocina parece recién ventilada.",
+         "So fresh! With that smell the kitchen seems freshly aired.",
+         "Schön frisch! Bei dem Duft wirkt die Küche wie frisch gelüftet.",
+         "真清新！有这香味，厨房像刚通过风。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "té verde",
+        "té negro",
+        "té",
+        "un té normal",
+        "matcha",
+        "té blanco",
+        "té con leche",
+        "té chino",
+        "oolong",
+        "mate"
+       ],
+       "react": [
+        [
+         "¡Con teína y a esas horas! Yo estaría contando ovejas hasta el lunes.",
+         "With caffeine and at that hour! I would be counting sheep until Monday.",
+         "Mit Koffein um diese Zeit! Ich würde bis Montag Schafe zählen.",
+         "这个点还喝有咖啡因的！我得数羊数到星期一。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Compra una caja con muchas distintas, que además hace bonito.",
+         "Buy a box with lots of different ones, it looks pretty too.",
+         "Kauf eine Schachtel mit vielen Sorten, das sieht auch hübsch aus.",
+         "买一盒什么口味都有的吧，摆着还好看。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Hierbaluisa del balcón de Pilar. Ella la cultiva y yo se la robo con permiso.",
+       "Lemon verbena from Pilar's balcony. She grows it and I steal it with permission.",
+       "Zitronenverbene von Pilars Balkon. Sie zieht sie, und ich klaue sie mit Erlaubnis.",
+       "皮拉尔阳台上的柠檬马鞭草。她种，我经她允许去偷。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Marta las tiene por orden alfabético, no te digo más.",
+       "Marta keeps hers in alphabetical order, I will say no more.",
+       "Marta hat ihre alphabetisch sortiert, mehr sage ich nicht.",
+       "玛尔塔的茶是按字母顺序排的，我就不多说了。"
+      ],
+      [
+       "En la tienda huele a eso las tardes de lluvia, por culpa de Julia.",
+       "The shop smells of that on rainy afternoons, thanks to Julia.",
+       "Im Laden riecht es an Regennachmittagen danach, Julia ist schuld.",
+       "下雨的下午店里就是这个味道，都怪胡莉娅。"
+      ],
+      [
+       "Ya me llega el olor hasta aquí. O es la sopa de Pilar.",
+       "I can smell it from here. Or it is Pilar's soup.",
+       "Ich rieche es bis hierher. Oder es ist Pilars Suppe.",
+       "我在这儿都闻到了。也可能是皮拉尔的汤。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y dónde te la tomas, en qué rincón?",
+       "And where do you drink it, in which corner?",
+       "Und wo trinkst du ihn, in welcher Ecke?",
+       "你在哪个角落喝？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es tu sitio para ese momento?",
+       "What is your place for that moment?",
+       "Wo ist dein Platz für diesen Moment?",
+       "那个时刻你待在哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sofa",
+       "examples": [
+        "en el sofá",
+        "en el sofá con una manta",
+        "en el salón",
+        "en el sillón",
+        "en mi sillón",
+        "en la sala",
+        "en el sofá, viendo una serie",
+        "delante de la tele"
+       ],
+       "react": [
+        [
+         "Con la forma de tu cuerpo ya hecha en el cojín, supongo.",
+         "With the shape of your body already in the cushion, I suppose.",
+         "Mit deinem Abdruck schon im Kissen, nehme ich an.",
+         "靠垫上应该早就有你的形状了吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bed",
+       "examples": [
+        "en la cama",
+        "en mi cuarto",
+        "en la cama con un libro",
+        "en el dormitorio",
+        "en la habitación",
+        "ya en pijama, en la cama",
+        "en la cama leyendo",
+        "en la recámara"
+       ],
+       "react": [
+        [
+         "¡Yo también! Y cada noche prometo no dormirme con la luz encendida.",
+         "Me too! And every night I promise not to fall asleep with the light on.",
+         "Ich auch! Und jeden Abend verspreche ich, nicht bei Licht einzuschlafen.",
+         "我也是！每晚都发誓不再开着灯睡着。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "en el balcón",
+        "en la terraza",
+        "en el jardín",
+        "en el porche",
+        "fuera",
+        "en el patio",
+        "junto a la ventana",
+        "al lado de la ventana",
+        "mirando por la ventana"
+       ],
+       "react": [
+        [
+         "Mirando las ventanas de los demás, que por la noche son como pequeños cines.",
+         "Watching other people's windows, which at night are like little cinemas.",
+         "Und schaut in die Fenster der anderen, die abends wie kleine Kinos sind.",
+         "看看别人家的窗户，晚上它们就像一个个小电影院。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "kitchen",
+       "examples": [
+        "en la cocina",
+        "en la mesa de la cocina",
+        "de pie en la cocina",
+        "en la mesa",
+        "en mi escritorio",
+        "en el comedor",
+        "en la barra de la cocina",
+        "en el despacho"
+       ],
+       "react": [
+        [
+         "En la cocina pasan las mejores cosas de una casa, de día y de noche.",
+         "The best things in a home happen in the kitchen, day and night.",
+         "In der Küche passieren die besten Dinge, bei Tag und bei Nacht.",
+         "家里最好的事都发生在厨房，白天晚上都一样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces por toda la casa, con la taza de paseo.",
+         "Then all over the house, taking the cup for a walk.",
+         "Dann in der ganzen Wohnung, mit der Tasse auf Spaziergang.",
+         "那就满屋子转，端着杯子散步。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "back": [
+      [
+       "En la cama, con la taza encima de los seis libros. Es una torre peligrosa.",
+       "In bed, with the cup on top of the six books. It is a risky tower.",
+       "Im Bett, die Tasse oben auf den sechs Büchern. Ein wackliger Turm.",
+       "在床上，杯子放在六本书上面，摇摇欲坠的一座塔。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Lo principal es que nadie te hable hasta el último sorbo.",
+       "The main thing is that nobody speaks to you until the last sip.",
+       "Hauptsache, keiner redet dich bis zum letzten Schluck an.",
+       "最重要的是喝完最后一口之前谁也别跟你说话。"
+      ],
+      [
+       "Me lo imagino con luz baja y zapatillas.",
+       "I picture it with soft light and slippers.",
+       "Ich stelle es mir mit wenig Licht und Hausschuhen vor.",
+       "我想象着昏暗的灯光和拖鞋。"
+      ],
+      [
+       "La taza azul de mi abuela solo sale a esa hora.",
+       "My grandmother's blue cup only comes out at that time.",
+       "Die blaue Tasse meiner Oma kommt nur um diese Zeit raus.",
+       "我奶奶的蓝杯子只在那个时候拿出来用。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

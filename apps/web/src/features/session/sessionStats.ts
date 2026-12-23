@@ -1,6 +1,8 @@
 // Finish-screen counters (UI_SPEC §3.3 session end). ADR-0047: an answer built from word pieces is an easier step,
 // so it is never counted as a retrieval; it is counted apart. `recalled` (the finish screen's number) counts only
 // checked-correct typed answers; `retrievals` counts every typed attempt (the session block's item count).
+import { REWARDS } from '@lw/core';
+
 export interface SessionStats {
   retrievals: number;
   recalled: number;
@@ -21,7 +23,7 @@ export function countOverride(s: SessionStats): SessionStats {
 }
 
 /** Items added during the session (the §9.4 re-ask, the hooked re-test) — extras that do not move the progress bar. */
-const isExtra = (id: string) => id.startsWith('reask:') || id.startsWith('retest:');
+export const isExtra = (id: string): boolean => id.startsWith('reask:') || id.startsWith('retest:');
 
 /**
  * UI_SPEC §3.3 thin progress "7 / 20": counted over the planned items only, so a re-ask added after a miss never
@@ -31,4 +33,20 @@ export function progressOf(items: readonly { id: string }[], i: number): { at: n
   const total = items.filter((x) => !isExtra(x.id)).length;
   const done = items.slice(0, i).filter((x) => !isExtra(x.id)).length;
   return { at: Math.min(done + 1, total), done: Math.min(done, total), total };
+}
+
+/** ADR-0080 (endowed progress, Kivetz et al. 2006): the bar starts with this share already filled, so a lesson never
+ * opens on an empty bar (`REWARDS.barEndowed`). Visual only — the "7 / 20" text and the aria values stay honest. */
+export const BAR_ENDOWED: number = REWARDS.barEndowed;
+
+/**
+ * ADR-0080: how full the lesson bar is. `answered` = the current card has been checked (feedback on screen): its share
+ * fills at once instead of waiting for Next; extras (re-ask, re-test) have no share. `filled` is the honest count.
+ */
+export function barFill(items: readonly { id: string }[], i: number, answered: boolean): { filled: number; pct: number } {
+  const p = progressOf(items, i);
+  const cur = items[i];
+  const filled = Math.min(p.done + (answered && cur && !isExtra(cur.id) ? 1 : 0), p.total);
+  const frac = p.total > 0 ? filled / p.total : 0;
+  return { filled, pct: Math.round((BAR_ENDOWED + (1 - BAR_ENDOWED) * frac) * 100) };
 }

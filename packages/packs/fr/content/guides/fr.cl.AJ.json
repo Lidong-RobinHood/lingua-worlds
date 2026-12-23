@@ -1,0 +1,1962 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.AJ",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Adjectives, adverbs, comparing",
+  "de": "Adjektive, Adverbien, Vergleiche",
+  "zh": "形容词、副词与比较"
+ },
+ "purpose": {
+  "en": "Describe things, say how much and compare. The form and the place of the word matter in French.",
+  "de": "Dinge beschreiben, abstufen und vergleichen. Im Französischen zählen Form und Stellung.",
+  "zh": "描述事物、表达程度、进行比较。法语里词形和位置都很重要。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Word",
+    "de": "Wort",
+    "zh": "原词"
+   },
+   {
+    "en": "more …",
+    "de": "Komparativ",
+    "zh": "比较级"
+   },
+   {
+    "en": "the most …",
+    "de": "Superlativ",
+    "zh": "最高级"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "petit"
+    },
+    {
+     "tl": "plus petit"
+    },
+    {
+     "tl": "le plus petit"
+    }
+   ],
+   [
+    {
+     "tl": "bon"
+    },
+    {
+     "tl": "meilleur"
+    },
+    {
+     "tl": "le meilleur"
+    }
+   ],
+   [
+    {
+     "tl": "bien"
+    },
+    {
+     "tl": "mieux"
+    },
+    {
+     "tl": "le mieux"
+    }
+   ],
+   [
+    {
+     "tl": "mauvais"
+    },
+    {
+     "tl": "plus mauvais · pire"
+    },
+    {
+     "tl": "le plus mauvais · le pire"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF082",
+   "label": "petit · petite · petits",
+   "gist": {
+    "en": "The adjective takes the gender and number of its noun.",
+    "de": "Das Adjektiv richtet sich in Genus und Zahl nach dem Nomen.",
+    "zh": "形容词的性和数要跟名词一致。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "petit"
+     },
+     {
+      "slot": {
+       "en": "feminine: + e",
+       "de": "feminin: + e",
+       "zh": "阴性：+ e"
+      }
+     },
+     {
+      "tl": "petite"
+     }
+    ],
+    [
+     {
+      "tl": "petit"
+     },
+     {
+      "slot": {
+       "en": "plural: + s",
+       "de": "Plural: + s",
+       "zh": "复数：+ s"
+      }
+     },
+     {
+      "tl": "petits"
+     }
+    ],
+    [
+     {
+      "tl": "petit"
+     },
+     {
+      "slot": {
+       "en": "both: + es",
+       "de": "beides: + es",
+       "zh": "两者：+ es"
+      }
+     },
+     {
+      "tl": "petites"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Also after être: les ventes sont bonnes",
+     "de": "Auch nach être: les ventes sont bonnes",
+     "zh": "être 后面也要配合：les ventes sont bonnes"
+    },
+    {
+     "en": "Already ends in -e? No second e: une boîte rouge",
+     "de": "Endet es schon auf -e, kommt keins dazu: une boîte rouge",
+     "zh": "本身以 -e 结尾就不再加 e：une boîte rouge"
+    },
+    {
+     "en": "Masculine and feminine together: masculine plural",
+     "de": "Männlich und weiblich gemischt: maskuliner Plural",
+     "zh": "阳性和阴性名词合在一起：用阳性复数"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF082#1",
+     "tl": "Les ventes sont bonnes cette année dans toute la région.",
+     "tr": {
+      "en": "Sales are good this year across the whole region.",
+      "de": "Die Verkäufe sind dieses Jahr in der ganzen Region gut.",
+      "zh": "今年整个地区的销售情况都很好。"
+     },
+     "clip": "6b01539269f1fd5273407226b240d66d"
+    },
+    {
+     "ctx": "fr.gram.FF082#2",
+     "tl": "Ma tante a une grande maison avec un jardin plein de fleurs.",
+     "tr": {
+      "en": "My aunt has a big house with a garden full of flowers.",
+      "de": "Meine Tante hat ein großes Haus mit einem Garten voller Blumen.",
+      "zh": "我姑姑有一栋大房子，花园里开满了花。"
+     },
+     "clip": "fc329c8a3c064c4154ed9589f370d3b3"
+    },
+    {
+     "ctx": "fr.gram.FF082#3",
+     "tl": "Tu as vu ? Les nouvelles chaussures de Léa sont vertes !",
+     "tr": {
+      "en": "Did you see? Léa's new shoes are green!",
+      "de": "Hast du gesehen? Léas neue Schuhe sind grün!",
+      "zh": "你看到了吗？莉娅的新鞋是绿色的！"
+     },
+     "clip": "c64869e2dd8ebf12a706da30608dc42a"
+    }
+   ],
+   "match": [
+    "\\b(bonnes|grande|vertes|vert)"
+   ],
+   "mistake": {
+    "wrong": "Les chaussures de Léa sont vert.",
+    "right": "Les chaussures de Léa sont vertes.",
+    "why": {
+     "en": "chaussures is feminine plural, so vert needs -es.",
+     "de": "chaussures ist feminin Plural, also braucht vert die Endung -es.",
+     "zh": "chaussures 是阴性复数，所以 vert 要加 -es。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF083",
+    "label": "-eux → -euse",
+    "text": {
+     "en": "Some adjectives change more than just adding -e.",
+     "de": "Manche Adjektive ändern mehr als nur ein -e.",
+     "zh": "有些形容词不只是加 -e。"
+    }
+   },
+   "hook": {
+    "en": "In verte you hear the t; in vert you don't.",
+    "de": "Bei verte hörst du das t, bei vert nicht.",
+    "zh": "verte 的 t 要发音，vert 的 t 不发音。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF083",
+   "label": "heureuse · belle · nouvelle",
+   "gist": {
+    "en": "Feminine forms that do more than add -e.",
+    "de": "Weibliche Formen, die mehr tun als ein -e anzuhängen.",
+    "zh": "不只是加 -e 的阴性形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "heureux → heureuse"
+     },
+     {
+      "tl": "neuf → neuve"
+     }
+    ],
+    [
+     {
+      "tl": "dernier → dernière"
+     },
+     {
+      "tl": "cher → chère"
+     }
+    ],
+    [
+     {
+      "tl": "bon → bonne"
+     },
+     {
+      "tl": "annuel → annuelle"
+     }
+    ],
+    [
+     {
+      "tl": "beau → belle"
+     },
+     {
+      "tl": "nouveau → nouvelle"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Learn the pair by the ending: -eux, -f, -er, -on, -el",
+     "de": "Lerne die Paare nach der Endung: -eux, -f, -er, -on, -el",
+     "zh": "按词尾成对记：-eux、-f、-er、-on、-el"
+    },
+    {
+     "en": "On their own: blanc → blanche, vieux → vieille, long → longue",
+     "de": "Einzeln merken: blanc → blanche, vieux → vieille, long → longue",
+     "zh": "需单独记：blanc → blanche、vieux → vieille、long → longue"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF083#1",
+     "tl": "La nouvelle entreprise est très sérieuse avec les délais.",
+     "tr": {
+      "en": "The new company is very serious (reliable) about deadlines.",
+      "de": "Die neue Firma ist bei Terminen sehr seriös (zuverlässig).",
+      "zh": "这家新公司对交货期非常认真。"
+     },
+     "clip": "db6a5246b9e1d416cedba0eb865168b9"
+    },
+    {
+     "ctx": "fr.gram.FF083#2",
+     "tl": "La nouvelle étiquette est vraiment belle, bravo à l'équipe !",
+     "tr": {
+      "en": "The new label is really beautiful, well done to the team!",
+      "de": "Das neue Etikett ist wirklich schön, Glückwunsch an das Team!",
+      "zh": "新标签真漂亮，团队干得好！"
+     },
+     "clip": "a5a36fc38e4b368764dc86f3daeb3894"
+    },
+    {
+     "ctx": "fr.gram.FF083#4",
+     "tl": "La serveuse est heureuse de revoir ses anciens clients.",
+     "tr": {
+      "en": "The waitress is happy to see her old customers again.",
+      "de": "Die Kellnerin freut sich, ihre früheren Gäste wiederzusehen.",
+      "zh": "女服务员很高兴再次见到老顾客。"
+     },
+     "clip": "d0ded2ad37eaf3d27fd3fce443510d14"
+    }
+   ],
+   "match": [
+    "(sérieuse|nouvelle|belle|heureuse)"
+   ],
+   "mistake": {
+    "wrong": "C'est une nouveau étiquette.",
+    "right": "C'est une nouvelle étiquette.",
+    "why": {
+     "en": "étiquette is feminine: nouveau becomes nouvelle.",
+     "de": "étiquette ist feminin: aus nouveau wird nouvelle.",
+     "zh": "étiquette 是阴性：nouveau 变成 nouvelle。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF082",
+    "label": "+ e",
+    "text": {
+     "en": "Regular adjectives only add -e: grand → grande.",
+     "de": "Regelmäßige Adjektive hängen nur -e an: grand → grande.",
+     "zh": "规则形容词只加 -e：grand → grande。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF084",
+   "label": "une petite table ronde",
+   "gist": {
+    "en": "Most adjectives follow the noun; a few short, common ones go first.",
+    "de": "Die meisten Adjektive stehen nach dem Nomen, einige kurze, häufige davor.",
+    "zh": "多数形容词放在名词后，少数常用短词放在前面。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "beau, petit and co.",
+       "de": "beau, petit und Co.",
+       "zh": "beau、petit 等"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "colour, nationality…",
+       "de": "Farbe, Herkunft …",
+       "zh": "颜色、国籍……"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before: beau, joli, jeune, vieux, nouveau, petit, grand, gros, bon, mauvais",
+     "de": "Davor: beau, joli, jeune, vieux, nouveau, petit, grand, gros, bon, mauvais",
+     "zh": "前置：beau、joli、jeune、vieux、nouveau、petit、grand、gros、bon、mauvais"
+    },
+    {
+     "en": "After: colour, shape, nationality and most longer words",
+     "de": "Danach: Farbe, Form, Herkunft und die meisten längeren Wörter",
+     "zh": "后置：颜色、形状、国籍和多数较长的词"
+    },
+    {
+     "en": "First, second… also go before: la première fois",
+     "de": "Ordnungszahlen stehen auch davor: la première fois",
+     "zh": "序数词也前置：la première fois"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF084#4",
+     "tl": "Mes parents ont acheté une petite maison à la campagne.",
+     "tr": {
+      "en": "My parents have bought a small house in the countryside.",
+      "de": "Meine Eltern haben ein kleines Haus auf dem Land gekauft.",
+      "zh": "我父母在乡下买了一栋小房子。"
+     },
+     "clip": "85d36a1bc5500f144762a021b8174ab5"
+    },
+    {
+     "ctx": "fr.gram.FF084#5",
+     "tl": "J'ai vu un film français hier, il était super !",
+     "tr": {
+      "en": "I saw a French film yesterday, it was great!",
+      "de": "Ich habe gestern einen französischen Film gesehen, er war super!",
+      "zh": "我昨天看了一部法国电影，特别好看！"
+     },
+     "clip": "07663a38b0ffb008fd31100172bc918b"
+    },
+    {
+     "ctx": "fr.gram.FF084#2",
+     "tl": "On essaie la nouvelle machine lundi, tu viens ?",
+     "tr": {
+      "en": "We're trying out the new machine on Monday, are you coming?",
+      "de": "Wir testen am Montag die neue Maschine, kommst du?",
+      "zh": "我们星期一试用新机器，你来吗？"
+     },
+     "clip": "bab57894e70bd2488bd5e7597c242693"
+    }
+   ],
+   "match": [
+    "(petite maison|film français|nouvelle machine)"
+   ],
+   "mistake": {
+    "wrong": "J'ai vu un français film hier.",
+    "right": "J'ai vu un film français hier.",
+    "why": {
+     "en": "Nationality adjectives go after the noun.",
+     "de": "Adjektive der Herkunft stehen nach dem Nomen.",
+     "zh": "表示国籍的形容词放在名词后面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AJ02",
+    "label": "ancien + nom",
+    "text": {
+     "en": "A few adjectives change meaning with their place.",
+     "de": "Einige Adjektive ändern mit der Stellung ihre Bedeutung.",
+     "zh": "有些形容词位置不同，意思也不同。"
+    }
+   },
+   "hook": {
+    "en": "Beauty, age, good or bad, size: up front.",
+    "de": "Schönheit, Alter, gut oder schlecht, Größe: nach vorn.",
+    "zh": "美丑、新旧、好坏、大小：放前面。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF085",
+   "label": "très · beaucoup · trop · assez",
+   "gist": {
+    "en": "Say how much or how, without changing the word's form.",
+    "de": "Sagt, wie sehr oder wie, und bleibt unverändert.",
+    "zh": "表示程度或方式，词形不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "très / trop / assez"
+     },
+     {
+      "slot": {
+       "en": "adjective or adverb",
+       "de": "Adjektiv oder Adverb",
+       "zh": "形容词或副词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "beaucoup / trop / assez"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With adjective or adverb: très vite, trop fragile",
+     "de": "Bei Adjektiv oder Adverb: très vite, trop fragile",
+     "zh": "修饰形容词或副词：très vite、trop fragile"
+    },
+    {
+     "en": "With a verb, “very much” is beaucoup: j'aime beaucoup",
+     "de": "Beim Verb heißt „sehr“ beaucoup: j'aime beaucoup",
+     "zh": "修饰动词时，“很”用 beaucoup：j'aime beaucoup"
+    },
+    {
+     "en": "trop means too much, more than is good",
+     "de": "trop heißt „zu“, also mehr als gut ist",
+     "zh": "trop 是“太”，超过了合适的程度"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF085#1",
+     "tl": "Votre dernière livraison est arrivée très rapidement, merci beaucoup.",
+     "tr": {
+      "en": "Your last delivery arrived very quickly, thank you very much.",
+      "de": "Ihre letzte Lieferung ist sehr schnell angekommen, vielen Dank.",
+      "zh": "您上次的货到得非常快，非常感谢。"
+     },
+     "clip": "03700f53a56cfbdd0d218ba714195e2d"
+    },
+    {
+     "ctx": "fr.gram.FF085#3",
+     "tl": "Salut, tu parles trop vite au téléphone, je ne comprends rien!",
+     "tr": {
+      "en": "Hi, you talk too fast on the phone, I don't understand anything!",
+      "de": "Hallo, du sprichst am Telefon zu schnell, ich verstehe nichts!",
+      "zh": "嗨，你打电话时说得太快了，我什么都听不懂！"
+     },
+     "clip": "6020fd06fa6ad798ea81f4e60563424b"
+    },
+    {
+     "ctx": "fr.gram.FF085#5",
+     "tl": "Les prix des fruits sont assez bas ce mois-ci au marché.",
+     "tr": {
+      "en": "Fruit prices are fairly low at the market this month.",
+      "de": "Die Obstpreise auf dem Markt sind diesen Monat ziemlich niedrig.",
+      "zh": "这个月市场上的水果价格相当低。"
+     },
+     "clip": "22f635af10f3b695aea1f2fb8ca64cdb"
+    }
+   ],
+   "match": [
+    "(très|trop|assez|beaucoup)"
+   ],
+   "mistake": {
+    "wrong": "J'aime très beaucoup ce vin.",
+    "right": "J'aime beaucoup ce vin.",
+    "why": {
+     "en": "très never stands before beaucoup.",
+     "de": "très steht nie vor beaucoup.",
+     "zh": "très 不能放在 beaucoup 前面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AJ05",
+    "label": "-ment",
+    "text": {
+     "en": "Adverbs of manner are often built with -ment: rapide → rapidement.",
+     "de": "Adverbien der Art bildet man oft mit -ment: rapide → rapidement.",
+     "zh": "方式副词常加 -ment 构成：rapide → rapidement。"
+    }
+   },
+   "note": {
+    "en": "In fixed expressions très also goes with a noun: j'ai très faim, j'ai très peur.",
+    "de": "In festen Wendungen steht très auch vor einem Nomen: j'ai très faim, j'ai très peur.",
+    "zh": "在固定搭配里 très 也可修饰名词：j'ai très faim、j'ai très peur。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF086",
+   "label": "plus · moins · aussi … que",
+   "gist": {
+    "en": "Compare two things: more, less or just as.",
+    "de": "Zwei Dinge vergleichen: mehr, weniger, genauso.",
+    "zh": "比较两样东西：更、不那么、一样。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "plus / moins / aussi"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "instead of plus bon",
+       "de": "statt plus bon",
+       "zh": "代替 plus bon"
+      }
+     },
+     {
+      "tl": "meilleur(e) que"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The adjective still agrees: ta soupe est aussi bonne",
+     "de": "Das Adjektiv wird trotzdem angeglichen: ta soupe est aussi bonne",
+     "zh": "形容词照样配合：ta soupe est aussi bonne"
+    },
+    {
+     "en": "After que use moi, toi, lui, elle: plus grand que moi",
+     "de": "Nach que stehen moi, toi, lui, elle: plus grand que moi",
+     "zh": "que 后用 moi、toi、lui、elle：plus grand que moi"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF086#1",
+     "tl": "La directrice a noté que le nouveau carton était moins lourd que l'ancien.",
+     "tr": {
+      "en": "The director noted that the new box was less heavy than the old one.",
+      "de": "Die Direktorin stellte fest, dass der neue Karton weniger schwer war als der alte.",
+      "zh": "主管注意到，新纸箱比旧的轻。"
+     },
+     "clip": "2efdd90e1ea25e61f8f4bfe2536b4707"
+    },
+    {
+     "ctx": "fr.gram.FF086#2",
+     "tl": "D'après la radio, le métro est plus rapide que le bus le matin.",
+     "tr": {
+      "en": "According to the radio, the metro is faster than the bus in the morning.",
+      "de": "Laut Radio ist die U-Bahn morgens schneller als der Bus.",
+      "zh": "据广播说，早上地铁比公交车快。"
+     },
+     "clip": "46f36e2250f7e5c93da125728af9bbc6"
+    },
+    {
+     "ctx": "fr.gram.FF086#3",
+     "tl": "Franchement, ta soupe est aussi bonne que celle de ma mère!",
+     "tr": {
+      "en": "Honestly, your soup is as good as my mother's!",
+      "de": "Ehrlich, deine Suppe ist so gut wie die meiner Mutter!",
+      "zh": "说真的，你做的汤和我妈妈做的一样好喝！"
+     },
+     "clip": "db76ed2255499a03ef84e4534979e831"
+    }
+   ],
+   "match": [
+    "(plus|moins|aussi|meilleure)"
+   ],
+   "mistake": {
+    "wrong": "Ta soupe est plus bonne que la mienne.",
+    "right": "Ta soupe est meilleure que la mienne.",
+    "why": {
+     "en": "The comparative of bon is meilleur, not plus bon.",
+     "de": "Die Steigerung von bon ist meilleur, nicht plus bon.",
+     "zh": "bon 的比较级是 meilleur，不说 plus bon。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF087",
+    "label": "le plus …",
+    "text": {
+     "en": "With le, la or les it becomes “the most”.",
+     "de": "Mit le, la oder les wird daraus „am meisten“.",
+     "zh": "加上 le、la、les 就是“最”。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF087",
+   "label": "le plus … · meilleur, mieux",
+   "gist": {
+    "en": "“The most” of a group, and two words for “better”.",
+    "de": "Der Superlativ in einer Gruppe und zwei Wörter für „besser“.",
+    "zh": "一组里的“最”，以及两个表示“更好”的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "tl": "plus / moins"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "de …"
+     }
+    ],
+    [
+     {
+      "tl": "meilleur(e)"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "mieux"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After a noun the article comes twice: le film le plus drôle",
+     "de": "Nach dem Nomen steht der Artikel zweimal: le film le plus drôle",
+     "zh": "形容词在名词后时冠词说两次：le film le plus drôle"
+    },
+    {
+     "en": "“In the group” is de: le meilleur de la famille",
+     "de": "„In der Gruppe“ heißt de: le meilleur de la famille",
+     "zh": "表示范围用 de：le meilleur de la famille"
+    },
+    {
+     "en": "meilleur describes a noun, mieux describes a verb",
+     "de": "meilleur beschreibt ein Nomen, mieux ein Verb",
+     "zh": "meilleur 修饰名词，mieux 修饰动词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF087#1",
+     "tl": "Ma grand-mère prépare le meilleur gâteau de toute la famille.",
+     "tr": {
+      "en": "My grandmother makes the best cake in the whole family.",
+      "de": "Meine Großmutter backt den besten Kuchen der ganzen Familie.",
+      "zh": "我奶奶做的蛋糕是全家最好吃的。"
+     },
+     "clip": "8f7aab6a153480aba88444aab7b34c3d"
+    },
+    {
+     "ctx": "fr.gram.FF087#2",
+     "tl": "C'est le film le plus drôle de l'année, tu dois le voir.",
+     "tr": {
+      "en": "It's the funniest film of the year, you have to see it.",
+      "de": "Das ist der lustigste Film des Jahres, du musst ihn sehen.",
+      "zh": "这是今年最好笑的电影，你一定要看。"
+     },
+     "clip": "701961f7507c609ec4b9fa441cc039d3"
+    },
+    {
+     "ctx": "fr.gram.FF087#3",
+     "tl": "Le nouveau dentiste explique mieux que l'ancien, je suis rassurée.",
+     "tr": {
+      "en": "The new dentist explains better than the old one, I feel reassured.",
+      "de": "Der neue Zahnarzt erklärt besser als der alte, ich bin beruhigt.",
+      "zh": "新牙医比以前那位解释得更清楚，我放心多了。"
+     },
+     "clip": "6fc9ecac490c20cfc0e71e477703095b"
+    }
+   ],
+   "match": [
+    "((le|la|les) (plus|moins|meilleure?s?)\\b|mieux)"
+   ],
+   "mistake": {
+    "wrong": "Il explique meilleur que l'ancien.",
+    "right": "Il explique mieux que l'ancien.",
+    "why": {
+     "en": "It says how he explains, so it needs the adverb mieux.",
+     "de": "Es geht darum, wie er erklärt, also das Adverb mieux.",
+     "zh": "说的是他解释得怎样，要用副词 mieux。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF086",
+    "label": "plus … que",
+    "text": {
+     "en": "Without the article you compare just two things.",
+     "de": "Ohne Artikel vergleichst du nur zwei Dinge.",
+     "zh": "不带冠词只是两者相比。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AJ01",
+   "label": "bel · nouvel · vieil",
+   "gist": {
+    "en": "beau, nouveau and vieux have a special form before a vowel sound.",
+    "de": "beau, nouveau und vieux haben vor Vokal eine eigene Form.",
+    "zh": "beau、nouveau、vieux 在元音前有特殊形式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "before consonant",
+       "de": "vor Konsonant",
+       "zh": "辅音前"
+      }
+     },
+     {
+      "tl": "un beau repas"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "before vowel, mute h",
+       "de": "vor Vokal, stummem h",
+       "zh": "元音、哑音 h 前"
+      }
+     },
+     {
+      "tl": "un bel accueil"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "feminine",
+       "de": "feminin",
+       "zh": "阴性"
+      }
+     },
+     {
+      "tl": "belle · nouvelle · vieille"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only for a masculine singular noun right after it",
+     "de": "Nur vor einem männlichen Nomen im Singular, direkt davor",
+     "zh": "只用于紧接着的阳性单数名词前"
+    },
+    {
+     "en": "Mute h counts as a vowel: un bel hôtel, un vieil homme",
+     "de": "Stummes h zählt wie ein Vokal: un bel hôtel, un vieil homme",
+     "zh": "哑音 h 按元音算：un bel hôtel、un vieil homme"
+    },
+    {
+     "en": "In the plural: de beaux accueils, de vieux ateliers",
+     "de": "Im Plural: de beaux accueils, de vieux ateliers",
+     "zh": "复数用：de beaux accueils、de vieux ateliers"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ01#1",
+     "tl": "Un nouvel habitant s'est installé au coin de la rue, dans la belle maison bleue.",
+     "tr": {
+      "en": "A new resident has moved in at the corner of the street, in the beautiful blue house.",
+      "de": "Ein neuer Bewohner ist an der Straßenecke eingezogen, in das schöne blaue Haus.",
+      "zh": "街角那栋漂亮的蓝房子里搬来了一位新住户。"
+     },
+     "clip": "59413e19f8fd00d0dbf5119c10e0174c"
+    },
+    {
+     "ctx": "fr.gram.AJ01#3",
+     "tl": "La nouvelle machine sera installée lundi, juste à côté du vieil atelier.",
+     "tr": {
+      "en": "The new machine will be installed on Monday, right next to the old workshop.",
+      "de": "Die neue Maschine wird am Montag aufgestellt, direkt neben der alten Werkstatt.",
+      "zh": "新机器将于周一安装在旧车间旁边。"
+     },
+     "clip": "07decb3313fec8f09b03efcc8cfc0d95"
+    },
+    {
+     "ctx": "fr.gram.AJ01#5",
+     "tl": "Nous vous remercions pour ce bel accueil et pour ce délicieux repas de famille.",
+     "tr": {
+      "en": "We thank you for this lovely welcome and for this delicious family meal.",
+      "de": "Wir danken Ihnen für den schönen Empfang und das köstliche Familienessen.",
+      "zh": "感谢您的热情接待和这顿美味的家宴。"
+     },
+     "clip": "be0b3db531af91ae2941e1032d988cf4"
+    }
+   ],
+   "match": [
+    "\\b(bel|nouvel|vieil)\\b"
+   ],
+   "mistake": {
+    "wrong": "Merci pour ce beau accueil.",
+    "right": "Merci pour ce bel accueil.",
+    "why": {
+     "en": "accueil starts with a vowel, so beau becomes bel.",
+     "de": "accueil beginnt mit Vokal, also wird beau zu bel.",
+     "zh": "accueil 以元音开头，所以 beau 变成 bel。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF083",
+    "label": "belle, nouvelle",
+    "text": {
+     "en": "They sound like the feminine but go with masculine nouns.",
+     "de": "Sie klingen wie die weibliche Form, stehen aber bei männlichen Nomen.",
+     "zh": "读音和阴性一样，修饰的却是阳性名词。"
+    }
+   },
+   "hook": {
+    "en": "The l builds a bridge to the next vowel.",
+    "de": "Das l schlägt die Brücke zum Vokal.",
+    "zh": "l 在两个元音之间搭桥。"
+   }
+  },
+  {
+   "unit": "fr.gram.AJ02",
+   "label": "ancien, propre, grand",
+   "gist": {
+    "en": "Before or after the noun, the meaning changes.",
+    "de": "Vor oder nach dem Nomen ändert sich die Bedeutung.",
+    "zh": "放在名词前或后，意思不同。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mon ancien patron"
+     },
+     {
+      "slot": {
+       "en": "former",
+       "de": "ehemalig",
+       "zh": "前任的"
+      }
+     },
+     {
+      "tl": "un hôtel ancien"
+     },
+     {
+      "slot": {
+       "en": "old",
+       "de": "alt",
+       "zh": "古老的"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "mon propre bureau"
+     },
+     {
+      "slot": {
+       "en": "own",
+       "de": "eigen",
+       "zh": "自己的"
+      }
+     },
+     {
+      "tl": "un bureau propre"
+     },
+     {
+      "slot": {
+       "en": "clean",
+       "de": "sauber",
+       "zh": "干净的"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "un grand acteur"
+     },
+     {
+      "slot": {
+       "en": "great",
+       "de": "bedeutend",
+       "zh": "伟大的"
+      }
+     },
+     {
+      "tl": "un homme grand"
+     },
+     {
+      "slot": {
+       "en": "tall",
+       "de": "groß gewachsen",
+       "zh": "个子高的"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la dernière semaine"
+     },
+     {
+      "slot": {
+       "en": "final",
+       "de": "allerletzte",
+       "zh": "最后一周"
+      }
+     },
+     {
+      "tl": "la semaine dernière"
+     },
+     {
+      "slot": {
+       "en": "last (before now)",
+       "de": "vorige",
+       "zh": "上周"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before the noun: often a figurative meaning",
+     "de": "Vor dem Nomen: oft die übertragene Bedeutung",
+     "zh": "名词前：常是引申义"
+    },
+    {
+     "en": "After the noun: usually the literal, concrete meaning",
+     "de": "Nach dem Nomen: meist die wörtliche, konkrete Bedeutung",
+     "zh": "名词后：通常是字面的具体意思"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ02#1",
+     "tl": "À Lyon, j'ai dormi dans un hôtel ancien et j'ai croisé mon ancien patron.",
+     "tr": {
+      "en": "In Lyon, I slept in an old hotel and ran into my former boss.",
+      "de": "In Lyon habe ich in einem alten Hotel übernachtet und bin meinem ehemaligen Chef begegnet.",
+      "zh": "在里昂，我住在一家老旅馆里，还碰到了我以前的老板。"
+     },
+     "clip": "abc976a1eab329467a24da77b677718f"
+    },
+    {
+     "ctx": "fr.gram.AJ02#4",
+     "tl": "Au club de théâtre, Marc, c'est un homme grand, mais pas encore un grand acteur!",
+     "tr": {
+      "en": "At the drama club, Marc is a tall man, but not a great actor yet!",
+      "de": "Im Theaterverein ist Marc ein großer Mann, aber noch kein großer Schauspieler!",
+      "zh": "在戏剧社，马克是个高个子，但还算不上伟大的演员！"
+     },
+     "clip": "822c4e12d6038ff974c832f46ad07a5a"
+    },
+    {
+     "ctx": "fr.gram.AJ02#7",
+     "tl": "Depuis lundi, j'ai mon propre bureau au deuxième étage.",
+     "tr": {
+      "en": "Since Monday I've had my own office on the second floor.",
+      "de": "Seit Montag habe ich mein eigenes Büro im zweiten Stock.",
+      "zh": "从周一开始，我在三楼有了自己的办公室。"
+     },
+     "clip": "3b72433dd9b379d6112c74a1f07b1566"
+    }
+   ],
+   "match": [
+    "(ancien|grand|propre|dernière)"
+   ],
+   "mistake": {
+    "wrong": "On ferme la semaine dernière du mois.",
+    "right": "On ferme la dernière semaine du mois.",
+    "why": {
+     "en": "The final week of the month: dernière goes before.",
+     "de": "Die letzte Woche des Monats: dernière steht davor.",
+     "zh": "指月末那一周，dernière 要放在名词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF084",
+    "label": "position",
+    "text": {
+     "en": "Most adjectives keep one place and one meaning.",
+     "de": "Die meisten Adjektive haben einen festen Platz und eine Bedeutung.",
+     "zh": "大多数形容词位置固定，意思也只有一个。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AJ03",
+   "label": "mieux · moins · la plus …",
+   "gist": {
+    "en": "Compare how people do things and how much, and rank a group.",
+    "de": "Vergleichen, wie und wie viel jemand etwas tut, und eine Rangfolge bilden.",
+    "zh": "比较做得怎样、做多少，并在一组中排名。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "mieux / plus / moins"
+     },
+     {
+      "tl": "que"
+     }
+    ],
+    [
+     {
+      "tl": "plus / moins de"
+     },
+     {
+      "slot": {
+       "en": "noun or number",
+       "de": "Nomen oder Zahl",
+       "zh": "名词或数字"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la plus grande de"
+     },
+     {
+      "slot": {
+       "en": "group",
+       "de": "Gruppe",
+       "zh": "范围"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With a verb: elle gagne plus que moi, il dort moins",
+     "de": "Beim Verb: elle gagne plus que moi, il dort moins",
+     "zh": "比较动作：elle gagne plus que moi、il dort moins"
+    },
+    {
+     "en": "“Better” for an action is mieux, not plus bien",
+     "de": "„Besser“ bei Tätigkeiten heißt mieux, nicht plus bien",
+     "zh": "动作“更好”说 mieux，不说 plus bien"
+    },
+    {
+     "en": "Before a noun or number: plus de travail, moins de dix",
+     "de": "Vor Nomen oder Zahl: plus de travail, moins de dix",
+     "zh": "名词或数字前用 de：plus de travail、moins de dix"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ03#2",
+     "tl": "Cette semaine, la ligne deux tourne mieux que la ligne trois.",
+     "tr": {
+      "en": "This week, line two is running better than line three.",
+      "de": "Diese Woche läuft Linie zwei besser als Linie drei.",
+      "zh": "这周二号线比三号线运转得好。"
+     },
+     "clip": "b0506a63b054c58abfa15f1a0346cf6b"
+    },
+    {
+     "ctx": "fr.gram.AJ03#3",
+     "tl": "Selon l'enquête, les ménages consomment moins qu'il y a cinq ans.",
+     "tr": {
+      "en": "According to the survey, households consume less than five years ago.",
+      "de": "Laut der Umfrage konsumieren die Haushalte weniger als vor fünf Jahren.",
+      "zh": "调查显示，家庭消费比五年前少了。"
+     },
+     "clip": "b6466952a48fa9d46797a6ac5d52c0c0"
+    },
+    {
+     "ctx": "fr.gram.AJ03#4",
+     "tl": "Ma petite sœur est maintenant la plus grande de nous trois!",
+     "tr": {
+      "en": "My little sister is now the tallest of the three of us!",
+      "de": "Meine kleine Schwester ist jetzt die Größte von uns dreien!",
+      "zh": "我妹妹现在是我们三个里最高的了！"
+     },
+     "clip": "47ce9fc215d2bf9367b900a97bb45b3b"
+    }
+   ],
+   "match": [
+    "(mieux|moins|plus)"
+   ],
+   "mistake": {
+    "wrong": "Tu cuisines plus bien que moi.",
+    "right": "Tu cuisines mieux que moi.",
+    "why": {
+     "en": "bien has its own comparative: mieux.",
+     "de": "bien hat eine eigene Steigerung: mieux.",
+     "zh": "bien 有自己的比较级：mieux。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF087",
+    "label": "meilleur / mieux",
+    "text": {
+     "en": "meilleur is for nouns: une meilleure offre.",
+     "de": "meilleur gehört zum Nomen: une meilleure offre.",
+     "zh": "修饰名词用 meilleur：une meilleure offre。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AJ04",
+   "label": "plus …, plus … · de plus en plus",
+   "gist": {
+    "en": "Say that two things change together, or that something keeps growing.",
+    "de": "Zwei Dinge ändern sich gemeinsam, oder etwas nimmt immer weiter zu.",
+    "zh": "表示两件事一起变化，或某事越来越……。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "plus / moins"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "plus / moins"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de plus en plus / de moins en moins"
+     }
+    ],
+    [
+     {
+      "tl": "tellement"
+     },
+     {
+      "slot": {
+       "en": "(adjective)",
+       "de": "(Adjektiv)",
+       "zh": "（形容词）"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "plus…, plus…: the more…, the more…",
+     "de": "plus …, plus …: je … desto",
+     "zh": "plus…, plus…：越……越……"
+    },
+    {
+     "en": "de plus en plus: more and more",
+     "de": "de plus en plus: immer mehr",
+     "zh": "de plus en plus：越来越"
+    },
+    {
+     "en": "Before a noun add de: de plus en plus de commandes",
+     "de": "Vor einem Nomen mit de: de plus en plus de commandes",
+     "zh": "接名词要加 de：de plus en plus de commandes"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ04#1",
+     "tl": "Plus vous commandez tôt, plus le délai de livraison est court.",
+     "tr": {
+      "en": "The earlier you order, the shorter the delivery time.",
+      "de": "Je früher Sie bestellen, desto kürzer ist die Lieferzeit.",
+      "zh": "您订货越早，交货期就越短。"
+     },
+     "clip": "56c647e34b314b2a5cd518a125dc2c00"
+    },
+    {
+     "ctx": "fr.gram.AJ04#2",
+     "tl": "Les commandes sont de plus en plus nombreuses, il faut revoir la planification.",
+     "tr": {
+      "en": "Orders are more and more numerous; we need to review the planning.",
+      "de": "Es gibt immer mehr Bestellungen, wir müssen die Planung überarbeiten.",
+      "zh": "订单越来越多，需要重新做计划。"
+     },
+     "clip": "4ddaaab27ed3c1d0d511b3f10606aa64"
+    },
+    {
+     "ctx": "fr.gram.AJ04#3",
+     "tl": "Les prix augmentent tellement que les gens achètent de moins en moins.",
+     "tr": {
+      "en": "Prices are rising so much that people are buying less and less.",
+      "de": "Die Preise steigen so stark, dass die Leute immer weniger kaufen.",
+      "zh": "物价涨得厉害，人们买得越来越少。"
+     },
+     "clip": "035099abc8ec545aef77a915d22821bc"
+    }
+   ],
+   "match": [
+    "(plus|moins)"
+   ],
+   "mistake": {
+    "wrong": "Le plus tu commandes tôt, le plus c'est rapide.",
+    "right": "Plus tu commandes tôt, plus c'est rapide.",
+    "why": {
+     "en": "In this pattern plus stands without le.",
+     "de": "In diesem Muster steht plus ohne le.",
+     "zh": "这个句型里 plus 前不加 le。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF086",
+    "label": "plus … que",
+    "text": {
+     "en": "plus … que compares two things at one moment.",
+     "de": "plus … que vergleicht zwei Dinge in einem Moment.",
+     "zh": "plus … que 是两样东西的直接比较。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AJ05",
+   "label": "rapidement · il a déjà fini",
+   "gist": {
+    "en": "Build adverbs with -ment and put short ones next to the first verb.",
+    "de": "Adverbien mit -ment bilden und kurze direkt ans erste Verb stellen.",
+    "zh": "用 -ment 构成副词，短副词紧跟第一个动词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "feminine adjective",
+       "de": "Adjektiv, feminin",
+       "zh": "阴性形容词"
+      }
+     },
+     {
+      "tl": "-ment"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "avoir / être"
+     },
+     {
+      "slot": {
+       "en": "short adverb",
+       "de": "kurzes Adverb",
+       "zh": "短副词"
+      }
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lente → lentement; if the masculine ends in a vowel: vraiment",
+     "de": "lente → lentement; endet die männliche Form auf Vokal: vraiment",
+     "zh": "lente → lentement；阳性以元音结尾则直接加：vraiment"
+    },
+    {
+     "en": "Most in -ent and -ant: récemment, couramment",
+     "de": "Meist bei -ent und -ant: récemment, couramment",
+     "zh": "-ent、-ant 结尾的词多变成：récemment、couramment"
+    },
+    {
+     "en": "déjà, bien, trop, toujours go between auxiliary and participle",
+     "de": "déjà, bien, trop, toujours stehen zwischen Hilfsverb und Partizip",
+     "zh": "déjà、bien、trop、toujours 放在助动词和过去分词之间"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ05#1",
+     "tl": "Il a déjà neigé deux fois ce mois-ci.",
+     "tr": {
+      "en": "It has already snowed twice this month.",
+      "de": "Es hat diesen Monat schon zweimal geschneit.",
+      "zh": "这个月已经下了两次雪。"
+     },
+     "clip": "bf5875852f79ea2ddd6c87117e34bd09"
+    },
+    {
+     "ctx": "fr.gram.AJ05#3",
+     "tl": "Nous avons bien reçu votre bon de commande.",
+     "tr": {
+      "en": "We have duly received your purchase order.",
+      "de": "Wir haben Ihren Bestellschein erhalten.",
+      "zh": "我们已收到您的订购单。"
+     },
+     "clip": "1daea0d2bbb84c33f69700d8170f72a0"
+    },
+    {
+     "ctx": "fr.gram.AJ05#4",
+     "tl": "L'équipe a rapidement résolu le problème sur la chaîne.",
+     "tr": {
+      "en": "The team quickly solved the problem on the line.",
+      "de": "Das Team hat das Problem an der Linie schnell gelöst.",
+      "zh": "团队很快解决了生产线上的问题。"
+     },
+     "clip": "b43f54f9e1886d0e268897595889e3f3"
+    }
+   ],
+   "match": [
+    "(a|avons|ont) (déjà|bien|rapidement|toujours|trop)"
+   ],
+   "mistake": {
+    "wrong": "Il déjà a neigé deux fois.",
+    "right": "Il a déjà neigé deux fois.",
+    "why": {
+     "en": "The adverb comes after the auxiliary, not before it.",
+     "de": "Das Adverb steht nach dem Hilfsverb, nicht davor.",
+     "zh": "副词放在助动词后面，不放前面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF085",
+    "label": "très, trop",
+    "text": {
+     "en": "Those say how much; -ment adverbs mostly say how.",
+     "de": "Jene sagen, wie sehr; -ment-Adverbien meist, auf welche Art.",
+     "zh": "前者说程度，-ment 副词多说方式。"
+    }
+   },
+   "note": {
+    "en": "Longer adverbs and words like hier often follow the participle: il est parti hier.",
+    "de": "Längere Adverbien und Wörter wie hier stehen oft nach dem Partizip: il est parti hier.",
+    "zh": "较长的副词和 hier 这类时间词常放在分词后：il est parti hier。"
+   }
+  },
+  {
+   "unit": "fr.gram.AJ06",
+   "label": "bleu clair · marron",
+   "gist": {
+    "en": "Some colour words never change.",
+    "de": "Manche Farbwörter bleiben immer unverändert.",
+    "zh": "有些颜色词永远不变形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "one colour word",
+       "de": "ein Farbwort",
+       "zh": "单个颜色词"
+      }
+     },
+     {
+      "slot": {
+       "en": "agrees",
+       "de": "wird angeglichen",
+       "zh": "要配合"
+      }
+     },
+     {
+      "tl": "des murs verts"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "colour + word",
+       "de": "Farbe + Zusatz",
+       "zh": "颜色 + 修饰词"
+      }
+     },
+     {
+      "slot": {
+       "en": "no change",
+       "de": "unverändert",
+       "zh": "不变"
+      }
+     },
+     {
+      "tl": "des murs vert pomme"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "colour from a thing",
+       "de": "Farbe von Dingen",
+       "zh": "来自事物名称"
+      }
+     },
+     {
+      "slot": {
+       "en": "no change",
+       "de": "unverändert",
+       "zh": "不变"
+      }
+     },
+     {
+      "tl": "marron · orange"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plain colours agree: des voitures grises",
+     "de": "Einfache Farben werden angeglichen: des voitures grises",
+     "zh": "普通颜色词要配合：des voitures grises"
+    },
+    {
+     "en": "Two-part colours stay as they are: bleu clair, jaune pâle",
+     "de": "Zweiteilige Farben bleiben gleich: bleu clair, jaune pâle",
+     "zh": "两个词组成的颜色不变：bleu clair、jaune pâle"
+    },
+    {
+     "en": "Nouns used as colours stay too: des baskets marron",
+     "de": "Auch Nomen als Farbe bleiben gleich: des baskets marron",
+     "zh": "名词作颜色也不变：des baskets marron"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ06#1",
+     "tl": "L'usine produira des emballages bleu clair pour la nouvelle gamme.",
+     "tr": {
+      "en": "The factory will produce light blue packaging for the new range.",
+      "de": "Das Werk wird hellblaue Verpackungen für die neue Produktlinie herstellen.",
+      "zh": "工厂将为新系列生产浅蓝色包装。"
+     },
+     "clip": "d7a731d032efd4f897c74aa3f7026715"
+    },
+    {
+     "ctx": "fr.gram.AJ06#2",
+     "tl": "Les petites voitures électriques grises et orange se vendent bien en ce moment.",
+     "tr": {
+      "en": "Small grey and orange electric cars are selling well at the moment.",
+      "de": "Kleine graue und orangefarbene Elektroautos verkaufen sich derzeit gut.",
+      "zh": "灰色和橙色的小型电动车最近卖得很好。"
+     },
+     "clip": "6a1d690e29e8cf9fe530e5d9ccb8e8cb"
+    },
+    {
+     "ctx": "fr.gram.AJ06#4",
+     "tl": "J'ai acheté des baskets marron pour aller avec ma veste.",
+     "tr": {
+      "en": "I bought brown trainers to go with my jacket.",
+      "de": "Ich habe braune Turnschuhe gekauft, die zu meiner Jacke passen.",
+      "zh": "我买了一双棕色运动鞋配我的外套。"
+     },
+     "clip": "1d92df19ab694f38442b623323412088"
+    }
+   ],
+   "match": [
+    "(bleu clair|vert foncé|marron|orange)"
+   ],
+   "mistake": {
+    "wrong": "Il porte des chemises vertes foncées.",
+    "right": "Il porte des chemises vert foncé.",
+    "why": {
+     "en": "A colour made of two words takes no agreement.",
+     "de": "Eine zweiteilige Farbe wird nicht angeglichen.",
+     "zh": "两个词组成的颜色不做性数配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF082",
+    "label": "agreement",
+    "text": {
+     "en": "Ordinary adjectives always agree with the noun.",
+     "de": "Gewöhnliche Adjektive richten sich immer nach dem Nomen.",
+     "zh": "普通形容词总要和名词一致。"
+    }
+   },
+   "note": {
+    "en": "rose and mauve come from flowers but do agree: des robes roses.",
+    "de": "rose und mauve kommen von Blumen, werden aber angeglichen: des robes roses.",
+    "zh": "rose 和 mauve 虽来自花名，却要配合：des robes roses。"
+   }
+  },
+  {
+   "unit": "fr.gram.AJ07",
+   "label": "tout blanc · toute seule",
+   "gist": {
+    "en": "tout can mean “completely”, or “all” of something.",
+    "de": "tout kann „ganz“ heißen oder „alle“.",
+    "zh": "tout 可以表示“完全”，也可以表示“全部”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tout"
+     },
+     {
+      "slot": {
+       "en": "masculine adjective",
+       "de": "Adjektiv, maskulin",
+       "zh": "阳性形容词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "toute(s)"
+     },
+     {
+      "slot": {
+       "en": "fem. + consonant",
+       "de": "fem. mit Konsonant",
+       "zh": "辅音开头的阴性词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tout"
+     },
+     {
+      "slot": {
+       "en": "fem. + vowel",
+       "de": "fem. mit Vokal",
+       "zh": "元音开头的阴性词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tous / toutes"
+     },
+     {
+      "slot": {
+       "en": "all of them",
+       "de": "alle",
+       "zh": "全部"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "“completely”: tout blanc, toute froissée, toutes neuves",
+     "de": "„ganz“: tout blanc, toute froissée, toutes neuves",
+     "zh": "表示“完全”：tout blanc、toute froissée、toutes neuves"
+    },
+    {
+     "en": "Before a vowel or mute h it stays tout: elle est tout émue",
+     "de": "Vor Vokal oder stummem h bleibt es tout: elle est tout émue",
+     "zh": "元音或哑音 h 前保持 tout：elle est tout émue"
+    },
+    {
+     "en": "“all” agrees with the people or things: ils sont tous là",
+     "de": "„alle“ richtet sich nach dem Bezugswort: ils sont tous là",
+     "zh": "表示“全部”时随所指配合：ils sont tous là"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ07#1",
+     "tl": "La robe que j'ai commandée est arrivée toute froissée, je souhaite l'échanger.",
+     "tr": {
+      "en": "The dress I ordered arrived all creased; I would like to exchange it.",
+      "de": "Das Kleid, das ich bestellt habe, kam ganz zerknittert an, ich möchte es umtauschen.",
+      "zh": "我订的裙子到的时候皱巴巴的，我想换货。"
+     },
+     "clip": "3e0b8681bc6578d9b727e08375d4b88f"
+    },
+    {
+     "ctx": "fr.gram.AJ07#2",
+     "tl": "Ce matin, le jardin était tout blanc à cause de la neige.",
+     "tr": {
+      "en": "This morning, the garden was completely white because of the snow.",
+      "de": "Heute Morgen war der Garten wegen des Schnees ganz weiß.",
+      "zh": "今天早上，花园因为下雪变得一片雪白。"
+     },
+     "clip": "d83059f04254a3053fe2937dd0d842a3"
+    },
+    {
+     "ctx": "fr.gram.AJ07#3",
+     "tl": "Les habitants se sont tous mobilisés contre la fermeture de la poste du quartier.",
+     "tr": {
+      "en": "The residents all mobilised against the closure of the local post office.",
+      "de": "Die Bewohner haben sich alle gegen die Schließung der Post im Viertel eingesetzt.",
+      "zh": "居民们都动员起来，反对关闭本区的邮局。"
+     },
+     "clip": "9bd40db6cfeb6a5c39a6eed8e9f2f931"
+    }
+   ],
+   "match": [
+    "\\b(tout|toute|tous|toutes)\\b"
+   ],
+   "mistake": {
+    "wrong": "Elle a géré la ligne tout seule.",
+    "right": "Elle a géré la ligne toute seule.",
+    "why": {
+     "en": "seule is feminine and starts with a consonant: toute.",
+     "de": "seule ist feminin und beginnt mit Konsonant: toute.",
+     "zh": "seule 是阴性且以辅音开头，要用 toute。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF085",
+    "label": "très",
+    "text": {
+     "en": "très never changes and never means “all”.",
+     "de": "très ändert sich nie und heißt nie „alle“.",
+     "zh": "très 从不变形，也没有“全部”的意思。"
+    }
+   },
+   "note": {
+    "en": "In “ils sont tous là” you hear the final s of tous.",
+    "de": "In „ils sont tous là“ hörst du das s von tous.",
+    "zh": "在 ils sont tous là 中，tous 的 s 要发音。"
+   }
+  },
+  {
+   "unit": "fr.gram.AJ08",
+   "label": "facile à · facile de",
+   "gist": {
+    "en": "After an adjective, choose à or de by what you are talking about.",
+    "de": "Nach dem Adjektiv hängt à oder de davon ab, worum es geht.",
+    "zh": "形容词后用 à 还是 de，取决于句子在说什么。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "est facile à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est facile de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "slot": {
+       "en": "object",
+       "de": "Objekt",
+       "zh": "宾语"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The subject is what you read, use, drink: use à",
+     "de": "Das Subjekt ist das, was man liest, nutzt, trinkt: à",
+     "zh": "主语就是被读、被用、被喝的东西：用 à"
+    },
+    {
+     "en": "Impersonal il est: the action follows, use de",
+     "de": "Unpersönliches il est: die Handlung folgt, also de",
+     "zh": "无人称 il est 引出后面的动作：用 de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AJ08#1",
+     "tl": "Mon ami trouvait ce roman difficile à lire en version originale.",
+     "tr": {
+      "en": "My friend found this novel hard to read in the original.",
+      "de": "Mein Freund fand diesen Roman im Original schwer zu lesen.",
+      "zh": "我朋友觉得这本小说的原版很难读。"
+     },
+     "clip": "2519490f25a02d5bd5f3c4edf02043fb"
+    },
+    {
+     "ctx": "fr.gram.AJ08#2",
+     "tl": "Il est de plus en plus difficile d'obtenir un rendez-vous chez un médecin.",
+     "tr": {
+      "en": "It is getting harder and harder to get a doctor's appointment.",
+      "de": "Es wird immer schwieriger, einen Arzttermin zu bekommen.",
+      "zh": "预约看医生越来越难了。"
+     },
+     "clip": "23f9410f6b0e40b0c389894d376f4997"
+    },
+    {
+     "ctx": "fr.gram.AJ08#3",
+     "tl": "Franchement, cet appareil est super facile à utiliser.",
+     "tr": {
+      "en": "Honestly, this device is really easy to use.",
+      "de": "Ehrlich, dieses Gerät ist super einfach zu bedienen.",
+      "zh": "说真的，这台设备用起来超级简单。"
+     },
+     "clip": "f941d0f4000ab0867ec3cb36c9b05635"
+    }
+   ],
+   "match": [
+    "(difficile|facile|impossible) (à |de |d')"
+   ],
+   "mistake": {
+    "wrong": "Ce texte est facile de comprendre.",
+    "right": "Ce texte est facile à comprendre.",
+    "why": {
+     "en": "ce texte is what gets understood, so use à.",
+     "de": "ce texte ist das, was verstanden wird, also à.",
+     "zh": "ce texte 是被理解的对象，所以用 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF085",
+    "label": "très facile",
+    "text": {
+     "en": "très only strengthens the adjective; à or de stays.",
+     "de": "très verstärkt nur das Adjektiv; à oder de bleibt.",
+     "zh": "très 只加强形容词，à 或 de 不受影响。"
+    }
+   },
+   "note": {
+    "en": "In speech c'est often replaces il est: c'est difficile de trouver un taxi.",
+    "de": "Gesprochen steht oft c'est statt il est: c'est difficile de trouver un taxi.",
+    "zh": "口语里常用 c'est 代替 il est：c'est difficile de trouver un taxi。"
+   }
+  },
+  {
+   "unit": "fr.gram.FRP02",
+   "label": "un monde fou · mourir de faim",
+   "gist": {
+    "en": "Lively everyday ways to exaggerate.",
+    "de": "Lebhafte Wendungen aus dem Alltag zum Übertreiben.",
+    "zh": "日常口语里生动的夸张说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "un monde fou"
+     },
+     {
+      "slot": {
+       "en": "= a huge crowd",
+       "de": "= sehr viele Leute",
+       "zh": "= 人山人海"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "mourir de"
+     },
+     {
+      "tl": "faim / chaud / froid"
+     }
+    ],
+    [
+     {
+      "tl": "archi- / hyper-"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je suis crevé(e)"
+     },
+     {
+      "slot": {
+       "en": "= worn out",
+       "de": "= völlig kaputt",
+       "zh": "= 累垮了"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Not word for word: they mean “very” or “a lot”",
+     "de": "Nicht wörtlich nehmen: Gemeint ist „sehr“ oder „viel“",
+     "zh": "不能照字面理解，意思是“非常”或“很多”"
+    },
+    {
+     "en": "mourir de takes no article: je meurs de faim",
+     "de": "mourir de steht ohne Artikel: je meurs de faim",
+     "zh": "mourir de 后不加冠词：je meurs de faim"
+    },
+    {
+     "en": "Good with friends and colleagues, not in formal letters",
+     "de": "Gut unter Freunden und Kollegen, nicht im förmlichen Brief",
+     "zh": "朋友同事间可用，正式信函里不用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP02#1",
+     "tl": "Le nouveau restaurant du quartier attire un monde fou depuis son ouverture.",
+     "tr": {
+      "en": "The new restaurant in the neighbourhood has been drawing crazy crowds since it opened.",
+      "de": "Das neue Restaurant im Viertel zieht seit seiner Eröffnung irre viele Leute an.",
+      "zh": "附近新开的餐厅自开业以来人山人海。"
+     },
+     "clip": "813d40c71a68a949e8fdbaf9d4f27cfa"
+    },
+    {
+     "ctx": "fr.gram.FRP02#3",
+     "tl": "Avec cette canicule, je meurs de chaud dans le bureau, pas vous?",
+     "tr": {
+      "en": "With this heatwave, I'm dying of heat in the office, aren't you?",
+      "de": "Bei dieser Hitzewelle sterbe ich im Büro vor Hitze, Sie nicht?",
+      "zh": "这么热的天，我在办公室里快热死了，你们不热吗？"
+     },
+     "clip": "3397e946ac36b617767c36580b5a1f75"
+    },
+    {
+     "ctx": "fr.gram.FRP02#4",
+     "tl": "La boulangerie d'en face est archi-pleine le dimanche matin.",
+     "tr": {
+      "en": "The bakery opposite is absolutely packed on Sunday mornings.",
+      "de": "Die Bäckerei gegenüber ist am Sonntagmorgen total überfüllt.",
+      "zh": "对面的面包店周日早上挤得满满的。"
+     },
+     "clip": "8dc7bf83adc2668551bc718cbef825d3"
+    }
+   ],
+   "match": [
+    "(monde fou|meurs de|archi)"
+   ],
+   "mistake": {
+    "wrong": "Il y avait un fou monde au marché.",
+    "right": "Il y avait un monde fou au marché.",
+    "why": {
+     "en": "In this expression fou follows monde.",
+     "de": "In dieser Wendung steht fou nach monde.",
+     "zh": "这个固定说法里 fou 放在 monde 后面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF085",
+    "label": "très, beaucoup",
+    "text": {
+     "en": "très and beaucoup are neutral and fit any situation.",
+     "de": "très und beaucoup sind neutral und passen überall.",
+     "zh": "très 和 beaucoup 是中性说法，任何场合都能用。"
+    }
+   },
+   "note": {
+    "en": "crevé is familiar; in a neutral setting say très fatigué.",
+    "de": "crevé ist umgangssprachlich; neutral sagst du très fatigué.",
+    "zh": "crevé 是口语说法，中性场合说 très fatigué。"
+   }
+  }
+ ]
+}

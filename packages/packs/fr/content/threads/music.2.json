@@ -1,0 +1,933 @@
+{
+ "version": 1,
+ "topic": "music",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "musique-en-travaillant",
+   "level": "A1",
+   "title": [
+    "Musique en faisant autre chose",
+    "Music while doing something else",
+    "Musik nebenbei",
+    "边做事边听音乐"
+   ],
+   "opener": {
+    "examples": [
+     "j'écoute de la musique en travaillant",
+     "je travaille avec de la musique",
+     "j'écoute de la musique quand je cuisine",
+     "j'écoute la radio le matin",
+     "je mets de la musique pour ranger",
+     "j'écoute de la musique dans le bus",
+     "j'écoute de la musique en marchant",
+     "je fais du sport avec de la musique",
+     "j'aime la musique en fond"
+    ],
+    "react": [
+     [
+      "Pareil pour moi, il me faut de la musique !",
+      "Same for me, I need music!",
+      "Geht mir auch so, ich brauche Musik!",
+      "我也一样，得有音乐！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Le silence, c’est bien aussi.",
+      "Silence is good too.",
+      "Stille ist auch schön.",
+      "安静也不错。"
+     ]
+    ],
+    "keys": [
+     [
+      "musique",
+      "radio",
+      "playlist",
+      "morceaux",
+      "chansons"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu mets quoi, comme musique ?",
+       "And what kind of music do you put on?",
+       "Und was für Musik machst du an?",
+       "你一般放什么音乐？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est du rock, du jazz, autre chose ?",
+       "Is it rock, jazz, something else?",
+       "Ist es Rock, Jazz oder etwas anderes?",
+       "是摇滚、爵士，还是别的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "du jazz",
+        "de la musique douce",
+        "du classique",
+        "de la musique calme",
+        "de la musique classique",
+        "de la musique relaxante",
+        "du piano",
+        "des chansons douces",
+        "de la musique douce et calme",
+        "du jazz doux",
+        "la musique classique",
+        "des chansons tranquilles"
+       ],
+       "react": [
+        [
+         "Oh, c’est doux, ça.",
+         "Oh, that is gentle.",
+         "Oh, das ist schön sanft.",
+         "哦，很柔和。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "lively",
+       "examples": [
+        "du rock",
+        "de la pop",
+        "du rap",
+        "de la musique rapide",
+        "de l'électro",
+        "du hip-hop",
+        "de la musique dynamique",
+        "de la musique entraînante",
+        "du funk",
+        "du métal",
+        "de la salsa",
+        "des tubes"
+       ],
+       "react": [
+        [
+         "Avec ça, on ne s’endort pas !",
+         "You do not fall asleep with that!",
+         "Dabei schläft man nicht ein!",
+         "听这个可不会睡着！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "de tout",
+        "un peu de tout",
+        "ça dépend",
+        "selon l'humeur",
+        "la radio",
+        "ce qui passe",
+        "de la variété",
+        "des playlists",
+        "ce que j'aime",
+        "ça change",
+        "un mélange",
+        "de la musique française"
+       ],
+       "react": [
+        [
+         "C’est bien, on a toujours une surprise.",
+         "That is nice, there is always a surprise.",
+         "Schön, da gibt es immer eine Überraschung.",
+         "挺好，总有惊喜。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, des chansons françaises, et je chante faux !",
+       "French songs for me, and I sing out of tune!",
+       "Bei mir französische Lieder, und ich singe schief!",
+       "我听法语歌，还唱得跑调！"
+      ]
+     ],
+     "taken": [
+      [
+       "Oh, je veux bien écouter ça avec toi !",
+       "Oh, I would like to listen to that with you!",
+       "Oh, das würde ich gern mit dir anhören!",
+       "哦，我想跟你一起听！"
+      ],
+      [
+       "Ça change la journée, un peu de musique.",
+       "A little music changes the day.",
+       "Ein bisschen Musik macht den Tag anders.",
+       "有点音乐，一天都不一样。"
+      ],
+      [
+       "Inès met la même chose à la boutique !",
+       "Inès plays the same at the shop!",
+       "Inès macht im Laden dasselbe an!",
+       "伊内丝在店里也放这个！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et les paroles, ça te gêne ?",
+       "And do lyrics bother you?",
+       "Und stört dich der Text?",
+       "有歌词会打扰你吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu préfères la musique sans paroles ?",
+       "Do you prefer music without lyrics?",
+       "Magst du lieber Musik ohne Text?",
+       "你更喜欢没有歌词的音乐吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "ok",
+       "examples": [
+        "non",
+        "non, pas du tout",
+        "ça ne me gêne pas",
+        "pas du tout",
+        "aucun problème",
+        "ça va",
+        "non, ça va",
+        "pas de problème",
+        "j'aime les paroles",
+        "au contraire",
+        "non, j'aime ça",
+        "je chante avec"
+       ],
+       "react": [
+        [
+         "Tu as de la chance, moi, je m’arrête et je chante !",
+         "Lucky you, I stop and sing!",
+         "Du hast es gut, ich höre auf und singe!",
+         "真好，我可是会停下来唱的！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "bother",
+       "examples": [
+        "oui",
+        "oui, ça me gêne",
+        "oui, un peu",
+        "ça me dérange",
+        "je préfère sans paroles",
+        "je préfère les instruments",
+        "je préfère l'instrumental",
+        "oui, je me déconcentre",
+        "je me déconcentre",
+        "oui, je m'arrête pour écouter",
+        "oui, surtout quand je lis",
+        "je préfère le piano"
+       ],
+       "react": [
+        [
+         "Oui, on écoute l’histoire et on ne fait plus rien !",
+         "Yes, you listen to the story and do nothing else!",
+         "Ja, man hört der Geschichte zu und macht nichts mehr!",
+         "对，一听歌词就什么都不干了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Un peu : je chante, et j’oublie mon travail !",
+       "A little: I sing, and I forget my work!",
+       "Ein bisschen: Ich singe und vergesse die Arbeit!",
+       "有一点：我一唱就忘了干活！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça dépend du travail, je crois.",
+       "It depends on the work, I think.",
+       "Das hängt von der Arbeit ab, glaube ich.",
+       "我觉得要看做什么事。"
+      ],
+      [
+       "Et pour la vaisselle, il faut chanter !",
+       "And for the washing-up you have to sing!",
+       "Und beim Abwasch muss man singen!",
+       "洗碗的时候一定得唱歌！"
+      ],
+      [
+       "Le piano, pour travailler, c’est l’idéal.",
+       "The piano is ideal for working.",
+       "Klavier ist zum Arbeiten ideal.",
+       "工作时听钢琴最合适。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chanter",
+   "level": "A1",
+   "title": [
+    "Chanter",
+    "Singing",
+    "Singen",
+    "唱歌"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime chanter",
+     "je chante sous la douche",
+     "je chante faux",
+     "je chante dans ma voiture",
+     "je chante en français",
+     "je chante tout le temps",
+     "je chante dans la cuisine",
+     "j'adore chanter avec mes amis",
+     "je chante pour moi"
+    ],
+    "react": [
+     [
+      "Haha, on va faire un duo !",
+      "Haha, we will sing a duet!",
+      "Haha, wir singen ein Duett!",
+      "哈哈，我们来个二重唱！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Pas de souci, je chante pour deux !",
+      "No problem, I sing enough for two!",
+      "Kein Problem, ich singe für zwei!",
+      "没关系，我唱两人份的！"
+     ]
+    ],
+    "keys": [
+     [
+      "chante",
+      "chanter",
+      "chanson",
+      "voix"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et quelqu’un t’écoute ?",
+       "And does anybody listen to you?",
+       "Und hört dir jemand zu?",
+       "有人听你唱吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu chantes devant des gens ?",
+       "Do you sing in front of people?",
+       "Singst du vor Leuten?",
+       "你会在别人面前唱吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "nobody",
+       "examples": [
+        "non",
+        "personne",
+        "non, personne",
+        "jamais",
+        "non, jamais",
+        "heureusement non",
+        "je chante seul chez moi",
+        "non, je chante doucement",
+        "non, c'est pour moi",
+        "juste moi",
+        "non, j'ai honte"
+       ],
+       "react": [
+        [
+         "Alors, tu peux chanter très fort !",
+         "Then you can sing very loudly!",
+         "Dann kannst du ganz laut singen!",
+         "那你可以放声大唱！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "someone",
+       "examples": [
+        "oui",
+        "mes amis",
+        "ma famille",
+        "mes voisins",
+        "oui, mes voisins",
+        "mon chat",
+        "mon chien",
+        "oui, mes enfants",
+        "ma sœur",
+        "mon mari",
+        "ma femme",
+        "oui, parfois",
+        "tout le monde",
+        "mes collègues"
+       ],
+       "react": [
+        [
+         "Oh, un vrai public !",
+         "Oh, a real audience!",
+         "Oh, ein echtes Publikum!",
+         "哦，还有真正的观众！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, c’est le chat d’Odette. Il s’en va toujours !",
+       "For me it is Odette's cat. It always leaves!",
+       "Bei mir ist es Odettes Katze. Sie geht immer weg!",
+       "听我唱的是奥黛特的猫，它总是走开！"
+      ]
+     ],
+     "taken": [
+      [
+       "Chanter, ça fait du bien !",
+       "Singing does you good!",
+       "Singen tut gut!",
+       "唱歌让人舒服！"
+      ],
+      [
+       "Dans ma cuisine, je suis une star !",
+       "In my kitchen I am a star!",
+       "In meiner Küche bin ich ein Star!",
+       "在我厨房里，我可是明星！"
+      ],
+      [
+       "Pour ça, la douche, c’est la meilleure salle !",
+       "For that, the shower is the best venue!",
+       "Dafür ist die Dusche der beste Saal!",
+       "要唱歌，浴室是最好的舞台！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu connais bien les paroles ?",
+       "And do you know the lyrics well?",
+       "Und kannst du den Text gut?",
+       "歌词你记得熟吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu sais toutes les paroles, ou tu inventes ?",
+       "Do you know all the words, or do you make them up?",
+       "Kannst du den ganzen Text, oder erfindest du ihn?",
+       "歌词你都会，还是自己编？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, par cœur",
+        "toujours",
+        "oui, toutes",
+        "oui, la plupart",
+        "oui, presque toutes",
+        "bien sûr",
+        "oui, je les connais",
+        "oui, je les sais",
+        "oui, tout par cœur",
+        "je les connais toutes",
+        "oui, sans faute"
+       ],
+       "react": [
+        [
+         "Quelle mémoire !",
+         "What a memory!",
+         "Was für ein Gedächtnis!",
+         "记性真好！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas toujours",
+        "pas vraiment",
+        "j'invente",
+        "j'invente les paroles",
+        "je fredonne",
+        "je chante «la la la»",
+        "la moitié",
+        "un peu",
+        "pas du tout",
+        "non, seulement le refrain",
+        "seulement le refrain",
+        "je connais pas les paroles",
+        "je ne connais pas les paroles"
+       ],
+       "react": [
+        [
+         "Haha, moi aussi, je fais « la la la » !",
+         "Haha, I go \"la la la\" too!",
+         "Haha, ich singe auch „la la la“!",
+         "哈哈，我也是“啦啦啦”！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Non, j’invente la moitié, et je suis fière de moi !",
+       "No, I make up half, and I am proud of myself!",
+       "Nein, die Hälfte erfinde ich, und ich bin stolz auf mich!",
+       "不，一半是我编的，我还挺得意！"
+      ]
+     ],
+     "taken": [
+      [
+       "Et pour apprendre une langue, c’est super !",
+       "And it is great for learning a language!",
+       "Und zum Sprachenlernen ist das toll!",
+       "学语言也特别有用！"
+      ],
+      [
+       "Le refrain, ça suffit pour faire la fête !",
+       "The chorus is enough for a party!",
+       "Der Refrain reicht zum Feiern!",
+       "会唱副歌就够热闹了！"
+      ],
+      [
+       "Un jour, on chante ensemble !",
+       "One day we will sing together!",
+       "Eines Tages singen wir zusammen!",
+       "哪天我们一起唱！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-groupe",
+   "level": "A2",
+   "title": [
+    "Un groupe, un chanteur",
+    "A band, a singer",
+    "Eine Band, ein Sänger",
+    "一支乐队，一位歌手"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un groupe préféré",
+     "j'adore ce groupe",
+     "j'écoute beaucoup ce groupe",
+     "j'ai une chanteuse préférée",
+     "je suis fan de ce groupe",
+     "mon groupe préféré vient d'Angleterre",
+     "j'ai découvert un nouveau groupe",
+     "j'aime beaucoup ce chanteur",
+     "je suis fan d'une chanteuse"
+    ],
+    "react": [
+     [
+      "Ah, je sens que tu connais tous les titres !",
+      "Ah, I bet you know every song!",
+      "Ah, du kennst bestimmt alle Songs!",
+      "啊，你肯定每首歌都知道！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "groupe",
+      "chanteur",
+      "chanteuse",
+      "artiste",
+      "band",
+      "fan"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est quoi, comme musique ?",
+       "And what kind of music is it?",
+       "Und was ist das für Musik?",
+       "是什么风格的音乐？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est plutôt rock, plutôt calme, ou fait pour danser ?",
+       "Is it more rock, more quiet, or made for dancing?",
+       "Eher rockig, eher ruhig oder zum Tanzen?",
+       "偏摇滚、偏安静，还是适合跳舞的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "rock",
+       "examples": [
+        "du rock",
+        "du rock et du blues",
+        "rock",
+        "du métal",
+        "du punk",
+        "guitares électriques",
+        "du rock alternatif",
+        "du hard rock",
+        "du folk rock",
+        "de la pop-rock",
+        "du blues",
+        "du rock indépendant"
+       ],
+       "react": [
+        [
+         "Ah, il faut mettre le son bien fort, alors !",
+         "Ah, then you have to turn it up loud!",
+         "Ah, das muss man richtig laut aufdrehen!",
+         "啊，那得把音量开大！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "soft",
+       "examples": [
+        "doux",
+        "calme",
+        "tranquille",
+        "de la pop douce",
+        "de la pop",
+        "de la folk",
+        "des ballades",
+        "des chansons douces",
+        "acoustique",
+        "du jazz",
+        "de la musique douce",
+        "de la bossa nova"
+       ],
+       "react": [
+        [
+         "Oh, c’est pour les dimanches de pluie, ça. J’adore.",
+         "Oh, that is for rainy Sundays. I love it.",
+         "Oh, das ist was für verregnete Sonntage. Liebe ich.",
+         "哦，适合下雨的星期天，我喜欢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "dansant",
+        "du rap",
+        "de l'électro",
+        "du hip-hop",
+        "des rythmes",
+        "de la danse",
+        "de la dance",
+        "de la salsa",
+        "du funk",
+        "du reggae",
+        "des rythmes latins",
+        "de la musique pour danser"
+       ],
+       "react": [
+        [
+         "Impossible de rester sur sa chaise, avec ça !",
+         "You cannot stay in your chair with that!",
+         "Da kann man unmöglich sitzen bleiben!",
+         "听这个根本坐不住！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "J’ai un faible pour les voix un peu cassées, avec une guitare toute simple.",
+       "I have a soft spot for slightly husky voices with a plain guitar.",
+       "Ich habe eine Schwäche für leicht raue Stimmen mit einer ganz einfachen Gitarre.",
+       "我偏爱有点沙哑的嗓音，配上简单的吉他。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je vais l’écouter ce soir en faisant la cuisine.",
+       "I will listen to it tonight while I cook.",
+       "Das höre ich mir heute Abend beim Kochen an.",
+       "今晚做饭时我就听听。"
+      ],
+      [
+       "Je ne connais pas encore, mais tu me donnes envie !",
+       "I do not know it yet, but you make me want to!",
+       "Kenne ich noch nicht, aber du machst mich neugierig!",
+       "我还不熟，不过你说得我想听了！"
+      ],
+      [
+       "C’est difficile à décrire, la musique, il faut l’écouter.",
+       "Music is hard to describe, you have to listen to it.",
+       "Musik ist schwer zu beschreiben, man muss sie hören.",
+       "音乐很难形容，得去听。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu as découvert ça comment ?",
+       "And how did you discover it?",
+       "Und wie bist du darauf gekommen?",
+       "你是怎么发现的？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un t’en a parlé, ou c’était par hasard ?",
+       "Did somebody tell you about it, or was it by chance?",
+       "Hat dir jemand davon erzählt, oder war es Zufall?",
+       "是有人推荐，还是偶然发现的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "friend",
+       "examples": [
+        "un ami",
+        "une amie",
+        "des amis",
+        "mon copain",
+        "ma copine",
+        "mes amis",
+        "par un ami",
+        "ma sœur",
+        "mon frère",
+        "mes parents",
+        "ma mère",
+        "mon père",
+        "un collègue",
+        "ma cousine"
+       ],
+       "react": [
+        [
+         "Il faut le garder, quelqu’un qui a si bon goût !",
+         "Keep someone with such good taste!",
+         "So jemanden mit gutem Geschmack musst du dir warmhalten!",
+         "品味这么好的人，可要好好珍惜！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "media",
+       "examples": [
+        "à la radio",
+        "sur internet",
+        "sur la radio",
+        "à la télévision",
+        "dans un film",
+        "sur YouTube",
+        "dans une série",
+        "sur une playlist",
+        "en ligne",
+        "sur les réseaux",
+        "dans une publicité",
+        "à la télé"
+       ],
+       "react": [
+        [
+         "Ah oui, une chanson passe, et on cherche le nom tout de suite !",
+         "Ah yes, a song comes on and you look up the name at once!",
+         "Ah ja, ein Lied läuft, und man sucht sofort den Namen!",
+         "啊对，一听到就赶紧去查歌名！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "place",
+       "examples": [
+        "à un concert",
+        "dans un café",
+        "dans un bar",
+        "à l'école",
+        "en voyage",
+        "à un festival",
+        "dans un magasin",
+        "dans la rue",
+        "dans un restaurant",
+        "lors d'une fête",
+        "dans un magasin de disques",
+        "chez un ami"
+       ],
+       "react": [
+        [
+         "Oh, ce sont les meilleures découvertes, celles-là.",
+         "Oh, those are the best discoveries.",
+         "Oh, das sind die besten Entdeckungen.",
+         "哦，这样的发现最棒了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "place"
+     ],
+     "back": [
+      [
+       "Chez moi, c’est toujours Léa. Ma sœur m’envoie des disques par la poste !",
+       "With me it is always Léa. My sister sends me records in the post!",
+       "Bei mir ist es immer Léa. Meine Schwester schickt mir Platten mit der Post!",
+       "我总是靠蕾雅，妹妹会给我寄唱片！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je connais ça : la première écoute, et on ne lâche plus !",
+       "I know that: one listen and you cannot let go!",
+       "Das kenne ich: einmal gehört, und man kommt nicht mehr davon los!",
+       "我懂：听一次就放不下了！"
+      ],
+      [
+       "Je le dirai à Léa, elle cherche toujours de nouveaux noms.",
+       "I will tell Léa, she is always looking for new names.",
+       "Das sage ich Léa, sie sucht immer neue Namen.",
+       "我告诉蕾雅，她总在找新歌手。"
+      ],
+      [
+       "Le jour où ils passent à Lyon, on y va ensemble !",
+       "The day they play in Lyon, we go together!",
+       "Wenn sie mal in Lyon spielen, gehen wir zusammen hin!",
+       "哪天来里昂演出，我们一起去！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

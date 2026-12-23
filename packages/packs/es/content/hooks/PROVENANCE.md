@@ -23,3 +23,5 @@ Source: `tools/content-pipeline/generated/es/hooks.json` (prompt `hooks@1`), bui
 - Terminator 2: Judgment Day — film, 1991
 - Vamos a la playa — song, 1983
 - Vivir mi vida — song
+
+- **Station themes 2026-12-09 (stations brief).** Ten session themes, one per trip stop (Tarragona, Barcelona, Zaragoza, Córdoba, Sevilla, Cancún, Valladolid, Chichén Itzá, Izamal, Mérida), point at new floor scenes es.scene.013–023 and culture items es.cul.017–051 in `tools/content-pipeline/generated/es/floor-refill.json`; they reach `content/floor/*.json` with the next `seed/assemble.ts es` run. Own content, AI-drafted, unreviewed; facts as in `content/journey/PROVENANCE.md` ("Trip stations 2026-12-09"). No works named, no media.

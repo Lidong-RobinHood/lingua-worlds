@@ -1,0 +1,905 @@
+{
+ "version": 1,
+ "topic": "sport",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "faire-du-sport",
+   "level": "A1",
+   "title": [
+    "Un peu de sport",
+    "A bit of sport",
+    "Ein bisschen Sport",
+    "做点运动"
+   ],
+   "opener": {
+    "examples": [
+     "je fais du sport",
+     "je fais du sport le week-end",
+     "je fais du sport deux fois par semaine",
+     "j'aime le sport",
+     "je fais un peu de sport",
+     "je suis actif",
+     "je fais du sport avec des amis",
+     "je fais du sport tous les jours"
+    ],
+    "react": [
+     [
+      "Bravo ! Moi, je marche, et c’est tout !",
+      "Well done! I walk, and that is all!",
+      "Bravo! Ich gehe spazieren, und das war’s!",
+      "真棒！我只走走路，就这样！"
+     ]
+    ],
+    "keys": [
+     [
+      "sport",
+      "sportif",
+      "sportive",
+      "actif",
+      "exercice",
+      "entraînement"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu fais quoi, comme sport ?",
+       "And what sport do you do?",
+       "Und was für Sport machst du?",
+       "你做什么运动？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un sport d’équipe, ou plutôt seul ?",
+       "Is it a team sport, or more on your own?",
+       "Ist es ein Mannschaftssport oder eher allein?",
+       "是团队运动，还是一个人练？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "ball",
+       "examples": [
+        "du football",
+        "du foot",
+        "du basket",
+        "du tennis",
+        "du volley",
+        "du handball",
+        "je joue au foot",
+        "un sport d'équipe",
+        "du rugby",
+        "je joue au tennis",
+        "du badminton"
+       ],
+       "react": [
+        [
+         "Oh, à plusieurs, c’est plus drôle !",
+         "Oh, with other people it is more fun!",
+         "Oh, zusammen macht es mehr Spaß!",
+         "哦，人多更有意思！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "outside",
+       "examples": [
+        "je cours",
+        "de la marche",
+        "je marche",
+        "du vélo",
+        "de la course",
+        "je fais du vélo",
+        "de la randonnée",
+        "du jogging",
+        "du ski",
+        "je fais de la course à pied"
+       ],
+       "react": [
+        [
+         "Je veux bien te suivre, mais lentement !",
+         "I will gladly follow you, but slowly!",
+         "Ich komme gern mit, aber langsam!",
+         "我很乐意跟着你，不过得慢点！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "gym",
+       "examples": [
+        "de la gym",
+        "du yoga",
+        "de la musculation",
+        "je vais à la salle",
+        "du fitness",
+        "de la danse",
+        "du pilates",
+        "du judo",
+        "de la boxe",
+        "plutôt seul"
+       ],
+       "react": [
+        [
+         "Waouh, moi, je resterais près de la porte !",
+         "Wow, I would stay close to the door!",
+         "Wow, ich würde nah an der Tür bleiben!",
+         "哇，换我就待在门口了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "swim",
+       "examples": [
+        "de la natation",
+        "je nage",
+        "je vais à la piscine",
+        "de la natation, surtout",
+        "nager"
+       ],
+       "react": [
+        [
+         "Dans l’eau, au moins, on n’a jamais trop chaud.",
+         "In the water at least you never get too hot.",
+         "Im Wasser wird einem wenigstens nie zu heiß.",
+         "在水里至少不会太热。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, une heure de marche au bord de la Saône.",
+       "Me, an hour’s walk by the Saône.",
+       "Ich gehe eine Stunde an der Saône spazieren.",
+       "我沿着索恩河走一小时。"
+      ]
+     ],
+     "taken": [
+      [
+       "Chez nous, la sportive, c’est Léa, elle ne s’arrête jamais.",
+       "In our family the sporty one is Léa, she never stops.",
+       "Bei uns ist die Sportliche Léa, sie hört nie auf.",
+       "我们家的运动健将是蕾雅，她从不停。"
+      ],
+      [
+       "Hugo court partout, à six ans, c’est son sport.",
+       "Hugo runs everywhere, at six that is his sport.",
+       "Hugo rennt überall hin, mit sechs ist das sein Sport.",
+       "雨果到处跑，六岁了，这就是他的运动。"
+      ],
+      [
+       "Mon sport, c’est surtout de monter la colline avec mes courses.",
+       "My sport is mostly climbing the hill with my shopping.",
+       "Mein Sport ist vor allem, mit meinen Einkäufen den Hügel hochzusteigen.",
+       "我的运动，主要是拎着买的东西爬山坡。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça te fait du bien ?",
+       "And does it do you good?",
+       "Und tut es dir gut?",
+       "这样对你有好处吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu te sens mieux après ?",
+       "Do you feel better afterwards?",
+       "Fühlst du dich danach besser?",
+       "之后你会觉得好一些吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, ça me fait du bien",
+        "je me sens mieux",
+        "oui, après je suis détendu",
+        "oui, je suis en forme",
+        "oui, j'adore ça",
+        "ça me détend"
+       ],
+       "react": [
+        [
+         "Et la nuit, on dort mieux !",
+         "And at night you sleep better!",
+         "Und nachts schläft man besser!",
+         "晚上还睡得更香！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, je suis fatigué",
+        "je suis fatigué après",
+        "non, ça fait mal",
+        "pas toujours",
+        "j'aime pas",
+        "non, pas du tout"
+       ],
+       "react": [
+        [
+         "Ah oui, parfois, on a surtout envie du canapé !",
+         "Ah yes, sometimes all you want is the sofa!",
+         "Ja, manchmal will man vor allem aufs Sofa!",
+         "是啊，有时候最想要的就是沙发！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Oui, après une marche, je dors comme une pierre.",
+       "Yes, after a walk I sleep like a stone.",
+       "Ja, nach einem Spaziergang schlafe ich wie ein Stein.",
+       "会，走完路我睡得特别沉。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, un petit tour dehors, et mes idées sont rangées !",
+       "A little walk outside, and my thoughts are tidy!",
+       "Ein kleiner Spaziergang draußen, und meine Gedanken sind sortiert!",
+       "出去走一小圈，我的思绪就理顺了！"
+      ],
+      [
+       "Après l’effort, le thé a meilleur goût, c’est mon avis.",
+       "After exercise tea tastes better, that is my view.",
+       "Nach der Anstrengung schmeckt der Tee besser, finde ich.",
+       "运动之后茶更好喝，这是我的看法。"
+      ],
+      [
+       "Moi, après, j’ai surtout très faim !",
+       "Afterwards I am mostly very hungry!",
+       "Danach habe ich vor allem großen Hunger!",
+       "我运动完主要是特别饿！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sport-prefere",
+   "level": "A1",
+   "title": [
+    "Mon sport préféré",
+    "My favourite sport",
+    "Mein Lieblingssport",
+    "我最爱的运动"
+   ],
+   "opener": {
+    "examples": [
+     "mon sport préféré, c'est le football",
+     "j'adore la natation",
+     "j'aime le tennis",
+     "mon sport, c'est la course",
+     "je joue au basket",
+     "j'adore le vélo",
+     "je joue au tennis",
+     "j'aime le rugby"
+    ],
+    "react": [
+     [
+      "Oh, moi, je suis nulle, mais j’aime regarder !",
+      "Oh, I am hopeless at it, but I like watching!",
+      "Oh, ich bin schlecht darin, aber ich schaue gern zu!",
+      "哦，我不擅长，不过喜欢看！"
+     ]
+    ],
+    "keys": [
+     [
+      "football",
+      "foot",
+      "natation",
+      "tennis",
+      "course",
+      "basket",
+      "yoga",
+      "vélo",
+      "rugby",
+      "volley",
+      "danse"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu en fais depuis longtemps ?",
+       "Have you done it for a long time?",
+       "Machst du es schon lange?",
+       "你做这个很久了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça fait longtemps que tu en fais ?",
+       "Is it a long time since you started?",
+       "Machst du das schon lange?",
+       "你从什么时候开始的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "depuis dix ans",
+        "depuis toujours",
+        "depuis l'enfance",
+        "depuis longtemps",
+        "depuis petit",
+        "depuis cinq ans",
+        "depuis mon enfance",
+        "oui, longtemps"
+       ],
+       "react": [
+        [
+         "Oh là là, tu es presque pro !",
+         "Wow, you are almost a pro!",
+         "Oh là là, du bist ja fast Profi!",
+         "哇，你都快成专业的了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "short",
+       "examples": [
+        "depuis un an",
+        "depuis peu",
+        "depuis quelques mois",
+        "depuis l'année dernière",
+        "je commence",
+        "depuis deux mois",
+        "récemment",
+        "non, pas longtemps"
+       ],
+       "react": [
+        [
+         "Le début, c’est toujours le plus amusant !",
+         "The beginning is always the most fun!",
+         "Der Anfang macht immer am meisten Spaß!",
+         "刚开始总是最好玩的！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount"
+     ],
+     "back": [
+      [
+       "Moi, la marche, depuis que je tiens debout !",
+       "Walking for me, ever since I could stand!",
+       "Bei mir das Gehen, seit ich stehen kann!",
+       "我嘛，走路，从会站起来就开始了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Léa, elle, a commencé la marche en montagne à douze ans.",
+       "Léa started mountain walking at twelve.",
+       "Léa hat mit zwölf mit dem Bergwandern angefangen.",
+       "蕾雅十二岁就开始爬山了。"
+      ],
+      [
+       "Je m’y mets toujours trop tard, mais je m’y mets !",
+       "I always start too late, but I do start!",
+       "Ich fange immer zu spät an, aber ich fange an!",
+       "我总是开始得太晚，不过我会开始！"
+      ],
+      [
+       "Hugo veut jouer au ballon avec moi tous les week-ends !",
+       "Hugo wants to play ball with me every weekend!",
+       "Hugo will jedes Wochenende mit mir Ball spielen!",
+       "雨果每个周末都要我陪他踢球！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Qu’est-ce que tu aimes dans ce sport ?",
+       "What do you like about this sport?",
+       "Was magst du an diesem Sport?",
+       "你喜欢这项运动的什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est quoi, le meilleur dans ce sport ?",
+       "What is the best thing about this sport?",
+       "Was ist das Beste an diesem Sport?",
+       "这项运动最好的地方是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fun",
+       "examples": [
+        "c'est amusant",
+        "l'ambiance",
+        "jouer",
+        "m'amuser",
+        "les amis",
+        "l'équipe",
+        "l'esprit d'équipe",
+        "la bonne humeur"
+       ],
+       "react": [
+        [
+         "Et après, on mange tous ensemble !",
+         "And afterwards everybody eats together!",
+         "Und danach essen alle zusammen!",
+         "之后还能一起吃饭！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "body",
+       "examples": [
+        "bouger",
+        "me sentir bien",
+        "la forme",
+        "l'énergie",
+        "la sensation",
+        "courir",
+        "l'effort",
+        "respirer"
+       ],
+       "react": [
+        [
+         "Oui, on oublie tout le reste !",
+         "Yes, you forget everything else!",
+         "Ja, dabei vergisst man alles andere!",
+         "对，别的全忘了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "win",
+       "examples": [
+        "gagner",
+        "la compétition",
+        "les matchs",
+        "le défi",
+        "progresser",
+        "battre mon record",
+        "la victoire",
+        "faire mieux"
+       ],
+       "react": [
+        [
+         "Haha, alors, je ne joue pas contre toi !",
+         "Haha, then I will not play against you!",
+         "Haha, dann spiele ich nicht gegen dich!",
+         "哈哈，那我可不跟你比！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, quand je marche, j’aime surtout ne penser à rien.",
+       "When I walk, I like most of all not thinking about anything.",
+       "Beim Gehen mag ich am liebsten, an nichts zu denken.",
+       "我走路的时候，最喜欢什么都不想。"
+      ]
+     ],
+     "taken": [
+      [
+       "J’aime qu’après, on ait faim et qu’on mange avec plaisir.",
+       "I like that afterwards you are hungry and eat with pleasure.",
+       "Ich mag, dass man danach Hunger hat und mit Freude isst.",
+       "我喜欢运动完饿了，吃什么都香。"
+      ],
+      [
+       "Chez moi, ça finit toujours autour d’une table.",
+       "With us it always ends around a table.",
+       "Bei uns endet es immer am Tisch.",
+       "在我家，总是围着一张桌子收尾。"
+      ],
+      [
+       "Un jour, je l’essayerai, ton sport !",
+       "One day I will try your sport!",
+       "Eines Tages probiere ich deinen Sport aus!",
+       "总有一天，我会试试你的运动！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regarder-le-sport",
+   "level": "A1",
+   "title": [
+    "Regarder le sport",
+    "Watching sport",
+    "Sport anschauen",
+    "看体育比赛"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime regarder le sport",
+     "j'adore regarder le tennis",
+     "je regarde le rugby le week-end",
+     "je regarde les courses de vélo",
+     "j'aime les matchs de basket",
+     "je regarde un match chaque semaine",
+     "je regarde beaucoup de football",
+     "je regarde tous les matchs"
+    ],
+    "react": [
+     [
+      "Comme mon oncle ! Il ne rate pas un match.",
+      "Like my uncle! He never misses a match.",
+      "Wie mein Onkel! Er verpasst kein Spiel.",
+      "跟我叔叔一样！他一场都不落。"
+     ]
+    ],
+    "keys": [
+     [
+      "regarde",
+      "regarder",
+      "match",
+      "matchs",
+      "télé",
+      "stade",
+      "équipe"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu regardes ça où ?",
+       "Where do you watch it?",
+       "Wo schaust du es dir an?",
+       "你在哪里看？"
+      ]
+     ],
+     "again": [
+      [
+       "Où est-ce que tu regardes les matchs ?",
+       "Where do you watch the matches?",
+       "Wo schaust du dir die Spiele an?",
+       "你在哪儿看比赛？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "chez moi",
+        "à la maison",
+        "devant la télé",
+        "sur mon canapé",
+        "dans mon salon",
+        "chez mes parents",
+        "à la maison avec ma famille",
+        "dans mon lit"
+       ],
+       "react": [
+        [
+         "Avec des chips et un coussin, c’est le bonheur !",
+         "With crisps and a cushion, bliss!",
+         "Mit Chips und Kissen, herrlich!",
+         "有薯片有靠垫，真幸福！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "au stade",
+        "au bar",
+        "au café",
+        "dans un bar",
+        "chez des amis",
+        "au restaurant",
+        "dans un café avec mes amis",
+        "sur une grande place"
+       ],
+       "react": [
+        [
+         "Là, il y a de l’ambiance !",
+         "Now that is atmosphere!",
+         "Da ist was los!",
+         "那里气氛才好！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "sur mon téléphone",
+        "sur mon ordinateur",
+        "sur internet",
+        "sur ma tablette",
+        "en ligne",
+        "avec mon téléphone",
+        "sur mon écran",
+        "dans le bus"
+       ],
+       "react": [
+        [
+         "Pratique, même dans le tram !",
+         "Handy, even on the tram!",
+         "Praktisch, sogar in der Straßenbahn!",
+         "真方便，坐电车都能看！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place",
+      "person"
+     ],
+     "back": [
+      [
+       "Chez mes parents, où mon oncle crie plus fort que la télé.",
+       "At my parents’, where my uncle shouts louder than the TV.",
+       "Bei meinen Eltern, wo mein Onkel lauter schreit als der Fernseher.",
+       "在我爸妈家，我叔叔比电视喊得还大声。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je ne comprends pas toutes les règles, mais j’adore l’ambiance.",
+       "I do not understand all the rules, but I love the atmosphere.",
+       "Ich verstehe nicht alle Regeln, aber ich liebe die Stimmung.",
+       "规则我不全懂，不过我爱那股气氛。"
+      ],
+      [
+       "Les jours de match, à la boutique, on parle plus fort.",
+       "On match days at the shop everyone talks louder.",
+       "An Spieltagen reden im Laden alle lauter.",
+       "比赛那天，店里大家说话都大声。"
+      ],
+      [
+       "Chez mes parents, il y a toujours un bol de chips !",
+       "At my parents’ there is always a bowl of crisps!",
+       "Bei meinen Eltern steht immer eine Schüssel Chips!",
+       "我爸妈家总有一碗薯片！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu cries pour ton équipe ?",
+       "Do you shout for your team?",
+       "Schreist du für deine Mannschaft?",
+       "你会为你的队喊叫吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu cries quand ton équipe marque ?",
+       "Do you shout when your team scores?",
+       "Schreist du, wenn dein Team ein Tor schießt?",
+       "你的队得分时你会叫吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, très fort",
+        "oui, beaucoup",
+        "je crie",
+        "oui, je saute partout",
+        "oui, avec mes amis",
+        "toujours",
+        "oui, comme un fou"
+       ],
+       "react": [
+        [
+         "Haha, j’imagine les voisins !",
+         "Haha, I can imagine the neighbours!",
+         "Haha, ich stelle mir die Nachbarn vor!",
+         "哈哈，我能想象邻居的反应！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, je reste calme",
+        "non, pas du tout",
+        "je regarde en silence",
+        "je suis calme",
+        "non, je ne crie pas",
+        "je ne dis rien"
+       ],
+       "react": [
+        [
+         "Toi, tu peux regarder avec ma mère !",
+         "You can watch with my mother!",
+         "Du kannst mit meiner Mutter schauen!",
+         "你可以跟我妈一起看！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "parfois",
+        "ça dépend du match",
+        "quand c'est important",
+        "si on gagne",
+        "seulement à la fin",
+        "de temps en temps",
+        "un petit peu"
+       ],
+       "react": [
+        [
+         "Un petit cri de temps en temps, ça fait du bien.",
+         "A little shout now and then feels good.",
+         "Ab und zu ein kleiner Schrei tut gut.",
+         "偶尔喊一嗓子，挺痛快。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, non, mais mon oncle, oui, et mes voisins l’entendent !",
+       "Not me, but my uncle does, and the neighbours hear him!",
+       "Ich nicht, aber mein Onkel, und die Nachbarn hören ihn!",
+       "我不会，但我叔叔会，邻居都能听见！"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’applaudis, c’est tout, et je rigole des autres.",
+       "I just applaud, and I laugh at the others.",
+       "Ich klatsche nur und lache über die anderen.",
+       "我就鼓鼓掌，看着别人笑。"
+      ],
+      [
+       "Mon oncle chante aussi, et plus faux que moi.",
+       "My uncle sings too, and more out of tune than me.",
+       "Mein Onkel singt auch, und noch falscher als ich.",
+       "我叔叔也唱，比我还跑调。"
+      ],
+      [
+       "Après un match, mon oncle rentre sans voix, c’est drôle.",
+       "After a match my uncle goes home voiceless, it is funny.",
+       "Nach einem Spiel kommt mein Onkel ohne Stimme heim, das ist lustig.",
+       "看完比赛，我叔叔哑着嗓子回家，很好笑。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

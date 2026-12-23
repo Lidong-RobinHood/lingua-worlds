@@ -1,5 +1,5 @@
 // Pure helpers over a pack's world data (LANGUAGE_PACK_SPEC §3.16): which progress-metaphor design an award shows
-// (the `designFor` hook of ALGORITHMS §22 `awardCollectibles`) and which mascot line an event says.
+// (the `designFor` hook of ALGORITHMS §22 `awardCollectibles`).
 import type { CollectibleCategory } from './Collectibles';
 import type { WorldCollectible } from '../ports/world';
 
@@ -19,12 +19,4 @@ export function designForWorld(collectibles: readonly WorldCollectible[], catego
   const pool = same.length ? same : collectibles;
   if (!pool.length) return triggerKey;
   return pool[hash(triggerKey) % pool.length]!.id;
-}
-
-/** One line for an event in the UI language (else the fallback language); `draw` ∈ [0, 1) comes from the injected Rng. */
-export function pickMascotLine(copy: Partial<Record<string, Record<string, string[]>>>, event: string, uiLang: string, fallbackLang: string, draw: number): string | undefined {
-  const byLang = copy[event];
-  const lines = byLang?.[uiLang]?.length ? byLang[uiLang] : byLang?.[fallbackLang];
-  if (!lines?.length) return undefined;
-  return lines[Math.min(lines.length - 1, Math.floor(draw * lines.length))];
 }

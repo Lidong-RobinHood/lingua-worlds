@@ -2,7 +2,7 @@
 // optional "Say it" card of a lesson (once, on a line just heard) and "Speak" in the reader. The one SpeakBox
 // control: listen, speak, compare. Nothing is graded, stored or sent. Chromium's fake microphone (project flags).
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, dump, onboard, pickPlace, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, dump, onboard, pickPlace, startSession, trackForeignRequests, typeAnswer, answerListen, echoInput } from './helpers';
 import { axe } from './aiHelpers';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'fake microphone flags are Chromium-only');
@@ -40,12 +40,15 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
   const screens: string[] = [];
   await page.getByTestId('floor-opener').waitFor();
   for (let guard = 0; guard < 200; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) return { sayIt, screens };
+    if ((await page.getByTestId('listen-card').isVisible()) && (await answerListen(page))) continue; // ADR-0072 listening item
+    if (await page.getByTestId('stamp-moment').isVisible()) return { sayIt, screens };
     let hit = false;
     for (const k of ['opener', 'natural', 'culture'] as const) {
       const card = page.getByTestId(`floor-${k}`);
       if (!(await card.isVisible())) continue;
       screens.push(k);
+      // ADR-0072: the opener asks first; its text and the Say-it card come with the result
+      if ((await card.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true });
       // voice first: the text (and with it the Say-it card) comes after the voice, or when asked for
       const showText = card.getByRole('button', { name: 'Show text' });
       if (await showText.isVisible()) {
@@ -59,8 +62,8 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
         await onSayIt?.();
       }
       // one tap skips it: the screen's own Continue, on screen without scrolling
-      await expect(card.getByRole('button', { name: 'Continue' })).toBeInViewport({ ratio: 1 });
-      await card.getByRole('button', { name: 'Continue' }).click();
+      await expect(card.getByRole('button', { name: 'Next', exact: true })).toBeInViewport({ ratio: 1 });
+      await card.getByRole('button', { name: 'Next', exact: true }).click();
       await card.waitFor({ state: 'detached' });
       hit = true;
       break;
@@ -73,21 +76,21 @@ async function walkLesson(page: Page, lang: string, onSayIt?: () => Promise<void
     }
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) await notice.getByRole('button', { name: 'Next', exact: true }).click();
       else await notice.locator('button.seg').first().click();
       await page.waitForTimeout(100);
       continue;
     }
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
     }
     if (await page.getByTestId('recall').isVisible()) {
       await typeAnswer(page, await correctAnswer(page, lang));
-      await page.getByRole('button', { name: 'Check · sure' }).click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByTestId('feedback').waitFor();
       await page.getByRole('button', { name: 'Next', exact: true }).click();
       await page.getByTestId('feedback').waitFor({ state: 'detached' });
@@ -111,13 +114,16 @@ for (const p of PACKS) {
     test.setTimeout(240_000);
     const foreign = trackForeignRequests(page);
     await onboard(page, { packs: [{ id: p.id, role: 'study', level: p.level }] });
-    await page.getByRole('button', { name: '5 min', exact: true }).click();
-    await page.getByRole('button', { name: /Start/ }).click();
+    await startSession(page, 5);
     let used = false;
     const first = await walkLesson(page, p.id, async () => {
       const card = page.getByTestId('say-it');
       await expect(card).toContainText('Say it');
-      await expect(card).toContainText('Nothing is graded');
+      // ADR-0090 (item 13): one mic button; the "nothing is graded" sentence and the route line sit behind ⓘ
+      await expect(card).not.toContainText('Nothing is graded');
+      await card.getByTestId('say-it-info').click();
+      await expect(page.getByTestId('say-it-info-sheet')).toContainText('Nothing is graded');
+      await page.getByTestId('say-it-info-sheet').getByTestId('sheet-close').click();
       await axe(page);
       const before = (await dump(page, `lingua-worlds:lang-${p.id}`, 'reviewLog')).length;
       await speakOnce(page, card);
@@ -161,7 +167,6 @@ test('no "Say it" with sound off or on transit (speaking aloud does not fit ther
   test.setTimeout(240_000);
   await onboard(page, { packs: [{ id: 'fr', role: 'study', level: 'B1' }] });
   await pickPlace(page, 'transit');
-  await page.getByRole('button', { name: '2 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  await startSession(page, 2);
   expect((await walkLesson(page, 'fr')).sayIt).toBe(0);
 });

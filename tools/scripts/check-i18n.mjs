@@ -45,7 +45,10 @@ for (const f of readdirSync(I18N).filter((n) => n.endsWith('.ts') && n !== 'inde
   }
 }
 const errors = unparsed.map((l) => `entry not on one line (cannot check): ${l}`);
-const ph = (s) => new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
+// {name} and the count of a plural "{n, plural, one {…} other {…}}". A plural is read as i18n/format.ts reads it: the text of
+// its forms ("one {word}") holds no placeholder.
+const PLURAL = /\{(\w+),\s*plural,(?:\s*(?:=\d+|zero|one|two|few|many|other)\s*\{[^{}]*\})+\s*\}/g;
+const ph = (s) => new Set([...s.replace(PLURAL, '{$1}').matchAll(/\{(\w+)(?:\}|,\s*plural\b)/g)].map((m) => m[1]));
 const en = catalogs.en;
 for (const [lang, cat] of Object.entries(catalogs)) {
   for (const [k, v] of cat) {

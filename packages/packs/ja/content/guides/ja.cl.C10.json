@@ -1,0 +1,2847 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C10",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Not, not quite, no way",
+  "de": "Nicht, nicht ganz, auf keinen Fall",
+  "zh": "否定、部分否定与不可能"
+ },
+ "purpose": {
+  "en": "Japanese separates “not yet”, “not quite”, “no way” and “cannot”. These patterns let you say exactly how strongly you deny something.",
+  "de": "Japanisch trennt „noch nicht“, „nicht ganz“, „unmöglich“ und „geht nicht“. So sagst du genau, wie stark du verneinst.",
+  "zh": "日语把“还没”“并非”“不可能”“做不了”分得很细，这些句型能准确表达否定的程度。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "Why / how",
+    "de": "Warum",
+    "zh": "依据"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "わけではない"
+    },
+    {
+     "en": "not that …",
+     "de": "nicht, dass …",
+     "zh": "并非"
+    },
+    {
+     "en": "partial",
+     "de": "teilweise",
+     "zh": "部分否定"
+    }
+   ],
+   [
+    {
+     "tl": "とは限らない"
+    },
+    {
+     "en": "not always",
+     "de": "nicht immer",
+     "zh": "未必"
+    },
+    {
+     "en": "exceptions",
+     "de": "Ausnahmen",
+     "zh": "有例外"
+    }
+   ],
+   [
+    {
+     "tl": "わけがない"
+    },
+    {
+     "en": "impossible",
+     "de": "unmöglich",
+     "zh": "不可能"
+    },
+    {
+     "en": "logic",
+     "de": "Logik",
+     "zh": "按道理"
+    }
+   ],
+   [
+    {
+     "tl": "ないことはない"
+    },
+    {
+     "en": "can, sort of",
+     "de": "geht schon, aber",
+     "zh": "也不是不行"
+    },
+    {
+     "en": "reluctant yes",
+     "de": "zögerndes Ja",
+     "zh": "勉强肯定"
+    }
+   ],
+   [
+    {
+     "tl": "わけにはいかない"
+    },
+    {
+     "en": "must not",
+     "de": "darf nicht",
+     "zh": "不能"
+    },
+    {
+     "en": "duty, situation",
+     "de": "Pflicht, Lage",
+     "zh": "情理"
+    }
+   ],
+   [
+    {
+     "tl": "ようがない"
+    },
+    {
+     "en": "no way to",
+     "de": "kein Weg",
+     "zh": "没法"
+    },
+    {
+     "en": "no means",
+     "de": "kein Mittel",
+     "zh": "缺手段"
+    }
+   ],
+   [
+    {
+     "tl": "かねる"
+    },
+    {
+     "en": "cannot",
+     "de": "kann nicht",
+     "zh": "难以"
+    },
+    {
+     "en": "polite",
+     "de": "höflich",
+     "zh": "委婉"
+    }
+   ],
+   [
+    {
+     "tl": "かねない"
+    },
+    {
+     "en": "might well",
+     "de": "könnte durchaus",
+     "zh": "有可能"
+    },
+    {
+     "en": "bad risk",
+     "de": "Gefahr",
+     "zh": "坏结果"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF125",
+   "label": "まだ～ていません",
+   "gist": {
+    "en": "Not yet: it has not happened so far.",
+    "de": "Noch nicht: Es ist bisher nicht passiert.",
+    "zh": "还没有：到现在为止没发生。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "まだ"
+     },
+     {
+      "slot": {
+       "en": "て-form",
+       "de": "て-Form",
+       "zh": "て形"
+      }
+     },
+     {
+      "tl": "いません"
+     }
+    ],
+    [
+     {
+      "tl": "まだ"
+     },
+     {
+      "slot": {
+       "en": "て-form",
+       "de": "て-Form",
+       "zh": "て形"
+      }
+     },
+     {
+      "tl": "いない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For things still expected to happen",
+     "de": "Für Dinge, die noch zu erwarten sind",
+     "zh": "用于预计还会发生的事"
+    },
+    {
+     "en": "Short answer: いいえ、まだです",
+     "de": "Kurze Antwort: いいえ、まだです",
+     "zh": "简短回答：いいえ、まだです"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF125#3",
+     "tl": "出張の日程は、まだ決まっていません。",
+     "tr": {
+      "en": "The dates for the business trip have not been decided yet.",
+      "de": "Die Termine der Dienstreise stehen noch nicht fest.",
+      "zh": "出差的日程还没定。"
+     },
+     "clip": "da3d4ef4761b446e9e6226e3f043bffa"
+    },
+    {
+     "ctx": "ja.gram.GF125#5",
+     "tl": "先週お願いした返金の件、まだお返事をいただいていません。",
+     "tr": {
+      "en": "I still haven't received a reply about the refund I asked for last week.",
+      "de": "Auf meine Anfrage zur Rückerstattung von letzter Woche habe ich noch keine Antwort erhalten.",
+      "zh": "上周申请退款的事，还没收到您的回复。"
+     },
+     "clip": "c0e380bc9e0ba874c0ab4ff3b479863e"
+    },
+    {
+     "ctx": "ja.gram.GF125#8",
+     "tl": "メールは読みましたが、まだ返事を書いていません。",
+     "tr": {
+      "en": "I have read the email, but I have not written a reply yet.",
+      "de": "Ich habe die E-Mail gelesen, aber noch nicht geantwortet.",
+      "zh": "邮件我看了，但还没写回复。"
+     },
+     "clip": "7f1981367fa3463966a7b3d524894ff2"
+    }
+   ],
+   "match": [
+    "まだ.*[てで]い?(な|ませ)"
+   ],
+   "mistake": {
+    "wrong": "昼ご飯はまだ食べませんでした。",
+    "right": "昼ご飯はまだ食べていません。",
+    "why": {
+     "en": "“Not yet” describes the state now, so use ていません, not the past ませんでした.",
+     "de": "„Noch nicht“ beschreibt den jetzigen Stand, daher ていません statt ませんでした.",
+     "zh": "“还没”说的是现在的状态，用ていません，不用过去式ませんでした。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF160",
+    "label": "まだ～ていない / もう～ました",
+    "text": {
+     "en": "もう…ました says it is done; まだ…ていません says it is still open. They answer the same question.",
+     "de": "もう…ました heißt, es ist erledigt; まだ…ていません, es steht noch aus. Beide antworten auf dieselbe Frage.",
+     "zh": "もう…ました表示已完成；まだ…ていません表示尚未完成。两者回答同一个问题。"
+    }
+   },
+   "note": {
+    "en": "まだ食べません usually means “I will not eat yet”.",
+    "de": "まだ食べません heißt meist: „Ich esse noch nicht.“",
+    "zh": "まだ食べません通常是“现在还不吃”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF126",
+   "label": "～じゃないですか",
+   "gist": {
+    "en": "“Isn’t it?”: check a guess or suggest something.",
+    "de": "„Oder?“: eine Vermutung prüfen oder etwas vorschlagen.",
+    "zh": "“不是……吗？”：求证或提议。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "んじゃないですか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adj",
+       "de": "Nomen / な-Adj.",
+       "zh": "名词/な形容词"
+      }
+     },
+     {
+      "tl": "じゃないですか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rising tone: a question, not a real negative",
+     "de": "Steigende Melodie: eine Frage, keine echte Verneinung",
+     "zh": "语调上升：是问句，并非真正否定"
+    },
+    {
+     "en": "Friends say じゃない？",
+     "de": "Unter Freunden: じゃない？",
+     "zh": "朋友间说じゃない？"
+    },
+    {
+     "en": "More careful: のではないですか",
+     "de": "Vorsichtiger: のではないですか",
+     "zh": "更委婉：のではないですか"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF126#1",
+     "tl": "「この値段なら、十分いいんじゃないですか」という声が多いです。",
+     "tr": {
+      "en": "Many people say, \"At this price, isn't it good enough?\"",
+      "de": "Viele sagen: „Für den Preis ist das doch gut genug, oder?“",
+      "zh": "很多人说：“这个价格的话，不是挺好的吗？”"
+     },
+     "clip": "bc7373beb2091f86f556e80f1777cef1"
+    },
+    {
+     "ctx": "ja.gram.GF126#2",
+     "tl": "その荷物、もう届いてるんじゃない？",
+     "tr": {
+      "en": "Hasn't that package already arrived?",
+      "de": "Das Paket ist doch bestimmt schon da, oder?",
+      "zh": "那个包裹不是已经到了吗？"
+     },
+     "clip": "1a2d36b4da109260d063af9c118b7979"
+    },
+    {
+     "ctx": "ja.gram.GF126#4",
+     "tl": "出張の前に、資料を一度確認したほうがいいんじゃないですか。",
+     "tr": {
+      "en": "Wouldn't it be better to check the documents once before the trip?",
+      "de": "Wäre es nicht besser, die Unterlagen vor der Reise noch einmal zu prüfen?",
+      "zh": "出差前把资料确认一遍不是更好吗？"
+     },
+     "clip": "874875db2aa5e8aa69e5c24e619f5b38"
+    }
+   ],
+   "match": [
+    "(じゃ|では)ない"
+   ],
+   "mistake": {
+    "wrong": "この機能、便利だじゃないですか。",
+    "right": "この機能、便利じゃないですか。",
+    "why": {
+     "en": "Nouns and な-adjectives drop だ before じゃない.",
+     "de": "Nomen und な-Adjektive verlieren vor じゃない das だ.",
+     "zh": "名词和な形容词在じゃない前要去掉だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF134",
+    "label": "じゃないですか / でしょう",
+    "text": {
+     "en": "じゃないですか pushes your view and asks for agreement; でしょう is a milder “right?”.",
+     "de": "じゃないですか vertritt deine Sicht und will Zustimmung; でしょう ist ein milderes „nicht wahr?“.",
+     "zh": "じゃないですか带着己见求认同；でしょう语气较缓。"
+    }
+   },
+   "note": {
+    "en": "Telling someone news with じゃないですか can sound as if they should already know.",
+    "de": "Neues mit じゃないですか zu erzählen, klingt, als müsste man es schon wissen.",
+    "zh": "用じゃないですか讲对方不知道的事，像是怪对方不知道。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF127",
+   "label": "～わけではない",
+   "gist": {
+    "en": "It does not mean that …: correct a likely conclusion.",
+    "de": "Das heißt nicht, dass …: eine naheliegende Folgerung korrigieren.",
+    "zh": "并不是说……：纠正可能的误解。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj + な",
+       "de": "な-Adj. + な",
+       "zh": "な形容词+な"
+      }
+     },
+     {
+      "tl": "わけではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけじゃない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Denies only part, or what someone might assume",
+     "de": "Verneint nur zum Teil oder eine Vermutung",
+     "zh": "只否定一部分或可能的推测"
+    },
+    {
+     "en": "～からといって…わけではない: just because …",
+     "de": "～からといって…わけではない: nur weil … noch lange nicht",
+     "zh": "～からといって…わけではない：不能因为……就……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF127#2",
+     "tl": "残業が多いからといって、成果が上がるわけではありません。",
+     "tr": {
+      "en": "Working a lot of overtime does not necessarily mean better results.",
+      "de": "Viele Überstunden bedeuten nicht unbedingt bessere Ergebnisse.",
+      "zh": "加班多并不意味着成果就会提高。"
+     },
+     "clip": "6e8680a5d4645166623a7dfdfd726717"
+    },
+    {
+     "ctx": "ja.gram.GF127#3",
+     "tl": "肉が食べられないわけではないんですが、今日は魚にします。",
+     "tr": {
+      "en": "It's not that I can't eat meat, but today I'll have the fish.",
+      "de": "Es ist nicht so, dass ich kein Fleisch essen kann, aber heute nehme ich Fisch.",
+      "zh": "我倒不是不能吃肉，只是今天想吃鱼。"
+     },
+     "clip": "c21d54b69dbceaddff8aef4dcd613eec"
+    },
+    {
+     "ctx": "ja.gram.GF127#8",
+     "tl": "高い店がいつもおいしいわけではありません。",
+     "tr": {
+      "en": "Expensive restaurants aren't always good.",
+      "de": "Teure Restaurants sind nicht unbedingt immer lecker.",
+      "zh": "贵的店并不一定总是好吃。"
+     },
+     "clip": "43f46d402d18f5d21dd388d959029382"
+    }
+   ],
+   "match": [
+    "わけ(では|じゃ)(な|あり|ござい)"
+   ],
+   "mistake": {
+    "wrong": "嫌いだわけではありません。",
+    "right": "嫌いなわけではありません。",
+    "why": {
+     "en": "わけ is a noun, so a な-adjective takes な before it.",
+     "de": "わけ ist ein Nomen, deshalb steht das な-Adjektiv mit な davor.",
+     "zh": "わけ是名词，な形容词前面要用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF128",
+    "label": "わけではない / わけがない",
+    "text": {
+     "en": "わけではない: not exactly so. わけがない: it cannot possibly be.",
+     "de": "わけではない: nicht ganz so. わけがない: Das kann gar nicht sein.",
+     "zh": "わけではない是“并非”；わけがない是“绝不可能”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF128",
+   "label": "～はずがない / ～わけがない",
+   "gist": {
+    "en": "There is no way that …",
+    "de": "Es kann nicht sein, dass …",
+    "zh": "不可能……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "はずがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun + の",
+       "de": "Nomen + の",
+       "zh": "名词+の"
+      }
+     },
+     {
+      "tl": "はずがない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A firm denial based on what you know",
+     "de": "Entschiedenes Bestreiten aufgrund dessen, was du weißt",
+     "zh": "根据所知坚决否定"
+    },
+    {
+     "en": "Speech often drops が: はずない",
+     "de": "Gesprochen oft ohne が: はずない",
+     "zh": "口语常省略が：はずない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF128#1",
+     "tl": "父が、母の誕生日を忘れるはずがありません。",
+     "tr": {
+      "en": "There's no way my father would forget my mother's birthday.",
+      "de": "Mein Vater würde den Geburtstag meiner Mutter niemals vergessen.",
+      "zh": "父亲不可能忘记母亲的生日。"
+     },
+     "clip": "8e09f6467ab0ce4656926de45b82432d"
+    },
+    {
+     "ctx": "ja.gram.GF128#4",
+     "tl": "この値段で、本物の革が使われているはずがないと思いました。",
+     "tr": {
+      "en": "I thought there was no way it could be made of real leather at this price.",
+      "de": "Ich dachte, bei diesem Preis könne unmöglich echtes Leder verwendet worden sein.",
+      "zh": "我当时觉得，这个价格不可能用的是真皮。"
+     },
+     "clip": "7a3d8758cd715483339bfff980f71063"
+    },
+    {
+     "ctx": "ja.gram.GF128#5",
+     "tl": "昨日出荷した荷物が、もう到着しているはずがありません。",
+     "tr": {
+      "en": "There's no way a package shipped yesterday could have arrived already.",
+      "de": "Ein gestern verschicktes Paket kann unmöglich schon angekommen sein.",
+      "zh": "昨天才发货的包裹不可能已经到了。"
+     },
+     "clip": "6af20e888c713e55f32b7e44468e5ccc"
+    }
+   ],
+   "match": [
+    "(はず|わけ)が?(な|あり)"
+   ],
+   "mistake": {
+    "wrong": "あの人が約束を忘れるはずではない。",
+    "right": "あの人が約束を忘れるはずがない。",
+    "why": {
+     "en": "“No way” is はずがない. はずではない means it was not supposed to happen.",
+     "de": "„Unmöglich“ heißt はずがない. はずではない meint: So war es nicht geplant.",
+     "zh": "“不可能”是はずがない。はずではない是“本不该这样”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF141",
+    "label": "はずがない / はずだ",
+    "text": {
+     "en": "はずだ: I expect it is so. はずがない: I am sure it cannot be.",
+     "de": "はずだ: Ich nehme an, es ist so. はずがない: Es kann unmöglich sein.",
+     "zh": "はずだ是“应该是”；はずがない是“不可能”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF129",
+   "label": "～ずに",
+   "gist": {
+    "en": "Without doing something.",
+    "de": "Ohne etwas zu tun.",
+    "zh": "不做某事就……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "ない形词干"
+      }
+     },
+     {
+      "tl": "ずに"
+     }
+    ],
+    [
+     {
+      "tl": "せずに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Links to the main action: 予約せずに行く",
+     "de": "Verbindet mit der Haupthandlung: 予約せずに行く",
+     "zh": "连接主要动作：予約せずに行く"
+    },
+    {
+     "en": "する becomes せずに",
+     "de": "する wird zu せずに",
+     "zh": "する变成せずに"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF129#3",
+     "tl": "同社は、検査を行わずに製品を出荷していたことが分かりました。",
+     "tr": {
+      "en": "It emerged that the company had been shipping products without inspecting them.",
+      "de": "Es stellte sich heraus, dass die Firma Produkte ohne Prüfung ausgeliefert hatte.",
+      "zh": "调查发现，该公司在未经检查的情况下发货了产品。"
+     },
+     "clip": "682beb699e20b484dcbf76eb9e136579"
+    },
+    {
+     "ctx": "ja.gram.GF129#4",
+     "tl": "今日は昼休みも休まずに働いたので、少し疲れました。",
+     "tr": {
+      "en": "I worked through my lunch break today without resting, so I'm a bit tired.",
+      "de": "Ich habe heute ohne Mittagspause durchgearbeitet und bin etwas müde.",
+      "zh": "今天午休也没休息一直在工作，有点累了。"
+     },
+     "clip": "58acc9010d3a2acb4e8201040ce524b2"
+    },
+    {
+     "ctx": "ja.gram.GF129#5",
+     "tl": "あの店、予約せずに行っても入れたよ。",
+     "tr": {
+      "en": "We got into that restaurant even without a reservation.",
+      "de": "In das Restaurant sind wir auch ohne Reservierung reingekommen.",
+      "zh": "那家店没预约去也能进。"
+     },
+     "clip": "78d75923cad886d9949060c3a7ae2ce4"
+    }
+   ],
+   "match": [
+    "ずに"
+   ],
+   "mistake": {
+    "wrong": "何も連絡しずに休んだ。",
+    "right": "何も連絡せずに休んだ。",
+    "why": {
+     "en": "する has the special form せ before ずに.",
+     "de": "する hat vor ずに die Sonderform せ.",
+     "zh": "する在ずに前面要变成せ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "ずに / ないで",
+    "text": {
+     "en": "Same meaning. ないで is everyday speech; ずに is a bit more written.",
+     "de": "Gleiche Bedeutung. ないで ist alltäglich; ずに etwas schriftsprachlicher.",
+     "zh": "意思相同。ないで更日常；ずに稍偏书面。"
+    }
+   },
+   "note": {
+    "en": "Only ないで can carry a request: 行かないでください.",
+    "de": "Nur ないで geht in Bitten: 行かないでください.",
+    "zh": "请求句只能用ないで：行かないでください。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF130",
+   "label": "～とは限らない",
+   "gist": {
+    "en": "Not always, not necessarily.",
+    "de": "Nicht immer, nicht unbedingt.",
+    "zh": "不一定，未必。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "とは限らない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とは限らない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Says that exceptions exist",
+     "de": "Sagt, dass es Ausnahmen gibt",
+     "zh": "指出存在例外"
+    },
+    {
+     "en": "Often with からといって or 必ずしも",
+     "de": "Oft mit からといって oder 必ずしも",
+     "zh": "常与からといって、必ずしも搭配"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF130#1",
+     "tl": "晴れの予報でも、一日中晴れるとは限りません。",
+     "tr": {
+      "en": "Even with a sunny forecast, it won't necessarily be sunny all day.",
+      "de": "Auch bei sonniger Vorhersage bleibt es nicht unbedingt den ganzen Tag sonnig.",
+      "zh": "即使预报是晴天，也不一定会晴一整天。"
+     },
+     "clip": "4bca8d99de5ce98a6b273514b99ef14a"
+    },
+    {
+     "ctx": "ja.gram.GF130#2",
+     "tl": "駅に近いからって、住みやすいとは限らないですよね。",
+     "tr": {
+      "en": "Being close to the station doesn't necessarily make a place easy to live in, does it?",
+      "de": "Nur weil es nah am Bahnhof ist, lebt es sich dort nicht unbedingt gut.",
+      "zh": "离车站近也不一定就住着舒服吧。"
+     },
+     "clip": "b09fda598d36ea3b03d3a977bf50dc96"
+    },
+    {
+     "ctx": "ja.gram.GF130#3",
+     "tl": "安い部品が、結局得だとは限らないよ。",
+     "tr": {
+      "en": "Cheap parts aren't necessarily a good deal in the end.",
+      "de": "Billige Teile sind am Ende nicht unbedingt günstiger.",
+      "zh": "便宜的零件最后不一定划算。"
+     },
+     "clip": "3c945ec67ab4a41cfb36b935379aec84"
+    }
+   ],
+   "match": [
+    "とは(限|かぎ)"
+   ],
+   "mistake": {
+    "wrong": "高い物がいいに限らない。",
+    "right": "高い物がいいとは限らない。",
+    "why": {
+     "en": "The claim being doubted is marked with とは.",
+     "de": "Die bezweifelte Aussage wird mit とは markiert.",
+     "zh": "被质疑的说法要用とは引出。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF127",
+    "label": "とは限らない / わけではない",
+    "text": {
+     "en": "とは限らない: there are exceptions. わけではない: that is not what I mean.",
+     "de": "とは限らない: Es gibt Ausnahmen. わけではない: So ist es nicht gemeint.",
+     "zh": "とは限らない是“有例外”；わけではない是“并非那个意思”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF131",
+   "label": "～わけにはいかない",
+   "gist": {
+    "en": "I cannot afford to; the situation does not allow it.",
+    "de": "Das kann ich mir nicht leisten; die Lage erlaubt es nicht.",
+    "zh": "不能……，情况不允许。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "わけにはいかない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A reason holds you back: deadline, kindness, safety",
+     "de": "Ein Grund hält dich zurück: Frist, Freundlichkeit, Sicherheit",
+     "zh": "有理由拦着：期限、人情、安全"
+    },
+    {
+     "en": "In casual speech は may drop: わけにいかない",
+     "de": "Locker gesprochen fällt は oft weg: わけにいかない",
+     "zh": "口语常省略は：わけにいかない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF131#1",
+     "tl": "締め切りが近いので、配送を遅らせるわけにはいきません。",
+     "tr": {
+      "en": "The deadline is close, so we can't afford to delay the delivery.",
+      "de": "Die Frist ist nah, deshalb können wir die Lieferung nicht verzögern.",
+      "zh": "截止日期快到了，配送不能推迟。"
+     },
+     "clip": "5f0bb27c3b2cfe3e575117042389d469"
+    },
+    {
+     "ctx": "ja.gram.GF131#2",
+     "tl": "せっかく出してもらったお茶だから、残すわけにはいかなかった。",
+     "tr": {
+      "en": "They had kindly served me the tea, so I couldn't very well leave any.",
+      "de": "Man hatte mir den Tee extra serviert, da konnte ich ihn nicht stehen lassen.",
+      "zh": "人家特意端来的茶，我总不能剩下。"
+     },
+     "clip": "37b94ad2535f67f32f7cd93342982c10"
+    },
+    {
+     "ctx": "ja.gram.GF131#4",
+     "tl": "安全が確認できるまで、運転を再開するわけにはいきません。",
+     "tr": {
+      "en": "We cannot resume service until safety has been confirmed.",
+      "de": "Bis die Sicherheit bestätigt ist, können wir den Betrieb nicht wieder aufnehmen.",
+      "zh": "在确认安全之前，不能恢复运行。"
+     },
+     "clip": "b8b8bc5513ef2d59b2711d5aca1fed01"
+    }
+   ],
+   "match": [
+    "わけにはい[かき]"
+   ],
+   "mistake": {
+    "wrong": "もらった物だから、捨てるわけがいかない。",
+    "right": "もらった物だから、捨てるわけにはいかない。",
+    "why": {
+     "en": "The set phrase is わけにはいかない.",
+     "de": "Die feste Wendung lautet わけにはいかない.",
+     "zh": "固定说法是わけにはいかない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF229",
+    "label": "わけにはいかない / ことができない",
+    "text": {
+     "en": "ことができない: I am unable or it is not possible. わけにはいかない: I could, but must not.",
+     "de": "ことができない: nicht fähig oder möglich. わけにはいかない: Ich könnte, darf aber nicht.",
+     "zh": "ことができない是做不到；わけにはいかない是能做但不该做。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF132",
+   "label": "～ようがない",
+   "gist": {
+    "en": "There is no way to do it: the means are missing.",
+    "de": "Es geht nicht, weil die Mittel fehlen.",
+    "zh": "没有办法做，缺少手段。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "ようがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "ようもない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often after a reason: no address, no number, no parts",
+     "de": "Oft nach einem Grund: keine Adresse, Nummer, Teile",
+     "zh": "常跟在原因后：没地址、没号码、没零件"
+    },
+    {
+     "en": "With する-verbs: 連絡のしようがない works too",
+     "de": "Bei する-Verben geht auch 連絡のしようがない",
+     "zh": "する动词也可说連絡のしようがない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF132#2",
+     "tl": "部品が届かないので、生産計画を立てようがありません。",
+     "tr": {
+      "en": "The parts have not arrived, so there is no way to make a production plan.",
+      "de": "Die Teile kommen nicht, daher können wir keinen Produktionsplan aufstellen.",
+      "zh": "零件还没到，根本没法制定生产计划。"
+     },
+     "clip": "32b632027691e5a231fa03643a13bd72"
+    },
+    {
+     "ctx": "ja.gram.GF132#4",
+     "tl": "道路が通行止めとなり、家族連れは帰りようがない状況です。",
+     "tr": {
+      "en": "The roads are closed, and families have no way to get home.",
+      "de": "Die Straßen sind gesperrt, und Familien haben keine Möglichkeit heimzukehren.",
+      "zh": "道路封闭，带着家人出游的人们无法回家。"
+     },
+     "clip": "75af8679ad0ce3144b5eab4c21763672"
+    },
+    {
+     "ctx": "ja.gram.GF132#5",
+     "tl": "住所を聞いていないので、手紙を送りようがないんです。",
+     "tr": {
+      "en": "I never asked for the address, so there is no way to send a letter.",
+      "de": "Ich habe die Adresse nicht erfragt, also kann ich keinen Brief schicken.",
+      "zh": "我没问地址，所以没办法寄信。"
+     },
+     "clip": "65eb9c0e679323c6b53e70bc4d287711"
+    }
+   ],
+   "match": [
+    "よう(が|も)(な|あり|ござい)"
+   ],
+   "mistake": {
+    "wrong": "番号が分からないから、連絡するようがない。",
+    "right": "番号が分からないから、連絡しようがない。",
+    "why": {
+     "en": "よう here means “way of” and follows the ます-stem: し.",
+     "de": "よう heißt hier „Art und Weise“ und folgt auf den ます-Stamm: し.",
+     "zh": "这里的よう是“方法”，接ます形词干：し。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF229",
+    "label": "ようがない / ことができない",
+    "text": {
+     "en": "ことができない is neutral “cannot”; ようがない: there is simply no means, try as you might.",
+     "de": "ことができない ist neutrales „nicht können“; ようがない: Es gibt schlicht kein Mittel.",
+     "zh": "ことができない是一般的“不能”；ようがない是毫无办法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF133",
+   "label": "～っこない",
+   "gist": {
+    "en": "“No way that’ll happen”, said casually and with feeling.",
+    "de": "„Das wird nie was“, locker und gefühlsbetont.",
+    "zh": "“绝对不可能啦”，口语且带情绪。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っこない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "potential stem",
+       "de": "Potenzial-Stamm",
+       "zh": "可能形词干"
+      }
+     },
+     {
+      "tl": "っこない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often with potential verbs: できっこない, 守れっこない",
+     "de": "Oft mit Potenzialform: できっこない, 守れっこない",
+     "zh": "常接可能形：できっこない、守れっこない"
+    },
+    {
+     "en": "Friends and family; not for writing or customers",
+     "de": "Unter Freunden und Familie; nicht schriftlich, nicht zu Kunden",
+     "zh": "用于亲友间；不用于书面或对客户"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF133#3",
+     "tl": "こんなにたくさんの宿題、日曜日だけで終わりっこないよ。",
+     "tr": {
+      "en": "There is no way I can finish this much homework on Sunday alone.",
+      "de": "So viele Hausaufgaben schaffe ich unmöglich nur am Sonntag.",
+      "zh": "这么多作业，光靠星期天根本做不完。"
+     },
+     "clip": "e292a905a91298f74f245ed024a9e796"
+    },
+    {
+     "ctx": "ja.gram.GF133#7",
+     "tl": "こんなに重い荷物、一人で運べっこないよ。",
+     "tr": {
+      "en": "There is no way I can carry such heavy luggage alone.",
+      "de": "So schweres Gepäck kann ich unmöglich allein tragen.",
+      "zh": "这么重的行李，一个人根本搬不动。"
+     },
+     "clip": "a2ee1796a82a2af33879699c5587348c"
+    },
+    {
+     "ctx": "ja.gram.GF133#8",
+     "tl": "今から走ったって、最終電車に間に合いっこないって。",
+     "tr": {
+      "en": "Even if we run now, there is no way we will make the last train.",
+      "de": "Selbst wenn wir jetzt rennen, schaffen wir den letzten Zug niemals.",
+      "zh": "现在就算跑过去，也绝对赶不上末班车。"
+     },
+     "clip": "75b7d35693edf544ba08dd3f31dbf779"
+    }
+   ],
+   "match": [
+    "っこな"
+   ],
+   "mistake": {
+    "wrong": "一日で全部なんて、終わるっこないよ。",
+    "right": "一日で全部なんて、終わりっこないよ。",
+    "why": {
+     "en": "っこない follows the ます-stem: 終わり.",
+     "de": "っこない folgt auf den ます-Stamm: 終わり.",
+     "zh": "っこない接ます形词干：終わり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF128",
+    "label": "っこない / はずがない",
+    "text": {
+     "en": "はずがない reasons calmly; っこない blurts out that it is hopeless.",
+     "de": "はずがない argumentiert ruhig; っこない platzt heraus: hoffnungslos.",
+     "zh": "はずがない是冷静推断；っこない是脱口而出的断言。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G114",
+   "label": "～わけがない",
+   "gist": {
+    "en": "It is absurd to think so: impossible.",
+    "de": "Der Gedanke ist abwegig: unmöglich.",
+    "zh": "按理说绝无可能。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "な-adj + な",
+       "de": "な-Adj. + な",
+       "zh": "な形容词+な"
+      }
+     },
+     {
+      "tl": "わけがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun + の / な",
+       "de": "Nomen + の / な",
+       "zh": "名词+の/な"
+      }
+     },
+     {
+      "tl": "わけがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけがない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "わけがない rejects the idea itself, often emotionally",
+     "de": "わけがない weist den Gedanken selbst zurück, oft gefühlvoll",
+     "zh": "わけがない从根本上否定，常带情绪"
+    },
+    {
+     "en": "In casual speech が drops: わけないでしょ",
+     "de": "Locker gesprochen fällt が weg: わけないでしょ",
+     "zh": "口语：わけない、わけないでしょ"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "あんなに練習したんだから、負けるわけがないよ。",
+     "tr": {
+      "en": "After all that practice, there's no way we'll lose.",
+      "de": "Nach so viel Training verlieren wir auf keinen Fall.",
+      "zh": "练了那么多，不可能输的。"
+     }
+    },
+    {
+     "ctx": "ja.gram.G114#4",
+     "tl": "あの工程でこんな不良品が出るわけがないから、もう一度確認して。",
+     "tr": {
+      "en": "There's no way that process could produce a defect like this, so check it again.",
+      "de": "Bei diesem Prozess kann so ein Fehlerteil unmöglich entstehen, also prüf das bitte noch mal.",
+      "zh": "那道工序不可能出这种不良品，你再确认一下。"
+     },
+     "clip": "3c74d1539b4fa3276f35b1cc0e83bd86"
+    },
+    {
+     "ctx": "ja.gram.G114#8",
+     "tl": "昨日発送したばかりなので、もう届いているわけがありません。",
+     "tr": {
+      "en": "It was only sent yesterday, so there's no way it has arrived already.",
+      "de": "Es wurde erst gestern verschickt, es kann also unmöglich schon angekommen sein.",
+      "zh": "昨天才刚发货，不可能已经到了。"
+     },
+     "clip": "489f3998e6a32e745234a67ad1b2e3f0"
+    }
+   ],
+   "match": [
+    "(わけ|はず)が?(な|あり)"
+   ],
+   "mistake": {
+    "wrong": "あの人が学生だわけがない。",
+    "right": "あの人が学生のわけがない。",
+    "why": {
+     "en": "Before わけ a noun takes の or な, not だ.",
+     "de": "Vor わけ steht das Nomen mit の oder な, nicht mit だ.",
+     "zh": "名词接わけ时用の或な，不用だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G115",
+    "label": "わけがない / わけではない",
+    "text": {
+     "en": "わけがない: total denial. わけではない: partial, “it is not that …”.",
+     "de": "わけがない: völlige Verneinung. わけではない: teilweise, „nicht, dass …“.",
+     "zh": "わけがない是全盘否定；わけではない是部分否定。"
+    }
+   },
+   "hook": {
+    "en": "が: no reason at all. では: not quite so.",
+    "de": "が: gar kein Grund. では: nicht ganz so.",
+    "zh": "带が是毫无道理；带では是并非如此。"
+   }
+  },
+  {
+   "unit": "ja.gram.G115",
+   "label": "～わけではない",
+   "gist": {
+    "en": "Soften a refusal or an opinion: “it’s not that …”.",
+    "de": "Ablehnung oder Meinung abfedern: „Nicht, dass …“.",
+    "zh": "缓和拒绝或意见：“倒也不是……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけではありませんが"
+     }
+    ],
+    [
+     {
+      "tl": "必ず"
+     },
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "わけではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Say what you do not mean, then what you do mean",
+     "de": "Erst sagen, was du nicht meinst, dann, was du meinst",
+     "zh": "先说并非什么意思，再说真正想法"
+    },
+    {
+     "en": "With いつも, 必ず, みんな: not all, not always",
+     "de": "Mit いつも, 必ず, みんな: nicht alle, nicht immer",
+     "zh": "与いつも、必ず、みんな连用：并非全部"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G115#2",
+     "tl": "値上げに反対しているわけではありませんが、時期は再検討をお願いします。",
+     "tr": {
+      "en": "It's not that we oppose the price increase, but we ask you to reconsider the timing.",
+      "de": "Wir lehnen die Preiserhöhung nicht grundsätzlich ab, bitten aber, den Zeitpunkt zu überdenken.",
+      "zh": "我们并不是反对涨价，但希望能重新考虑时间。"
+     },
+     "clip": "f3f536d8f192108af98940ff2d87a851"
+    },
+    {
+     "ctx": "ja.gram.G115#4",
+     "tl": "株価が上がっても、みんなの給料が上がるわけじゃないよね。",
+     "tr": {
+      "en": "Even if share prices go up, it doesn't mean everyone's pay goes up, right?",
+      "de": "Auch wenn die Aktienkurse steigen, heißt das ja nicht, dass alle mehr verdienen.",
+      "zh": "股价涨了，也不代表大家的工资都会涨吧。"
+     },
+     "clip": "b946157195bc245ac23d832796d13115"
+    },
+    {
+     "ctx": "ja.gram.G115#5",
+     "tl": "週末の集まりに参加したくないわけではございませんが、今回は都合がつきません。",
+     "tr": {
+      "en": "It is not that I don't wish to join the weekend gathering, but this time I am unable to make it.",
+      "de": "Nicht dass ich nicht am Treffen am Wochenende teilnehmen möchte, doch diesmal passt es mir leider nicht.",
+      "zh": "我并不是不想参加周末的聚会，只是这次实在抽不出时间。"
+     },
+     "clip": "8025bfd3ccaecf6c12339f5387396061"
+    }
+   ],
+   "match": [
+    "わけ(では|じゃ)(な|あり|ござい)"
+   ],
+   "mistake": {
+    "wrong": "高いからといって、いい品物わけではない。",
+    "right": "高いからといって、いい品物というわけではない。",
+    "why": {
+     "en": "A noun cannot stand bare before わけ: link it with という (or な).",
+     "de": "Ein Nomen steht nie nackt vor わけ: Verbinde es mit という (oder な).",
+     "zh": "名词不能直接接わけ，要加という（或な）。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G124",
+    "label": "わけではない / とは限らない",
+    "text": {
+     "en": "わけではない answers an assumption; とは限らない states that exceptions exist.",
+     "de": "わけではない antwortet auf eine Annahme; とは限らない sagt, dass es Ausnahmen gibt.",
+     "zh": "わけではない针对某种推测；とは限らない说明有例外。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G116",
+   "label": "～ようがない",
+   "gist": {
+    "en": "No means at all, or no other choice to make.",
+    "de": "Keinerlei Mittel oder keine andere Wahl.",
+    "zh": "毫无办法，或别无选择。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "ようがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "する-noun + の",
+       "de": "する-Nomen + の",
+       "zh": "动名词+の"
+      }
+     },
+     {
+      "tl": "しようがない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Staff explaining why they cannot check or contact",
+     "de": "Personal erklärt, warum Prüfen oder Kontakt unmöglich ist",
+     "zh": "工作人员解释为何无法查询或联系"
+    },
+    {
+     "en": "選びようがない: there is nothing to choose",
+     "de": "選びようがない: Es gibt nichts zu wählen",
+     "zh": "選びようがない：没得选"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G116#1",
+     "tl": "店の記録が残っていないため、原因は調べようがないということです。",
+     "tr": {
+      "en": "Because the restaurant kept no records, there is reportedly no way to find out the cause.",
+      "de": "Da das Lokal keine Aufzeichnungen hat, lässt sich die Ursache angeblich nicht ermitteln.",
+      "zh": "据说由于店里没有留下记录，原因无从查起。"
+     },
+     "clip": "13e07f2c03eec61d4cdf5e7699f02dd3"
+    },
+    {
+     "ctx": "ja.gram.G116#3",
+     "tl": "こんな大雪じゃ、出かけようがないよ。",
+     "tr": {
+      "en": "With this much snow, there's no way to go out.",
+      "de": "Bei so viel Schnee kann man unmöglich rausgehen.",
+      "zh": "雪下这么大，根本没法出门。"
+     },
+     "clip": "24da7d40cee45fa5ebb103be451a2511"
+    },
+    {
+     "ctx": "ja.gram.G116#5",
+     "tl": "注文番号が分からなければ確認しようがない、と担当者は答えた。",
+     "tr": {
+      "en": "The person in charge replied that without the order number there was no way to check.",
+      "de": "Der Zuständige antwortete, ohne Bestellnummer könne er es unmöglich prüfen.",
+      "zh": "负责人回答说，不知道订单号的话就无从确认。"
+     },
+     "clip": "911c8f9cab52fa83115afc88551f2b81"
+    }
+   ],
+   "match": [
+    "よう(が|も)(な|あり|ござい)"
+   ],
+   "mistake": {
+    "wrong": "記録がないので、調べるようがない。",
+    "right": "記録がないので、調べようがない。",
+    "why": {
+     "en": "Drop る: ようがない follows the ます-stem 調べ.",
+     "de": "Das る fällt weg: ようがない folgt auf den ます-Stamm 調べ.",
+     "zh": "去掉る：ようがない接ます形词干調べ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G114",
+    "label": "ようがない / わけがない",
+    "text": {
+     "en": "ようがない: I have no means to do it. わけがない: it cannot be true.",
+     "de": "ようがない: Mir fehlt das Mittel. わけがない: Es kann nicht wahr sein.",
+     "zh": "ようがない是没办法做；わけがない是不可能为真。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G121",
+   "label": "～どころではない",
+   "gist": {
+    "en": "This is no time or situation for that.",
+    "de": "Dafür ist jetzt weder Zeit noch Gelegenheit.",
+    "zh": "现在根本顾不上……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "どころではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "どころではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ている-form",
+       "de": "ている-Form",
+       "zh": "ている形"
+      }
+     },
+     {
+      "tl": "どころではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something urgent pushes it aside",
+     "de": "Etwas Dringendes verdrängt es",
+     "zh": "因更紧急的事而顾不上"
+    },
+    {
+     "en": "Spoken: どころじゃない",
+     "de": "Gesprochen: どころじゃない",
+     "zh": "口语：どころじゃない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G121#1",
+     "tl": "取引先からのメールが多すぎて、昼ご飯どころではありません。",
+     "tr": {
+      "en": "There are so many emails from suppliers that lunch is out of the question.",
+      "de": "Es kommen so viele E-Mails von Lieferanten, dass an Mittagessen nicht zu denken ist.",
+      "zh": "供应商的邮件太多了，根本顾不上吃午饭。"
+     },
+     "clip": "7b27745512d4bc2363b4de543ada76d9"
+    },
+    {
+     "ctx": "ja.gram.G121#2",
+     "tl": "不良品の原因がまだ分からなくて、休みどころじゃないよ。",
+     "tr": {
+      "en": "We still don't know what's causing the defects, so a day off is out of the question.",
+      "de": "Wir wissen immer noch nicht, woher die Mängel kommen, an Urlaub ist gar nicht zu denken.",
+      "zh": "次品的原因还没查明，根本顾不上休假。"
+     },
+     "clip": "5cc799e11e3c33a463827e5fa422423c"
+    },
+    {
+     "ctx": "ja.gram.G121#5",
+     "tl": "セールの初日は店内が人でいっぱいで、ゆっくり選ぶどころじゃなかった。",
+     "tr": {
+      "en": "On the first day of the sale the store was packed, so taking your time to choose was impossible.",
+      "de": "Am ersten Tag des Ausverkaufs war der Laden so voll, dass an gemütliches Aussuchen nicht zu denken war.",
+      "zh": "促销第一天店里挤满了人，根本没法慢慢挑选。"
+     },
+     "clip": "26a1a698303017efd28bde56ef5ad4ed"
+    }
+   ],
+   "match": [
+    "どころ(では|じゃ)"
+   ],
+   "mistake": {
+    "wrong": "忙しくて、旅行のどころではない。",
+    "right": "忙しくて、旅行どころではない。",
+    "why": {
+     "en": "どころ attaches straight to the noun, without の.",
+     "de": "どころ hängt direkt am Nomen, ohne の.",
+     "zh": "どころ直接接名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G122",
+    "label": "どころではない / どころか",
+    "text": {
+     "en": "どころではない ends the thought: no room for it. どころか leads on to the opposite.",
+     "de": "どころではない beendet den Gedanken: kein Platz dafür. どころか führt zum Gegenteil.",
+     "zh": "どころではない是顾不上；どころか后面接相反的事实。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G122",
+   "label": "～どころか",
+   "gist": {
+    "en": "Far from that: the reality goes the other way or much further.",
+    "de": "Weit gefehlt: Es ist das Gegenteil oder noch viel mehr.",
+    "zh": "别说……反而（甚至）……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "どころか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "どころか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The opposite happens: 減るどころか増えた",
+     "de": "Das Gegenteil passiert: 減るどころか増えた",
+     "zh": "结果相反：減るどころか増えた"
+    },
+    {
+     "en": "Or far more, far less: 漢字どころか、かなも…",
+     "de": "Oder noch weit mehr: 漢字どころか、かなも…",
+     "zh": "或程度远超：漢字どころか、かなも…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G122#1",
+     "tl": "セールで安くなるどころか、前より高くなってたよ。",
+     "tr": {
+      "en": "Far from getting cheaper in the sale, it was even more expensive than before.",
+      "de": "Statt im Ausverkauf billiger zu werden, war es sogar teurer als vorher.",
+      "zh": "促销时不但没便宜，反而比以前还贵了。"
+     },
+     "clip": "11c903995513da3ff0ed101ab361117f"
+    },
+    {
+     "ctx": "ja.gram.G122#3",
+     "tl": "駅前の再開発で、店は増えるどころか減っています。",
+     "tr": {
+      "en": "With the redevelopment around the station, the number of shops is decreasing rather than increasing.",
+      "de": "Durch die Sanierung am Bahnhof nimmt die Zahl der Läden ab statt zu.",
+      "zh": "车站前改造后，店铺不但没增加，反而在减少。"
+     },
+     "clip": "80d2181d74400629f1e2efe8ced7b487"
+    },
+    {
+     "ctx": "ja.gram.G122#7",
+     "tl": "薬を飲んでも、熱は下がるどころか上がってしまいました。",
+     "tr": {
+      "en": "Even after I took the medicine, far from going down, my fever went up.",
+      "de": "Trotz der Medizin ist das Fieber nicht gesunken, sondern im Gegenteil gestiegen.",
+      "zh": "吃了药，烧不但没退，反而升高了。"
+     },
+     "clip": "76c288127a63d562b15292e7503abf02"
+    }
+   ],
+   "match": [
+    "どころか"
+   ],
+   "mistake": {
+    "wrong": "雨は弱くなるのどころか、強くなった。",
+    "right": "雨は弱くなるどころか、強くなった。",
+    "why": {
+     "en": "どころか follows the plain form directly.",
+     "de": "どころか folgt direkt auf die einfache Form.",
+     "zh": "どころか直接接普通形，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G068",
+    "label": "どころか / ばかりか",
+    "text": {
+     "en": "ばかりか adds to the first fact; どころか overturns it.",
+     "de": "ばかりか fügt etwas hinzu; どころか stellt das Erste auf den Kopf.",
+     "zh": "ばかりか是在前项上追加；どころか是推翻前项预期。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G124",
+   "label": "～とは限らない",
+   "gist": {
+    "en": "Question a rule people take for granted.",
+    "de": "Eine scheinbar selbstverständliche Regel anzweifeln.",
+    "zh": "质疑想当然的“规律”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "必ずしも"
+     },
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "とは限らない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "からといって…とは限らない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "必ずしも always goes with a negative",
+     "de": "必ずしも verlangt immer eine Verneinung",
+     "zh": "必ずしも必须与否定呼应"
+    },
+    {
+     "en": "Good for careful argument: price, practice, past results",
+     "de": "Für vorsichtiges Argumentieren: Preis, Übung, Erfahrung",
+     "zh": "适合审慎论述：价格、练习、以往结果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G124#1",
+     "tl": "高い商品が、必ずしも品質がいいとは限りません。",
+     "tr": {
+      "en": "Expensive products are not necessarily of good quality.",
+      "de": "Teure Produkte haben nicht unbedingt eine gute Qualität.",
+      "zh": "贵的商品质量未必就好。"
+     },
+     "clip": "c7ab84247aa979a7ac1f240985a7c257"
+    },
+    {
+     "ctx": "ja.gram.G124#4",
+     "tl": "前回合格した原料が、今回も基準を満たすとは限りません。",
+     "tr": {
+      "en": "Raw material that passed last time will not necessarily meet the standard this time.",
+      "de": "Ein Rohstoff, der letztes Mal bestanden hat, erfüllt die Norm nicht unbedingt auch diesmal.",
+      "zh": "上次合格的原料，这次未必也能达到标准。"
+     },
+     "clip": "3c42d19101b806cda935a3b34bf7a8b1"
+    },
+    {
+     "ctx": "ja.gram.G124#5",
+     "tl": "忙しそうに見える人が、仕事ができるとは限らない。",
+     "tr": {
+      "en": "People who look busy are not necessarily good at their jobs.",
+      "de": "Wer beschäftigt aussieht, ist nicht unbedingt gut in seinem Job.",
+      "zh": "看起来忙碌的人不一定工作能力强。"
+     },
+     "clip": "a868eb84371844646a8cfe190225f503"
+    }
+   ],
+   "match": [
+    "とは(限|かぎ)"
+   ],
+   "mistake": {
+    "wrong": "必ずしも成功するとは限ります。",
+    "right": "必ずしも成功するとは限りません。",
+    "why": {
+     "en": "必ずしも needs the negative: 限らない or 限りません.",
+     "de": "必ずしも braucht die Verneinung: 限らない oder 限りません.",
+     "zh": "必ずしも要接否定：限らない或限りません。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G125",
+    "label": "とは限らない / ないことはない",
+    "text": {
+     "en": "とは限らない weakens a “yes, always”; ないことはない weakens a “no”.",
+     "de": "とは限らない schwächt ein „immer“ ab; ないことはない schwächt ein „nein“ ab.",
+     "zh": "とは限らない削弱“一定是”；ないことはない削弱“不行”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G125",
+   "label": "～ないことはない / ～なくはない",
+   "gist": {
+    "en": "A hesitant yes: it is not that I can’t.",
+    "de": "Ein zögerndes Ja: Es ist nicht so, dass es nicht geht.",
+    "zh": "勉强肯定：也不是不……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-form",
+       "de": "ない-Form",
+       "zh": "ない形"
+      }
+     },
+     {
+      "tl": "ことはない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない changed to なく",
+       "de": "ない wird zu なく",
+       "zh": "ない改为なく"
+      }
+     },
+     {
+      "tl": "はない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two negatives make a weak yes, usually with a “but”",
+     "de": "Zwei Verneinungen: ein schwaches Ja, meist mit „aber“",
+     "zh": "双重否定表示勉强肯定，常接转折"
+    },
+    {
+     "en": "Often with potential forms: 行けなくはない",
+     "de": "Oft mit Potenzialform: 行けなくはない",
+     "zh": "常接可能形：行けなくはない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G125#1",
+     "tl": "辛い料理も食べられないことはないけど、あまり好きじゃない。",
+     "tr": {
+      "en": "It's not that I can't eat spicy food, but I don't really like it.",
+      "de": "Scharfes Essen kann ich schon essen, aber ich mag es nicht besonders.",
+      "zh": "辣的菜也不是不能吃，只是不太喜欢。"
+     },
+     "clip": "cc6d54c409466113e2847dcaf7f0f15c"
+    },
+    {
+     "ctx": "ja.gram.G125#3",
+     "tl": "この天気なら、自転車で行けなくはないですね。",
+     "tr": {
+      "en": "In this weather, it's not impossible to go by bike.",
+      "de": "Bei diesem Wetter kann man durchaus mit dem Rad fahren.",
+      "zh": "这种天气的话，骑自行车去也不是不行。"
+     },
+     "clip": "0b104451664b4df74fedf399d95bfa90"
+    },
+    {
+     "ctx": "ja.gram.G125#5",
+     "tl": "納期を早めることもできなくはないが、費用が増えると彼は説明した。",
+     "tr": {
+      "en": "He explained that moving the delivery date forward was possible, but would cost more.",
+      "de": "Er erklärte, man könne den Liefertermin durchaus vorziehen, aber es werde teurer.",
+      "zh": "他解释说，提前交货也不是不可以，但费用会增加。"
+     },
+     "clip": "a7be7c432b681732ccf20cedbdc39eb7"
+    }
+   ],
+   "match": [
+    "ないことは(な|あり|ござい)|なくは(な|あり)"
+   ],
+   "mistake": {
+    "wrong": "この字は読めなくてはない。",
+    "right": "この字は読めなくはない。",
+    "why": {
+     "en": "It is なく + はない, with no て.",
+     "de": "Es heißt なく + はない, ohne て.",
+     "zh": "应是なく+はない，中间没有て。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G115",
+    "label": "ないことはない / わけではない",
+    "text": {
+     "en": "ないことはない grants “possible”; わけではない corrects what someone assumes.",
+     "de": "ないことはない räumt „möglich“ ein; わけではない korrigiert eine Annahme.",
+     "zh": "ないことはない承认可能；わけではない纠正推测。"
+    }
+   },
+   "hook": {
+    "en": "“Not impossible” is not yet “gladly”.",
+    "de": "„Nicht unmöglich“ ist noch kein „gern“.",
+    "zh": "“不是不行”还不等于“乐意”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G120",
+   "label": "～っこない (potential)",
+   "gist": {
+    "en": "Brush off a hope: nobody could manage that.",
+    "de": "Eine Hoffnung abtun: Das schafft keiner.",
+    "zh": "一口否定：根本做不到。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "potential stem",
+       "de": "Potenzial-Stamm",
+       "zh": "可能形词干"
+      }
+     },
+     {
+      "tl": "っこない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "っこないよ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With potential forms: 守れっこない, 組み立てられっこない",
+     "de": "Mit Potenzialform: 守れっこない, 組み立てられっこない",
+     "zh": "接可能形：守れっこない、組み立てられっこない"
+    },
+    {
+     "en": "Often after こんな or なんて",
+     "de": "Oft nach こんな oder なんて",
+     "zh": "常与こんな、なんて呼应"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G120#2",
+     "tl": "あいつに秘密を話したって、守れっこないよ。",
+     "tr": {
+      "en": "Even if you tell him the secret, there's no way he'll keep it.",
+      "de": "Selbst wenn du ihm das Geheimnis erzählst, behält er es garantiert nicht für sich.",
+      "zh": "就算把秘密告诉他，他也根本守不住。"
+     },
+     "clip": "a25cdcd6bf014960faaa525952cce14f"
+    },
+    {
+     "ctx": "ja.gram.G120#4",
+     "tl": "説明書が分かりにくくて、一人では組み立てられっこないと思った。",
+     "tr": {
+      "en": "The manual was so unclear I thought there was no way I could assemble it alone.",
+      "de": "Die Anleitung war so unverständlich, dass ich dachte, das baue ich allein nie zusammen.",
+      "zh": "说明书太难懂了，我觉得一个人根本装不起来。"
+     },
+     "clip": "3bc23cd7119c9fe5cb3363d52d87312f"
+    },
+    {
+     "ctx": "ja.gram.G120#5",
+     "tl": "こんな大雪じゃ、荷物が今日中に届きっこないよ。",
+     "tr": {
+      "en": "In heavy snow like this, there's no way the parcel will arrive today.",
+      "de": "Bei so viel Schnee kommt das Paket heute garantiert nicht mehr an.",
+      "zh": "下这么大的雪，包裹今天根本到不了。"
+     },
+     "clip": "fccb152c409e887cae4c297651373f53"
+    }
+   ],
+   "match": [
+    "っこな"
+   ],
+   "mistake": {
+    "wrong": "こんな難しい本、読めるっこないよ。",
+    "right": "こんな難しい本、読めっこないよ。",
+    "why": {
+     "en": "Drop the る of 読める: 読め + っこない.",
+     "de": "Das る von 読める fällt weg: 読め + っこない.",
+     "zh": "去掉読める的る：読め+っこない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G114",
+    "label": "っこない / わけがない",
+    "text": {
+     "en": "わけがない fits speech and argument; っこない is slangier and more emotional.",
+     "de": "わけがない passt zum Reden und Argumentieren; っこない ist salopper und emotionaler.",
+     "zh": "わけがない可用于说理；っこない更随便、更情绪化。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G123",
+   "label": "～ものか / ～もんか",
+   "gist": {
+    "en": "“Never!”: an emotional, emphatic refusal.",
+    "de": "„Nie im Leben!“: eine heftige Weigerung.",
+    "zh": "“才不……呢！”强烈否定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "ものか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "もんか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj + な",
+       "de": "な-Adj. + な",
+       "zh": "な形容词+な"
+      }
+     },
+     {
+      "tl": "ものか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Looks like a question, means a firm no",
+     "de": "Sieht aus wie eine Frage, ist ein klares Nein",
+     "zh": "形似疑问，实为断然否定"
+    },
+    {
+     "en": "Often with 二度と or 絶対に; falling tone",
+     "de": "Oft mit 二度と oder 絶対に; fallende Melodie",
+     "zh": "常与二度と、絶対に连用；语调下降"
+    },
+    {
+     "en": "もんか is rougher; ものですか is polite in form",
+     "de": "もんか ist derber; ものですか formal höflicher",
+     "zh": "もんか较粗；ものですか形式上较客气"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G123#1",
+     "tl": "こんなにすぐ壊れる商品、二度と買うものか。",
+     "tr": {
+      "en": "A product that breaks this quickly? I'll never buy it again.",
+      "de": "Ein Produkt, das so schnell kaputtgeht – das kaufe ich nie wieder!",
+      "zh": "这么快就坏的商品，我绝不会再买。"
+     },
+     "clip": "c0946b4f97053aaa2124c4a284310323"
+    },
+    {
+     "ctx": "ja.gram.G123#2",
+     "tl": "これほど遅れる業者に、また依頼するものですか。",
+     "tr": {
+      "en": "Would we ever hire a contractor this late again? Certainly not.",
+      "de": "Einen so unzuverlässigen Spediteur beauftragen wir doch nicht noch einmal!",
+      "zh": "怎么可能再委托这么拖延的业者。"
+     },
+     "clip": "eda99082af2ff14b381bbe5ccf25ecb4"
+    },
+    {
+     "ctx": "ja.gram.G123#3",
+     "tl": "あんなに苦いお茶、もう飲むもんか、と思いました。",
+     "tr": {
+      "en": "I thought, I'm never drinking tea that bitter again.",
+      "de": "Ich dachte: So bitteren Tee trinke ich nie wieder.",
+      "zh": "我当时想，那么苦的茶，再也不喝了。"
+     },
+     "clip": "026978ab04e8d4f3684e66b81fc4161c"
+    }
+   ],
+   "match": [
+    "(もの|もん)(か|ですか)"
+   ],
+   "mistake": {
+    "wrong": "あんな店、二度と行かないものか。",
+    "right": "あんな店、二度と行くものか。",
+    "why": {
+     "en": "ものか already denies, so the verb stays positive.",
+     "de": "ものか verneint schon, deshalb bleibt das Verb bejaht.",
+     "zh": "ものか本身表否定，动词用肯定形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G114",
+    "label": "ものか / わけがない",
+    "text": {
+     "en": "ものか voices your will or feeling; わけがない states that something is impossible.",
+     "de": "ものか drückt Willen oder Gefühl aus; わけがない nennt etwas unmöglich.",
+     "zh": "ものか表达决心和情绪；わけがない判断不可能。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G129",
+   "label": "～までもなく",
+   "gist": {
+    "en": "Without even needing to: it is clear already.",
+    "de": "Man muss gar nicht erst: Es ist ohnehin klar.",
+    "zh": "不用……就已经清楚。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "までもなく"
+     }
+    ],
+    [
+     {
+      "tl": "言うまでもなく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Opens a clause, then comes the obvious fact",
+     "de": "Leitet ein, dann folgt die klare Tatsache",
+     "zh": "用在前半句，后接明显的事实"
+    },
+    {
+     "en": "言うまでもなく = needless to say",
+     "de": "言うまでもなく = selbstverständlich",
+     "zh": "言うまでもなく＝不用说"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G129#1",
+     "tl": "言うまでもなく、この商品の一番の魅力は軽さです。",
+     "tr": {
+      "en": "Needless to say, this product's greatest appeal is its lightness.",
+      "de": "Es versteht sich von selbst, dass der größte Vorzug dieses Produkts sein geringes Gewicht ist.",
+      "zh": "不用说，这款商品最大的魅力是轻便。"
+     },
+     "clip": "783e19e7bfdcd9b11bbe7387f87a9914"
+    },
+    {
+     "ctx": "ja.gram.G129#2",
+     "tl": "確認するまでもなく、荷物はもう倉庫に届いてるよ。",
+     "tr": {
+      "en": "No need to check – the shipment has already reached the warehouse.",
+      "de": "Man muss gar nicht nachsehen, die Ware ist schon im Lager.",
+      "zh": "不用确认，货已经到仓库了。"
+     },
+     "clip": "6b8dda27e0aebef8d8eb61720fb7f623"
+    },
+    {
+     "ctx": "ja.gram.G129#4",
+     "tl": "地図を見るまでもなく、ホテルは駅のすぐ前にありました。",
+     "tr": {
+      "en": "There was no need to look at a map; the hotel was right in front of the station.",
+      "de": "Eine Karte brauchte ich nicht, das Hotel lag direkt vor dem Bahnhof.",
+      "zh": "根本不用看地图，酒店就在车站正前方。"
+     },
+     "clip": "2581e19fa4ab16f1b387521f6add06a6"
+    }
+   ],
+   "match": [
+    "までもなく"
+   ],
+   "mistake": {
+    "wrong": "言うまでもないに、安全が第一です。",
+    "right": "言うまでもなく、安全が第一です。",
+    "why": {
+     "en": "To open a sentence, ない becomes なく.",
+     "de": "Am Satzanfang wird ない zu なく.",
+     "zh": "放在句首时ない要变成なく。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G110",
+    "label": "までもなく / までもない",
+    "text": {
+     "en": "までもなく links to what follows; までもない ends the sentence: “no need”.",
+     "de": "までもなく leitet weiter; までもない beendet den Satz: „unnötig“.",
+     "zh": "までもなく连接后句；までもない结句，表示“用不着”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G117",
+   "label": "～かねる",
+   "gist": {
+    "en": "A polite or hesitant “I can’t”.",
+    "de": "Ein höfliches oder zögerndes „Das kann ich nicht“.",
+    "zh": "委婉或犹豫的“难以……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かねる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かねます"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Service language: お答えいたしかねます",
+     "de": "Servicesprache: お答えいたしかねます",
+     "zh": "服务用语：お答えいたしかねます"
+    },
+    {
+     "en": "Hesitation: 決めかねる, 選びかねる",
+     "de": "Zögern: 決めかねる, 選びかねる",
+     "zh": "犹豫：決めかねる、選びかねる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G117#1",
+     "tl": "どちらのお茶も香りが良くて、選びかねますね。",
+     "tr": {
+      "en": "Both teas smell so good that I find it hard to choose.",
+      "de": "Beide Tees duften so gut, dass ich mich kaum entscheiden kann.",
+      "zh": "两种茶都很香，真难以选择。"
+     },
+     "clip": "973633677a93a76bbfb243bb74dc525b"
+    },
+    {
+     "ctx": "ja.gram.G117#3",
+     "tl": "運転再開の時刻につきましては、現時点ではお答えいたしかねます。",
+     "tr": {
+      "en": "We are unable to say at this time when service will resume.",
+      "de": "Zum Zeitpunkt der Wiederaufnahme des Betriebs können wir derzeit leider keine Auskunft geben.",
+      "zh": "关于恢复运行的时间，目前无法答复。"
+     },
+     "clip": "0c433b0af79fb016dd894e440fde84ab"
+    },
+    {
+     "ctx": "ja.gram.G117#7",
+     "tl": "恐れ入りますが、お電話でのご予約の変更は承りかねます。",
+     "tr": {
+      "en": "We are sorry, but we are unable to accept reservation changes by phone.",
+      "de": "Es tut uns leid, aber Änderungen von Reservierungen per Telefon können wir leider nicht annehmen.",
+      "zh": "非常抱歉，我们无法通过电话受理预约变更。"
+     },
+     "clip": "5e46aecfa9e59eb4f2a80b616f9c9b69"
+    }
+   ],
+   "match": [
+    "かね(る|ま|て)"
+   ],
+   "mistake": {
+    "wrong": "その件はお答えするかねます。",
+    "right": "その件はお答えしかねます。",
+    "why": {
+     "en": "かねる follows the ます-stem: し, not する.",
+     "de": "かねる folgt auf den ます-Stamm: し, nicht する.",
+     "zh": "かねる接ます形词干し，不接する。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G118",
+    "label": "かねる / かねない",
+    "text": {
+     "en": "かねる: cannot bring oneself to. かねない: something bad might well happen.",
+     "de": "かねる: Man kann sich nicht dazu durchringen. かねない: Etwas Schlimmes könnte passieren.",
+     "zh": "かねる是难以做到；かねない是很可能出坏事。"
+    }
+   },
+   "hook": {
+    "en": "It looks positive, but かねる means “can’t”.",
+    "de": "Sieht bejaht aus, heißt aber „kann nicht“.",
+    "zh": "看似肯定形，意思却是“不能”。"
+   }
+  },
+  {
+   "unit": "ja.gram.G118",
+   "label": "～かねない",
+   "gist": {
+    "en": "There is a real risk of something bad.",
+    "de": "Es besteht die Gefahr, dass etwas Schlimmes passiert.",
+    "zh": "有可能导致不好的结果。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かねない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "かねません"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Warnings about health, money, accidents, trouble",
+     "de": "Warnungen vor Schäden, Kosten, Unfällen, Ärger",
+     "zh": "对健康、金钱、事故等发出警告"
+    },
+    {
+     "en": "Often after a condition: ～と, ～ては",
+     "de": "Oft nach einer Bedingung: ～と, ～ては",
+     "zh": "常接在条件之后：～と、～ては"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G118#1",
+     "tl": "無理を続けると、体を壊しかねませんよ。",
+     "tr": {
+      "en": "If you keep overdoing it, you could well ruin your health.",
+      "de": "Wenn du dich weiter überforderst, könntest du krank werden.",
+      "zh": "一直勉强下去，可能会把身体搞垮的。"
+     },
+     "clip": "297237fbbb36db5e69acf939b3d464fc"
+    },
+    {
+     "ctx": "ja.gram.G118#2",
+     "tl": "予約なしで行くと、二時間待ちになりかねません。",
+     "tr": {
+      "en": "If you go without a reservation, you could end up waiting two hours.",
+      "de": "Ohne Reservierung muss man womöglich zwei Stunden warten.",
+      "zh": "不预约就去的话，可能得等两个小时。"
+     },
+     "clip": "48605942df3c76ef7d30440560a1e812"
+    },
+    {
+     "ctx": "ja.gram.G118#4",
+     "tl": "この大雨は、各地で川の氾濫を引き起こしかねません。",
+     "tr": {
+      "en": "This heavy rain could well cause rivers to flood in many areas.",
+      "de": "Dieser Starkregen könnte vielerorts zu Überschwemmungen führen.",
+      "zh": "这场大雨可能会在各地引发河流泛滥。"
+     },
+     "clip": "7dded2abce6a07b204583c8f7520fbbb"
+    }
+   ],
+   "match": [
+    "かね(な|ませ)"
+   ],
+   "mistake": {
+    "wrong": "このままでは事故になるかねない。",
+    "right": "このままでは事故になりかねない。",
+    "why": {
+     "en": "かねない follows the ます-stem: なり.",
+     "de": "かねない folgt auf den ます-Stamm: なり.",
+     "zh": "かねない接ます形词干：なり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G117",
+    "label": "かねない / かねる",
+    "text": {
+     "en": "Despite the ない, かねない means “might well”; かねる means “cannot”.",
+     "de": "Trotz ない heißt かねない „könnte durchaus“; かねる heißt „kann nicht“.",
+     "zh": "かねない虽带ない却是“有可能”；かねる是“难以”。"
+    }
+   },
+   "note": {
+    "en": "Not for good news; use かもしれない there.",
+    "de": "Nicht für Erfreuliches; dort かもしれない.",
+    "zh": "好事不用かねない，用かもしれない。"
+   }
+  },
+  {
+   "unit": "ja.gram.G119",
+   "label": "～得ない / ～えない",
+   "gist": {
+    "en": "Logically impossible, cannot be.",
+    "de": "Logisch unmöglich, kann nicht sein.",
+    "zh": "按道理不可能。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "得ない"
+     }
+    ],
+    [
+     {
+      "tl": "あり得ない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "あり得ない: impossible, also “unbelievable!”",
+     "de": "あり得ない: unmöglich, auch „das gibt’s doch nicht!“",
+     "zh": "あり得ない：不可能，也说“太离谱了”"
+    },
+    {
+     "en": "Negative is read えない; 得る is うる or える",
+     "de": "Verneint liest man えない; 得る liest man うる oder える",
+     "zh": "否定读えない；得る读うる或える"
+    },
+    {
+     "en": "Formal with other verbs: 保証し得ない",
+     "de": "Mit anderen Verben förmlich: 保証し得ない",
+     "zh": "接其他动词时较书面：保証し得ない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G119#1",
+     "tl": "線路に人が立ち入るなど、本来あり得ないことです。",
+     "tr": {
+      "en": "Someone entering the tracks is something that should never be possible.",
+      "de": "Dass jemand die Gleise betritt, dürfte eigentlich gar nicht vorkommen.",
+      "zh": "有人进入铁轨，本来是不可能发生的事。"
+     },
+     "clip": "03b592c12527da4080b499773d566eda"
+    },
+    {
+     "ctx": "ja.gram.G119#3",
+     "tl": "練習もせずに優勝なんて、あり得ないと思った。",
+     "tr": {
+      "en": "I thought winning without even practising was impossible.",
+      "de": "Ich dachte, ohne Training zu gewinnen, sei unmöglich.",
+      "zh": "我觉得不练习就夺冠是不可能的。"
+     },
+     "clip": "235396abf2b642a7be2d3a949ca9e35f"
+    },
+    {
+     "ctx": "ja.gram.G119#5",
+     "tl": "記録が残っていない以上、品質は保証し得ないと考えます。",
+     "tr": {
+      "en": "Since no records remain, I believe we cannot possibly guarantee the quality.",
+      "de": "Da keine Aufzeichnungen vorliegen, können wir die Qualität meines Erachtens unmöglich garantieren.",
+      "zh": "既然没有留下记录，我认为无法保证质量。"
+     },
+     "clip": "dda24a5ada8ec1ee20cbe1e2a2596abc"
+    }
+   ],
+   "match": [
+    "(得|え)(な|ませ)"
+   ],
+   "mistake": {
+    "wrong": "そんなことはあるえない。",
+    "right": "そんなことはありえない。",
+    "why": {
+     "en": "得ない follows the ます-stem: あり, not ある.",
+     "de": "得ない folgt auf den ます-Stamm: あり, nicht ある.",
+     "zh": "得ない接ます形词干あり，不接ある。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G117",
+    "label": "得ない / かねる",
+    "text": {
+     "en": "得ない: it cannot happen at all. かねる: the speaker finds it hard or declines.",
+     "de": "得ない: Es kann gar nicht sein. かねる: Jemandem fällt es schwer oder er lehnt ab.",
+     "zh": "得ない是根本不可能；かねる是难办或婉拒。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G126",
+   "label": "～ようにも～ない",
+   "gist": {
+    "en": "You want to do it, but something blocks you.",
+    "de": "Man möchte, aber etwas verhindert es.",
+    "zh": "想做却做不成。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "volitional",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "にも"
+     },
+     {
+      "slot": {
+       "en": "potential + ない",
+       "de": "Potenzial + ない",
+       "zh": "可能形+ない"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Same verb twice: 帰ろうにも帰れない",
+     "de": "Dasselbe Verb zweimal: 帰ろうにも帰れない",
+     "zh": "同一动词用两次：帰ろうにも帰れない"
+    },
+    {
+     "en": "The second part may also say why it is hopeless",
+     "de": "Der zweite Teil kann auch anders das Scheitern nennen",
+     "zh": "后项也可用其他说法表示无法实现"
+    },
+    {
+     "en": "Only for actions one can intend",
+     "de": "Nur bei Handlungen, die man wollen kann",
+     "zh": "只用于意志动词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G126#2",
+     "tl": "道路が通行止めで、荷物を届けようにも届けられません。",
+     "tr": {
+      "en": "The road is closed, so even though we want to deliver the parcel, we can't.",
+      "de": "Die Straße ist gesperrt, daher können wir das Paket nicht zustellen, so gern wir wollten.",
+      "zh": "道路封闭了，想送货也送不了。"
+     },
+     "clip": "27083751f2ef3b81aeb06b2acdf79223"
+    },
+    {
+     "ctx": "ja.gram.G126#4",
+     "tl": "出発しようにも、飛行機がすべて欠航しております。",
+     "tr": {
+      "en": "Even if we wanted to leave, all the flights are cancelled.",
+      "de": "Selbst wenn wir abreisen wollten, sind alle Flüge gestrichen.",
+      "zh": "想出发也出发不了，航班全部取消了。"
+     },
+     "clip": "4ff7c1eaeac010d72721744cf715dc64"
+    },
+    {
+     "ctx": "ja.gram.G126#5",
+     "tl": "電車が止まり、乗り換えようにも駅は人でいっぱいでした。",
+     "tr": {
+      "en": "The trains stopped, and I wanted to change lines but the station was packed.",
+      "de": "Die Züge standen, und umsteigen ging nicht, weil der Bahnhof voller Menschen war.",
+      "zh": "电车停了，想换乘可车站里全是人。"
+     },
+     "clip": "7830c0cb10ac5653d0e406912681f5b4"
+    }
+   ],
+   "match": [
+    "うにも|ろうにも|こうにも|そうにも"
+   ],
+   "mistake": {
+    "wrong": "お金がないので、帰れようにも帰れない。",
+    "right": "お金がないので、帰ろうにも帰れない。",
+    "why": {
+     "en": "Before にも comes the volitional form of the plain verb 帰る, not the potential.",
+     "de": "Vor にも steht die Willensform von 帰る, nicht die Potenzialform.",
+     "zh": "にも前面用帰る的意志形，不用可能形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G116",
+    "label": "ようにも…ない / ようがない",
+    "text": {
+     "en": "ようにも…ない shows the wish being blocked; ようがない only says there is no means.",
+     "de": "ようにも…ない zeigt den vereitelten Willen; ようがない nur das fehlende Mittel.",
+     "zh": "ようにも…ない强调想做被阻；ようがない只说没办法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G127",
+   "label": "～べくもない",
+   "gist": {
+    "en": "There is no chance of even hoping or knowing.",
+    "de": "Daran ist nicht einmal zu denken.",
+    "zh": "根本无从……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "べくもない"
+     }
+    ],
+    [
+     {
+      "tl": "すべくもない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly with 望む, 知る, 疑う, 比べる",
+     "de": "Meist mit 望む, 知る, 疑う, 比べる",
+     "zh": "多接望む、知る、疑う、比べる"
+    },
+    {
+     "en": "Literary; seen in essays and novels",
+     "de": "Literarisch; in Essays und Romanen",
+     "zh": "文学语体，见于随笔和小说"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "当時の私には、真相を知るべくもなかった。",
+     "tr": {
+      "en": "Back then I had no way of knowing the truth.",
+      "de": "Damals konnte ich die Wahrheit unmöglich kennen.",
+      "zh": "当时的我根本无从得知真相。"
+     }
+    },
+    {
+     "tl": "小さな店では、大企業並みの給料は望むべくもない。",
+     "tr": {
+      "en": "A small shop cannot hope to pay what a big company pays.",
+      "de": "Ein kleiner Laden kann an Konzerngehälter nicht einmal denken.",
+      "zh": "小店根本别指望有大公司那样的工资。"
+     }
+    },
+    {
+     "tl": "彼女の実力は疑うべくもありません。",
+     "tr": {
+      "en": "Her ability is beyond any doubt.",
+      "de": "An ihrem Können gibt es keinerlei Zweifel.",
+      "zh": "她的实力毋庸置疑。"
+     }
+    }
+   ],
+   "match": [
+    "べくも"
+   ],
+   "mistake": {
+    "wrong": "高い給料は望むのべくもない。",
+    "right": "高い給料は望むべくもない。",
+    "why": {
+     "en": "べく follows the dictionary form directly.",
+     "de": "べく folgt direkt auf die Wörterbuchform.",
+     "zh": "べく直接接动词原形，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G116",
+    "label": "べくもない / ようがない",
+    "text": {
+     "en": "ようがない is everyday “no way to”; べくもない is bookish and about hopes, knowledge, doubt.",
+     "de": "ようがない ist alltäglich; べくもない ist gehoben und betrifft Hoffen, Wissen, Zweifel.",
+     "zh": "ようがない是日常说法；べくもない是书面语，多指指望、得知、怀疑。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G128",
+   "label": "～にはあたらない",
+   "gist": {
+    "en": "Not worth being surprised, praising or blaming.",
+    "de": "Kein Grund zu Staunen, Lob oder Tadel.",
+    "zh": "不值得大惊小怪或指责。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "にはあたらない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にはあたらない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly with verbs like 驚く, 感心する or 責める",
+     "de": "Meist mit Verben wie 驚く, 感心する oder 責める",
+     "zh": "常接驚く、感心する、非難する、責める"
+    },
+    {
+     "en": "Often after a reason that makes the matter ordinary",
+     "de": "Oft nach einem Grund, der die Sache normal macht",
+     "zh": "常先说理由，表明此事很平常"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "彼の実力なら、優勝しても驚くにはあたらない。",
+     "tr": {
+      "en": "With his ability, it is no surprise if he wins.",
+      "de": "Bei seinem Können ist ein Sieg kein Grund zum Staunen.",
+      "zh": "凭他的实力，夺冠也不足为奇。"
+     }
+    },
+    {
+     "tl": "一度の失敗ぐらいで、新人を責めるにはあたりません。",
+     "tr": {
+      "en": "One mistake is no reason to blame a newcomer.",
+      "de": "Ein einziger Fehler ist kein Grund, den Neuling zu tadeln.",
+      "zh": "新人只错一次，不必苛责。"
+     }
+    },
+    {
+     "tl": "毎年のことだから、この値上がりは騒ぐにはあたらないよ。",
+     "tr": {
+      "en": "It happens every year, so this price rise is nothing to fuss about.",
+      "de": "Das passiert jedes Jahr; wegen dieser Teuerung muss man keinen Wirbel machen.",
+      "zh": "每年都这样，这次涨价没什么好大惊小怪的。"
+     }
+    }
+   ],
+   "match": [
+    "にはあた[らり]"
+   ],
+   "mistake": {
+    "wrong": "それくらい、驚いたにはあたらない。",
+    "right": "それくらい、驚くにはあたらない。",
+    "why": {
+     "en": "にはあたらない follows the dictionary form.",
+     "de": "Vor にはあたらない steht die Wörterbuchform.",
+     "zh": "にはあたらない前面用动词原形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G111",
+    "label": "にはあたらない / ことはない",
+    "text": {
+     "en": "ことはない tells someone not to do it; にはあたらない judges that the matter does not merit it.",
+     "de": "ことはない rät jemandem ab; にはあたらない urteilt, dass die Sache es nicht verdient.",
+     "zh": "ことはない是劝人不必；にはあたらない是评价事情不值得。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G130",
+   "label": "～まじき",
+   "gist": {
+    "en": "Conduct unworthy of someone’s role.",
+    "de": "Ein Verhalten, das einer Rolle unwürdig ist.",
+    "zh": "与身份不相称、不该有的言行。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "role + に",
+       "de": "Rolle + に",
+       "zh": "身份+に"
+      }
+     },
+     {
+      "tl": "あるまじき"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "まじき"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Almost always あるまじき after a role: 医者にあるまじき",
+     "de": "Fast immer あるまじき nach einer Rolle: 医者にあるまじき",
+     "zh": "多为“身份+にあるまじき”：医者にあるまじき"
+    },
+    {
+     "en": "Strong, formal condemnation: news, statements",
+     "de": "Scharfe, förmliche Verurteilung: Nachrichten, Erklärungen",
+     "zh": "郑重的严厉谴责：新闻、声明"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "患者の秘密を漏らすなど、医者にあるまじき行為だ。",
+     "tr": {
+      "en": "Leaking a patient’s secrets is unworthy of a doctor.",
+      "de": "Geheimnisse eines Patienten auszuplaudern ist eines Arztes unwürdig.",
+      "zh": "泄露患者隐私，是医生绝不该有的行为。"
+     }
+    },
+    {
+     "tl": "飲酒運転は警察官にあるまじきことです。",
+     "tr": {
+      "en": "Drink-driving is inexcusable for a police officer.",
+      "de": "Trunkenheit am Steuer darf bei der Polizei nicht vorkommen.",
+      "zh": "酒后驾车是警察绝不该做的事。"
+     }
+    },
+    {
+     "tl": "客を怒鳴るとは、店員にあるまじき態度だ。",
+     "tr": {
+      "en": "Shouting at a customer is no way for shop staff to behave.",
+      "de": "Kunden anzuschreien gehört sich für Verkaufspersonal nicht.",
+      "zh": "对顾客大吼大叫，不是店员该有的态度。"
+     }
+    }
+   ],
+   "match": [
+    "まじき"
+   ],
+   "mistake": {
+    "wrong": "それは教師にあるまじきだ。",
+    "right": "それは教師にあるまじき行為だ。",
+    "why": {
+     "en": "まじき only stands before a noun such as 行為, こと or 発言.",
+     "de": "まじき steht nur vor einem Nomen wie 行為, こと oder 発言.",
+     "zh": "まじき只能修饰名词，如行為、こと、発言。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G108",
+    "label": "まじき / べからざる",
+    "text": {
+     "en": "べからざる: must not be done or allowed. まじき: not fitting for this role.",
+     "de": "べからざる: darf nicht geschehen. まじき: passt nicht zu dieser Rolle.",
+     "zh": "べからざる是不可做、不可容忍；まじき是与身份不符。"
+    }
+   }
+  }
+ ]
+}

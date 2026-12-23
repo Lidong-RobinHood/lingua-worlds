@@ -11,6 +11,9 @@ export interface ReviewEvent {
   sessionId?: string;
   deviceId: string;
   kind: EvidenceKind;
+  /** ADR-0108: the answer was given in Revise. A unit whose only events have this origin does not open cities; without a
+   * card and without a rating it is practice only (no unit state). Absent on every other (and every older) event. */
+  origin?: 'revise';
   unitId: string;
   facet: FacetCode;
   // what was shown

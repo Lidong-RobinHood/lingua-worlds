@@ -1,0 +1,3314 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C13",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Time: before, after, while, as soon as",
+  "de": "Zeit: davor, danach, während, sobald",
+  "zh": "时间：之前、之后、期间、刚……就"
+ },
+ "purpose": {
+  "en": "Put events in order: before and after, during, deadlines, and the many shades of “as soon as”.",
+  "de": "Ereignisse zeitlich ordnen: davor und danach, währenddessen, Fristen und die vielen Arten von „sobald“.",
+  "zh": "说明事情的先后：之前和之后、期间、期限，以及各种“一……就……”。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "“As soon as”",
+    "de": "„Sobald“",
+    "zh": "“一……就……”"
+   },
+   {
+    "en": "Tone",
+    "de": "Ton",
+    "zh": "语感"
+   },
+   {
+    "en": "Typical use",
+    "de": "Typisch für",
+    "zh": "常用于"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "とたん(に)"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    },
+    {
+     "en": "a surprise",
+     "de": "Überraschung",
+     "zh": "意外"
+    }
+   ],
+   [
+    {
+     "tl": "次第"
+    },
+    {
+     "en": "business",
+     "de": "geschäftlich",
+     "zh": "商务"
+    },
+    {
+     "en": "a promise",
+     "de": "Zusage",
+     "zh": "承诺"
+    }
+   ],
+   [
+    {
+     "tl": "が早いか・や否や"
+    },
+    {
+     "en": "written",
+     "de": "schriftlich",
+     "zh": "书面"
+    },
+    {
+     "en": "quick events",
+     "de": "rasche Folge",
+     "zh": "紧接发生"
+    }
+   ],
+   [
+    {
+     "tl": "なり"
+    },
+    {
+     "en": "literary",
+     "de": "literarisch",
+     "zh": "文学"
+    },
+    {
+     "en": "another’s act",
+     "de": "fremde Tat",
+     "zh": "他人举动"
+    }
+   ],
+   [
+    {
+     "tl": "そばから"
+    },
+    {
+     "en": "neutral",
+     "de": "neutral",
+     "zh": "中性"
+    },
+    {
+     "en": "again and again",
+     "de": "immer wieder",
+     "zh": "反复"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF160",
+   "label": "もう～した／まだ～ていない",
+   "gist": {
+    "en": "もう: already done. まだ: not done yet, or still going on.",
+    "de": "もう: schon. まだ: noch nicht oder immer noch.",
+    "zh": "もう表示已经；まだ表示还没有或仍然。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "もう"
+     },
+     {
+      "slot": {
+       "en": "verb (ました／た)",
+       "de": "Verb (ました／た)",
+       "zh": "动词ました／た形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "まだ"
+     },
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いません"
+     }
+    ],
+    [
+     {
+      "tl": "まだ"
+     },
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "います"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "もう + past: it has happened",
+     "de": "もう + Vergangenheit: Es ist schon passiert",
+     "zh": "もう＋过去形：事情已经发生"
+    },
+    {
+     "en": "まだ + ていない: it has not happened, but may",
+     "de": "まだ + ていない: noch nicht, kann aber noch kommen",
+     "zh": "まだ＋ていない：还没发生，但可能会发生"
+    },
+    {
+     "en": "まだ + ている: still the same as before",
+     "de": "まだ + ている: immer noch wie vorher",
+     "zh": "まだ＋ている：状态仍在持续"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF160#1",
+     "tl": "ニュース見た？パンの値段、もう上がったって。",
+     "tr": {
+      "en": "Did you see the news? Bread prices have already gone up.",
+      "de": "Hast du die Nachrichten gesehen? Brot ist schon teurer geworden.",
+      "zh": "看新闻了吗？面包已经涨价了。"
+     },
+     "clip": "3efd49d12a82ee6133302f10cda68425"
+    },
+    {
+     "ctx": "ja.gram.GF160#4",
+     "tl": "歯医者の予約、まだしてないよ。",
+     "tr": {
+      "en": "I still haven't made the dentist appointment.",
+      "de": "Den Zahnarzttermin habe ich noch nicht gemacht.",
+      "zh": "牙医的预约我还没约呢。"
+     },
+     "clip": "4880baef65344243aa15b52ae6dfd3b9"
+    },
+    {
+     "ctx": "ja.gram.GF160#5",
+     "tl": "注文から一週間たちましたが、商品がまだ届いていません。",
+     "tr": {
+      "en": "A week has passed since I ordered, but the product has not arrived yet.",
+      "de": "Seit der Bestellung ist eine Woche vergangen, aber die Ware ist noch nicht da.",
+      "zh": "下单已经一个星期了，商品还没到。"
+     },
+     "clip": "e7b5ce885be343aed4d667599bdfbe62"
+    }
+   ],
+   "match": [
+    "もう",
+    "まだ"
+   ],
+   "mistake": {
+    "wrong": "もう食べましたか。―いいえ、まだ食べませんでした。",
+    "right": "もう食べましたか。―いいえ、まだ食べていません。",
+    "why": {
+     "en": "“Not yet” is まだ～ていません. The past negative would close the matter.",
+     "de": "„Noch nicht“ heißt まだ～ていません. Die verneinte Vergangenheit schließt die Sache ab.",
+     "zh": "“还没”说まだ～ていません；用过去否定就像事情已经结束了。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF168",
+    "label": "～たばかり",
+    "text": {
+     "en": "もう says it is done by now; たばかり says it was done only a moment ago.",
+     "de": "もう sagt: inzwischen erledigt. たばかり: gerade erst geschehen.",
+     "zh": "もう表示现在已经做完；たばかり表示刚做完不久。"
+    }
+   },
+   "note": {
+    "en": "A short answer is まだです. もう少し or もう一つ is a different もう: “more”.",
+    "de": "Kurzantwort: まだです. In もう少し oder もう一つ bedeutet もう „noch“.",
+    "zh": "简短回答说まだです。もう少し、もう一つ里的もう表示“再”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF161",
+   "label": "～前に",
+   "gist": {
+    "en": "Before doing something, or before an event.",
+    "de": "Bevor man etwas tut oder vor einem Ereignis.",
+    "zh": "在做某事之前，或在某件事之前。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "前に"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の前に"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The verb before 前に stays in the dictionary form, even in the past",
+     "de": "Vor 前に steht immer die Grundform, auch in der Vergangenheit",
+     "zh": "前に前面的动词永远用辞书形，过去的事也一样"
+    },
+    {
+     "en": "With nouns add の: 食事の前に",
+     "de": "Bei Nomen mit の: 食事の前に",
+     "zh": "接名词时加の：食事の前に"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF161#1",
+     "tl": "練習が始まる前に、体育館の掃除をお願いします。",
+     "tr": {
+      "en": "Before practice starts, please clean the gym.",
+      "de": "Bitte putzen Sie die Turnhalle, bevor das Training beginnt.",
+      "zh": "练习开始之前，请打扫一下体育馆。"
+     },
+     "clip": "e3a437142f671134a697e93f4784a039"
+    },
+    {
+     "ctx": "ja.gram.GF161#2",
+     "tl": "注文する前に、もう一度値段を確認しました。",
+     "tr": {
+      "en": "Before ordering, I checked the price once more.",
+      "de": "Vor der Bestellung habe ich den Preis noch einmal geprüft.",
+      "zh": "下单之前，我又确认了一遍价格。"
+     },
+     "clip": "d52c6f6df25773fef670b99289cd01e8"
+    },
+    {
+     "ctx": "ja.gram.GF161#4",
+     "tl": "会議の前に、資料をお配りします。",
+     "tr": {
+      "en": "Before the meeting, I will hand out the documents.",
+      "de": "Vor der Besprechung verteile ich die Unterlagen.",
+      "zh": "会议之前，我把资料发给大家。"
+     },
+     "clip": "22171ab2e81ff27b20eb1e0125278955"
+    }
+   ],
+   "match": [
+    "前に"
+   ],
+   "mistake": {
+    "wrong": "寝た前に、歯をみがきました。",
+    "right": "寝る前に、歯をみがきました。",
+    "why": {
+     "en": "Before 前に the action has not happened yet, so the verb is never in た-form.",
+     "de": "Vor 前に ist die Handlung noch nicht geschehen, daher nie die た-Form.",
+     "zh": "说“之前”时动作还没发生，所以前に前不用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF163",
+    "label": "～たあとで",
+    "text": {
+     "en": "前に takes the dictionary form; あとで takes the た-form.",
+     "de": "前に verlangt die Grundform, あとで die た-Form.",
+     "zh": "前に接辞书形，あとで接た形。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF162",
+   "label": "Vてから",
+   "gist": {
+    "en": "First this, only then that.",
+    "de": "Erst dies, dann das.",
+    "zh": "先做这个，然后才做那个。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stresses the order: the first step comes first",
+     "de": "Betont die Reihenfolge: Zuerst kommt der erste Schritt",
+     "zh": "强调先后顺序：先完成前一步"
+    },
+    {
+     "en": "Also “since”: 薬を飲んでから楽になった",
+     "de": "Auch „seit“: 薬を飲んでから楽になった",
+     "zh": "也表示“自从……以后”：薬を飲んでから楽になった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF162#1",
+     "tl": "機械を止めてから、部品を交換してください。",
+     "tr": {
+      "en": "Please replace the parts after stopping the machine.",
+      "de": "Bitte tauschen Sie die Teile erst aus, nachdem Sie die Maschine angehalten haben.",
+      "zh": "请先停下机器，然后再更换零件。"
+     },
+     "clip": "e7434568791e27d3c77318bc371493f8"
+    },
+    {
+     "ctx": "ja.gram.GF162#3",
+     "tl": "子どもが寝てから、ゆっくりお茶を飲みます。",
+     "tr": {
+      "en": "After the children go to sleep, I have a relaxed cup of tea.",
+      "de": "Nachdem die Kinder eingeschlafen sind, trinke ich in Ruhe Tee.",
+      "zh": "等孩子睡了以后，我慢慢地喝茶。"
+     },
+     "clip": "f43f503337d904debe7645544e49c507"
+    },
+    {
+     "ctx": "ja.gram.GF162#4",
+     "tl": "仕事が終わってから、駅で会いましょう。",
+     "tr": {
+      "en": "Let's meet at the station after work is over.",
+      "de": "Lass uns nach der Arbeit am Bahnhof treffen.",
+      "zh": "下班以后，我们在车站见吧。"
+     },
+     "clip": "46a4d036e65b20d842cf8719d0a5681c"
+    }
+   ],
+   "match": [
+    "(て|で)から"
+   ],
+   "mistake": {
+    "wrong": "薬を飲んだてから寝てください。",
+    "right": "薬を飲んでから寝てください。",
+    "why": {
+     "en": "から for order joins the て-form, not the た-form.",
+     "de": "Für die Reihenfolge folgt から auf die て-Form, nicht auf die た-Form.",
+     "zh": "表示先后时から接て形，不接た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF163",
+    "label": "～たあとで",
+    "text": {
+     "en": "てから ties the two steps closely in order; あとで only says “some time later”.",
+     "de": "てから verbindet die Schritte als Abfolge; あとで heißt nur „irgendwann danach“.",
+     "zh": "てから强调顺序衔接；あとで只说“在那之后某个时候”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF163",
+   "label": "～たあとで／Nのあとで",
+   "gist": {
+    "en": "After something has happened.",
+    "de": "Nachdem etwas geschehen ist.",
+    "zh": "在某事之后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "あとで"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のあとで"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Always the た-form, even for the future",
+     "de": "Immer die た-Form, auch für Zukünftiges",
+     "zh": "将来的事也用た形"
+    },
+    {
+     "en": "Says when, without insisting on a strict order",
+     "de": "Sagt, wann, ohne eine strenge Abfolge zu betonen",
+     "zh": "说明时间点，不特别强调步骤"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF163#1",
+     "tl": "給料が出たあとで、新しいくつを買うつもり。",
+     "tr": {
+      "en": "I plan to buy new shoes after I get paid.",
+      "de": "Ich will neue Schuhe kaufen, nachdem das Gehalt gekommen ist.",
+      "zh": "我打算发了工资以后买双新鞋。"
+     },
+     "clip": "320f294c3f342d9aa8a1b0e9073fbeab"
+    },
+    {
+     "ctx": "ja.gram.GF163#5",
+     "tl": "機械を使ったあとで、必ず電気を切ってください。",
+     "tr": {
+      "en": "After using the machine, be sure to switch off the power.",
+      "de": "Schalten Sie nach der Benutzung der Maschine unbedingt den Strom ab.",
+      "zh": "使用机器后，请务必关掉电源。"
+     },
+     "clip": "0e66adf1355f43c6feee956aaae2f7fc"
+    },
+    {
+     "ctx": "ja.gram.GF163#8",
+     "tl": "この薬は、ご飯を食べたあとで飲んでください。",
+     "tr": {
+      "en": "Please take this medicine after eating.",
+      "de": "Bitte nehmen Sie dieses Medikament nach dem Essen.",
+      "zh": "这个药请饭后服用。"
+     },
+     "clip": "b5bfda5116d8eab4efa1e5cbb06b5c14"
+    }
+   ],
+   "match": [
+    "あとで"
+   ],
+   "mistake": {
+    "wrong": "ご飯を食べるあとで、薬を飲みます。",
+    "right": "ご飯を食べたあとで、薬を飲みます。",
+    "why": {
+     "en": "Eating is finished by then, so あとで needs the た-form.",
+     "de": "Das Essen ist dann vorbei, deshalb braucht あとで die た-Form.",
+     "zh": "吃药时饭已经吃完，所以あとで前用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF162",
+    "label": "Vてから",
+    "text": {
+     "en": "てから: first this, and only then that. あとで: at some later point.",
+     "de": "てから: erst dies, dann erst das. あとで: zu einem späteren Zeitpunkt.",
+     "zh": "てから是先做完这个再做那个；あとで是之后的某个时间。"
+    }
+   },
+   "note": {
+    "en": "Without で, あと is common too: 食べたあと、散歩した.",
+    "de": "Auch ohne で üblich: 食べたあと、散歩した.",
+    "zh": "不加で也很常见：食べたあと、散歩した。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF164",
+   "label": "～まで／～までに",
+   "gist": {
+    "en": "まで: up to that time, without a break. までに: by that time, at the latest.",
+    "de": "まで: durchgehend bis dahin. までに: spätestens bis dahin.",
+    "zh": "まで是一直持续到；までに是最晚在某时之前。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "time / verb",
+       "de": "Zeit / Verb",
+       "zh": "时间／动词"
+      }
+     },
+     {
+      "tl": "まで"
+     },
+     {
+      "slot": {
+       "en": "continuing action",
+       "de": "andauerndes Tun",
+       "zh": "持续的动作"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "deadline",
+       "de": "Frist",
+       "zh": "期限"
+      }
+     },
+     {
+      "tl": "までに"
+     },
+     {
+      "slot": {
+       "en": "one-time action",
+       "de": "einmaliges Tun",
+       "zh": "一次性的动作"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "まで with things that go on: work, wait, stay open",
+     "de": "まで mit Andauerndem: arbeiten, warten, geöffnet sein",
+     "zh": "まで配持续动作：工作、等待、营业"
+    },
+    {
+     "en": "までに with things done once: send, return, finish",
+     "de": "までに mit Einmaligem: schicken, zurückgeben, fertig werden",
+     "zh": "までに配一次性动作：寄、还、完成"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF164#1",
+     "tl": "ご注文の品は、来週の水曜日までにお届けします。",
+     "tr": {
+      "en": "We will deliver your order by next Wednesday.",
+      "de": "Wir liefern Ihre Bestellung bis spätestens nächsten Mittwoch.",
+      "zh": "您订购的商品将在下周三之前送到。"
+     },
+     "clip": "e65a82841cf73775a48e2711943e6770"
+    },
+    {
+     "ctx": "ja.gram.GF164#2",
+     "tl": "工場は今月末まで休まずに動きます。",
+     "tr": {
+      "en": "The factory will run without a break until the end of this month.",
+      "de": "Die Fabrik läuft bis Ende dieses Monats ohne Pause.",
+      "zh": "工厂到本月底都不停工。"
+     },
+     "clip": "43f775942ce6a29d2fe8746273af2d7e"
+    },
+    {
+     "ctx": "ja.gram.GF164#5",
+     "tl": "その本、金曜日までに返してもらえますか。",
+     "tr": {
+      "en": "Could you give that book back by Friday?",
+      "de": "Kannst du mir das Buch bis Freitag zurückgeben?",
+      "zh": "那本书能在周五之前还给我吗？"
+     },
+     "clip": "2ab3b685527b612b43833a85a5903ae7"
+    }
+   ],
+   "match": [
+    "まで"
+   ],
+   "mistake": {
+    "wrong": "金曜日までレポートを出してください。",
+    "right": "金曜日までにレポートを出してください。",
+    "why": {
+     "en": "Handing in happens once, before a deadline: までに.",
+     "de": "Abgeben geschieht einmal, vor einer Frist: までに.",
+     "zh": "交报告是一次性的动作，有截止时间，用までに。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだ(に)",
+    "text": {
+     "en": "まで names only the end point; あいだ names the whole stretch of time.",
+     "de": "まで nennt nur den Endpunkt; あいだ den ganzen Zeitraum.",
+     "zh": "まで只说终点；あいだ指整段时间。"
+    }
+   },
+   "hook": {
+    "en": "に marks a point: までに is a point on the calendar.",
+    "de": "に markiert einen Punkt: までに ist ein Stichtag.",
+    "zh": "に表示时间点：までに就是截止点。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF165",
+   "label": "～とき",
+   "gist": {
+    "en": "“When”: the verb form before とき shows what has already happened.",
+    "de": "„Wenn/als“: Die Form vor とき zeigt, was dann schon geschehen ist.",
+    "zh": "“……的时候”：とき前的时态表示那时动作是否已完成。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "とき"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "とき"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のとき"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "行くとき: before arriving, on the way or about to leave",
+     "de": "行くとき: vor der Ankunft, beim Aufbruch oder unterwegs",
+     "zh": "行くとき：到达之前（出发前或路上）"
+    },
+    {
+     "en": "行ったとき: after arriving",
+     "de": "行ったとき: nach der Ankunft",
+     "zh": "行ったとき：到了以后"
+    },
+    {
+     "en": "Adjectives and nouns: 暇なとき, 子どものとき",
+     "de": "Adjektive und Nomen: 暇なとき, 子どものとき",
+     "zh": "形容词和名词：暇なとき、子どものとき"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF165#1",
+     "tl": "店に行くとき、エコバッグを忘れないでくださいね。",
+     "tr": {
+      "en": "When you go to the shop, please don't forget your shopping bag.",
+      "de": "Wenn du in den Laden gehst, vergiss bitte die Einkaufstasche nicht.",
+      "zh": "去商店的时候别忘了带环保袋哦。"
+     },
+     "clip": "512af46ae5f8403602c22149c825da31"
+    },
+    {
+     "ctx": "ja.gram.GF165#2",
+     "tl": "家を出たとき、急に雪が降ってきた。",
+     "tr": {
+      "en": "When I left the house, it suddenly started snowing.",
+      "de": "Als ich aus dem Haus ging, fing es plötzlich an zu schneien.",
+      "zh": "我出门的时候，突然下起雪来了。"
+     },
+     "clip": "06c26ef3f71ab0de6468e02c43f060ea"
+    },
+    {
+     "ctx": "ja.gram.GF165#4",
+     "tl": "注文するときは、商品の番号を言ってください。",
+     "tr": {
+      "en": "When you order, please say the product number.",
+      "de": "Nennen Sie bitte beim Bestellen die Artikelnummer.",
+      "zh": "订货的时候请说商品编号。"
+     },
+     "clip": "ab5e3f46923aede6c5877a77ddec3f26"
+    }
+   ],
+   "match": [
+    "とき"
+   ],
+   "mistake": {
+    "wrong": "毎晩寝たとき、「おやすみ」と言います。",
+    "right": "毎晩寝るとき、「おやすみ」と言います。",
+    "why": {
+     "en": "You say it before you are asleep, so use the dictionary form.",
+     "de": "Man sagt es, bevor man schläft, also die Grundform.",
+     "zh": "说晚安时还没睡着，所以用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF180",
+    "label": "～場合(は)",
+    "text": {
+     "en": "とき names a time; 場合 names a possible case, often in rules and notices.",
+     "de": "とき nennt einen Zeitpunkt; 場合 einen möglichen Fall, oft in Hinweisen.",
+     "zh": "とき指时间；場合指可能出现的情况，多用于规定和通知。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF166",
+   "label": "Vながら",
+   "gist": {
+    "en": "One person does two things at once.",
+    "de": "Eine Person tut zwei Dinge gleichzeitig.",
+    "zh": "同一个人同时做两件事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "ながら"
+     },
+     {
+      "slot": {
+       "en": "main action",
+       "de": "Haupthandlung",
+       "zh": "主要动作"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The main action comes last",
+     "de": "Die Haupthandlung steht am Ende",
+     "zh": "主要动作放在后面"
+    },
+    {
+     "en": "Both actions have the same doer",
+     "de": "Beide Handlungen haben dieselbe Person",
+     "zh": "两个动作必须是同一个主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF166#1",
+     "tl": "毎週、お茶を飲みながら好きな本について話します。",
+     "tr": {
+      "en": "Every week we talk about our favourite books over tea.",
+      "de": "Jede Woche sprechen wir bei einer Tasse Tee über unsere Lieblingsbücher.",
+      "zh": "每周我们一边喝茶一边聊喜欢的书。"
+     },
+     "clip": "55374299aaf85c76f0be7e5243735d08"
+    },
+    {
+     "ctx": "ja.gram.GF166#3",
+     "tl": "担当者は、データを見ながら原因を説明しました。",
+     "tr": {
+      "en": "The person in charge explained the cause while looking at the data.",
+      "de": "Der Verantwortliche erklärte die Ursache, während er die Daten ansah.",
+      "zh": "负责人一边看数据一边说明了原因。"
+     },
+     "clip": "385b46cd8f45215e28d4af359854745a"
+    },
+    {
+     "ctx": "ja.gram.GF166#4",
+     "tl": "昼ご飯を食べながら、仕事の話をするのはやめましょう。",
+     "tr": {
+      "en": "Let's not talk about work while eating lunch.",
+      "de": "Lasst uns beim Mittagessen nicht über die Arbeit reden.",
+      "zh": "别一边吃午饭一边聊工作了。"
+     },
+     "clip": "1a7ff51d7fd3b26573109de567214aba"
+    }
+   ],
+   "match": [
+    "ながら"
+   ],
+   "mistake": {
+    "wrong": "音楽を聞くながら勉強します。",
+    "right": "音楽を聞きながら勉強します。",
+    "why": {
+     "en": "ながら joins the ます-stem: 聞き, not the dictionary form.",
+     "de": "ながら folgt auf den ます-Stamm: 聞き, nicht die Grundform.",
+     "zh": "ながら接ます形词干：聞き，不接辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだ(に)",
+    "text": {
+     "en": "If two different people act at the same time, use あいだ, not ながら.",
+     "de": "Handeln zwei verschiedene Personen, nimm あいだ, nicht ながら.",
+     "zh": "两个不同的人同时做事时用あいだ，不用ながら。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF167",
+   "label": "～あいだ／～あいだに",
+   "gist": {
+    "en": "あいだ: the whole time. あいだに: at some point within that time.",
+    "de": "あいだ: die ganze Zeit über. あいだに: irgendwann in dieser Zeit.",
+    "zh": "あいだ是整段时间；あいだに是期间的某个时候。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ている / noun + の",
+       "de": "ている / Nomen + の",
+       "zh": "ている／名词＋の"
+      }
+     },
+     {
+      "tl": "あいだ"
+     },
+     {
+      "slot": {
+       "en": "lasting action",
+       "de": "Dauerhandlung",
+       "zh": "持续动作"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ている / noun + の",
+       "de": "ている / Nomen + の",
+       "zh": "ている／名词＋の"
+      }
+     },
+     {
+      "tl": "あいだに"
+     },
+     {
+      "slot": {
+       "en": "single event",
+       "de": "Einzelereignis",
+       "zh": "一次性事件"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "あいだ often goes with ずっと",
+     "de": "あいだ steht oft mit ずっと",
+     "zh": "あいだ常和ずっと连用"
+    },
+    {
+     "en": "あいだに for something that happens or gets done meanwhile",
+     "de": "あいだに für etwas, das währenddessen passiert oder erledigt wird",
+     "zh": "あいだに用于期间发生或做完的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF167#3",
+     "tl": "出張のあいだ、連絡は山田さんにお願いします。",
+     "tr": {
+      "en": "While I am on my business trip, please contact Mr Yamada.",
+      "de": "Während meiner Dienstreise wenden Sie sich bitte an Herrn Yamada.",
+      "zh": "我出差期间，请和山田先生联系。"
+     },
+     "clip": "057ffce8d2c0f9bc8b936e30e77251a8"
+    },
+    {
+     "ctx": "ja.gram.GF167#7",
+     "tl": "私が買い物をしているあいだに、夫が料理を作ってくれました。",
+     "tr": {
+      "en": "While I was out shopping, my husband cooked for us.",
+      "de": "Während ich einkaufen war, hat mein Mann gekocht.",
+      "zh": "我去买东西的时候，丈夫把饭做好了。"
+     },
+     "clip": "337d5406094fddae29c45cad0890d02f"
+    },
+    {
+     "ctx": "ja.gram.GF167#8",
+     "tl": "電車に乗っているあいだ、ずっと本を読んでいました。",
+     "tr": {
+      "en": "I was reading a book the whole time I was on the train.",
+      "de": "Während der ganzen Zugfahrt habe ich gelesen.",
+      "zh": "坐电车的时候，我一直在看书。"
+     },
+     "clip": "857f93b6ba55774d5c793c6a26a33fce"
+    }
+   ],
+   "match": [
+    "あいだ"
+   ],
+   "mistake": {
+    "wrong": "夏休みのあいだに、ずっと実家にいました。",
+    "right": "夏休みのあいだ、ずっと実家にいました。",
+    "why": {
+     "en": "ずっと covers the whole period, so there is no に.",
+     "de": "ずっと umfasst den ganzen Zeitraum, deshalb ohne に.",
+     "zh": "ずっと表示从头到尾，所以不加に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF170",
+    "label": "～うちに",
+    "text": {
+     "en": "あいだに just places an event in a period; うちに says: before things change.",
+     "de": "あいだに ordnet nur zeitlich ein; うちに heißt: bevor es sich ändert.",
+     "zh": "あいだに只说在期间内；うちに强调趁情况改变之前。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF168",
+   "label": "～たばかり",
+   "gist": {
+    "en": "Something happened only just now, as the speaker feels it.",
+    "de": "Etwas ist gerade erst geschehen, so empfindet man es.",
+    "zh": "说话人觉得事情刚刚发生。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ばかりです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ばかりの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "“Just” can be minutes, weeks or even months",
+     "de": "„Gerade erst“ kann Minuten, Wochen oder Monate meinen",
+     "zh": "“刚”可以是几分钟，也可以是几周几个月"
+    },
+    {
+     "en": "Often explains a result: 始めたばかりなので…",
+     "de": "Erklärt oft eine Folge: 始めたばかりなので…",
+     "zh": "常用来说明结果：始めたばかりなので……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF168#2",
+     "tl": "鈴木さんは、先月入社したばかりです。",
+     "tr": {
+      "en": "Mr Suzuki only joined the company last month.",
+      "de": "Herr Suzuki ist erst letzten Monat in die Firma eingetreten.",
+      "zh": "铃木先生上个月刚进公司。"
+     },
+     "clip": "63b649a9428d06b66a460626175bbbd1"
+    },
+    {
+     "ctx": "ja.gram.GF168#7",
+     "tl": "日本語の勉強を始めたばかりなので、まだ漢字が読めません。",
+     "tr": {
+      "en": "I have only just started studying Japanese, so I cannot read kanji yet.",
+      "de": "Ich habe gerade erst angefangen, Japanisch zu lernen, deshalb kann ich noch keine Kanji lesen.",
+      "zh": "我刚开始学日语，还不会读汉字。"
+     },
+     "clip": "4fcbe707f91d502f1a0ef353223ee7b9"
+    },
+    {
+     "ctx": "ja.gram.GF168#8",
+     "tl": "このパンは、今焼けたばかりなので、まだ温かいですよ。",
+     "tr": {
+      "en": "This bread has just come out of the oven, so it is still warm.",
+      "de": "Dieses Brot ist gerade fertig gebacken und noch warm.",
+      "zh": "这个面包刚烤好，还是热的哦。"
+     },
+     "clip": "fc448c7e80fdf31d7c25226ca640cd00"
+    }
+   ],
+   "match": [
+    "たばかり"
+   ],
+   "mistake": {
+    "wrong": "日本に来るばかりです。まだ一週間です。",
+    "right": "日本に来たばかりです。まだ一週間です。",
+    "why": {
+     "en": "For something just done, put the verb in た-form before ばかり.",
+     "de": "Für gerade Geschehenes steht vor ばかり die た-Form.",
+     "zh": "表示刚做完时，ばかり前要用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF169",
+    "label": "～ところだ",
+    "text": {
+     "en": "たばかり is how recent it feels; たところ is the very moment right after.",
+     "de": "たばかり beschreibt das Gefühl „neu“; たところ den Moment direkt danach.",
+     "zh": "たばかり是主观上觉得刚；たところ是紧接其后的那一刻。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF169",
+   "label": "～ところだ",
+   "gist": {
+    "en": "Say exactly where an action stands: about to, in the middle, just done.",
+    "de": "Sagt, wo eine Handlung steht: gleich, mittendrin, eben fertig.",
+    "zh": "说明动作正处在哪个阶段：即将、正在、刚刚。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ところです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ている-form",
+       "de": "ている-Form",
+       "zh": "动词ている形"
+      }
+     },
+     {
+      "tl": "ところです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ところです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "するところ: about to do",
+     "de": "するところ: gerade im Begriff",
+     "zh": "するところ：正要做"
+    },
+    {
+     "en": "しているところ: in the middle of it",
+     "de": "しているところ: mittendrin",
+     "zh": "しているところ：正在做"
+    },
+    {
+     "en": "したところ: finished a moment ago",
+     "de": "したところ: eben fertig geworden",
+     "zh": "したところ：刚做完"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF169#1",
+     "tl": "今、ちょうど昼ご飯を食べているところ。",
+     "tr": {
+      "en": "I'm in the middle of eating lunch right now.",
+      "de": "Ich esse gerade zu Mittag.",
+      "zh": "我现在正在吃午饭。"
+     },
+     "clip": "088da54fd1d00acd6f5db14eab207d93"
+    },
+    {
+     "ctx": "ja.gram.GF169#4",
+     "tl": "雨が、ちょうど止んだところだよ。",
+     "tr": {
+      "en": "The rain has just stopped.",
+      "de": "Der Regen hat gerade aufgehört.",
+      "zh": "雨刚停。"
+     },
+     "clip": "7bb16d454cf516e8895e290532dbe894"
+    },
+    {
+     "ctx": "ja.gram.GF169#5",
+     "tl": "今から、ゴミを出しに行くところです。",
+     "tr": {
+      "en": "I'm just about to go and take out the rubbish.",
+      "de": "Ich bin gerade dabei, den Müll rauszubringen.",
+      "zh": "我正要去扔垃圾。"
+     },
+     "clip": "50de9ed8ede42af1b347b12c97f168a6"
+    }
+   ],
+   "match": [
+    "ところ"
+   ],
+   "mistake": {
+    "wrong": "今、宿題をしたところです。だから、まだ終わっていません。",
+    "right": "今、宿題をしているところです。まだ終わっていません。",
+    "why": {
+     "en": "したところ means it is just finished. Still working is しているところ.",
+     "de": "したところ heißt eben fertig. Noch dabei ist しているところ.",
+     "zh": "したところ表示刚做完；还在做要说しているところ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF168",
+    "label": "～たばかり",
+    "text": {
+     "en": "ところ pins the exact moment; ばかり can cover a much longer “recently”.",
+     "de": "ところ meint den genauen Moment; ばかり auch ein längeres „neulich“.",
+     "zh": "ところ指精确的那一刻；ばかり的“刚”可以跨较长时间。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF170",
+   "label": "～うちに",
+   "gist": {
+    "en": "Act while a state lasts, before it changes.",
+    "de": "Handeln, solange ein Zustand anhält, bevor er sich ändert.",
+    "zh": "趁某种状态还没改变时行动。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adj／ている",
+       "de": "い-Adj／ている",
+       "zh": "い形／ている"
+      }
+     },
+     {
+      "tl": "うちに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ない-form)",
+       "de": "Verb (ない-Form)",
+       "zh": "动词ない形"
+      }
+     },
+     {
+      "tl": "うちに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "温かいうちに: while it is still warm",
+     "de": "温かいうちに: solange es noch warm ist",
+     "zh": "温かいうちに：趁热"
+    },
+    {
+     "en": "降らないうちに: before it starts to rain",
+     "de": "降らないうちに: bevor es zu regnen beginnt",
+     "zh": "降らないうちに：趁还没下雨"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF170#1",
+     "tl": "問題が小さいうちに対策を決めようと、課長は言いました。",
+     "tr": {
+      "en": "The section chief said we should decide on measures while the problem is still small.",
+      "de": "Der Abteilungsleiter sagte, wir sollten Maßnahmen beschließen, solange das Problem noch klein ist.",
+      "zh": "科长说，要趁问题还小的时候定下对策。"
+     },
+     "clip": "3fce3a19e0c303c9764f7faf0725c852"
+    },
+    {
+     "ctx": "ja.gram.GF170#2",
+     "tl": "明るいうちに帰りたいので、今日はお先に失礼します。",
+     "tr": {
+      "en": "I'd like to get home while it's still light, so I'll be leaving before you today.",
+      "de": "Ich möchte nach Hause, solange es noch hell ist, deshalb gehe ich heute schon.",
+      "zh": "我想趁天还亮着回家，今天就先走了。"
+     },
+     "clip": "dd08744f1e5d10829eb81b4a799bf25d"
+    },
+    {
+     "ctx": "ja.gram.GF170#3",
+     "tl": "ラーメンがのびないうちに、早く食べよう。",
+     "tr": {
+      "en": "Let's eat quickly before the ramen goes soggy.",
+      "de": "Lass uns schnell essen, bevor die Ramen matschig werden.",
+      "zh": "趁拉面还没泡软，赶紧吃吧。"
+     },
+     "clip": "cbdaa1ecdd497fc59c6af088ec5a8a1e"
+    }
+   ],
+   "match": [
+    "うちに"
+   ],
+   "mistake": {
+    "wrong": "ラーメンがのびるうちに食べよう。",
+    "right": "ラーメンがのびないうちに食べよう。",
+    "why": {
+     "en": "“Before it goes soft” is “while it has not gone soft”: ない + うちに.",
+     "de": "„Bevor sie weich werden“ heißt „solange sie es nicht sind“: ない + うちに.",
+     "zh": "“别等面泡软”要说“趁还没软”：ない＋うちに。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだに",
+    "text": {
+     "en": "うちに warns that the chance will pass; あいだに does not.",
+     "de": "うちに sagt, dass die Gelegenheit vergeht; あいだに nicht.",
+     "zh": "うちに含有机会将逝的意思；あいだに没有。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF171",
+   "label": "～たびに",
+   "gist": {
+    "en": "Every single time this happens, that happens too.",
+    "de": "Jedes Mal, wenn dies geschieht, geschieht auch das.",
+    "zh": "每次发生这件事，都会有那件事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "たびに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のたびに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For repeated occasions, each with the same result",
+     "de": "Für wiederholte Anlässe mit jeweils derselben Folge",
+     "zh": "用于反复出现、每次结果相同的场合"
+    },
+    {
+     "en": "The verb stays in the dictionary form",
+     "de": "Das Verb bleibt in der Grundform",
+     "zh": "动词保持辞书形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF171#3",
+     "tl": "このお茶を飲むたびに、京都の旅行を思い出します。",
+     "tr": {
+      "en": "Every time I drink this tea, I remember my trip to Kyoto.",
+      "de": "Jedes Mal, wenn ich diesen Tee trinke, denke ich an meine Reise nach Kyoto.",
+      "zh": "每次喝这款茶，我都会想起去京都的旅行。"
+     },
+     "clip": "6035f1b8351893002d2372a103bdf5dc"
+    },
+    {
+     "ctx": "ja.gram.GF171#7",
+     "tl": "この写真を見るたびに、子どものころを思い出します。",
+     "tr": {
+      "en": "Every time I look at this photo, I remember my childhood.",
+      "de": "Jedes Mal, wenn ich dieses Foto sehe, erinnere ich mich an meine Kindheit.",
+      "zh": "每次看到这张照片，我都会想起小时候。"
+     },
+     "clip": "338d013fe0ae914b05681778abf9b6aa"
+    },
+    {
+     "ctx": "ja.gram.GF171#8",
+     "tl": "旅行に行くたびに、その町の絵はがきを買います。",
+     "tr": {
+      "en": "Every time I travel, I buy postcards of that town.",
+      "de": "Jedes Mal, wenn ich verreise, kaufe ich Postkarten von der Stadt.",
+      "zh": "每次去旅行，我都会买那个城市的明信片。"
+     },
+     "clip": "8d44780fe0e7cfc5a45a7b39a93d120b"
+    }
+   ],
+   "match": [
+    "たびに"
+   ],
+   "mistake": {
+    "wrong": "この歌を聞いたたびに、故郷を思い出します。",
+    "right": "この歌を聞くたびに、故郷を思い出します。",
+    "why": {
+     "en": "たびに talks about every occasion, so it takes the dictionary form.",
+     "de": "たびに meint jeden Anlass und steht nach der Grundform.",
+     "zh": "たびに指每一次，前面用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF165",
+    "label": "～とき",
+    "text": {
+     "en": "とき can be a single occasion; たびに always means each time.",
+     "de": "とき kann ein einzelner Anlass sein; たびに heißt immer jedes Mal.",
+     "zh": "とき可以指一次；たびに一定是每次。"
+    }
+   },
+   "note": {
+    "en": "Not for things that are simply natural, such as morning following night.",
+    "de": "Nicht für Selbstverständliches wie den Morgen nach der Nacht.",
+    "zh": "理所当然的自然现象（如天黑后天亮）一般不用。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF172",
+   "label": "～たとたん(に)",
+   "gist": {
+    "en": "The moment one thing is done, something unexpected happens.",
+    "de": "Kaum ist etwas geschehen, passiert etwas Unerwartetes.",
+    "zh": "刚做完一件事，马上发生了意外的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "とたん(に)"
+     },
+     {
+      "slot": {
+       "en": "surprise (past)",
+       "de": "Überraschung",
+       "zh": "意外之事（过去）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The second event is not planned by the speaker",
+     "de": "Das zweite Ereignis ist nicht geplant",
+     "zh": "后项不是说话人有意安排的"
+    },
+    {
+     "en": "Usually tells what already happened, so it ends in the past",
+     "de": "Meist wird Geschehenes erzählt, also in der Vergangenheit",
+     "zh": "多叙述已发生的事，句末常用过去形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF172#1",
+     "tl": "家を出たとたん、隣の犬に吠えられました。",
+     "tr": {
+      "en": "The moment I left the house, the neighbour's dog barked at me.",
+      "de": "Kaum war ich aus dem Haus, bellte mich der Hund der Nachbarn an.",
+      "zh": "我刚出家门，就被邻居家的狗冲着叫了。"
+     },
+     "clip": "9c948f58859ffacae45fd74a493b9c86"
+    },
+    {
+     "ctx": "ja.gram.GF172#3",
+     "tl": "新しい機械を動かしたとたん、警報が鳴り出しました。",
+     "tr": {
+      "en": "The moment we started the new machine, the alarm went off.",
+      "de": "In dem Moment, als wir die neue Maschine anschalteten, ging der Alarm los.",
+      "zh": "新机器一开动，警报就响了起来。"
+     },
+     "clip": "940161c0ab7fa0619ffdb1f8649f80fc"
+    },
+    {
+     "ctx": "ja.gram.GF172#4",
+     "tl": "新しい政策が発表されたとたん、株価が下がりました。",
+     "tr": {
+      "en": "The moment the new policy was announced, share prices fell.",
+      "de": "Kaum war die neue Politik verkündet, fielen die Aktienkurse.",
+      "zh": "新政策一发布，股价就下跌了。"
+     },
+     "clip": "14c441cd46e1471ec54333156305ce46"
+    }
+   ],
+   "match": [
+    "とたん"
+   ],
+   "mistake": {
+    "wrong": "駅に着いたとたん、母に電話するつもりです。",
+    "right": "駅に着いたとたん、電話が鳴りました。",
+    "why": {
+     "en": "A plan cannot follow とたん. For your own plan say 着いたらすぐ.",
+     "de": "Nach とたん kann kein Vorhaben stehen. Für Pläne: 着いたらすぐ.",
+     "zh": "とたん后不能接打算；自己的计划要说着いたらすぐ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF165",
+    "label": "～とき",
+    "text": {
+     "en": "とき just gives the time; たとたん says it came instantly and as a surprise.",
+     "de": "とき gibt nur den Zeitpunkt; たとたん: sofort und überraschend.",
+     "zh": "とき只说时间；たとたん表示立刻且出乎意料。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF173",
+   "label": "～ついでに",
+   "gist": {
+    "en": "Do a second small job while you are at it anyway.",
+    "de": "Nebenbei noch etwas erledigen, wenn man ohnehin dabei ist.",
+    "zh": "顺便办另一件小事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ついでに"
+     },
+     {
+      "slot": {
+       "en": "side task",
+       "de": "Nebenbei",
+       "zh": "顺带的事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のついでに"
+     },
+     {
+      "slot": {
+       "en": "side task",
+       "de": "Nebenbei",
+       "zh": "顺带的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The first part is the main errand, the second is extra",
+     "de": "Vorn steht der Hauptzweck, hinten das Zusätzliche",
+     "zh": "前项是本来要办的事，后项是顺带的"
+    },
+    {
+     "en": "After a finished trip the た-form works too: 出たついでに",
+     "de": "Nach Erledigtem geht auch die た-Form: 出たついでに",
+     "zh": "已经出门的情况也可用た形：出たついでに"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF173#2",
+     "tl": "練習に行くついでに、新しいボールを買ってきます。",
+     "tr": {
+      "en": "I'll pick up a new ball on my way to practice.",
+      "de": "Auf dem Weg zum Training kaufe ich gleich einen neuen Ball.",
+      "zh": "去练习的时候我顺便买个新球回来。"
+     },
+     "clip": "c3adf481d201232ade858afcbef3a0f3"
+    },
+    {
+     "ctx": "ja.gram.GF173#3",
+     "tl": "工場に行くついでに、サンプルも受け取ってくるね。",
+     "tr": {
+      "en": "Since I'm going to the factory anyway, I'll pick up the samples too.",
+      "de": "Wenn ich sowieso ins Werk fahre, hole ich die Muster gleich mit ab.",
+      "zh": "我去工厂时顺便把样品也取回来。"
+     },
+     "clip": "c0fee091c9d60ce67bf5f0713c354c18"
+    },
+    {
+     "ctx": "ja.gram.GF173#5",
+     "tl": "コピーを取るついでに、資料を棚に片付けた。",
+     "tr": {
+      "en": "While I was making copies, I also put the documents away on the shelf.",
+      "de": "Beim Kopieren habe ich die Unterlagen gleich ins Regal geräumt.",
+      "zh": "复印的时候，顺便把资料收到了架子上。"
+     },
+     "clip": "9aa439dfd4a4422b9a7b7b45baf4df86"
+    }
+   ],
+   "match": [
+    "ついでに"
+   ],
+   "mistake": {
+    "wrong": "練習に行くのついでに、ボールを買います。",
+    "right": "練習に行くついでに、ボールを買います。",
+    "why": {
+     "en": "A verb joins ついでに directly. の is only for nouns.",
+     "de": "Ein Verb schließt direkt an ついでに an. の nur bei Nomen.",
+     "zh": "动词直接接ついでに，の只用于名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF166",
+    "label": "Vながら",
+    "text": {
+     "en": "ながら is two actions at the same moment; ついでに is one trip with an extra task.",
+     "de": "ながら: zwei Dinge zugleich; ついでに: ein Weg mit Zusatzaufgabe.",
+     "zh": "ながら是同时进行；ついでに是借一次机会多办一事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF174",
+   "label": "Vてはじめて",
+   "gist": {
+    "en": "Only after experiencing something do you realise the point.",
+    "de": "Erst nachdem man etwas erlebt hat, merkt man etwas.",
+    "zh": "经历之后才第一次明白。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "はじめて"
+     },
+     {
+      "slot": {
+       "en": "realisation",
+       "de": "Erkenntnis",
+       "zh": "领悟"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The second part is often 分かる, 知る or 気づく",
+     "de": "Hinten steht oft 分かる, 知る oder 気づく",
+     "zh": "后项常用分かる、知る、気づく"
+    },
+    {
+     "en": "It implies: before that, you did not know",
+     "de": "Es schwingt mit: Vorher wusste man es nicht",
+     "zh": "暗含“在那之前并不知道”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF174#3",
+     "tl": "実際に発注してはじめて、納期の長さに気づきました。",
+     "tr": {
+      "en": "Only after actually placing the order did I notice the long lead time.",
+      "de": "Erst als ich tatsächlich bestellt habe, merkte ich, wie lang die Lieferzeit ist.",
+      "zh": "实际下了订单之后，我才发现交货期这么长。"
+     },
+     "clip": "32653ce70175c75c140aab71406dbf57"
+    },
+    {
+     "ctx": "ja.gram.GF174#7",
+     "tl": "一人暮らしをしてはじめて、料理の大変さが分かりました。",
+     "tr": {
+      "en": "Only after living alone did I understand how hard cooking is.",
+      "de": "Erst als ich allein wohnte, habe ich verstanden, wie mühsam Kochen ist.",
+      "zh": "一个人生活以后，才明白做饭有多辛苦。"
+     },
+     "clip": "225dd06576251ee4b9dd353b68534f84"
+    },
+    {
+     "ctx": "ja.gram.GF174#8",
+     "tl": "病気になってはじめて、健康の大切さに気づきました。",
+     "tr": {
+      "en": "Only after falling ill did I realise how important health is.",
+      "de": "Erst als ich krank wurde, habe ich gemerkt, wie wichtig Gesundheit ist.",
+      "zh": "生病之后，我才意识到健康的重要。"
+     },
+     "clip": "d6dc76cca3001e5e09c4019e9589182d"
+    }
+   ],
+   "match": [
+    "(て|で)はじめて"
+   ],
+   "mistake": {
+    "wrong": "病気になったはじめて、健康の大切さが分かりました。",
+    "right": "病気になってはじめて、健康の大切さが分かりました。",
+    "why": {
+     "en": "This はじめて attaches to the て-form.",
+     "de": "Dieses はじめて schließt an die て-Form an.",
+     "zh": "这个はじめて接在て形后面。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF162",
+    "label": "Vてから",
+    "text": {
+     "en": "てから is plain order; てはじめて says the insight came only then.",
+     "de": "てから ist bloße Reihenfolge; てはじめて: Erst da kam die Einsicht.",
+     "zh": "てから只讲顺序；てはじめて强调到那时才明白。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G158",
+   "label": "～が早いか／～や否や",
+   "gist": {
+    "en": "Written style: one thing happens and the next follows at once.",
+    "de": "Schriftsprache: Kaum geschieht eines, folgt schon das Nächste.",
+    "zh": "书面语：一件事刚发生，另一件立刻跟上。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "が早いか"
+     },
+     {
+      "slot": {
+       "en": "event (past)",
+       "de": "Ereignis",
+       "zh": "事件（过去）"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "や否や"
+     },
+     {
+      "slot": {
+       "en": "event (past)",
+       "de": "Ereignis",
+       "zh": "事件（过去）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use the dictionary form before them, even for past events",
+     "de": "Davor steht die Grundform, auch bei Vergangenem",
+     "zh": "前面用辞书形，过去的事也一样"
+    },
+    {
+     "en": "For things you observed, not for plans or requests",
+     "de": "Für Beobachtetes, nicht für Pläne oder Bitten",
+     "zh": "用于叙述看到的事实，不接打算或请求"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G158#1",
+     "tl": "彼は席に着くが早いか、メニューを開いて注文を始めました。",
+     "tr": {
+      "en": "No sooner had he sat down than he opened the menu and started ordering.",
+      "de": "Kaum hatte er sich gesetzt, öffnete er die Speisekarte und bestellte.",
+      "zh": "他一坐下就打开菜单开始点菜。"
+     },
+     "clip": "2545f681909d2a6839f2522b3230f4ca"
+    },
+    {
+     "ctx": "ja.gram.G158#3",
+     "tl": "新製品は発売されるや否や、売り切れとなりました。",
+     "tr": {
+      "en": "The new product sold out as soon as it was released.",
+      "de": "Kaum war das neue Produkt auf dem Markt, war es ausverkauft.",
+      "zh": "新产品一上市就卖光了。"
+     },
+     "clip": "bcc8a2d6f60b55d84a28f46eacac25af"
+    },
+    {
+     "ctx": "ja.gram.G158#4",
+     "tl": "トラックが到着するが早いか、作業員が荷物を降ろし始めました。",
+     "tr": {
+      "en": "The moment the truck arrived, the workers started unloading.",
+      "de": "Kaum war der Lkw angekommen, begannen die Arbeiter mit dem Abladen.",
+      "zh": "卡车一到，工人们就开始卸货。"
+     },
+     "clip": "8f988bf11e1b2f7737bb6db8babd6f15"
+    }
+   ],
+   "match": [
+    "が早いか",
+    "や否や"
+   ],
+   "mistake": {
+    "wrong": "帰るが早いか、宿題をするつもりです。",
+    "right": "子どもは帰るが早いか、テレビをつけました。",
+    "why": {
+     "en": "These forms report what really happened. They cannot lead into a plan.",
+     "de": "Diese Formen berichten Geschehenes. Ein Vorhaben kann nicht folgen.",
+     "zh": "这两个句型叙述已发生的事实，后面不能接打算。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G159",
+    "label": "～なり",
+    "text": {
+     "en": "～なり watches one person do something surprising; these two fit any sudden sequence.",
+     "de": "～なり beobachtet Überraschendes bei einer Person; diese passen auf jede rasche Folge.",
+     "zh": "～なり描写某人出人意料的举动；这两个可用于任何紧接着的事。"
+    }
+   },
+   "note": {
+    "en": "や否や is also written や alone. Both sound like news or narration.",
+    "de": "や否や gibt es auch kurz als や. Beide klingen nach Bericht oder Erzählung.",
+    "zh": "や否や也可只说や。两者都像报道或叙述的语气。"
+   }
+  },
+  {
+   "unit": "ja.gram.G159",
+   "label": "Vるなり",
+   "gist": {
+    "en": "Literary: as soon as someone does X, they do something startling.",
+    "de": "Literarisch: Kaum tut jemand X, folgt etwas Verblüffendes.",
+    "zh": "书面语：某人刚做完X，就做出意外的举动。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "なり"
+     },
+     {
+      "slot": {
+       "en": "same person's act",
+       "de": "Tat derselben Person",
+       "zh": "同一人的举动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Usually someone else does both actions",
+     "de": "Meist tut eine andere Person beides",
+     "zh": "前后通常是同一个人（多为他人）的动作"
+    },
+    {
+     "en": "Mostly in novels and narration",
+     "de": "Vor allem in Romanen und Erzählungen",
+     "zh": "多见于小说和叙述文"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "父は帰ってくるなり、ソファで寝てしまった。",
+     "tr": {
+      "en": "Dad fell asleep on the sofa the moment he got home.",
+      "de": "Kaum war Vater zu Hause, schlief er auf dem Sofa ein.",
+      "zh": "爸爸一回到家就在沙发上睡着了。"
+     }
+    },
+    {
+     "tl": "彼はその知らせを聞くなり、部屋を飛び出した。",
+     "tr": {
+      "en": "As soon as he heard the news, he dashed out of the room.",
+      "de": "Kaum hatte er die Nachricht gehört, stürmte er aus dem Zimmer.",
+      "zh": "他一听到那个消息就冲出了房间。"
+     }
+    },
+    {
+     "tl": "弟は箱を開けるなり、大声を上げた。",
+     "tr": {
+      "en": "The moment my brother opened the box, he shouted out loud.",
+      "de": "Sobald mein Bruder die Kiste öffnete, schrie er laut auf.",
+      "zh": "弟弟一打开盒子就大叫起来。"
+     }
+    }
+   ],
+   "match": [
+    "なり"
+   ],
+   "mistake": {
+    "wrong": "家に帰るなり、手を洗ってください。",
+    "right": "弟は家に帰るなり、手も洗わずに寝てしまった。",
+    "why": {
+     "en": "～なり reports what someone did. It cannot lead into a request or plan: say 帰ったらすぐ.",
+     "de": "～なり berichtet, was jemand tat. Bitte oder Plan kann nicht folgen: dafür 帰ったらすぐ.",
+     "zh": "～なり叙述某人已做的事，后面不能接请求或打算；这时说帰ったらすぐ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G158",
+    "label": "～が早いか／～や否や",
+    "text": {
+     "en": "が早いか and や否や also fit events, trains or sales; なり is about one person’s act.",
+     "de": "が早いか und や否や passen auch zu Ereignissen; なり zu der Tat einer Person.",
+     "zh": "が早いか、や否や也可用于事情；なり只讲某个人的举动。"
+    }
+   },
+   "note": {
+    "en": "～たなり is a different pattern: the state stays as it was.",
+    "de": "～たなり ist ein anderes Muster: Der Zustand bleibt so.",
+    "zh": "～たなり是另一个句型，表示保持原状不变。"
+   }
+  },
+  {
+   "unit": "ja.gram.G160",
+   "label": "～そばから",
+   "gist": {
+    "en": "As fast as you do something, it is undone or happens again.",
+    "de": "Kaum ist etwas getan, ist es wieder zunichte oder geht von vorn los.",
+    "zh": "刚做完就又被破坏或重来，反反复复。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "そばから"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "そばから"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only for a cycle that repeats",
+     "de": "Nur für einen Kreislauf, der sich wiederholt",
+     "zh": "只用于反复出现的情况"
+    },
+    {
+     "en": "Carries a sigh: the effort seems wasted",
+     "de": "Mit einem Seufzer: Die Mühe scheint umsonst",
+     "zh": "带有白费力气的无奈"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G160#3",
+     "tl": "駅を掃除するそばから、また新しいごみが捨てられています。",
+     "tr": {
+      "en": "No sooner is the station cleaned than new rubbish is thrown away again.",
+      "de": "Kaum ist der Bahnhof geputzt, wird schon wieder neuer Müll weggeworfen.",
+      "zh": "车站刚打扫完，又有新的垃圾被扔掉。"
+     },
+     "clip": "2f7e8fed380dbfd849399512437b2ae4"
+    },
+    {
+     "ctx": "ja.gram.G160#7",
+     "tl": "部屋を片付けるそばから、子どもたちがおもちゃを広げてしまいます。",
+     "tr": {
+      "en": "No sooner do I tidy the room than the children spread their toys out again.",
+      "de": "Kaum habe ich das Zimmer aufgeräumt, verteilen die Kinder ihre Spielsachen wieder.",
+      "zh": "我刚收拾好房间，孩子们就又把玩具摊开了。"
+     },
+     "clip": "be2cb31c1c62cdbc8a914718fa147547"
+    },
+    {
+     "ctx": "ja.gram.G160#8",
+     "tl": "雪かきをするそばから、また雪が積もっていきます。",
+     "tr": {
+      "en": "No sooner do I shovel the snow than it piles up again.",
+      "de": "Kaum habe ich Schnee geschippt, liegt schon wieder neuer.",
+      "zh": "刚铲完雪，雪又积起来了。"
+     },
+     "clip": "300baf2ede525efa80d83650c16d8fdd"
+    }
+   ],
+   "match": [
+    "そばから"
+   ],
+   "mistake": {
+    "wrong": "部屋を片付けるのそばから、子どもが散らかします。",
+    "right": "部屋を片付けるそばから、子どもが散らかします。",
+    "why": {
+     "en": "Here そば is not the noun “side”: the verb joins そばから without の.",
+     "de": "Hier ist そば nicht das Nomen „Seite“: Das Verb steht ohne の davor.",
+     "zh": "这里的そば不是名词“旁边”，动词直接接そばから。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G161",
+    "label": "～とたん",
+    "text": {
+     "en": "とたん is one surprising moment; そばから keeps happening.",
+     "de": "とたん ist ein einzelner überraschender Moment; そばから wiederholt sich.",
+     "zh": "とたん是一次意外；そばから是不断重复。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G161",
+   "label": "～たとたん(に)",
+   "gist": {
+    "en": "A sudden change right after an act, often one you did not expect.",
+    "de": "Ein plötzlicher Wandel direkt nach einer Handlung, oft unerwartet.",
+    "zh": "某个动作之后突然发生变化，多出乎意料。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "とたん(に)"
+     },
+     {
+      "slot": {
+       "en": "sudden change",
+       "de": "plötzlicher Wandel",
+       "zh": "突然的变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The first verb is always in た-form",
+     "de": "Das erste Verb steht immer in der た-Form",
+     "zh": "前面的动词一定是た形"
+    },
+    {
+     "en": "Works for weather, prices, moods and your own sudden notice",
+     "de": "Für Wetter, Preise, Stimmungen und plötzliches Bemerken",
+     "zh": "可用于天气、价格、情绪，以及自己突然察觉的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G161#2",
+     "tl": "駅前の店が閉店したとたん、通りがすっかり静かになりました。",
+     "tr": {
+      "en": "As soon as the shop by the station closed, the street became completely quiet.",
+      "de": "Kaum hatte der Laden am Bahnhof geschlossen, wurde die Straße ganz still.",
+      "zh": "车站前的店一关门，街道就变得冷冷清清了。"
+     },
+     "clip": "7fcf3f48d31aaa1af5e600813fadfca7"
+    },
+    {
+     "ctx": "ja.gram.G161#7",
+     "tl": "電車に乗ったとたん、財布を忘れたことに気がつきました。",
+     "tr": {
+      "en": "The moment I got on the train, I realised I had forgotten my wallet.",
+      "de": "Kaum war ich im Zug, merkte ich, dass ich mein Portemonnaie vergessen hatte.",
+      "zh": "一上电车，我就发现自己忘带钱包了。"
+     },
+     "clip": "fa953007f176b075be998e18fcf502e9"
+    },
+    {
+     "ctx": "ja.gram.G161#8",
+     "tl": "窓を開けたとたん、冷たい風が部屋に入ってきました。",
+     "tr": {
+      "en": "The moment I opened the window, a cold wind came into the room.",
+      "de": "Kaum hatte ich das Fenster geöffnet, kam ein kalter Wind ins Zimmer.",
+      "zh": "我一打开窗户，冷风就吹进了房间。"
+     },
+     "clip": "72a5a263cd735fdf7599eac1e2bf585c"
+    }
+   ],
+   "match": [
+    "とたん"
+   ],
+   "mistake": {
+    "wrong": "ドアを開けるとたん、猫が飛び出しました。",
+    "right": "ドアを開けたとたん、猫が飛び出しました。",
+    "why": {
+     "en": "The door is already open when the cat jumps out: た-form before とたん.",
+     "de": "Die Tür ist schon offen, wenn die Katze rausspringt: た-Form vor とたん.",
+     "zh": "猫冲出来时门已经开了，所以とたん前用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G165",
+    "label": "～かと思うと",
+    "text": {
+     "en": "かと思うと often sets two quick changes against each other.",
+     "de": "かと思うと stellt oft zwei rasche Wechsel gegeneinander.",
+     "zh": "かと思うと常对比两个接连的变化。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G162",
+   "label": "～て以来",
+   "gist": {
+    "en": "Ever since then, something has stayed that way.",
+    "de": "Seitdem ist etwas durchgehend so.",
+    "zh": "从那以后一直如此。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "以来"
+     },
+     {
+      "slot": {
+       "en": "lasting state",
+       "de": "Dauerzustand",
+       "zh": "持续状态"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "以来"
+     },
+     {
+      "slot": {
+       "en": "lasting state",
+       "de": "Dauerzustand",
+       "zh": "持续状态"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Needs a longer period that reaches up to now",
+     "de": "Braucht einen längeren Zeitraum bis heute",
+     "zh": "用于从过去延续到现在的较长时间"
+    },
+    {
+     "en": "The second part lasts or repeats; no single event",
+     "de": "Hinten steht Andauerndes, kein Einzelereignis",
+     "zh": "后项是持续或反复的状态，不是一次性事件"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G162#2",
+     "tl": "大学を卒業して以来、ずっと会っていませんね。元気ですか。",
+     "tr": {
+      "en": "We haven't seen each other since we graduated from university. How are you?",
+      "de": "Seit dem Uniabschluss haben wir uns nicht mehr gesehen. Wie geht es dir?",
+      "zh": "大学毕业以来我们一直没见过面呢。你还好吗？"
+     },
+     "clip": "c8c3e2bbf7e3ad7078e36d4bcfe03649"
+    },
+    {
+     "ctx": "ja.gram.G162#4",
+     "tl": "この掃除機を購入して以来、毎日の掃除がずいぶん楽になりました。",
+     "tr": {
+      "en": "Ever since I bought this vacuum cleaner, daily cleaning has become much easier.",
+      "de": "Seit ich diesen Staubsauger gekauft habe, ist das tägliche Putzen viel einfacher geworden.",
+      "zh": "自从买了这台吸尘器，每天打扫轻松了很多。"
+     },
+     "clip": "824260b7e4058380809e92b4d40acbce"
+    },
+    {
+     "ctx": "ja.gram.G162#5",
+     "tl": "新しい倉庫が稼働して以来、配送の遅れは大きく減少しています。",
+     "tr": {
+      "en": "Since the new warehouse began operating, delivery delays have fallen sharply.",
+      "de": "Seit das neue Lager in Betrieb ist, sind die Lieferverzögerungen deutlich zurückgegangen.",
+      "zh": "自新仓库投入使用以来，配送延误大幅减少。"
+     },
+     "clip": "03720231da5e47f92f7daf53b33fc21c"
+    }
+   ],
+   "match": [
+    "て以来",
+    "で以来"
+   ],
+   "mistake": {
+    "wrong": "日本に来た以来、この町に住んでいます。",
+    "right": "日本に来て以来、この町に住んでいます。",
+    "why": {
+     "en": "以来 joins the て-form, not the た-form.",
+     "de": "以来 folgt auf die て-Form, nicht auf die た-Form.",
+     "zh": "以来接て形，不接た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G163",
+    "label": "～てからというもの",
+    "text": {
+     "en": "て以来 states since when; てからというもの stresses how much changed.",
+     "de": "て以来 nennt den Beginn; てからというもの betont die große Veränderung.",
+     "zh": "て以来只说从何时起；てからというもの强调变化之大。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G163",
+   "label": "～てからというもの",
+   "gist": {
+    "en": "Since that turning point, life has been clearly different.",
+    "de": "Seit diesem Wendepunkt ist es deutlich anders als vorher.",
+    "zh": "自从那件事以后，情况就大不一样了。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (て-form)",
+       "de": "Verb (て-Form)",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "からというもの"
+     },
+     {
+      "slot": {
+       "en": "new state",
+       "de": "neuer Zustand",
+       "zh": "新的状态"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The second part shows a change that still holds",
+     "de": "Hinten steht eine Veränderung, die noch gilt",
+     "zh": "后项是持续至今的变化"
+    },
+    {
+     "en": "A bit emotional and written",
+     "de": "Etwas gefühlvoll und schriftsprachlich",
+     "zh": "略带感慨，偏书面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G163#1",
+     "tl": "彼女は犬を飼い始めてからというもの、毎朝早起きになった。",
+     "tr": {
+      "en": "Ever since she got a dog, she has been getting up early every morning.",
+      "de": "Seit sie einen Hund hat, steht sie jeden Morgen früh auf.",
+      "zh": "自从她开始养狗，每天早上都早起了。"
+     },
+     "clip": "f7a8a945786710e1e749421bfe02e164"
+    },
+    {
+     "ctx": "ja.gram.G163#2",
+     "tl": "予約制を導入してからというもの、待ち時間が大幅に短くなりました。",
+     "tr": {
+      "en": "Ever since appointments were introduced, waiting times have become much shorter.",
+      "de": "Seit der Einführung von Terminvergabe sind die Wartezeiten deutlich kürzer.",
+      "zh": "自从实行预约制以来，等待时间大大缩短了。"
+     },
+     "clip": "3d684c78fc66a11751fbb1032cc3932a"
+    },
+    {
+     "ctx": "ja.gram.G163#4",
+     "tl": "新しい倉庫ができてからというもの、配送がすごく早くなったね。",
+     "tr": {
+      "en": "Ever since the new warehouse was built, deliveries have become much faster.",
+      "de": "Seit es das neue Lager gibt, geht die Lieferung viel schneller.",
+      "zh": "自从新仓库建好以后，配送快多了。"
+     },
+     "clip": "ba7a96b894ad18b2d7b6dbf30cc618d8"
+    }
+   ],
+   "match": [
+    "てからというもの",
+    "でからというもの"
+   ],
+   "mistake": {
+    "wrong": "子どもが生まれたからというもの、朝が早くなりました。",
+    "right": "子どもが生まれてからというもの、朝が早くなりました。",
+    "why": {
+     "en": "The phrase is fixed with the て-form: ～てからというもの.",
+     "de": "Die Wendung steht fest mit der て-Form: ～てからというもの.",
+     "zh": "这是固定形式，接て形：～てからというもの。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G162",
+    "label": "～て以来",
+    "text": {
+     "en": "Without a real change to report, て以来 is the better choice.",
+     "de": "Ohne echte Veränderung ist て以来 die bessere Wahl.",
+     "zh": "如果没有明显变化，用て以来更合适。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G164",
+   "label": "～を境に",
+   "gist": {
+    "en": "One point divides “before” from “after”.",
+    "de": "Ein Punkt trennt „vorher“ von „nachher“.",
+    "zh": "以某一点为分界，前后大不相同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を境に"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Wandel",
+       "zh": "变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb + の／こと",
+       "de": "Verb + の／こと",
+       "zh": "动词＋の／こと"
+      }
+     },
+     {
+      "tl": "を境に"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Wandel",
+       "zh": "变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The second part is a clear change",
+     "de": "Hinten steht ein deutlicher Wandel",
+     "zh": "后项必须是明显的变化"
+    },
+    {
+     "en": "Seen in news and announcements",
+     "de": "Häufig in Nachrichten und Ankündigungen",
+     "zh": "常见于新闻和通知"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G164#2",
+     "tl": "今朝の雨を境に、すっかり秋らしい気候となりました。",
+     "tr": {
+      "en": "With this morning's rain as the turning point, the weather has become truly autumnal.",
+      "de": "Seit dem Regen heute Morgen ist es richtig herbstlich geworden.",
+      "zh": "以今早的雨为界，天气完全变得像秋天了。"
+     },
+     "clip": "ffd902534e4f8c2609f249c2b35d1440"
+    },
+    {
+     "ctx": "ja.gram.G164#3",
+     "tl": "新しい駅ができたことを境に、町の人口が増えています。",
+     "tr": {
+      "en": "Since the new station opened, the town's population has been growing.",
+      "de": "Seit der neue Bahnhof eröffnet wurde, wächst die Bevölkerung der Stadt.",
+      "zh": "以新车站建成为契机，镇上的人口不断增加。"
+     },
+     "clip": "9cc31bb6de460ca206e5ba16526984dd"
+    },
+    {
+     "ctx": "ja.gram.G164#5",
+     "tl": "四月を境に、生産の工程を一部変更いたします。",
+     "tr": {
+      "en": "From April, we will change part of the production process.",
+      "de": "Ab April ändern wir einen Teil des Produktionsablaufs.",
+      "zh": "从四月起，我们将部分变更生产工序。"
+     },
+     "clip": "054c46ff7b135737d969b76fa843023d"
+    }
+   ],
+   "match": [
+    "を境に"
+   ],
+   "mistake": {
+    "wrong": "三時を境に、お茶を飲みました。",
+    "right": "三時を境に、客が急に減りました。",
+    "why": {
+     "en": "を境に needs a before and an after that differ. A single action is not enough.",
+     "de": "を境に braucht ein anderes Nachher. Eine einzelne Handlung genügt nicht.",
+     "zh": "を境に要求前后有变化，单纯做一件事不行。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G163",
+    "label": "～てからというもの",
+    "text": {
+     "en": "てからというもの starts from an action; を境に draws a line at a noun.",
+     "de": "てからというもの geht von einer Handlung aus; を境に zieht eine Grenze an einem Nomen.",
+     "zh": "てからというもの从动作说起；を境に以某个名词划界。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G165",
+   "label": "～かと思うと",
+   "gist": {
+    "en": "Hardly has one thing happened when something quite different follows.",
+    "de": "Eben noch so, schon ist es ganz anders.",
+    "zh": "刚以为是这样，马上又变成另一样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "かと思うと"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "かと思えば"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For watching others, weather or things change quickly",
+     "de": "Für rasche Wechsel bei anderen, beim Wetter, bei Dingen",
+     "zh": "用于观察他人、天气或事物的快速变化"
+    },
+    {
+     "en": "Not for your own actions or for requests",
+     "de": "Nicht für eigene Handlungen oder Bitten",
+     "zh": "不用于自己的动作，也不接请求"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G165#3",
+     "tl": "晴れたかと思うと、急に雨が降ってきましたね。",
+     "tr": {
+      "en": "Just when it cleared up, it suddenly started raining again, didn't it.",
+      "de": "Kaum war es aufgeklart, fing es plötzlich wieder an zu regnen.",
+      "zh": "刚放晴，突然又下起雨来了呢。"
+     },
+     "clip": "00665f112e116249e4d2a23060f9484b"
+    },
+    {
+     "ctx": "ja.gram.G165#7",
+     "tl": "子どもは泣いたかと思うと、もう笑っています。",
+     "tr": {
+      "en": "No sooner had the child started crying than they were laughing again.",
+      "de": "Eben hat das Kind noch geweint, und schon lacht es wieder.",
+      "zh": "孩子刚哭完，转眼又笑了。"
+     },
+     "clip": "9cd8a553c6a4e70f0ed447eb864405fe"
+    },
+    {
+     "ctx": "ja.gram.G165#8",
+     "tl": "部長は会議室に入ったかと思うと、すぐに出ていきました。",
+     "tr": {
+      "en": "No sooner had the department head gone into the meeting room than he came straight out again.",
+      "de": "Kaum war der Abteilungsleiter in den Besprechungsraum gegangen, kam er auch schon wieder heraus.",
+      "zh": "部长刚进会议室，马上又出来了。"
+     },
+     "clip": "6e2db2831c15de6903a84f2be65cf634"
+    }
+   ],
+   "match": [
+    "かと思うと",
+    "かと思えば"
+   ],
+   "mistake": {
+    "wrong": "私は帰ったかと思うと、また出かけました。",
+    "right": "弟は帰ったかと思うと、また出かけました。",
+    "why": {
+     "en": "It voices an onlooker’s surprise, so the doer is not you.",
+     "de": "Hier spricht ein staunender Beobachter, also handelst nicht du selbst.",
+     "zh": "这是旁观者的惊讶语气，主语不能是自己。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G161",
+    "label": "～とたん",
+    "text": {
+     "en": "とたん: B is triggered at that instant. かと思うと: A quickly flips to B.",
+     "de": "とたん: B setzt in dem Augenblick ein. かと思うと: A kippt rasch in B.",
+     "zh": "とたん是那一瞬间引发B；かと思うと是A很快变成B。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G166",
+   "label": "～か～ないかのうちに",
+   "gist": {
+    "en": "The first thing is hardly complete when the next one starts.",
+    "de": "Das Erste ist noch kaum geschehen, da beginnt schon das Zweite.",
+    "zh": "前一件事还没做完，后一件就开始了。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "か"
+     },
+     {
+      "slot": {
+       "en": "verb (ない-form)",
+       "de": "Verb (ない-Form)",
+       "zh": "动词ない形"
+      }
+     },
+     {
+      "tl": "かのうちに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use the same verb twice: 鳴るか鳴らないか",
+     "de": "Zweimal dasselbe Verb: 鳴るか鳴らないか",
+     "zh": "前后用同一个动词：鳴るか鳴らないか"
+    },
+    {
+     "en": "The second part is something that really happened",
+     "de": "Hinten steht etwas tatsächlich Geschehenes",
+     "zh": "后项是实际发生的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G166#1",
+     "tl": "電車が止まるか止まらないかのうちに、ドアの前に人が並んだ。",
+     "tr": {
+      "en": "The train had barely stopped when people lined up at the doors.",
+      "de": "Kaum hielt der Zug, standen schon Leute vor den Türen.",
+      "zh": "电车刚要停下，门前就排起了人。"
+     },
+     "clip": "e836a39ed74f7c30ad6ad50df56f3d09"
+    },
+    {
+     "ctx": "ja.gram.G166#3",
+     "tl": "演奏が終わるか終わらないかのうちに、会場から拍手が起こった。",
+     "tr": {
+      "en": "The performance had scarcely ended when applause broke out in the hall.",
+      "de": "Kaum war die Aufführung zu Ende, brach im Saal Applaus aus.",
+      "zh": "演奏刚一结束，会场就响起了掌声。"
+     },
+     "clip": "c71823e0f626759aeda4adc553eeffa9"
+    },
+    {
+     "ctx": "ja.gram.G166#4",
+     "tl": "見積もりを送るか送らないかのうちに、先方から返事が届いた。",
+     "tr": {
+      "en": "We had barely sent the quotation when the reply from the other side arrived.",
+      "de": "Kaum hatten wir das Angebot geschickt, kam schon die Antwort der Gegenseite.",
+      "zh": "报价刚发出去，对方就回复了。"
+     },
+     "clip": "5e59109ccdc4c95ae69824ecd007db3d"
+    }
+   ],
+   "match": [
+    "ないかのうちに"
+   ],
+   "mistake": {
+    "wrong": "ベルが鳴るか終わらないかのうちに、教室を出ました。",
+    "right": "ベルが鳴るか鳴らないかのうちに、教室を出ました。",
+    "why": {
+     "en": "Both halves need the same verb: once positive, once with ない.",
+     "de": "Beide Hälften brauchen dasselbe Verb: einmal bejaht, einmal mit ない.",
+     "zh": "前后必须是同一个动词：一次肯定，一次加ない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G161",
+    "label": "～とたん",
+    "text": {
+     "en": "とたん comes right after; this one almost overlaps.",
+     "de": "とたん kommt direkt danach; hier überschneidet es sich fast.",
+     "zh": "とたん是紧接其后；这个几乎是同时。"
+    }
+   },
+   "note": {
+    "en": "The first verb may also be in た-form: 鳴ったか鳴らないかのうちに.",
+    "de": "Das erste Verb kann auch in der た-Form stehen: 鳴ったか鳴らないかのうちに.",
+    "zh": "第一个动词也可用た形：鳴ったか鳴らないかのうちに。"
+   }
+  },
+  {
+   "unit": "ja.gram.G167",
+   "label": "～次第",
+   "gist": {
+    "en": "Formal promise: as soon as X happens, I will do Y.",
+    "de": "Förmliche Zusage: Sobald X, tue ich Y.",
+    "zh": "郑重承诺：一旦X，马上做Y。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "次第"
+     },
+     {
+      "slot": {
+       "en": "what you will do",
+       "de": "was man tun wird",
+       "zh": "将要做的事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "する-noun",
+       "de": "する-Nomen",
+       "zh": "する动词词干"
+      }
+     },
+     {
+      "tl": "次第"
+     },
+     {
+      "slot": {
+       "en": "what you will do",
+       "de": "was man tun wird",
+       "zh": "将要做的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical in business: お送りいたします, ご連絡します",
+     "de": "Typisch im Geschäft: お送りいたします, ご連絡します",
+     "zh": "商务常用：お送りいたします、ご連絡します"
+    },
+    {
+     "en": "Only about the future",
+     "de": "Nur für Künftiges",
+     "zh": "只用于将来的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G167#2",
+     "tl": "原因が分かり次第、すぐにご連絡いたします。",
+     "tr": {
+      "en": "We will contact you as soon as we know the cause.",
+      "de": "Sobald wir die Ursache kennen, melden wir uns sofort bei Ihnen.",
+      "zh": "一查明原因，我们会立即与您联系。"
+     },
+     "clip": "e84922275c11c4a81d32097835f97d1b"
+    },
+    {
+     "ctx": "ja.gram.G167#4",
+     "tl": "サンプルが完成し次第、お送りいたします。",
+     "tr": {
+      "en": "We will send the sample as soon as it is finished.",
+      "de": "Sobald das Muster fertig ist, schicken wir es Ihnen.",
+      "zh": "样品一完成，我们就给您寄过去。"
+     },
+     "clip": "4d0ea74ba0d84d76e44b45af7e520c30"
+    },
+    {
+     "ctx": "ja.gram.G167#5",
+     "tl": "検査結果が出次第、出荷するかどうか決めましょう。",
+     "tr": {
+      "en": "Let's decide whether to ship as soon as the test results are out.",
+      "de": "Sobald die Prüfergebnisse vorliegen, entscheiden wir über den Versand.",
+      "zh": "检查结果一出来，我们就决定是否发货。"
+     },
+     "clip": "f8c3267364c437080a09c1fa618252fa"
+    }
+   ],
+   "match": [
+    "次第"
+   ],
+   "mistake": {
+    "wrong": "資料が届いた次第、お送りします。",
+    "right": "資料が届き次第、お送りします。",
+    "why": {
+     "en": "次第 joins the ます-stem. A past form does not fit.",
+     "de": "次第 folgt auf den ます-Stamm. Eine Vergangenheitsform passt nicht.",
+     "zh": "次第接ます形词干，不能用过去形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF162",
+    "label": "Vてから",
+    "text": {
+     "en": "てから is neutral for any time; 次第 promises prompt future action, politely.",
+     "de": "てから passt neutral zu jeder Zeit; 次第 verspricht höflich rasches Handeln.",
+     "zh": "てから是中性的先后；次第是郑重承诺马上行动。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G168",
+   "label": "～ながらにして",
+   "gist": {
+    "en": "“While staying just as you are”, or “from the very state of”.",
+    "de": "„Ohne den Zustand zu verlassen“ oder „schon von … an“.",
+    "zh": "保持原有状态就能……，或“生来就……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "stem / noun",
+       "de": "Stamm / Nomen",
+       "zh": "词干／名词"
+      }
+     },
+     {
+      "tl": "ながらにして"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mostly set phrases about staying at home or being born with a gift",
+     "de": "Meist feste Wendungen: ohne fortzugehen oder von Geburt an",
+     "zh": "多为固定说法，如足不出户、与生俱来"
+    },
+    {
+     "en": "Written style; not for two actions side by side",
+     "de": "Schriftsprache; nicht für zwei Tätigkeiten nebeneinander",
+     "zh": "书面语；不用于两个同时进行的动作"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "インターネットがあれば、家にいながらにして世界のニュースが読めます。",
+     "tr": {
+      "en": "With the internet you can read world news without leaving home.",
+      "de": "Mit dem Internet liest man Weltnachrichten, ohne das Haus zu verlassen.",
+      "zh": "有了网络，足不出户就能看到世界各地的新闻。"
+     }
+    },
+    {
+     "tl": "この映像を使えば、教室にいながらにして海外の町を歩けます。",
+     "tr": {
+      "en": "With this video you can walk through towns abroad from the classroom.",
+      "de": "Mit diesem Video spaziert man vom Klassenzimmer aus durch Städte im Ausland.",
+      "zh": "用这段影像，在教室里就能漫步国外的街道。"
+     }
+    },
+    {
+     "tl": "彼女には生まれながらにして音楽の才能がありました。",
+     "tr": {
+      "en": "She had a talent for music from birth.",
+      "de": "Sie hatte von Geburt an musikalisches Talent.",
+      "zh": "她生来就有音乐天赋。"
+     }
+    }
+   ],
+   "match": [
+    "ながらにして"
+   ],
+   "mistake": {
+    "wrong": "音楽を聞きながらにして、勉強します。",
+    "right": "家にいながらにして、勉強できます。",
+    "why": {
+     "en": "For two actions at once use plain ながら. ながらにして means “without leaving a state”.",
+     "de": "Für zwei Tätigkeiten zugleich nur ながら. ながらにして: im Zustand bleibend.",
+     "zh": "两个动作同时做只用ながら；ながらにして指保持某状态。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF166",
+    "label": "Vながら",
+    "text": {
+     "en": "ながら joins two activities; ながらにして names the condition you never leave.",
+     "de": "ながら verbindet zwei Tätigkeiten; ながらにして nennt den Zustand, den man nicht verlässt.",
+     "zh": "ながら连接两个活动；ながらにして指不离开某种状态。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G169",
+   "label": "～うちに",
+   "gist": {
+    "en": "Seize the time while conditions are still favourable.",
+    "de": "Die günstige Zeit nutzen, solange sie anhält.",
+    "zh": "趁条件还有利的时候。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adj／ている",
+       "de": "い-Adj／ている",
+       "zh": "い形／ている"
+      }
+     },
+     {
+      "tl": "うちに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のうちに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ない-form)",
+       "de": "Verb (ない-Form)",
+       "zh": "动词ない形"
+      }
+     },
+     {
+      "tl": "うちに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often advice or a plan: 若いうちに経験したい",
+     "de": "Oft Rat oder Vorhaben: 若いうちに経験したい",
+     "zh": "常用于建议或打算：若いうちに経験したい"
+    },
+    {
+     "en": "The state will end, so act now",
+     "de": "Der Zustand endet, also jetzt handeln",
+     "zh": "这种状态会消失，所以要趁现在"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G169#3",
+     "tl": "症状が軽いうちに、一度診てもらったほうがいいですよ。",
+     "tr": {
+      "en": "You should get checked while the symptoms are still mild.",
+      "de": "Lassen Sie sich lieber untersuchen, solange die Beschwerden noch leicht sind.",
+      "zh": "趁症状还轻的时候，最好去看一下医生。"
+     },
+     "clip": "1ad28993e3f761f89087eb3a669ee863"
+    },
+    {
+     "ctx": "ja.gram.G169#7",
+     "tl": "明るいうちに、山小屋に着くようにしましょう。",
+     "tr": {
+      "en": "Let's make sure we reach the mountain hut while it's still light.",
+      "de": "Lasst uns die Berghütte erreichen, solange es noch hell ist.",
+      "zh": "我们趁天还亮赶到山中小屋吧。"
+     },
+     "clip": "667c6c4691e7a28818f0b73f3aea9bbf"
+    },
+    {
+     "ctx": "ja.gram.G169#8",
+     "tl": "若いうちに、いろいろな国を旅しておきたいです。",
+     "tr": {
+      "en": "While I'm young, I want to travel to lots of countries.",
+      "de": "Solange ich jung bin, möchte ich viele Länder bereisen.",
+      "zh": "我想趁年轻去各种国家旅行。"
+     },
+     "clip": "c581406cfb15e164a96cca75dbe62217"
+    }
+   ],
+   "match": [
+    "うちに"
+   ],
+   "mistake": {
+    "wrong": "忘れるうちに、メモしておきます。",
+    "right": "忘れないうちに、メモしておきます。",
+    "why": {
+     "en": "You write it down while you still remember: 忘れないうちに.",
+     "de": "Man notiert es, solange man es noch weiß: 忘れないうちに.",
+     "zh": "要趁还记得时记下，所以说忘れないうちに。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだに",
+    "text": {
+     "en": "あいだに only says “during”; うちに adds that later it may be too late.",
+     "de": "あいだに heißt nur „während“; うちに: Später ist es vielleicht zu spät.",
+     "zh": "あいだに只是“期间”；うちに暗示以后可能来不及。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G170",
+   "label": "～最中に",
+   "gist": {
+    "en": "Right in the middle of doing it, something interrupts.",
+    "de": "Mitten in der Tätigkeit kommt etwas dazwischen.",
+    "zh": "正做到一半时，突然有事打断。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ている-form",
+       "de": "ている-Form",
+       "zh": "动词ている形"
+      }
+     },
+     {
+      "tl": "最中に"
+     },
+     {
+      "slot": {
+       "en": "interruption",
+       "de": "Störung",
+       "zh": "打断的事"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の最中に"
+     },
+     {
+      "slot": {
+       "en": "interruption",
+       "de": "Störung",
+       "zh": "打断的事"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For activities in full swing: meetings, meals, calls",
+     "de": "Für Tätigkeiten wie Besprechung, Essen, Telefonat",
+     "zh": "用于开会、吃饭、打电话这类正在进行的活动"
+    },
+    {
+     "en": "The second part is often unwelcome",
+     "de": "Hinten steht oft etwas Ungelegenes",
+     "zh": "后项多是让人为难的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G170#3",
+     "tl": "昼ご飯を食べている最中に、部長に呼ばれました。",
+     "tr": {
+      "en": "I was called by the manager right in the middle of lunch.",
+      "de": "Mitten beim Mittagessen wurde ich vom Abteilungsleiter gerufen.",
+      "zh": "我正在吃午饭的时候，被部长叫去了。"
+     },
+     "clip": "25a341ae7d0a1bb0d387f982b6765119"
+    },
+    {
+     "ctx": "ja.gram.G170#7",
+     "tl": "会議でプレゼンをしている最中に、パソコンが止まってしまいました。",
+     "tr": {
+      "en": "Right in the middle of my presentation at the meeting, my computer froze.",
+      "de": "Mitten in meiner Präsentation in der Besprechung ist der Computer abgestürzt.",
+      "zh": "我正在会上做演示的时候，电脑死机了。"
+     },
+     "clip": "c1f5a323b5b164c2181beeb6f2adc08a"
+    },
+    {
+     "ctx": "ja.gram.G170#8",
+     "tl": "料理をしている最中に、宅配便が届きました。",
+     "tr": {
+      "en": "Right in the middle of cooking, a parcel delivery arrived.",
+      "de": "Mitten beim Kochen kam ein Paket an.",
+      "zh": "正在做饭的时候，快递到了。"
+     },
+     "clip": "0e90417c22246dffbf27c8bba78fc387"
+    }
+   ],
+   "match": [
+    "最中に"
+   ],
+   "mistake": {
+    "wrong": "会議をする最中に、電話が鳴りました。",
+    "right": "会議をしている最中に、電話が鳴りました。",
+    "why": {
+     "en": "The action must be under way: use ている before 最中に.",
+     "de": "Die Handlung muss gerade laufen: ている vor 最中に.",
+     "zh": "动作必须正在进行，所以最中に前用ている。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだに",
+    "text": {
+     "en": "あいだに suits any span; 最中に points at the busiest moment, often a nuisance.",
+     "de": "あいだに passt zu jedem Zeitraum; 最中に meint mitten im Geschehen.",
+     "zh": "あいだに适用于任何时段；最中に指正忙的时候。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G171",
+   "label": "～つつある",
+   "gist": {
+    "en": "A change is under way, little by little. Written style.",
+    "de": "Ein Wandel ist im Gange, Schritt für Schritt. Schriftsprache.",
+    "zh": "变化正在逐步进行。书面语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "つつある"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "つつあります"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With verbs of change: 増える, 広まる, 変わる",
+     "de": "Mit Verben des Wandels: 増える, 広まる, 変わる",
+     "zh": "用于表示变化的动词：増える、広まる、変わる"
+    },
+    {
+     "en": "Often with 少しずつ or だんだん",
+     "de": "Oft mit 少しずつ oder だんだん",
+     "zh": "常与少しずつ、だんだん连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G171#1",
+     "tl": "仕入先との価格交渉は、少しずつまとまりつつあります。",
+     "tr": {
+      "en": "The price negotiations with the supplier are gradually coming together.",
+      "de": "Die Preisverhandlungen mit dem Lieferanten kommen allmählich zu einem Ergebnis.",
+      "zh": "与供应商的价格谈判正在逐步达成一致。"
+     },
+     "clip": "4f528079ac3f7cbf3ff04bc7f1be8c81"
+    },
+    {
+     "ctx": "ja.gram.G171#3",
+     "tl": "新しい働き方が、社内にも広まりつつあります。",
+     "tr": {
+      "en": "New ways of working are spreading within the company too.",
+      "de": "Neue Arbeitsformen verbreiten sich auch in unserer Firma.",
+      "zh": "新的工作方式也正在公司内部普及。"
+     },
+     "clip": "eb1aef32163358d324adffd9b3b9a24f"
+    },
+    {
+     "ctx": "ja.gram.G171#7",
+     "tl": "駅前の再開発により、町の様子は大きく変わりつつあります。",
+     "tr": {
+      "en": "With the redevelopment in front of the station, the town is changing a great deal.",
+      "de": "Durch die Neugestaltung am Bahnhof verändert sich das Stadtbild gerade stark.",
+      "zh": "随着车站前的再开发，城镇的面貌正在发生巨大变化。"
+     },
+     "clip": "eeec90fa885fdcd323fe055faa8190fe"
+    }
+   ],
+   "match": [
+    "つつあ"
+   ],
+   "mistake": {
+    "wrong": "町の人口は増えるつつあります。",
+    "right": "町の人口は増えつつあります。",
+    "why": {
+     "en": "つつある joins the ます-stem: 増え, not 増える.",
+     "de": "つつある folgt auf den ます-Stamm: 増え, nicht 増える.",
+     "zh": "つつある接ます形词干：増え，不是増える。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF226",
+    "label": "Vている",
+    "text": {
+     "en": "ている can mean any ongoing action or habit; つつある only a gradual change.",
+     "de": "ている steht für Verlauf oder Gewohnheit; つつある nur für allmählichen Wandel.",
+     "zh": "ている可表进行或习惯；つつある只表渐变。"
+    }
+   }
+  }
+ ]
+}

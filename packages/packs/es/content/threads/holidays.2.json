@@ -1,0 +1,1216 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "fiesta-de-mi-pais",
+   "level": "A2",
+   "title": [
+    "Una fiesta de mi país",
+    "A festival in my country",
+    "Ein Fest aus meinem Land",
+    "我国家的一个节日"
+   ],
+   "opener": {
+    "examples": [
+     "en mi país hay una fiesta muy grande",
+     "en mi ciudad hay una fiesta en verano",
+     "en mi país celebramos la primavera",
+     "en mi pueblo hay una fiesta cada año",
+     "la fiesta nacional de mi país es en octubre",
+     "en mi ciudad hay un festival de luces",
+     "en mi país se celebra el carnaval",
+     "hay una fiesta muy bonita en mi región",
+     "en mi país celebramos muchas fiestas",
+     "mi ciudad tiene una fiesta famosa"
+    ],
+    "react": [
+     [
+      "Aquí en marzo son las Fallas: construimos figuras enormes y luego las quemamos. Somos así.",
+      "Here in March it is Fallas: we build huge figures and then burn them. That is how we are.",
+      "Hier sind im März die Fallas: Wir bauen riesige Figuren und verbrennen sie dann. So sind wir.",
+      "我们这儿三月过法雅节：做巨大的人偶，然后烧掉。我们就是这样。"
+     ],
+     [
+      "¡Quiero saberlo todo! La mía dura una semana y no se duerme nada.",
+      "I want to know everything! Ours lasts a week and nobody sleeps.",
+      "Ich will alles wissen! Unseres dauert eine Woche, und keiner schläft.",
+      "我什么都想知道！我们的节过一个星期，谁也别想睡。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "fiesta",
+      "fiestas",
+      "festival",
+      "celebramos",
+      "celebra",
+      "carnaval"
+     ],
+     [
+      "pais",
+      "ciudad",
+      "pueblo",
+      "region",
+      "verano",
+      "nacional",
+      "primavera"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues ven a Valencia en marzo, aquí sobra fiesta para todos.",
+      "Then come to Valencia in March, there is more than enough party here.",
+      "Dann komm im März nach Valencia, hier gibt es Fest genug für alle.",
+      "那三月来瓦伦西亚吧，这儿的热闹够所有人分。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué hace la gente ese día?",
+       "And what do people do on that day?",
+       "Und was machen die Leute an dem Tag?",
+       "那天人们都做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo se celebra?",
+       "How is it celebrated?",
+       "Wie wird das gefeiert?",
+       "怎么庆祝？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "eat",
+       "examples": [
+        "comen mucho",
+        "comemos",
+        "cocinan",
+        "hay mucha comida",
+        "una comida familiar",
+        "comemos con la familia",
+        "comen dulces",
+        "beben cerveza",
+        "cenamos juntos",
+        "hacen pan"
+       ],
+       "react": [
+        [
+         "¡Lo primero, la mesa! En eso todos los países son primos.",
+         "First the table! In that, all countries are cousins.",
+         "Zuerst der Tisch! Darin sind alle Länder verwandt.",
+         "先上桌吃饭！在这点上，各国都是亲戚。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dance",
+       "examples": [
+        "bailan",
+        "cantan",
+        "hay música",
+        "bailamos en la calle",
+        "hay conciertos",
+        "cantan y bailan",
+        "tocan tambores",
+        "hay orquestas",
+        "ponen música"
+       ],
+       "react": [
+        [
+         "Entonces yo voy. Con dos pies izquierdos, pero voy.",
+         "Then I am coming. With two left feet, but I am coming.",
+         "Dann komme ich. Mit zwei linken Füßen, aber ich komme.",
+         "那我去。虽然笨手笨脚，还是要去。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "parade",
+       "examples": [
+        "hay un desfile",
+        "se disfrazan",
+        "llevan trajes típicos",
+        "un desfile",
+        "llevan ropa tradicional",
+        "hay una procesión",
+        "se ponen disfraces",
+        "salen a la calle con trajes",
+        "desfilan"
+       ],
+       "react": [
+        [
+         "¡Con traje y todo! Marta se viste de fallera y tarda dos horas en peinarse.",
+         "In costume and all! Marta dresses as a fallera and her hair takes two hours.",
+         "Mit Kostüm und allem! Marta zieht sich als Fallera an, und das Frisieren dauert zwei Stunden.",
+         "还穿着盛装！玛尔塔打扮成法雅姑娘，光梳头就要两小时。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "encienden velas",
+        "hay fuegos artificiales",
+        "encienden hogueras",
+        "hay luces por todas partes",
+        "fuegos artificiales",
+        "encendemos farolillos",
+        "ponen luces",
+        "hacen un fuego grande"
+       ],
+       "react": [
+        [
+         "¡Fuego y luz! Ahí un valenciano se siente como en casa.",
+         "Fire and light! A Valencian feels at home there.",
+         "Feuer und Licht! Da fühlt sich ein Valencianer wie zu Hause.",
+         "有火有光！瓦伦西亚人到那儿就像回了家。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rest",
+       "examples": [
+        "descansan",
+        "no trabajan",
+        "se quedan en casa",
+        "dan un paseo",
+        "van a la iglesia",
+        "rezan",
+        "van al campo",
+        "visitan a la familia",
+        "nada especial"
+       ],
+       "react": [
+        [
+         "Una fiesta tranquila también hace falta. La nuestra deja a todos agotados.",
+         "A quiet holiday is needed too. Ours leaves everyone worn out.",
+         "Ein ruhiges Fest braucht man auch. Nach unserem sind alle erledigt.",
+         "安静的节日也需要，我们那个节过完人人累趴。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Eso es que hay de todo, y uno se pierde entre la gente.",
+         "That means there is a bit of everything, and you get lost in the crowd.",
+         "Dann gibt es wohl von allem etwas, und man geht in der Menge verloren.",
+         "说明什么都有，人在人群里就迷糊了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Nosotros comemos buñuelos de calabaza en la calle y tiramos petardos.",
+       "We eat pumpkin fritters in the street and set off firecrackers.",
+       "Wir essen Kürbiskrapfen auf der Straße und werfen Knallfrösche.",
+       "我们在街上吃南瓜炸糕，放鞭炮。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya me veo allí, preguntando qué pasa y comiendo algo.",
+       "I can see myself there, asking what is going on and eating something.",
+       "Ich sehe mich schon dort, wie ich frage, was los ist, und etwas esse.",
+       "我都看见自己在那儿了，一边问怎么回事一边吃东西。"
+      ],
+      [
+       "Aquí Pablo toca en la calle desde las ocho de la mañana. Con trompetas al lado.",
+       "Here Pablo plays in the street from eight in the morning. With trumpets next to him.",
+       "Hier spielt Pablo ab acht Uhr morgens auf der Straße. Mit Trompeten daneben.",
+       "我们这儿巴勃罗早上八点就在街上吹，旁边还有小号。"
+      ],
+      [
+       "Esas cosas en una guía se leen, pero en la calle se huelen.",
+       "In a guidebook you read those things, but in the street you smell them.",
+       "Im Reiseführer liest man so etwas, auf der Straße riecht man es.",
+       "这些事书上能读到，到了街上才闻得到。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué parte esperas todo el año?",
+       "And which part do you look forward to all year?",
+       "Und auf welchen Teil freust du dich das ganze Jahr?",
+       "你整年都在盼的是哪一部分？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué es lo que más te gusta de esa fiesta?",
+       "What do you like most about that festival?",
+       "Was magst du an dem Fest am meisten?",
+       "那个节你最喜欢什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "la comida",
+        "los dulces",
+        "los pasteles",
+        "la cena",
+        "la carne asada",
+        "las galletas",
+        "el vino caliente",
+        "el chocolate",
+        "los tacos",
+        "la comida de mi madre"
+       ],
+       "react": [
+        [
+         "¡Una persona con buen gusto! Yo empiezo a soñar con buñuelos en enero.",
+         "A person of good taste! I start dreaming of fritters in January.",
+         "Ein Mensch mit Geschmack! Ich träume ab Januar von Krapfen.",
+         "有品位！我从一月起就开始梦见炸糕。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "music",
+       "examples": [
+        "la música",
+        "bailar",
+        "los conciertos",
+        "el desfile",
+        "los trajes",
+        "los disfraces",
+        "las canciones",
+        "el baile",
+        "los tambores",
+        "el carnaval"
+       ],
+       "react": [
+        [
+         "Y esa canción que nadie soporta y todos cantan a gritos.",
+         "And that song nobody can stand and everyone sings at the top of their voice.",
+         "Und dieses Lied, das keiner erträgt und alle mitsingen.",
+         "还有那首谁都受不了、却人人大声唱的歌。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "estar con mi familia",
+        "la gente",
+        "ver a mis amigos",
+        "estar juntos",
+        "mis primos",
+        "la familia",
+        "el ambiente",
+        "la alegría de la gente",
+        "volver a mi pueblo"
+       ],
+       "react": [
+        [
+         "Es verdad. Al final una fiesta es una excusa para verse.",
+         "True. In the end a festival is an excuse to see each other.",
+         "Stimmt. Am Ende ist ein Fest ein Vorwand, sich zu sehen.",
+         "确实，说到底过节就是个见面的借口。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "lights",
+       "examples": [
+        "los fuegos artificiales",
+        "las luces",
+        "las velas",
+        "la noche",
+        "el final",
+        "las hogueras",
+        "la decoración",
+        "las flores",
+        "el árbol"
+       ],
+       "react": [
+        [
+         "Ese momento en que todos miran hacia arriba y nadie habla.",
+         "That moment when everyone looks up and nobody speaks.",
+         "Dieser Moment, wenn alle nach oben schauen und keiner redet.",
+         "那一刻人人抬头，谁也不说话。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces el día libre, que nunca falla.",
+         "Then the day off, which never fails.",
+         "Dann der freie Tag, der ist immer gut.",
+         "那就是放假，永远不会错。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "La última noche, cuando arde todo y se queda la plaza en silencio.",
+       "The last night, when everything burns and the square goes silent.",
+       "Die letzte Nacht, wenn alles brennt und der Platz still wird.",
+       "最后一夜，一切都在燃烧，广场忽然安静下来。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Me das ganas de cambiar de país una semana.",
+       "You make me want to change countries for a week.",
+       "Du machst mir Lust, eine Woche das Land zu wechseln.",
+       "你让我想换个国家住一个星期。"
+      ],
+      [
+       "Y luego, tres días para recoger la casa.",
+       "And then three days to tidy up the flat.",
+       "Und danach drei Tage Aufräumen.",
+       "然后得花三天收拾屋子。"
+      ],
+      [
+       "Mi madre guarda el mantel bueno solo para ese día.",
+       "My mother keeps the good tablecloth just for that day.",
+       "Meine Mutter hebt die gute Tischdecke nur für diesen Tag auf.",
+       "我妈的好桌布专门留到那天用。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuegos-artificiales",
+   "level": "A2",
+   "title": [
+    "Los fuegos artificiales",
+    "Fireworks",
+    "Feuerwerk",
+    "烟花"
+   ],
+   "opener": {
+    "examples": [
+     "me gustan los fuegos artificiales",
+     "ayer vi los fuegos artificiales",
+     "en mi ciudad hay fuegos artificiales en verano",
+     "no me gustan los petardos",
+     "vamos a ver los fuegos artificiales",
+     "me encantan los fuegos artificiales",
+     "los fuegos artificiales asustan a mi perro",
+     "veo los fuegos artificiales con mis hijos",
+     "los petardos hacen mucho ruido",
+     "hoy hay fuegos artificiales"
+    ],
+    "react": [
+     [
+      "Aquí los hacemos hasta de día, a pleno sol. Solo ruido, y la gente aplaude.",
+      "Here we even do them by day, in full sun. Just noise, and people clap.",
+      "Hier machen wir es sogar am Tag, in der Sonne. Nur Lärm, und die Leute klatschen.",
+      "我们这儿大白天也放，顶着太阳，只听响，大家还鼓掌。"
+     ],
+     [
+      "Bigotes pasa las Fallas debajo de mi cama. Le pongo música clásica.",
+      "Bigotes spends Fallas under my bed. I play him classical music.",
+      "Bigotes verbringt die Fallas unter meinem Bett. Ich lege ihm Klassik auf.",
+      "法雅节期间“胡须”就躲在我床底下，我给它放古典音乐。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "fuegos",
+      "artificiales",
+      "petardos",
+      "cohetes",
+      "pirotecnia"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tienes un buen compañero: Bigotes piensa lo mismo.",
+      "You have good company: Bigotes thinks the same.",
+      "Du bist in guter Gesellschaft: Bigotes denkt genauso.",
+      "你有个好同伴：“胡须”也这么想。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y desde dónde se ven mejor?",
+       "And where do you see them best from?",
+       "Und von wo sieht man es am besten?",
+       "在哪儿看最好？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es el mejor sitio para mirarlos?",
+       "What is the best place to watch them?",
+       "Was ist der beste Platz zum Zuschauen?",
+       "最佳观看位置是哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "water",
+       "examples": [
+        "en la playa",
+        "junto al río",
+        "desde el puente",
+        "en el puerto",
+        "al lado del lago",
+        "desde un barco",
+        "en el malecón",
+        "a la orilla del mar",
+        "desde el puerto"
+       ],
+       "react": [
+        [
+         "Ahí salen dos veces: en el cielo y en el agua.",
+         "There you get them twice: in the sky and in the water.",
+         "Da sieht man es zweimal: am Himmel und im Wasser.",
+         "在那儿能看两遍：天上一遍，水里一遍。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "high",
+       "examples": [
+        "desde un balcón",
+        "desde la azotea",
+        "desde mi ventana",
+        "en una colina",
+        "desde la montaña",
+        "desde mi casa",
+        "desde la terraza",
+        "desde arriba",
+        "desde el tejado"
+       ],
+       "react": [
+        [
+         "¡Asiento de lujo! Con zapatillas y sin empujones.",
+         "A luxury seat! In slippers and with no pushing.",
+         "Ein Luxusplatz! In Hausschuhen und ohne Gedränge.",
+         "豪华座位！穿着拖鞋，没人推挤。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "street",
+       "examples": [
+        "en la plaza",
+        "en la calle",
+        "en el parque",
+        "en el centro",
+        "entre la gente",
+        "en el campo",
+        "en el jardín",
+        "delante del ayuntamiento",
+        "en el estadio"
+       ],
+       "react": [
+        [
+         "Allí el ruido te entra por los pies. ¡Qué emoción!",
+         "There the noise comes in through your feet. So exciting!",
+         "Da kommt der Lärm durch die Füße. Wie aufregend!",
+         "在那儿声音从脚底钻进来，真带劲！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Sigue a la gente con sillas. Ellos siempre lo saben.",
+         "Follow the people with chairs. They always know.",
+         "Folge den Leuten mit Stühlen. Die wissen es immer.",
+         "跟着拿椅子的人走，他们准知道。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Desde la azotea de casa, con una silla y una manta.",
+       "From the roof of my building, with a chair and a blanket.",
+       "Vom Dach meines Hauses, mit Stuhl und Decke.",
+       "从我家楼顶，带把椅子和一条毯子。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Siempre hay un señor muy alto justo delante. Es una ley.",
+       "There is always a very tall man right in front. It is a law.",
+       "Immer steht genau davor ein sehr großer Mann. Das ist ein Gesetz.",
+       "前面总会站着一位大高个，这是定律。"
+      ],
+      [
+       "Mi padre llega dos horas antes, con periódico y bocadillo.",
+       "My father gets there two hours early, with a newspaper and a sandwich.",
+       "Mein Vater ist zwei Stunden früher da, mit Zeitung und Brot.",
+       "我爸提前两小时到，带着报纸和三明治。"
+      ],
+      [
+       "El próximo año me guardas un hueco a tu lado.",
+       "Next year you save me a spot next to you.",
+       "Nächstes Jahr hältst du mir einen Platz neben dir frei.",
+       "明年给我在你旁边留个位子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te tapas los oídos?",
+       "And do you cover your ears?",
+       "Und hältst du dir die Ohren zu?",
+       "你会捂住耳朵吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿El ruido te molesta?",
+       "Does the noise bother you?",
+       "Stört dich der Lärm?",
+       "那声音吵到你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "sí, un poco",
+        "me molesta mucho",
+        "sí, hacen mucho ruido",
+        "sí, con las manos",
+        "me tapo los oídos",
+        "llevo tapones",
+        "sí, mis hijos también"
+       ],
+       "react": [
+        [
+         "Con los ojos ya se disfruta. Las orejas, de vacaciones.",
+         "Your eyes enjoy it enough. Your ears are on holiday.",
+         "Mit den Augen genießt man genug. Die Ohren haben Urlaub.",
+         "用眼睛看就够了，让耳朵放个假。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, me gusta el ruido",
+        "no, me encanta",
+        "no me molesta",
+        "no, nunca",
+        "me gusta el ruido",
+        "no, es parte de la fiesta",
+        "no, estoy acostumbrado",
+        "no, estoy acostumbrada"
+       ],
+       "react": [
+        [
+         "¡Tú serías feliz aquí en marzo! Eso retumba hasta en la nevera.",
+         "You would be happy here in March! It even shakes the fridge.",
+         "Du wärst hier im März glücklich! Da wackelt sogar der Kühlschrank.",
+         "三月来这儿你准高兴！连冰箱都跟着震。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "al principio",
+        "solo los más fuertes",
+        "un poco, al final",
+        "si estoy cerca",
+        "solo con los petardos",
+        "cuando están muy cerca"
+       ],
+       "react": [
+        [
+         "Prudente. Una mano libre para el helado y otra para la oreja.",
+         "Wise. One hand free for the ice cream and one for your ear.",
+         "Klug. Eine Hand fürs Eis und eine fürs Ohr.",
+         "很稳妥，一只手拿冰淇淋，一只手捂耳朵。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "El cuerpo decide solo, con el primer «¡bum!».",
+         "Your body decides by itself, at the first \"boom!\".",
+         "Der Körper entscheidet von allein, beim ersten „Bumm!“.",
+         "第一声“砰”响起，身体自己会决定。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "En Valencia te dicen: «boca abierta y nada de taparse». Yo me tapo igual.",
+       "In Valencia they tell you: \"mouth open and no covering\". I cover mine anyway.",
+       "In Valencia heißt es: „Mund auf und nicht zuhalten“. Ich halte sie trotzdem zu.",
+       "瓦伦西亚人说：“张开嘴，别捂耳朵。”我照样捂。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Lo mejor es el «¡oooh!» de toda la calle a la vez.",
+       "The best part is the \"oooh!\" of the whole street at once.",
+       "Das Beste ist das „Oooh!“ der ganzen Straße auf einmal.",
+       "最妙的是整条街一起发出的那声“哇——”。"
+      ],
+      [
+       "Y después huele a pólvora hasta el desayuno.",
+       "And afterwards it smells of gunpowder until breakfast.",
+       "Und danach riecht es bis zum Frühstück nach Schwarzpulver.",
+       "之后一直到早饭都是火药味。"
+      ],
+      [
+       "Pilar mira el reloj y dice que antes duraban más. Cada año.",
+       "Pilar looks at her watch and says they used to last longer. Every year.",
+       "Pilar schaut auf die Uhr und sagt, früher dauerte es länger. Jedes Jahr.",
+       "皮拉尔看看表，说以前放得更久。年年如此。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "un-regalo",
+   "level": "A2",
+   "title": [
+    "Un regalo",
+    "A gift",
+    "Ein Geschenk",
+    "一份礼物"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta hacer regalos",
+     "tengo que comprar un regalo",
+     "ayer me hicieron un regalo",
+     "busco un regalo para una amiga",
+     "compré un regalo para mi madre",
+     "me gusta recibir regalos",
+     "recibí un regalo muy bonito",
+     "no sé qué regalar a mi hermano",
+     "siempre regalo libros",
+     "me regalaron una planta",
+     "envuelvo los regalos"
+    ],
+    "react": [
+     [
+      "En la tienda me lo piden todo el día: «algo para mi cuñado, que no lee».",
+      "People ask me all day in the shop: \"something for my brother-in-law, who does not read\".",
+      "Im Laden fragt man mich ständig: „etwas für meinen Schwager, der nicht liest“.",
+      "店里整天有人问我：“给我姐夫挑一本，他不看书。”"
+     ],
+     [
+      "Lola siempre envolvía en papel de periódico, con una ramita de romero.",
+      "Lola always wrapped things in newspaper, with a sprig of rosemary.",
+      "Lola wickelte alles in Zeitungspapier, mit einem Zweig Rosmarin.",
+      "洛拉总用报纸包礼物，再插一小枝迷迭香。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "regalo",
+      "regalos",
+      "regale",
+      "regalar",
+      "regalaron"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Una llamada y un bizcocho también valen.",
+      "A call and a sponge cake are fine too.",
+      "Ein Anruf und ein Kuchen gehen auch.",
+      "打个电话、送个蛋糕也行。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué hace que un regalo sea bueno, para ti?",
+       "What makes a present good, for you?",
+       "Was macht für dich ein gutes Geschenk aus?",
+       "对你来说，什么样的礼物才是好礼物？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo sabes que has acertado con un regalo?",
+       "How do you know a present was the right one?",
+       "Woran merkst du, dass ein Geschenk passt?",
+       "你怎么知道礼物送对了？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "personal",
+       "examples": [
+        "que sea personal",
+        "pensar en la persona",
+        "que tenga significado",
+        "conocer a la persona",
+        "que sea especial",
+        "pensar en sus gustos",
+        "escuchar a la persona",
+        "el cariño",
+        "la intención"
+       ],
+       "react": [
+        [
+         "Eso. La gente lo va diciendo todo el año, solo hay que escuchar.",
+         "Right. People tell you all year, you only have to listen.",
+         "Genau. Die Leute sagen es das ganze Jahr, man muss nur zuhören.",
+         "对，人家一年到头都在说，只要留心听。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "useful",
+       "examples": [
+        "que sea útil",
+        "algo útil",
+        "algo práctico",
+        "que se pueda usar",
+        "que lo necesite",
+        "que sirva",
+        "algo para la casa",
+        "que no ocupe sitio"
+       ],
+       "react": [
+        [
+         "¡Vivan los regalos sin polvo! Mi hermana regaló una escalera una vez.",
+         "Long live presents that gather no dust! My sister once gave someone a ladder.",
+         "Hoch leben Geschenke, die nicht verstauben! Meine Schwester hat mal eine Leiter verschenkt.",
+         "不积灰的礼物万岁！我姐有一次送了把梯子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "face",
+       "examples": [
+        "su cara",
+        "su sonrisa",
+        "cuando sonríe",
+        "si sonríe",
+        "la sorpresa",
+        "se le nota en la cara",
+        "cuando se ríe",
+        "que se ponga contento",
+        "que sea una sorpresa"
+       ],
+       "react": [
+        [
+         "Ese segundo abriendo el papel no se puede fingir.",
+         "You cannot fake that second when the paper opens.",
+         "Diese Sekunde beim Auspacken kann man nicht spielen.",
+         "拆开包装的那一秒装不出来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "handmade",
+       "examples": [
+        "hecho a mano",
+        "algo hecho por mí",
+        "una carta",
+        "una foto",
+        "un álbum de fotos",
+        "algo casero",
+        "comida casera",
+        "tiempo juntos",
+        "una cena juntos"
+       ],
+       "react": [
+        [
+         "De esos, uno se acuerda diez años después.",
+         "Those you remember ten years later.",
+         "An so etwas erinnert man sich noch nach zehn Jahren.",
+         "这样的礼物十年后都记得。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Ni los Reyes Magos lo saben siempre, y tienen experiencia.",
+         "Not even the Three Kings always know, and they have experience.",
+         "Das wissen nicht mal die Heiligen Drei Könige immer, und die haben Erfahrung.",
+         "连东方三王也不总知道，他们可是老手了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Para mí, que la persona lo use y yo lo vea.",
+       "For me, that the person uses it and I can see it.",
+       "Dass die Person es benutzt und ich es sehe.",
+       "对我来说，是对方在用，而且我看得到。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Pues con eso en la cabeza, a mirar escaparates.",
+       "With that in mind, off to look at shop windows.",
+       "Mit dem Gedanken dann ab zu den Schaufenstern.",
+       "心里有了数，就去逛橱窗吧。"
+      ],
+      [
+       "Mi padre sigue usando la bufanda que tejí con ocho años. Tiene tres agujeros.",
+       "My father still wears the scarf I knitted when I was eight. It has three holes.",
+       "Mein Vater trägt immer noch den Schal, den ich mit acht gestrickt habe. Er hat drei Löcher.",
+       "我爸到现在还戴着我八岁织的围巾，上面有三个洞。"
+      ],
+      [
+       "Y si falla, siempre queda el papel, que es muy bonito.",
+       "And if it goes wrong, there is still the paper, which is very pretty.",
+       "Und wenn es schiefgeht, bleibt immer noch das hübsche Papier.",
+       "要是没送对，至少包装纸很漂亮。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y sabes guardar el secreto hasta el final?",
+       "And can you keep the secret until the end?",
+       "Und kannst du das Geheimnis bis zum Schluss behalten?",
+       "你能把秘密守到最后吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Aguantas sin decir qué es?",
+       "Can you hold back from saying what it is?",
+       "Hältst du es aus, nicht zu verraten, was es ist?",
+       "你忍得住不说是什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "sí, claro",
+        "sí, soy muy bueno guardando secretos",
+        "no digo nada",
+        "sí, me encanta el secreto",
+        "sí, aunque es difícil",
+        "nadie sospecha"
+       ],
+       "react": [
+        [
+         "A partir de hoy te cuento los míos.",
+         "From today on I will tell you mine.",
+         "Ab heute erzähle ich dir meine.",
+         "从今天起我的秘密都讲给你听。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, soy muy malo",
+        "no, siempre lo digo",
+        "no puedo",
+        "no, se me nota en la cara",
+        "no, nunca",
+        "se me escapa",
+        "no, soy muy mala",
+        "me pongo nervioso",
+        "me pongo nerviosa"
+       ],
+       "react": [
+        [
+         "¡Bienvenida la gente transparente! Mi madre lo adivina por teléfono.",
+         "Hooray for transparent people! My mother guesses it over the phone.",
+         "Ein Hoch auf die Durchschaubaren! Meine Mutter errät es am Telefon.",
+         "透明的人最可爱！我妈隔着电话都能猜到。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "depende de la persona",
+        "con mi pareja no",
+        "un día o dos",
+        "hasta la víspera",
+        "casi siempre",
+        "con los niños sí"
+       ],
+       "react": [
+        [
+         "Con algunas personas basta una ceja para que lo sepan.",
+         "With some people a raised eyebrow is enough.",
+         "Bei manchen reicht eine Augenbraue, und sie wissen es.",
+         "对有些人，眉毛一动他们就知道了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Dame una pista y hacemos la prueba.",
+         "Give me a clue and we will test it.",
+         "Gib mir einen Tipp, dann testen wir es.",
+         "给我个提示，咱们试试看。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "No. Yo digo «no es un libro» y ya lo saben.",
+       "No. I say \"it is not a book\" and they know.",
+       "Nein. Ich sage „es ist kein Buch“, und schon wissen sie es.",
+       "不行，我一说“不是书”，大家就都明白了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Julia esconde los suyos en la tienda, detrás de los diccionarios. Nadie mira allí.",
+       "Julia hides hers in the shop, behind the dictionaries. Nobody looks there.",
+       "Julia versteckt ihre im Laden hinter den Wörterbüchern. Da schaut keiner nach.",
+       "胡莉娅把礼物藏在店里的词典后面，没人往那儿看。"
+      ],
+      [
+       "De niña yo movía las cajas para oír qué sonaba.",
+       "As a child I shook the boxes to hear what was inside.",
+       "Als Kind habe ich die Pakete geschüttelt, um zu hören, was drin ist.",
+       "小时候我会摇摇盒子，听听里面是什么。"
+      ],
+      [
+       "Esa última semana es la más larga del año.",
+       "That last week is the longest of the year.",
+       "Diese letzte Woche ist die längste des Jahres.",
+       "最后那个星期是一年里最长的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

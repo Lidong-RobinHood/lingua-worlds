@@ -38,3 +38,9 @@ The owner wants learning to feel less hard: "whenever I learn it, I can write it
 - **Distractors:** whole words, pack tokens or hyphen/apostrophe parts of other answers of the same pack, with edge punctuation removed (no `«u`, no `…`); a piece without a letter or digit is never offered. Meaning-recall distractors come only from glosses of units of the same kind (a grammar unit's gloss describes the point and is no translation).
 - **Consequence:** packs without a word segmenter (Japanese today) offer pieces only for answers with spaces, hyphens or apostrophes, so Japanese answers are typed for now. Open: the Japanese pack's build-time tokens of each context (ADR-0051) could give the split for cloze answers — a follow-up if the owner wants pieces back in Japanese. `ENGINE_PARAMS_VERSION` 8; ALGORITHMS §0 and §8.1, LANGUAGE_PACK_SPEC §3.13a updated.
 
+
+## Addendum 4 (owner, 16 Dec 2026): pieces first until learned
+- **Found (owner):** typing every answer is too much, especially in Japanese (IME); the owner asked for pieces first with the keyboard as an add-on.
+- **Owner decision (of three options):** pieces first until an item is well learned, not always, and pieces still never count as mastery (golden rule 6 unchanged).
+- **Rule:** when pieces are offered (§2), the card now starts with the pieces; "Type it instead" switches to the keyboard and "Choose from pieces" switches back. Reviews are offered pieces below `PIECES_MAX_STABILITY_DAYS` = 21 days of stability (was 2; `ENGINE_PARAMS_VERSION` 17). From 21 days on, a review starts typed (pieces not offered), so the recalls that can count for mastery stay typed recalls.
+- **Unchanged:** the setting "Offer word pieces" turns pieces off (all typed); answers needing more than `PIECES_MAX_NEEDED` pieces and unsplittable single words stay typed; a correct build is Hard at weight 0.5, never mastery-eligible; screen only.

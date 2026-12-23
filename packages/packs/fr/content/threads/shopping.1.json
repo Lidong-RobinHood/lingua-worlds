@@ -1,0 +1,899 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "faire-les-courses",
+   "level": "A1",
+   "title": [
+    "Faire les courses",
+    "Doing the shopping",
+    "Einkaufen gehen",
+    "买东西"
+   ],
+   "opener": {
+    "examples": [
+     "je vais au supermarché",
+     "j'aime faire les courses",
+     "je fais les courses avec ma mère",
+     "je vais au marché pour mes courses",
+     "je déteste faire les courses",
+     "je dois faire les courses",
+     "je fais les courses pour toute la famille",
+     "je n'aime pas faire les courses"
+    ],
+    "react": [
+     [
+      "Moi, j’y vais pour du lait, je reviens avec du fromage !",
+      "I go for milk and come back with cheese!",
+      "Ich gehe Milch holen und komme mit Käse zurück!",
+      "我去买牛奶，回来却拎着奶酪！"
+     ]
+    ],
+    "keys": [
+     [
+      "courses",
+      "supermarché",
+      "marché",
+      "panier",
+      "liste",
+      "acheter",
+      "achète"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu fais une liste ?",
+       "And do you make a list?",
+       "Und machst du eine Liste?",
+       "你会列清单吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu notes tout avant d’y aller ?",
+       "Do you write everything down before you go?",
+       "Schreibst du vorher alles auf?",
+       "去之前你都会记下来吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, une liste",
+        "oui, sur mon téléphone",
+        "oui, sur un papier",
+        "oui, je note tout",
+        "oui, sinon j'oublie",
+        "oui, avant de sortir"
+       ],
+       "react": [
+        [
+         "Tu es une personne sérieuse, toi !",
+         "You are a serious person!",
+         "Du bist ja richtig organisiert!",
+         "你真是个有条理的人！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "non, j'improvise",
+        "non, je me souviens",
+        "pas de liste",
+        "non, je regarde en marchant",
+        "non, je n'ai pas de liste",
+        "non, je suis mon instinct"
+       ],
+       "react": [
+        [
+         "J’adore ! Et à la caisse, surprise !",
+         "I love it! And at the till, surprise!",
+         "Toll! Und an der Kasse, Überraschung!",
+         "我喜欢！到收银台才有惊喜！"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "parfois",
+        "ça dépend",
+        "un peu",
+        "dans ma tête",
+        "si j'ai le temps",
+        "quand j'ai beaucoup à acheter",
+        "pour les grosses courses",
+        "juste pour les choses importantes"
+       ],
+       "react": [
+        [
+         "Pour les œufs et le café, il en faut une.",
+         "For eggs and coffee you need one.",
+         "Für Eier und Kaffee braucht man eine.",
+         "买鸡蛋和咖啡，还是得列一张。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, oui, et je la laisse sur la table !",
+       "I do, and I leave it on the table!",
+       "Ich ja, und dann liegt sie zu Hause auf dem Tisch!",
+       "我会列，然后忘在桌上！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ma mère écrit la sienne au dos d’une enveloppe.",
+       "My mother writes hers on the back of an envelope.",
+       "Meine Mutter schreibt ihre auf einen Briefumschlag.",
+       "我妈总写在信封背面。"
+      ],
+      [
+       "Moi, il ne faut jamais y aller quand j’ai faim.",
+       "I must never go when I am hungry.",
+       "Ich darf da nie hungrig hingehen.",
+       "我饿着肚子可千万不能去。"
+      ],
+      [
+       "Avec Hugo, on achète surtout des biscuits.",
+       "With Hugo we mostly buy biscuits.",
+       "Mit Hugo kaufen wir vor allem Kekse.",
+       "跟雨果去，买的多半是饼干。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu y vas plutôt quand ?",
+       "And when do you usually go?",
+       "Und wann gehst du meistens?",
+       "你一般什么时候去？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu préfères faire ça tôt, ou tard ?",
+       "Do you prefer to do that early, or late?",
+       "Machst du das lieber früh oder spät?",
+       "你喜欢早点去，还是晚点去？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "le matin",
+        "le samedi matin",
+        "tôt le matin",
+        "le matin, avant le travail",
+        "samedi matin",
+        "le week-end",
+        "dimanche matin",
+        "le matin, oui"
+       ],
+       "react": [
+        [
+         "Bien vu, il reste du bon pain !",
+         "Clever, there is still good bread left!",
+         "Gut so, da gibt es noch gutes Brot!",
+         "聪明，还有好面包！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "le soir",
+        "après le travail",
+        "le soir, en rentrant",
+        "tard le soir",
+        "vers dix-huit heures",
+        "en fin de journée",
+        "après le dîner",
+        "le soir, quand il y a moins de monde"
+       ],
+       "react": [
+        [
+         "Oh, et tout le monde a l’air fatigué, à la caisse !",
+         "Oh, and everybody at the till looks tired!",
+         "Oh, und an der Kasse sehen alle müde aus!",
+         "哦，收银台前人人都一脸疲惫！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "ça dépend",
+        "quand j'ai le temps",
+        "quand le frigo est vide",
+        "pas de jour fixe",
+        "quand j'ai envie",
+        "une fois par semaine",
+        "deux fois par semaine",
+        "ça dépend de la semaine"
+       ],
+       "react": [
+        [
+         "Pareil, j’y vais quand le frigo est vide !",
+         "Same here, I go when the fridge is empty!",
+         "Ich auch, ich gehe, wenn der Kühlschrank leer ist!",
+         "我也是，冰箱空了才去！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, le samedi matin, au marché, avec un café.",
+       "Saturday morning for me, at the market, with a coffee.",
+       "Ich samstagmorgens auf dem Markt, mit einem Kaffee.",
+       "我星期六早上去市场，再来杯咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je choisis toujours la mauvaise file !",
+       "I always choose the wrong queue!",
+       "Ich wähle immer die falsche Schlange!",
+       "我总是排到最慢的那一队！"
+      ],
+      [
+       "Je parle au fromager, et j’en achète trop.",
+       "I talk to the cheese seller, and buy too much.",
+       "Ich rede mit dem Käsehändler und kaufe zu viel.",
+       "我跟卖奶酪的聊天，结果买太多。"
+      ],
+      [
+       "Et après, trois étages avec les sacs, au secours !",
+       "And then three floors with the bags, help!",
+       "Und danach drei Stockwerke mit den Tüten, Hilfe!",
+       "之后还得提着袋子爬三层楼，救命！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "petites-boutiques",
+   "level": "A1",
+   "title": [
+    "Les petites boutiques",
+    "Small shops",
+    "Kleine Läden",
+    "小店"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime les petites boutiques",
+     "je préfère les petits magasins",
+     "dans mon quartier, il y a une librairie",
+     "j'adore les boutiques de mon quartier",
+     "je vais à la boulangerie",
+     "il y a une petite boutique près de chez moi",
+     "j'aime les magasins de quartier",
+     "je préfère les boutiques aux grands magasins"
+    ],
+    "react": [
+     [
+      "Ah, tu me fais plaisir ! Je travaille dans une petite boutique.",
+      "Ah, that makes me happy! I work in a little shop.",
+      "Ah, das freut mich! Ich arbeite in einem kleinen Laden.",
+      "啊，真开心！我就在小店里工作。"
+     ]
+    ],
+    "keys": [
+     [
+      "boutique",
+      "boutiques",
+      "librairie",
+      "boulangerie",
+      "petits",
+      "quartier",
+      "magasins",
+      "magasin"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et on te connaît, là-bas ?",
+       "And do they know you there?",
+       "Und kennt man dich dort?",
+       "那儿的人认识你吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu parles un peu avec les vendeurs ?",
+       "Do you talk a bit with the shop assistants?",
+       "Redest du ein bisschen mit den Verkäufern?",
+       "你会跟店员聊几句吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "oui, très bien",
+        "oui, tous",
+        "oui, ils me connaissent",
+        "oui, ils sont sympas",
+        "oui, on se parle",
+        "oui, je suis un client régulier"
+       ],
+       "react": [
+        [
+         "Ça fait plaisir, un bonjour avec ton prénom.",
+         "It is nice, a hello with your first name.",
+         "Schön, so ein Hallo mit deinem Namen.",
+         "有人叫着名字问好，真开心。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, pas du tout",
+        "non, personne",
+        "non, jamais",
+        "non, je suis nouveau",
+        "non, ils changent souvent",
+        "non, je vais dans des grands magasins"
+       ],
+       "react": [
+        [
+         "Avec un sourire et deux visites, ça vient vite.",
+         "With a smile and two visits it comes quickly.",
+         "Mit einem Lächeln und zwei Besuchen geht das schnell.",
+         "笑一笑，多去两次，很快就熟了。"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "certains",
+        "quelques-uns",
+        "le boulanger",
+        "seulement un",
+        "seulement le boulanger",
+        "de vue",
+        "un ou deux"
+       ],
+       "react": [
+        [
+         "C’est un bon début !",
+         "That is a good start!",
+         "Das ist ein guter Anfang!",
+         "这是个好开始！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, ma boulangère prépare mon pain quand elle me voit !",
+       "My baker gets my bread ready when she sees me!",
+       "Meine Bäckerin legt mein Brot bereit, wenn sie mich sieht!",
+       "面包店老板娘一看见我，就把面包准备好了！"
+      ]
+     ],
+     "taken": [
+      [
+       "À la boutique, moi, je reconnais les gens à leur manteau.",
+       "At the shop I recognise people by their coats.",
+       "Im Laden erkenne ich die Leute an ihrem Mantel.",
+       "在店里，我是看外套认人的。"
+      ],
+      [
+       "Des fois, on parle dix minutes, et on n’achète rien !",
+       "Sometimes you talk for ten minutes and buy nothing!",
+       "Manchmal redet man zehn Minuten und kauft nichts!",
+       "有时聊了十分钟，什么都没买！"
+      ],
+      [
+       "Ma boulangère me donne un biscuit, en secret.",
+       "My baker gives me a biscuit, in secret.",
+       "Meine Bäckerin gibt mir heimlich einen Keks.",
+       "面包店老板娘会偷偷塞给我一块饼干。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu y vas souvent ?",
+       "And do you go there often?",
+       "Und gehst du oft hin?",
+       "你常去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu passes dans cette boutique chaque semaine ?",
+       "Do you stop by that shop every week?",
+       "Gehst du jede Woche in diesen Laden?",
+       "你每周都去那家店吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "souvent",
+        "tous les jours",
+        "tous les matins",
+        "chaque semaine",
+        "deux fois par semaine",
+        "presque tous les jours",
+        "plusieurs fois par semaine",
+        "tout le temps"
+       ],
+       "react": [
+        [
+         "Tu fais presque partie de la maison !",
+         "You are almost part of the house!",
+         "Du gehörst ja fast zum Inventar!",
+         "你都快成店里的人了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "rarement",
+        "de temps en temps",
+        "une fois par mois",
+        "parfois",
+        "pas souvent",
+        "quelques fois par an",
+        "pour les cadeaux",
+        "une fois par an"
+       ],
+       "react": [
+        [
+         "Comme ça, chaque visite est une petite fête.",
+         "That way every visit is a little treat.",
+         "So ist jeder Besuch ein kleines Fest.",
+         "这样每次去都像过节。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, à la boulangerie, tous les matins.",
+       "To the bakery, every morning.",
+       "Ich zum Bäcker, jeden Morgen.",
+       "我每天早上都去面包店。"
+      ]
+     ],
+     "taken": [
+      [
+       "J’y vais pour regarder, et je craque.",
+       "I go to look, and I give in.",
+       "Ich gehe nur gucken, und dann werde ich schwach.",
+       "我只是去看看，结果还是买了。"
+      ],
+      [
+       "L’odeur du pain, le matin, je ne résiste pas.",
+       "The smell of bread in the morning, I cannot resist.",
+       "Dem Brotduft am Morgen kann ich nicht widerstehen.",
+       "早上的面包香，我抵挡不住。"
+      ],
+      [
+       "Dis bonjour aux vendeurs de ma part !",
+       "Say hello to the shop assistants from me!",
+       "Grüß die Verkäufer von mir!",
+       "替我跟店员们问个好！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine-et-lumiere",
+   "level": "A1",
+   "title": [
+    "Regarder les vitrines",
+    "Window-shopping",
+    "Schaufensterbummel",
+    "逛橱窗"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime regarder les vitrines",
+     "je me promène devant les magasins",
+     "j'adore les belles vitrines",
+     "je regarde les magasins en marchant",
+     "je m'arrête devant les vitrines",
+     "je fais du lèche-vitrines",
+     "je regarde souvent les vitrines",
+     "j'aime les vitrines le soir"
+    ],
+    "react": [
+     [
+      "Oh, merci ! Les vitrines, c’est mon travail !",
+      "Oh, thank you! Shop windows are my job!",
+      "Oh, danke! Schaufenster sind mein Beruf!",
+      "哦，谢谢！布置橱窗就是我的工作！"
+     ]
+    ],
+    "keys": [
+     [
+      "vitrine",
+      "vitrines",
+      "lèche-vitrines",
+      "devant",
+      "regarde",
+      "décoration",
+      "magasins"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et après, tu entres ?",
+       "And then, do you go in?",
+       "Und gehst du dann hinein?",
+       "看完你会进去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes juste, ou tu entres aussi ?",
+       "Do you just look, or do you go in too?",
+       "Schaust du nur, oder gehst du auch rein?",
+       "你只是看看，还是也会进去？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "look",
+       "examples": [
+        "je regarde",
+        "juste regarder",
+        "je regarde seulement",
+        "je m'arrête un peu",
+        "je regarde les objets",
+        "j'admire",
+        "je regarde et je rêve",
+        "je regarde pour l'idée",
+        "non",
+        "non, je regarde seulement"
+       ],
+       "react": [
+        [
+         "Et ton porte-monnaie te remercie !",
+         "And your purse thanks you!",
+         "Und dein Portemonnaie sagt danke!",
+         "你的钱包会感谢你！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "enter",
+       "examples": [
+        "j'entre",
+        "je rentre dans le magasin",
+        "j'entre souvent",
+        "j'entre parfois",
+        "si j'aime",
+        "j'entre pour regarder",
+        "je vais à l'intérieur",
+        "si c'est joli",
+        "oui",
+        "oui, souvent"
+       ],
+       "react": [
+        [
+         "Alors, la vitrine a bien travaillé !",
+         "Then the window has done its job!",
+         "Dann hat das Schaufenster gut gearbeitet!",
+         "那橱窗的功夫没白费！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "depends",
+       "examples": [
+        "ça dépend",
+        "selon la vitrine",
+        "ça dépend du jour",
+        "selon mon humeur",
+        "si j'ai le temps",
+        "si j'ai besoin de quelque chose",
+        "parfois",
+        "les deux"
+       ],
+       "react": [
+        [
+         "Il faut que quelque chose t’appelle, c’est ça.",
+         "Something has to call you, that is it.",
+         "Es muss dich etwas rufen, genau.",
+         "对，得有样东西在喊你。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "any"
+     ],
+     "back": [
+      [
+       "Je dis « deux minutes », et j’y passe une heure.",
+       "I say \"two minutes\" and spend an hour there.",
+       "Ich sage „zwei Minuten“ und bleibe eine Stunde.",
+       "我说“就两分钟”，结果待了一小时。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je regarde comment c’est fait, je suis curieuse !",
+       "I look at how it is made, I am curious!",
+       "Ich schaue, wie es gemacht ist, ich bin neugierig!",
+       "我会看是怎么布置的，我很好奇！"
+      ],
+      [
+       "Hugo laisse des traces de nez sur toutes les vitres !",
+       "Hugo leaves nose prints on every window!",
+       "Hugo hinterlässt Nasenabdrücke auf jeder Scheibe!",
+       "雨果在每扇玻璃上都留下鼻印！"
+      ],
+      [
+       "Le soir, avec les lumières, c’est encore plus joli.",
+       "In the evening, with the lights, it is even prettier.",
+       "Abends mit den Lichtern ist es noch schöner.",
+       "晚上亮起灯，更漂亮。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu t’arrêtes devant quoi, surtout ?",
+       "And what do you stop for most?",
+       "Und wovor bleibst du am liebsten stehen?",
+       "你最常停在什么前面？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu aimes voir, dans une vitrine ?",
+       "What do you like to see in a window?",
+       "Was siehst du gern in einem Schaufenster?",
+       "你喜欢在橱窗里看到什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "clothes",
+       "examples": [
+        "les vêtements",
+        "les chaussures",
+        "les robes",
+        "les sacs",
+        "les manteaux",
+        "la mode",
+        "les couleurs des vêtements",
+        "les pulls"
+       ],
+       "react": [
+        [
+         "Et on se voit déjà avec, dans la rue.",
+         "And you already picture yourself wearing it.",
+         "Und man sieht sich schon damit auf der Straße.",
+         "都能想象自己穿着上街的样子了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "books",
+       "examples": [
+        "les livres",
+        "les bijoux",
+        "les objets",
+        "les jouets",
+        "les plantes",
+        "les lampes",
+        "les meubles",
+        "les petits objets"
+       ],
+       "react": [
+        [
+         "Oh, moi aussi, j’ai le nez collé à la vitre !",
+         "Oh, me too, with my nose against the glass!",
+         "Oh, ich auch, mit der Nase an der Scheibe!",
+         "哦，我也是，鼻子都贴到玻璃上了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "les gâteaux",
+        "le chocolat",
+        "les fruits",
+        "les fromages",
+        "les bonbons",
+        "la nourriture",
+        "les pâtisseries",
+        "le pain"
+       ],
+       "react": [
+        [
+         "Aïe, là, impossible de résister !",
+         "Ouch, now that is impossible to resist!",
+         "Autsch, da kann man nicht widerstehen!",
+         "哎哟，这可忍不住！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, les vieilles lampes, et les gâteaux, bien sûr !",
+       "Old lamps, and cakes, of course!",
+       "Ich vor alten Lampen, und natürlich vor Kuchen!",
+       "我爱看老台灯，当然还有蛋糕！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ce mois-ci, ma vitrine est pleine d’oiseaux en papier !",
+       "This month my window is full of paper birds!",
+       "Diesen Monat ist mein Schaufenster voller Papiervögel!",
+       "这个月我的橱窗里全是纸鸟！"
+      ],
+      [
+       "Tu me donnes des idées pour ma prochaine vitrine !",
+       "You are giving me ideas for my next window!",
+       "Du bringst mich auf Ideen für mein nächstes Schaufenster!",
+       "你给了我下一个橱窗的灵感！"
+      ],
+      [
+       "J’aime quand il y a un détail bizarre !",
+       "I like it when there is an odd detail!",
+       "Ich mag es, wenn ein komisches Detail dabei ist!",
+       "我喜欢有点奇怪的小细节！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+/* ADR-0096 Revise: five dots, a card that turns over (CSS 3D only), a calm end screen. Tokens only; day and night follow them. */
+.rv-title { font-size: var(--t-md); font-weight: var(--fw-black); margin: 0; flex: none; }
+.rv-dots { display: flex; gap: var(--s-2); align-items: center; flex: 1 1 auto; justify-content: center; min-width: 0; }
+.rv-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c-text-muted); background: transparent; flex: none; transition: background var(--d-fast, 150ms) ease, transform var(--d-fast, 150ms) ease; }
+.rv-dot[data-fill='ok'] { background: var(--c-ok); border-color: var(--c-ok); transform: scale(1.15); }
+.rv-dot[data-fill='soon'] { background: var(--c-retry); border-color: var(--c-retry); transform: scale(1.15); }
+.rv-stage { perspective: 1100px; }
+.rv-back { margin-top: var(--s-3); text-align: center; justify-items: center; backface-visibility: hidden; }
+.rv-chip { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; padding: var(--s-1) var(--s-4); border-radius: 999px; font-weight: var(--fw-black); min-height: 32px; }
+.rv-chip[data-tone='ok'] { background: var(--c-ok-soft); color: var(--c-ok); }
+.rv-chip[data-tone='soon'] { background: var(--c-retry-soft); color: var(--c-retry); }
+.rv-sentence .tl { font-size: var(--t-xl); }
+.rv-dock { position: sticky; bottom: 0; padding: var(--s-3) 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--c-bg) 70%, transparent); }
+.rv-end { text-align: center; align-content: center; justify-items: center; min-height: 50dvh; gap: var(--s-4); }
+.rv-score { font-size: var(--t-2xl, 1.75rem); font-weight: var(--fw-black); margin: 0; }
+.rv-fact { margin: 0; max-width: 32ch; }
+.rv-stop { min-height: 44px; }
+.rv-end .btn-wide { max-width: 360px; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .rv-stage[data-phase='turn'] > .ask-card { animation: rv-out 170ms ease-in both; transform-origin: 50% 50%; backface-visibility: hidden; }
+  :root:not([data-motion='reduced']) .rv-stage > .rv-back { animation: rv-in 210ms ease-out 170ms both; transform-origin: 50% 50%; }
+  :root:not([data-motion='reduced']) .rv-dot[data-fill]:not([data-fill='empty']) { animation: rv-fill 260ms var(--ease-spring, ease-out) both; }
+}
+/* no flip with reduced motion (the system setting or the app's own): the card is swapped at once */
+@media (prefers-reduced-motion: reduce) { .rv-stage[data-phase='turn'] > .ask-card { display: none; } .rv-dot { transition: none; } }
+:root[data-motion='reduced'] .rv-stage[data-phase='turn'] > .ask-card { display: none; }
+@keyframes rv-out { from { transform: rotateY(0); } to { transform: rotateY(90deg); opacity: 0.4; } }
+@keyframes rv-in { from { transform: rotateY(-90deg); opacity: 0.4; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes rv-fill { 0% { transform: scale(0.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1.15); } }
+.rv-stage[data-phase='turn'] { display: grid; align-content: start; }
+.rv-stage[data-phase='turn'] > * { grid-area: 1 / 1; min-width: 0; }
+
+/* ADR-0101/0107 the deck (Practice tab and full screen): a real stack of thick paper cards, flat planes and ink lines like
+   the Library's books. The top card stays flat at rest (sharp text); its edge and the turned cards under it carry the depth.
+   It turns over, the next one comes up from the stack, a drag tilts it. Poster look from ui/worlds/poster.css. */
+.rv-embed .rv-top { display: flex; justify-content: center; min-height: 20px; }
+.rv-embed .rv-dots { flex: 0 1 auto; gap: 7px; }
+.rv-embed .rv-dot { width: 26px; height: 8px; border-radius: 9px; border: 0; background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); }
+.rv-embed .rv-dot[data-fill='ok'] { background: var(--c-ok); transform: none; }
+.rv-embed .rv-dot[data-fill='soon'] { background: var(--c-cta); transform: none; }
+.rv-wait { min-height: 320px; }
+/* the thickness of a card: the paper edge at the right (4 px) and the bottom, closed by the ink line (shared with the tab's
+   buttons). Whatever carries it keeps that much room on the right, so the whole object ends on the page's 16 px margin. */
+.rv-deck, .rv-end, .pr-page { --rv-edge: color-mix(in srgb, var(--c-surface-2) 62%, var(--c-cta-edge, var(--c-ornament)) 38%); --rv-side: 4px; --rv-thick: 1px 2px 0 var(--rv-edge), 2px 3px 0 var(--rv-edge), 3px 5px 0 var(--rv-edge), 1px 2px 0 1px var(--poster-ink), 3px 5px 0 1px var(--poster-ink); }
+.rv-deck { scroll-margin-top: 130px; position: relative; isolation: isolate; margin: 0 8px 22px 0; animation: none; --rx: 0deg; --ry: 0deg; --px: 0px; --py: 0px; touch-action: pan-y; }
+.rv-deck[data-tilt] { user-select: none; -webkit-user-select: none; }
+.rv-deck > .rv-under { position: absolute; inset: 0; margin: 0; z-index: -1; pointer-events: none; border-radius: var(--r-card); border: var(--poster-bw) solid var(--poster-ink); background: var(--c-surface-2); transform-origin: 100% 100%; transform: translate(calc(var(--ux) + var(--px) * var(--k)), calc(var(--uy) + var(--py) * var(--k))) rotate(var(--ur)); }
+.rv-under[data-k='1'] { --k: 1; --ux: 6px; --uy: 8px; --ur: -0.4deg; }
+.rv-deck > .rv-under[data-k='2'] { --k: 2; --ux: 7px; --uy: 12px; --ur: -0.15deg; z-index: -2; background: color-mix(in srgb, var(--c-primary) 45%, var(--c-surface-2)); }
+.rv-deck > .rv-under[data-k='3'] { --k: 3; --ux: 8px; --uy: 15px; --ur: -0.7deg; z-index: -3; background: var(--c-cta); }
+.rv-deck > .ask-card, .rv-deck > .rv-back, .rv-gone { background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); box-shadow: var(--rv-thick); }
+.rv-deck > .ask-card, .rv-deck > .rv-back { padding: var(--s-3) var(--s-4) var(--s-4); }
+.rv-deck > .ask-card { margin: 0; }
+.rv-deck > .rv-back { margin-top: 0; background: var(--c-ok-soft); }
+.rv-deck > .rv-back[data-ok='0'] { background: var(--c-retry-soft); }
+.rv-deck > .rv-gone { display: none; }
+.rv-deck .ask-card .prompt-card { background: none; max-height: none; }
+.rv-embed .rv-deck .ask-card .prompt-card { position: static; }
+.rv-embed .rv-deck .answer-dock { position: static; margin: 0; padding: 0; background: none; }
+/* full screen: the card fills the height while asking (answer area still follows the keyboard), its own height once turned */
+.lesson.rv .rv-deck > .ask-card .prompt-card { background: var(--c-surface); }
+.lesson.rv .rv-deck > .ask-card .answer-dock { margin: auto 0 0; padding: var(--s-1) 0 0; background: var(--c-surface); }
+.lesson.rv .rv-deck[data-phase='back'] { flex: none; }
+.rv-dock--embed { position: sticky; z-index: 4; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding: var(--s-1) var(--rv-side, 4px) var(--s-2) 0; background: linear-gradient(to top, var(--c-bg) 75%, transparent); }
+.rv-embed .rv-end { min-height: 0; margin: 0 var(--rv-side) 8px 0; padding: var(--s-5) var(--s-4); background: var(--c-surface); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); box-shadow: var(--rv-thick); }
+.rv-embed .rv-end .poster-gold { max-width: 360px; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .rv-deck { transition: transform 360ms var(--ease-spring, ease-out); }
+  :root:not([data-motion='reduced']) .rv-deck[data-tilt] { transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 80ms linear; }
+  :root:not([data-motion='reduced']) .rv-deck > .rv-under { transition: transform 360ms var(--ease-spring, ease-out); }
+  :root:not([data-motion='reduced']) .rv-deck[data-phase='ask'] > .ask-card { animation: rv-up 320ms var(--ease-world) both; }
+  :root:not([data-motion='reduced']) .rv-deck > .rv-gone { display: block; position: absolute; inset: 0; margin: 0; z-index: 3; pointer-events: none; animation: rv-gone 300ms ease-in both; }
+}
+@keyframes rv-gone { from { transform: none; opacity: 1; visibility: visible; } to { transform: translate(-105%, 24px) rotate(-12deg); opacity: 0; visibility: hidden; } }
+@keyframes rv-up { from { transform: translateY(16px) scale(0.94); opacity: 0.55; } to { transform: none; opacity: 1; } }
+.rv-embed [data-testid='revise-nothing'] .rv-score { font-size: var(--t-lg); }
+.rv-deck .ask-card .prompt-card { padding: var(--s-2) 0; }
+.rv-deck .ask-card .prompt-card .tl, .rv-deck .rv-sentence .tl { font-size: var(--t-lg); line-height: 1.4; }
+.rv-deck .keys-tip { display: none; }
+.rv-deck .ask-card { gap: var(--s-2); }
+/* the whole first card fits above the tab bar at 320 px: the piece tiles and the card's padding are a little tighter in the deck */
+.rv-deck .pieces-line { min-height: 48px; padding: var(--s-1) var(--s-2); }
+.rv-deck .pieces-bank { gap: 6px; }
+.rv-deck .piece { min-height: 44px; min-width: 44px; padding: 0 var(--s-3); font-size: var(--t-md); }
+.rv-deck > .ask-card { padding: var(--s-2) var(--s-3) var(--s-3); gap: var(--s-1); }
+.rv-deck .ask-card .prompt-card { padding: 0; }
+.rv-deck .ask-card .stack { gap: var(--s-1); }
+.rv-deck .card-head > .infobtn { flex: none; min-width: 44px; }
+
+/* tighter answer area in the deck so the whole first card, "I don't know" included, fits a 320 px phone */
+.rv-deck .answer-dock > * + * { margin-top: var(--s-1); }
+.rv-deck .answer-dock .btn-study, .rv-deck .answer-dock .btn { min-height: 48px; }
+/* a three-line sentence too: on short phones the sentence is a little smaller and the empty answer line lower (one row of pieces still fits) */
+@media (max-height: 660px) {
+  .rv-deck .ask-card .prompt-card .tl { font-size: var(--t-md); line-height: 1.35; }
+  .rv-deck .pieces-line { min-height: 36px; padding-block: 0; }
+  .rv-deck .piece { min-height: 44px; }
+  .rv-deck > .ask-card { padding-bottom: var(--s-2); }
+}
+/* narrowest phones with a long app language: the two help pills stay on one row, so the row under "Check" is not pushed down */
+@media (max-width: 340px) { .rv-deck .tools-row { gap: 4px; } .rv-deck .tools-row > .tool { padding-inline: 8px; gap: 4px; } }
+
+/* ADR-0108: the level pill (the language pill's shape), its choices, the end line with its meter, and Next that stays on screen */
+.lvpill { padding: var(--s-1) var(--s-3); max-width: none; flex: none; font-size: var(--t-sm); white-space: nowrap; }
+.rv-levels { width: 100%; max-width: 360px; justify-self: center; gap: var(--s-2); text-align: left; }
+.rv-levels .choice { min-height: 48px; padding-block: var(--s-1); }
+.rv-levels .choice-title { font-size: var(--t-md); }
+.rv-level { width: 100%; max-width: 280px; display: grid; gap: var(--s-1); }
+.rv-level p { margin: 0; font-weight: var(--fw-bold); }
+.rv-wait--full { margin: var(--s-4); }
+/* three things on the tab's top row: the language's name gives way first (ellipsis), and narrow phones pack tighter */
+.hubbar:has(.lvpill) .langbtn:not(.lvpill) { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 340px) {
+  .hubbar:has(.lvpill) { padding-left: var(--s-3); padding-right: var(--s-1); }
+  .hubbar:has(.lvpill) .appbar-actions { gap: var(--s-1); }
+  .hubbar:has(.lvpill) .langbtn { gap: var(--s-1); }
+  :root .hubbar:has(.lvpill) .langbtn:not(.lvpill) { padding-left: var(--s-2); padding-right: var(--s-2); }
+  .hubbar .lvpill { padding-inline: var(--s-2); }
+}

@@ -1,11 +1,13 @@
 // Composition root (ARCHITECTURE §5): the only place that knows the concrete packs and providers.
-import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, PROVIDER_IDS, RateLimiter } from '@lw/core';
-import type { ClipPlayer, EpisodePlayer, Clock, FloorContent, Http, LanguagePack, FilePort, LocalSpeechModel, ProviderConfig, Recorder, Rng, STT, Sha256Hex, StoragePersistence, AppearancePort, Sfx, TTS } from '@lw/core';
-import { GeminiLLM, GroqLLM, MistralLLM, OpenRouterLLM, WebCryptoKeyVault } from '@lw/providers';
-import type { AdapterDeps, DexieRepos } from '@lw/providers';
-import { createAiFacade } from './aiFacade';
+import { MAX_INTERVAL_DAYS, ENABLE_FUZZ, ENABLE_SHORT_TERM, RateLimiter, withAccepted } from '@lw/core';
+import type { ContentContextRow, ContentRemote, PackAccept } from '@lw/core';
+import type { ClipPlayer, FloorContent, LanguagePack } from '@lw/core';
+import { WebExternalLinks } from '@lw/providers';
+import { lazyAiFacade } from './aiLazy';
+import type { PlatformDeps } from './platformDeps';
+
+export type { PlatformDeps } from './platformDeps';
 import { lazyService } from './lazyService';
-import type { TestableLlm } from './aiFacade';
 import * as es from '@lw/pack-es';
 import * as fr from '@lw/pack-fr';
 import * as ja from '@lw/pack-ja';
@@ -19,20 +21,31 @@ interface PackModule {
   seedFiles: Record<string, () => Promise<unknown>>;
 }
 const PACK_MODULES: PackModule[] = [ja, fr, es];
-/** The packs' worlds, readable before compose (bootstrap preloads the last world's CSS, UI_SPEC §4.1). */
-export const PACK_WORLDS = PACK_MODULES.map((m) => ({ pack: m.pack }));
 
-function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
+function packEntry(mod: PackModule, clips: ClipPlayer, content?: ContentRemote): PackEntry {
+  const hostedVer = typeof __HOSTED_CONTENT__ === 'undefined' ? undefined : __HOSTED_CONTENT__[mod.pack.manifest.lang];
   const get = async (path: string) => {
     const m = (await mod.seedFiles[path]!()) as { default?: unknown[] } | unknown[];
     return (Array.isArray(m) ? m : (m.default ?? [])) as unknown[];
   };
+  /** ADR-0063: the pack's accepted answers (gap readings and forms, context meanings), when it ships them */
+  const accepted = async (): Promise<PackAccept | undefined> => {
+    const load = mod.seedFiles['seed/accept.json'];
+    if (!load) return undefined;
+    const m = (await load()) as { default?: PackAccept } & PackAccept;
+    return m.default ?? m;
+  };
   return {
     pack: mod.pack,
     contentVersion: mod.contentVersion,
+    ...(hostedVer && content ? { hosted: { ver: hostedVer, index: () => content.index(mod.pack.manifest.lang, hostedVer) } } : {}),
     async loadContent() {
-      return { units: await get('seed/units.json'), contexts: await get('seed/contexts.json') };
+      // ADR-0097: a hosted pack installs its units only (the sentences come in pieces, when a lesson needs them)
+      if (hostedVer && content) return { units: await get('seed/units.json'), contexts: [] };
+      const [units, contexts, accept] = await Promise.all([get('seed/units.json'), get('seed/contexts.json'), accepted()]);
+      return { units, contexts: withAccepted(contexts as ContentContextRow[], accept) };
     },
+    loadUnits: () => get('seed/units.json'),
     async loadFloor() {
       const lang = mod.pack.manifest.lang;
       await clips.prepare?.(lang);
@@ -41,86 +54,6 @@ function packEntry(mod: PackModule, clips: ClipPlayer): PackEntry {
       return { scenes: keep(scenes as FloorContent['scenes']), natural: keep(natural as FloorContent['natural']), culture: keep(culture as FloorContent['culture']) };
     },
   };
-}
-
-export interface PlatformDeps {
-  repos: DexieRepos;
-  clock: Clock;
-  rng: Rng;
-  sha: Sha256Hex;
-  files: FilePort;
-  clips: ClipPlayer;
-  episodePlayer: EpisodePlayer;
-  persistence: StoragePersistence;
-  deviceUiLangs: string[];
-  deviceRegion(): string | undefined;
-  deleteAll(): Promise<void>;
-  reload(): void;
-  savePref(key: string, value: string): void;
-  readPref(key: string): string | null;
-  updateReady: Services['updateReady'];
-  /** The only network path (FetchHttp with the request log, PRIVACY P7). */
-  http: Http;
-  /** Push-to-talk microphone (MediaRecorder); absent where the platform has none. */
-  recorder?: Recorder;
-  /** Root theming attributes and world transitions (UI_SPEC §4). */
-  appearance: AppearancePort;
-  /** Reward sounds (ADR-0048; WebAudio, off by default). */
-  sfx: Sfx;
-  /** Device voice for words without a pack clip (ARCHITECTURE §3.3 BrowserTTS; local voices only). */
-  tts?: Pick<TTS, 'listVoices' | 'speak'>;
-  /** Connectivity for the offline badge. */
-  online?: Services['online'];
-}
-
-/** M5: provider adapters, key vault and the AI facade (PROMPTS §0.1). Adapters are built per call from config. */
-function composeAi(p: PlatformDeps) {
-  let vaultProfile = '';
-  const vault = new WebCryptoKeyVault(p.repos.core.db, () => vaultProfile, { requirePassphrase: true, now: () => p.clock.now().getTime() });
-  const deps = (model: string | undefined): AdapterDeps => ({ http: p.http, vault, ...(model ? { model } : {}) });
-  const makeLlm = (cfg: ProviderConfig, model: string | undefined): TestableLlm | undefined => {
-    switch (cfg.meta.id) {
-      case PROVIDER_IDS.mistral:
-        return new MistralLLM(deps(model));
-      case PROVIDER_IDS.groq:
-        return new GroqLLM(deps(model));
-      case PROVIDER_IDS.openrouter:
-        return new OpenRouterLLM(deps(model));
-      case PROVIDER_IDS.gemini:
-        return new GeminiLLM(deps(model));
-      default:
-        return undefined;
-    }
-  };
-  // ADR-0055: the speech adapters (browser, cloud, on-device) and the recording decoder are one chunk that loads
-  // with the first screen that has a microphone, not at start-up (UI_SPEC §10). The wrapper is ready before any tap:
-  // the route is resolved (and the chunk loaded) when the microphone button is shown.
-  const speech = () => import('@lw/providers/speech');
-  type SpeechModule = Awaited<ReturnType<typeof speech>>;
-  const rec = p.recorder ? { recorder: p.recorder } : {};
-  const lazyStt = (cfg: ProviderConfig, make: (m: SpeechModule) => STT): STT => {
-    let real: Promise<STT> | undefined;
-    const get = () => (real ??= speech().then(make));
-    return { meta: cfg.meta, caps: cfg.caps, isAvailable: async (lang) => (await get()).isAvailable(lang), start: async (opts, on) => (await get()).start(opts, on) };
-  };
-  const localSpeech: LocalSpeechModel = {
-    status: async () => (await speech()).sharedWhisperEngine().status(),
-    download: async (onProgress) => (await speech()).sharedWhisperEngine().download(onProgress),
-    remove: async () => (await speech()).sharedWhisperEngine().remove(),
-  };
-  const makeStt = (cfg: ProviderConfig, model: string | undefined) => {
-    switch (cfg.meta.id) {
-      case PROVIDER_IDS.groqWhisper:
-        return lazyStt(cfg, (m) => new m.GroqWhisperSTT({ ...deps(model), ...rec, toWav: (audio) => m.toWav16k(audio) }));
-      case PROVIDER_IDS.whisperLocal:
-        return lazyStt(cfg, (m) => new m.WhisperLocalSTT({ engine: m.sharedWhisperEngine(), ...rec, decode: (audio) => m.decodeToPcm16k(audio) }));
-      case PROVIDER_IDS.webSpeech:
-        return lazyStt(cfg, (m) => new m.WebSpeechSTT({ log: (row) => p.repos.core.appendRequestLog(row), now: () => p.clock.now().getTime() }));
-      default:
-        return undefined;
-    }
-  };
-  return createAiFacade({ core: p.repos.core, clock: p.clock, vault, setVaultProfile: (id) => (vaultProfile = id), makeLlm, makeStt, throttle: new RateLimiter(p.clock), localSpeech, recorderAvailable: async () => (p.recorder ? p.recorder.isAvailable() : false) });
 }
 
 export function compose(p: PlatformDeps): Services {
@@ -140,6 +73,7 @@ export function compose(p: PlatformDeps): Services {
       return enginePromise;
     });
   const runner = lazyService(async () => (await engineNow()).runner);
+  const throttle = new RateLimiter(p.clock);
   const catalogs: Record<string, Record<MessageKey, string>> = { [FALLBACK_UI_LANG]: FALLBACK_CATALOG };
   return {
     appVersion: __APP_VERSION__,
@@ -149,6 +83,7 @@ export function compose(p: PlatformDeps): Services {
     sha: p.sha,
     files: p.files,
     clips: p.clips,
+    threads: () => import('@lw/providers/threads').then((m) => m.staticThreadSource(`${import.meta.env.BASE_URL}chat/`)),
     persistence: p.persistence,
     runner,
     placement: lazyService(async () => { const e = await engineNow(); return new e.m.PlacementService(p.repos, e.runner, p.clock, p.rng); }),
@@ -158,10 +93,13 @@ export function compose(p: PlatformDeps): Services {
     backup: lazyService(async () => { const e = await engineNow(); return new e.m.BackupService(p.repos, e.sched, p.sha, p.clock, __APP_VERSION__); }),
     fun: lazyService(async () => new (await engineNow()).m.FunService(p.repos, p.clock, p.rng)),
     mockExam: lazyService(async () => { const e = await engineNow(); return new e.m.MockExamService(p.repos, p.clock, p.rng, () => e.runner.deviceId()); }),
+    quiz: lazyService(async () => { const e = await engineNow(); return new e.m.QuizService(p.repos, e.sched, p.clock, p.rng, () => e.runner.deviceId()); }),
+    drill: lazyService(async () => { const e = await engineNow(); return new e.m.DrillService(p.repos, e.runner, e.sched, p.clock, p.rng); }),
     journey: lazyService(async () => new (await engineNow()).m.JourneyService(p.repos, p.clock)),
-    readPref: p.readPref,
+    corner: lazyService(async () => new (await engineNow()).m.CornerService(p.repos, p.clock, p.rng)),
+    links: p.links ?? new WebExternalLinks(),
     deviceRegion: p.deviceRegion,
-    packs: PACK_MODULES.map((m) => packEntry(m, p.clips)),
+    packs: PACK_MODULES.map((m) => packEntry(m, p.clips, p.content)),
     catalogs,
     async loadCatalog(lang: string) {
       catalogs[lang] ??= await loadCatalog(lang);
@@ -172,11 +110,12 @@ export function compose(p: PlatformDeps): Services {
     reload: p.reload,
     savePref: p.savePref,
     updateReady: p.updateReady,
-    ai: composeAi(p),
+    ai: lazyAiFacade(async () => (await import('./aiCompose')).composeAi(p, throttle), throttle),
     appearance: p.appearance,
     sfx: p.sfx,
     ...(p.recorder ? { recorder: p.recorder } : {}),
     ...(p.tts ? { tts: p.tts } : {}),
+    ...(p.page ? { page: p.page } : {}),
     ...(p.online ? { online: p.online } : {}),
   };
 }

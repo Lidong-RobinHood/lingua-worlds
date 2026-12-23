@@ -1,0 +1,16 @@
+/* Shared confetti (ADR-0080, ADR-0081): falls once from the top (fixed pieces, no randomness). The layer covers the
+   screen so it has a real size, but never takes a tap. Reduced motion (OS or data-motion) and focus mode hide it. */
+.rw-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: var(--z-sheet, 50); }
+.rw-confetti i { position: absolute; left: 50%; top: -12px; width: 9px; height: 14px; border-radius: 2px; background: var(--c-ornament);
+  transform: translate(0, 0) rotate(0); animation: rw-fall 1.7s cubic-bezier(0.2, 0.6, 0.4, 1) var(--d, 0ms) both; }
+.rw-confetti i:nth-child(5n + 1) { background: var(--c-ornament-2); }
+.rw-confetti i:nth-child(5n + 2) { background: var(--c-primary); width: 7px; height: 7px; border-radius: 50%; }
+.rw-confetti i:nth-child(5n + 3) { background: var(--c-accent); }
+.rw-confetti i:nth-child(5n + 4) { background: var(--c-ok); width: 6px; height: 12px; }
+@keyframes rw-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(var(--x, 0), 85dvh) rotate(calc(var(--r, 90deg) + 540deg)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rw-confetti { display: none; } }
+:root[data-motion='reduced'] .rw-confetti, :root[data-focus='on'] .rw-confetti { display: none; }

@@ -5,18 +5,18 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { PROVIDER_IDS, consentSheet, termsChecked } from '@lw/core';
 import type { AiTask, ConsentSheet as Sheet, LLM, ProviderMeta, STT } from '@lw/core';
-import type { MessageKey } from '../../i18n';
-import { useI18n } from '../../state/i18n';
+import type { AiKey } from './useTAi';
+import { useTAi } from './useTAi';
 import { useProfile } from '../../state/profile';
 import { useServices } from '../../state/services';
+import { OnDeviceGet } from './OnDeviceGet';
 
-const REGION_KEYS: Record<string, MessageKey> = { [PROVIDER_IDS.gemini]: 'ai.region.gemini', [PROVIDER_IDS.webSpeech]: 'ai.region.webSpeech' };
-const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], MessageKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
+const REGION_KEYS: Record<string, AiKey> = { [PROVIDER_IDS.gemini]: 'ai.region.gemini', [PROVIDER_IDS.webSpeech]: 'ai.region.webSpeech' };
+const TRAINS_KEYS: Record<ProviderMeta['trainsOnInput'], AiKey> = { yes: 'ai.trains.yes', no: 'ai.trains.no', unknown: 'ai.trains.unknown' };
 
 /** Data-use badge + "terms checked on" line + region note (Settings → AI and the consent sheet). */
-export function DataUse({ meta }: { meta: ProviderMeta }) {
-  const { t } = useI18n();
-  const region = meta.regionNotes ? REGION_KEYS[meta.id] : undefined;
+export function DataUse({ meta, noRegion }: { meta: ProviderMeta; noRegion?: boolean }) {
+  const t = useTAi();
   return (
     <div className="stack small">
       <p>
@@ -33,13 +33,20 @@ export function DataUse({ meta }: { meta: ProviderMeta }) {
           </>
         )}
       </p>
-      {meta.regionNotes && <p data-testid={`region-${meta.id}`}>{region ? t(region) : meta.regionNotes}</p>}
+      {!noRegion && <RegionNote meta={meta} />}
     </div>
   );
 }
 
+/** The regional restriction of a provider (shown whether or not it is switched on: it is the reason not to). */
+export function RegionNote({ meta }: { meta: ProviderMeta }) {
+  const t = useTAi();
+  const region = meta.regionNotes ? REGION_KEYS[meta.id] : undefined;
+  return meta.regionNotes ? <p className="small" data-testid={`region-${meta.id}`}>{region ? t(region) : meta.regionNotes}</p> : null;
+}
+
 export function ConsentSheet({ sheet, meta, onAllow, onCancel }: { sheet: Sheet; meta: ProviderMeta; onAllow(): void; onCancel(): void }) {
-  const { t } = useI18n();
+  const t = useTAi();
   return (
     <div className="card stack" role="dialog" aria-modal="true" aria-labelledby="consent-title" data-testid="consent-sheet">
       <h2 id="consent-title">{t('ai.consent.title', { provider: sheet.providerLabel })}</h2>
@@ -61,7 +68,7 @@ export function ConsentSheet({ sheet, meta, onAllow, onCancel }: { sheet: Sheet;
 /** Passphrase prompt for a locked vault; "forgot" deletes the vault and every key (after a confirm). */
 export function UnlockPrompt({ onUnlocked, onCancel, onReset }: { onUnlocked(): void; onCancel?(): void; onReset?(): void }) {
   const { ai } = useServices();
-  const { t } = useI18n();
+  const t = useTAi();
   const [pw, setPw] = useState('');
   const [wrong, setWrong] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -134,6 +141,7 @@ export function UnlockPrompt({ onUnlocked, onCancel, onReset }: { onUnlocked(): 
 type Pending =
   | { kind: 'consent'; meta: ProviderMeta; sends: Sheet['sends']; retry(): void }
   | { kind: 'unlock'; retry(): void }
+  | { kind: 'download'; retry(): void; cancel(): void }
   | null;
 
 export interface GateRequest<T> {
@@ -154,6 +162,7 @@ export function useAiGate(): {
   requestStt(lang: string, req: GateRequest<STT>): Promise<void>;
 } {
   const { ai } = useServices();
+  const t = useTAi();
   const { profile } = useProfile();
   const [pending, setPending] = useState<Pending>(null);
   const [busy, setBusy] = useState(false);
@@ -168,6 +177,15 @@ export function useAiGate(): {
     if (r.kind === 'none') return req.onNone?.();
     if (r.kind === 'consent-needed') return setPending({ kind: 'consent', meta: r.providers[0]!.meta, sends: req.sends, retry });
     if (r.kind === 'locked') return setPending({ kind: 'unlock', retry });
+    if (r.kind === 'download-needed')
+      return setPending({
+        kind: 'download',
+        retry,
+        cancel: () => {
+          setPending(null);
+          req.onNone?.();
+        },
+      });
     setBusy(true);
     try {
       await req.run(r.chain as T[]);
@@ -185,6 +203,17 @@ export function useAiGate(): {
         onAllow={() => void ai.grantConsent(profileId, pending.meta.id).then(pending.retry)}
         onCancel={() => setPending(null)}
       />
+    );
+  else if (pending?.kind === 'download')
+    gate = (
+      <div className="card stack" role="dialog" aria-modal="true" aria-labelledby="od-title" data-testid="ondevice-sheet">
+        <h2 id="od-title">{t('ai.od.ask')}</h2>
+        <p>{t('ai.od.needsDownload')}</p>
+        <OnDeviceGet onDone={pending.retry} />
+        <button type="button" className="btn" onClick={pending.cancel}>
+          {t('common.cancel')}
+        </button>
+      </div>
     );
   else if (pending?.kind === 'unlock') gate = <UnlockPrompt onUnlocked={pending.retry} onCancel={() => setPending(null)} onReset={() => setPending(null)} />;
 

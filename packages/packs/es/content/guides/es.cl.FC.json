@@ -1,0 +1,1951 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.FC",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Future, conditional and “if”",
+  "de": "Futur, Konditional und „wenn“",
+  "zh": "将来时、条件式与“如果”"
+ },
+ "purpose": {
+  "en": "Plans, guesses, polite requests and “what if”: which tense says which, and what follows si.",
+  "de": "Pläne, Vermutungen, höfliche Bitten und „was wäre, wenn“: welche Zeit was sagt und was nach si steht.",
+  "zh": "计划、推测、礼貌请求和假设：各用什么时态，si 后接什么。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Tense",
+    "de": "Zeitform",
+    "zh": "时态"
+   },
+   {
+    "en": "about time",
+    "de": "zeitlich",
+    "zh": "表时间"
+   },
+   {
+    "en": "as a guess",
+    "de": "als Vermutung",
+    "zh": "表推测"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "hablaré"
+    },
+    {
+     "en": "later",
+     "de": "später",
+     "zh": "将来"
+    },
+    {
+     "en": "probably now",
+     "de": "wohl jetzt",
+     "zh": "现在大概"
+    }
+   ],
+   [
+    {
+     "tl": "habré hablado"
+    },
+    {
+     "en": "done by then",
+     "de": "dann fertig",
+     "zh": "届时已完成"
+    },
+    {
+     "en": "probably has done",
+     "de": "hat wohl",
+     "zh": "大概已经"
+    }
+   ],
+   [
+    {
+     "tl": "hablaría"
+    },
+    {
+     "en": "later, seen from the past",
+     "de": "später, vom Damals aus",
+     "zh": "过去的将来"
+    },
+    {
+     "en": "probably then",
+     "de": "wohl damals",
+     "zh": "当时大概"
+    }
+   ],
+   [
+    {
+     "tl": "habría hablado"
+    },
+    {
+     "en": "would have done",
+     "de": "hätte getan",
+     "zh": "本会做"
+    },
+    {
+     "en": "probably had done",
+     "de": "hatte wohl",
+     "zh": "当时大概已"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES066",
+   "label": "hablaré, tendré, haré",
+   "gist": {
+    "en": "Infinitive + é, ás, á, emos, éis, án: what will happen.",
+    "de": "Infinitiv + é, ás, á, emos, éis, án: was geschehen wird.",
+    "zh": "原形 + é、ás、á、emos、éis、án：将要发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": "-é / -ás / -á / -emos / -éis / -án"
+     }
+    ],
+    [
+     {
+      "tl": "tendr- / saldr- / dir- / har-"
+     },
+     {
+      "tl": "-é …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Same endings for -ar, -er and -ir verbs.",
+     "de": "Die Endungen sind für -ar, -er, -ir gleich.",
+     "zh": "-ar、-er、-ir 动词词尾相同。"
+    },
+    {
+     "en": "Short stems: tendr-, pondr-, vendr-, saldr-, podr-, sabr-, habr-, querr-, har-, dir-.",
+     "de": "Kurzstämme: tendr-, pondr-, vendr-, saldr-, podr-, sabr-, habr-, querr-, har-, dir-.",
+     "zh": "不规则词干：tendr-、pondr-、vendr-、saldr-、podr-、sabr-、habr-、querr-、har-、dir-。"
+    },
+    {
+     "en": "For near plans, speech often uses voy a + infinitive.",
+     "de": "Für nahe Pläne sagt man oft voy a + Infinitiv.",
+     "zh": "近期打算口语常用 voy a + 原形。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES066#1",
+     "tl": "Mañana tendré más tiempo y revisaré tu propuesta.",
+     "tr": {
+      "en": "Tomorrow I'll have more time and I'll look at your proposal.",
+      "de": "Morgen habe ich mehr Zeit und sehe mir deinen Vorschlag an.",
+      "zh": "明天我会有更多时间，我会看你的提案。"
+     },
+     "clip": "dd38a908fcf2d531b72f7b1dc31585d0"
+    },
+    {
+     "ctx": "es.gram.ES066#2",
+     "tl": "El pedido saldrá el viernes y llegará el lunes.",
+     "tr": {
+      "en": "The order will leave on Friday and arrive on Monday.",
+      "de": "Die Bestellung geht am Freitag raus und kommt am Montag an.",
+      "zh": "订单周五发出，周一到达。"
+     },
+     "clip": "e095fa61e63ecf0ff36a1ccb7d98ac0e"
+    },
+    {
+     "ctx": "es.gram.ES066#3",
+     "tl": "Te lo diré cuando te vea; es una sorpresa.",
+     "tr": {
+      "en": "I'll tell you when I see you; it's a surprise.",
+      "de": "Ich sage es dir, wenn ich dich sehe; es ist eine Überraschung.",
+      "zh": "见面时我再告诉你，是个惊喜。"
+     },
+     "clip": "7a38fb4594f80b63b7ea3ad183122f17"
+    }
+   ],
+   "match": [
+    "(ré|rá|rás|rán|remos)(?![a-z])"
+   ],
+   "mistake": {
+    "wrong": "Mañana teneré el informe listo.",
+    "right": "Mañana tendré el informe listo.",
+    "why": {
+     "en": "tener shortens its stem in the future: tendr-.",
+     "de": "tener kürzt im Futur den Stamm: tendr-.",
+     "zh": "tener 将来时词干缩为 tendr-。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES068",
+    "label": "hablaría",
+    "text": {
+     "en": "Future: it will happen. Conditional: it would, under some condition.",
+     "de": "Futur: es wird geschehen. Konditional: es würde, unter einer Bedingung.",
+     "zh": "将来时：将会发生；条件式：在某种条件下会发生。"
+    }
+   },
+   "note": {
+    "en": "In much of Latin America voy a + infinitive is far more common in speech.",
+    "de": "In weiten Teilen Lateinamerikas sagt man mündlich viel öfter voy a.",
+    "zh": "拉美许多地区口语里更常用 voy a + 原形。"
+   }
+  },
+  {
+   "unit": "es.gram.ES067",
+   "label": "estará en casa",
+   "gist": {
+    "en": "The future can also mean “probably, right now”.",
+    "de": "Das Futur kann auch „wohl, gerade jetzt“ heißen.",
+    "zh": "将来时还可表示“现在大概是”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "future form",
+       "de": "Futurform",
+       "zh": "将来时"
+      }
+     },
+     {
+      "slot": {
+       "en": "= probably now",
+       "de": "= wohl gerade",
+       "zh": "＝现在大概"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "será … , pero …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A guess about the present: ¿Dónde está? Estará en el almacén.",
+     "de": "Vermutung über jetzt: ¿Dónde está? Estará en el almacén.",
+     "zh": "对现在的推测：¿Dónde está? Estará en el almacén。"
+    },
+    {
+     "en": "It can grant a point before objecting: Será caro, pero ahorra tiempo.",
+     "de": "Es räumt etwas ein: Será caro, pero ahorra tiempo.",
+     "zh": "先让步再转折：Será caro, pero ahorra tiempo。"
+    },
+    {
+     "en": "For an ongoing action: estará durmiendo.",
+     "de": "Für Laufendes: estará durmiendo.",
+     "zh": "表示正在进行：estará durmiendo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES067#1",
+     "tl": "¿Dónde está Pedro? —Estará en el almacén.",
+     "tr": {
+      "en": "Where's Pedro? —He's probably in the warehouse.",
+      "de": "Wo ist Pedro? —Er wird wohl im Lager sein.",
+      "zh": "佩德罗在哪儿？——大概在仓库吧。"
+     },
+     "clip": "b65e94e69d784725584c6086e7a2543b"
+    },
+    {
+     "ctx": "es.gram.ES067#2",
+     "tl": "Será un error del sistema; lo revisamos enseguida.",
+     "tr": {
+      "en": "It's probably a system error; we'll check it right away.",
+      "de": "Das wird ein Systemfehler sein; wir prüfen es sofort.",
+      "zh": "大概是系统错误，我们马上检查。"
+     },
+     "clip": "aa77212514ed60a6e8bcdcd448c824dc"
+    },
+    {
+     "ctx": "es.gram.ES067#5",
+     "tl": "El nuevo tren será caro, pero ahorra mucho tiempo.",
+     "tr": {
+      "en": "The new train may be expensive, but it saves a lot of time.",
+      "de": "Der neue Zug mag teuer sein, aber er spart viel Zeit.",
+      "zh": "新火车也许贵，但能省很多时间。"
+     },
+     "clip": "641ff1ed9fcf8eef0fb9e4c8b04c4e5a"
+    }
+   ],
+   "match": [
+    "(estará|será|tendrá)"
+   ],
+   "mistake": {
+    "wrong": "—¿Qué hora es? —No llevo reloj, pero estarán las dos.",
+    "right": "—¿Qué hora es? —No llevo reloj, pero serán las dos.",
+    "why": {
+     "en": "Clock time goes with ser, also in a guess: serán las dos.",
+     "de": "Die Uhrzeit steht mit ser, auch als Vermutung: serán las dos.",
+     "zh": "钟点用 ser，推测时也一样：serán las dos。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES069",
+    "label": "serían las tres",
+    "text": {
+     "en": "Future for a guess about now; conditional for a guess about then.",
+     "de": "Futur vermutet über jetzt, Konditional über damals.",
+     "zh": "将来时推测现在，条件式推测过去。"
+    }
+   },
+   "hook": {
+    "en": "Not later, just probably.",
+    "de": "Nicht später, nur wahrscheinlich.",
+    "zh": "不是以后，只是大概。"
+   }
+  },
+  {
+   "unit": "es.gram.ES068",
+   "label": "me gustaría",
+   "gist": {
+    "en": "Infinitive + ía: what would happen, and a gentle way to say “I want”.",
+    "de": "Infinitiv + ía: was wäre, und ein höfliches „ich möchte“.",
+    "zh": "原形 + ía：本会发生的事，也是委婉的“我想”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": "-ía / -ías / -ía"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": "-íamos / -íais / -ían"
+     }
+    ],
+    [
+     {
+      "tl": "tendr- / har- / querr-"
+     },
+     {
+      "tl": "-ía …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Same stems as the future: podría, tendría, haría.",
+     "de": "Dieselben Stämme wie im Futur: podría, tendría, haría.",
+     "zh": "词干与将来时相同：podría、tendría、haría。"
+    },
+    {
+     "en": "Polite wishes and requests: Querría una mesa. ¿Podría enviarnos…?",
+     "de": "Höfliche Wünsche und Bitten: Querría una mesa. ¿Podría enviarnos…?",
+     "zh": "礼貌请求：Querría una mesa。¿Podría enviarnos…?"
+    },
+    {
+     "en": "Every form has the accent: -ía.",
+     "de": "Jede Form hat den Akzent: -ía.",
+     "zh": "每个形式都带重音 -ía。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES068#1",
+     "tl": "Me gustaría hablar contigo sobre el nuevo proyecto.",
+     "tr": {
+      "en": "I'd like to talk to you about the new project.",
+      "de": "Ich würde gern mit dir über das neue Projekt sprechen.",
+      "zh": "我想和你谈谈新项目。"
+     },
+     "clip": "a0f7ee5eb43758f866743b0c81729717"
+    },
+    {
+     "ctx": "es.gram.ES068#2",
+     "tl": "¿Podría enviarnos el presupuesto antes del viernes?",
+     "tr": {
+      "en": "Could you send us the quote before Friday?",
+      "de": "Könnten Sie uns das Angebot vor Freitag schicken?",
+      "zh": "您能在周五之前把报价发给我们吗？"
+     },
+     "clip": "75898ffeeb3ad2a0759c8f5d2d947040"
+    },
+    {
+     "ctx": "es.gram.ES068#4",
+     "tl": "Con más tiempo, viajaríamos por todo el país.",
+     "tr": {
+      "en": "With more time, we'd travel all over the country.",
+      "de": "Mit mehr Zeit würden wir durch das ganze Land reisen.",
+      "zh": "如果有更多时间，我们会走遍全国。"
+     },
+     "clip": "56262fe8c45e832fd1fe3631aabe42af"
+    }
+   ],
+   "match": [
+    "(ría|rían|ríamos|rías)"
+   ],
+   "mistake": {
+    "wrong": "Gustaría me reservar una habitación.",
+    "right": "Me gustaría reservar una habitación.",
+    "why": {
+     "en": "The pronoun goes before the conjugated verb.",
+     "de": "Das Pronomen steht vor dem konjugierten Verb.",
+     "zh": "代词放在变位动词前。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES066",
+    "label": "hablaré",
+    "text": {
+     "en": "tendré is a plain statement about later; tendría depends on a condition or softens.",
+     "de": "tendré sagt, was sein wird; tendría hängt an einer Bedingung oder mildert.",
+     "zh": "tendré 直接说将来；tendría 带条件或语气委婉。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES069",
+   "label": "podrías, serían las tres",
+   "gist": {
+    "en": "One form for courtesy, advice, past guesses and the “future in the past”.",
+    "de": "Dieselbe Form: Höflichkeit, Rat, Vermutung über damals, Zukunft von damals aus.",
+    "zh": "同一形式可表礼貌、建议、对过去的推测和过去将来。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿Podría(s)"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "dijo que"
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Advice: yo en tu lugar hablaría con ella.",
+     "de": "Rat: yo en tu lugar hablaría con ella.",
+     "zh": "建议：yo en tu lugar hablaría con ella。"
+    },
+    {
+     "en": "Guess about then: serían las tres cuando llegó.",
+     "de": "Vermutung: serían las tres cuando llegó.",
+     "zh": "对过去推测：serían las tres cuando llegó。"
+    },
+    {
+     "en": "Reported future: dijo que la ley entraría en vigor.",
+     "de": "Indirekte Rede: dijo que la ley entraría en vigor.",
+     "zh": "转述中的将来：dijo que la ley entraría en vigor。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES069#1",
+     "tl": "¿Podrías ayudarme con esta presentación?",
+     "tr": {
+      "en": "Could you help me with this presentation?",
+      "de": "Könntest du mir bei dieser Präsentation helfen?",
+      "zh": "你能帮我做这个演示吗？"
+     },
+     "clip": "80a621e517d019333b8d889dee1ccb7e"
+    },
+    {
+     "ctx": "es.gram.ES069#4",
+     "tl": "Cuando llegó mi padre, serían las tres de la mañana.",
+     "tr": {
+      "en": "When my father arrived, it must have been three in the morning.",
+      "de": "Als mein Vater ankam, muss es drei Uhr morgens gewesen sein.",
+      "zh": "我爸爸到家的时候，大概是凌晨三点。"
+     },
+     "clip": "fa0eb01cc624b16be2f296cf80be9978"
+    },
+    {
+     "ctx": "es.gram.ES069#5",
+     "tl": "El ministro dijo que la ley entraría en vigor en enero.",
+     "tr": {
+      "en": "The minister said the law would come into force in January.",
+      "de": "Der Minister sagte, das Gesetz würde im Januar in Kraft treten.",
+      "zh": "部长说这项法律将于一月生效。"
+     },
+     "clip": "82c0dac1862f9f3e0d0c9bdce6447b2c"
+    }
+   ],
+   "match": [
+    "(ría|rían|ríamos|rías)"
+   ],
+   "mistake": {
+    "wrong": "Cuando volvimos anoche, serán las tres.",
+    "right": "Cuando volvimos anoche, serían las tres.",
+    "why": {
+     "en": "A guess about a past time takes the conditional, not the future.",
+     "de": "Eine Vermutung über damals steht im Konditional, nicht im Futur.",
+     "zh": "推测过去的时间用条件式，不用将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES067",
+    "label": "estará",
+    "text": {
+     "en": "ES067 guesses about now with the future; here the guess is about the past.",
+     "de": "Mit Futur vermutet man über jetzt, hier über die Vergangenheit.",
+     "zh": "将来时推测现在，这里推测过去。"
+    }
+   },
+   "note": {
+    "en": "After dijo que the future also stays possible if the event is still ahead.",
+    "de": "Liegt das Ereignis noch bevor, ist nach dijo que auch Futur möglich.",
+    "zh": "若事情尚未发生，dijo que 后也可用将来时。"
+   }
+  },
+  {
+   "unit": "es.gram.ES070",
+   "label": "habrá llegado, habría ido",
+   "gist": {
+    "en": "Haber in future or conditional + participle: finished by then, or would have.",
+    "de": "haber im Futur/Konditional + Partizip: dann fertig oder hätte getan.",
+    "zh": "haber 将来/条件式 + 过去分词：届时已完成，或本会做。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "habré / habrás / habrá / habrán"
+     },
+     {
+      "tl": "-ado / -ido"
+     }
+    ],
+    [
+     {
+      "tl": "habría / habrías / habríamos"
+     },
+     {
+      "tl": "-ado / -ido"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "By a point in time: para el lunes habremos enviado todo.",
+     "de": "Bis zu einem Zeitpunkt: para el lunes habremos enviado todo.",
+     "zh": "到某时已完成：para el lunes habremos enviado todo。"
+    },
+    {
+     "en": "Would have: yo, en tu lugar, habría aceptado.",
+     "de": "Hätte: yo, en tu lugar, habría aceptado.",
+     "zh": "本会：yo, en tu lugar, habría aceptado。"
+    },
+    {
+     "en": "The participle never changes: habrá llegado, for her too.",
+     "de": "Das Partizip bleibt: habrá llegado, auch bei ihr.",
+     "zh": "分词不变：habrá llegado，对“她”也一样。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES070#1",
+     "tl": "A las nueve el jefe ya habrá revisado el contrato.",
+     "tr": {
+      "en": "By nine the boss will have checked the contract.",
+      "de": "Um neun wird der Chef den Vertrag schon geprüft haben.",
+      "zh": "九点之前老板应该已经看过合同了。"
+     },
+     "clip": "d7d160d7044c176d7adaef9cc62ffbe9"
+    },
+    {
+     "ctx": "es.gram.ES070#3",
+     "tl": "Yo, en tu lugar, habría aceptado el trabajo.",
+     "tr": {
+      "en": "In your place, I would have accepted the job.",
+      "de": "An deiner Stelle hätte ich die Stelle angenommen.",
+      "zh": "换作我，我当时就接受那份工作了。"
+     },
+     "clip": "716a0dfca2e9bb9d0dcbb2e92a8617b5"
+    },
+    {
+     "ctx": "es.gram.ES070#4",
+     "tl": "Sin el mapa del abuelo, nunca habríamos encontrado la cueva.",
+     "tr": {
+      "en": "Without grandad's map, we would never have found the cave.",
+      "de": "Ohne Opas Karte hätten wir die Höhle nie gefunden.",
+      "zh": "没有爷爷的地图，我们永远找不到那个山洞。"
+     },
+     "clip": "1c9fa1fc96d83f0724b5f796c3676108"
+    }
+   ],
+   "match": [
+    "\\b(habrá|habremos|habría|habríamos) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Cuando llegues, Marta ya habrá salida.",
+    "right": "Cuando llegues, Marta ya habrá salido.",
+    "why": {
+     "en": "After haber the participle is fixed: -ado, -ido.",
+     "de": "Nach haber ist das Partizip unveränderlich: -ado, -ido.",
+     "zh": "haber 后的分词固定为 -ado、-ido。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES066",
+    "label": "tendré",
+    "text": {
+     "en": "Simple future: what happens then. This: what is already finished then.",
+     "de": "Einfaches Futur: was dann geschieht. Dieses: was dann schon fertig ist.",
+     "zh": "简单将来时说届时做什么；本形式说届时已完成什么。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES071",
+   "label": "si llueve, me quedo",
+   "gist": {
+    "en": "A possible condition: si + present, never si + future.",
+    "de": "Eine mögliche Bedingung: si + Präsens, nie si + Futur.",
+    "zh": "可能实现的条件：si + 现在时，不接将来时。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "present / future",
+       "de": "Präsens / Futur",
+       "zh": "现在时/将来时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "command",
+       "de": "Imperativ",
+       "zh": "命令式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The result can be present, future or a command.",
+     "de": "Im Hauptsatz Präsens, Futur oder Imperativ.",
+     "zh": "结果句可用现在时、将来时或命令式。"
+    },
+    {
+     "en": "The order may be turned: lo enviaremos si confirman.",
+     "de": "Die Reihenfolge ist frei: lo enviaremos si confirman.",
+     "zh": "语序可颠倒：lo enviaremos si confirman。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES071#1",
+     "tl": "Si terminas pronto, puedes irte a casa.",
+     "tr": {
+      "en": "If you finish early, you can go home.",
+      "de": "Wenn du früh fertig bist, kannst du nach Hause gehen.",
+      "zh": "如果你早做完，就可以回家。"
+     },
+     "clip": "44c065654d3822edb8840a0aca726b31"
+    },
+    {
+     "ctx": "es.gram.ES071#2",
+     "tl": "Si confirman hoy el pedido, lo enviaremos mañana.",
+     "tr": {
+      "en": "If you confirm the order today, we will send it tomorrow.",
+      "de": "Wenn Sie die Bestellung heute bestätigen, schicken wir sie morgen.",
+      "zh": "如果您今天确认订单，我们明天发货。"
+     },
+     "clip": "24af6a498badf42d941c02163f6df2f8"
+    },
+    {
+     "ctx": "es.gram.ES071#5",
+     "tl": "Si sube el precio del petróleo, el transporte será más caro.",
+     "tr": {
+      "en": "If the price of oil rises, transport will be more expensive.",
+      "de": "Wenn der Ölpreis steigt, wird der Transport teurer.",
+      "zh": "如果油价上涨，运输就会更贵。"
+     },
+     "clip": "0484b488761a9691e9fbbfc15e232696"
+    }
+   ],
+   "match": [
+    "^Si \\w+"
+   ],
+   "mistake": {
+    "wrong": "Si tendrás tiempo, llámame.",
+    "right": "Si tienes tiempo, llámame.",
+    "why": {
+     "en": "Spanish keeps the present after si, even for tomorrow.",
+     "de": "Nach si steht Präsens, auch für morgen.",
+     "zh": "si 后用现在时，即使说的是明天。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES072",
+    "label": "si tuviera",
+    "text": {
+     "en": "si tengo: it may well happen. si tuviera: imagined or unlikely.",
+     "de": "si tengo: gut möglich. si tuviera: nur gedacht oder unwahrscheinlich.",
+     "zh": "si tengo：很可能；si tuviera：假想或不大可能。"
+    }
+   },
+   "note": {
+    "en": "si meaning “whether” can take the future: No sé si vendrá.",
+    "de": "si im Sinn von „ob“ kann Futur haben: No sé si vendrá.",
+    "zh": "表“是否”的 si 可接将来时：No sé si vendrá。"
+   }
+  },
+  {
+   "unit": "es.gram.ES072",
+   "label": "si tuviera, haría",
+   "gist": {
+    "en": "Imagined now: si + imperfect subjunctive, result in the conditional.",
+    "de": "Gedachte Lage: si + Imperfekt-Subjuntivo, Folge im Konditional.",
+    "zh": "假想情况：si + 虚拟式过去未完成时，结果用条件式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "tl": "tuviera / fuera / bajaran"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "About now or later, not the past: Si tuviera tiempo, viajaría.",
+     "de": "Über jetzt oder später: Si tuviera tiempo, viajaría.",
+     "zh": "指现在或将来：Si tuviera tiempo, viajaría。"
+    },
+    {
+     "en": "Build it from ellos in the past: tuvieron → tuviera.",
+     "de": "Ableiten aus der ellos-Vergangenheit: tuvieron → tuviera.",
+     "zh": "由简单过去时 ellos 形式推出：tuvieron → tuviera。"
+    },
+    {
+     "en": "Advice: si fuera tú, no le diría nada.",
+     "de": "Rat: si fuera tú, no le diría nada.",
+     "zh": "建议：si fuera tú, no le diría nada。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES072#1",
+     "tl": "Si tuviera más tiempo, haría un curso de liderazgo.",
+     "tr": {
+      "en": "If I had more time, I'd do a leadership course.",
+      "de": "Wenn ich mehr Zeit hätte, würde ich einen Führungskurs machen.",
+      "zh": "如果我有更多时间，我会上一门领导力课程。"
+     },
+     "clip": "2ba36c49576d15b1801386ff958d2dec"
+    },
+    {
+     "ctx": "es.gram.ES072#2",
+     "tl": "Si bajaran el precio un diez por ciento, haríamos un pedido mayor.",
+     "tr": {
+      "en": "If you lowered the price by ten percent, we'd place a larger order.",
+      "de": "Wenn Sie den Preis um zehn Prozent senken würden, würden wir mehr bestellen.",
+      "zh": "如果你们降价百分之十，我们会下更大的订单。"
+     },
+     "clip": "850fd0f1bc494b1ccf186602a7c28626"
+    },
+    {
+     "ctx": "es.gram.ES072#3",
+     "tl": "Si fuera tú, no le diría nada todavía.",
+     "tr": {
+      "en": "If I were you, I wouldn't tell him anything yet.",
+      "de": "Wenn ich du wäre, würde ich ihm noch nichts sagen.",
+      "zh": "如果我是你，现在什么都不会跟他说。"
+     },
+     "clip": "8dd02e42dfe0b7f1fb2a026096856f26"
+    }
+   ],
+   "match": [
+    "\\bsi (tuviera|bajaran|fuera|viviéramos|subieran)\\b"
+   ],
+   "mistake": {
+    "wrong": "Si tendría más dinero, me compraría una bici.",
+    "right": "Si tuviera más dinero, me compraría una bici.",
+    "why": {
+     "en": "The conditional belongs in the result, not after si.",
+     "de": "Das Konditional steht im Hauptsatz, nicht nach si.",
+     "zh": "条件式用在结果句，不放在 si 后。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES071",
+    "label": "si llueve",
+    "text": {
+     "en": "si llueve: a real possibility. si lloviera: imagine it did.",
+     "de": "si llueve: das kann passieren. si lloviera: angenommen, es regnete.",
+     "zh": "si llueve 是实际可能；si lloviera 是假设。"
+    }
+   },
+   "note": {
+    "en": "-ra and -se forms (tuviera, tuviese) mean the same here.",
+    "de": "tuviera und tuviese bedeuten hier dasselbe.",
+    "zh": "tuviera 与 tuviese 在此意思相同。"
+   }
+  },
+  {
+   "unit": "es.gram.ES073",
+   "label": "si hubiera sabido, habría…",
+   "gist": {
+    "en": "The past that did not happen, and what would have followed.",
+    "de": "Vergangenheit, die nicht eintrat, und was gefolgt wäre.",
+    "zh": "没有发生的过去，以及本会带来的结果。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "tl": "hubiera"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": ","
+     },
+     {
+      "tl": "habría"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It was not so: Si hubieras salido antes… (you didn't).",
+     "de": "Es war nicht so: Si hubieras salido antes … (bist du nicht).",
+     "zh": "事实并非如此：Si hubieras salido antes…（你并没有）。"
+    },
+    {
+     "en": "A result today can use the simple conditional: ahora tendría dinero.",
+     "de": "Folge heute: einfaches Konditional: ahora tendría dinero.",
+     "zh": "结果在现在时用简单条件式：ahora tendría dinero。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES073#1",
+     "tl": "Si hubiera sabido que había fiesta en la plaza, habría bajado antes.",
+     "tr": {
+      "en": "If I had known there was a party in the square, I would have come down earlier.",
+      "de": "Hätte ich gewusst, dass auf dem Platz ein Fest war, wäre ich früher heruntergekommen.",
+      "zh": "要是我知道广场上有聚会，我早就下楼了。"
+     },
+     "clip": "97efe2450c4442bbf2fd2a9df4d92091"
+    },
+    {
+     "ctx": "es.gram.ES073#3",
+     "tl": "Si hubiéramos empezado antes, no habríamos tenido este retraso.",
+     "tr": {
+      "en": "If we had started earlier, we wouldn't have had this delay.",
+      "de": "Hätten wir früher angefangen, hätten wir diese Verzögerung nicht gehabt.",
+      "zh": "如果我们早点开始，就不会有这次延误了。"
+     },
+     "clip": "0acb5411593abc667cf1df6e29d39601"
+    },
+    {
+     "ctx": "es.gram.ES073#7",
+     "tl": "Si hubieras salido antes, no habrías perdido el autobús.",
+     "tr": {
+      "en": "If you had left earlier, you wouldn't have missed the bus.",
+      "de": "Wenn du früher losgegangen wärst, hättest du den Bus nicht verpasst.",
+      "zh": "要是你早点出门，就不会错过公交车了。"
+     },
+     "clip": "58645812ba07365ed8972d2c363fafd9"
+    }
+   ],
+   "match": [
+    "hubi(era|eras|éramos).*habr(ía|ías|íamos)|habr(ía|ías|íamos).*hubi"
+   ],
+   "mistake": {
+    "wrong": "Si habría visto el cartel, habría girado antes.",
+    "right": "Si hubiera visto el cartel, habría girado antes.",
+    "why": {
+     "en": "habría never follows si in this pattern; use hubiera.",
+     "de": "Nach si steht hier nie habría, sondern hubiera.",
+     "zh": "此句型中 si 后不用 habría，要用 hubiera。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES072",
+    "label": "si tuviera",
+    "text": {
+     "en": "si tuviera: imagined now. si hubiera tenido: it is over and did not happen.",
+     "de": "si tuviera: gedacht, jetzt. si hubiera tenido: vorbei, nicht geschehen.",
+     "zh": "si tuviera 假想现在；si hubiera tenido 指过去未发生。"
+    }
+   },
+   "note": {
+    "en": "In the result you also hear hubiera instead of habría.",
+    "de": "Im Hauptsatz hört man auch hubiera statt habría.",
+    "zh": "结果句中也常用 hubiera 代替 habría。"
+   }
+  },
+  {
+   "unit": "es.gram.ES074",
+   "label": "como si, de saberlo, y si…",
+   "gist": {
+    "en": "Other ways to imagine: “as if”, “had I known”, “what if”.",
+    "de": "Weitere Vorstellungen: „als ob“, „hätte ich gewusst“, „wie wäre es, wenn“.",
+    "zh": "其他假设方式：“好像”“要是早知道”“要不……”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "como si"
+     },
+     {
+      "slot": {
+       "en": "imperfect subj.",
+       "de": "Imperfekt-Subj.",
+       "zh": "虚拟式过去时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "tl": "habría…"
+     }
+    ],
+    [
+     {
+      "tl": "¿Y si"
+     },
+     {
+      "slot": {
+       "en": "present / past subj.",
+       "de": "Präsens / Subj.",
+       "zh": "现在时或虚拟式"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "como si takes a past subjunctive, even about now: como si lo supiera.",
+     "de": "como si verlangt den Vergangenheits-Subjuntivo, auch für jetzt: como si lo supiera.",
+     "zh": "como si 即使指现在也用过去虚拟式：como si lo supiera。"
+    },
+    {
+     "en": "de saberlo = if I had known.",
+     "de": "de saberlo = hätte ich es gewusst.",
+     "zh": "de saberlo＝要是早知道。"
+    },
+    {
+     "en": "¿Y si…? suggests: ¿Y si organizamos una comida?",
+     "de": "¿Y si …? schlägt vor: ¿Y si organizamos una comida?",
+     "zh": "¿Y si…? 用于提议：¿Y si organizamos una comida?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES074#1",
+     "tl": "El nuevo compañero habla como si conociera la empresa desde siempre.",
+     "tr": {
+      "en": "The new colleague talks as if he had always known the company.",
+      "de": "Der neue Kollege redet, als würde er die Firma schon immer kennen.",
+      "zh": "新同事说起话来好像一直就了解这家公司似的。"
+     },
+     "clip": "d75185e0a99094faa6430b84a79abb31"
+    },
+    {
+     "ctx": "es.gram.ES074#2",
+     "tl": "De saberlo, habría reservado una mesa en la terraza.",
+     "tr": {
+      "en": "Had I known, I would have booked a table on the terrace.",
+      "de": "Hätte ich das gewusst, hätte ich einen Tisch auf der Terrasse reserviert.",
+      "zh": "早知道的话，我就订露台的桌子了。"
+     },
+     "clip": "c238a6fdc9aa6b1e6fe663485d8110af"
+    },
+    {
+     "ctx": "es.gram.ES074#5",
+     "tl": "¿Y si organizamos una comida con los vecinos el domingo?",
+     "tr": {
+      "en": "What if we organise a lunch with the neighbours on Sunday?",
+      "de": "Und wenn wir am Sonntag ein Essen mit den Nachbarn organisieren?",
+      "zh": "要不我们周日和邻居们一起聚个餐？"
+     },
+     "clip": "fad97dc614147b82e7ce377b2c791746"
+    }
+   ],
+   "match": [
+    "(como si|de saberlo|y si)"
+   ],
+   "mistake": {
+    "wrong": "Me miró como si no me conoce.",
+    "right": "Me miró como si no me conociera.",
+    "why": {
+     "en": "como si describes something imagined, so it needs the past subjunctive.",
+     "de": "como si beschreibt etwas nur Gedachtes und braucht den Vergangenheits-Subjuntivo.",
+     "zh": "como si 描述假想，须用过去虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES072",
+    "label": "si tuviera",
+    "text": {
+     "en": "After si the tense follows how real it is; como si is always unreal.",
+     "de": "Nach si hängt die Form von der Realität ab; como si ist immer irreal.",
+     "zh": "si 后时态看是否真实；como si 总是非真实。"
+    }
+   },
+   "note": {
+    "en": "A mix is normal: Si hubiera ahorrado, ahora tendría dinero.",
+    "de": "Mischformen sind normal: Si hubiera ahorrado, ahora tendría dinero.",
+    "zh": "混合句型很常见：Si hubiera ahorrado, ahora tendría dinero。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP02",
+   "label": "según fuentes, habría…",
+   "gist": {
+    "en": "In news, the conditional passes on a claim nobody has confirmed.",
+    "de": "In Nachrichten gibt das Konditional Unbestätigtes weiter.",
+    "zh": "新闻中用条件式转述尚未证实的消息。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "según"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "tl": "habría"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "según"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Read habría dimitido as “has reportedly resigned”.",
+     "de": "habría dimitido heißt „soll zurückgetreten sein“.",
+     "zh": "habría dimitido 意为“据说已辞职”。"
+    },
+    {
+     "en": "No if-clause is meant: it is about someone else's word.",
+     "de": "Gemeint ist kein „wenn“, sondern fremde Aussage.",
+     "zh": "并无假设含义，只是转述他人说法。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP02#1",
+     "tl": "Según el comercial, el cliente habría cancelado el pedido esta mañana.",
+     "tr": {
+      "en": "According to the sales rep, the client reportedly cancelled the order this morning.",
+      "de": "Laut dem Vertriebler soll der Kunde die Bestellung heute Morgen storniert haben.",
+      "zh": "据销售说，客户今天上午好像取消了订单。"
+     },
+     "clip": "ea419197c9ab5d7f4b4dc6f36527f4ba"
+    },
+    {
+     "ctx": "es.gram.ESP02#2",
+     "tl": "Según fuentes internas, la fábrica cerraría dos semanas en agosto.",
+     "tr": {
+      "en": "According to internal sources, the factory is set to close for two weeks in August.",
+      "de": "Internen Quellen zufolge soll die Fabrik im August zwei Wochen schließen.",
+      "zh": "据内部消息，工厂八月将停工两周。"
+     },
+     "clip": "5d1aeb2e519aa848a02b2a5303fba4ae"
+    },
+    {
+     "ctx": "es.gram.ESP02#3",
+     "tl": "El banco habría perdido millones el año pasado, según la prensa.",
+     "tr": {
+      "en": "The bank allegedly lost millions last year, according to the press.",
+      "de": "Die Bank soll im vergangenen Jahr Millionen verloren haben, so die Presse.",
+      "zh": "据媒体报道，这家银行去年据称亏损了数百万。"
+     },
+     "clip": "eed36b1a70db23622af3feef9200b211"
+    }
+   ],
+   "match": [
+    "(habría|cerraría)"
+   ],
+   "mistake": {
+    "wrong": "Según la radio, el concierto hubiera sido cancelado.",
+    "right": "Según la radio, el concierto habría sido cancelado.",
+    "why": {
+     "en": "A reported claim takes habría; hubiera is a subjunctive and cannot stand here.",
+     "de": "Berichtetes steht mit habría; hubiera ist Subjuntivo und passt hier nicht.",
+     "zh": "转述消息用 habría；hubiera 是虚拟式，不能用在这里。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES069",
+    "label": "serían las tres",
+    "text": {
+     "en": "serían las tres is your own guess; habría dimitido is what sources say.",
+     "de": "serían las tres vermutest du selbst; habría dimitido stammt aus Quellen.",
+     "zh": "serían las tres 是自己推测；habría dimitido 是消息来源的说法。"
+    }
+   },
+   "note": {
+    "en": "Some style guides discourage it, but it is common in journalism.",
+    "de": "Manche Stilratgeber raten ab, in den Medien ist es üblich.",
+    "zh": "有些写作规范不推荐，但新闻里很常见。"
+   }
+  },
+  {
+   "unit": "es.gram.ES214",
+   "label": "si lo sabías, ¿por qué…?",
+   "gist": {
+    "en": "A past fact you accept as true: si + ordinary past, no subjunctive.",
+    "de": "Vergangenheit, die man für wahr hält: si + Indikativ.",
+    "zh": "认定属实的过去：si + 陈述式过去时。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "past indicative",
+       "de": "Indikativ Vergangenheit",
+       "zh": "陈述式过去时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "any fitting tense",
+       "de": "passende Zeit",
+       "zh": "相应时态"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "si means here “given that, since”: Si estuviste, ya lo sabes.",
+     "de": "si heißt hier „wenn also / da“: Si estuviste, ya lo sabes.",
+     "zh": "这里 si 意为“既然”：Si estuviste, ya lo sabes。"
+    },
+    {
+     "en": "The speaker does not treat it as contrary to fact.",
+     "de": "Der Sprecher hält es nicht für irreal.",
+     "zh": "说话人并不认为它与事实相反。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES214#1",
+     "tl": "Si ya conocías la ruta, ¿por qué no nos avisaste antes de salir?",
+     "tr": {
+      "en": "If you already knew the route, why didn't you tell us before we set off?",
+      "de": "Wenn du die Route schon kanntest, warum hast du uns vor dem Losgehen nicht Bescheid gesagt?",
+      "zh": "既然你早就知道这条路线，为什么出发前不告诉我们？"
+     },
+     "clip": "91b931c40d1323fa2644af69e0fdd7f7"
+    },
+    {
+     "ctx": "es.gram.ES214#3",
+     "tl": "Si la máquina fallaba desde enero, ¿por qué nadie informó del problema?",
+     "tr": {
+      "en": "If the machine had been failing since January, why did nobody report the problem?",
+      "de": "Wenn die Maschine seit Januar Störungen hatte, warum hat niemand das Problem gemeldet?",
+      "zh": "如果这台机器从一月起就一直出故障，为什么没有人报告这个问题？"
+     },
+     "clip": "01840700c38e50714ee2e51f53ef8f26"
+    },
+    {
+     "ctx": "es.gram.ES214#4",
+     "tl": "Si estuviste en la reunión, ya sabes lo que pasó.",
+     "tr": {
+      "en": "If you were at the meeting, you already know what happened.",
+      "de": "Wenn du bei der Besprechung warst, weißt du ja schon, was passiert ist.",
+      "zh": "如果你参加了那次会议，你就已经知道发生了什么。"
+     },
+     "clip": "7e6cf4c391d6b30b79f225ae61a12d51"
+    }
+   ],
+   "match": [
+    "\\bSi (\\S+ ){0,3}?(conocías|fallaba|estuviste|estabas)"
+   ],
+   "mistake": {
+    "wrong": "Si tú hubieras estado allí —y estabas, te vi—, ¿por qué no dijiste nada?",
+    "right": "Si tú estabas allí —y estabas, te vi—, ¿por qué no dijiste nada?",
+    "why": {
+     "en": "You know the person was there, so the condition is real: indicative.",
+     "de": "Du weißt, dass die Person da war, also Indikativ.",
+     "zh": "明知对方在场，条件属实，用陈述式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES073",
+    "label": "si hubieras estado",
+    "text": {
+     "en": "si hubieras estado means you were not there.",
+     "de": "si hubieras estado heißt: du warst nicht da.",
+     "zh": "si hubieras estado 表示你当时不在场。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES215",
+   "label": "…, te lo hubiera dicho",
+   "gist": {
+    "en": "In the result, hubiera can stand for habría, especially in speech.",
+    "de": "Im Hauptsatz kann hubiera statt habría stehen, besonders mündlich.",
+    "zh": "结果句中可用 hubiera 代替 habría，口语尤其常见。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "tl": "hubiera"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": ","
+     },
+     {
+      "tl": "hubiera / habría"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both are correct: te hubiera esperado = te habría esperado.",
+     "de": "Beides ist richtig: te hubiera esperado = te habría esperado.",
+     "zh": "两者都对：te hubiera esperado = te habría esperado。"
+    },
+    {
+     "en": "Only the result changes; after si stays hubiera (or hubiese).",
+     "de": "Nur der Hauptsatz wechselt; nach si bleibt hubiera (oder hubiese).",
+     "zh": "只有结果句可换；si 后仍用 hubiera（或 hubiese）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES215#1",
+     "tl": "Si hubiéramos revisado las piezas a tiempo, el cliente no las hubiera rechazado.",
+     "tr": {
+      "en": "If we had checked the parts in time, the customer would not have rejected them.",
+      "de": "Hätten wir die Teile rechtzeitig geprüft, hätte der Kunde sie nicht abgelehnt.",
+      "zh": "要是我们及时检查了零件，客户就不会拒收了。"
+     },
+     "clip": "b0c7bb10e4d8ef1db3d762704f56bd65"
+    },
+    {
+     "ctx": "es.gram.ES215#2",
+     "tl": "Si me hubieras avisado de la reunión, te hubiera guardado un sitio en primera fila.",
+     "tr": {
+      "en": "If you had told me about the meeting, I would have saved you a seat in the front row.",
+      "de": "Hättest du mir von der Besprechung erzählt, hätte ich dir einen Platz in der ersten Reihe freigehalten.",
+      "zh": "你要是早告诉我开会的事，我就给你在第一排留个座位了。"
+     },
+     "clip": "ee66870dd6c2a990b89819314b8a0810"
+    },
+    {
+     "ctx": "es.gram.ES215#3",
+     "tl": "Si nos hubieran informado del retraso, no hubiéramos pedido el menú completo.",
+     "tr": {
+      "en": "If they had told us about the delay, we would not have ordered the full set menu.",
+      "de": "Hätte man uns über die Verspätung informiert, hätten wir nicht das ganze Menü bestellt.",
+      "zh": "要是他们早告诉我们会延误，我们就不点全套菜单了。"
+     },
+     "clip": "f0e3041b0daf52bb33d996bc86e63f60"
+    }
+   ],
+   "match": [
+    "hubi(era|éramos).*hubi(era|éramos)"
+   ],
+   "mistake": {
+    "wrong": "Si me habrías llamado, te hubiera ayudado.",
+    "right": "Si me hubieras llamado, te hubiera ayudado.",
+    "why": {
+     "en": "habría is for the result, never right after si.",
+     "de": "habría gehört in den Hauptsatz, nie direkt nach si.",
+     "zh": "habría 用于结果句，不能直接跟在 si 后。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES073",
+    "label": "…habría dicho",
+    "text": {
+     "en": "habría in the result is the textbook form; hubiera sounds just as natural to many.",
+     "de": "habría ist die Lehrbuchform; hubiera klingt für viele genauso natürlich.",
+     "zh": "habría 是课本形式；许多人觉得 hubiera 同样自然。"
+    }
+   },
+   "note": {
+    "en": "hubiese in the result is rare and often avoided.",
+    "de": "hubiese im Hauptsatz ist selten und wird eher gemieden.",
+    "zh": "结果句用 hubiese 很少见，常被避免。"
+   }
+  },
+  {
+   "unit": "es.gram.ES216",
+   "label": "yo que tú…",
+   "gist": {
+    "en": "Advice or “without that” in few words, with the conditional.",
+    "de": "Rat oder „ohne das“ in wenigen Worten, mit Konditional.",
+    "zh": "用条件式简洁表达建议或“若没有……”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "yo que tú / yo en tu lugar"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sin / con"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "yo que tú = if I were you; no extra verb.",
+     "de": "yo que tú = an deiner Stelle; ohne Verb.",
+     "zh": "yo que tú＝换作是我；不加动词。"
+    },
+    {
+     "en": "sin tu ayuda replaces a whole si-clause.",
+     "de": "sin tu ayuda ersetzt einen ganzen si-Satz.",
+     "zh": "sin tu ayuda 代替整个 si 从句。"
+    },
+    {
+     "en": "Past result: habría + participle.",
+     "de": "Für Vergangenes: habría + Partizip.",
+     "zh": "过去的结果：habría + 分词。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES216#1",
+     "tl": "Yo que usted, cogería el tren de las ocho; el siguiente siempre va lleno.",
+     "tr": {
+      "en": "If I were you, I'd take the eight o'clock train; the next one is always full.",
+      "de": "An Ihrer Stelle würde ich den Zug um acht nehmen; der nächste ist immer voll.",
+      "zh": "我要是您，就坐八点那班火车，下一班总是很挤。"
+     },
+     "clip": "18c3241b7532d7db1645468d86e4e397"
+    },
+    {
+     "ctx": "es.gram.ES216#2",
+     "tl": "Sin su ayuda, no habríamos podido resolver la reclamación tan rápido.",
+     "tr": {
+      "en": "Without your help, we wouldn't have been able to resolve the complaint so quickly.",
+      "de": "Ohne Ihre Hilfe hätten wir die Reklamation nicht so schnell lösen können.",
+      "zh": "没有您的帮助，我们不可能这么快解决这起投诉。"
+     },
+     "clip": "e72068b7c75782712138e881893afb55"
+    },
+    {
+     "ctx": "es.gram.ES216#5",
+     "tl": "Yo que tú, revisaría otra vez las muestras antes de enviarlas.",
+     "tr": {
+      "en": "If I were you, I'd check the samples again before sending them.",
+      "de": "An deiner Stelle würde ich die Proben noch einmal prüfen, bevor ich sie verschicke.",
+      "zh": "我要是你，就在寄出样品前再检查一遍。"
+     },
+     "clip": "589033818047604288e07ea7be459ac7"
+    }
+   ],
+   "match": [
+    "(yo que|yo en tu lugar|\\bSin\\b)"
+   ],
+   "mistake": {
+    "wrong": "Yo que soy tú, pediría un descuento.",
+    "right": "Yo que tú, pediría un descuento.",
+    "why": {
+     "en": "The phrase is fixed: yo que tú, with no verb.",
+     "de": "Die Wendung ist fest: yo que tú, ohne Verb.",
+     "zh": "这是固定说法 yo que tú，中间不加动词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES072",
+    "label": "si yo fuera tú",
+    "text": {
+     "en": "si yo fuera tú says the same with a full clause and subjunctive.",
+     "de": "si yo fuera tú sagt dasselbe als ganzer Satz mit Subjuntivo.",
+     "zh": "si yo fuera tú 用完整从句和虚拟式表达同样意思。"
+    }
+   },
+   "note": {
+    "en": "In casual speech the imperfect also appears: yo que tú, me iba.",
+    "de": "Locker auch Imperfekt: yo que tú, me iba.",
+    "zh": "口语中也用过去未完成时：yo que tú, me iba。"
+   }
+  },
+  {
+   "unit": "es.gram.ES217",
+   "label": "¿dónde estará?",
+   "gist": {
+    "en": "Future and conditional turn a question into wondering.",
+    "de": "Futur und Konditional machen aus der Frage ein Sich-Fragen.",
+    "zh": "将来时和条件式把问句变成自问、猜想。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿"
+     },
+     {
+      "tl": "estará"
+     },
+     {
+      "tl": "?"
+     },
+     {
+      "slot": {
+       "en": "now",
+       "de": "jetzt",
+       "zh": "现在"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "¿"
+     },
+     {
+      "tl": "habrá llamado"
+     },
+     {
+      "tl": "?"
+     },
+     {
+      "slot": {
+       "en": "just now",
+       "de": "eben erst",
+       "zh": "刚才"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "¿"
+     },
+     {
+      "tl": "sería"
+     },
+     {
+      "tl": "?"
+     },
+     {
+      "slot": {
+       "en": "back then",
+       "de": "damals",
+       "zh": "当时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Now: ¿Dónde estará? (I wonder where he is.)",
+     "de": "Jetzt: ¿Dónde estará? (Wo er wohl ist?)",
+     "zh": "现在：¿Dónde estará?（他会在哪儿呢？）"
+    },
+    {
+     "en": "Just happened: ¿Quién habrá llamado?",
+     "de": "Gerade geschehen: ¿Quién habrá llamado?",
+     "zh": "刚发生：¿Quién habrá llamado?"
+    },
+    {
+     "en": "In the past: ¿Qué hora sería?",
+     "de": "Damals: ¿Qué hora sería?",
+     "zh": "过去：¿Qué hora sería?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES217#3",
+     "tl": "¿Dónde estará el abuelo? No contesta al móvil.",
+     "tr": {
+      "en": "Where can grandpa be? He isn't answering his mobile.",
+      "de": "Wo Opa wohl ist? Er geht nicht ans Handy.",
+      "zh": "爷爷会在哪儿呢？他不接手机。"
+     },
+     "clip": "89c1f87953c77976178c60bd260b2b1e"
+    },
+    {
+     "ctx": "es.gram.ES217#4",
+     "tl": "¿Habrá recibido usted mi mensaje del sábado? Todavía no tengo respuesta.",
+     "tr": {
+      "en": "I wonder whether you received my message from Saturday. I still have no reply.",
+      "de": "Ob Sie meine Nachricht vom Samstag wohl bekommen haben? Ich habe noch keine Antwort.",
+      "zh": "不知道您是否收到了我星期六的留言？我还没有收到回复。"
+     },
+     "clip": "f420ffe144e024a27de2e8c0c7eb5bc9"
+    },
+    {
+     "ctx": "es.gram.ES217#5",
+     "tl": "En la sala de espera, Marta miraba el reloj: ¿qué hora sería ya?",
+     "tr": {
+      "en": "In the waiting room, Marta kept looking at the clock: what time could it be by now?",
+      "de": "Im Wartezimmer schaute Marta auf die Uhr: Wie spät es wohl schon war?",
+      "zh": "在候诊室里，玛尔塔看着钟：现在该几点了呢？"
+     },
+     "clip": "2047b9cba1398948e12af4a6a349f4f5"
+    }
+   ],
+   "match": [
+    "(dónde estará|habrá recibido|hora sería)"
+   ],
+   "mistake": {
+    "wrong": "¿Qué hora será cuando llamaron anoche?",
+    "right": "¿Qué hora sería cuando llamaron anoche?",
+    "why": {
+     "en": "anoche is past, so the wondering takes the conditional.",
+     "de": "anoche ist vergangen, also steht das Konditional.",
+     "zh": "anoche 是过去，猜想要用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES067",
+    "label": "estará en casa",
+    "text": {
+     "en": "As a statement it means “probably”; as a question, “I wonder”.",
+     "de": "Als Aussage „wohl“, als Frage „ob wohl“.",
+     "zh": "陈述句表“大概”，问句表“会不会”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES218",
+   "label": "podrías haberme avisado",
+   "gist": {
+    "en": "Modal + haber + participle: a reproach or a regret about the past.",
+    "de": "Modalverb + haber + Partizip: Vorwurf oder Bedauern.",
+    "zh": "情态动词 + haber + 分词：对过去的责备或遗憾。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "podrías / deberías / tendrías que"
+     },
+     {
+      "tl": "haber"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me habría gustado"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "You didn't, and you could have: Podrías haberme avisado.",
+     "de": "Du hast nicht, hättest aber können: Podrías haberme avisado.",
+     "zh": "本可以却没做：Podrías haberme avisado。"
+    },
+    {
+     "en": "Pronouns go on haber, or before the first verb: me podrías haber avisado.",
+     "de": "Pronomen hängen an haber oder stehen ganz vorn: me podrías haber avisado.",
+     "zh": "代词接在 haber 上，或放在最前面：me podrías haber avisado。"
+    },
+    {
+     "en": "Regret: me habría gustado probarlo.",
+     "de": "Bedauern: me habría gustado probarlo.",
+     "zh": "遗憾：me habría gustado probarlo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES218#2",
+     "tl": "¡Podrías haberme dicho que el camión llegaba antes!",
+     "tr": {
+      "en": "You could have told me the lorry was arriving earlier!",
+      "de": "Du hättest mir sagen können, dass der Lkw früher kommt!",
+      "zh": "卡车提前到你也不早说一声！"
+     },
+     "clip": "e68a14b1c56ef7913b6de3ab81a0be04"
+    },
+    {
+     "ctx": "es.gram.ES218#3",
+     "tl": "Me habría gustado probar el té blanco, pero ya se había acabado.",
+     "tr": {
+      "en": "I would have liked to try the white tea, but it had already run out.",
+      "de": "Ich hätte gern den weißen Tee probiert, aber er war schon aus.",
+      "zh": "我本想尝尝白茶，可惜已经没了。"
+     },
+     "clip": "f23994a47dea22103f2dc17835916add"
+    },
+    {
+     "ctx": "es.gram.ES218#4",
+     "tl": "Tendríamos que haber reservado el hotel con más antelación.",
+     "tr": {
+      "en": "We should have booked the hotel further in advance.",
+      "de": "Wir hätten das Hotel früher buchen sollen.",
+      "zh": "我们本该早点订酒店的。"
+     },
+     "clip": "907e1b269c5251c7d59ce4f479f3e88b"
+    }
+   ],
+   "match": [
+    "(haber\\w* \\w+|habría gustado)"
+   ],
+   "mistake": {
+    "wrong": "Ayer deberías llamarme.",
+    "right": "Ayer deberías haberme llamado.",
+    "why": {
+     "en": "For something already missed, add haber + participle.",
+     "de": "Für Versäumtes braucht es haber + Partizip.",
+     "zh": "对已错过的事要用 haber + 分词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES070",
+    "label": "habría ido",
+    "text": {
+     "en": "habría ido: what would have happened. debería haber ido: what was right to do.",
+     "de": "habría ido: was geschehen wäre. debería haber ido: was richtig gewesen wäre.",
+     "zh": "habría ido：本会如何；debería haber ido：本应如何。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES337",
+   "label": "si lo sé, no vengo",
+   "gist": {
+    "en": "Casual speech puts past “if” into the present or imperfect.",
+    "de": "Locker gesagt steht das vergangene „wenn“ im Präsens oder Imperfekt.",
+    "zh": "随意口语用现在时或过去未完成时表示过去的假设。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "yo que tú"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "imperfect",
+       "de": "Imperfekt",
+       "zh": "过去未完成时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si llego a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "present / imperfect",
+       "de": "Präsens / Imperfekt",
+       "zh": "现在/未完成时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Si lo sé, no vengo = if I had known, I wouldn't have come.",
+     "de": "Si lo sé, no vengo = hätte ich das gewusst, wäre ich nicht gekommen.",
+     "zh": "Si lo sé, no vengo＝早知道就不来了。"
+    },
+    {
+     "en": "The listener knows from context it is over.",
+     "de": "Aus dem Zusammenhang ist klar: es ist vorbei.",
+     "zh": "从语境可知事情已过。"
+    },
+    {
+     "en": "Use it in talk with friends, not in formal writing.",
+     "de": "Nur im Gespräch unter Vertrauten, nicht förmlich schreiben.",
+     "zh": "朋友聊天可用，正式书面不用。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES337#1",
+     "tl": "Si lo sé, no me compro el piso al lado de la discoteca.",
+     "tr": {
+      "en": "If I'd known, I wouldn't have bought the flat next to the nightclub.",
+      "de": "Hätte ich das gewusst, hätte ich mir die Wohnung neben der Disco nicht gekauft.",
+      "zh": "早知道的话，我就不买夜店旁边那套房子了。"
+     },
+     "clip": "2a2d5665abfeac2de939cd9376c0a022"
+    },
+    {
+     "ctx": "es.gram.ES337#2",
+     "tl": "Yo que usted, cancelaba el pedido y lo hacía de nuevo.",
+     "tr": {
+      "en": "If I were you, I'd cancel the order and place it again.",
+      "de": "An Ihrer Stelle würde ich die Bestellung stornieren und neu aufgeben.",
+      "zh": "我要是您，就取消订单重新下。"
+     },
+     "clip": "36ce422addc510ce8504fcd3ba87dee7"
+    },
+    {
+     "ctx": "es.gram.ES337#4",
+     "tl": "Si llego a saber que iban a subir los tipos, no pido la hipoteca en mayo.",
+     "tr": {
+      "en": "If I'd known interest rates were going to go up, I wouldn't have taken out the mortgage in May.",
+      "de": "Hätte ich gewusst, dass die Zinsen steigen würden, hätte ich die Hypothek im Mai nicht aufgenommen.",
+      "zh": "要是早知道利率会涨，我五月就不办房贷了。"
+     },
+     "clip": "5335a1d034cde2c78ff3e4792e00b774"
+    }
+   ],
+   "match": [
+    "(\\bSi (lo sé|lo hubiera|llego)|yo que)"
+   ],
+   "mistake": {
+    "wrong": "Estimado señor: si lo sé, no firmo el contrato.",
+    "right": "Estimado señor: si lo hubiera sabido, no habría firmado el contrato.",
+    "why": {
+     "en": "Fine among friends, but in a formal letter it is out of place: write the full forms.",
+     "de": "Unter Freunden gut, im förmlichen Brief unpassend: volle Formen schreiben.",
+     "zh": "朋友间可以，正式信函里不合适：要写完整形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES073",
+    "label": "si hubiera sabido",
+    "text": {
+     "en": "Both mean the same; the standard form is neutral and safe everywhere.",
+     "de": "Beides meint dasselbe; die Standardform passt überall.",
+     "zh": "意思相同；标准形式任何场合都稳妥。"
+    }
+   },
+   "note": {
+    "en": "Especially heard in Spain; learn to understand it first.",
+    "de": "Vor allem in Spanien; erst verstehen lernen.",
+    "zh": "西班牙尤其常见；先学会听懂。"
+   }
+  }
+ ]
+}

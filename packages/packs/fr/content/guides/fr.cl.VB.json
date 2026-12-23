@@ -1,0 +1,890 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.VB",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "The present tense",
+  "de": "Die Gegenwart",
+  "zh": "现在时"
+ },
+ "purpose": {
+  "en": "The verb forms you need in almost every sentence: who, what they do now, and how to ask someone to do it.",
+  "de": "Die Verbformen für fast jeden Satz: wer, was gerade oder gewöhnlich passiert, und Aufforderungen.",
+  "zh": "几乎每句话都要用的动词形式：谁、做什么，以及怎样请别人做。"
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF001",
+   "label": "je · tu · il · nous · vous",
+   "gist": {
+    "en": "Who does it; French has a familiar and a polite “you”.",
+    "de": "Wer etwas tut; „du“ und „Sie“ heißen tu und vous.",
+    "zh": "谁在做；法语的“你”分亲近和客气两种。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je"
+     },
+     {
+      "tl": "tu"
+     },
+     {
+      "tl": "il / elle / on"
+     }
+    ],
+    [
+     {
+      "tl": "nous"
+     },
+     {
+      "tl": "vous"
+     },
+     {
+      "tl": "ils / elles"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "tu: friends, family, children",
+     "de": "tu: Freunde, Familie, Kinder",
+     "zh": "tu：朋友、家人、孩子"
+    },
+    {
+     "en": "vous: strangers, clients, or several people",
+     "de": "vous: Fremde, Kunden oder mehrere Personen",
+     "zh": "vous：陌生人、客户，或多个人"
+    },
+    {
+     "en": "ils for a mixed group, elles only for feminine",
+     "de": "ils für gemischte Gruppen, elles nur für feminine",
+     "zh": "混合群体用 ils，全阴性才用 elles"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF001#1",
+     "tl": "Il pleut encore ! Tu prends ton parapluie ce matin ?",
+     "tr": {
+      "en": "It's raining again! Are you taking your umbrella this morning?",
+      "de": "Es regnet schon wieder! Nimmst du heute Morgen deinen Regenschirm mit?",
+      "zh": "又下雨了！你今天早上带伞吗？"
+     },
+     "clip": "dc7668ca8b3755f0d82086ef38748a4f"
+    },
+    {
+     "ctx": "fr.gram.FF001#2",
+     "tl": "Bonjour madame, vous habitez dans l'immeuble depuis longtemps ?",
+     "tr": {
+      "en": "Hello madam, have you lived in the building for a long time?",
+      "de": "Guten Tag, wohnen Sie schon lange in dem Haus?",
+      "zh": "您好，女士，您在这栋楼里住了很久吗？"
+     },
+     "clip": "6cf8b42d2d501f7f404098a796bad9c1"
+    },
+    {
+     "ctx": "fr.gram.FF001#5",
+     "tl": "Les entreprises de la région vont bien : elles vendent plus cette année.",
+     "tr": {
+      "en": "The region's companies are doing well: they are selling more this year.",
+      "de": "Den Unternehmen der Region geht es gut: Sie verkaufen dieses Jahr mehr.",
+      "zh": "本地区的企业经营良好，今年销量有所增加。"
+     },
+     "clip": "0ee4f64799c93550a1ed84571c92d6ce"
+    }
+   ],
+   "match": [
+    "(tu|vous|elles) "
+   ],
+   "mistake": {
+    "wrong": "Les clientes ? Ils arrivent.",
+    "right": "Les clientes ? Elles arrivent.",
+    "why": {
+     "en": "clientes is feminine plural, so elles.",
+     "de": "clientes ist feminin Plural, also elles.",
+     "zh": "clientes 是阴性复数，用 elles。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF028",
+    "label": "moi, toi",
+    "text": {
+     "en": "moi and toi can stand alone; je and tu need a verb.",
+     "de": "moi, toi stehen allein; je, tu brauchen ein Verb.",
+     "zh": "moi、toi 可单用；je、tu 必须带动词。"
+    }
+   },
+   "note": {
+    "en": "Unsure? Start with vous and wait until tu is offered.",
+    "de": "Im Zweifel vous, bis dir das tu angeboten wird.",
+    "zh": "拿不准就先用 vous，等对方提议用 tu。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF002",
+   "label": "être · avoir",
+   "gist": {
+    "en": "To be and to have: also helpers for other tenses.",
+    "de": "Sein und haben: auch Hilfsverben.",
+    "zh": "“是”和“有”，也是构成时态的助动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je suis"
+     },
+     {
+      "tl": "tu es"
+     },
+     {
+      "tl": "il est"
+     }
+    ],
+    [
+     {
+      "tl": "nous sommes"
+     },
+     {
+      "tl": "vous êtes"
+     },
+     {
+      "tl": "ils sont"
+     }
+    ],
+    [
+     {
+      "tl": "j'ai"
+     },
+     {
+      "tl": "tu as"
+     },
+     {
+      "tl": "il a"
+     }
+    ],
+    [
+     {
+      "tl": "nous avons"
+     },
+     {
+      "tl": "vous avez"
+     },
+     {
+      "tl": "ils ont"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "être: who, what, where, how",
+     "de": "être: wer, was, wo, wie",
+     "zh": "être：身份、地点、状态"
+    },
+    {
+     "en": "avoir for age: J'ai vingt ans.",
+     "de": "Alter mit avoir: J'ai vingt ans.",
+     "zh": "年龄用 avoir：J'ai vingt ans."
+    },
+    {
+     "en": "Also: avoir faim, soif, froid, chaud, peur",
+     "de": "Auch: avoir faim, soif, froid, chaud, peur",
+     "zh": "还有：avoir faim、soif、froid、chaud、peur"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF002#1",
+     "tl": "Je suis malade, tu as le numéro du médecin ?",
+     "tr": {
+      "en": "I'm ill, do you have the doctor's number?",
+      "de": "Ich bin krank, hast du die Nummer vom Arzt?",
+      "zh": "我病了，你有医生的电话吗？"
+     },
+     "clip": "41795460b120ed6366a5c2709104054f"
+    },
+    {
+     "ctx": "fr.gram.FF002#3",
+     "tl": "Les colis sont dans le camion depuis ce matin.",
+     "tr": {
+      "en": "The parcels have been in the truck since this morning.",
+      "de": "Die Pakete sind seit heute Morgen im Lkw.",
+      "zh": "包裹从今天早上起就在卡车上了。"
+     },
+     "clip": "4dd7cea7d03480d5793317e9981acb30"
+    },
+    {
+     "ctx": "fr.gram.FF002#5",
+     "tl": "Nous avons une réunion à Lille demain matin.",
+     "tr": {
+      "en": "We have a meeting in Lille tomorrow morning.",
+      "de": "Wir haben morgen früh ein Meeting in Lille.",
+      "zh": "我们明天上午在里尔有个会议。"
+     },
+     "clip": "e78b81fcefa316df7301170a42753e55"
+    }
+   ],
+   "match": [
+    "(suis|sont|avons|as|j['’]ai)"
+   ],
+   "mistake": {
+    "wrong": "Je suis vingt ans.",
+    "right": "J'ai vingt ans.",
+    "why": {
+     "en": "In French you “have” your years.",
+     "de": "Im Französischen „hat“ man Jahre.",
+     "zh": "法语说年龄是“有”几岁。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF004",
+    "label": "aller · faire",
+    "text": {
+     "en": "Other very common irregular verbs.",
+     "de": "Weitere sehr häufige unregelmäßige Verben.",
+     "zh": "其他常用不规则动词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF003",
+   "label": "-e -es -e -ons -ez -ent",
+   "gist": {
+    "en": "The regular pattern for verbs in -er.",
+    "de": "Das regelmäßige Muster der Verben auf -er.",
+    "zh": "-er 动词的规则变位。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je parle"
+     },
+     {
+      "tl": "tu parles"
+     },
+     {
+      "tl": "il parle"
+     }
+    ],
+    [
+     {
+      "tl": "nous parlons"
+     },
+     {
+      "tl": "vous parlez"
+     },
+     {
+      "tl": "ils parlent"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Drop -er, add the ending",
+     "de": "-er weg, Endung dran",
+     "zh": "去掉 -er，加词尾"
+    },
+    {
+     "en": "-e, -es, -ent are silent: je parle = ils parlent",
+     "de": "-e, -es, -ent sind stumm",
+     "zh": "-e、-es、-ent 不发音"
+    },
+    {
+     "en": "Also for “is …ing”: je travaille",
+     "de": "Auch für „ich arbeite gerade“: je travaille",
+     "zh": "也表示“正在”：je travaille"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF003#1",
+     "tl": "Mes voisins chantent tous les soirs dans le jardin.",
+     "tr": {
+      "en": "My neighbours sing every evening in the garden.",
+      "de": "Meine Nachbarn singen jeden Abend im Garten.",
+      "zh": "我的邻居每天晚上都在花园里唱歌。"
+     },
+     "clip": "a2cbb87216db6a87c69fd10dcdcc4c40"
+    },
+    {
+     "ctx": "fr.gram.FF003#3",
+     "tl": "Cette semaine, vous travaillez le matin, de six heures à midi.",
+     "tr": {
+      "en": "This week you work in the morning, from six until noon.",
+      "de": "Diese Woche arbeiten Sie morgens, von sechs bis zwölf Uhr.",
+      "zh": "这周你们上早班，从六点到中午。"
+     },
+     "clip": "09d2474ab9828ef67617a62ac4904555"
+    },
+    {
+     "ctx": "fr.gram.FF003#5",
+     "tl": "Chaque été, mes parents louent une maison à la campagne.",
+     "tr": {
+      "en": "Every summer, my parents rent a house in the countryside.",
+      "de": "Jeden Sommer mieten meine Eltern ein Haus auf dem Land.",
+      "zh": "每年夏天，我父母都在乡下租一栋房子。"
+     },
+     "clip": "83bece05858c5bb960624bfa6df4439f"
+    }
+   ],
+   "match": [
+    "(ent|ez)\\b|tu \\w+es\\b"
+   ],
+   "mistake": {
+    "wrong": "Tu chante bien.",
+    "right": "Tu chantes bien.",
+    "why": {
+     "en": "With tu the ending is -es, even if you cannot hear it.",
+     "de": "Bei tu steht -es, auch wenn man es nicht hört.",
+     "zh": "tu 的词尾是 -es，虽然听不出来。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF005",
+    "label": "-ir · -re",
+    "text": {
+     "en": "Verbs in -ir and -re take other endings.",
+     "de": "Verben auf -ir und -re haben andere Endungen.",
+     "zh": "-ir、-re 动词的词尾不同。"
+    }
+   },
+   "note": {
+    "en": "aller ends in -er but does not follow this pattern.",
+    "de": "aller endet auf -er, folgt aber nicht diesem Muster.",
+    "zh": "aller 虽以 -er 结尾，但不按此规则。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF004",
+   "label": "vais · fais · viens · prends",
+   "gist": {
+    "en": "Four very frequent verbs with their own forms.",
+    "de": "Vier sehr häufige Verben mit eigenen Formen.",
+    "zh": "四个高频动词，各有特殊变位。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "vais, vas, va"
+     },
+     {
+      "tl": "allons, allez, vont"
+     }
+    ],
+    [
+     {
+      "tl": "fais, fais, fait"
+     },
+     {
+      "tl": "faisons, faites, font"
+     }
+    ],
+    [
+     {
+      "tl": "viens, viens, vient"
+     },
+     {
+      "tl": "venons, venez, viennent"
+     }
+    ],
+    [
+     {
+      "tl": "prends, prends, prend"
+     },
+     {
+      "tl": "prenons, prenez, prennent"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aller = go; also near future",
+     "de": "aller = gehen; auch nahe Zukunft",
+     "zh": "aller = 去，也构成最近将来时"
+    },
+    {
+     "en": "faire = do, make",
+     "de": "faire = machen, tun",
+     "zh": "faire = 做"
+    },
+    {
+     "en": "venir = come; prendre = take, have (food)",
+     "de": "venir = kommen; prendre = nehmen, essen",
+     "zh": "venir = 来；prendre = 拿、吃喝"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF004#1",
+     "tl": "Tu vas au bureau demain pour la commande ?",
+     "tr": {
+      "en": "Are you going to the office tomorrow for the order?",
+      "de": "Gehst du morgen wegen der Bestellung ins Büro?",
+      "zh": "你明天去办公室处理订单吗？"
+     },
+     "clip": "f54bc84e0470d329583d339e6dd5a4a1"
+    },
+    {
+     "ctx": "fr.gram.FF004#3",
+     "tl": "Les touristes viennent plus nombreux cette année.",
+     "tr": {
+      "en": "Tourists are coming in greater numbers this year.",
+      "de": "Dieses Jahr kommen mehr Touristen.",
+      "zh": "今年来的游客更多了。"
+     },
+     "clip": "f0c0f65dc5ce6f6e3813cbe5dcc6ca91"
+    },
+    {
+     "ctx": "fr.gram.FF004#4",
+     "tl": "Le samedi, nous prenons le petit-déjeuner au jardin.",
+     "tr": {
+      "en": "On Saturdays we have breakfast in the garden.",
+      "de": "Samstags frühstücken wir im Garten.",
+      "zh": "每个星期六，我们在花园里吃早饭。"
+     },
+     "clip": "f5c994a033755ae095d9c38d949f149b"
+    }
+   ],
+   "match": [
+    "(vas|viennent|prenons|faites)"
+   ],
+   "mistake": {
+    "wrong": "Vous faisez une pause ?",
+    "right": "Vous faites une pause ?",
+    "why": {
+     "en": "faire has the form faites with vous.",
+     "de": "faire heißt bei vous faites.",
+     "zh": "faire 的 vous 形式是 faites。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF003",
+    "label": "parler",
+    "text": {
+     "en": "Regular -er verbs keep one stem; these change it.",
+     "de": "Regelmäßige Verben behalten den Stamm, diese nicht.",
+     "zh": "规则动词词干不变，这些会变。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF005",
+   "label": "-is -issons · -ds -dons",
+   "gist": {
+    "en": "Regular verbs in -ir (finir) and -re (attendre).",
+    "de": "Regelmäßige Verben auf -ir und -re.",
+    "zh": "-ir（finir）和 -re（attendre）规则动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "finis, finis, finit"
+     },
+     {
+      "tl": "finissons, -issez, -issent"
+     }
+    ],
+    [
+     {
+      "tl": "attends, attends, attend"
+     },
+     {
+      "tl": "attendons, -ez, -ent"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "finir, choisir add -iss- in the plural",
+     "de": "finir, choisir schieben im Plural -iss- ein",
+     "zh": "finir、choisir 复数加 -iss-"
+    },
+    {
+     "en": "-re verbs: no ending with il: il vend",
+     "de": "-re-Verben: bei il keine Endung: il vend",
+     "zh": "-re 动词第三人称单数无词尾：il vend"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF005#1",
+     "tl": "Nous attendons le train de dix heures sur le quai trois.",
+     "tr": {
+      "en": "We are waiting for the ten o'clock train on platform three.",
+      "de": "Wir warten auf Gleis drei auf den Zehn-Uhr-Zug.",
+      "zh": "我们在三号站台等十点的火车。"
+     },
+     "clip": "66d19ce45a52463779783fd05d4f6865"
+    },
+    {
+     "ctx": "fr.gram.FF005#3",
+     "tl": "Au club, les enfants choisissent leur couleur de peinture.",
+     "tr": {
+      "en": "At the club, the children choose their paint colour.",
+      "de": "Im Club suchen sich die Kinder ihre Malfarbe aus.",
+      "zh": "在俱乐部里，孩子们自己挑选颜料的颜色。"
+     },
+     "clip": "d0bfc2c8e1900a65b5b3b7bbb9f6247b"
+    },
+    {
+     "ctx": "fr.gram.FF005#5",
+     "tl": "Nous finissons le contrôle avant midi.",
+     "tr": {
+      "en": "We are finishing the inspection before noon.",
+      "de": "Wir beenden die Kontrolle vor Mittag.",
+      "zh": "我们中午之前完成检查。"
+     },
+     "clip": "7b6fc0978d5a8cbce5e15007c0d7a01f"
+    }
+   ],
+   "match": [
+    "(iss|attendons)"
+   ],
+   "mistake": {
+    "wrong": "Nous choisons un dessert.",
+    "right": "Nous choisissons un dessert.",
+    "why": {
+     "en": "choisir takes -iss- with nous.",
+     "de": "choisir bekommt bei nous -iss-.",
+     "zh": "choisir 的 nous 形式要加 -iss-。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF007",
+    "label": "dormir",
+    "text": {
+     "en": "partir, dormir are -ir verbs without -iss-.",
+     "de": "partir, dormir haben kein -iss-.",
+     "zh": "partir、dormir 虽是 -ir 动词但不加 -iss-。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF006",
+   "label": "Regarde ! Prenez !",
+   "gist": {
+    "en": "Orders, instructions and friendly offers.",
+    "de": "Befehle, Anleitungen und freundliche Angebote.",
+    "zh": "命令、指示和友好的邀请。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "regarde"
+     },
+     {
+      "tl": "regardons"
+     },
+     {
+      "tl": "regardez"
+     }
+    ],
+    [
+     {
+      "tl": "prends"
+     },
+     {
+      "tl": "prenons"
+     },
+     {
+      "tl": "prenez"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use the tu, nous or vous form without the pronoun",
+     "de": "tu-, nous- oder vous-Form ohne Pronomen",
+     "zh": "用 tu、nous、vous 形式，去掉代词"
+    },
+    {
+     "en": "-er verbs drop the s with tu: Regarde !",
+     "de": "-er-Verben verlieren bei tu das s: Regarde !",
+     "zh": "-er 动词 tu 形式去掉 s：Regarde !"
+    },
+    {
+     "en": "Special: sois, aie, sache",
+     "de": "Sonderformen: sois, aie, sache",
+     "zh": "特殊形式：sois、aie、sache"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF006#2",
+     "tl": "Prends un café avec nous, la réunion commence dans dix minutes !",
+     "tr": {
+      "en": "Have a coffee with us, the meeting starts in ten minutes!",
+      "de": "Trink einen Kaffee mit uns, die Besprechung beginnt in zehn Minuten!",
+      "zh": "跟我们一起喝杯咖啡吧，会议十分钟后才开始！"
+     },
+     "clip": "685f11d536702832e7cfbdd6749c26b6"
+    },
+    {
+     "ctx": "fr.gram.FF006#3",
+     "tl": "Choisissez votre dessert, je reviens dans une minute.",
+     "tr": {
+      "en": "Choose your dessert, I'll be back in a minute.",
+      "de": "Suchen Sie sich Ihr Dessert aus, ich komme gleich wieder.",
+      "zh": "请选好您的甜点，我马上回来。"
+     },
+     "clip": "ecdb11cb455e291ac475739630f212cb"
+    },
+    {
+     "ctx": "fr.gram.FF006#4",
+     "tl": "Regarde ce manteau, il est parfait pour toi !",
+     "tr": {
+      "en": "Look at this coat, it's perfect for you!",
+      "de": "Schau dir diesen Mantel an, er ist perfekt für dich!",
+      "zh": "看看这件大衣，非常适合你！"
+     },
+     "clip": "958951ad73dcabf0d715bc033df5a922"
+    }
+   ],
+   "match": [
+    "(prends|choisissez|regarde)"
+   ],
+   "mistake": {
+    "wrong": "Regardes ce manteau !",
+    "right": "Regarde ce manteau !",
+    "why": {
+     "en": "An -er verb has no s in the tu command.",
+     "de": "-er-Verben haben im tu-Befehl kein s.",
+     "zh": "-er 动词的 tu 命令式不带 s。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF003",
+    "label": "tu regardes",
+    "text": {
+     "en": "As a statement it keeps tu and the s.",
+     "de": "Als Aussage bleiben tu und das s.",
+     "zh": "陈述句保留 tu 和 s。"
+    }
+   },
+   "note": {
+    "en": "Add s'il te plaît or s'il vous plaît to sound friendly, not bossy.",
+    "de": "Mit s'il te plaît / s'il vous plaît klingt es freundlich.",
+    "zh": "加上 s'il te plaît / s'il vous plaît 更客气。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF007",
+   "label": "savoir · devoir · dire · voir",
+   "gist": {
+    "en": "More frequent verbs whose stem changes.",
+    "de": "Weitere häufige Verben mit wechselndem Stamm.",
+    "zh": "更多词干有变化的高频动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je sais"
+     },
+     {
+      "tl": "nous savons"
+     }
+    ],
+    [
+     {
+      "tl": "je dois"
+     },
+     {
+      "tl": "ils doivent"
+     }
+    ],
+    [
+     {
+      "tl": "je dis"
+     },
+     {
+      "tl": "vous dites"
+     }
+    ],
+    [
+     {
+      "tl": "je vois"
+     },
+     {
+      "tl": "nous voyons"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The plural often has another stem: je dois, nous devons",
+     "de": "Plural oft mit anderem Stamm: je dois, nous devons",
+     "zh": "复数词干常不同：je dois、nous devons"
+    },
+    {
+     "en": "dire: vous dites, like vous faites, vous êtes",
+     "de": "dire: vous dites wie vous faites, vous êtes",
+     "zh": "dire：vous dites，类似 vous faites、vous êtes"
+    },
+    {
+     "en": "voir, croire: y with nous and vous",
+     "de": "voir, croire: bei nous, vous mit y",
+     "zh": "voir、croire 的 nous、vous 形式用 y"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF007#3",
+     "tl": "Vous devez confirmer la commande avant vendredi, s'il vous plaît.",
+     "tr": {
+      "en": "You must confirm the order before Friday, please.",
+      "de": "Sie müssen die Bestellung bitte vor Freitag bestätigen.",
+      "zh": "请您在周五之前确认订单。"
+     },
+     "clip": "c0d8b40c9e1d168d47cab7693567c233"
+    },
+    {
+     "ctx": "fr.gram.FF007#4",
+     "tl": "Le soir, les ouvriers disent toujours que la machine est trop lente.",
+     "tr": {
+      "en": "In the evening the workers always say that the machine is too slow.",
+      "de": "Abends sagen die Arbeiter immer, dass die Maschine zu langsam ist.",
+      "zh": "晚上工人们总说机器太慢了。"
+     },
+     "clip": "540ee9cb768d90123a4552f3154abb14"
+    },
+    {
+     "ctx": "fr.gram.FF007#5",
+     "tl": "Les experts croient que les prix vont baisser cette année.",
+     "tr": {
+      "en": "The experts believe that prices will go down this year.",
+      "de": "Die Experten glauben, dass die Preise dieses Jahr sinken werden.",
+      "zh": "专家们认为今年物价会下降。"
+     },
+     "clip": "80b2055ce35b24d610661edfa0c4434c"
+    }
+   ],
+   "match": [
+    "(devez|disent|croient|dites)"
+   ],
+   "mistake": {
+    "wrong": "Vous disez oui ?",
+    "right": "Vous dites oui ?",
+    "why": {
+     "en": "dire has the form dites with vous.",
+     "de": "dire heißt bei vous dites.",
+     "zh": "dire 的 vous 形式是 dites。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF004",
+    "label": "vais · fais",
+    "text": {
+     "en": "Same idea: learn the singular and plural stem together.",
+     "de": "Gleiches Prinzip: beide Stämme zusammen lernen.",
+     "zh": "同样思路：单复数词干一起记。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF008",
+   "label": "mangeons · achète · appelle",
+   "gist": {
+    "en": "Small spelling changes that keep the right sound.",
+    "de": "Kleine Schreibänderungen, damit der Klang stimmt.",
+    "zh": "为保持读音而做的拼写变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mangeons"
+     },
+     {
+      "tl": "commençons"
+     }
+    ],
+    [
+     {
+      "tl": "j'achète"
+     },
+     {
+      "tl": "je préfère"
+     }
+    ],
+    [
+     {
+      "tl": "j'appelle"
+     },
+     {
+      "tl": "je jette"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "g + e and ç before -ons keep the soft sound",
+     "de": "ge und ç vor -ons halten den weichen Laut",
+     "zh": "-ons 前用 ge、ç 保持软音"
+    },
+    {
+     "en": "Before a silent ending: è or double l / t",
+     "de": "Vor stummer Endung: è oder ll / tt",
+     "zh": "不发音词尾前：改 è 或双写 l、t"
+    },
+    {
+     "en": "nous and vous have no è or double letter: nous achetons",
+     "de": "Bei nous, vous kein è und keine Verdopplung: nous achetons",
+     "zh": "nous、vous 不用 è 也不双写：nous achetons"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF008#1",
+     "tl": "Bonjour à tous, nous commençons la réunion dans cinq minutes.",
+     "tr": {
+      "en": "Hello everyone, we are starting the meeting in five minutes.",
+      "de": "Hallo zusammen, wir beginnen die Besprechung in fünf Minuten.",
+      "zh": "大家好，会议五分钟后开始。"
+     },
+     "clip": "86d02ccac514a8ba38de76ae3d27597c"
+    },
+    {
+     "ctx": "fr.gram.FF008#2",
+     "tl": "Le samedi, nous mangeons souvent dans ce petit restaurant.",
+     "tr": {
+      "en": "On Saturdays we often eat in this little restaurant.",
+      "de": "Samstags essen wir oft in diesem kleinen Restaurant.",
+      "zh": "周六我们常在这家小餐馆吃饭。"
+     },
+     "clip": "81a0bcfce3b4bb34ae4fdab3e3198b49"
+    },
+    {
+     "ctx": "fr.gram.FF008#3",
+     "tl": "Ma copine achète toujours ses chaussures pendant les soldes.",
+     "tr": {
+      "en": "My girlfriend always buys her shoes during the sales.",
+      "de": "Meine Freundin kauft ihre Schuhe immer im Schlussverkauf.",
+      "zh": "我女朋友总是在打折季买鞋。"
+     },
+     "clip": "b0c7c4d138c3c3ec5a8dc4902da0fcc9"
+    }
+   ],
+   "match": [
+    "(çons|geons|achète)"
+   ],
+   "mistake": {
+    "wrong": "Nous mangons à midi.",
+    "right": "Nous mangeons à midi.",
+    "why": {
+     "en": "Without the e, g before o would sound hard.",
+     "de": "Ohne e klänge g vor o hart.",
+     "zh": "没有 e，g 在 o 前会读成硬音。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF003",
+    "label": "parlons",
+    "text": {
+     "en": "The endings are regular; only the stem spelling moves.",
+     "de": "Endungen regelmäßig, nur die Schreibung ändert sich.",
+     "zh": "词尾规则，只有词干拼写变化。"
+    }
+   }
+  }
+ ]
+}

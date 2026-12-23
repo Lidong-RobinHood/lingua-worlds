@@ -1,0 +1,825 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C27",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Turning clauses into nouns",
+  "de": "Sätze zu Nomen machen",
+  "zh": "把句子变成名词"
+ },
+ "purpose": {
+  "en": "Talk about actions as things and describe nouns with whole clauses: こと, の and clauses before a noun.",
+  "de": "Über Handlungen wie über Dinge sprechen und Nomen mit ganzen Sätzen beschreiben: こと, の und Sätze vor dem Nomen.",
+  "zh": "把行为当作事物来说，并用整个句子修饰名词：こと、の和定语从句。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Situation",
+    "de": "Lage",
+    "zh": "场合"
+   },
+   {
+    "tl": "こと"
+   },
+   {
+    "tl": "の"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "…は…です"
+    },
+    {
+     "en": "yes",
+     "de": "ja",
+     "zh": "可以"
+    },
+    {
+     "en": "no",
+     "de": "nein",
+     "zh": "不可以"
+    }
+   ],
+   [
+    {
+     "en": "see, hear",
+     "de": "sehen, hören",
+     "zh": "看、听"
+    },
+    {
+     "en": "no",
+     "de": "nein",
+     "zh": "不可以"
+    },
+    {
+     "en": "yes",
+     "de": "ja",
+     "zh": "可以"
+    }
+   ],
+   [
+    {
+     "tl": "好き・忘れる"
+    },
+    {
+     "en": "yes",
+     "de": "ja",
+     "zh": "可以"
+    },
+    {
+     "en": "yes, everyday",
+     "de": "ja, alltäglich",
+     "zh": "可以，更口语"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF044",
+   "label": "Vること",
+   "gist": {
+    "en": "Turns an action into a noun: “doing something”.",
+    "de": "Macht aus einer Handlung ein Nomen: „das Tun“.",
+    "zh": "把动作变成名词：“做某事”这件事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "こと"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun (topic)",
+       "de": "Nomen (Thema)",
+       "zh": "名词（主题）"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After は … です: hobbies, dreams, wishes, what matters",
+     "de": "Nach は … です: Hobbys, Träume, Wünsche, das Wichtige",
+     "zh": "用在“……は……です”里：爱好、梦想、愿望、重要的事"
+    },
+    {
+     "en": "Fits general facts and ideas, not something you are watching",
+     "de": "Passt zu allgemeinen Sachverhalten, nicht zu eben Beobachtetem",
+     "zh": "用于一般性的事情，不用于眼前看到的场面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF044#1",
+     "tl": "大切なのは、毎日同じ方法で検査することです。",
+     "tr": {
+      "en": "What matters is inspecting with the same method every day.",
+      "de": "Wichtig ist, jeden Tag mit derselben Methode zu prüfen.",
+      "zh": "重要的是每天用同样的方法检查。"
+     },
+     "clip": "aaa7170d8138b800874e8cf3adfa7ab1"
+    },
+    {
+     "ctx": "ja.gram.GF044#3",
+     "tl": "私の夢は、いつか自分の店を開くことなんだ。",
+     "tr": {
+      "en": "My dream is to open my own restaurant someday.",
+      "de": "Mein Traum ist es, eines Tages mein eigenes Restaurant zu eröffnen.",
+      "zh": "我的梦想是有一天开自己的店。"
+     },
+     "clip": "b14c83ea0bfb483dd475d0d637b4ed0d"
+    },
+    {
+     "ctx": "ja.gram.GF044#5",
+     "tl": "冬の楽しみは、温かい部屋で本を読むことです。",
+     "tr": {
+      "en": "My pleasure in winter is reading a book in a warm room.",
+      "de": "Im Winter freue ich mich darauf, in einem warmen Zimmer ein Buch zu lesen.",
+      "zh": "冬天的乐趣是在温暖的房间里看书。"
+     },
+     "clip": "3a7247444b68be6a62c96978f05c05dd"
+    }
+   ],
+   "match": [
+    "こと"
+   ],
+   "mistake": {
+    "wrong": "私の趣味は本を読むのです。",
+    "right": "私の趣味は本を読むことです。",
+    "why": {
+     "en": "Before です, when you say what something is, use こと, not の.",
+     "de": "Vor です, wenn du sagst, was etwas ist, steht こと, nicht の.",
+     "zh": "说明某事是什么时，です前面用こと，不用の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF047",
+    "label": "Vのが",
+    "text": {
+     "en": "の is for what you see, hear or feel happening; こと is for the idea of an action.",
+     "de": "の steht für das, was man sieht, hört oder spürt; こと für die Handlung als Begriff.",
+     "zh": "の指亲眼看到、听到、感到的事；こと指抽象意义上的行为。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF045",
+   "label": "V・A + N",
+   "gist": {
+    "en": "Describe a noun by putting a whole clause in front of it.",
+    "de": "Ein Nomen beschreiben: Der ganze Nebensatz steht davor.",
+    "zh": "把整个句子放在名词前面来修饰它。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "な"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No word for “that” or “which”: the clause touches the noun",
+     "de": "Kein Relativpronomen: Der Satzteil steht direkt am Nomen",
+     "zh": "没有关系代词，修饰语直接接名词"
+    },
+    {
+     "en": "Verbs stay in the plain form: 撮る, 撮った, 撮っている",
+     "de": "Das Verb steht in der einfachen Form: 撮る, 撮った, 撮っている",
+     "zh": "动词用普通形：撮る、撮った、撮っている"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF045#1",
+     "tl": "この前撮った写真、みんなに送るね。",
+     "tr": {
+      "en": "I'll send everyone the photos I took the other day.",
+      "de": "Ich schicke allen die Fotos, die ich neulich gemacht habe.",
+      "zh": "我把前几天拍的照片发给大家哦。"
+     },
+     "clip": "14fbf2637e74e393d2c7316971702a1e"
+    },
+    {
+     "ctx": "ja.gram.GF045#2",
+     "tl": "先週届いた部品に、小さな傷がありました。",
+     "tr": {
+      "en": "There were small scratches on the parts that arrived last week.",
+      "de": "An den Teilen, die letzte Woche ankamen, waren kleine Kratzer.",
+      "zh": "上周到的零件上有小划痕。"
+     },
+     "clip": "e28caf17307c90f6b8693e39009fc4f2"
+    },
+    {
+     "ctx": "ja.gram.GF045#7",
+     "tl": "駅の前にあるパン屋は、朝七時から開いています。",
+     "tr": {
+      "en": "The bakery in front of the station opens at seven in the morning.",
+      "de": "Die Bäckerei vor dem Bahnhof hat ab sieben Uhr morgens geöffnet.",
+      "zh": "车站前的那家面包店早上七点开门。"
+     },
+     "clip": "b8f50a4b8f7c42f4ba630efe9ad0f118"
+    }
+   ],
+   "match": [
+    "(撮った|届いた|ある|買った)(写真|部品|パン屋|本)"
+   ],
+   "mistake": {
+    "wrong": "昨日買ったの本はおもしろい。",
+    "right": "昨日買った本はおもしろい。",
+    "why": {
+     "en": "A verb joins the noun directly. の is not used like Chinese 的 here.",
+     "de": "Das Verb schließt direkt ans Nomen an. Ein の dazwischen wäre falsch.",
+     "zh": "动词直接接名词，这里不能像中文的“的”那样加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF049",
+    "label": "N が／の V + N",
+    "text": {
+     "en": "Inside this kind of clause, the doer takes が (or の), not は.",
+     "de": "Innerhalb dieses Satzteils bekommt der Handelnde が (oder の), nicht は.",
+     "zh": "这种修饰语里的动作主体用が（或の），不用は。"
+    }
+   },
+   "hook": {
+    "en": "Japanese builds the description first and names the thing last.",
+    "de": "Erst die Beschreibung, dann die Sache.",
+    "zh": "日语先描述，最后才说出名词。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF046",
+   "label": "大きいの・静かなの",
+   "gist": {
+    "en": "の stands in for a noun: “the big one”, “a quiet one”.",
+    "de": "の ersetzt ein Nomen: „das große“, „ein ruhiges“.",
+    "zh": "の代替名词：“大的”“安静的”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "tl": "の"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "なの"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use it when both sides already know which thing is meant",
+     "de": "Wenn beiden klar ist, um welche Sache es geht",
+     "zh": "双方都知道指的是什么东西时使用"
+    },
+    {
+     "en": "Handy for ordering and choosing: 一番安いの",
+     "de": "Praktisch beim Bestellen und Auswählen: 一番安いの",
+     "zh": "点单、挑东西时很方便：一番安いの"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF046#1",
+     "tl": "この箱じゃなくて、もっと大きいのを送ってほしいな。",
+     "tr": {
+      "en": "Not this box — I'd like them to send a bigger one.",
+      "de": "Nicht diese Kiste, ich hätte gern, dass sie eine größere schicken.",
+      "zh": "不要这个箱子，希望他们送个大一点的。"
+     },
+     "clip": "bafe85bf9151dc46a01a0fb7bacd6826"
+    },
+    {
+     "ctx": "ja.gram.GF046#3",
+     "tl": "コーヒーカップは、白いのと黒いのがありますよ。",
+     "tr": {
+      "en": "There are white coffee cups and black ones.",
+      "de": "Es gibt weiße und schwarze Kaffeetassen.",
+      "zh": "咖啡杯有白色的和黑色的哦。"
+     },
+     "clip": "d19d9ccadefe0571a3653b6878ccab96"
+    },
+    {
+     "ctx": "ja.gram.GF046#8",
+     "tl": "この傘は古くなったので、新しいのを買いました。",
+     "tr": {
+      "en": "This umbrella got old, so I bought a new one.",
+      "de": "Dieser Schirm war alt geworden, also habe ich einen neuen gekauft.",
+      "zh": "这把伞旧了，所以我买了一把新的。"
+     },
+     "clip": "6adaf2fcca0ea221ddcba2c82bb45fec"
+    }
+   ],
+   "match": [
+    "(いの|なの)"
+   ],
+   "mistake": {
+    "wrong": "赤いをください。",
+    "right": "赤いのをください。",
+    "why": {
+     "en": "An adjective cannot stand alone before を. Add の for “the … one”.",
+     "de": "Ein Adjektiv kann nicht allein vor を stehen. Mit の heißt es „das …“.",
+     "zh": "形容词不能单独接を，要加の表示“……的那个”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF044",
+    "label": "Vること",
+    "text": {
+     "en": "こと makes a noun from an action; this の replaces a thing you can pick.",
+     "de": "こと macht aus einer Handlung ein Nomen; dieses の ersetzt eine Sache.",
+     "zh": "こと把动作名词化；这个の代替某个具体东西。"
+    }
+   },
+   "note": {
+    "en": "Avoid の for a person you should be polite about: say 赤い服の方, not 赤いの.",
+    "de": "Für Personen, zu denen man höflich ist, kein の: lieber 赤い服の方.",
+    "zh": "需要礼貌对待的人不要用の指代，说赤い服の方，不说赤いの。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF047",
+   "label": "Vのが／Vのを",
+   "gist": {
+    "en": "の turns an event you see, hear or like into a noun.",
+    "de": "の macht aus Gesehenem, Gehörtem oder Gemochtem ein Nomen.",
+    "zh": "の把看到、听到或喜欢的事变成名词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "tl": "のが"
+     },
+     {
+      "tl": "聞こえる／好きだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "tl": "のを"
+     },
+     {
+      "tl": "見る／聞く"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With 見る, 見える, 聞く, 聞こえる: always の",
+     "de": "Bei 見る, 見える, 聞く, 聞こえる: immer の",
+     "zh": "与見る、見える、聞く、聞こえる搭配时一定用の"
+    },
+    {
+     "en": "With 好き, 上手, 忘れる: の is the everyday choice",
+     "de": "Bei 好き, 上手, 忘れる: の ist alltäglich",
+     "zh": "好き、上手、忘れる前，日常多用の"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF047#1",
+     "tl": "電話の向こうで、誰かが笑っているのが聞こえました。",
+     "tr": {
+      "en": "I could hear someone laughing on the other end of the line.",
+      "de": "Am anderen Ende der Leitung hörte ich jemanden lachen.",
+      "zh": "我听到电话那头有人在笑。"
+     },
+     "clip": "a520476ca5431784406557e0b9a435e8"
+    },
+    {
+     "ctx": "ja.gram.GF047#2",
+     "tl": "機械が動いているのを見るのが好きなんだ。",
+     "tr": {
+      "en": "I like watching the machines run.",
+      "de": "Ich schaue gern zu, wie die Maschinen laufen.",
+      "zh": "我喜欢看机器运转。"
+     },
+     "clip": "9d811d955dbd0fb96a31d6e559a27378"
+    },
+    {
+     "ctx": "ja.gram.GF047#5",
+     "tl": "隣の部屋で、誰かが歌うのが聞こえたよ。",
+     "tr": {
+      "en": "I heard someone singing in the next room.",
+      "de": "Ich habe jemanden im Nebenzimmer singen hören.",
+      "zh": "我听到隔壁房间有人在唱歌。"
+     },
+     "clip": "582bb75011a9ed89df2854add799c419"
+    }
+   ],
+   "match": [
+    "の(が|を)"
+   ],
+   "mistake": {
+    "wrong": "子どもが歌うことが聞こえる。",
+    "right": "子どもが歌うのが聞こえる。",
+    "why": {
+     "en": "What reaches your ears directly takes の. こと cannot be used here.",
+     "de": "Was man unmittelbar hört, bekommt の. こと geht hier nicht.",
+     "zh": "直接听到的场面用の，这里不能用こと。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF044",
+    "label": "Vること",
+    "text": {
+     "en": "こと names an action as an idea, as in 夢は店を開くことです.",
+     "de": "こと benennt eine Handlung als Idee, wie in 夢は店を開くことです.",
+     "zh": "こと把行为当作概念来说，如夢は店を開くことです。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF048",
+   "label": "お休み・答え・話",
+   "gist": {
+    "en": "Many verb stems are nouns of their own: 休む → 休み.",
+    "de": "Viele Verbstämme sind eigene Nomen: 休む → 休み.",
+    "zh": "很多动词的ます形词干本身就是名词：休む→休み。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "休み・答え・話・考え・帰り"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Treat them like any noun: add が, を, の, です",
+     "de": "Wie jedes Nomen verwenden: mit が, を, の, です",
+     "zh": "像普通名词一样接が、を、の、です"
+    },
+    {
+     "en": "Learn them as words; not every verb has one",
+     "de": "Als Wörter lernen; nicht jedes Verb bildet eines",
+     "zh": "当作单词来记，并非每个动词都能这样用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF048#2",
+     "tl": "仕事の帰りに、駅前の店で晩ご飯を食べました。",
+     "tr": {
+      "en": "On my way home from work, I had dinner at a restaurant by the station.",
+      "de": "Auf dem Heimweg von der Arbeit habe ich in einem Lokal am Bahnhof zu Abend gegessen.",
+      "zh": "下班回家路上，我在车站前的店里吃了晚饭。"
+     },
+     "clip": "a06a748b241f395e029aac177807a694"
+    },
+    {
+     "ctx": "ja.gram.GF048#3",
+     "tl": "店員さんの話が長くて、ちょっと疲れた。",
+     "tr": {
+      "en": "The shop assistant talked so long that I got a bit tired.",
+      "de": "Der Verkäufer hat so lange geredet, dass ich etwas müde wurde.",
+      "zh": "店员说了好久，我有点累了。"
+     },
+     "clip": "bf6ebd3119190520e41b8d327a574c8d"
+    },
+    {
+     "ctx": "ja.gram.GF048#5",
+     "tl": "近所の人の考えも、聞いてみたいです。",
+     "tr": {
+      "en": "I'd like to hear what the neighbours think too.",
+      "de": "Ich würde gern auch die Meinung der Nachbarn hören.",
+      "zh": "我也想听听邻居们的想法。"
+     },
+     "clip": "9208c8ebbec11878e5a480b9322aa3dd"
+    }
+   ],
+   "match": [
+    "(帰り|話|考え|答え)"
+   ],
+   "mistake": {
+    "wrong": "この問題の答えることを教えてください。",
+    "right": "この問題の答えを教えてください。",
+    "why": {
+     "en": "“The answer” already has its own noun, 答え. Do not build it with こと.",
+     "de": "Für „die Antwort“ gibt es das Nomen 答え. Nicht mit こと bilden.",
+     "zh": "“答案”已有名词答え，不要用こと来造。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF044",
+    "label": "Vること",
+    "text": {
+     "en": "答え is the answer itself; 答えること is the act of answering.",
+     "de": "答え ist die Antwort; 答えること ist das Antworten.",
+     "zh": "答え是答案；答えること是“回答”这个行为。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF049",
+   "label": "母の作った料理",
+   "gist": {
+    "en": "In a clause before a noun, the doer’s が can become の.",
+    "de": "Im Satzteil vor dem Nomen kann das が des Handelnden zu の werden.",
+    "zh": "在名词前的修饰语里，表示主体的が可以换成の。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "doer",
+       "de": "Handelnder",
+       "zh": "动作主体"
+      }
+     },
+     {
+      "tl": "が／の"
+     },
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "母が作った料理 and 母の作った料理 mean the same",
+     "de": "母が作った料理 und 母の作った料理 bedeuten dasselbe",
+     "zh": "母が作った料理和母の作った料理意思相同"
+    },
+    {
+     "en": "Keep が if an object with を sits in the clause",
+     "de": "Steht ein を-Objekt im Satzteil, bleibt es bei が",
+     "zh": "修饰语中有带を的宾语时，保持用が"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF049#1",
+     "tl": "私の買ったカメラは、とても使いやすいです。",
+     "tr": {
+      "en": "The camera I bought is very easy to use.",
+      "de": "Die Kamera, die ich gekauft habe, ist sehr leicht zu bedienen.",
+      "zh": "我买的相机非常好用。"
+     },
+     "clip": "8c0634641af57e5269701a6a1a26271a"
+    },
+    {
+     "ctx": "ja.gram.GF049#2",
+     "tl": "昨日田中さんの送った荷物が、もう届きました。",
+     "tr": {
+      "en": "The package Mr Tanaka sent yesterday has already arrived.",
+      "de": "Das Paket, das Herr Tanaka gestern geschickt hat, ist schon angekommen.",
+      "zh": "田中昨天寄的包裹已经到了。"
+     },
+     "clip": "b94d6aff10767a0215ca622c95fc6c30"
+    },
+    {
+     "ctx": "ja.gram.GF049#5",
+     "tl": "雨の降る日は、電車がよく遅れます。",
+     "tr": {
+      "en": "On days when it rains, the trains are often late.",
+      "de": "An Regentagen haben die Züge oft Verspätung.",
+      "zh": "下雨的日子，电车经常晚点。"
+     },
+     "clip": "1c72b44c7b0bdf3f1ac024b2cdbf2dca"
+    }
+   ],
+   "match": [
+    "の(買った|送った|降る|作った)"
+   ],
+   "mistake": {
+    "wrong": "これは母は作った料理です。",
+    "right": "これは母の作った料理です。",
+    "why": {
+     "en": "は marks the topic of the whole sentence. Inside the description use が or の.",
+     "de": "は markiert das Thema des ganzen Satzes. In der Beschreibung steht が oder の.",
+     "zh": "は提示整个句子的主题；修饰语内部要用が或の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF045",
+    "label": "V・A + N",
+    "text": {
+     "en": "Same pattern: a clause before a noun. Here the point is how to mark who acts.",
+     "de": "Dasselbe Muster; hier geht es darum, wie man den Handelnden markiert.",
+     "zh": "结构相同，这里要注意的是主体用什么助词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF050",
+   "label": "Vのは N だ",
+   "gist": {
+    "en": "Put one piece of news in the spotlight: “What … is N.”",
+    "de": "Eine Information hervorheben: „Was …, ist N.“",
+    "zh": "把某个信息突出出来：“……的是N”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satzteil",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "のは"
+     },
+     {
+      "slot": {
+       "en": "key information",
+       "de": "Kernaussage",
+       "zh": "要强调的部分"
+      }
+     },
+     {
+      "tl": "です／だ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stress a time, place, person, thing or reason",
+     "de": "Zeit, Ort, Person, Sache oder Grund betonen",
+     "zh": "用来强调时间、地点、人、事物或原因"
+    },
+    {
+     "en": "が and を of the key part drop; から can stay: 遅れたからです",
+     "de": "が und を fallen weg; から kann bleiben: 遅れたからです",
+     "zh": "要强调部分的が、を省略；から可以保留"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF050#1",
+     "tl": "生産が遅れたのは、部品の到着が遅れたからです。",
+     "tr": {
+      "en": "The reason production was delayed is that the parts arrived late.",
+      "de": "Die Produktion hat sich verzögert, weil die Teile zu spät ankamen.",
+      "zh": "生产之所以延误，是因为零件到货晚了。"
+     },
+     "clip": "b9b98d1806953d457ab71ef44d70f099"
+    },
+    {
+     "ctx": "ja.gram.GF050#3",
+     "tl": "週末にいちばん楽しかったのは、みんなでバーベキューしたことだね。",
+     "tr": {
+      "en": "The most fun part of the weekend was having a barbecue together.",
+      "de": "Am meisten Spaß hat am Wochenende das gemeinsame Grillen gemacht.",
+      "zh": "周末最开心的是大家一起烧烤。"
+     },
+     "clip": "c8e9eab71ccb9c683d7e3f15860a13ea"
+    },
+    {
+     "ctx": "ja.gram.GF050#5",
+     "tl": "予約が取れたのは、二週間後の金曜日でした。",
+     "tr": {
+      "en": "The appointment I managed to get was for a Friday two weeks later.",
+      "de": "Der Termin, den ich bekommen konnte, war an einem Freitag zwei Wochen später.",
+      "zh": "约到的是两周后的星期五。"
+     },
+     "clip": "bcacc341df79037ad6c07df88086a45c"
+    }
+   ],
+   "match": [
+    "のは"
+   ],
+   "mistake": {
+    "wrong": "彼が来たことは三時だった。",
+    "right": "彼が来たのは三時だった。",
+    "why": {
+     "en": "To pick out the time, place or person, use のは. ことは does not do this.",
+     "de": "Um Zeit, Ort oder Person hervorzuheben, nimm のは. ことは kann das nicht.",
+     "zh": "要突出时间、地点或人时用のは，ことは没有这个功能。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF047",
+    "label": "Vのが",
+    "text": {
+     "en": "Vのが聞こえる just reports an event; のは…だ singles out the last part.",
+     "de": "Vのが聞こえる berichtet ein Ereignis; のは…だ hebt den letzten Teil hervor.",
+     "zh": "のが只是叙述事情；のは……だ突出后面的部分。"
+    }
+   }
+  }
+ ]
+}

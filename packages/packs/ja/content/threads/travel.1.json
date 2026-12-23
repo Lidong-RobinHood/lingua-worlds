@@ -1,0 +1,1267 @@
+{
+ "version": 1,
+ "topic": "travel",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "ryokou-shita",
+   "level": "A1",
+   "title": [
+    "旅行に行った",
+    "A trip I made",
+    "Eine Reise, die ich gemacht habe",
+    "去旅行了"
+   ],
+   "opener": {
+    "examples": [
+     "去年、旅行しました",
+     "旅行に行きました",
+     "夏に旅行をしました",
+     "先月、旅行をしました",
+     "旅行から帰りました",
+     "友だちと旅行しました",
+     "きょねん、りょこうしました",
+     "去年、海外に行きました",
+     "この前、旅行に行きました"
+    ],
+    "react": [
+     [
+      "旅行ですか。いいなあ！私も行きたいです。",
+      "A trip? How nice! I want to go too.",
+      "Eine Reise? Wie schön! Da will ich auch hin.",
+      "去旅行了？真好！我也想去。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "旅行",
+      "旅",
+      "りょこう",
+      "行ってきました",
+      "たび"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どこに行きましたか？",
+       "Where did you go?",
+       "Wohin bist du gefahren?",
+       "去了哪里？"
+      ]
+     ],
+     "again": [
+      [
+       "行き先は、どこでしたか？",
+       "What was the destination?",
+       "Was war das Ziel?",
+       "目的地是哪里？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "japan",
+       "examples": [
+        "日本です",
+        "国内です",
+        "京都です",
+        "北海道です",
+        "沖縄です",
+        "日本の北です",
+        "にほんです",
+        "北海道",
+        "日本の北",
+        "にほん"
+       ],
+       "react": [
+        [
+         "国内も、まだ知らない所ばかりです。",
+         "Even here there is so much I have not seen.",
+         "Auch hier gibt es so viel, was ich nicht kenne.",
+         "就算是国内，我没去过的地方也很多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "abroad",
+       "examples": [
+        "外国です",
+        "アメリカです",
+        "ヨーロッパです",
+        "フランスです",
+        "韓国です",
+        "海外です",
+        "がいこくです",
+        "アメリカ",
+        "ヨーロッパ",
+        "フランス",
+        "がいこく"
+       ],
+       "react": [
+        [
+         "わあ、遠くまで行きましたね。",
+         "Wow, you went a long way.",
+         "Oh, da warst du weit weg.",
+         "哇，去得真远。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "near",
+       "examples": [
+        "近くです",
+        "隣の町です",
+        "近いところです",
+        "日帰りです",
+        "海です",
+        "山です",
+        "ちかくです",
+        "隣の町",
+        "近いところ",
+        "日帰り",
+        "ちかく"
+       ],
+       "react": [
+        [
+         "近い旅、私も好きです。荷物が軽いです。",
+         "I like short trips too. Light bags.",
+         "Kurze Reisen mag ich auch. Wenig Gepäck.",
+         "我也喜欢近处的旅行。行李很轻。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は、メキシコのいとこの町に行きました。",
+       "I went to my cousin's town in Mexico.",
+       "Ich bin in die Stadt meiner Cousine in Mexiko gefahren.",
+       "我去了在墨西哥的表亲所在的城市。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、メキシコのいとこの町に行きました。",
+       "I went to my cousin's town in Mexico.",
+       "Ich war in der Stadt meines Cousins in Mexiko.",
+       "我去了墨西哥表亲住的小城。"
+      ],
+      [
+       "あとで、地図を見てみますね。",
+       "I will look at the map later.",
+       "Ich schaue nachher auf die Karte.",
+       "我待会儿看看地图。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれと行きましたか？",
+       "Who did you go with?",
+       "Mit wem bist du gefahren?",
+       "和谁一起去的？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで行きましたか？",
+       "Did you go alone?",
+       "Bist du allein gefahren?",
+       "是一个人去的吗？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で行きました",
+        "ひとりで行きました",
+        "自分だけです",
+        "はい、ひとりです",
+        "はい",
+        "一人旅です",
+        "ひとり",
+        "自分だけ",
+        "一人旅"
+       ],
+       "react": [
+        [
+         "私もひとり旅でした。自由ですよね。",
+         "I travelled alone too. You are so free.",
+         "Ich war auch allein unterwegs. So frei.",
+         "我也是一个人旅行。很自由呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "友だちと行きました",
+        "家族です",
+        "家族と行きました",
+        "いっしょに行きました",
+        "いいえ",
+        "みんなです",
+        "友だち",
+        "みんな"
+       ],
+       "react": [
+        [
+         "おしゃべりだけで、楽しい旅ですね。",
+         "The chatting alone makes it fun.",
+         "Schon das Reden macht so eine Reise schön.",
+         "光聊天就是开心的旅行了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私はひとりで行きました。",
+       "I went alone.",
+       "Ich bin allein gefahren.",
+       "我一个人去的。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、ひとりだと、よく道に迷います。",
+       "When I am alone, I often get lost.",
+       "Allein verlaufe ich mich oft.",
+       "我一个人时经常迷路。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "何がいちばん楽しかったですか？",
+       "What was the most fun?",
+       "Was hat am meisten Spaß gemacht?",
+       "什么最开心？"
+      ]
+     ],
+     "again": [
+      [
+       "いちばんの思い出は、何ですか？",
+       "What is the best memory?",
+       "Was ist die schönste Erinnerung?",
+       "最好的回忆是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "食べ物です",
+        "ごはんです",
+        "おいしいものです",
+        "料理です",
+        "食事です",
+        "お菓子です",
+        "たべものです",
+        "食べ物",
+        "ごはん",
+        "おいしいもの",
+        "お菓子",
+        "たべもの"
+       ],
+       "react": [
+        [
+         "旅のごはんは、忘れませんよね。",
+         "You never forget the food on a trip.",
+         "Das Essen auf Reisen vergisst man nie.",
+         "旅途中的饭菜忘不了呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "view",
+       "examples": [
+        "景色です",
+        "きれいな景色です",
+        "海です",
+        "山です",
+        "夕日です",
+        "町です",
+        "けしきです",
+        "きれいな景色",
+        "けしき"
+       ],
+       "react": [
+        [
+         "写真を見せてほしいです。",
+         "I would love to see your photos.",
+         "Ich würde gern deine Fotos sehen.",
+         "真想看看你的照片。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "人です",
+        "出会った人です",
+        "友だちです",
+        "家族と会ったことです",
+        "話したことです",
+        "ひとです",
+        "出会った人",
+        "友だち",
+        "家族と会ったこと",
+        "話したこと"
+       ],
+       "react": [
+        [
+         "いい出会いでしたね。いいなあ！",
+         "What a nice encounter. Lucky you!",
+         "Eine schöne Begegnung. Wie schön!",
+         "真是美好的相遇。真好！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "散歩です",
+        "歩いたことです",
+        "歩くことです",
+        "町を散歩したことです",
+        "さんぽです",
+        "歩いたこと",
+        "歩くこと",
+        "町を散歩したこと",
+        "さんぽ"
+       ],
+       "react": [
+        [
+         "靴にも、お礼を言いたいですね。",
+         "Your shoes deserve a thank you too.",
+         "Deinen Schuhen muss man auch danken.",
+         "也该谢谢鞋子呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "いとこと食べた朝ごはんが、いちばん楽しかったです。",
+       "The breakfast I ate with my cousin was the most fun.",
+       "Das Frühstück mit meiner Cousine hat am meisten Spaß gemacht.",
+       "我和表亲一起吃的早饭最开心。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、いとこと食べた朝ごはんです。",
+       "For me it was breakfast with my cousin.",
+       "Bei mir war es das Frühstück mit meinem Cousin.",
+       "我是跟表亲一起吃的早饭。"
+      ],
+      [
+       "いい旅だったんですね。",
+       "It was a good trip, then.",
+       "Das war also eine schöne Reise.",
+       "真是一趟好旅行呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "densha",
+   "level": "A1",
+   "title": [
+    "電車",
+    "The train",
+    "Der Zug",
+    "电车"
+   ],
+   "opener": {
+    "examples": [
+     "電車が好きです",
+     "電車に乗ります",
+     "電車で行きます",
+     "電車の旅が好きです",
+     "でんしゃがすきです",
+     "電車は便利です",
+     "電車で旅行します",
+     "電車に乗るのが好きです",
+     "新幹線に乗りました"
+    ],
+    "react": [
+     [
+      "電車、いいですよね。私も好きです。",
+      "Trains are great. I like them too.",
+      "Züge sind toll. Ich mag sie auch.",
+      "电车真好。我也喜欢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "電車",
+      "でんしゃ",
+      "列車",
+      "新幹線",
+      "汽車",
+      "れっしゃ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "電車の中で、座りますか？",
+       "Do you sit on the train?",
+       "Sitzt du im Zug?",
+       "在电车里会坐下吗？"
+      ]
+     ],
+     "again": [
+      [
+       "座れたら、座りますか？",
+       "If you can, do you sit?",
+       "Setzt du dich, wenn du kannst?",
+       "有座位的话，会坐吗？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "sit",
+       "examples": [
+        "はい、座ります",
+        "はい",
+        "座ります",
+        "座りたいです",
+        "いつも座ります",
+        "すわります",
+        "座れたら座ります",
+        "座りたい"
+       ],
+       "react": [
+        [
+         "座れると、うれしいですよね。",
+         "It is so nice to get a seat.",
+         "Ein Sitzplatz ist immer eine Freude.",
+         "有座位就很高兴呢。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "stand",
+       "examples": [
+        "いいえ",
+        "立ちます",
+        "立っています",
+        "立つほうが好きです",
+        "ドアのそばです",
+        "たちます",
+        "どちらでもいいです",
+        "立つほうが好き",
+        "ドアのそば",
+        "どちらでもいい"
+       ],
+       "react": [
+        [
+         "元気ですね。私は、すぐ席をさがします。",
+         "What energy. I look for a seat at once.",
+         "So fit. Ich suche gleich einen Platz.",
+         "真有精神。我一上车就找座位。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "座れたら、窓のそばに座ります。",
+       "If I get a seat, I sit by the window.",
+       "Wenn ich einen Platz bekomme, setze ich mich ans Fenster.",
+       "有座位的话，我会坐在窗边。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、いつも窓の席をねらいます。",
+       "I always go for the window seat.",
+       "Ich habe es immer auf den Fensterplatz abgesehen.",
+       "我总是盯着靠窗的座位。"
+      ],
+      [
+       "こむ時間は、たいへんですよね。",
+       "It is tough when it is crowded.",
+       "Wenn es voll ist, ist es anstrengend.",
+       "挤的时候很辛苦呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "窓のそばが、好きですか？",
+       "Do you like the window seat?",
+       "Magst du den Fensterplatz?",
+       "喜欢靠窗的位置吗？"
+      ]
+     ],
+     "again": [
+      [
+       "窓のそばと通路、どちらが好きですか？",
+       "Window or aisle, which do you prefer?",
+       "Fenster oder Gang, was gefällt dir besser?",
+       "靠窗和靠走道，更喜欢哪个？"
+      ]
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "window",
+       "examples": [
+        "はい、好きです",
+        "はい",
+        "窓です",
+        "窓のそばです",
+        "窓が好きです",
+        "景色が見えるから好きです",
+        "まどです",
+        "窓のそば",
+        "窓が好き",
+        "景色が見えるから好き"
+       ],
+       "react": [
+        [
+         "仲間ですね。席は私がゆずりますよ。",
+         "We are alike. You may have the seat.",
+         "Wie ich. Den Platz überlasse ich dir.",
+         "我们一样呢。座位我让给你。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "aisle",
+       "examples": [
+        "いいえ",
+        "通路です",
+        "通路のほうです",
+        "どちらでもいいです",
+        "通路が好きです",
+        "つうろです",
+        "出やすいからです",
+        "通路のほう",
+        "どちらでもいい",
+        "通路が好き",
+        "つうろ",
+        "出やすいから"
+       ],
+       "react": [
+        [
+         "ふふ、じゃあ、いっしょに座れますね。",
+         "Hehe, then we can sit together.",
+         "Hihi, dann können wir zusammensitzen.",
+         "呵呵，那我们可以坐一起了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "窓のそばが好きです。景色が動きます。",
+       "I like the window seat. The scenery moves.",
+       "Ich mag den Fensterplatz. Die Landschaft bewegt sich.",
+       "我喜欢靠窗，景色会动起来。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、窓の外を見て、駅を忘れます。",
+       "I look out of the window and forget my stop.",
+       "Ich schaue raus und vergesse meine Station.",
+       "我看着窗外就忘了到站。"
+      ],
+      [
+       "どの席でも、旅は楽しいですよね。",
+       "Any seat is fine on a trip.",
+       "Auf Reisen ist jeder Platz schön.",
+       "坐哪儿旅行都开心。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "電車で、何を食べますか？",
+       "What do you eat on the train?",
+       "Was isst du im Zug?",
+       "在电车上吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "電車の中で、食べたり飲んだりしますか？",
+       "Do you eat or drink on the train?",
+       "Isst oder trinkst du im Zug?",
+       "在电车里会吃喝东西吗？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "bento",
+       "examples": [
+        "お弁当です",
+        "駅弁です",
+        "おにぎりです",
+        "サンドイッチです",
+        "弁当です",
+        "えきべんです",
+        "ごはんです",
+        "お弁当",
+        "おにぎり",
+        "サンドイッチ",
+        "えきべん",
+        "ごはん"
+       ],
+       "react": [
+        [
+         "あれは、旅の味ですよね。食べたいです。",
+         "That is the taste of travel. I want some.",
+         "Das ist der Geschmack des Reisens. Ich will auch.",
+         "那就是旅行的味道。我也想吃。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "snack",
+       "examples": [
+        "お菓子です",
+        "飲み物です",
+        "お茶です",
+        "コーヒーです",
+        "ジュースです",
+        "おかしです",
+        "チョコレートです",
+        "お菓子",
+        "飲み物",
+        "コーヒー",
+        "ジュース",
+        "おかし",
+        "チョコレート"
+       ],
+       "react": [
+        [
+         "私は、小さなおせんべいです。",
+         "For me it is little rice crackers.",
+         "Bei mir sind es kleine Reiscracker.",
+         "我是带小仙贝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "何も食べません",
+        "食べません",
+        "飲みません",
+        "何もないです",
+        "食べないです",
+        "なにもです",
+        "いいえ",
+        "何もない",
+        "食べない",
+        "なにも"
+       ],
+       "react": [
+        [
+         "着いてからの楽しみですね。",
+         "Something to look forward to on arrival.",
+         "Dann freut man sich aufs Ankommen.",
+         "留到下车后再享受呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "水筒のお茶と、小さなおせんべいです。",
+       "I bring tea in a flask and a few small rice crackers.",
+       "Ich nehme Tee in der Thermoskanne und ein paar Reiscracker mit.",
+       "我带一壶茶和几片小煎饼。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、水筒のお茶をいつも持っていきます。",
+       "I always bring tea in a flask.",
+       "Ich nehme immer Tee in der Thermosflasche mit.",
+       "我总是带一壶茶。"
+      ],
+      [
+       "旅に行きたくなってきました。",
+       "Now I feel like travelling.",
+       "Jetzt habe ich Reiselust.",
+       "我都想去旅行了。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nimotsu",
+   "level": "A1",
+   "title": [
+    "旅の荷物",
+    "Luggage",
+    "Das Gepäck",
+    "旅行的行李"
+   ],
+   "opener": {
+    "examples": [
+     "荷物が多いです",
+     "荷物は少ないです",
+     "小さいかばんで行きます",
+     "大きいスーツケースです",
+     "荷造りをします",
+     "旅行の荷物です",
+     "にもつがおもい",
+     "リュックで行きます",
+     "荷物を作ります"
+    ],
+    "react": [
+     [
+      "荷物の話、旅の前みたいで楽しいです。",
+      "Talking about luggage feels like before a trip.",
+      "Über Gepäck zu reden, ist wie vor einer Reise.",
+      "聊行李，像要出发旅行一样开心。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "荷物",
+      "にもつ",
+      "荷造り",
+      "スーツケース",
+      "かばん",
+      "リュック",
+      "にづくり"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "かばんは、大きいですか？",
+       "Is your bag big?",
+       "Ist deine Tasche groß?",
+       "包大吗？"
+      ]
+     ],
+     "again": [
+      [
+       "大きいかばんですか、小さいかばんですか？",
+       "A big bag or a small one?",
+       "Eine große oder eine kleine Tasche?",
+       "是大包还是小包？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "大きいです",
+        "おおきいです",
+        "大きいスーツケースです",
+        "とても大きいです",
+        "重いです",
+        "たくさん入ります",
+        "大きなかばんです",
+        "大きい",
+        "おおきい",
+        "大きいスーツケース",
+        "とても大きい",
+        "大きなかばん"
+       ],
+       "react": [
+        [
+         "おみやげも、たくさん入りますね。",
+         "Lots of room for souvenirs.",
+         "Da passen viele Andenken rein.",
+         "能装好多礼物呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "小さいです",
+        "ちいさいです",
+        "小さいリュックです",
+        "軽いです",
+        "小さなかばんです",
+        "リュックだけです",
+        "身軽です",
+        "小さい",
+        "ちいさい",
+        "小さいリュック",
+        "小さなかばん",
+        "リュックだけ"
+       ],
+       "react": [
+        [
+         "私もです。階段で楽ですよね。",
+         "Me too. It is easy on the stairs.",
+         "Ich auch. Auf Treppen ist das bequem.",
+         "我也是。爬楼梯很轻松。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "ふつうです",
+        "中くらいです",
+        "ちょうどいいです",
+        "まあまあです",
+        "いろいろです",
+        "旅によります",
+        "たびによります",
+        "ふつう",
+        "中くらい",
+        "ちょうどいい",
+        "まあまあ",
+        "いろいろ"
+       ],
+       "react": [
+        [
+         "それくらいが、使いやすいですね。",
+         "That size is handy.",
+         "Die Größe ist praktisch.",
+         "这样最好用。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "いつも小さいかばんで行きます。",
+       "I always travel with a small bag.",
+       "Ich reise immer mit einer kleinen Tasche.",
+       "我总是带小包出门。"
+      ]
+     ],
+     "taken": [
+      [
+       "私のかばんは小さいのに、すぐ重くなります。",
+       "My bag is small, but it soon gets heavy.",
+       "Meine Tasche ist klein, wird aber schnell schwer.",
+       "我的包虽小，却很快就重了。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いつも入れるものは、何ですか？",
+       "What do you always pack?",
+       "Was packst du immer ein?",
+       "总是放进去的东西是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "必ず持っていくものは、何ですか？",
+       "What do you always take?",
+       "Was nimmst du auf jeden Fall mit?",
+       "一定会带的东西是什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "clothes",
+       "examples": [
+        "服です",
+        "着替えです",
+        "くつ下です",
+        "下着です",
+        "上着です",
+        "かさです",
+        "きがえです",
+        "着替え",
+        "くつ下",
+        "きがえ"
+       ],
+       "react": [
+        [
+         "私は、くつ下を多く入れてしまいます。",
+         "I always pack too many socks.",
+         "Ich packe immer zu viele Socken ein.",
+         "我总是多带袜子。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "book",
+       "examples": [
+        "本です",
+        "ノートです",
+        "地図です",
+        "ペンです",
+        "日記です",
+        "ほんです",
+        "カメラです",
+        "ノート",
+        "カメラ"
+       ],
+       "react": [
+        [
+         "重くても、持っていきたいですよね。",
+         "Even if it is heavy, you want it with you.",
+         "Auch wenn es schwer ist, will man es dabeihaben.",
+         "就算重，也想带着呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "gadget",
+       "examples": [
+        "スマホです",
+        "充電器です",
+        "携帯です",
+        "パソコンです",
+        "充電のコードです",
+        "イヤホンです",
+        "じゅうでんきです",
+        "スマホ",
+        "充電器",
+        "パソコン",
+        "充電のコード",
+        "イヤホン",
+        "じゅうでんき"
+       ],
+       "react": [
+        [
+         "忘れたら、大あわてですよね。",
+         "Without it you would panic.",
+         "Ohne das gerät man in Panik.",
+         "忘了带就慌了呢。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "祖母の日記と、お茶の缶を入れます。",
+       "I pack my grandmother's diary and a tin of tea.",
+       "Ich packe das Tagebuch meiner Großmutter und eine Teedose ein.",
+       "我会放进奶奶的日记和一罐茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、お茶の缶がないと落ち着きません。",
+       "I am not at ease without my tin of tea.",
+       "Ohne meine Teedose bin ich unruhig.",
+       "我不带茶叶罐就不安心。"
+      ],
+      [
+       "それがあれば、どこでも安心ですね。",
+       "With that you feel at home anywhere.",
+       "Damit fühlt man sich überall wohl.",
+       "有了它，到哪儿都安心。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "忘れ物をしますか？",
+       "Do you forget things?",
+       "Vergisst du Sachen?",
+       "会忘东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "旅で、忘れ物はありますか？",
+       "Do you forget things on trips?",
+       "Vergisst du auf Reisen etwas?",
+       "旅行时会有落下的东西吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、よくします",
+        "はい",
+        "よくします",
+        "ときどきします",
+        "します",
+        "あります",
+        "たまにあります"
+       ],
+       "react": [
+        [
+         "私は傘です。何本なくしたことか、分かりません。",
+         "For me it is umbrellas. I have lost count.",
+         "Bei mir sind es Schirme. Ich zähle nicht mehr mit.",
+         "我是伞。都不知丢了几把。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "しません",
+        "ありません",
+        "あまりしません",
+        "めったにしません",
+        "一度もありません",
+        "ぜんぜんしません"
+       ],
+       "react": [
+        [
+         "すごい！荷物を作ってほしいです。",
+         "Amazing! I wish you would pack for me.",
+         "Toll! Pack bitte auch für mich.",
+         "真厉害！真想请你帮我收拾行李。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "ときどき傘を忘れます。",
+       "Now and then I forget my umbrella.",
+       "Manchmal vergesse ich meinen Regenschirm.",
+       "我偶尔会忘记带伞。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、傘をわすれて、よくぬれています。",
+       "I forget my umbrella and often get wet.",
+       "Ich vergesse den Schirm und werde oft nass.",
+       "我忘带伞，常常淋湿。"
+      ],
+      [
+       "切符とお金があれば、なんとかなりますね。",
+       "With a ticket and money you will manage.",
+       "Mit Ticket und Geld kommt man durch.",
+       "有票有钱，总有办法的。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1387 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "gratin-du-dimanche",
+   "level": "A2",
+   "title": [
+    "Un gratin",
+    "A gratin",
+    "Ein Gratin",
+    "一道焗菜"
+   ],
+   "opener": {
+    "examples": [
+     "je fais un gratin dimanche",
+     "dimanche je prépare un gratin",
+     "j’ai fait un gratin hier",
+     "je veux apprendre à faire un gratin",
+     "ce soir je fais un gratin",
+     "j’adore faire des gratins",
+     "j’ai mis un gratin au four",
+     "on mange un gratin ce soir"
+    ],
+    "react": [
+     [
+      "Oh, j’ai faim rien qu’à lire ça !",
+      "Oh, I am hungry just reading that!",
+      "Oh, ich habe schon beim Lesen Hunger!",
+      "哦，光是看到这句我就饿了！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "gratin",
+      "gratins"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu mets quoi dedans ?",
+       "And what do you put in it?",
+       "Und was kommt bei dir rein?",
+       "你在里面放什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un gratin de pommes de terre, ou de légumes ?",
+       "Is it a potato gratin or a vegetable one?",
+       "Ist das ein Kartoffelgratin oder eins mit Gemüse?",
+       "是土豆焗菜，还是蔬菜的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "potato",
+       "examples": [
+        "avec des pommes de terre",
+        "des pommes de terre",
+        "un gratin dauphinois",
+        "avec des patates",
+        "pommes de terre et crème",
+        "avec du fromage et des pommes de terre"
+       ],
+       "react": [
+        [
+         "Le meilleur ! Moi, je veux toujours le coin bien doré.",
+         "The best! I always want the nice golden corner.",
+         "Das beste! Ich will immer die knusprige Ecke.",
+         "最好吃的那种！我总想要烤得金黄的那个角。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "avec des légumes",
+        "des courgettes",
+        "des endives",
+        "du chou-fleur",
+        "avec des poireaux",
+        "avec des épinards"
+       ],
+       "react": [
+        [
+         "Oh, ça me plaît, et avec du fromage dessus, tout le monde en reprend.",
+         "Oh, I like that, and with cheese on top everybody has seconds.",
+         "Oh, das gefällt mir, und mit Käse drauf nehmen alle nach.",
+         "哦，我喜欢，上面撒点奶酪，大家都会再来一份。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pasta",
+       "examples": [
+        "des pâtes",
+        "un gratin de pâtes",
+        "avec du jambon",
+        "avec de la viande",
+        "du poisson",
+        "avec du poulet"
+       ],
+       "react": [
+        [
+         "Ah, là, personne ne sort de table avec la faim !",
+         "Ah, nobody leaves the table hungry with that!",
+         "Ah, da steht keiner hungrig vom Tisch auf!",
+         "啊，这个保证谁都吃得饱饱的！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "je ne sais pas",
+        "je ne sais pas encore",
+        "pas encore décidé",
+        "je n’ai pas de recette"
+       ],
+       "react": [
+        [
+         "Regarde dans le frigo, un gratin, ça accepte tout !",
+         "Look in the fridge, a gratin takes anything!",
+         "Schau in den Kühlschrank, in ein Gratin passt alles!",
+         "看看冰箱里有什么，焗菜什么都能放！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Moi, l’hiver, c’est pommes de terre et crème. Beaucoup de crème !",
+       "For me in winter it is potatoes and cream. Lots of cream!",
+       "Bei mir im Winter Kartoffeln und Sahne. Viel Sahne!",
+       "冬天我就放土豆和奶油，好多奶油！"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "taken": [
+      [
+       "Oh, je vais essayer comme ça, un de ces dimanches.",
+       "Oh, I will try it like that one of these Sundays.",
+       "Oh, so probiere ich das mal an einem Sonntag.",
+       "哦，哪个星期天我也这样试试。"
+      ],
+      [
+       "Avec un peu de fromage par-dessus, je dis oui à tout !",
+       "With a little cheese on top, I say yes to anything!",
+       "Mit ein bisschen Käse obendrauf sage ich zu allem Ja!",
+       "上面撒点奶酪，我什么都爱吃！"
+      ],
+      [
+       "Et l’odeur dans toute la maison, c’est presque le meilleur.",
+       "And the smell all over the house is almost the best part.",
+       "Und der Duft im ganzen Haus ist fast das Beste.",
+       "满屋子的香味，几乎是最棒的部分。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu le partages avec qui ?",
+       "And who do you share it with?",
+       "Und mit wem teilst du es?",
+       "你跟谁一起吃？"
+      ]
+     ],
+     "again": [
+      [
+       "Il est pour toi, ou pour une grande table ?",
+       "Is it for you, or for a big table?",
+       "Ist es für dich oder für eine große Runde?",
+       "是你自己吃，还是一大桌人吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "group",
+       "examples": [
+        "avec ma famille",
+        "avec mes amis",
+        "avec mes parents",
+        "avec des amis",
+        "avec mon copain",
+        "avec ma copine",
+        "avec mes collègues"
+       ],
+       "react": [
+        [
+         "Ils ont de la chance, tes invités !",
+         "Your guests are lucky!",
+         "Deine Gäste haben Glück!",
+         "你的客人真有口福！"
+        ]
+       ],
+       "next": "s3",
+       "facts": [
+        "gratin-company"
+       ]
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "tout seul",
+        "seul",
+        "toute seule",
+        "pour moi seul",
+        "pour moi seule",
+        "je mange seul"
+       ],
+       "react": [
+        [
+         "Et demain midi, il sera encore meilleur !",
+         "And tomorrow lunchtime it will be even better!",
+         "Und morgen Mittag schmeckt es noch besser!",
+         "明天中午吃，味道更好！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "guest",
+       "examples": [
+        "mon patron vient",
+        "ma belle-mère vient",
+        "ma tante vient",
+        "j’invite mes voisins",
+        "mon frère vient"
+       ],
+       "react": [
+        [
+         "Oh là là, alors, il ne faut pas le brûler !",
+         "Oh dear, then you must not burn it!",
+         "Oh je, dann darf es nicht anbrennen!",
+         "哎呀，那可千万别烤糊了！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Chez mes parents, on est dix, et il n’en reste jamais une miette.",
+       "At my parents' there are ten of us, and there is never a crumb left.",
+       "Bei meinen Eltern sind wir zu zehnt, und es bleibt nie ein Krümel übrig.",
+       "在我爸妈家我们有十个人，从来一点都不剩。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je peux être chez toi dans une heure, avec ma fourchette.",
+       "I can be at your place in an hour, with my fork.",
+       "In einer Stunde bin ich bei dir, mit meiner Gabel.",
+       "我一小时后就能带着叉子到你家。"
+      ],
+      [
+       "Un grand plat au milieu de la table, j’adore ça.",
+       "A big dish in the middle of the table, I love that.",
+       "Eine große Form mitten auf dem Tisch, das liebe ich.",
+       "桌子中间摆上一大盘，我最喜欢了。"
+      ],
+      [
+       "J’espère que tu gardes la plus belle part pour toi !",
+       "I hope you keep the best piece for yourself!",
+       "Ich hoffe, du behältst das schönste Stück für dich!",
+       "希望你把最好的那块留给自己！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu fais une salade avec ?",
+       "Do you make a salad to go with it?",
+       "Machst du einen Salat dazu?",
+       "你会配个沙拉吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a une salade verte à côté ?",
+       "Is there a green salad on the side?",
+       "Gibt es grünen Salat dazu?",
+       "旁边配绿叶沙拉吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "oui, toujours",
+        "oui",
+        "bien sûr",
+        "souvent",
+        "oui, une salade verte",
+        "avec une salade"
+       ],
+       "react": [
+        [
+         "Comme ça, on peut reprendre du gratin sans remords !",
+         "That way you can have more gratin without guilt!",
+         "So kann man ohne schlechtes Gewissen nachnehmen!",
+         "这样就能心安理得地再来一份焗菜了！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "non",
+        "pas toujours",
+        "rarement",
+        "jamais",
+        "non, juste le gratin",
+        "pas de salade"
+       ],
+       "react": [
+        [
+         "Tu as raison, ça laisse plus de place pour le gratin !",
+         "You are right, that leaves more room for the gratin!",
+         "Recht hast du, so bleibt mehr Platz fürs Gratin!",
+         "对，这样能多留点肚子吃焗菜！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, une salade verte, pour faire semblant de manger léger !",
+       "Yes, a green salad, to pretend it is a light meal!",
+       "Ja, grünen Salat, damit es wenigstens leicht aussieht!",
+       "配，来点绿叶沙拉，假装吃得清淡！"
+      ]
+     ],
+     "taken": [
+      [
+       "Et du bon pain pour finir le plat, bien sûr !",
+       "And good bread to wipe the dish clean, of course!",
+       "Und gutes Brot für den Rest in der Form, natürlich!",
+       "当然还要有好面包，把盘子蘸干净！"
+      ],
+      [
+       "Bon appétit, et pense à moi à la première bouchée !",
+       "Enjoy your meal, and think of me at the first bite!",
+       "Guten Appetit, und denk beim ersten Bissen an mich!",
+       "祝你好胃口，吃第一口时想想我！"
+      ],
+      [
+       "Je crois que je sais ce que je mange ce soir, maintenant.",
+       "I think I know what I am eating tonight now.",
+       "Jetzt weiß ich, glaube ich, was ich heute Abend esse.",
+       "我想我知道今晚吃什么了。"
+      ]
+     ]
+    }
+   ],
+   "recall": [
+    [
+     "gratin-company",
+     "Au fait, tout le monde a aimé ton gratin ?",
+     "By the way, did everybody like your gratin?",
+     "Übrigens, hat dein Gratin allen geschmeckt?",
+     "对了，大家都喜欢你做的焗菜吗？"
+    ]
+   ]
+  },
+  {
+   "id": "restaurant-hier",
+   "level": "A2",
+   "title": [
+    "Manger dehors",
+    "Eating out",
+    "Essen gehen",
+    "外出就餐"
+   ],
+   "opener": {
+    "examples": [
+     "hier j’ai dîné au restaurant",
+     "hier soir nous avons mangé dehors",
+     "je suis allé dans un nouveau restaurant",
+     "hier j’ai mangé dans une brasserie",
+     "on est sortis dîner hier",
+     "hier soir on a dîné au restaurant",
+     "hier midi j’ai mangé au restaurant",
+     "hier je suis allé au restaurant",
+     "samedi dernier je suis allée au restaurant",
+     "hier soir on est allés au restaurant"
+    ],
+    "react": [
+     [
+      "Oh, ça fait du bien, de se faire servir !",
+      "Oh, it is so nice to be served!",
+      "Oh, sich bedienen zu lassen tut gut!",
+      "哦，有人伺候吃饭，真舒服！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "restaurant",
+      "resto",
+      "brasserie",
+      "bistrot",
+      "dehors",
+      "restaurants"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu as mangé quoi de bon ?",
+       "And what nice things did you eat?",
+       "Und was hast du Gutes gegessen?",
+       "你吃了什么好吃的？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qu’il y avait dans ton assiette ?",
+       "What was on your plate?",
+       "Was war auf deinem Teller?",
+       "你盘子里是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "meat",
+       "examples": [
+        "de la viande",
+        "un steak",
+        "du poulet",
+        "un burger",
+        "un magret",
+        "j’ai pris de la viande",
+        "un steak avec des frites",
+        "du poulet avec du riz"
+       ],
+       "react": [
+        [
+         "Miam, avec une bonne petite sauce, je ne dis jamais non.",
+         "Yum, with a nice little sauce I never say no.",
+         "Mmh, mit einer guten Soße sage ich nie Nein.",
+         "真香，配上好酱汁，我从来不拒绝。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fish",
+       "examples": [
+        "du poisson",
+        "du saumon",
+        "des crevettes",
+        "des moules",
+        "un poisson grillé",
+        "j’ai pris du poisson",
+        "du poisson avec du riz",
+        "du saumon avec des légumes"
+       ],
+       "react": [
+        [
+         "Ah, j’en prends souvent dehors, chez moi, l’odeur reste trois jours !",
+         "Ah, I often have that out, at home the smell stays for three days!",
+         "Ah, das esse ich auch lieber auswärts, zu Hause riecht es drei Tage!",
+         "啊，我也常在外面吃这个，在家做味道三天都散不掉！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "pasta",
+       "examples": [
+        "des pâtes",
+        "une pizza",
+        "une salade",
+        "des légumes",
+        "un risotto",
+        "j’ai pris une salade"
+       ],
+       "react": [
+        [
+         "Simple et bon, c’est ce que je préfère.",
+         "Simple and good, that is what I like best.",
+         "Einfach und gut, so mag ich es am liebsten.",
+         "简单又好吃，我最喜欢这样。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Moi, je prends le plat du jour, sinon je lis la carte pendant une heure.",
+       "I take the dish of the day, otherwise I read the menu for an hour.",
+       "Ich nehme das Tagesgericht, sonst lese ich eine Stunde lang die Karte.",
+       "我就点当日特餐，不然菜单能看一个小时。"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "taken": [
+      [
+       "Tu me donnes faim, et il n’y a rien dans mon frigo !",
+       "You are making me hungry, and there is nothing in my fridge!",
+       "Du machst mir Hunger, und mein Kühlschrank ist leer!",
+       "你说得我都饿了，可我冰箱里什么都没有！"
+      ],
+      [
+       "Et moi, j’ai mangé une soupe, hier, je suis jalouse.",
+       "And I had soup yesterday, I am jealous.",
+       "Und ich hatte gestern nur Suppe, ich bin neidisch.",
+       "我昨天只喝了汤，好羡慕。"
+      ],
+      [
+       "Oh, je n’en mange pas souvent, tiens.",
+       "Oh, I do not eat that often, actually.",
+       "Oh, das esse ich eigentlich nicht oft.",
+       "哦，这个我倒不常吃。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et c’était bon ?",
+       "And was it good?",
+       "Und war es gut?",
+       "好吃吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le repas t’a plu ?",
+       "Did you enjoy the meal?",
+       "Hat dir das Essen geschmeckt?",
+       "这顿饭你满意吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "oui, très",
+        "très bon",
+        "délicieux",
+        "c’était excellent",
+        "c’était super bon",
+        "oui, c’était très bon"
+       ],
+       "react": [
+        [
+         "Oh, tu m’as mis l’eau à la bouche !",
+         "Oh, you have made my mouth water!",
+         "Oh, da läuft mir das Wasser im Mund zusammen!",
+         "哦，你说得我都流口水了！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "pas vraiment",
+        "bof",
+        "c’était froid",
+        "je n’ai pas aimé",
+        "un peu fade",
+        "pas très bon"
+       ],
+       "react": [
+        [
+         "Oh non, et en plus, il faut payer !",
+         "Oh no, and you have to pay on top of it!",
+         "Oh nein, und bezahlen muss man auch noch!",
+         "哎呀，还得付钱呢！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, si le pain est bon, je suis déjà contente.",
+       "If the bread is good, I am already happy.",
+       "Wenn das Brot gut ist, bin ich schon zufrieden.",
+       "只要面包好吃，我就满意了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça dépend aussi de la compagnie, je trouve.",
+       "It also depends on the company, I think.",
+       "Das hängt auch von der Gesellschaft ab, finde ich.",
+       "我觉得也要看跟谁一起吃。"
+      ],
+      [
+       "L’essentiel, c’est de passer un bon moment.",
+       "The main thing is to have a nice time.",
+       "Hauptsache, man hat eine schöne Zeit.",
+       "最重要的是过得开心。"
+      ],
+      [
+       "Un bon dessert, et moi, j’oublie tout le reste !",
+       "A good dessert, and I forget everything else!",
+       "Ein guter Nachtisch, und ich vergesse alles andere!",
+       "有好吃的甜点，别的我全忘了！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Tu y retourneras ?",
+       "Will you go back?",
+       "Gehst du wieder hin?",
+       "你还会再去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est une adresse à garder, tu crois ?",
+       "Is it a place to remember, do you think?",
+       "Ist das eine Adresse zum Merken, meinst du?",
+       "你觉得这家店值得记下来吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "oui, sûrement",
+        "bien sûr",
+        "certainement",
+        "oui, avec ma famille",
+        "oui, avec ma copine"
+       ],
+       "react": [
+        [
+         "Tu me donneras l’adresse, on ne sait jamais !",
+         "You will have to give me the address, you never know!",
+         "Gib mir die Adresse, man weiß ja nie!",
+         "把地址给我，说不定用得上！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "peut-être",
+        "je ne sais pas",
+        "pas sûr",
+        "je ne pense pas",
+        "à voir",
+        "non",
+        "non, c'est trop loin",
+        "non, c'était mauvais"
+       ],
+       "react": [
+        [
+         "Oui, il y a tellement d’autres restaurants à essayer.",
+         "Yes, there are so many other restaurants to try.",
+         "Ja, es gibt so viele andere Restaurants zum Ausprobieren.",
+         "是啊，还有那么多别的餐馆可以试。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, quand j’aime un endroit, le serveur finit par connaître mon nom !",
+       "When I like a place, the waiter ends up knowing my name!",
+       "Wenn mir ein Lokal gefällt, kennt der Kellner irgendwann meinen Namen!",
+       "我要是喜欢一家店，服务员最后都会记住我的名字！"
+      ]
+     ],
+     "taken": [
+      [
+       "La prochaine fois, prends aussi un dessert pour moi.",
+       "Next time have a dessert for me too.",
+       "Nimm nächstes Mal auch einen Nachtisch für mich.",
+       "下次也替我点个甜品。"
+      ],
+      [
+       "Bon, il faut que je réserve quelque chose, moi aussi.",
+       "Right, I need to book something too.",
+       "Gut, ich muss auch mal wieder etwas reservieren.",
+       "好吧，我也该订个位子了。"
+      ],
+      [
+       "En tout cas, tu n’as pas fait la vaisselle, c’est déjà ça !",
+       "Anyway, you did not do the washing-up, that is something!",
+       "Immerhin musstest du nicht abwaschen, das ist doch was!",
+       "反正你不用洗碗，这就很不错了！"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "petit-dejeuner",
+   "level": "A1",
+   "title": [
+    "Le petit-déjeuner",
+    "Breakfast",
+    "Das Frühstück",
+    "早餐"
+   ],
+   "opener": {
+    "examples": [
+     "je prends un café et une tartine",
+     "le matin je mange des céréales",
+     "le matin je bois du thé",
+     "le matin je mange du pain",
+     "je prends un croissant le dimanche",
+     "je mange très peu le matin",
+     "je bois un café le matin",
+     "le matin je prends juste un café",
+     "je prends juste un jus d’orange le matin",
+     "au petit déjeuner, un café",
+     "le matin je bois un café"
+    ],
+    "react": [
+     [
+      "Ah, c’est mon repas préféré !",
+      "Ah, that is my favourite meal!",
+      "Ah, das ist meine Lieblingsmahlzeit!",
+      "啊，这是我最喜欢的一餐！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "petit",
+      "matin",
+      "tartine",
+      "croissant",
+      "cereales",
+      "dejeuner",
+      "dejeune",
+      "dejeuné"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Alors, tu dois avoir faim à midi !",
+      "Then you must be hungry at noon!",
+      "Dann hast du mittags bestimmt Hunger!",
+      "那中午你一定很饿！"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu le prends chez toi, ton petit-déjeuner ?",
+       "And do you have your breakfast at home?",
+       "Und frühstückst du zu Hause?",
+       "你在家吃早餐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est à la maison, ou au café ?",
+       "Is it at home or at the café?",
+       "Ist das zu Hause oder im Café?",
+       "在家吃，还是在咖啡馆？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "à la maison",
+        "chez moi",
+        "dans la cuisine",
+        "toujours chez moi",
+        "à la maison avec ma famille",
+        "oui, à la maison"
+       ],
+       "react": [
+        [
+         "C’est là qu’on est le mieux, en pyjama !",
+         "That is the best place, in pyjamas!",
+         "Da ist es am schönsten, im Schlafanzug!",
+         "还是在家好，穿着睡衣！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "au café",
+        "dehors",
+        "à la boulangerie",
+        "au travail",
+        "au bureau",
+        "dans le train",
+        "en route",
+        "non, au travail"
+       ],
+       "react": [
+        [
+         "Ah, il faut manger vite, alors !",
+         "Ah, then you have to eat fast!",
+         "Ah, da muss man schnell essen!",
+         "啊，那得吃快点了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "je n’en prends pas",
+        "presque jamais",
+        "je n’ai pas le temps",
+        "jamais"
+       ],
+       "react": [
+        [
+         "Prends au moins une pomme dans ton sac !",
+         "At least put an apple in your bag!",
+         "Pack wenigstens einen Apfel ein!",
+         "至少在包里放个苹果吧！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Chez moi, à la fenêtre. Je regarde les toits.",
+       "At home, by the window. I look at the roofs.",
+       "Zu Hause, am Fenster. Ich schaue auf die Dächer.",
+       "在家，坐在窗边，看着屋顶。"
+      ]
+     ],
+     "takes": [
+      "place",
+      "yesno"
+     ],
+     "taken": [
+      [
+       "Et le café sent si bon le matin !",
+       "And coffee smells so good in the morning!",
+       "Und Kaffee duftet morgens so gut!",
+       "早上的咖啡真香！"
+      ],
+      [
+       "Oui, ça change un peu le matin.",
+       "Yes, that makes the morning a bit different.",
+       "Ja, das macht den Morgen etwas anders.",
+       "是啊，早上也有点变化。"
+      ],
+      [
+       "Miam, j’arrive avec des croissants !",
+       "Yum, I am coming with croissants!",
+       "Mmh, ich komme mit Croissants!",
+       "真香，我带着可颂来啦！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu manges la même chose tous les jours ?",
+       "And do you eat the same thing every day?",
+       "Und isst du jeden Tag das Gleiche?",
+       "你每天都吃一样的吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est toujours pareil, ton petit-déjeuner ?",
+       "Is your breakfast always the same?",
+       "Ist dein Frühstück immer gleich?",
+       "你的早餐总是一样的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "oui, toujours",
+        "presque toujours",
+        "tous les jours pareil",
+        "toujours la même chose",
+        "oui"
+       ],
+       "react": [
+        [
+         "Pareil pour moi, le matin, je ne réfléchis pas !",
+         "Same for me, I do not think in the morning!",
+         "Bei mir auch, morgens denke ich nicht nach!",
+         "我也是，早上我不动脑子！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "non, ça change",
+        "ça dépend",
+        "parfois autre chose",
+        "tous les jours différent",
+        "le week-end c’est mieux",
+        "non"
+       ],
+       "react": [
+        [
+         "C’est plus drôle comme ça !",
+         "It is more fun that way!",
+         "So macht es mehr Spaß!",
+         "这样更有意思！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Oui, sauf le dimanche : je veux un croissant !",
+       "Yes, except on Sundays: I want a croissant!",
+       "Ja, außer sonntags: Da will ich ein Croissant!",
+       "对，除了星期天：我要吃可颂！"
+      ]
+     ],
+     "taken": [
+      [
+       "Le week-end, on a plus de temps pour ça.",
+       "At the weekend you have more time for that.",
+       "Am Wochenende hat man mehr Zeit dafür.",
+       "周末时间更充裕。"
+      ],
+      [
+       "Un jour, je te prépare un petit-déjeuner lyonnais !",
+       "One day I will make you a Lyon breakfast!",
+       "Eines Tages mache ich dir ein Lyoner Frühstück!",
+       "哪天我给你做一顿里昂早餐！"
+      ],
+      [
+       "Avec de la confiture maison, tout est bon !",
+       "With home-made jam everything is good!",
+       "Mit selbst gemachter Marmelade schmeckt alles!",
+       "配上自制果酱，什么都好吃！"
+      ]
+     ]
+    }
+   ],
+   "start": [
+    [
+     "Moi, le matin, c’est tartine et café au lait.",
+     "In the morning I have bread and butter and a milky coffee.",
+     "Morgens gibt es bei mir ein Butterbrot und Milchkaffee.",
+     "早上我吃黄油面包，喝牛奶咖啡。"
+    ]
+   ]
+  },
+  {
+   "id": "cuisiner-chez-soi",
+   "level": "A1",
+   "title": [
+    "Cuisiner à la maison",
+    "Cooking at home",
+    "Zu Hause kochen",
+    "在家做饭"
+   ],
+   "opener": {
+    "examples": [
+     "je cuisine à la maison presque tous les jours",
+     "j’aime cuisiner",
+     "aujourd’hui j’ai cuisiné",
+     "je prépare le dîner",
+     "je cuisine pour ma famille",
+     "je cuisine peu",
+     "je cuisine tous les soirs"
+    ],
+    "react": [
+     [
+      "Oh, j’aime déjà ta cuisine !",
+      "Oh, I already like your cooking!",
+      "Oh, ich mag deine Küche jetzt schon!",
+      "哦，我已经喜欢上你做的菜了！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "cuisine",
+      "cuisiner",
+      "cuisines",
+      "cuisiné",
+      "prépare",
+      "prepare",
+      "préparer"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Haha, alors, je t’invite !",
+      "Haha, then I will invite you!",
+      "Haha, dann lade ich dich ein!",
+      "哈哈，那我请你吃饭！"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est quoi, ton meilleur plat ?",
+       "And what is your best dish?",
+       "Und was ist dein bestes Gericht?",
+       "你最拿手的菜是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu fais de meilleur ?",
+       "What do you make best?",
+       "Was kannst du am besten kochen?",
+       "你做什么最好吃？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dish",
+       "examples": [
+        "les pâtes",
+        "une omelette",
+        "le riz",
+        "la soupe",
+        "une salade",
+        "la pizza",
+        "le poulet rôti",
+        "les crêpes"
+       ],
+       "react": [
+        [
+         "Miam ! J’arrive avec du pain.",
+         "Yum! I am coming with bread.",
+         "Mmh! Ich komme mit Brot.",
+         "真香！我带着面包就来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "je rate tout",
+        "je suis nul",
+        "presque rien",
+        "pas grand-chose"
+       ],
+       "react": [
+        [
+         "Haha, on commence avec des œufs, c’est facile !",
+         "Haha, we will start with eggs, that is easy!",
+         "Haha, wir fangen mit Eiern an, das ist leicht!",
+         "哈哈，我们从鸡蛋开始，很简单！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "all",
+       "examples": [
+        "tout",
+        "beaucoup de choses",
+        "ça dépend",
+        "presque tout"
+       ],
+       "react": [
+        [
+         "Waouh, je viens habiter chez toi !",
+         "Wow, I am moving in with you!",
+         "Wow, ich ziehe bei dir ein!",
+         "哇，我要搬到你家住！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "Moi, c’est l’omelette. Et ma sœur Léa en demande encore !",
+       "For me it is omelette. And my sister Léa asks for more!",
+       "Bei mir das Omelett. Und meine Schwester Léa will immer mehr!",
+       "我的是煎蛋卷，妹妹蕾雅总要再来一份！"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "taken": [
+      [
+       "Oh, je ne sais pas faire ça, moi !",
+       "Oh, I cannot make that!",
+       "Oh, das kann ich nicht!",
+       "哦，这个我可不会做！"
+      ],
+      [
+       "Je veux bien goûter !",
+       "I would love to try it!",
+       "Das würde ich gern probieren!",
+       "我很想尝尝！"
+      ],
+      [
+       "Tu peux ouvrir un petit restaurant !",
+       "You can open a little restaurant!",
+       "Du kannst ein kleines Restaurant aufmachen!",
+       "你可以开个小餐馆了！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu as appris avec qui ?",
+       "And who did you learn from?",
+       "Und bei wem hast du das gelernt?",
+       "你是跟谁学的？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un t’a montré comment faire ?",
+       "Did somebody show you how?",
+       "Hat dir jemand gezeigt, wie es geht?",
+       "有人教过你怎么做吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "ma mère",
+        "ma grand-mère",
+        "mon père",
+        "ma famille",
+        "mon grand-père",
+        "c’est ma mère"
+       ],
+       "react": [
+        [
+         "Oh, c’est comme chez moi !",
+         "Oh, just like in my family!",
+         "Oh, genau wie bei mir!",
+         "哦，跟我家一样！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "tout seul",
+        "avec des vidéos",
+        "sur internet",
+        "avec des livres",
+        "j’ai appris seule",
+        "avec des recettes en ligne"
+       ],
+       "react": [
+        [
+         "Bravo ! Et on rate un peu, au début.",
+         "Well done! And you get it wrong a bit at first.",
+         "Bravo! Und am Anfang geht einiges schief.",
+         "真棒！刚开始总会失败几次。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nobody",
+       "examples": [
+        "personne",
+        "j’apprends encore",
+        "je débute",
+        "personne ne m’a appris"
+       ],
+       "react": [
+        [
+         "Alors, viens, je te montre !",
+         "Then come over, I will show you!",
+         "Dann komm, ich zeige es dir!",
+         "那来吧，我教你！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, avec ma grand-mère Jeanne. J’ai encore son carnet !",
+       "With my grandmother Jeanne. I still have her notebook!",
+       "Bei meiner Oma Jeanne. Ich habe noch ihr Heft!",
+       "跟奶奶珍妮学的，她的本子我还留着！"
+      ]
+     ],
+     "taken": [
+      [
+       "La cuisine, on apprend toute la vie !",
+       "You learn cooking all your life!",
+       "Kochen lernt man ein Leben lang!",
+       "做饭可是要学一辈子的！"
+      ],
+      [
+       "Le plus dur, c’est de tout faire en même temps.",
+       "The hardest part is doing everything at the same time.",
+       "Am schwersten ist es, alles gleichzeitig zu machen.",
+       "最难的是同时做好几件事。"
+      ],
+      [
+       "Et après, il y a la vaisselle !",
+       "And then there is the washing-up!",
+       "Und danach kommt der Abwasch!",
+       "做完了还得洗碗！"
+      ]
+     ]
+    }
+   ],
+   "start": [
+    [
+     "Moi, je cuisine presque tous les soirs, avec la radio.",
+     "I cook almost every evening, with the radio on.",
+     "Ich koche fast jeden Abend, mit Radio.",
+     "我几乎每晚都做饭，听着收音机。"
+    ]
+   ],
+   "when": "habit"
+  }
+ ]
+}

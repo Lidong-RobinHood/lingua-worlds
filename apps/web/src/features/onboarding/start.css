@@ -1,0 +1,121 @@
+/* ADR-0086 "3-tap start" (owner decision 18 Dec 2026): the first run as a ticket booking in the design A look. Colours
+   are the app's tokens (the neutral train palette before a language is chosen) and, on a destination card, the pack's
+   own train colours (--pk-d day, --pk-n night) as a stripe and a little train. The gold of the one main action is a
+   app-wide primary pair (--c-cta, ADR-0089; dark text on gold ≥ 7:1 in both modes). Motion: the train rolls in once and the
+   cards lift on press; nothing moves under reduced motion. Own work (DESIGN_PROVENANCE.md). */
+.onb-a { --onb-gold: var(--c-cta); --onb-on-gold: var(--c-on-cta); padding-left: var(--s-4); padding-right: var(--s-4); }
+.onb-a .onb-top { justify-content: space-between; }
+.onb-h1 { font: 800 clamp(1.75rem, 8vw, 2.25rem)/1.1 var(--font-display); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.02em; margin: var(--s-2) 0 0; }
+.onb-for { margin: 0; font: 700 var(--t-lg)/1.2 var(--font-text); color: var(--c-text-muted); }
+
+/* the one main action: a gold slab */
+.j-cta.onb-gold { background: var(--onb-gold); color: var(--onb-on-gold); box-shadow: 0 var(--depth) 0 color-mix(in srgb, var(--onb-gold) 55%, #000); min-height: 68px; }
+.j-cta.onb-gold .j-go-label { font-size: 1.625rem; }
+.j-cta.onb-gold small { font-size: var(--t-sm); }
+.j-cta.onb-gold:active { transform: translateY(var(--depth)); box-shadow: none; }
+
+/* the small second actions (Skip for now, Import a backup file) sit centred under the slab */
+.onb-a .footer-cta { text-align: center; }
+.onb-a .footer-cta > .linkbtn { align-self: center; justify-self: center; }
+
+/* progress: three pips (tap 1, 2, 3) */
+.onb-pips { display: flex; gap: var(--s-2); padding-right: var(--s-2); }
+.onb-pip { width: 28px; height: 8px; border-radius: 4px; background: var(--c-line); }
+.onb-pip[data-on] { background: var(--onb-gold); }
+
+/* ---------- Welcome ---------- */
+.onb-welcome { position: relative; }
+.onb-corner { display: flex; align-items: center; justify-content: space-between; min-height: var(--appbar-h, 56px); }
+.onb-globe { border: 1px solid var(--c-line); background: var(--c-surface); }
+.onb-mode-slot { display: flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; }
+.onb-hero-a { display: grid; justify-items: center; align-content: center; gap: var(--s-3); text-align: center; }
+.onb-arrive { width: 100%; max-width: 420px; height: auto; overflow: hidden; border-radius: var(--r-card); }
+.onb-name { font: 900 clamp(2.5rem, 13vw, 3.5rem)/1 var(--font-display); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.02em; margin: var(--s-2) 0 0; }
+.onb-tagline { margin: 0; font-size: var(--t-lg); color: var(--c-text-muted); max-width: 22em; }
+.onb-private { display: inline-flex; align-items: center; gap: var(--s-1); color: var(--c-text-muted); font-size: var(--t-sm); }
+.onb-private > .icon { color: var(--c-ok); }
+
+/* the drawing: day = sun and warm hills, night = moon and stars (the mode follows the phone or the toggle) */
+.onb-arrive { background: linear-gradient(#bfe0f2, #f7e8c8); }
+.onb-sun { fill: #f4b942; }
+.onb-moon, .onb-moon-cut, .onb-star { display: none; }
+.onb-hill2 { fill: color-mix(in srgb, #7aa36a 80%, var(--c-bg)); }
+.onb-hill { fill: #8fb56f; }
+.onb-sleeper { fill: #8a6a48; }
+.onb-railbar { fill: #5b5f6b; }
+:root[data-mode='dark'] .onb-arrive { background: linear-gradient(#0b1224, #1c2540); }
+:root[data-mode='dark'] .onb-sun { display: none; }
+:root[data-mode='dark'] .onb-moon, :root[data-mode='dark'] .onb-star { display: inline; }
+:root[data-mode='dark'] .onb-moon { fill: #f1e6c4; }
+:root[data-mode='dark'] .onb-moon-cut { display: inline; fill: #0f1730; }
+:root[data-mode='dark'] .onb-star { fill: #f1e6c4; opacity: 0.85; }
+:root[data-mode='dark'] .onb-hill2 { fill: #18213a; }
+:root[data-mode='dark'] .onb-hill { fill: #222c47; }
+:root[data-mode='dark'] .onb-sleeper { fill: #3a3344; }
+:root[data-mode='dark'] .onb-railbar { fill: #8d93a6; }
+.onb-train, .onb-dest-train, .onb-ticket-line svg { --tr-body: var(--pk, var(--c-primary)); --tr-lit: var(--pk-lit, #ffd77a); }
+.onb-train .train-art .tr-body { stroke: #1b2030; }
+
+/* ---------- tap 1: destinations as ticket cards ---------- */
+.onb-dests { display: grid; gap: var(--s-3); }
+.onb-dest { --pk: var(--pk-d, var(--c-primary)); position: relative; display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 96px; padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5); text-align: left; cursor: pointer;
+  background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-line); border-radius: var(--r-card); box-shadow: 0 var(--depth) 0 var(--c-line); font: inherit; overflow: hidden; }
+:root[data-mode='dark'] .onb-dest, :root[data-mode='dark'] .onb-ticket { --pk: var(--pk-n, var(--c-primary)); }
+.onb-dest::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--pk); }
+/* the ticket's punch holes on the right edge */
+.onb-dest::after { content: ''; position: absolute; right: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--c-bg); border: 1px solid var(--c-line); }
+.onb-dest:active { transform: translateY(var(--depth)); box-shadow: none; }
+.onb-dest:focus-visible, .onb-level:focus-visible, .onb-chip:focus-visible, .onb-check:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.onb-dest-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+/* ADR-0090: a language name never breaks mid-word — the size follows the screen and the little train shrinks first */
+.onb-dest-tl { font: 800 clamp(1.25rem, 6.4vw, 2rem)/1.1 var(--font-text); overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+.onb-dest-ui { font-size: var(--t-sm); color: var(--c-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-1); align-items: center; }
+.onb-dest-city { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: var(--t-sm); font-weight: 700; color: var(--c-text); }
+/* ADR-0091 (Fable leftover 7): the first stop "京都" and its reading "· Kyoto" each stay whole; at 320 the reading wraps as a unit */
+.onb-dest-city > span:not(.sr-only) { white-space: nowrap; }
+.onb-dest-city .icon { color: var(--pk); }
+/* ADR-0089: the reader's name of the city, small (京都 · Kyoto) */
+.onb-dest-gloss { font-weight: 500; color: var(--c-text-muted); }
+.onb-dest-gloss::before { content: '· '; }
+/* when the reading wraps under the city (320 px), it lines up under the name without a leading dot */
+@media (max-width: 340px) { .onb-dest-city { display: grid; grid-template-columns: auto auto; justify-content: start; } .onb-dest-gloss { grid-column: 2; } .onb-dest-gloss::before { content: none; } }
+.onb-ticket-gloss { display: block; font: 500 var(--t-xs)/1.2 var(--font-ui); color: var(--c-text-muted); }
+.onb-dest-train { flex: 0 1 64px; min-width: 32px; width: 64px; height: 26px; }
+.onb-dest > .icon:last-child { flex: none; color: var(--c-text-muted); margin-right: var(--s-2); }
+
+/* ---------- tap 2: how much you know ---------- */
+.onb-levels { display: grid; gap: var(--s-3); }
+.onb-level { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 84px; padding: var(--s-3) var(--s-4); text-align: left; cursor: pointer; background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-line); border-radius: var(--r-card); box-shadow: 0 var(--depth) 0 var(--c-line); font: inherit; }
+.onb-level:active, .onb-chip:active, .onb-check:active { transform: translateY(var(--depth)); box-shadow: none; }
+.onb-level-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--c-primary-soft); color: var(--c-primary); flex: none; }
+.onb-level-main { flex: 1; display: grid; gap: 2px; }
+.onb-level-title { font: 800 1.375rem/1.15 var(--font-display); font-stretch: condensed; }
+.onb-level-sub { font-size: var(--t-sm); color: var(--c-text-muted); }
+.onb-level > .icon:last-child { color: var(--c-text-muted); }
+.onb-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-2); }
+.onb-chip { min-height: 56px; padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface); color: var(--c-text); font: 700 var(--t-md)/1.2 var(--font-ui); cursor: pointer; box-shadow: 0 var(--depth) 0 var(--c-line); }
+.onb-check { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 60px; padding: var(--s-3) var(--s-4); margin-top: var(--s-2); border: 2px dashed var(--c-line); border-radius: var(--r-card); background: none; color: var(--c-text); font: 700 var(--t-md)/1.25 var(--font-ui); text-align: left; cursor: pointer; }
+.onb-check .icon { color: var(--c-primary); flex: none; }
+
+/* ---------- tap 3: the ticket ---------- */
+.onb-ticket { --pk: var(--pk-d, var(--c-primary)); overflow: hidden; }
+.onb-ticket::before { content: ''; display: block; height: 10px; background: var(--pk); }
+.onb-ticket .j-ticket-main { gap: var(--s-3); padding-top: var(--s-4); padding-bottom: var(--s-4); }
+.onb-ticket-tl { margin: 0; font: 800 clamp(2rem, 10vw, 2.75rem)/1.05 var(--font-text); overflow-wrap: anywhere; }
+.onb-ticket-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-2); font-size: var(--t-md); }
+.onb-ticket-route b { font: 800 var(--t-lg)/1.15 var(--font-text); }
+.onb-ticket-line { position: relative; height: 28px; }
+.onb-ticket-line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dotted var(--c-line); }
+.onb-ticket-line svg { position: relative; display: block; width: 64px; height: 28px; margin: 0 auto; }
+.onb-ticket-facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+.onb-ticket-facts > div { display: flex; align-items: center; gap: var(--s-2); }
+.onb-ticket-facts dt { display: grid; color: var(--c-text-muted); }
+.onb-ticket-facts dd { margin: 0; font-weight: 700; font-size: var(--t-md); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .onb-train { animation: onb-arrive 1.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both; }
+  :root:not([data-motion='reduced']) .onb-dest, :root:not([data-motion='reduced']) .onb-level { transition: transform var(--d-fast, 140ms), box-shadow var(--d-fast, 140ms); }
+}
+@keyframes onb-arrive { from { transform: translateX(-300px); } to { transform: none; } }
+/* ADR-0088: the script course offered before the first lesson ("New to it" with a pack that has its own script) */
+.onb-a .footer-cta > .onb-script-first { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; }

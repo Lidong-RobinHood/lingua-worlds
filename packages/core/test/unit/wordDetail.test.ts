@@ -59,6 +59,18 @@ describe('reading-aid mode (UI_SPEC §3.5 toolbar: show all / smart / none)', ()
     expect(resolveAidMode(aids, undefined)).toBe('auto-known');
     expect(resolveAidMode(undefined, 'always')).toBeUndefined();
   });
+  it('ADR-0073: a level default applies below its level and with no estimate; a picked mode always wins', () => {
+    const lv = { modes: ['always', 'auto-known', 'never'], defaultMode: 'never', levelDefault: { below: 44, mode: 'always' } };
+    expect(resolveAidMode(lv, undefined, 12)).toBe('always');
+    expect(resolveAidMode(lv, undefined, 43.9)).toBe('always');
+    expect(resolveAidMode(lv, undefined, undefined)).toBe('always');
+    expect(resolveAidMode(lv, undefined, 44)).toBe('never');
+    expect(resolveAidMode(lv, undefined, 80)).toBe('never');
+    expect(resolveAidMode(lv, 'auto-known', 12)).toBe('auto-known');
+    expect(resolveAidMode(lv, 'always', 80)).toBe('always');
+    // a level mode the pack does not offer is ignored
+    expect(resolveAidMode({ ...lv, levelDefault: { below: 44, mode: 'tap' } }, undefined, 12)).toBe('never');
+  });
 });
 
 describe('segmentKnown (smart default: hide aids for known words)', () => {

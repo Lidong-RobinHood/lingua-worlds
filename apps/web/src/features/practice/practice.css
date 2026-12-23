@@ -1,0 +1,19 @@
+/* ADR-0101 Practice tab: the deck on top (revise.css), two quiet buttons, one More row, the unfolded list. Poster look: ui/worlds/poster.css. */
+.pr-page { padding-top: 0; gap: var(--s-2); }
+/* title and the five dots on one line, tight above the card (owner preview 22 Dec 2026) */
+.screen:has(.pr-page) .hub-head h1 { white-space: nowrap; flex: none; }
+.screen:has(.pr-page) .stack { gap: var(--s-2); }
+.hub-aside { gap: var(--s-3); }
+.rv-slot { flex: 1 1 auto; min-width: 0; }
+.rv-slot .rv-dots { justify-content: flex-end; gap: 6px; }
+.rv-slot .rv-dot { width: 22px; height: 8px; border-radius: 9px; border: 0; background: var(--c-surface-2); box-shadow: inset 0 0 1px 1px var(--c-line); flex: 0 1 22px; transform: none; }
+.rv-slot .rv-dot[data-fill='ok'] { background: var(--c-ok); transform: none; }
+.rv-slot .rv-dot[data-fill='soon'] { background: var(--c-cta); transform: none; }
+.pr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-right: var(--rv-side); }
+.pr-btn { width: 100%; min-height: 56px; padding: 0 var(--s-3); background: var(--c-surface-2); border: var(--poster-bw) solid var(--poster-ink); box-shadow: var(--rv-thick); white-space: normal; line-height: 1.15; overflow-wrap: anywhere; text-align: center; }
+/* the two buttons have the deck's thick edge (revise.css --rv-thick), so the page is one piece; pressed, they sink into it */
+.pr-btn:active { box-shadow: 0 0 0 var(--poster-ink); }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-motion='reduced']) .pr-btn:active { transform: translate(3px, 5px); } }
+.pr-more { border-top: 1px solid var(--c-line); }
+.pr-list { display: grid; gap: var(--s-2); }
+.pr-h { font-size: var(--t-sm); font-weight: var(--fw-black); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: var(--s-3) 0 0; }

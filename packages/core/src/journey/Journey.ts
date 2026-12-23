@@ -1,7 +1,7 @@
 // ADR-0056 Journey shell — the pure rules. A passport stamp means "I was there": append-only, keyed by place, never
 // revoked and never mastery (mastery stays ALGORITHMS §17, shown in Me). The place is a session's scene; the journal
 // line is that session's verified learner output (ALGORITHMS §9). Nothing here reads or writes cards or evidence.
-import { JOURNAL_VOICE } from '../config/defaults';
+import { CITY_OPEN_COUNT, JOURNAL_VOICE } from '../config/defaults';
 import type { StampRow } from './types';
 
 export const stampId = (profileId: string, placeId: string, sessionId: string): string => `stamp:${profileId}:${placeId}:${sessionId}`;
@@ -80,6 +80,132 @@ export function todayPlace<P extends { id: string }>(places: readonly P[], stamp
   const fresh = places.find((p) => !visited.some((v) => v.placeId === p.id));
   const next = fresh ?? known.get([...visited].sort((a, b) => a.lastTs - b.lastTs || (a.placeId < b.placeId ? -1 : 1))[0]!.placeId)!;
   return { place: next, arrived: false, ...from(mine, next.id) };
+}
+
+// ---------- owner decision 9 Dec 2026, every city a real place (ADR-0062 §5) ----------
+// A place may lie on a separate line (`line` = index into `upcoming.lines`, the second journal). The stops of the main
+// line are its places (no `line`), then the cities still coming; a separate line's stops are its places, then its
+// optional start and stops still coming. Both lists are in trip order and are what the journals follow.
+
+type LineJourney = { places: readonly { id: string; line?: number }[]; upcoming?: { stops: readonly { id: string }[]; lines?: readonly { origin?: { id: string }; stops: readonly { id: string }[] }[] } };
+
+/** Stop ids of the main line in trip order: its places, then its cities still coming. */
+export function mainLineStopIds(j: LineJourney): string[] {
+  return [...j.places.filter((p) => p.line === undefined).map((p) => p.id), ...(j.upcoming?.stops ?? []).map((u) => u.id)];
+}
+
+/** Stop ids of the separate line `k` in trip order: its places, then its start and stops still coming; [] for no line. */
+export function lineStopIds(j: LineJourney, k: number): string[] {
+  const line = j.upcoming?.lines?.[k];
+  if (!line) return [];
+  return [...j.places.filter((p) => p.line === k).map((p) => p.id), ...(line.origin ? [line.origin.id] : []), ...line.stops.map((u) => u.id)];
+}
+
+// ---------- owner decisions 9 Dec 2026 (level + visits, ADR-0062 §5) and 22 Dec 2026 (after a fixed count, ADR-0094) ----------
+// A place opens by a COUNT, not by a level estimate: the learner's `PlaceOpening` is the level they STARTED at (their
+// self-rating or placement) and `progress`, the course words and patterns met since (evidence is append-only, so it
+// only grows; the caller derives both, nothing here estimates). Places up to the last one whose `opensAt` the start
+// level reached are open from the start (as before); each place after it opens when `progress` reaches
+// `CITY_OPEN_COUNT × k`, k = 1, 2, … along its line (the k-th stop after the last open one). The first place is always
+// open and so is every place with a stamp (a visited place is never taken away). After the start nothing a level
+// estimate does can open or close a place. Without an opening (undefined) every place is open. A place that is not
+// open yet shows calmly as "N more words & patterns", never visited, never today's place.
+/** What the progress counts: only words, only grammar patterns, or both ("words & patterns"). */
+export type GateUnit = 'words' | 'patterns' | 'mixed';
+
+/** ADR-0094: what decides which places are open (derived by the caller from the review log, see `SeedRunner.cityOpening`). */
+export interface PlaceOpening {
+  /** The level (0–100) the learner started at: self-rating or placement, plus what they had before the rule began. */
+  startLevel: number;
+  /** Course words and patterns met since the start (units with evidence); never falls. */
+  progress: number;
+  /** What the course units are called on the ticket (words, patterns or both). */
+  unit?: GateUnit;
+}
+
+/** Before the opening is read: only the places open from a start level of 0. */
+export const OPENING_AT_START: PlaceOpening = { startLevel: 0, progress: 0 };
+
+/** The level a place opens at (its start-level gate); missing = 0. */
+export const opensAtOf = (place: { opensAt?: number }): number => place.opensAt ?? 0;
+
+type GatePlace = { id: string; opensAt?: number; line?: number };
+
+/**
+ * The leg of every place: 0 = open from the start, else k = it opens when `progress` reaches `CITY_OPEN_COUNT × k`.
+ * Per line (the main line = no `line`): the places up to the last one the start level reached are leg 0 (the first
+ * place of the pack always), the rest count 1, 2, … in line order. A pack without `opensAt` is all leg 0.
+ */
+export function placeLegs(places: readonly GatePlace[], startLevel: number): Map<string, number> {
+  const out = new Map<string, number>();
+  const lines = new Map<number | undefined, GatePlace[]>();
+  places.forEach((p) => lines.set(p.line, [...(lines.get(p.line) ?? []), p]));
+  for (const list of lines.values()) {
+    let last = -1;
+    list.forEach((p, i) => {
+      if (p.id === places[0]?.id || startLevel >= opensAtOf(p)) last = i;
+    });
+    list.forEach((p, i) => out.set(p.id, i <= last ? 0 : i - last));
+  }
+  return out;
+}
+
+/** True when a place after the first opens by a count (a pack without `opensAt` needs no opening at all). */
+export const countGated = (places: readonly GatePlace[]): boolean => places.some((p, i) => i > 0 && opensAtOf(p) > 0);
+
+/** Ids of the open places, in pack order. */
+export function openPlaceIds(places: readonly GatePlace[], opening: PlaceOpening | undefined, stamps: readonly StampRow[]): Set<string> {
+  if (!opening) return new Set(places.map((p) => p.id));
+  const stamped = new Set(stamps.map((s) => s.placeId));
+  const legs = placeLegs(places, opening.startLevel);
+  return new Set(places.filter((p) => stamped.has(p.id) || opening.progress >= CITY_OPEN_COUNT * (legs.get(p.id) ?? 0)).map((p) => p.id));
+}
+
+/** The open places, in pack order (hand these to `todayPlace` so today's trip is always somewhere open). */
+export function openPlaces<P extends GatePlace>(places: readonly P[], opening: PlaceOpening | undefined, stamps: readonly StampRow[]): P[] {
+  const open = openPlaceIds(places, opening, stamps);
+  return places.filter((p) => open.has(p.id));
+}
+
+/** Words and patterns still to meet before a place opens (0 = it is open by the count); ADR-0094. */
+export function placeLeft(places: readonly GatePlace[], opening: PlaceOpening | undefined, placeId: string): number {
+  if (!opening) return 0;
+  const leg = placeLegs(places, opening.startLevel).get(placeId) ?? 0;
+  return Math.max(0, CITY_OPEN_COUNT * leg - opening.progress);
+}
+
+/** A place on the trip map (ADR-0056 phase 4): today's trip, visited (it has a stamp), or open — go any time. A place
+ * that is not open yet is 'opens' (ADR-0094): shown with how many words and patterns are still to meet, never a button,
+ * never counted, no lock and no shaming. A city further along the line that the pack announces but has not written is
+ * 'unwritten' (owner decision 9 Dec 2026, ADR-0056 P11): shown, never visited, never counted, never something to catch
+ * up on. */
+export type TripStopState = 'today' | 'visited' | 'open' | 'opens' | 'unwritten';
+
+interface TripStopBase extends Partial<Omit<PassportPlace, 'placeId' | 'visits'>> {
+  visits: number;
+  /** A session was finished here today. */
+  arrived: boolean;
+}
+export type TripStop<P, U = never> =
+  | (TripStopBase & { place: P; state: 'today' | 'visited' | 'open' })
+  | (TripStopBase & { place: P; state: 'opens'; /** words and patterns still to meet (≥ 1) */ left: number; visits: 0; arrived: false })
+  | (TripStopBase & { place: U; state: 'unwritten'; visits: 0; arrived: false });
+
+/** Every place of the pack, in pack order, with its state (today's place by the Journal's rule, among the open places)
+ * and passport facts; then the upcoming cities in their order, 'unwritten' (stamps never count for them). `opening`
+ * marks places not open yet as 'opens'; without it every place is open. */
+export function tripStops<P extends GatePlace, U extends { id: string } = never>(places: readonly P[], stamps: readonly StampRow[], dayKey: string, upcoming: readonly U[] = [], opening?: PlaceOpening): TripStop<P, U>[] {
+  const open = openPlaceIds(places, opening, stamps);
+  const today = todayPlace(places.filter((p) => open.has(p.id)), stamps, dayKey);
+  const book = new Map(passport(stamps).map((v) => [v.placeId, v]));
+  const real = places.map((place): TripStop<P, U> => {
+    if (!open.has(place.id)) return { place, state: 'opens', left: Math.max(1, placeLeft(places, opening, place.id)), visits: 0, arrived: false };
+    const v = book.get(place.id);
+    const isToday = today?.place.id === place.id;
+    const facts = v ? { firstTs: v.firstTs, firstDayKey: v.firstDayKey, lastTs: v.lastTs, lastDayKey: v.lastDayKey } : {};
+    return { place, state: isToday ? 'today' : v ? 'visited' : 'open', visits: v?.visits ?? 0, arrived: isToday && !!today?.arrived, ...facts };
+  });
+  return [...real, ...upcoming.map((place): TripStop<P, U> => ({ place, state: 'unwritten', visits: 0, arrived: false }))];
 }
 
 /** A production answer of the session, as it was checked. */

@@ -1,0 +1,2892 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C04",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "“If” and “when”",
+  "de": "„Wenn“ und „falls“",
+  "zh": "“如果”与“一……就”"
+ },
+ "purpose": {
+  "en": "Ways to set a condition: the four basic “if”s, then patterns for warnings, limits and “it depends”.",
+  "de": "Bedingungen ausdrücken: die vier Grund-„wenn“, dann Warnungen, Grenzen und „je nachdem“.",
+  "zh": "表达条件：先是四个基本的“如果”，再是警告、限定和“视情况而定”。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Typical use",
+    "de": "Typisch für",
+    "zh": "典型用法"
+   },
+   {
+    "en": "Request after it?",
+    "de": "Bitte danach?",
+    "zh": "后接请求？"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "と"
+    },
+    {
+     "en": "automatic result",
+     "de": "feste Folge",
+     "zh": "必然结果"
+    },
+    {
+     "en": "no",
+     "de": "nein",
+     "zh": "不行"
+    }
+   ],
+   [
+    {
+     "tl": "ば"
+    },
+    {
+     "en": "the condition",
+     "de": "die Bedingung",
+     "zh": "强调条件"
+    },
+    {
+     "en": "mostly after states",
+     "de": "meist nach Zuständen",
+     "zh": "多限于状态"
+    }
+   ],
+   [
+    {
+     "tl": "たら"
+    },
+    {
+     "en": "after A; all-round",
+     "de": "nach A; Allzweck",
+     "zh": "A之后；通用"
+    },
+    {
+     "en": "yes",
+     "de": "ja",
+     "zh": "可以"
+    }
+   ],
+   [
+    {
+     "tl": "なら"
+    },
+    {
+     "en": "takes up a topic",
+     "de": "greift Thema auf",
+     "zh": "承接话题"
+    },
+    {
+     "en": "yes",
+     "de": "ja",
+     "zh": "可以"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF084",
+   "label": "～と",
+   "gist": {
+    "en": "Whenever A happens, B follows.",
+    "de": "Immer wenn A, dann B.",
+    "zh": "一A就B（必然结果）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Automatic results: machines, nature, directions",
+     "de": "Feste Folgen: Geräte, Natur, Wegbeschreibung",
+     "zh": "必然结果：机器、自然、指路"
+    },
+    {
+     "en": "With a past ending: what you then found",
+     "de": "Mit Vergangenheit: was man dann vorfand",
+     "zh": "句尾用过去式：发现了什么"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF084#1",
+     "tl": "このボタンを押すと、予約の画面が出ます。",
+     "tr": {
+      "en": "When you press this button, the booking screen appears.",
+      "de": "Wenn Sie diesen Knopf drücken, erscheint der Buchungsbildschirm.",
+      "zh": "按这个按钮，就会出现预约画面。"
+     },
+     "clip": "934515bffa01362a123454b655267746"
+    },
+    {
+     "ctx": "ja.gram.GF084#2",
+     "tl": "電源を入れると、すぐに温かい風が出るよ。",
+     "tr": {
+      "en": "When you switch it on, warm air comes out right away.",
+      "de": "Wenn man es einschaltet, kommt sofort warme Luft raus.",
+      "zh": "一打开电源，马上就有暖风出来。"
+     },
+     "clip": "dff17197354dff7b6c00666e64f04191"
+    },
+    {
+     "ctx": "ja.gram.GF084#3",
+     "tl": "倉庫の扉を開けると、荷物が床に落ちていました。",
+     "tr": {
+      "en": "When I opened the warehouse door, the packages were lying on the floor.",
+      "de": "Als ich die Lagertür öffnete, lagen die Pakete auf dem Boden.",
+      "zh": "打开仓库门，发现包裹掉在地上。"
+     },
+     "clip": "8219d6f5094b23553a26d155eabb88f4"
+    }
+   ],
+   "match": [
+    "と",
+    "たら"
+   ],
+   "mistake": {
+    "wrong": "駅に着くと、電話してください。",
+    "right": "駅に着いたら、電話してください。",
+    "why": {
+     "en": "No request or wish can follow this と. Use たら.",
+     "de": "Nach diesem と steht keine Bitte und kein Wunsch. Nimm たら.",
+     "zh": "这个と后面不能接请求或愿望，要用たら。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "たら also allows requests, wishes and one-time events.",
+     "de": "たら erlaubt auch Bitten, Wünsche und Einmaliges.",
+     "zh": "たら后面可以接请求、愿望和一次性的事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF085",
+   "label": "～たら",
+   "gist": {
+    "en": "If or when A is done, then B.",
+    "de": "Wenn A geschehen ist, dann B.",
+    "zh": "如果／等A之后，就B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adj. + かっ",
+       "de": "い-Adj. + かっ",
+       "zh": "い形容词＋かっ"
+      }
+     },
+     {
+      "tl": "たら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "だったら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The everyday all-round “if / when”",
+     "de": "Das alltägliche Allzweck-„wenn“",
+     "zh": "口语里最通用的“如果、……之后”"
+    },
+    {
+     "en": "Requests, wishes and plans may follow",
+     "de": "Bitten, Wünsche und Pläne dürfen folgen",
+     "zh": "后面可接请求、愿望、打算"
+    },
+    {
+     "en": "A happens first, B afterwards",
+     "de": "Erst geschieht A, dann B",
+     "zh": "先有A，后有B"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF085#1",
+     "tl": "商品が入荷したら、すぐにご連絡いたします。",
+     "tr": {
+      "en": "As soon as the item comes in, we will contact you.",
+      "de": "Sobald der Artikel eintrifft, melden wir uns bei Ihnen.",
+      "zh": "商品到货后，我们会立刻联系您。"
+     },
+     "clip": "2036b772384f1eec2786c6fb3e97977b"
+    },
+    {
+     "ctx": "ja.gram.GF085#3",
+     "tl": "駅前の工事が終わったら、新しい広場ができるらしい。",
+     "tr": {
+      "en": "Apparently once the construction by the station is done, there'll be a new square.",
+      "de": "Wenn die Bauarbeiten am Bahnhof fertig sind, entsteht angeblich ein neuer Platz.",
+      "zh": "听说车站前的工程结束后会建一个新广场。"
+     },
+     "clip": "6878055f1d406006511891ccb9394977"
+    },
+    {
+     "ctx": "ja.gram.GF085#4",
+     "tl": "在庫が足りなかったら、お電話をいただけますか。",
+     "tr": {
+      "en": "If stock is insufficient, could you give us a call?",
+      "de": "Falls der Bestand nicht reicht, könnten Sie uns anrufen?",
+      "zh": "如果库存不够，能给我们打个电话吗？"
+     },
+     "clip": "c2441a81bf129a64030794029cf84749"
+    }
+   ],
+   "match": [
+    "たら"
+   ],
+   "mistake": {
+    "wrong": "安いたら、買います。",
+    "right": "安かったら、買います。",
+    "why": {
+     "en": "たら joins the past form. For 安い that is 安かったら.",
+     "de": "たら hängt an der Vergangenheitsform: 安い wird 安かったら.",
+     "zh": "たら接在过去形上：安い变成安かったら。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF089",
+    "label": "～なら",
+    "text": {
+     "en": "なら takes up what was said; its advice may come before A.",
+     "de": "なら greift Gesagtes auf; der Rat darf vor A liegen.",
+     "zh": "なら承接话题，建议的事可以发生在A之前。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF086",
+   "label": "もし～たら・ば",
+   "gist": {
+    "en": "もし announces an “if” early in the sentence.",
+    "de": "もし kündigt früh ein „wenn“ an.",
+    "zh": "もし在句首预告“如果”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "もし"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Teilsatz",
+       "zh": "小句"
+      }
+     },
+     {
+      "tl": "たら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "もし"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Teilsatz",
+       "zh": "小句"
+      }
+     },
+     {
+      "tl": "ば"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For things that may or may not happen",
+     "de": "Für Dinge, die offen sind",
+     "zh": "用于不一定发生的事"
+    },
+    {
+     "en": "The clause still needs たら, ば or なら",
+     "de": "Der Teilsatz braucht trotzdem たら, ば oder なら",
+     "zh": "从句仍要用たら、ば或なら"
+    },
+    {
+     "en": "もしも sounds a bit stronger",
+     "de": "もしも klingt etwas stärker",
+     "zh": "もしも语气更强一些"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF086#1",
+     "tl": "もし時間があったら、一緒にお昼を食べませんか。",
+     "tr": {
+      "en": "If you have time, would you like to have lunch together?",
+      "de": "Wenn du Zeit hast, wollen wir zusammen zu Mittag essen?",
+      "zh": "如果有时间的话，要不要一起吃午饭？"
+     },
+     "clip": "48ba89a1a27497fdcb87bd1ae239e38b"
+    },
+    {
+     "ctx": "ja.gram.GF086#3",
+     "tl": "もしサイズが合わなければ、交換できると店員は言った。",
+     "tr": {
+      "en": "The clerk said that if the size didn't fit, it could be exchanged.",
+      "de": "Die Verkäuferin sagte, man könne umtauschen, falls die Größe nicht passe.",
+      "zh": "店员说如果尺码不合适可以换。"
+     },
+     "clip": "950a9e23db18c0385490828a244aaa4b"
+    },
+    {
+     "ctx": "ja.gram.GF086#5",
+     "tl": "もしも地震が来たら、あの公園に集まろうね。",
+     "tr": {
+      "en": "If an earthquake ever comes, let's meet at that park.",
+      "de": "Falls mal ein Erdbeben kommt, treffen wir uns in dem Park.",
+      "zh": "万一发生地震，我们就到那个公园集合吧。"
+     },
+     "clip": "abdbe1d6586e318d3610f5274ef60523"
+    }
+   ],
+   "match": [
+    "もし"
+   ],
+   "mistake": {
+    "wrong": "もし時間がある、手伝ってください。",
+    "right": "もし時間があったら、手伝ってください。",
+    "why": {
+     "en": "もし alone does not make a condition; the verb must show it.",
+     "de": "もし allein bildet keine Bedingung; das Verb muss sie zeigen.",
+     "zh": "单用もし不构成条件句，动词也要变成条件形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G039",
+    "label": "～としたら",
+    "text": {
+     "en": "としたら builds an assumption to think through.",
+     "de": "としたら setzt eine Annahme zum Durchdenken.",
+     "zh": "としたら是先假设、再推想。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF087",
+   "label": "～たらどうですか",
+   "gist": {
+    "en": "Suggest something: why don’t you …?",
+    "de": "Etwas vorschlagen: Wie wäre es, wenn …?",
+    "zh": "提建议：……怎么样？"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "らどうですか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "らいいですよ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "たらどうですか: a suggestion",
+     "de": "たらどうですか: ein Vorschlag",
+     "zh": "たらどうですか：提议"
+    },
+    {
+     "en": "たらいい: “you should just …”",
+     "de": "たらいい: „mach am besten …“",
+     "zh": "たらいい：“……就好了”"
+    },
+    {
+     "en": "Among friends: たら？ is enough",
+     "de": "Unter Freunden reicht たら？",
+     "zh": "朋友之间说たら？即可"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF087#2",
+     "tl": "疲れているなら、少し休んだらどうですか。",
+     "tr": {
+      "en": "If you're tired, why don't you rest a little?",
+      "de": "Wenn du müde bist, warum ruhst du dich nicht ein bisschen aus?",
+      "zh": "如果累了，休息一下怎么样？"
+     },
+     "clip": "72353e454733e7d99f41a310ae1ac78c"
+    },
+    {
+     "ctx": "ja.gram.GF087#3",
+     "tl": "迷ってるなら、店の人に聞いてみたら？",
+     "tr": {
+      "en": "If you can't decide, why not ask the staff?",
+      "de": "Wenn du unsicher bist, frag doch die Bedienung.",
+      "zh": "拿不定主意的话，问问店员吧？"
+     },
+     "clip": "25d2bb4aaa8d968290bc13a08dfbad48"
+    },
+    {
+     "ctx": "ja.gram.GF087#5",
+     "tl": "雨が降りそうなので、傘を持って行ったらいいですよ。",
+     "tr": {
+      "en": "It looks like rain, so you should take an umbrella.",
+      "de": "Es sieht nach Regen aus, nimm am besten einen Schirm mit.",
+      "zh": "看样子要下雨，你最好带把伞去。"
+     },
+     "clip": "020ef216b9f65cb4bf7e78b6f7d51e5f"
+    }
+   ],
+   "match": [
+    "たら",
+    "だら"
+   ],
+   "mistake": {
+    "wrong": "医者に行くたらどうですか。",
+    "right": "医者に行ったらどうですか。",
+    "why": {
+     "en": "たら attaches to the た-form: 行った + ら.",
+     "de": "たら hängt an der た-Form: 行った + ら.",
+     "zh": "たら接在た形后：行った＋ら。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "Plain たら sets a condition; with どうですか it advises.",
+     "de": "Bloßes たら ist eine Bedingung; mit どうですか ein Rat.",
+     "zh": "单用たら表条件，加どうですか表建议。"
+    }
+   },
+   "note": {
+    "en": "To a boss or customer this can sound pushy; いかがですか or a question is softer.",
+    "de": "Gegenüber Chef oder Kunden kann es drängend klingen; sanfter ist いかがですか oder eine Frage.",
+    "zh": "对上司或客户可能显得强加于人，用いかがですか或提问更委婉。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF088",
+   "label": "～ば",
+   "gist": {
+    "en": "If this condition holds, then B.",
+    "de": "Wenn diese Bedingung gilt, dann B.",
+    "zh": "只要条件成立，就B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb: -u → -eba",
+       "de": "Verb: -u → -eba",
+       "zh": "动词：う段→え段＋ば"
+      }
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adj.: い → ければ",
+       "de": "い-Adj.: い → ければ",
+       "zh": "い形容词：い→ければ"
+      }
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "irregular: する → すれば",
+       "de": "unregelmäßig: する → すれば",
+       "zh": "不规则：する变すれば"
+      }
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Puts the weight on the condition",
+     "de": "Betont die Bedingung",
+     "zh": "强调条件本身"
+    },
+    {
+     "en": "General rules and “the … the better” choices",
+     "de": "Regeln und Abwägungen",
+     "zh": "常用于一般规律和取舍"
+    },
+    {
+     "en": "Negative: ない → なければ",
+     "de": "Verneint: ない → なければ",
+     "zh": "否定：ない→なければ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF088#1",
+     "tl": "物価が下がれば、生活が楽になります。",
+     "tr": {
+      "en": "If prices fall, life becomes easier.",
+      "de": "Wenn die Preise sinken, wird das Leben leichter.",
+      "zh": "物价下降的话，生活就会轻松些。"
+     },
+     "clip": "f5d21209831b106e87cecb9ccfbbf5b1"
+    },
+    {
+     "ctx": "ja.gram.GF088#2",
+     "tl": "天気がよければ、日曜日は海に行きます。",
+     "tr": {
+      "en": "If the weather is good, we'll go to the sea on Sunday.",
+      "de": "Wenn das Wetter schön ist, fahren wir am Sonntag ans Meer.",
+      "zh": "天气好的话，星期天我们去海边。"
+     },
+     "clip": "f6ed70931f5c5b32bf305716fb20c327"
+    },
+    {
+     "ctx": "ja.gram.GF088#4",
+     "tl": "熱が下がらなければ、もう一度来てください。",
+     "tr": {
+      "en": "If the fever doesn't go down, please come again.",
+      "de": "Wenn das Fieber nicht sinkt, kommen Sie bitte noch einmal.",
+      "zh": "如果烧不退，请再来一次。"
+     },
+     "clip": "a449d1d0bc8aee2af7394c9cf471ea2a"
+    }
+   ],
+   "match": [
+    "ば"
+   ],
+   "mistake": {
+    "wrong": "安いれば、買います。",
+    "right": "安ければ、買います。",
+    "why": {
+     "en": "い-adjectives drop い and add ければ.",
+     "de": "い-Adjektive: い weg, ければ dran.",
+     "zh": "い形容词去掉い，加ければ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "After an action verb, a request after ば often sounds odd; use たら.",
+     "de": "Nach Handlungsverb + ば wirkt eine Bitte oft schief; dann たら.",
+     "zh": "动作动词的ば后接请求往往不自然，宜用たら。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF089",
+   "label": "～なら",
+   "gist": {
+    "en": "If that is the case / if you mean to …",
+    "de": "Wenn das so ist / wenn du vorhast …",
+    "zh": "要是……的话。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "なら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なら"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Takes up a plan or topic and advises on it",
+     "de": "Greift Plan oder Thema auf und rät dazu",
+     "zh": "承接对方的话题或打算给建议"
+    },
+    {
+     "en": "B may happen before A",
+     "de": "B darf vor A geschehen",
+     "zh": "B可以先于A发生"
+    },
+    {
+     "en": "N + なら: “as for N”",
+     "de": "N + なら: „was N angeht“",
+     "zh": "名词＋なら：“说到……”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF089#2",
+     "tl": "大阪へ出張するなら、新幹線が便利です。",
+     "tr": {
+      "en": "If you're going to Osaka on business, the bullet train is convenient.",
+      "de": "Wenn Sie geschäftlich nach Osaka fahren, ist der Shinkansen praktisch.",
+      "zh": "要去大阪出差的话，坐新干线很方便。"
+     },
+     "clip": "514d4ee8fff087afb6725dd09972de70"
+    },
+    {
+     "ctx": "ja.gram.GF089#3",
+     "tl": "空港へ行くなら、次の駅で乗り換えてください。",
+     "tr": {
+      "en": "If you're going to the airport, please change at the next station.",
+      "de": "Wenn Sie zum Flughafen wollen, steigen Sie bitte an der nächsten Station um.",
+      "zh": "要去机场的话，请在下一站换乘。"
+     },
+     "clip": "f18b41340798262536b210ee6a32c6d4"
+    },
+    {
+     "ctx": "ja.gram.GF089#5",
+     "tl": "写真なら、山田さんが一番詳しいです。",
+     "tr": {
+      "en": "When it comes to photography, Ms Yamada knows the most.",
+      "de": "Was Fotografie angeht, kennt sich Frau Yamada am besten aus.",
+      "zh": "说到摄影，山田最在行。"
+     },
+     "clip": "87e62476b952e6926ec67f2e38320430"
+    }
+   ],
+   "match": [
+    "なら"
+   ],
+   "mistake": {
+    "wrong": "日本へ行ったら、出発の前に保険に入ってください。",
+    "right": "日本へ行くなら、出発の前に保険に入ってください。",
+    "why": {
+     "en": "たら means after going. Before the trip, say 行くなら.",
+     "de": "たら heißt „nach dem Hinfahren“. Für davor: 行くなら.",
+     "zh": "たら表示去了之后；出发前的事要用行くなら。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "たら: A comes first. なら: B may come first.",
+     "de": "たら: erst A. なら: B darf zuerst kommen.",
+     "zh": "たら：A在先；なら：B可以在先。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF090",
+   "label": "～ばよかった",
+   "gist": {
+    "en": "I wish I had …",
+    "de": "Hätte ich doch …",
+    "zh": "要是……就好了（后悔）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     },
+     {
+      "tl": "よかった"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "らよかった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Regret about what you did not do",
+     "de": "Bedauern über Versäumtes",
+     "zh": "为没做的事后悔"
+    },
+    {
+     "en": "Negative: なければよかった (I wish I hadn’t)",
+     "de": "なければよかった: „hätte ich bloß nicht“",
+     "zh": "なければよかった：要是没……就好了"
+    },
+    {
+     "en": "Both ば and たら work",
+     "de": "ば und たら gehen beide",
+     "zh": "用ば、たら都可以"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF090#2",
+     "tl": "あのコート、セールの時に買えばよかったなあ。",
+     "tr": {
+      "en": "I wish I'd bought that coat during the sale.",
+      "de": "Hätte ich den Mantel doch im Sale gekauft.",
+      "zh": "那件大衣，打折的时候买就好了。"
+     },
+     "clip": "373fc78e5d4b43844354d174aaa32f53"
+    },
+    {
+     "ctx": "ja.gram.GF090#3",
+     "tl": "傘を持ってくればよかったです。急に降り出しましたね。",
+     "tr": {
+      "en": "I should have brought an umbrella. It suddenly started to rain, didn't it?",
+      "de": "Ich hätte einen Schirm mitbringen sollen. Es hat plötzlich angefangen zu regnen.",
+      "zh": "要是带伞来就好了。突然就下起雨来了呢。"
+     },
+     "clip": "2d3defaabec340177311edb1c41352d8"
+    },
+    {
+     "ctx": "ja.gram.GF090#5",
+     "tl": "あの部品、もっと早く注文したらよかったな。",
+     "tr": {
+      "en": "I wish I had ordered those parts sooner.",
+      "de": "Hätte ich die Teile doch früher bestellt.",
+      "zh": "那些零件，要是早点订就好了。"
+     },
+     "clip": "5fb6e2938895fb8411a25cfecb4123df"
+    }
+   ],
+   "match": [
+    "ば",
+    "たら"
+   ],
+   "mistake": {
+    "wrong": "もっと早く来るばよかった。",
+    "right": "もっと早く来ればよかった。",
+    "why": {
+     "en": "The ば-form of 来る is 来れば (くれば).",
+     "de": "Die ば-Form von 来る ist 来れば (くれば).",
+     "zh": "来る的ば形是来れば（くれば）。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF088",
+    "label": "～ば",
+    "text": {
+     "en": "ば alone is “if”; with よかった it becomes regret.",
+     "de": "ば allein heißt „wenn“; mit よかった wird es Bedauern.",
+     "zh": "单用ば是“如果”，加よかった表示后悔。"
+    }
+   },
+   "note": {
+    "en": "About someone else’s choice it can sound like blame.",
+    "de": "Über die Wahl anderer kann es wie ein Vorwurf klingen.",
+    "zh": "用来说别人时可能像在责怪。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF091",
+   "label": "～としても",
+   "gist": {
+    "en": "Even supposing A, B does not change.",
+    "de": "Selbst angenommen A, bleibt B.",
+    "zh": "即使假设A，B也不变。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "としても"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Imagine a case and say it changes nothing",
+     "de": "Einen Fall annehmen, der nichts ändert",
+     "zh": "假设某种情况，结论不变"
+    },
+    {
+     "en": "Often with たとえ for emphasis",
+     "de": "Oft mit たとえ verstärkt",
+     "zh": "常与たとえ连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF091#1",
+     "tl": "円安が続いたとしても、価格はすぐには上げない方針です。",
+     "tr": {
+      "en": "Even if the weak yen continues, our policy is not to raise prices right away.",
+      "de": "Selbst wenn der schwache Yen anhält, wollen wir die Preise nicht sofort erhöhen.",
+      "zh": "即使日元持续贬值，我们的方针也是不马上涨价。"
+     },
+     "clip": "5c100067fb1b0837712d0ac929e37183"
+    },
+    {
+     "ctx": "ja.gram.GF091#3",
+     "tl": "たとえ友人に頼まれたとしても、お金を貸すことはできません。",
+     "tr": {
+      "en": "Even if a friend asked me, I could not lend them money.",
+      "de": "Selbst wenn mich ein Freund darum bäte, könnte ich ihm kein Geld leihen.",
+      "zh": "即使是朋友拜托我，我也不能借钱给他。"
+     },
+     "clip": "fa39945497eeab1f10bca6ff231d004b"
+    },
+    {
+     "ctx": "ja.gram.GF091#5",
+     "tl": "安くなったとしても、もうこの店では買わないと思う。",
+     "tr": {
+      "en": "Even if it gets cheaper, I don't think I will buy from this shop again.",
+      "de": "Selbst wenn es billiger wird, kaufe ich hier wohl nicht mehr.",
+      "zh": "就算降价了，我也不会再在这家店买了。"
+     },
+     "clip": "e6397a8003dcedea9f615e037e69b4dc"
+    }
+   ],
+   "match": [
+    "としても"
+   ],
+   "mistake": {
+    "wrong": "高いだとしても、買います。",
+    "right": "高いとしても、買います。",
+    "why": {
+     "en": "い-adjectives take としても directly, without だ.",
+     "de": "い-Adjektive: としても direkt, ohne だ.",
+     "zh": "い形容词直接接としても，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G039",
+    "label": "～としたら",
+    "text": {
+     "en": "としたら asks what follows; としても says nothing changes.",
+     "de": "としたら: was folgt? としても: es ändert nichts.",
+     "zh": "としたら问结果会怎样；としても说结果不变。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G037",
+   "label": "～ようものなら",
+   "gist": {
+    "en": "If you ever do that, something bad follows.",
+    "de": "Sollte das je passieren, wird es schlimm.",
+    "zh": "万一做了那种事，后果严重。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "volitional form",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "ものなら"
+     },
+     {
+      "slot": {
+       "en": "bad result",
+       "de": "schlimme Folge",
+       "zh": "坏结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A warning, often a bit exaggerated",
+     "de": "Warnung, oft etwas übertrieben",
+     "zh": "警告，常带夸张"
+    },
+    {
+     "en": "The result is always unwelcome",
+     "de": "Die Folge ist immer unerwünscht",
+     "zh": "结果总是不好的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G037#3",
+     "tl": "決められた日以外にごみを捨てようものなら、厳しく注意されます。",
+     "tr": {
+      "en": "If you put out rubbish on any day other than the set one, you get a stern warning.",
+      "de": "Wer den Müll an einem anderen als dem festgelegten Tag rausstellt, wird streng ermahnt.",
+      "zh": "要是在规定以外的日子扔垃圾，会被严厉警告。"
+     },
+     "clip": "788cd9726f0efde2ab95fb97ee9418d7"
+    },
+    {
+     "ctx": "ja.gram.G037#4",
+     "tl": "発注の数を一つでも間違えようものなら、大きな損害になります。",
+     "tr": {
+      "en": "If you get the order quantity wrong by even one, it causes major losses.",
+      "de": "Wenn man sich bei der Bestellmenge auch nur um eins vertut, entsteht ein großer Schaden.",
+      "zh": "订货数量哪怕错一个，都会造成很大损失。"
+     },
+     "clip": "5b715c377f92e314fe62848e00d1b769"
+    },
+    {
+     "ctx": "ja.gram.G037#5",
+     "tl": "一日でもラインを止めようものなら、納期に間に合わなくなるよ。",
+     "tr": {
+      "en": "If we stop the line for even one day, we'll miss the delivery date.",
+      "de": "Wenn wir die Linie auch nur einen Tag anhalten, schaffen wir den Liefertermin nicht.",
+      "zh": "哪怕停线一天，都会赶不上交货期。"
+     },
+     "clip": "36b7b1242cac69f7e6a2fdda1ab35051"
+    }
+   ],
+   "match": [
+    "ようものなら",
+    "ものなら"
+   ],
+   "mistake": {
+    "wrong": "社長に反対するようものなら、首になる。",
+    "right": "社長に反対しようものなら、首になる。",
+    "why": {
+     "en": "Use the volitional form: しよう, not するよう.",
+     "de": "Nimm die Willensform: しよう, nicht するよう.",
+     "zh": "要用意志形：しよう，而不是するよう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G038",
+    "label": "～ものなら",
+    "text": {
+     "en": "Potential verb + ものなら is a wish or a dare, not a warning.",
+     "de": "Potenzialverb + ものなら: Wunsch oder Herausforderung, keine Warnung.",
+     "zh": "可能动词＋ものなら表愿望或挑衅，不是警告。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G038",
+   "label": "～ものなら",
+   "gist": {
+    "en": "If only it were possible … / go on, if you can.",
+    "de": "Wenn es nur ginge … / mach doch, wenn du kannst.",
+    "zh": "要是能……就好了／有本事你就……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "potential verb",
+       "de": "Potenzialverb",
+       "zh": "可能动词"
+      }
+     },
+     {
+      "tl": "ものなら"
+     },
+     {
+      "slot": {
+       "en": "たい / command",
+       "de": "たい / Befehl",
+       "zh": "愿望／命令"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A hard or unlikely wish, followed by たい",
+     "de": "Schwer erfüllbarer Wunsch, meist mit たい",
+     "zh": "难以实现的愿望，后接たい"
+    },
+    {
+     "en": "A dare or challenge: やれるものならやってみろ",
+     "de": "Herausforderung: やれるものならやってみろ",
+     "zh": "挑衅：やれるものならやってみろ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G038#2",
+     "tl": "戻れるものなら、子どものころの夏休みに戻りたいと父は言いました。",
+     "tr": {
+      "en": "My father said that if he could, he would go back to the summer holidays of his childhood.",
+      "de": "Mein Vater sagte, wenn er könnte, würde er in die Sommerferien seiner Kindheit zurückkehren.",
+      "zh": "父亲说，如果能回去的话，他想回到小时候的暑假。"
+     },
+     "clip": "3428a14c6923293c86ea5f5471c671ca"
+    },
+    {
+     "ctx": "ja.gram.G038#3",
+     "tl": "休めるものなら、一週間くらい休みたいよ。",
+     "tr": {
+      "en": "If I could take time off, I'd like about a week.",
+      "de": "Wenn ich freinehmen könnte, würde ich gern eine Woche frei machen.",
+      "zh": "要是能休息的话，真想休一个星期左右。"
+     },
+     "clip": "1bec3d9087931fb7b560f66aec169f62"
+    },
+    {
+     "ctx": "ja.gram.G038#4",
+     "tl": "変更できるものなら、予約を来週に移していただきたいのですが。",
+     "tr": {
+      "en": "If it is at all possible to change it, I would like to move my appointment to next week.",
+      "de": "Wenn eine Änderung möglich wäre, würde ich den Termin gern auf nächste Woche verlegen.",
+      "zh": "如果可以更改的话，我想把预约改到下周。"
+     },
+     "clip": "76f5637858b7e8fedb857917e6a935fc"
+    }
+   ],
+   "match": [
+    "ものなら"
+   ],
+   "mistake": {
+    "wrong": "一週間、休むものなら休みたい。",
+    "right": "一週間、休めるものなら休みたい。",
+    "why": {
+     "en": "This pattern needs “can”: 休める, not 休む.",
+     "de": "Hier braucht es „können“: 休める, nicht 休む.",
+     "zh": "这个句型要用可能形：休める，不是休む。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G037",
+    "label": "～ようものなら",
+    "text": {
+     "en": "ようものなら warns of a bad result.",
+     "de": "ようものなら warnt vor einer schlimmen Folge.",
+     "zh": "ようものなら是对坏结果的警告。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G039",
+   "label": "～としたら",
+   "gist": {
+    "en": "Suppose A: then what?",
+    "de": "Angenommen A: was dann?",
+    "zh": "假如A，那会怎样？"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "としたら"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "とすれば"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "とすると"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Think through an assumed case",
+     "de": "Einen angenommenen Fall durchdenken",
+     "zh": "在假设的前提下推想"
+    },
+    {
+     "en": "とすれば, とすると: more in reasoning",
+     "de": "とすれば, とすると: eher beim Folgern",
+     "zh": "とすれば、とすると多用于推论"
+    },
+    {
+     "en": "Noun or な-adjective: だとしたら",
+     "de": "Nomen oder な-Adj.: だとしたら",
+     "zh": "名词、な形容词：だとしたら"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G039#1",
+     "tl": "原料価格がさらに上がるとすれば、生産計画の見直しは避けられません。",
+     "tr": {
+      "en": "If raw material prices rise further, a revision of the production plan will be unavoidable.",
+      "de": "Sollten die Rohstoffpreise weiter steigen, ist eine Überarbeitung des Produktionsplans unvermeidlich.",
+      "zh": "如果原料价格进一步上涨，生产计划的调整将不可避免。"
+     },
+     "clip": "a3dfcbe9ab468414fc52a7fb8f65a960"
+    },
+    {
+     "ctx": "ja.gram.G039#2",
+     "tl": "来年も円安が続くとしたら、輸入品の値段はもっと上がるでしょう。",
+     "tr": {
+      "en": "Supposing the weak yen continues next year too, import prices will probably rise even more.",
+      "de": "Angenommen, der schwache Yen hält auch nächstes Jahr an, dann werden Importwaren wohl noch teurer.",
+      "zh": "假如明年日元继续贬值，进口商品的价格恐怕会涨得更多。"
+     },
+     "clip": "d5500137bfae64bb2d0d12f6f7c0a9ed"
+    },
+    {
+     "ctx": "ja.gram.G039#3",
+     "tl": "もし週末晴れるとしたら、みんなで海に行かない？",
+     "tr": {
+      "en": "If it turns out sunny this weekend, shall we all go to the beach?",
+      "de": "Falls es am Wochenende sonnig wird, wollen wir alle zusammen ans Meer fahren?",
+      "zh": "如果周末天晴的话，大家一起去海边吧？"
+     },
+     "clip": "bdb32064c2352281b40a78dd849eb497"
+    }
+   ],
+   "match": [
+    "としたら",
+    "とすれば",
+    "とすると"
+   ],
+   "mistake": {
+    "wrong": "一億円もらうにしたら、何をしますか。",
+    "right": "一億円もらうとしたら、何をしますか。",
+    "why": {
+     "en": "“Suppose” is と + したら. にしたら means “from someone’s side”.",
+     "de": "„Angenommen“ ist と + したら. にしたら heißt „aus jemandes Sicht“.",
+     "zh": "“假如”是と＋したら；にしたら是“站在某人立场”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF086",
+    "label": "もし～たら",
+    "text": {
+     "en": "もし～たら is a plain “if”; としたら stresses supposing.",
+     "de": "もし～たら ist schlicht „wenn“; としたら betont die Annahme.",
+     "zh": "もし～たら是一般的“如果”，としたら强调假设。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G040",
+   "label": "～たら最後・が最後",
+   "gist": {
+    "en": "Once A happens, there is no going back.",
+    "de": "Ist A einmal passiert, gibt es kein Zurück.",
+    "zh": "一旦A，就没法挽回。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ら最後"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb た-form",
+       "de": "Verb in た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "が最後"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "What follows goes on and cannot be stopped",
+     "de": "Was folgt, ist nicht mehr zu stoppen",
+     "zh": "之后的状态停不下来"
+    },
+    {
+     "en": "Usually a nuisance or a warning",
+     "de": "Meist Ärgernis oder Warnung",
+     "zh": "多为麻烦事或警告"
+    },
+    {
+     "en": "が最後 sounds more written",
+     "de": "が最後 klingt schriftlicher",
+     "zh": "が最後更书面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G040#1",
+     "tl": "部長は話し始めたら最後、一時間は終わらないよ。",
+     "tr": {
+      "en": "Once the manager starts talking, he goes on for at least an hour.",
+      "de": "Wenn der Chef einmal anfängt zu reden, hört er eine Stunde lang nicht auf.",
+      "zh": "部长一旦开口，至少一个小时停不下来。"
+     },
+     "clip": "c8196ce1f32dd470f2b9095e0118ff3c"
+    },
+    {
+     "ctx": "ja.gram.G040#3",
+     "tl": "妹はあの店に入ったが最後、何時間も出てきません。",
+     "tr": {
+      "en": "Once my sister goes into that shop, she doesn't come out for hours.",
+      "de": "Wenn meine Schwester einmal in diesem Laden ist, kommt sie stundenlang nicht heraus.",
+      "zh": "妹妹一进那家店，几个小时都不出来。"
+     },
+     "clip": "e8157f50c697f006fce63ea9985c481d"
+    },
+    {
+     "ctx": "ja.gram.G040#4",
+     "tl": "一度雪が積もったら最後、この道は春まで通れないそうだ。",
+     "tr": {
+      "en": "Apparently once snow settles, this road is impassable until spring.",
+      "de": "Hat sich einmal Schnee angesammelt, ist diese Straße angeblich bis zum Frühling unpassierbar.",
+      "zh": "听说一旦积了雪，这条路到春天都过不去。"
+     },
+     "clip": "aa895a5828d24cabd1083f9280bfbc4a"
+    }
+   ],
+   "match": [
+    "たら最後",
+    "が最後"
+   ],
+   "mistake": {
+    "wrong": "彼は寝るたら最後、朝まで起きない。",
+    "right": "彼は寝たら最後、朝まで起きない。",
+    "why": {
+     "en": "Both forms need the た-form: 寝た.",
+     "de": "Beide Formen brauchen die た-Form: 寝た.",
+     "zh": "两种说法都接た形：寝た。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "たら is any “when”; 最後 adds “and then it’s over”.",
+     "de": "たら ist jedes „wenn“; 最後 heißt „dann ist es zu spät“.",
+     "zh": "たら是普通条件，加最後表示“就完了”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G041",
+   "label": "～ようが・ようと",
+   "gist": {
+    "en": "No matter what or whether …, B stands.",
+    "de": "Ganz gleich was …, B bleibt.",
+    "zh": "不管……都……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "slot": {
+       "en": "volitional form",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "/"
+     },
+     {
+      "tl": "が"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "volitional form",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "/"
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stresses a firm stance or unchanged fact",
+     "de": "Betont Entschlossenheit oder Unverändertes",
+     "zh": "强调决心或结果不受影响"
+    },
+    {
+     "en": "Often with どんなに, 何, 誰",
+     "de": "Oft mit どんなに, 何, 誰",
+     "zh": "常与どんなに、何、誰连用"
+    },
+    {
+     "en": "い-adjective: 高かろうと",
+     "de": "い-Adjektiv: 高かろうと",
+     "zh": "い形容词：高かろうと"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G041#1",
+     "tl": "注文が増えようと、生産計画は変えない方針です。",
+     "tr": {
+      "en": "No matter whether orders increase, our policy is not to change the production plan.",
+      "de": "Auch wenn die Bestellungen zunehmen, bleibt der Produktionsplan unverändert.",
+      "zh": "不管订单是否增加，我们的方针是不改变生产计划。"
+     },
+     "clip": "eb410470a7a0d3fe243e5510831304f3"
+    },
+    {
+     "ctx": "ja.gram.G041#3",
+     "tl": "雨が降ろうが、週末の家族旅行は予定どおり行きます。",
+     "tr": {
+      "en": "Whether it rains or not, we'll go on the family trip this weekend as planned.",
+      "de": "Ob es regnet oder nicht, der Familienausflug am Wochenende findet wie geplant statt.",
+      "zh": "不管下不下雨，周末的家庭旅行都照常进行。"
+     },
+     "clip": "afa1e233a69dc00c8b8832b1d3270f28"
+    },
+    {
+     "ctx": "ja.gram.G041#4",
+     "tl": "周りが何と言おうと、私はあなたの味方です。",
+     "tr": {
+      "en": "No matter what others say, I'm on your side.",
+      "de": "Egal was die anderen sagen, ich stehe auf deiner Seite.",
+      "zh": "不管别人说什么，我都站在你这边。"
+     },
+     "clip": "6703a5b0a139654f8e34598aa41d9805"
+    }
+   ],
+   "match": [
+    "ようと",
+    "ようが",
+    "おうと",
+    "ろうが",
+    "ろうと"
+   ],
+   "mistake": {
+    "wrong": "誰が何と言うおうと、私は行く。",
+    "right": "誰が何と言おうと、私は行く。",
+    "why": {
+     "en": "The volitional of 言う is 言おう.",
+     "de": "Die Willensform von 言う ist 言おう.",
+     "zh": "言う的意志形是言おう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF091",
+    "label": "～としても",
+    "text": {
+     "en": "としても is neutral; ようと is more forceful.",
+     "de": "としても ist neutral; ようと klingt kämpferischer.",
+     "zh": "としても中性，ようと语气更强硬。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G042",
+   "label": "～ようと～まいと",
+   "gist": {
+    "en": "Whether A or not, B is the same.",
+    "de": "Ob A oder nicht, B bleibt gleich.",
+    "zh": "不管做不做，结果都一样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "volitional form",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "まいと"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "volitional form",
+       "de": "Willensform",
+       "zh": "意志形"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "まいが"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The same verb twice: do / not do",
+     "de": "Dasselbe Verb zweimal: tun / nicht tun",
+     "zh": "同一动词：做与不做"
+    },
+    {
+     "en": "For the verb する: しまい or するまい",
+     "de": "Beim Verb する: しまい oder するまい",
+     "zh": "する→しまい或するまい"
+    },
+    {
+     "en": "Sounds somewhat formal",
+     "de": "Klingt eher gehoben",
+     "zh": "语气偏书面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G042#1",
+     "tl": "景気がよくなろうとなるまいと、うちの生活はあまり変わらないよ。",
+     "tr": {
+      "en": "Whether the economy picks up or not, our life won't change much.",
+      "de": "Ob die Konjunktur anzieht oder nicht, an unserem Leben ändert sich wenig.",
+      "zh": "不管经济好不好转，我们的生活都不会有太大变化。"
+     },
+     "clip": "ae0dc47aabb95538664311f473b47f8d"
+    },
+    {
+     "ctx": "ja.gram.G042#3",
+     "tl": "ゲストが来ようと来まいと、パーティーは予定どおり開くそうです。",
+     "tr": {
+      "en": "Whether the guest comes or not, the party will apparently go ahead as planned.",
+      "de": "Ob der Gast kommt oder nicht, die Party findet angeblich wie geplant statt.",
+      "zh": "听说不管客人来不来，派对都会照常举行。"
+     },
+     "clip": "12f9a084f1f23ed77294d52ed8ab4c1a"
+    },
+    {
+     "ctx": "ja.gram.G042#5",
+     "tl": "保証書があろうとあるまいと、修理には費用がかかります。",
+     "tr": {
+      "en": "Whether or not you have a warranty card, repairs cost money.",
+      "de": "Ob mit oder ohne Garantieschein, Reparaturen kosten Geld.",
+      "zh": "无论有没有保修卡，维修都要收费。"
+     },
+     "clip": "bdc93e9f7201923cd940c399808a23d8"
+    }
+   ],
+   "match": [
+    "まいと",
+    "まいが"
+   ],
+   "mistake": {
+    "wrong": "参加しようとしないまいと、自由だ。",
+    "right": "参加しようとしまいと、自由だ。",
+    "why": {
+     "en": "まい is already negative; do not add ない.",
+     "de": "まい ist schon verneint; kein ない dazu.",
+     "zh": "まい本身表否定，不能再加ない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G041",
+    "label": "～ようと",
+    "text": {
+     "en": "ようと alone: whatever happens. With まいと: either way.",
+     "de": "Nur ようと: was auch kommt. Mit まいと: so oder so.",
+     "zh": "单用ようと是“无论怎样”，加まいと是“做不做都”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G043",
+   "label": "～ともなると",
+   "gist": {
+    "en": "Once something reaches this level, B is natural.",
+    "de": "Auf dieser Stufe ist B selbstverständlich.",
+    "zh": "一到这个级别／时候，自然就……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ともなると"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ともなれば"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A high rank, big scale or special time",
+     "de": "Hoher Rang, große Stufe, besondere Zeit",
+     "zh": "高地位、大规模、特殊时期"
+    },
+    {
+     "en": "The result is what you would expect there",
+     "de": "Die Folge ist dort zu erwarten",
+     "zh": "后项是理所当然的情况"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G043#1",
+     "tl": "繁忙期ともなると、仕入先への発注も早めに行う必要があります。",
+     "tr": {
+      "en": "When it comes to the busy season, orders to suppliers also have to be placed early.",
+      "de": "Wenn erst einmal Hochsaison ist, müssen auch die Bestellungen bei den Lieferanten früh erfolgen.",
+      "zh": "一到旺季，向供应商的订货也必须提前进行。"
+     },
+     "clip": "d7be480af52552a46749b4466255c224"
+    },
+    {
+     "ctx": "ja.gram.G043#3",
+     "tl": "部長ともなると、毎日会議ばっかりで大変そうだね。",
+     "tr": {
+      "en": "Once you are a department head, it seems tough with meetings every single day.",
+      "de": "Als Abteilungsleiter hat man offenbar jeden Tag nur Besprechungen, das scheint anstrengend.",
+      "zh": "当上部长的话，每天都是开会，看起来挺辛苦的。"
+     },
+     "clip": "aa7b4a8e1569e8598ab003ebb71f007c"
+    },
+    {
+     "ctx": "ja.gram.G043#4",
+     "tl": "一流の料亭ともなると、器ひとつにも細かい心配りがありました。",
+     "tr": {
+      "en": "At a top-class Japanese restaurant, there was careful attention even to a single dish.",
+      "de": "In einem erstklassigen japanischen Restaurant war selbst bei einem einzigen Gefäß große Sorgfalt zu spüren.",
+      "zh": "到了一流料亭的级别，连一个器皿都体现着细致的用心。"
+     },
+     "clip": "dd22529c2d5b36efcb564f51c9f81ae8"
+    }
+   ],
+   "match": [
+    "ともなると",
+    "ともなれば"
+   ],
+   "mistake": {
+    "wrong": "社長だともなると、責任も重い。",
+    "right": "社長ともなると、責任も重い。",
+    "why": {
+     "en": "The noun joins directly, without だ.",
+     "de": "Das Nomen wird direkt angeschlossen, ohne だ.",
+     "zh": "名词直接接，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G039",
+    "label": "～とすると",
+    "text": {
+     "en": "とすると only supposes; ともなると marks a high stage.",
+     "de": "とすると nimmt nur an; ともなると markiert eine hohe Stufe.",
+     "zh": "とすると只是假设，ともなると表示到了较高阶段。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G044",
+   "label": "～ない限り",
+   "gist": {
+    "en": "As long as A does not happen, B stays so.",
+    "de": "Solange A nicht geschieht, bleibt B.",
+    "zh": "只要不……就……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "Verb: ない-Stamm",
+       "zh": "动词ない形词干"
+      }
+     },
+     {
+      "tl": "ない限り"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A must happen first, or nothing changes",
+     "de": "Ohne A ändert sich nichts",
+     "zh": "不先做A，情况就不变"
+    },
+    {
+     "en": "Often followed by a negative result",
+     "de": "Oft folgt etwas Verneintes",
+     "zh": "后面常接否定结果"
+    },
+    {
+     "en": "Also “unless”: 問題がない限り",
+     "de": "Auch „sofern nicht“: 問題がない限り",
+     "zh": "也表示“除非”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G044#1",
+     "tl": "倉庫から連絡がない限り、荷物は予定通り明日届くと思うよ。",
+     "tr": {
+      "en": "Unless we hear from the warehouse, the package should arrive tomorrow as planned.",
+      "de": "Solange sich das Lager nicht meldet, kommt das Paket wohl wie geplant morgen an.",
+      "zh": "只要仓库没来联系，包裹应该会按计划明天到。"
+     },
+     "clip": "a0d60cb361aea00459e1ac882032fee9"
+    },
+    {
+     "ctx": "ja.gram.G044#2",
+     "tl": "抹茶の良さは、実際に味わってみない限り分からないものです。",
+     "tr": {
+      "en": "You can't understand what makes matcha good unless you actually taste it.",
+      "de": "Was guten Matcha ausmacht, versteht man erst, wenn man ihn selbst probiert.",
+      "zh": "抹茶的好，除非亲自品尝，否则是体会不到的。"
+     },
+     "clip": "25e4d5f8a7dce8011cdac8ca84aea42c"
+    },
+    {
+     "ctx": "ja.gram.G044#3",
+     "tl": "規制が緩和されない限り、海外への出張は当面難しい見通しです。",
+     "tr": {
+      "en": "Unless the restrictions are eased, business trips abroad look difficult for the time being.",
+      "de": "Solange die Beschränkungen nicht gelockert werden, dürften Auslandsreisen vorerst schwierig bleiben.",
+      "zh": "除非放宽限制，否则短期内出国出差恐怕很难。"
+     },
+     "clip": "0c500d69189843df9d6fbb235de45516"
+    }
+   ],
+   "match": [
+    "ない限り"
+   ],
+   "mistake": {
+    "wrong": "努力するない限り、上達しない。",
+    "right": "努力しない限り、上達しない。",
+    "why": {
+     "en": "ない joins the ない-stem: し + ない.",
+     "de": "ない hängt am ない-Stamm: し + ない.",
+     "zh": "ない接在ない形词干后：し＋ない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G047",
+    "label": "～ないことには",
+    "text": {
+     "en": "ないことには needs a negative result; ない限り does not.",
+     "de": "Nach ないことには muss Verneintes folgen, nach ない限り nicht.",
+     "zh": "ないことには后必须是否定结果，ない限り不一定。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G045",
+   "label": "～さえ～ば",
+   "gist": {
+    "en": "If only this one thing, that is enough.",
+    "de": "Wenn nur dieses eine, reicht das.",
+    "zh": "只要……就……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "さえ"
+     },
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "さえすれば"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "さえいれば"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Names the single thing that is needed",
+     "de": "Nennt die einzige nötige Bedingung",
+     "zh": "指出唯一需要的条件"
+    },
+    {
+     "en": "さえ sits right on that thing",
+     "de": "さえ steht direkt bei dieser Sache",
+     "zh": "さえ紧贴那个关键成分"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G045#1",
+     "tl": "天気さえよければ、明日は山の頂上まで見えますよ。",
+     "tr": {
+      "en": "As long as the weather is good, you can see right to the summit tomorrow.",
+      "de": "Wenn nur das Wetter gut ist, sieht man morgen bis zum Gipfel.",
+      "zh": "只要天气好，明天就能看到山顶。"
+     },
+     "clip": "56cbe7dbd5d7c893753366832a8916f3"
+    },
+    {
+     "ctx": "ja.gram.G045#2",
+     "tl": "駅さえ近ければ、この部屋に決めるんだけどな。",
+     "tr": {
+      "en": "If only it were close to the station, I'd take this flat.",
+      "de": "Wenn es nur nah am Bahnhof wäre, würde ich diese Wohnung nehmen.",
+      "zh": "只要离车站近，我就定这间房了。"
+     },
+     "clip": "1d3f565d578ede9feca6c88bf29ea356"
+    },
+    {
+     "ctx": "ja.gram.G045#4",
+     "tl": "部品さえ届けば、ラインはすぐに再開できる。",
+     "tr": {
+      "en": "If only the parts arrive, the line can restart immediately.",
+      "de": "Wenn nur die Teile ankommen, kann die Linie sofort wieder laufen.",
+      "zh": "只要零件到了，生产线马上就能重新开工。"
+     },
+     "clip": "9a5fadf2b98553821973d3bee4f814ac"
+    }
+   ],
+   "match": [
+    "さえ"
+   ],
+   "mistake": {
+    "wrong": "時間がありさえば、行きます。",
+    "right": "時間さえあれば、行きます。",
+    "why": {
+     "en": "Put さえ after the noun (or say ありさえすれば).",
+     "de": "さえ nach das Nomen (oder ありさえすれば).",
+     "zh": "さえ放在名词后（或说ありさえすれば）。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF088",
+    "label": "～ば",
+    "text": {
+     "en": "ば is a plain condition; さえ adds “nothing else needed”.",
+     "de": "ば ist eine Bedingung; さえ heißt „mehr braucht es nicht“.",
+     "zh": "ば是一般条件，さえ加上“别无他求”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G046",
+   "label": "～なくして(は)",
+   "gist": {
+    "en": "Without A, B is impossible.",
+    "de": "Ohne A ist B unmöglich.",
+    "zh": "没有……就无法……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なくして"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なくしては"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Formal; common in speeches and thanks",
+     "de": "Förmlich; oft in Reden und Dank",
+     "zh": "书面、正式，常见于致辞"
+    },
+    {
+     "en": "A is something valuable: trust, help, effort",
+     "de": "A ist wertvoll: Vertrauen, Hilfe, Mühe",
+     "zh": "A多为重要的事物：信任、帮助、努力"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G046#2",
+     "tl": "皆さんのご協力なくしては、この発表会は実現しませんでした。",
+     "tr": {
+      "en": "Without everyone's cooperation, this recital would never have happened.",
+      "de": "Ohne Ihre Mithilfe wäre dieser Vorführabend nicht zustande gekommen.",
+      "zh": "没有大家的协助，这次发表会是不可能实现的。"
+     },
+     "clip": "0248b041ae895dae6d89a5935fe82050"
+    },
+    {
+     "ctx": "ja.gram.G046#3",
+     "tl": "御社の迅速な対応なくして、今回の納期は守れませんでした。",
+     "tr": {
+      "en": "Without your swift response, we could not have met this delivery date.",
+      "de": "Ohne Ihre schnelle Reaktion hätten wir diesen Liefertermin nicht einhalten können.",
+      "zh": "没有贵公司的迅速应对，这次的交期是无法遵守的。"
+     },
+     "clip": "f546e32fdb4fcc83594e6c614474d2db"
+    },
+    {
+     "ctx": "ja.gram.G046#5",
+     "tl": "彼女の根回しなくしては、あの企画は通らなかっただろう。",
+     "tr": {
+      "en": "Without her groundwork behind the scenes, that project would never have been approved.",
+      "de": "Ohne ihre Vorarbeit hinter den Kulissen wäre das Projekt wohl nie genehmigt worden.",
+      "zh": "要不是她事先疏通，那个企划恐怕通不过。"
+     },
+     "clip": "24d0612d0e2902761dface7065cc6902"
+    }
+   ],
+   "match": [
+    "なくして"
+   ],
+   "mistake": {
+    "wrong": "努力するなくして、成功はない。",
+    "right": "努力なくして、成功はない。",
+    "why": {
+     "en": "なくして follows a noun, not a verb.",
+     "de": "なくして folgt auf ein Nomen, nicht auf ein Verb.",
+     "zh": "なくして接名词，不接动词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G047",
+    "label": "～ないことには",
+    "text": {
+     "en": "ないことには takes a verb and sounds less stiff.",
+     "de": "ないことには steht nach Verben und klingt weniger steif.",
+     "zh": "ないことには接动词，语气没那么书面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G047",
+   "label": "～ないことには",
+   "gist": {
+    "en": "Unless you do A first, B cannot happen.",
+    "de": "Ohne erst A zu tun, geht B nicht.",
+    "zh": "不先……就没法……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "Verb: ない-Stamm",
+       "zh": "动词ない形词干"
+      }
+     },
+     {
+      "tl": "ないことには"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A is the first step that is needed",
+     "de": "A ist der nötige erste Schritt",
+     "zh": "A是必须的第一步"
+    },
+    {
+     "en": "The second half is negative",
+     "de": "Der zweite Teil ist verneint",
+     "zh": "后半句是否定的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G047#2",
+     "tl": "見積もりをいただかないことには、社内で検討できません。",
+     "tr": {
+      "en": "Unless we receive a quotation, we cannot review this internally.",
+      "de": "Solange wir kein Angebot erhalten, können wir das intern nicht prüfen.",
+      "zh": "没有收到报价，我们内部就无法讨论。"
+     },
+     "clip": "29ba8af08f6d66188397ed969965e5a5"
+    },
+    {
+     "ctx": "ja.gram.G047#3",
+     "tl": "原因を究明しないことには、再発防止策は立てられない。",
+     "tr": {
+      "en": "Unless the cause is identified, no measures against recurrence can be drawn up.",
+      "de": "Ohne die Ursache zu klären, lassen sich keine Maßnahmen gegen ein Wiederauftreten festlegen.",
+      "zh": "不查明原因，就无法制定防止再发的对策。"
+     },
+     "clip": "8e7ed4f1fa7dcc96cb9ea92d8ac4b1b6"
+    },
+    {
+     "ctx": "ja.gram.G047#5",
+     "tl": "ご予約の人数が確定しないことには、席をご用意できません。",
+     "tr": {
+      "en": "Unless the number of guests in your reservation is confirmed, we cannot prepare the table.",
+      "de": "Solange die Personenzahl Ihrer Reservierung nicht feststeht, können wir keinen Tisch vorbereiten.",
+      "zh": "预约人数不确定的话，我们就无法准备座位。"
+     },
+     "clip": "cd68f15b98370e9baace7db90dd8f03b"
+    }
+   ],
+   "match": [
+    "ないことには"
+   ],
+   "mistake": {
+    "wrong": "実物を見ないことには、決められます。",
+    "right": "実物を見ないことには、決められません。",
+    "why": {
+     "en": "What follows says what will not work.",
+     "de": "Danach steht, was nicht geht.",
+     "zh": "后面要说“做不到什么”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G044",
+    "label": "～ない限り",
+    "text": {
+     "en": "ない限り states a lasting condition: as long as not.",
+     "de": "ない限り nennt eine dauerhafte Bedingung: solange nicht.",
+     "zh": "ない限り强调“只要一直不……”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G048",
+   "label": "～いかんでは",
+   "gist": {
+    "en": "Depending on how A turns out, B may happen.",
+    "de": "Je nachdem, wie A ausfällt, kann B eintreten.",
+    "zh": "根据……的情况，有可能……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "いかんでは"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のいかんによっては"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Very formal: notices, business, news",
+     "de": "Sehr förmlich: Aushänge, Geschäft, Nachrichten",
+     "zh": "很正式：通知、商务、新闻"
+    },
+    {
+     "en": "Points to one possible outcome",
+     "de": "Nennt einen möglichen Ausgang",
+     "zh": "指出某种可能的结果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G048#1",
+     "tl": "対応いかんでは、顧客を失うおそれもあるという。",
+     "tr": {
+      "en": "Depending on how it is handled, there is even a risk of losing customers.",
+      "de": "Je nach Umgang damit droht sogar der Verlust von Kunden.",
+      "zh": "据说根据应对方式的不同，甚至有可能失去顾客。"
+     },
+     "clip": "ccfa2d752ceced2468133f8fb69f9f4b"
+    },
+    {
+     "ctx": "ja.gram.G048#3",
+     "tl": "価格交渉の結果いかんによっては、調達先の変更も検討いたします。",
+     "tr": {
+      "en": "Depending on the outcome of the price negotiations, we will also consider changing suppliers.",
+      "de": "Je nach Ergebnis der Preisverhandlungen erwägen wir auch einen Lieferantenwechsel.",
+      "zh": "根据价格谈判的结果，我们也会考虑更换供应商。"
+     },
+     "clip": "d046e26c6d7930da47400852170148bc"
+    },
+    {
+     "ctx": "ja.gram.G048#4",
+     "tl": "分析の結果いかんでは、出荷を見合わせる可能性があります。",
+     "tr": {
+      "en": "Depending on the analysis results, we may suspend shipment.",
+      "de": "Je nach Analyseergebnis könnte die Auslieferung zurückgestellt werden.",
+      "zh": "根据分析结果，可能会暂停出货。"
+     },
+     "clip": "a979c5f39c08231acf70a60cc1b9fbe5"
+    }
+   ],
+   "match": [
+    "いかん"
+   ],
+   "mistake": {
+    "wrong": "結果がどうなるいかんでは、中止する。",
+    "right": "結果いかんでは、中止する。",
+    "why": {
+     "en": "いかん already means “how it is”; join it to the noun.",
+     "de": "いかん heißt schon „wie es ist“; direkt ans Nomen.",
+     "zh": "いかん已含“如何”之意，直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G049",
+    "label": "～次第で",
+    "text": {
+     "en": "次第で means the same in everyday polite speech.",
+     "de": "次第で bedeutet dasselbe, ist aber alltäglicher.",
+     "zh": "次第で意思相同，更常用。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G049",
+   "label": "～次第で(は)",
+   "gist": {
+    "en": "It depends on A.",
+    "de": "Es kommt auf A an.",
+    "zh": "取决于……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "次第で"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "次第では"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "次第で: B changes with A",
+     "de": "次第で: B ändert sich mit A",
+     "zh": "次第で：B随A而变"
+    },
+    {
+     "en": "次第では: in some cases B happens",
+     "de": "次第では: in manchen Fällen B",
+     "zh": "次第では：某些情况下会B"
+    },
+    {
+     "en": "End of sentence: 天気次第です",
+     "de": "Am Satzende: 天気次第です",
+     "zh": "句尾可说天気次第です"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G049#1",
+     "tl": "明日の天候次第では、イベントを中止する場合がございます。",
+     "tr": {
+      "en": "Depending on tomorrow's weather, the event may be cancelled.",
+      "de": "Je nach Wetter morgen kann die Veranstaltung abgesagt werden.",
+      "zh": "视明天的天气情况，活动有可能取消。"
+     },
+     "clip": "4c59c3df357e23f70dfd2e58aa234297"
+    },
+    {
+     "ctx": "ja.gram.G049#2",
+     "tl": "参加者の数次第で、会場を変えるかもしれません。",
+     "tr": {
+      "en": "Depending on the number of participants, we may change the venue.",
+      "de": "Je nach Teilnehmerzahl ändern wir eventuell den Veranstaltungsort.",
+      "zh": "根据参加人数的多少，可能会更换会场。"
+     },
+     "clip": "07866aece5dca3b252b4f67eba9031b8"
+    },
+    {
+     "ctx": "ja.gram.G049#4",
+     "tl": "原料の入荷次第で、生産の日程は大きく変わる。",
+     "tr": {
+      "en": "The production schedule changes a lot depending on when raw materials arrive.",
+      "de": "Je nach Rohstoffeingang ändert sich der Produktionsplan stark.",
+      "zh": "生产日程会因原料的到货情况而有很大变化。"
+     },
+     "clip": "6513d5f89aff85cc544634d92b0aaa41"
+    }
+   ],
+   "match": [
+    "次第"
+   ],
+   "mistake": {
+    "wrong": "天気の次第で、予定を変えます。",
+    "right": "天気次第で、予定を変えます。",
+    "why": {
+     "en": "No の between the noun and 次第.",
+     "de": "Kein の zwischen Nomen und 次第.",
+     "zh": "名词和次第之间不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G048",
+    "label": "～いかんでは",
+    "text": {
+     "en": "いかんでは is the stiffer, written twin.",
+     "de": "いかんでは ist die steifere, schriftliche Variante.",
+     "zh": "いかんでは是更书面的说法。"
+    }
+   },
+   "note": {
+    "en": "Verb stem + 次第 is different: “as soon as” (分かり次第).",
+    "de": "Verbstamm + 次第 ist etwas anderes: „sobald“ (分かり次第).",
+    "zh": "动词连用形＋次第是另一个意思：“一……就”（分かり次第）。"
+   }
+  },
+  {
+   "unit": "ja.gram.G050",
+   "label": "～てからでないと",
+   "gist": {
+    "en": "Not until you have done A.",
+    "de": "Erst wenn A getan ist.",
+    "zh": "不先……就不能……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "からでないと"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "からでなければ"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "Verneinung",
+       "zh": "否定"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Sets a required order: A, only then B",
+     "de": "Feste Reihenfolge: erst A, dann B",
+     "zh": "规定顺序：先A才能B"
+    },
+    {
+     "en": "The second half says what is not possible",
+     "de": "Danach steht, was nicht geht",
+     "zh": "后半句是否定或做不到"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G050#1",
+     "tl": "この店は予約を確認してからでないと、席に案内してもらえません。",
+     "tr": {
+      "en": "At this restaurant they won't seat you until they have checked your booking.",
+      "de": "In diesem Restaurant wird man erst nach Prüfung der Reservierung zum Tisch geführt.",
+      "zh": "这家店不确认预约，就不会带你入座。"
+     },
+     "clip": "eadb9a4055264963f14c96001bc1b7c1"
+    },
+    {
+     "ctx": "ja.gram.G050#2",
+     "tl": "サイズを試してからでないと、買うかどうか決められないよ。",
+     "tr": {
+      "en": "I can't decide whether to buy it until I've tried the size.",
+      "de": "Ich kann erst entscheiden, ob ich es kaufe, wenn ich die Größe anprobiert habe.",
+      "zh": "不先试一下尺码，我决定不了买不买。"
+     },
+     "clip": "0fbc83e5fa3f9c1e75cfadb4adccd845"
+    },
+    {
+     "ctx": "ja.gram.G050#5",
+     "tl": "上司に聞いてからでないと、発注できないんだ。",
+     "tr": {
+      "en": "I can't place the order until I've asked my boss.",
+      "de": "Ich kann erst bestellen, wenn ich meinen Chef gefragt habe.",
+      "zh": "不先问上司，我就没法下单。"
+     },
+     "clip": "bfe2877d52758899efbe4df85cb6b55e"
+    }
+   ],
+   "match": [
+    "てからでないと",
+    "てからでなければ"
+   ],
+   "mistake": {
+    "wrong": "親と相談してからでないと、返事できる。",
+    "right": "親と相談してからでないと、返事できない。",
+    "why": {
+     "en": "Before A is done, B is not possible: end negatively.",
+     "de": "Ohne A geht B nicht: verneint enden.",
+     "zh": "没做A就不能B，句尾要否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G047",
+    "label": "～ないことには",
+    "text": {
+     "en": "てからでないと stresses the order, not just the need.",
+     "de": "てからでないと betont die Reihenfolge.",
+     "zh": "てからでないと强调先后顺序。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G051",
+   "label": "～ようでは",
+   "gist": {
+    "en": "If things are like that, it will not go well.",
+    "de": "Wenn es so steht, wird das nichts.",
+    "zh": "要是这个样子，可不行。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "ようでは"
+     },
+     {
+      "slot": {
+       "en": "bad outlook",
+       "de": "schlechte Aussicht",
+       "zh": "不好的前景"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Criticises a state or habit",
+     "de": "Kritisiert einen Zustand oder eine Gewohnheit",
+     "zh": "批评某种状态或习惯"
+    },
+    {
+     "en": "The second half is a poor prospect",
+     "de": "Danach folgt eine schlechte Aussicht",
+     "zh": "后句是负面的预测"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G051#2",
+     "tl": "返信に一週間もかかるようでは、取引を考え直すしかないな。",
+     "tr": {
+      "en": "If they take a whole week to reply, we'll have to rethink doing business with them.",
+      "de": "Wenn sie für eine Antwort eine ganze Woche brauchen, müssen wir die Zusammenarbeit überdenken.",
+      "zh": "回复要花一周的话，只能重新考虑合作了。"
+     },
+     "clip": "a43f5ca75131643e47a965102b157078"
+    },
+    {
+     "ctx": "ja.gram.G051#3",
+     "tl": "同じ不具合が続くようでは、顧客の信頼を失いかねません。",
+     "tr": {
+      "en": "If the same defect keeps occurring, we may lose our customers' trust.",
+      "de": "Wenn derselbe Fehler immer wieder auftritt, könnten wir das Vertrauen der Kunden verlieren.",
+      "zh": "同样的故障持续出现的话，可能会失去客户的信任。"
+     },
+     "clip": "ed4ed970f03bc13695cf99a6ac0e1fb1"
+    },
+    {
+     "ctx": "ja.gram.G051#4",
+     "tl": "毎朝遅刻するようでは、昇進は難しいですよ。",
+     "tr": {
+      "en": "If you're late every morning, promotion will be difficult.",
+      "de": "Wenn du jeden Morgen zu spät kommst, wird eine Beförderung schwierig.",
+      "zh": "每天早上都迟到的话，升职就难了。"
+     },
+     "clip": "0332ccacc70cbc4fab12758990177784"
+    }
+   ],
+   "match": [
+    "ようでは"
+   ],
+   "mistake": {
+    "wrong": "毎日しっかり練習するようでは、上手になります。",
+    "right": "練習を休むようでは、上手になりません。",
+    "why": {
+     "en": "ようでは only introduces something to criticise.",
+     "de": "ようでは leitet nur Tadelnswertes ein.",
+     "zh": "ようでは只用于批评不好的情况。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF085",
+    "label": "～たら",
+    "text": {
+     "en": "たら is neutral; ようでは already blames.",
+     "de": "たら ist neutral; ようでは tadelt schon.",
+     "zh": "たら中性，ようでは带有责备。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G052",
+   "label": "～をもってすれば",
+   "gist": {
+    "en": "With means this strong, even hard things work.",
+    "de": "Mit solchen Mitteln gelingt selbst Schweres.",
+    "zh": "凭借……的话，难事也能办成。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をもってすれば"
+     },
+     {
+      "slot": {
+       "en": "possible",
+       "de": "machbar",
+       "zh": "可以做到"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Praises a skill, technology or force",
+     "de": "Lobt Können, Technik oder Kraft",
+     "zh": "称赞能力、技术或力量"
+    },
+    {
+     "en": "をもってしても: even with it, no success",
+     "de": "をもってしても: selbst damit nicht",
+     "zh": "をもってしても：即使凭借……也不行"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "彼の技術をもってすれば、この修理は簡単だ。",
+     "tr": {
+      "en": "With his skill, this repair is easy.",
+      "de": "Mit seinem Können ist diese Reparatur leicht.",
+      "zh": "凭他的技术，这个修理很简单。"
+     }
+    },
+    {
+     "tl": "最新の機械をもってすれば、一日で千個作れます。",
+     "tr": {
+      "en": "With the latest machine we can make a thousand a day.",
+      "de": "Mit der neuesten Maschine schaffen wir tausend am Tag.",
+      "zh": "用最新的机器，一天能做一千个。"
+     }
+    },
+    {
+     "tl": "チーム全員の力をもってすれば、締め切りに間に合うはずだ。",
+     "tr": {
+      "en": "With the whole team’s strength we should make the deadline.",
+      "de": "Mit der Kraft des ganzen Teams sollten wir die Frist halten.",
+      "zh": "凭全队的力量，应该赶得上期限。"
+     }
+    }
+   ],
+   "match": [
+    "をもってすれば"
+   ],
+   "mistake": {
+    "wrong": "彼の技術にもってすれば、簡単だ。",
+    "right": "彼の技術をもってすれば、簡単だ。",
+    "why": {
+     "en": "The fixed form is をもって.",
+     "de": "Die feste Form ist をもって.",
+     "zh": "固定说法是をもって。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G046",
+    "label": "～なくして",
+    "text": {
+     "en": "なくして: without it, no. をもってすれば: with it, yes.",
+     "de": "なくして: ohne das nicht. をもってすれば: damit ja.",
+     "zh": "なくして是“没有就不行”，をもってすれば是“有了就行”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G053",
+   "label": "～ないまでも",
+   "gist": {
+    "en": "Maybe not as far as A, but at least B.",
+    "de": "Zwar nicht gerade A, aber immerhin B.",
+    "zh": "即使达不到A，至少也B。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "Verb: ない-Stamm",
+       "zh": "动词ない形词干"
+      }
+     },
+     {
+      "tl": "ないまでも"
+     },
+     {
+      "slot": {
+       "en": "lower level",
+       "de": "wenigstens B",
+       "zh": "较低程度"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とは言わないまでも"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Names a high level, then settles for less",
+     "de": "Nennt viel, begnügt sich mit weniger",
+     "zh": "先提高标准，再退一步"
+    },
+    {
+     "en": "Very common phrase: とは言わないまでも",
+     "de": "Sehr häufige Wendung: とは言わないまでも",
+     "zh": "常见：とは言わないまでも"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G053#1",
+     "tl": "完璧とは言わないまでも、不良率はかなり下がった。",
+     "tr": {
+      "en": "It isn't perfect, but the defect rate has dropped a lot.",
+      "de": "Perfekt ist es nicht, aber die Fehlerquote ist deutlich gesunken.",
+      "zh": "虽说不上完美，但不良率下降了很多。"
+     },
+     "clip": "942114e80c7886d5c4968fb66f05722e"
+    },
+    {
+     "ctx": "ja.gram.G053#2",
+     "tl": "黒字とはいかないまでも、赤字は大幅に縮小しました。",
+     "tr": {
+      "en": "Though not yet in the black, the deficit has shrunk considerably.",
+      "de": "Zwar noch nicht in den schwarzen Zahlen, aber das Defizit ist stark geschrumpft.",
+      "zh": "虽然还没有盈利，但亏损大幅缩小了。"
+     },
+     "clip": "967e5f06244aa2882c0cc1fdf79601b4"
+    },
+    {
+     "ctx": "ja.gram.G053#4",
+     "tl": "新品を買わないまでも、中古で探してみたら？",
+     "tr": {
+      "en": "Even if you don't buy new, why not look for a second-hand one?",
+      "de": "Wenn du schon nichts Neues kaufst, schau doch mal nach etwas Gebrauchtem.",
+      "zh": "就算不买新的，找找二手的怎么样？"
+     },
+     "clip": "1c5236dd92c608eb3885b324608dda85"
+    }
+   ],
+   "match": [
+    "ないまでも"
+   ],
+   "mistake": {
+    "wrong": "毎日とは言うまでも、週に一度は運動したい。",
+    "right": "毎日とは言わないまでも、週に一度は運動したい。",
+    "why": {
+     "en": "The pattern is negative: 言わないまでも.",
+     "de": "Die Form ist verneint: 言わないまでも.",
+     "zh": "这个句型用否定形：言わないまでも。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G044",
+    "label": "～ない限り",
+    "text": {
+     "en": "ない限り is a condition; ないまでも lowers the bar.",
+     "de": "ない限り ist eine Bedingung; ないまでも senkt die Latte.",
+     "zh": "ない限り表条件，ないまでも表退一步。"
+    }
+   },
+   "note": {
+    "en": "Not the same as までもない, “no need to”.",
+    "de": "Nicht mit までもない („unnötig“) verwechseln.",
+    "zh": "注意区别までもない（用不着）。"
+   }
+  }
+ ]
+}

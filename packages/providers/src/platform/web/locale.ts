@@ -16,6 +16,13 @@ export const localPrefs = {
       return null;
     }
   },
+  remove(key: string): void {
+    try {
+      localStorage.removeItem('lingua-worlds:' + key);
+    } catch {
+      /* storage blocked: nothing was stored */
+    }
+  },
   set(key: string, value: string): void {
     try {
       localStorage.setItem('lingua-worlds:' + key, value);

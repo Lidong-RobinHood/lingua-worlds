@@ -1,0 +1,2341 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C18",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Listing, quoting and naming",
+  "de": "Aufzählen, Zitieren, Benennen",
+  "zh": "列举、引用与命名"
+ },
+ "purpose": {
+  "en": "Give examples, report what people say or think, name things and say “as if”.",
+  "de": "Beispiele nennen, Gesagtes und Gedachtes wiedergeben, benennen und „als ob“ sagen.",
+  "zh": "举例、转述别人的话和想法、给事物命名，以及表达“仿佛”。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Listing",
+    "de": "Aufzählung",
+    "zh": "列举"
+   },
+   {
+    "en": "Feel",
+    "de": "Ton",
+    "zh": "语感"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "と"
+    },
+    {
+     "en": "complete list",
+     "de": "vollständig",
+     "zh": "全部列举"
+    }
+   ],
+   [
+    {
+     "tl": "や・など"
+    },
+    {
+     "en": "examples",
+     "de": "Beispiele",
+     "zh": "举例"
+    }
+   ],
+   [
+    {
+     "tl": "とか"
+    },
+    {
+     "en": "examples, casual",
+     "de": "Beispiele, locker",
+     "zh": "举例，随意"
+    }
+   ],
+   [
+    {
+     "tl": "たり"
+    },
+    {
+     "en": "example actions",
+     "de": "Beispiel-Handlungen",
+     "zh": "动作举例"
+    }
+   ],
+   [
+    {
+     "tl": "やら"
+    },
+    {
+     "en": "muddle, overload",
+     "de": "Trubel",
+     "zh": "纷乱繁杂"
+    }
+   ],
+   [
+    {
+     "tl": "だの"
+    },
+    {
+     "en": "grumbling",
+     "de": "Genörgel",
+     "zh": "抱怨"
+    }
+   ],
+   [
+    {
+     "tl": "なり"
+    },
+    {
+     "en": "options to act on",
+     "de": "Wahlmöglichkeiten",
+     "zh": "可选做法"
+    }
+   ],
+   [
+    {
+     "tl": "といった"
+    },
+    {
+     "en": "examples of a group",
+     "de": "Beispiele einer Gruppe",
+     "zh": "类别举例"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF206",
+   "label": "や・とか・など",
+   "gist": {
+    "en": "List a few examples; there may be more.",
+    "de": "Ein paar Beispiele nennen; es kann mehr geben.",
+    "zh": "列举几个例子，言外还有别的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "や"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "など"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "とか"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "とか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "や links nouns; など after the last one means “and so on”.",
+     "de": "や verbindet Nomen; など am Ende heißt „und so“.",
+     "zh": "や连接名词；末尾加など表示“等等”。"
+    },
+    {
+     "en": "とか is the casual version, common in speech.",
+     "de": "とか ist die lockere Variante, v. a. gesprochen.",
+     "zh": "とか较随意，多用于口语。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF206#2",
+     "tl": "このクラブでは、テニスやバドミントンなどをしています。",
+     "tr": {
+      "en": "In this club we play tennis, badminton and so on.",
+      "de": "In diesem Club spielen wir Tennis, Badminton und so weiter.",
+      "zh": "这个俱乐部打网球、羽毛球等。"
+     },
+     "clip": "b41b62287ebb1b81096d2374d8e87c37"
+    },
+    {
+     "ctx": "ja.gram.GF206#3",
+     "tl": "見積もりとかサンプルとか、早めに送ってね。",
+     "tr": {
+      "en": "Send things like the quote and the samples early, okay?",
+      "de": "Schick Sachen wie das Angebot und die Muster bitte früh.",
+      "zh": "报价单啦样品啦，早点发过来哦。"
+     },
+     "clip": "28c9db60ed63c97daa0bce0d8ece5177"
+    },
+    {
+     "ctx": "ja.gram.GF206#4",
+     "tl": "箱の中に、ほこりや小さいごみなどがないか確認してください。",
+     "tr": {
+      "en": "Please check that there is no dust, small bits of dirt or the like inside the box.",
+      "de": "Bitte prüfen Sie, ob in der Kiste Staub, kleiner Schmutz oder Ähnliches ist.",
+      "zh": "请确认箱子里有没有灰尘、小垃圾等。"
+     },
+     "clip": "5070880b8134993f165a15b97620a4ef"
+    }
+   ],
+   "match": [
+    "や",
+    "など",
+    "とか"
+   ],
+   "mistake": {
+    "wrong": "週末は映画を見たや買い物をしました。",
+    "right": "週末は映画や買い物を楽しみました。",
+    "why": {
+     "en": "や joins nouns only. For actions use …たり…たりする.",
+     "de": "や verbindet nur Nomen. Für Handlungen: …たり…たりする.",
+     "zh": "や只能连接名词；列举动作要用……たり……たりする。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF009",
+    "label": "と",
+    "text": {
+     "en": "と gives the complete list; や says these are only examples.",
+     "de": "と nennt alles; や nur Beispiele.",
+     "zh": "と是全部列举；や只是举例。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF207",
+   "label": "～と思う・と言う",
+   "gist": {
+    "en": "と marks what someone thinks or says.",
+    "de": "と markiert, was jemand denkt oder sagt.",
+    "zh": "と标出所想、所说的内容。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "思います"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "言っています"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Put the plain form before と, also in polite talk.",
+     "de": "Vor と steht die neutrale Form, auch wenn man höflich spricht.",
+     "zh": "と前用简体，即使整句是敬体。"
+    },
+    {
+     "en": "Nouns and な-adjectives keep だ: 不良品だと思う.",
+     "de": "Nomen und な-Adjektive behalten だ: 不良品だと思う.",
+     "zh": "名词、な形容词要带だ：不良品だと思う。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF207#2",
+     "tl": "鉄道会社は、運転の再開は夕方になると言っています。",
+     "tr": {
+      "en": "The railway company says service will resume in the evening.",
+      "de": "Die Bahngesellschaft sagt, der Betrieb werde am Abend wieder aufgenommen.",
+      "zh": "铁路公司表示要到傍晚才能恢复运行。"
+     },
+     "clip": "7c187f3e34631d5bb82e175d8361efb6"
+    },
+    {
+     "ctx": "ja.gram.GF207#3",
+     "tl": "このボタン、絶対に不良品だと思うよ。",
+     "tr": {
+      "en": "I'm sure this button is defective.",
+      "de": "Ich glaube, dieser Knopf ist definitiv defekt.",
+      "zh": "我觉得这个按钮肯定是次品。"
+     },
+     "clip": "4256a378116f88d8d46971b9c4da71ab"
+    },
+    {
+     "ctx": "ja.gram.GF207#4",
+     "tl": "来月の発表会には、皆さん参加されると思います。",
+     "tr": {
+      "en": "I think everyone will attend next month's recital.",
+      "de": "Ich denke, alle werden am Vorspiel nächsten Monat teilnehmen.",
+      "zh": "我想大家都会参加下个月的发表会。"
+     },
+     "clip": "8a41138c3e812e81817d60110944c755"
+    }
+   ],
+   "match": [
+    "と(思|言)"
+   ],
+   "mistake": {
+    "wrong": "雨が降りますと思います。",
+    "right": "雨が降ると思います。",
+    "why": {
+     "en": "The politeness goes on 思います only. Before と use the plain form.",
+     "de": "Höflich wird nur 思います. Vor と steht die neutrale Form.",
+     "zh": "敬体只体现在思います上，と前面用简体。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF208",
+    "label": "「…」と言う",
+    "text": {
+     "en": "Plain form + と reports the content; quote marks keep the exact words.",
+     "de": "Ohne Anführung zählt der Inhalt; mit 「」 der genaue Wortlaut.",
+     "zh": "简体 + と是转述内容；用「」则照引原话。"
+    }
+   },
+   "note": {
+    "en": "と思う is not “want to”: for “I want to go” say 行きたい.",
+    "de": "と思う heißt nicht „wollen“: „Ich will hin“ ist 行きたい.",
+    "zh": "と思う不表示“想要”；“我想去”说行きたい。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF208",
+   "label": "「…」と言う",
+   "gist": {
+    "en": "Quote the exact words, or retell them in plain form.",
+    "de": "Wörtlich zitieren oder in neutraler Form wiedergeben.",
+    "zh": "直接引用原话，或用简体转述。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "「"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "」"
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "言いました"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "言いました"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Direct: 「」 keeps the words as said, polite or not.",
+     "de": "Direkt: In 「」 bleibt der Wortlaut, auch höfliche Formen.",
+     "zh": "直接引语：「」里保留原话，敬体照旧。"
+    },
+    {
+     "en": "Indirect: no quote marks, plain form before と.",
+     "de": "Indirekt: ohne Anführung, neutrale Form vor と.",
+     "zh": "间接引语：不加引号，と前用简体。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF208#1",
+     "tl": "母は「今日は傘を持っていきなさい」と言いました。",
+     "tr": {
+      "en": "My mother said, \"Take an umbrella today.\"",
+      "de": "Meine Mutter sagte: „Nimm heute einen Schirm mit.“",
+      "zh": "妈妈说：“今天带上伞。”"
+     },
+     "clip": "e50c5513ab362c916869585fdaf856d0"
+    },
+    {
+     "ctx": "ja.gram.GF208#3",
+     "tl": "先方の担当者は「明日までにお返事します」と言っていました。",
+     "tr": {
+      "en": "The client's contact said, \"I will reply by tomorrow.\"",
+      "de": "Der Ansprechpartner des Kunden sagte: „Ich antworte bis morgen.“",
+      "zh": "对方负责人说：“明天之前给您答复。”"
+     },
+     "clip": "095e073921c49ecf37e2255b35d359ae"
+    },
+    {
+     "ctx": "ja.gram.GF208#4",
+     "tl": "工場長は、新しいラインは来月動くと言った。",
+     "tr": {
+      "en": "The plant manager said the new line would start running next month.",
+      "de": "Der Werksleiter sagte, die neue Linie laufe nächsten Monat an.",
+      "zh": "厂长说新生产线下个月开始运转。"
+     },
+     "clip": "138a6e1f7571fa5e35ff0a71b938b564"
+    }
+   ],
+   "match": [
+    "と(言|い)"
+   ],
+   "mistake": {
+    "wrong": "母は「傘を持っていきなさい」を言いました。",
+    "right": "母は「傘を持っていきなさい」と言いました。",
+    "why": {
+     "en": "What someone says is marked with と, not を.",
+     "de": "Das Gesagte steht mit と, nicht mit を.",
+     "zh": "说话内容用と标记，不用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF214",
+    "label": "ということだ",
+    "text": {
+     "en": "と言う says who spoke; ということだ passes on information as hearsay.",
+     "de": "と言う nennt den Sprecher; ということだ gibt Gehörtes weiter.",
+     "zh": "と言う点明说话人；ということだ转达听来的消息。"
+    }
+   },
+   "note": {
+    "en": "In casual speech と often becomes って: 行くって言ってた.",
+    "de": "Locker wird と oft zu って: 行くって言ってた.",
+    "zh": "口语中と常说成って：行くって言ってた。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF209",
+   "label": "～たり～たりする",
+   "gist": {
+    "en": "Name a few actions as examples of what happens.",
+    "de": "Ein paar Handlungen als Beispiele nennen.",
+    "zh": "举几个动作为例。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "り"
+     },
+     {
+      "slot": {
+       "en": "た-form",
+       "de": "た-Form",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "り"
+     },
+     {
+      "tl": "する"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Build: past form + り. 読んだり, 聞いたり.",
+     "de": "Bildung: た-Form + り. 読んだり, 聞いたり.",
+     "zh": "接续：动词た形 + り，如読んだり、聞いたり。"
+    },
+    {
+     "en": "Close with する; tense goes there: …たりしました.",
+     "de": "Mit する schließen; dort steht die Zeit: …たりしました.",
+     "zh": "用する收尾，时态体现在する上：……たりしました。"
+    },
+    {
+     "en": "Opposites show back and forth: 出たり出なかったり.",
+     "de": "Gegensätze zeigen ein Hin und Her: 出たり出なかったり.",
+     "zh": "正反两面表示时有时无：出たり出なかったり。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF209#1",
+     "tl": "週末は友人と、映画を見たり買い物をしたりしました。",
+     "tr": {
+      "en": "At the weekend I watched films and went shopping with a friend, among other things.",
+      "de": "Am Wochenende habe ich mit einem Freund unter anderem Filme geschaut und eingekauft.",
+      "zh": "周末和朋友看了看电影、逛了逛街。"
+     },
+     "clip": "b5b98cbe4dd2b78b6e6161ea3cd29d22"
+    },
+    {
+     "ctx": "ja.gram.GF209#2",
+     "tl": "待合室では、本を読んだり音楽を聞いたりできます。",
+     "tr": {
+      "en": "In the waiting room you can read books or listen to music.",
+      "de": "Im Wartezimmer kann man Bücher lesen oder Musik hören.",
+      "zh": "在候诊室可以看看书、听听音乐。"
+     },
+     "clip": "fbce61ce097dccb39d8cd9a0170a7a42"
+    },
+    {
+     "ctx": "ja.gram.GF209#3",
+     "tl": "このイヤホン、音が出たり出なかったりするんだ。",
+     "tr": {
+      "en": "These earphones sometimes work and sometimes don't.",
+      "de": "Diese Kopfhörer gehen mal, mal nicht.",
+      "zh": "这副耳机时有声时没声。"
+     },
+     "clip": "8151b7a928fb6297b7dbf26041c98504"
+    }
+   ],
+   "match": [
+    "[ただ]り"
+   ],
+   "mistake": {
+    "wrong": "掃除するたり洗濯するたりします。",
+    "right": "掃除したり洗濯したりします。",
+    "why": {
+     "en": "たり attaches like the past た: した → したり, never するたり.",
+     "de": "たり wird wie das た der Vergangenheit angehängt: した → したり.",
+     "zh": "たり的接法与过去式た相同：した→したり。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF206",
+    "label": "や",
+    "text": {
+     "en": "や gives example nouns; たり…たり gives example actions.",
+     "de": "や reiht Beispiel-Nomen, たり…たり Beispiel-Handlungen.",
+     "zh": "や举名词的例子；たり举动作的例子。"
+    }
+   },
+   "note": {
+    "en": "One たり alone can mean “things like”: 遅れたりすることがある.",
+    "de": "Ein einzelnes たり heißt „etwa mal …“: 遅れたりすることがある.",
+    "zh": "单用一个たり表示“……之类”：遅れたりすることがある。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF210",
+   "label": "～と呼ぶ・という名前",
+   "gist": {
+    "en": "Say what something or someone is called.",
+    "de": "Sagen, wie etwas oder jemand heißt.",
+    "zh": "说明事物或人叫什么。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "呼びます"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "という"
+     },
+     {
+      "tl": "名前です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "AをBと呼ぶ: call A “B”.",
+     "de": "AをBと呼ぶ: A „B“ nennen.",
+     "zh": "AをBと呼ぶ：把A叫作B。"
+    },
+    {
+     "en": "…という名前です: the name is ….",
+     "de": "…という名前です: der Name ist ….",
+     "zh": "……という名前です：名字叫……。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF210#1",
+     "tl": "私たちは、この練習を「朝の会」と呼んでいます。",
+     "tr": {
+      "en": "We call this practice \"the morning meeting\".",
+      "de": "Wir nennen dieses Training „Morgenrunde“.",
+      "zh": "我们把这个练习叫做“晨会”。"
+     },
+     "clip": "a26620a687b4f4aebc63f093d4e5167f"
+    },
+    {
+     "ctx": "ja.gram.GF210#4",
+     "tl": "私の家の猫は、「モモ」という名前です。",
+     "tr": {
+      "en": "My cat at home is named Momo.",
+      "de": "Meine Katze zu Hause heißt Momo.",
+      "zh": "我家的猫名叫“Momo”。"
+     },
+     "clip": "03994c54b68e779c97c8bd2a2582397a"
+    },
+    {
+     "ctx": "ja.gram.GF210#5",
+     "tl": "この店では、大盛りのことを「山」と呼びます。",
+     "tr": {
+      "en": "At this restaurant, they call a large portion \"the mountain\".",
+      "de": "In diesem Restaurant nennt man eine große Portion „Berg“.",
+      "zh": "这家店把大份叫做“山”。"
+     },
+     "clip": "f68b88ed7ee83872a0bc9fcdf23266f7"
+    }
+   ],
+   "match": [
+    "と(呼|いう)"
+   ],
+   "mistake": {
+    "wrong": "この花は日本語で桜を呼びます。",
+    "right": "この花は日本語で桜と呼びます。",
+    "why": {
+     "en": "The name takes と. を marks the thing that gets the name.",
+     "de": "Der Name steht mit と. を markiert das Benannte.",
+     "zh": "名称用と，を标记被命名的事物。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF211",
+    "label": "という＋N",
+    "text": {
+     "en": "と呼ぶ is the act of calling; という before a noun just introduces its name.",
+     "de": "と呼ぶ ist das Benennen; という vor Nomen stellt den Namen vor.",
+     "zh": "と呼ぶ说“称呼”这一行为；という+名词只是报出名称。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF211",
+   "label": "～という＋N",
+   "gist": {
+    "en": "“A … called X”: introduce a name the listener may not know.",
+    "de": "„Ein … namens X“: einen wohl unbekannten Namen einführen.",
+    "zh": "“叫X的……”，引出对方可能不知道的名称。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "「"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "」"
+     },
+     {
+      "tl": "という"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Shop, person, wind, plan: name + という + what it is.",
+     "de": "Laden, Person, Wind, Plan: Name + という + was es ist.",
+     "zh": "店、人、风、计划：名称 + という + 类别。"
+    },
+    {
+     "en": "In casual speech: って, as in 「みどり」って店.",
+     "de": "Locker: って, etwa 「みどり」って店.",
+     "zh": "口语可说って，如「みどり」って店。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF211#1",
+     "tl": "駅の近くに「みどり」という店があります。",
+     "tr": {
+      "en": "There is a shop called \"Midori\" near the station.",
+      "de": "In der Nähe des Bahnhofs gibt es einen Laden namens „Midori“.",
+      "zh": "车站附近有一家叫“绿”的店。"
+     },
+     "clip": "50bb85764efed6658569cc51d824a8e6"
+    },
+    {
+     "ctx": "ja.gram.GF211#3",
+     "tl": "町に「ひかり」という新しい図書館ができました。",
+     "tr": {
+      "en": "A new library called \"Hikari\" has opened in town.",
+      "de": "In der Stadt wurde eine neue Bibliothek namens „Hikari“ eröffnet.",
+      "zh": "镇上新建了一座叫“光”的图书馆。"
+     },
+     "clip": "4b1a2d9d73eff9fe504e67470be0276c"
+    },
+    {
+     "ctx": "ja.gram.GF211#4",
+     "tl": "「ブルー」という名前の製品を注文したいです。",
+     "tr": {
+      "en": "I'd like to order the product named \"Blue\".",
+      "de": "Ich möchte das Produkt mit dem Namen „Blue“ bestellen.",
+      "zh": "我想订购名叫“蓝色”的产品。"
+     },
+     "clip": "c1be46d05a87a27e8707aac61831da84"
+    }
+   ],
+   "match": [
+    "という"
+   ],
+   "mistake": {
+    "wrong": "「さくら」と店で会いましょう。",
+    "right": "「さくら」という店で会いましょう。",
+    "why": {
+     "en": "A bare と cannot hang a name on a noun. Use という.",
+     "de": "Bloßes と verbindet keinen Namen mit einem Nomen. Nimm という.",
+     "zh": "单用と无法把名称接到名词上，要用という。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF210",
+    "label": "と呼ぶ",
+    "text": {
+     "en": "という＋noun introduces; AをBと呼ぶ says people call A by B.",
+     "de": "という+Nomen stellt vor; AをBと呼ぶ: man nennt A so.",
+     "zh": "という+名词用于介绍；AをBと呼ぶ指人们这样称呼。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF212",
+   "label": "～かどうか",
+   "gist": {
+    "en": "Put “whether … or not” inside a sentence.",
+    "de": "„Ob … oder nicht“ in einen Satz einbauen.",
+    "zh": "在句中表达“是否……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "かどうか"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plain form + かどうか + 分かる, 確認する, 聞く.",
+     "de": "Neutrale Form + かどうか + 分かる, 確認する, 聞く.",
+     "zh": "简体 + かどうか + 分かる、確認する、聞く等。"
+    },
+    {
+     "en": "Nouns and な-adjectives drop だ: 本当かどうか.",
+     "de": "Nomen und な-Adjektive ohne だ: 本当かどうか.",
+     "zh": "名词、な形容词去掉だ：本当かどうか。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF212#1",
+     "tl": "部品が来週届くかどうか、仕入れ先に確認します。",
+     "tr": {
+      "en": "I'll check with the supplier whether the parts arrive next week.",
+      "de": "Ich frage beim Lieferanten nach, ob die Teile nächste Woche ankommen.",
+      "zh": "我向供应商确认零件下周能否到货。"
+     },
+     "clip": "38832dbb6f20c72f97bbd3f078347d2f"
+    },
+    {
+     "ctx": "ja.gram.GF212#2",
+     "tl": "この製品が基準に合うかどうか、まだ分からない。",
+     "tr": {
+      "en": "We still don't know whether this product meets the standard.",
+      "de": "Wir wissen noch nicht, ob dieses Produkt die Norm erfüllt.",
+      "zh": "还不知道这个产品是否符合标准。"
+     },
+     "clip": "0b5739db1dcece73f5b1ef820927e463"
+    },
+    {
+     "ctx": "ja.gram.GF212#4",
+     "tl": "この店が予約できるかどうか、電話で聞いてみました。",
+     "tr": {
+      "en": "I called to ask whether we could book this restaurant.",
+      "de": "Ich habe angerufen und gefragt, ob man in diesem Restaurant reservieren kann.",
+      "zh": "我打电话问了这家店能不能预约。"
+     },
+     "clip": "1461d46f19b9b219c86597fb128ca8ab"
+    }
+   ],
+   "match": [
+    "かどうか"
+   ],
+   "mistake": {
+    "wrong": "彼が来るかないか分かりません。",
+    "right": "彼が来るかどうか分かりません。",
+    "why": {
+     "en": "Say 来るかどうか, or repeat the verb: 来るか来ないか.",
+     "de": "Entweder 来るかどうか oder das Verb wiederholen: 来るか来ないか.",
+     "zh": "要说来るかどうか，或重复动词：来るか来ないか。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF220",
+    "label": "かな",
+    "text": {
+     "en": "かな is you wondering to yourself; かどうか sits inside another sentence.",
+     "de": "かな ist lautes Grübeln; かどうか steckt in einem anderen Satz.",
+     "zh": "かな是自言自语的疑问；かどうか嵌在别的句子里。"
+    }
+   },
+   "note": {
+    "en": "With a question word use only か: いつ来るか分かりません.",
+    "de": "Mit Fragewort nur か: いつ来るか分かりません.",
+    "zh": "带疑问词时只用か：いつ来るか分かりません。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF213",
+   "label": "～ということ",
+   "gist": {
+    "en": "Wrap a whole statement into “the fact that …”.",
+    "de": "Eine ganze Aussage zu „die Tatsache, dass …“ bündeln.",
+    "zh": "把整句内容包成“……这件事”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "ということ"
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For news or content you hear, learn or tell.",
+     "de": "Für Inhalte, die man hört, erfährt oder mitteilt.",
+     "zh": "用于听到、得知、传达的内容。"
+    },
+    {
+     "en": "Then add the particle: ということを, ということが.",
+     "de": "Danach die Partikel: ということを, ということが.",
+     "zh": "后面接助词：ということを、ということが。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF213#2",
+     "tl": "来月から部費が上がるということ、みんな知ってる？",
+     "tr": {
+      "en": "Does everyone know that the club fee is going up from next month?",
+      "de": "Wissen alle, dass der Vereinsbeitrag ab nächsten Monat steigt?",
+      "zh": "大家知道从下个月起社团会费要涨吗？"
+     },
+     "clip": "3d1b4c3ab9023141e08973f364822929"
+    },
+    {
+     "ctx": "ja.gram.GF213#4",
+     "tl": "検査の結果、原因は部品にあるということが分かりました。",
+     "tr": {
+      "en": "The inspection showed that the cause lies in a part.",
+      "de": "Die Prüfung hat ergeben, dass die Ursache bei einem Bauteil liegt.",
+      "zh": "检查结果表明，原因在于零件。"
+     },
+     "clip": "f67c66021dd2c4d1cbd3925d002b2f8e"
+    },
+    {
+     "ctx": "ja.gram.GF213#5",
+     "tl": "先輩が来月結婚するということを、昨日初めて聞いた。",
+     "tr": {
+      "en": "I only heard yesterday that my senior colleague is getting married next month.",
+      "de": "Ich habe erst gestern erfahren, dass mein älterer Kollege nächsten Monat heiratet.",
+      "zh": "我昨天才第一次听说前辈下个月要结婚。"
+     },
+     "clip": "e11c79813221bdeb45b36a904499e213"
+    }
+   ],
+   "match": [
+    "ということ"
+   ],
+   "mistake": {
+    "wrong": "彼が辞めるというのことを聞きました。",
+    "right": "彼が辞めるということを聞きました。",
+    "why": {
+     "en": "という joins the statement straight to こと. No の in between.",
+     "de": "という führt direkt zu こと, ohne の.",
+     "zh": "という直接接こと，中间不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF214",
+    "label": "ということだ",
+    "text": {
+     "en": "ということ + particle is “the fact that”; ということだ ends a sentence: “I hear”.",
+     "de": "ということ + Partikel: „dass“; ということだ am Ende: „es heißt“.",
+     "zh": "ということ+助词是“……这事”；句末ということだ是“听说”。"
+    }
+   },
+   "note": {
+    "en": "For something you see or hear happening, use の: 彼が手を振るのを見た.",
+    "de": "Bei direkt Gesehenem steht の: 彼が手を振るのを見た.",
+    "zh": "亲眼看到、亲耳听到的动作用の：彼が手を振るのを見た。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF214",
+   "label": "～ということだ",
+   "gist": {
+    "en": "Pass on what you heard or read; also “that means”.",
+    "de": "Gehörtes weitergeben; auch „das heißt“.",
+    "zh": "转达听到、读到的消息；也表示“也就是说”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "ということです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "ということだね"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Hearsay, often with a source: 病院の発表によると…",
+     "de": "Hörensagen, oft mit Quelle: 病院の発表によると…",
+     "zh": "传闻，常带出处：病院の発表によると……"
+    },
+    {
+     "en": "Conclusion: …ということだね = so that means ….",
+     "de": "Schluss: …ということだね = das heißt also ….",
+     "zh": "推断结论：……ということだね（也就是说……）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF214#2",
+     "tl": "病院の発表によると、来月から予約の方法が変わるということです。",
+     "tr": {
+      "en": "According to the hospital's announcement, the booking method will change from next month.",
+      "de": "Laut Mitteilung des Krankenhauses ändert sich ab nächsten Monat das Terminverfahren.",
+      "zh": "据医院通知，从下个月起预约方式将有所改变。"
+     },
+     "clip": "14afb5b764cf06af1f29c77b6688645b"
+    },
+    {
+     "ctx": "ja.gram.GF214#4",
+     "tl": "運送会社によると、荷物は明日の午前中に届くということです。",
+     "tr": {
+      "en": "According to the shipping company, the package will arrive tomorrow morning.",
+      "de": "Laut Spedition kommt das Paket morgen Vormittag an.",
+      "zh": "据运输公司说，货物明天上午送到。"
+     },
+     "clip": "00ed07c4004a75273f0532bac345f249"
+    },
+    {
+     "ctx": "ja.gram.GF214#5",
+     "tl": "茶園の方の話では、今年は収穫が少し遅れるということです。",
+     "tr": {
+      "en": "According to the people at the tea farm, the harvest will be a little late this year.",
+      "de": "Laut den Leuten von der Teeplantage verspätet sich die Ernte dieses Jahr etwas.",
+      "zh": "据茶园的人说，今年的采摘会稍微推迟。"
+     },
+     "clip": "7f05a2da1fca1cf6b4e4bf416e858694"
+    }
+   ],
+   "match": [
+    "ということ"
+   ],
+   "mistake": {
+    "wrong": "病院の発表によると、予約の方法が変わることです。",
+    "right": "病院の発表によると、予約の方法が変わるということです。",
+    "why": {
+     "en": "To relay a report you need という. Plain ことです does not do that.",
+     "de": "Um eine Meldung weiterzugeben, braucht es という, nicht nur こと.",
+     "zh": "转述消息要用という，光用ことです不行。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF213",
+    "label": "ということ",
+    "text": {
+     "en": "At the end: report or conclusion. With を or が: the content as a thing.",
+     "de": "Am Ende: Meldung oder Schluss. Mit を/が: der Inhalt als Sache.",
+     "zh": "在句末是转述或结论；接を、が时指那件事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G224",
+   "label": "～やら～やら",
+   "gist": {
+    "en": "A jumble of things or feelings, often “all at once”.",
+    "de": "Ein Durcheinander von Dingen oder Gefühlen.",
+    "zh": "各种事情或心情交杂在一起。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "やら"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "やら"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "やら"
+     },
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "やら"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Mixed feelings: うれしいやら恥ずかしいやら.",
+     "de": "Gemischte Gefühle: うれしいやら恥ずかしいやら.",
+     "zh": "复杂心情：うれしいやら恥ずかしいやら。"
+    },
+    {
+     "en": "Piles of chores: 整理やら確認やらで忙しい.",
+     "de": "Viele Aufgaben: 整理やら確認やらで忙しい.",
+     "zh": "杂事成堆：整理やら確認やらで忙しい。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G224#2",
+     "tl": "年末は伝票の整理やら在庫の確認やらで、とても忙しいです。",
+     "tr": {
+      "en": "At year-end I'm very busy with sorting slips, checking stock and so on.",
+      "de": "Zum Jahresende bin ich mit Belegen sortieren, Bestand prüfen und so weiter sehr beschäftigt.",
+      "zh": "年底又要整理单据又要确认库存，非常忙。"
+     },
+     "clip": "2d1e6bbfb2f2a6d9c72fe6419fa8cb11"
+    },
+    {
+     "ctx": "ja.gram.G224#3",
+     "tl": "初めての試飲会、緊張するやら楽しいやらで大変だった。",
+     "tr": {
+      "en": "My first tasting was nerve-racking and fun at the same time; quite something.",
+      "de": "Meine erste Verkostung war aufregend und lustig zugleich – ganz schön viel.",
+      "zh": "第一次品茶会，又紧张又开心，真不容易。"
+     },
+     "clip": "f62d953f7c50714543097915608d78f3"
+    },
+    {
+     "ctx": "ja.gram.G224#5",
+     "tl": "電車が止まり、乗客は困るやら怒るやらで駅は大混乱だった。",
+     "tr": {
+      "en": "The trains stopped, and with passengers troubled and angry, the station was chaos.",
+      "de": "Die Züge standen, und mit ratlosen und wütenden Fahrgästen herrschte am Bahnhof Chaos.",
+      "zh": "电车停运，乘客们又着急又生气，车站一片混乱。"
+     },
+     "clip": "51c0195410a5106c4a85e2ec3068fe07"
+    }
+   ],
+   "match": [
+    "やら"
+   ],
+   "mistake": {
+    "wrong": "緊張するだやら楽しいだやらで大変だった。",
+    "right": "緊張するやら楽しいやらで大変だった。",
+    "why": {
+     "en": "やら follows the verb or adjective directly, with no だ in between.",
+     "de": "やら folgt Verb oder Adjektiv direkt, ohne だ.",
+     "zh": "やら直接接在动词、形容词后，中间不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G226",
+    "label": "だの",
+    "text": {
+     "en": "やら shows muddle or overload; だの sounds like grumbling about it.",
+     "de": "やら zeigt Trubel; だの klingt nach Genörgel.",
+     "zh": "やら表示纷乱繁杂；だの带抱怨、批评。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G225",
+   "label": "～なり～なり",
+   "gist": {
+    "en": "“Either … or …, whichever”: offer options and ask for action.",
+    "de": "„Ob … oder …“: Wege zur Wahl anbieten.",
+    "zh": "“……也好……也好”，给出选项让对方去做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "なり"
+     },
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "なり"
+     },
+     {
+      "tl": "して"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なり"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なり"
+     },
+     {
+      "tl": "で"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Advice or requests: 電話なりメールなりで連絡して.",
+     "de": "Rat oder Bitte: 電話なりメールなりで連絡して.",
+     "zh": "用于建议、请求：電話なりメールなりで連絡して。"
+    },
+    {
+     "en": "The options are examples; another way is fine too.",
+     "de": "Die Optionen sind Beispiele; anderes geht auch.",
+     "zh": "所举只是例子，别的办法也行。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G225#1",
+     "tl": "工場は、人を増やすなり設備を入れるなりして、生産能力を高める方針です。",
+     "tr": {
+      "en": "The factory plans to raise capacity, either by hiring more people or by adding equipment.",
+      "de": "Die Fabrik will ihre Kapazität erhöhen, sei es durch mehr Personal oder neue Anlagen.",
+      "zh": "工厂打算通过增加人手或引进设备等方式提高产能。"
+     },
+     "clip": "0769fe058f1ae47c74328cb6cf81d3a2"
+    },
+    {
+     "ctx": "ja.gram.G225#2",
+     "tl": "気になる方は、新聞なりネットなりで最新の相場を確認してください。",
+     "tr": {
+      "en": "If you are interested, check the latest market prices in the paper or online.",
+      "de": "Wer es genau wissen will, sollte die aktuellen Kurse in der Zeitung oder im Internet prüfen.",
+      "zh": "感兴趣的人请通过报纸或网络确认最新行情。"
+     },
+     "clip": "b6a0d2bfda682cc0a525aae073463d9a"
+    },
+    {
+     "ctx": "ja.gram.G225#3",
+     "tl": "週末は、公園なり動物園なり、どこか連れていってあげてよ。",
+     "tr": {
+      "en": "At the weekend, take them somewhere, the park or the zoo or wherever.",
+      "de": "Am Wochenende nimm sie doch irgendwohin mit, in den Park oder in den Zoo.",
+      "zh": "周末带他们去哪儿玩玩吧，公园也好动物园也好。"
+     },
+     "clip": "11c84ea9743de1e7292740847884044f"
+    }
+   ],
+   "match": [
+    "なり"
+   ],
+   "mistake": {
+    "wrong": "昨日、電話するなりメールするなりしました。",
+    "right": "困ったら、電話するなりメールするなりしてください。",
+    "why": {
+     "en": "なり…なり leaves the choice open, so it does not report what already happened.",
+     "de": "なり…なり lässt die Wahl offen und berichtet nichts Geschehenes.",
+     "zh": "なり……なり表示尚待选择，不能叙述已发生的事。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF011",
+    "label": "か",
+    "text": {
+     "en": "AかB asks which one; AなりBなり says “do one of them, for example”.",
+     "de": "AかB fragt, welches; AなりBなり: „tu etwa eins davon“.",
+     "zh": "AかB是二选一；AなりBなり是“比如做其中之一”。"
+    }
+   },
+   "note": {
+    "en": "To a superior it can sound offhand.",
+    "de": "Gegenüber Vorgesetzten kann es lässig klingen.",
+    "zh": "对上级说可能显得随便。"
+   }
+  },
+  {
+   "unit": "ja.gram.G226",
+   "label": "～だの～だの",
+   "gist": {
+    "en": "List what someone complains about or goes on about.",
+    "de": "Aufzählen, worüber jemand meckert.",
+    "zh": "列举别人抱怨、唠叨的内容。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "だの"
+     },
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "だの"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often with と言う, 文句, 苦情: …だの…だのと言う.",
+     "de": "Oft mit と言う, 文句, 苦情: …だの…だのと言う.",
+     "zh": "常与と言う、文句、苦情连用。"
+    },
+    {
+     "en": "Attach to nouns, adjectives or verbs without だ.",
+     "de": "Ohne だ an Nomen, Adjektive oder Verben hängen.",
+     "zh": "名词、形容词、动词后直接接，不加だ。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G226#1",
+     "tl": "一部の客は、量が少ないだの値段が高いだのと苦情を寄せています。",
+     "tr": {
+      "en": "Some customers are complaining that the portions are small, the prices high, and so on.",
+      "de": "Einige Gäste beschweren sich, die Portionen seien zu klein, die Preise zu hoch und so weiter.",
+      "zh": "一部分顾客抱怨什么量太少啦、价格太贵啦。"
+     },
+     "clip": "1405cd1f264c04ccad8112def7539eb5"
+    },
+    {
+     "ctx": "ja.gram.G226#2",
+     "tl": "妹は、色が嫌だのサイズが合わないだのと言って、なかなか決めません。",
+     "tr": {
+      "en": "My sister keeps saying she hates the colour, the size doesn't fit and so on, and can't decide.",
+      "de": "Meine Schwester sagt, die Farbe gefalle ihr nicht, die Größe passe nicht und so weiter, und entscheidet sich nicht.",
+      "zh": "妹妹一会儿说颜色不喜欢，一会儿说尺码不合适，总是定不下来。"
+     },
+     "clip": "23efe08473e73c4f6c713b270cd9d7b4"
+    },
+    {
+     "ctx": "ja.gram.G226#3",
+     "tl": "暑いだの寒いだの、毎日文句ばっかり。",
+     "tr": {
+      "en": "It's too hot, it's too cold, complaints every single day.",
+      "de": "Zu heiß, zu kalt, jeden Tag nur Gemecker.",
+      "zh": "什么热啦冷啦，每天光抱怨。"
+     },
+     "clip": "e8a1ab4af02937d41f413ed284d16d49"
+    }
+   ],
+   "match": [
+    "だの"
+   ],
+   "mistake": {
+    "wrong": "高いだだの遠いだだのと文句を言う。",
+    "right": "高いだの遠いだのと文句を言う。",
+    "why": {
+     "en": "だの already contains the だ. Do not add a second one.",
+     "de": "In だの steckt das だ schon. Kein zweites davor.",
+     "zh": "だの本身含だ，不要再加。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G224",
+    "label": "やら",
+    "text": {
+     "en": "だの is critical or annoyed; やら only shows that much is mixed together.",
+     "de": "だの ist kritisch oder genervt; やら zeigt nur ein Gemisch.",
+     "zh": "だの带不满；やら只表示诸事交杂。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G227",
+   "label": "～といった",
+   "gist": {
+    "en": "Name examples, then the group they belong to.",
+    "de": "Beispiele nennen, dann die Gruppe dazu.",
+    "zh": "先举例，再点出所属类别。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "や"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "といった"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Usually two or more examples: 京都や奈良といった古い町.",
+     "de": "Meist zwei oder mehr: 京都や奈良といった古い町.",
+     "zh": "一般举两个以上：京都や奈良といった古い町。"
+    },
+    {
+     "en": "Common in news, work and writing.",
+     "de": "Häufig in Nachrichten, Beruf und Schrift.",
+     "zh": "常见于新闻、工作和书面语。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G227#2",
+     "tl": "原料や資材といった費用の増加を受け、生産計画を見直します。",
+     "tr": {
+      "en": "In light of rising costs such as raw materials and supplies, we will revise the production plan.",
+      "de": "Angesichts gestiegener Kosten etwa für Rohstoffe und Material überarbeiten wir den Produktionsplan.",
+      "zh": "鉴于原料、物资等费用的增加，我们将重新审视生产计划。"
+     },
+     "clip": "8671a539215938487d79523b0ffef5fb"
+    },
+    {
+     "ctx": "ja.gram.G227#5",
+     "tl": "旅行では、京都や奈良といった古い町を訪ねたいと思っています。",
+     "tr": {
+      "en": "On my trip I would like to visit old towns such as Kyoto and Nara.",
+      "de": "Auf der Reise möchte ich alte Städte wie Kyōto und Nara besuchen.",
+      "zh": "旅行时，我想去京都、奈良这样的古城看看。"
+     },
+     "clip": "656491c50c86be2ce22baad8597ed152"
+    },
+    {
+     "ctx": "ja.gram.G227#7",
+     "tl": "駅の近くには、スーパーや病院といった便利な施設がそろっています。",
+     "tr": {
+      "en": "Near the station there are convenient facilities such as supermarkets and a hospital.",
+      "de": "In der Nähe des Bahnhofs gibt es praktische Einrichtungen wie Supermärkte und ein Krankenhaus.",
+      "zh": "车站附近有超市、医院等各种便利设施。"
+     },
+     "clip": "7a579ab3bccb6dc7a9ff3b207736e47c"
+    }
+   ],
+   "match": [
+    "といった"
+   ],
+   "mistake": {
+    "wrong": "東京や大阪といったの大都市。",
+    "right": "東京や大阪といった大都市。",
+    "why": {
+     "en": "といった sits directly before the noun. Do not add の.",
+     "de": "といった steht direkt vor dem Nomen, ohne の.",
+     "zh": "といった直接修饰名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G228",
+    "label": "をはじめ",
+    "text": {
+     "en": "といった lists examples of a group; をはじめ puts one leading member first.",
+     "de": "といった reiht Beispiele; をはじめ stellt eines voran.",
+     "zh": "といった列举例子；をはじめ突出一个代表。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G228",
+   "label": "～をはじめ",
+   "gist": {
+    "en": "“Starting with …”: the main example, then the rest.",
+    "de": "„Allen voran …“: das wichtigste Beispiel, dann der Rest.",
+    "zh": "“以……为首”：先提代表，再说其他。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をはじめ"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Pick the most typical or important member.",
+     "de": "Das typischste oder wichtigste Mitglied wählen.",
+     "zh": "选最有代表性或最重要的一个。"
+    },
+    {
+     "en": "The rest follows with words like みんな, 多く, いろいろ.",
+     "de": "Es folgt Vielheit: みんな, 多く, いろいろ.",
+     "zh": "后面常接みんな、多く、いろいろ等。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G228#2",
+     "tl": "当院では内科をはじめ、さまざまな診療科で予約を受け付けています。",
+     "tr": {
+      "en": "Our clinic accepts appointments for internal medicine and many other departments.",
+      "de": "Unsere Klinik nimmt Termine für die Innere Medizin und viele weitere Fachbereiche an.",
+      "zh": "本院以内科为首，各个科室都接受预约。"
+     },
+     "clip": "5a2965f734279e2cc2520f6bc6f80973"
+    },
+    {
+     "ctx": "ja.gram.G228#3",
+     "tl": "このお店には抹茶をはじめ、いろいろなお茶がそろっています。",
+     "tr": {
+      "en": "This shop has a wide range of teas, starting with matcha.",
+      "de": "Dieser Laden führt viele Teesorten, allen voran Matcha.",
+      "zh": "这家店以抹茶为首，各种茶都很齐全。"
+     },
+     "clip": "b853dd88e8b88bb7fdba27d504beae92"
+    },
+    {
+     "ctx": "ja.gram.G228#7",
+     "tl": "京都には、金閣寺をはじめ、有名なお寺がたくさんあります。",
+     "tr": {
+      "en": "Kyoto has many famous temples, starting with Kinkaku-ji.",
+      "de": "In Kyoto gibt es viele berühmte Tempel, allen voran den Kinkaku-ji.",
+      "zh": "京都有以金阁寺为首的许多著名寺庙。"
+     },
+     "clip": "161e7083d0f4f80f45c985ce596dce1a"
+    }
+   ],
+   "match": [
+    "をはじめ"
+   ],
+   "mistake": {
+    "wrong": "社長にはじめ、社員全員が出席した。",
+    "right": "社長をはじめ、社員全員が出席した。",
+    "why": {
+     "en": "It is a fixed form with を: Nをはじめ.",
+     "de": "Die feste Form hat を: Nをはじめ.",
+     "zh": "固定形式是名词 + をはじめ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G227",
+    "label": "といった",
+    "text": {
+     "en": "をはじめ needs one head example; といった takes several on an equal level.",
+     "de": "をはじめ braucht ein führendes Beispiel; といった mehrere gleichrangige.",
+     "zh": "をはじめ有一个为首者；といった是几个并列例子。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G229",
+   "label": "～と称する",
+   "gist": {
+    "en": "“Calling itself …”: a claim you may doubt.",
+    "de": "„Angeblich …“: eine Behauptung, die man anzweifeln kann.",
+    "zh": "“自称……”，常带怀疑。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "と称する"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Strangers or products claiming a title: 友人と称する人.",
+     "de": "Wer oder was sich einen Titel gibt: 友人と称する人.",
+     "zh": "自称某种身份或名目：友人と称する人。"
+    },
+    {
+     "en": "Formal and written; often in warnings.",
+     "de": "Förmlich, schriftlich; oft in Warnungen.",
+     "zh": "书面、正式，常见于警示语。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G229#2",
+     "tl": "友人と称する人物から、突然お電話がありました。",
+     "tr": {
+      "en": "Someone claiming to be a friend suddenly phoned me.",
+      "de": "Plötzlich rief jemand an, der sich als Freund ausgab.",
+      "zh": "一个自称是朋友的人突然打来了电话。"
+     },
+     "clip": "3bce6e690e617e30ec5d934105d51ccd"
+    },
+    {
+     "ctx": "ja.gram.G229#3",
+     "tl": "最近、病院の職員と称する人からの不審な電話が増えています。",
+     "tr": {
+      "en": "Suspicious calls from people claiming to be hospital staff have been increasing lately.",
+      "de": "In letzter Zeit häufen sich verdächtige Anrufe von Personen, die sich als Krankenhauspersonal ausgeben.",
+      "zh": "最近，自称医院职员的可疑电话越来越多。"
+     },
+     "clip": "966a6e518a235037d715cda93b7a0cf6"
+    },
+    {
+     "ctx": "ja.gram.G229#4",
+     "tl": "「プロ仕様」と称するわりに、すぐ壊れた。",
+     "tr": {
+      "en": "For something billed as \"professional grade\", it broke right away.",
+      "de": "Für etwas, das als „Profiqualität“ angepriesen wurde, ging es schnell kaputt.",
+      "zh": "号称“专业级”，结果很快就坏了。"
+     },
+     "clip": "a7ce3a42be02b4f4822ef4a65290b6b1"
+    }
+   ],
+   "match": [
+    "と称する"
+   ],
+   "mistake": {
+    "wrong": "病院の職員に称する人から電話がありました。",
+    "right": "病院の職員と称する人から電話がありました。",
+    "why": {
+     "en": "The claimed title is quoted with と.",
+     "de": "Die behauptete Bezeichnung steht mit と.",
+     "zh": "所自称的身份要用と引出。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF210",
+    "label": "と呼ぶ",
+    "text": {
+     "en": "と呼ぶ is neutral naming; と称する stresses that someone claims it.",
+     "de": "と呼ぶ benennt neutral; と称する betont die Selbstbehauptung.",
+     "zh": "と呼ぶ是中性称呼；と称する强调是“自称”。"
+    }
+   },
+   "note": {
+    "en": "In official documents it can also just mean “named”, without doubt.",
+    "de": "In Amtstexten heißt es auch nur „genannt“, ohne Zweifel.",
+    "zh": "公文中也可仅指“称作”，不含怀疑。"
+   }
+  },
+  {
+   "unit": "ja.gram.G230",
+   "label": "～とされる",
+   "gist": {
+    "en": "“Is regarded as …”: an accepted or official view.",
+    "de": "„Gilt als …“: eine anerkannte oder amtliche Sicht.",
+    "zh": "“被认为是……”：公认或官方的看法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "とされる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "とされています"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rules, research, tradition: nobody in particular is named.",
+     "de": "Regeln, Forschung, Tradition: ohne bestimmte Person.",
+     "zh": "规定、研究、传统，不指明是谁认为。"
+    },
+    {
+     "en": "Mostly news and factual writing.",
+     "de": "Vor allem Nachrichten und Sachtexte.",
+     "zh": "多见于新闻和说明文。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G230#2",
+     "tl": "この神社は、町でいちばん古い建物とされています。",
+     "tr": {
+      "en": "This shrine is regarded as the oldest building in town.",
+      "de": "Dieser Schrein gilt als das älteste Gebäude der Stadt.",
+      "zh": "这座神社被认为是镇上最古老的建筑。"
+     },
+     "clip": "199c6c0ec48865ac8df3c0b6331cd571"
+    },
+    {
+     "ctx": "ja.gram.G230#3",
+     "tl": "抹茶の発注は、通常二週間前までが目安とされています。",
+     "tr": {
+      "en": "For matcha orders, two weeks in advance is usually considered the guideline.",
+      "de": "Für Matcha-Bestellungen gelten in der Regel zwei Wochen Vorlauf als Richtwert.",
+      "zh": "抹茶订货通常以提前两周为标准。"
+     },
+     "clip": "c1342b8ecbf7977c0964c64743287924"
+    },
+    {
+     "ctx": "ja.gram.G230#5",
+     "tl": "来年の物価は、さらに上昇するとされる。",
+     "tr": {
+      "en": "Prices are expected to rise further next year.",
+      "de": "Für das nächste Jahr wird ein weiterer Preisanstieg erwartet.",
+      "zh": "明年物价预计将进一步上涨。"
+     },
+     "clip": "aa0abfe2dbffc2163f1a17874ea6be32"
+    }
+   ],
+   "match": [
+    "とされ"
+   ],
+   "mistake": {
+    "wrong": "私はこの店が町で一番おいしいとされます。",
+    "right": "この店は町で一番おいしいとされています。",
+    "why": {
+     "en": "It reports a general view, not mine. For my own opinion use と思います.",
+     "de": "Es gibt eine allgemeine Sicht wieder, nicht meine. Meine: と思います.",
+     "zh": "它表达公众看法而非个人意见；自己的看法用と思います。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G231",
+    "label": "と言われている",
+    "text": {
+     "en": "とされる sounds like an established standard; と言われている is what people say.",
+     "de": "とされる klingt nach Festlegung; と言われている nach dem, was man sagt.",
+     "zh": "とされる像既定认识；と言われている是一般说法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G231",
+   "label": "～と言われている",
+   "gist": {
+    "en": "“It is said that …”: common talk or general knowledge.",
+    "de": "„Man sagt, …“: verbreitete Meinung.",
+    "zh": "“据说……”：广为流传的说法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と言われています"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Forecasts, reputations, old stories.",
+     "de": "Prognosen, Ruf, alte Geschichten.",
+     "zh": "预测、口碑、传说。"
+    },
+    {
+     "en": "Plain form before と: 寒くなると言われています.",
+     "de": "Neutrale Form vor と: 寒くなると言われています.",
+     "zh": "と前用简体：寒くなると言われています。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G231#1",
+     "tl": "今年の冬は、例年より寒くなると言われています。",
+     "tr": {
+      "en": "It is said that this winter will be colder than usual.",
+      "de": "Es heißt, dieser Winter werde kälter als sonst.",
+      "zh": "据说今年冬天会比往年冷。"
+     },
+     "clip": "2cb9f6de137865b06cdb16f1f08f01ff"
+    },
+    {
+     "ctx": "ja.gram.G231#2",
+     "tl": "この商店街の桜は、町でいちばんきれいだと言われています。",
+     "tr": {
+      "en": "The cherry trees on this shopping street are said to be the prettiest in town.",
+      "de": "Die Kirschbäume in dieser Einkaufsstraße sollen die schönsten der Stadt sein.",
+      "zh": "据说这条商店街的樱花是镇上最美的。"
+     },
+     "clip": "5a731b6bd018c2889fc4ad6b589f9922"
+    },
+    {
+     "ctx": "ja.gram.G231#5",
+     "tl": "円安は、来年まで続くと言われています。",
+     "tr": {
+      "en": "It is said that the weak yen will continue until next year.",
+      "de": "Es heißt, der schwache Yen werde bis nächstes Jahr anhalten.",
+      "zh": "据说日元贬值将持续到明年。"
+     },
+     "clip": "9992bed3f59f098b40f26f4682257df3"
+    }
+   ],
+   "match": [
+    "と言われ"
+   ],
+   "mistake": {
+    "wrong": "今年の冬は寒くなるを言われています。",
+    "right": "今年の冬は寒くなると言われています。",
+    "why": {
+     "en": "What is said is quoted with と, also in the passive.",
+     "de": "Das Gesagte steht mit と, auch im Passiv.",
+     "zh": "所说内容用と引出，被动句也一样。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G230",
+    "label": "とされる",
+    "text": {
+     "en": "と言われている is softer and more everyday than official とされる.",
+     "de": "と言われている ist weicher und alltäglicher als とされる.",
+     "zh": "と言われている比とされる口语化、语气软。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G232",
+   "label": "とばかりに・んばかり",
+   "gist": {
+    "en": "“As if to say …” or “almost about to …”.",
+    "de": "„Als wollte er sagen …“ oder „fast schon …“.",
+    "zh": "“仿佛在说……”或“几乎要……”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "「"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "」"
+     },
+     {
+      "tl": "とばかりに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "んばかりの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "とばかりに: the act shows the thought, without words.",
+     "de": "とばかりに: Die Geste zeigt den Gedanken ohne Worte.",
+     "zh": "とばかりに：动作透出心里话，并未说出口。"
+    },
+    {
+     "en": "んばかり: あふれんばかり = almost overflowing.",
+     "de": "んばかり: あふれんばかり = fast überlaufend.",
+     "zh": "んばかり：あふれんばかり即“快要溢出”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G232#2",
+     "tl": "箱を開けると、あふれんばかりの香りが広がりました。",
+     "tr": {
+      "en": "When I opened the box, an almost overflowing aroma spread through the room.",
+      "de": "Als ich die Schachtel öffnete, breitete sich ein fast überquellender Duft aus.",
+      "zh": "一打开盒子，满溢般的香气就散开了。"
+     },
+     "clip": "935582bc0784a23690e689e5f8348590"
+    },
+    {
+     "ctx": "ja.gram.G232#4",
+     "tl": "師匠は、まだまだだと言わんばかりに首を振った。",
+     "tr": {
+      "en": "The master shook his head as if to say I still had a long way to go.",
+      "de": "Der Meister schüttelte den Kopf, als wolle er sagen, dass ich noch weit davon entfernt sei.",
+      "zh": "师父摇了摇头，仿佛在说还差得远呢。"
+     },
+     "clip": "7dc1c83c49d560f68b9631b65ac1eea2"
+    },
+    {
+     "ctx": "ja.gram.G232#5",
+     "tl": "先方の社長は、ようこそとばかりに両手を広げて迎えてくださいました。",
+     "tr": {
+      "en": "The other company's president welcomed us with open arms, as if to say “welcome”.",
+      "de": "Der Firmenchef der Gegenseite empfing uns mit offenen Armen, als wolle er sagen: Willkommen.",
+      "zh": "对方的社长张开双手迎接我们，仿佛在说欢迎光临。"
+     },
+     "clip": "58ee367b3f7ac9ae246319a90a7fc6b6"
+    }
+   ],
+   "match": [
+    "(と|ん)ばかり"
+   ],
+   "mistake": {
+    "wrong": "彼は帰れと言うばかりの顔をした。",
+    "right": "彼は帰れと言わんばかりの顔をした。",
+    "why": {
+     "en": "Use the ない-stem + んばかり. 言うばかり would mean “only saying”.",
+     "de": "ない-Stamm + んばかり. 言うばかり hieße „nur sagen“.",
+     "zh": "要用未然形 + んばかり；言うばかり是“光说”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G233",
+    "label": "かのごとく",
+    "text": {
+     "en": "んばかり: it almost happens; かのごとく: it only looks like something untrue.",
+     "de": "んばかり: fast geschieht es; かのごとく: es wirkt nur so.",
+     "zh": "んばかり是“差点就”；かのごとく是“仿佛”并非事实。"
+    }
+   },
+   "note": {
+    "en": "する becomes せんばかり.",
+    "de": "する wird zu せんばかり.",
+    "zh": "する的形式是せんばかり。"
+   }
+  },
+  {
+   "unit": "ja.gram.G233",
+   "label": "～かのごとく",
+   "gist": {
+    "en": "“As if …”, though it is not so. Stiff and literary.",
+    "de": "„Als ob …“, obwohl es nicht so ist. Gehoben.",
+    "zh": "“仿佛……一般”，实际并非如此。书面色彩浓。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "かのごとく"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plain form + かのごとく before a verb.",
+     "de": "Neutrale Form + かのごとく vor dem Verb.",
+     "zh": "简体 + かのごとく，修饰动词。"
+    },
+    {
+     "en": "Nouns take である: 王であるかのごとく.",
+     "de": "Nomen mit である: 王であるかのごとく.",
+     "zh": "名词接である：王であるかのごとく。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "彼はその場にいたかのごとく、事故の様子を語った。",
+     "tr": {
+      "en": "He described the accident as if he had been there.",
+      "de": "Er schilderte den Unfall, als wäre er dabei gewesen.",
+      "zh": "他仿佛当时在场一般，讲述了事故经过。"
+     }
+    },
+    {
+     "tl": "町は何事もなかったかのごとく静まり返っていた。",
+     "tr": {
+      "en": "The town lay silent, as if nothing had happened.",
+      "de": "Die Stadt lag still, als wäre nichts geschehen.",
+      "zh": "小镇一片寂静，仿佛什么都没发生过。"
+     }
+    },
+    {
+     "tl": "新人の彼は、十年目であるかのごとく落ち着いて対応した。",
+     "tr": {
+      "en": "The newcomer handled it as calmly as if he had ten years behind him.",
+      "de": "Der Neuling reagierte so ruhig, als wäre er im zehnten Jahr.",
+      "zh": "他虽是新人，却像干了十年似的沉着应对。"
+     }
+    }
+   ],
+   "match": [
+    "かのごと"
+   ],
+   "mistake": {
+    "wrong": "彼は社長かのごとく振る舞った。",
+    "right": "彼は社長であるかのごとく振る舞った。",
+    "why": {
+     "en": "A noun needs である before かのごとく.",
+     "de": "Ein Nomen braucht である vor かのごとく.",
+     "zh": "名词和かのごとく之间要加である。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G232",
+    "label": "んばかり",
+    "text": {
+     "en": "かのごとく compares with something untrue; んばかり means on the verge.",
+     "de": "かのごとく vergleicht mit Unwahrem; んばかり heißt kurz davor.",
+     "zh": "かのごとく比作不实之事；んばかり是快要发生。"
+    }
+   },
+   "note": {
+    "en": "In conversation say かのように.",
+    "de": "Im Gespräch sagt man かのように.",
+    "zh": "口语中说かのように。"
+   }
+  },
+  {
+   "unit": "ja.gram.G234",
+   "label": "～と相まって",
+   "gist": {
+    "en": "“Combined with …”: two factors strengthen the result.",
+    "de": "„Zusammen mit …“: zwei Faktoren verstärken sich.",
+    "zh": "“与……相结合”：两个因素相互加强。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "と相まって"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "と相まって"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Name one factor with と相まって, add the other.",
+     "de": "Ein Faktor mit と相まって, dazu der andere.",
+     "zh": "用と相まって提一个因素，再说另一个。"
+    },
+    {
+     "en": "Written and formal: reviews, reports, news.",
+     "de": "Schriftlich, förmlich: Kritiken, Berichte, Nachrichten.",
+     "zh": "书面正式：评论、报告、新闻。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G234#2",
+     "tl": "悪天候と相まって、人手不足による配送の遅れが深刻です。",
+     "tr": {
+      "en": "Combined with the bad weather, delivery delays caused by the labour shortage are serious.",
+      "de": "Zusammen mit dem schlechten Wetter sind die Lieferverzögerungen durch Personalmangel gravierend.",
+      "zh": "再加上恶劣天气，人手不足导致的配送延误很严重。"
+     },
+     "clip": "02823c1b17e583b84dfa9c5531f6445e"
+    },
+    {
+     "ctx": "ja.gram.G234#3",
+     "tl": "香りの良さと相まって、この煎茶は甘く感じますね。",
+     "tr": {
+      "en": "Combined with its lovely aroma, this sencha tastes sweet, doesn't it?",
+      "de": "Zusammen mit dem schönen Aroma wirkt dieser Sencha richtig süß, nicht wahr?",
+      "zh": "加上香气好，这款煎茶喝起来很甘甜呢。"
+     },
+     "clip": "5d4b1efea64bbfa3322ddec4a102e2ee"
+    },
+    {
+     "ctx": "ja.gram.G234#5",
+     "tl": "連休の混雑と相まって、その日の列車は大幅に遅れた。",
+     "tr": {
+      "en": "Combined with the holiday crowds, the trains that day were heavily delayed.",
+      "de": "Zusammen mit dem Feiertagsandrang hatten die Züge an dem Tag große Verspätung.",
+      "zh": "再加上连休的拥挤，那天的列车大幅晚点。"
+     },
+     "clip": "519dcd968bf710ccd15390b4521de053"
+    }
+   ],
+   "match": [
+    "と相まって"
+   ],
+   "mistake": {
+    "wrong": "天気の良さを相まって、大勢の人が集まった。",
+    "right": "天気の良さと相まって、大勢の人が集まった。",
+    "why": {
+     "en": "The partner factor takes と, because two things meet.",
+     "de": "Der Partnerfaktor steht mit と, denn zwei Dinge treffen sich.",
+     "zh": "另一因素用と，因为是两者相合。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF185",
+    "label": "とともに",
+    "text": {
+     "en": "とともに just says “together with”; と相まって says the two boost each other.",
+     "de": "とともに heißt nur „zusammen mit“; と相まって: sie verstärken sich.",
+     "zh": "とともに只是“同时”；と相まって是相互增效。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G235",
+   "label": "～ともども",
+   "gist": {
+    "en": "“Together with”, for people: humble, ceremonious.",
+    "de": "„Samt“, bei Personen: bescheiden und feierlich.",
+    "zh": "“连同”，指人，郑重谦恭。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ともども"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Greetings and thanks: 家族ともども, 社員ともども.",
+     "de": "Grüße und Dank: 家族ともども, 社員ともども.",
+     "zh": "问候、致谢：家族ともども、社員ともども。"
+    },
+    {
+     "en": "It includes others with the speaker or the person named.",
+     "de": "Es schließt andere mit ein.",
+     "zh": "表示把相关的人一并包括在内。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "今後とも、家族ともどもよろしくお願いいたします。",
+     "tr": {
+      "en": "My family and I look forward to your continued kindness.",
+      "de": "Auf weiterhin gute Verbindung, auch im Namen meiner Familie.",
+      "zh": "今后也请对我和家人多多关照。"
+     }
+    },
+    {
+     "tl": "社員ともども、皆様のご来店をお待ちしております。",
+     "tr": {
+      "en": "Together with all our staff, we look forward to your visit.",
+      "de": "Gemeinsam mit allen Mitarbeitenden freuen wir uns auf Ihren Besuch.",
+      "zh": "我与全体员工恭候各位光临。"
+     }
+    },
+    {
+     "tl": "受賞の知らせに、師匠ともども喜んでおります。",
+     "tr": {
+      "en": "My teacher and I are both delighted by the news of the award.",
+      "de": "Über die Auszeichnung freuen mein Meister und ich uns gemeinsam.",
+      "zh": "得知获奖，我和老师都很高兴。"
+     }
+    }
+   ],
+   "match": [
+    "ともども"
+   ],
+   "mistake": {
+    "wrong": "家族にともども、よろしくお願いします。",
+    "right": "家族ともども、よろしくお願いします。",
+    "why": {
+     "en": "ともども follows the noun directly, with no particle.",
+     "de": "ともども folgt dem Nomen direkt, ohne Partikel.",
+     "zh": "ともども直接接在名词后，不加助词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF185",
+    "label": "とともに",
+    "text": {
+     "en": "とともに fits events and things too; ともども is for people, in polite talk.",
+     "de": "とともに passt auch zu Dingen; ともども zu Personen, höflich.",
+     "zh": "とともに也可用于事物；ともども多指人，郑重。"
+    }
+   },
+   "note": {
+    "en": "Sounds out of place in casual chat; there say 家族みんなで.",
+    "de": "Im lockeren Gespräch unpassend; dort sagt man 家族みんなで.",
+    "zh": "闲聊时不合适，说家族みんなで即可。"
+   }
+  }
+ ]
+}

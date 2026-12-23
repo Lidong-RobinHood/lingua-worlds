@@ -1,0 +1,1506 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.PP",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Prepositions",
+  "de": "Präpositionen",
+  "zh": "介词"
+ },
+ "purpose": {
+  "en": "The small words that say where, when, why and for whom. A few of them decide the meaning of the whole sentence.",
+  "de": "Die kleinen Wörter für wo, wann, warum und für wen. Einige entscheiden über den Sinn des ganzen Satzes.",
+  "zh": "表示地点、时间、原因和对象的小词。其中几个决定整句话的意思。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Question",
+    "de": "Frage",
+    "zh": "问题"
+   },
+   {
+    "tl": "para"
+   },
+   {
+    "tl": "por"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "Why?",
+     "de": "Warum?",
+     "zh": "为什么？"
+    },
+    {
+     "en": "aim: in order to",
+     "de": "Zweck: um … zu",
+     "zh": "目的"
+    },
+    {
+     "en": "cause: because of",
+     "de": "Grund: wegen",
+     "zh": "原因"
+    }
+   ],
+   [
+    {
+     "en": "Who?",
+     "de": "Wer?",
+     "zh": "对谁？"
+    },
+    {
+     "en": "receiver",
+     "de": "Empfänger",
+     "zh": "接收者"
+    },
+    {
+     "en": "doer (passive)",
+     "de": "Täter (Passiv)",
+     "zh": "施动者（被动）"
+    }
+   ],
+   [
+    {
+     "en": "Where?",
+     "de": "Wohin?",
+     "zh": "哪里？"
+    },
+    {
+     "en": "heading to",
+     "de": "in Richtung",
+     "zh": "前往"
+    },
+    {
+     "en": "passing through",
+     "de": "hindurch, über",
+     "zh": "途经"
+    }
+   ],
+   [
+    {
+     "en": "When?",
+     "de": "Wann?",
+     "zh": "何时？"
+    },
+    {
+     "en": "deadline",
+     "de": "Frist",
+     "zh": "期限"
+    },
+    {
+     "en": "rough time, duration",
+     "de": "ungefähr, Dauer",
+     "zh": "大约时间、时长"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES101",
+   "label": "a · en · de · con · sin",
+   "gist": {
+    "en": "Five small words for where, from where and with what.",
+    "de": "Fünf kleine Wörter für wohin, wo, woher und womit.",
+    "zh": "五个小词：去哪、在哪、从哪、用什么。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "destination",
+       "de": "Ziel",
+       "zh": "目的地"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "place or means",
+       "de": "Ort oder Mittel",
+       "zh": "地点或方式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "origin or owner",
+       "de": "Herkunft, Besitz",
+       "zh": "来源或所属"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "con / sin"
+     },
+     {
+      "slot": {
+       "en": "company or thing",
+       "de": "Begleitung, Sache",
+       "zh": "人或物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "a after a verb of movement: voy a, llego a",
+     "de": "a nach Verben der Bewegung: voy a, llego a",
+     "zh": "a 用在移动动词后：voy a, llego a"
+    },
+    {
+     "en": "en for where something is, and for transport: en tren",
+     "de": "en für den Ort und für Verkehrsmittel: en tren",
+     "zh": "en 表示所在地，也用于交通工具：en tren"
+    },
+    {
+     "en": "a + el becomes al, de + el becomes del",
+     "de": "a + el wird al, de + el wird del",
+     "zh": "a + el 合为 al，de + el 合为 del"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES101#1",
+     "tl": "Mañana voy a Sevilla en tren.",
+     "tr": {
+      "en": "Tomorrow I'm going to Seville by train.",
+      "de": "Morgen fahre ich mit dem Zug nach Sevilla.",
+      "zh": "明天我坐火车去塞维利亚。"
+     },
+     "clip": "cca0d3c9631694b2ce0c66ff99f1ba63"
+    },
+    {
+     "ctx": "es.gram.ES101#2",
+     "tl": "Estoy en casa con mi hermana; ven cuando quieras.",
+     "tr": {
+      "en": "I'm at home with my sister; come whenever you like.",
+      "de": "Ich bin mit meiner Schwester zu Hause; komm, wann du willst.",
+      "zh": "我和姐姐在家，你随时来。"
+     },
+     "clip": "c33a1b89cd13e329072700fc6b3c145a"
+    },
+    {
+     "ctx": "es.gram.ES101#4",
+     "tl": "Un café con leche y una tostada sin mantequilla, por favor.",
+     "tr": {
+      "en": "A white coffee and a piece of toast without butter, please.",
+      "de": "Einen Milchkaffee und einen Toast ohne Butter, bitte.",
+      "zh": "请来一杯牛奶咖啡和一片不加黄油的吐司。"
+     },
+     "clip": "4220c87904a98a896d39caaabfdfe9d9"
+    }
+   ],
+   "match": [
+    "\\b(a|al|en|de|del|con|sin)\\b"
+   ],
+   "mistake": {
+    "wrong": "Estoy a casa.",
+    "right": "Estoy en casa.",
+    "why": {
+     "en": "Being somewhere takes en; a needs movement.",
+     "de": "Wo man ist, steht en; a braucht Bewegung.",
+     "zh": "表示“在某处”用 en；a 需要有移动。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES104",
+    "label": "desde, hasta, cerca de",
+    "text": {
+     "en": "These give a more exact place or a start and an end point.",
+     "de": "Sie geben den Ort genauer an oder Anfang und Ende.",
+     "zh": "它们说明更精确的位置，或起点和终点。"
+    }
+   },
+   "hook": {
+    "en": "a moves, en stays.",
+    "de": "a bewegt sich, en bleibt.",
+    "zh": "a 是动，en 是静。"
+   }
+  },
+  {
+   "unit": "es.gram.ES102",
+   "label": "por / para",
+   "gist": {
+    "en": "para looks ahead (goal); por looks back or through (cause, way).",
+    "de": "para blickt nach vorn (Ziel); por zurück oder hindurch (Grund, Weg).",
+    "zh": "para 向前看（目标）；por 表示原因或途径。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "para"
+     },
+     {
+      "slot": {
+       "en": "goal, receiver, deadline",
+       "de": "Ziel, Empfänger, Termin",
+       "zh": "目标、对象、期限"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "por"
+     },
+     {
+      "slot": {
+       "en": "cause, means, route",
+       "de": "Grund, Mittel, Weg",
+       "zh": "原因、方式、路线"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "para: who it is for, where you head, what it is for",
+     "de": "para: für wen, wohin, wozu",
+     "zh": "para：给谁、去哪、为了什么"
+    },
+    {
+     "en": "por: because of, thanks for, by (courier), through",
+     "de": "por: wegen, danke für, per (Kurier), durch",
+     "zh": "por：因为、感谢、通过（快递）、途经"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES102#2",
+     "tl": "Le enviamos las muestras por mensajero para la reunión del lunes.",
+     "tr": {
+      "en": "We are sending you the samples by courier for Monday's meeting.",
+      "de": "Wir schicken Ihnen die Muster per Kurier für die Besprechung am Montag.",
+      "zh": "我们用快递寄样品给您，供周一开会使用。"
+     },
+     "clip": "951b887d59b96ce23cd4dfa2b3d675fe"
+    },
+    {
+     "ctx": "es.gram.ES102#4",
+     "tl": "Compré flores para mi abuela por su cumpleaños.",
+     "tr": {
+      "en": "I bought flowers for my grandmother for her birthday.",
+      "de": "Ich habe zum Geburtstag Blumen für meine Großmutter gekauft.",
+      "zh": "我为奶奶的生日给她买了花。"
+     },
+     "clip": "1a0ae7613892519f601baa7025934198"
+    },
+    {
+     "ctx": "es.gram.ES102#5",
+     "tl": "El tren para Madrid pasa por Zaragoza.",
+     "tr": {
+      "en": "The train to Madrid goes through Zaragoza.",
+      "de": "Der Zug nach Madrid fährt über Saragossa.",
+      "zh": "去马德里的火车途经萨拉戈萨。"
+     },
+     "clip": "29b44d71a5ac44f78cd4396c34f454da"
+    }
+   ],
+   "match": [
+    "\\b(por|para)\\b"
+   ],
+   "mistake": {
+    "wrong": "Gracias para todo.",
+    "right": "Gracias por todo.",
+    "why": {
+     "en": "Thanks are for a reason already given: por.",
+     "de": "Gedankt wird für etwas, das Grund ist: por.",
+     "zh": "感谢的是原因，所以用 por。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES103",
+    "label": "por / para +",
+    "text": {
+     "en": "The next step: deadlines, exchange, the doer in the passive.",
+     "de": "Der nächste Schritt: Fristen, Tausch, Täter im Passiv.",
+     "zh": "下一步：期限、交换、被动句的施动者。"
+    }
+   },
+   "hook": {
+    "en": "para points forward, por explains.",
+    "de": "para zeigt nach vorn, por erklärt.",
+    "zh": "para 指向前方，por 解释原因。"
+   }
+  },
+  {
+   "unit": "es.gram.ES103",
+   "label": "por / para +",
+   "gist": {
+    "en": "Exchange, doer, deadline, opinion and “still to be done”.",
+    "de": "Tausch, Täter, Frist, Meinung und „noch zu tun“.",
+    "zh": "交换、施动者、期限、观点和“尚待完成”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "para"
+     },
+     {
+      "slot": {
+       "en": "deadline or opinion",
+       "de": "Frist oder Meinung",
+       "zh": "期限或观点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "por"
+     },
+     {
+      "slot": {
+       "en": "doer or price",
+       "de": "Täter oder Gegenwert",
+       "zh": "施动者或代价"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar por"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "estar para"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "para el jueves = by Thursday; para mí = in my view",
+     "de": "para el jueves = bis Donnerstag; para mí = meiner Meinung nach",
+     "zh": "para el jueves = 周四前；para mí = 在我看来"
+    },
+    {
+     "en": "por: in exchange for, or who did it in the passive",
+     "de": "por: im Tausch gegen, oder wer es im Passiv tat",
+     "zh": "por：作为交换，或被动句中的施动者"
+    },
+    {
+     "en": "está por hacer: not done yet; está para salir: about to leave",
+     "de": "está por hacer: noch nicht getan; está para salir: gleich am Gehen",
+     "zh": "está por hacer：还没做；está para salir：马上要走"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES103#1",
+     "tl": "Para mí, el nuevo horario es mucho mejor.",
+     "tr": {
+      "en": "For me, the new timetable is much better.",
+      "de": "Für mich ist der neue Zeitplan viel besser.",
+      "zh": "对我来说，新的时间表好多了。"
+     },
+     "clip": "209bde16af782e6fa1cb928ce22ebd4b"
+    },
+    {
+     "ctx": "es.gram.ES103#2",
+     "tl": "Necesitamos el presupuesto para el jueves como muy tarde.",
+     "tr": {
+      "en": "We need the quote by Thursday at the latest.",
+      "de": "Wir brauchen das Angebot spätestens bis Donnerstag.",
+      "zh": "我们最晚周四需要报价。"
+     },
+     "clip": "2c17b9361089edd4d60455056e0ddef3"
+    },
+    {
+     "ctx": "es.gram.ES103#3",
+     "tl": "Te cambio mi bocadillo por tu yogur.",
+     "tr": {
+      "en": "I'll swap my sandwich for your yoghurt.",
+      "de": "Ich tausche mein Brötchen gegen deinen Joghurt.",
+      "zh": "我用三明治换你的酸奶。"
+     },
+     "clip": "1e26aad002d79e5b9290658b44c14014"
+    }
+   ],
+   "match": [
+    "\\b(por|para)\\b"
+   ],
+   "mistake": {
+    "wrong": "El informe fue escrito para mi jefa.",
+    "right": "El informe fue escrito por mi jefa.",
+    "why": {
+     "en": "If she wrote it, she is the doer: por. para would mean it was written for her.",
+     "de": "Hat sie ihn geschrieben, ist sie die Täterin: por. para hieße „für sie“.",
+     "zh": "如果是她写的，她是施动者，用 por；para 表示“写给她”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES102",
+    "label": "por / para",
+    "text": {
+     "en": "The core pair: goal against cause.",
+     "de": "Das Grundpaar: Ziel gegen Grund.",
+     "zh": "基本对比：目标与原因。"
+    }
+   },
+   "note": {
+    "en": "estar para + infinitive (about to) is common in Spain; many Latin American speakers say estar por here.",
+    "de": "estar para + Infinitiv (kurz davor) ist in Spanien üblich; in Lateinamerika heißt es oft estar por.",
+    "zh": "estar para + 原形（即将）在西班牙常用；拉美很多人此处说 estar por。"
+   }
+  },
+  {
+   "unit": "es.gram.ES104",
+   "label": "desde · hasta · hacia",
+   "gist": {
+    "en": "Words that place things and draw a path.",
+    "de": "Wörter, die Dinge verorten und Wege zeichnen.",
+    "zh": "说明位置和路线的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "desde"
+     },
+     {
+      "slot": {
+       "en": "start",
+       "de": "Start",
+       "zh": "起点"
+      }
+     },
+     {
+      "tl": "hasta"
+     },
+     {
+      "slot": {
+       "en": "end",
+       "de": "Ende",
+       "zh": "终点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "hacia"
+     },
+     {
+      "slot": {
+       "en": "direction",
+       "de": "Richtung",
+       "zh": "方向"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cerca de / delante de"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "entre"
+     },
+     {
+      "slot": {
+       "en": "first",
+       "de": "erstes",
+       "zh": "甲"
+      }
+     },
+     {
+      "tl": "y"
+     },
+     {
+      "slot": {
+       "en": "second",
+       "de": "zweites",
+       "zh": "乙"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "desde … hasta: from start to end",
+     "de": "desde … hasta: vom Start bis zum Ende",
+     "zh": "desde … hasta：从……到……"
+    },
+    {
+     "en": "hacia: towards, without saying you arrive",
+     "de": "hacia: Richtung, ohne dass man ankommt",
+     "zh": "hacia：朝向，不一定到达"
+    },
+    {
+     "en": "Keep de in cerca de, lejos de, delante de, al lado de",
+     "de": "Bei cerca de, lejos de, delante de, al lado de bleibt de",
+     "zh": "cerca de、lejos de、delante de、al lado de 要带 de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES104#2",
+     "tl": "El camión viaja desde Valencia hasta Hamburgo sin paradas largas.",
+     "tr": {
+      "en": "The lorry travels from Valencia to Hamburg without long stops.",
+      "de": "Der Lkw fährt ohne lange Pausen von Valencia bis Hamburg.",
+      "zh": "卡车从瓦伦西亚一路开到汉堡，中途不长时间停留。"
+     },
+     "clip": "599939600d39a1990458605439c51fe1"
+    },
+    {
+     "ctx": "es.gram.ES104#4",
+     "tl": "Vivo cerca de un mercado y lejos de la playa.",
+     "tr": {
+      "en": "I live near a market and far from the beach.",
+      "de": "Ich wohne in der Nähe eines Markts und weit vom Strand.",
+      "zh": "我住在市场附近，离海滩很远。"
+     },
+     "clip": "4e27dc01c54ce6a5d030bac37464c698"
+    },
+    {
+     "ctx": "es.gram.ES104#5",
+     "tl": "Caminamos hacia el castillo mientras se ponía el sol.",
+     "tr": {
+      "en": "We walked towards the castle while the sun was setting.",
+      "de": "Wir gingen in Richtung Burg, während die Sonne unterging.",
+      "zh": "夕阳西下时，我们朝城堡走去。"
+     },
+     "clip": "d153f0e1222cae38aba4be908903c25c"
+    }
+   ],
+   "match": [
+    "\\b(desde|hasta|hacia|entre|cerca|lejos|delante|al lado)\\b"
+   ],
+   "mistake": {
+    "wrong": "Vivo cerca la estación.",
+    "right": "Vivo cerca de la estación.",
+    "why": {
+     "en": "cerca needs de before the noun.",
+     "de": "cerca braucht de vor dem Nomen.",
+     "zh": "cerca 后接名词时要加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES101",
+    "label": "a · en · de",
+    "text": {
+     "en": "The basic words; hasta and hacia say more exactly how far and which way.",
+     "de": "Die Grundwörter; hasta und hacia sagen genauer, wie weit und wohin.",
+     "zh": "基础介词；hasta 和 hacia 更精确地说明终点和方向。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES105",
+   "label": "desde hace · dentro de",
+   "gist": {
+    "en": "Say since when, for how long and in how long.",
+    "de": "Seit wann, wie lange und in wie viel Zeit.",
+    "zh": "说明从何时起、多久、多久以后。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "desde hace"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时间段"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "desde"
+     },
+     {
+      "slot": {
+       "en": "start point",
+       "de": "Zeitpunkt",
+       "zh": "起始时间"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dentro de"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时间段"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a los"
+     },
+     {
+      "slot": {
+       "en": "age",
+       "de": "Alter",
+       "zh": "年龄"
+      }
+     },
+     {
+      "tl": "años"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something that still goes on: present tense + desde hace",
+     "de": "Was noch andauert: Präsens + desde hace",
+     "zh": "仍在持续的事：现在时 + desde hace"
+    },
+    {
+     "en": "dentro de dos días: two days from now",
+     "de": "dentro de dos días: in zwei Tagen (von jetzt an)",
+     "zh": "dentro de dos días：两天后"
+    },
+    {
+     "en": "hace dos días (no preposition): two days ago",
+     "de": "hace dos días (ohne Präposition): vor zwei Tagen",
+     "zh": "hace dos días（不加介词）：两天前"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES105#1",
+     "tl": "Trabajo en esta empresa desde hace cinco años.",
+     "tr": {
+      "en": "I've been working at this company for five years.",
+      "de": "Ich arbeite seit fünf Jahren in dieser Firma.",
+      "zh": "我在这家公司工作五年了。"
+     },
+     "clip": "dda1d2b7c6f76ed18ea0ea725ee9f9f5"
+    },
+    {
+     "ctx": "es.gram.ES105#2",
+     "tl": "El pedido llegará dentro de dos semanas.",
+     "tr": {
+      "en": "The order will arrive in two weeks.",
+      "de": "Die Bestellung kommt in zwei Wochen an.",
+      "zh": "订单两周后到达。"
+     },
+     "clip": "b4734fa78a1b022608cadd97f1756547"
+    },
+    {
+     "ctx": "es.gram.ES105#3",
+     "tl": "Estuve en Granada durante las vacaciones de Semana Santa.",
+     "tr": {
+      "en": "I was in Granada during the Easter holidays.",
+      "de": "Ich war in den Osterferien in Granada.",
+      "zh": "复活节假期我在格拉纳达。"
+     },
+     "clip": "598b430893e1ab35503204f8a9f1cab5"
+    }
+   ],
+   "match": [
+    "\\b(desde|hace|dentro de|durante|en|a los)\\b"
+   ],
+   "mistake": {
+    "wrong": "Trabajo aquí por cinco años.",
+    "right": "Trabajo aquí desde hace cinco años.",
+    "why": {
+     "en": "It still goes on, so use the present with desde hace.",
+     "de": "Es dauert an, also Präsens mit desde hace.",
+     "zh": "动作仍在持续，要用现在时加 desde hace。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES104",
+    "label": "desde / hasta (place)",
+    "text": {
+     "en": "The same desde marks a starting place.",
+     "de": "Dasselbe desde markiert auch den Startort.",
+     "zh": "同一个 desde 也表示起点地点。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES106",
+   "label": "pensar en · depender de",
+   "gist": {
+    "en": "Some verbs bring their own preposition. Learn the pair.",
+    "de": "Manche Verben bringen ihre Präposition mit. Lerne das Paar.",
+    "zh": "有些动词固定搭配介词，要成对记。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pensar en · fijarse en · quedar en"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "depender de · acordarse de"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "soñar con"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The preposition stays before a noun or an infinitive",
+     "de": "Die Präposition steht vor Nomen und Infinitiv",
+     "zh": "名词或动词原形前都保留介词"
+    },
+    {
+     "en": "Do not copy the preposition of your own language",
+     "de": "Nicht die Präposition der eigenen Sprache übernehmen",
+     "zh": "不要照搬母语的介词"
+    },
+    {
+     "en": "In questions it goes first: ¿En qué piensas?",
+     "de": "In Fragen steht sie vorn: ¿En qué piensas?",
+     "zh": "疑问句中介词放前面：¿En qué piensas?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES106#2",
+     "tl": "El precio final depende de la cantidad que pidan.",
+     "tr": {
+      "en": "The final price depends on the quantity you order.",
+      "de": "Der Endpreis hängt von der bestellten Menge ab.",
+      "zh": "最终价格取决于你们订购的数量。"
+     },
+     "clip": "bd7423f3c51673e580750f8fcab1b70c"
+    },
+    {
+     "ctx": "es.gram.ES106#3",
+     "tl": "¿Te acuerdas de aquel bar de la playa?",
+     "tr": {
+      "en": "Do you remember that bar on the beach?",
+      "de": "Erinnerst du dich an die Bar am Strand?",
+      "zh": "你还记得海边那家酒吧吗？"
+     },
+     "clip": "f157ed32e2be3364bef23a47732f51ef"
+    },
+    {
+     "ctx": "es.gram.ES106#4",
+     "tl": "Mi sobrino sueña con ser piloto.",
+     "tr": {
+      "en": "My nephew dreams of being a pilot.",
+      "de": "Mein Neffe träumt davon, Pilot zu werden.",
+      "zh": "我侄子梦想当飞行员。"
+     },
+     "clip": "5bd0eb0772565a299258ff17830fc7de"
+    }
+   ],
+   "match": [
+    "\\b(piens\\w*|pensar|sueñ\\w*|sueña|depende|acuerd\\w*|fíjate|queda\\w*)\\b"
+   ],
+   "mistake": {
+    "wrong": "Depende en el precio.",
+    "right": "Depende del precio.",
+    "why": {
+     "en": "depender goes with de, not en.",
+     "de": "depender verlangt de, nicht en.",
+     "zh": "depender 搭配 de，不用 en。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES242",
+    "label": "pensar en / pensar de",
+    "text": {
+     "en": "With some verbs another preposition changes the meaning.",
+     "de": "Bei manchen Verben ändert eine andere Präposition den Sinn.",
+     "zh": "有些动词换介词后意思会变。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES107",
+   "label": "según · en cuanto a",
+   "gist": {
+    "en": "Longer prepositions to organise what you say.",
+    "de": "Längere Präpositionen, um Gesagtes zu ordnen.",
+    "zh": "用来组织表达的复合介词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "según"
+     },
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en cuanto a / con respecto a"
+     },
+     {
+      "slot": {
+       "en": "topic",
+       "de": "Thema",
+       "zh": "话题"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a través de / mediante"
+     },
+     {
+      "slot": {
+       "en": "channel",
+       "de": "Weg, Mittel",
+       "zh": "途径、手段"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "según: according to; it takes yo and tú: según tú",
+     "de": "según: laut; mit yo und tú: según tú",
+     "zh": "según：根据；后接 tú 等主格：según tú"
+    },
+    {
+     "en": "en cuanto a: a new topic (“as for …”)",
+     "de": "en cuanto a: ein neues Thema („was … angeht“)",
+     "zh": "en cuanto a：引出新话题（“至于”）"
+    },
+    {
+     "en": "mediante is formal; in speech people often say con or por",
+     "de": "mediante ist formell; gesprochen eher con oder por",
+     "zh": "mediante 较正式；口语常说 con 或 por"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES107#2",
+     "tl": "Según los datos de esta semana, hay menos errores en la línea dos.",
+     "tr": {
+      "en": "According to this week's data, there are fewer errors on line two.",
+      "de": "Laut den Daten dieser Woche gibt es weniger Fehler an Linie zwei.",
+      "zh": "根据本周的数据，二号线的错误减少了。"
+     },
+     "clip": "48bcf4a58008a863345cdb2d79daca41"
+    },
+    {
+     "ctx": "es.gram.ES107#3",
+     "tl": "En cuanto a la cena del viernes, yo llevo el postre.",
+     "tr": {
+      "en": "As for Friday's dinner, I'll bring dessert.",
+      "de": "Was das Abendessen am Freitag angeht, bringe ich den Nachtisch mit.",
+      "zh": "至于周五的晚餐，我来带甜点。"
+     },
+     "clip": "3ad0054cbf380d3a7f6e6db7ea418026"
+    },
+    {
+     "ctx": "es.gram.ES107#4",
+     "tl": "Conocimos este restaurante a través de una amiga que vive en el barrio.",
+     "tr": {
+      "en": "We found out about this restaurant through a friend who lives in the neighbourhood.",
+      "de": "Wir haben dieses Restaurant über eine Freundin kennengelernt, die im Viertel wohnt.",
+      "zh": "我们是通过一位住在这附近的朋友知道这家餐厅的。"
+     },
+     "clip": "ace13157fdab0f1aa4157b230f1b57a5"
+    }
+   ],
+   "match": [
+    "\\b(según|en cuanto a|con respecto a|a través de|mediante)\\b"
+   ],
+   "mistake": {
+    "wrong": "En cuanto la cena, yo llevo el postre.",
+    "right": "En cuanto a la cena, yo llevo el postre.",
+    "why": {
+     "en": "Without a, en cuanto means “as soon as”.",
+     "de": "Ohne a heißt en cuanto „sobald“.",
+     "zh": "没有 a 时，en cuanto 意思是“一……就”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES338",
+    "label": "en aras de, a raíz de",
+    "text": {
+     "en": "Those belong to formal and legal text.",
+     "de": "Diese gehören in förmliche und juristische Texte.",
+     "zh": "那些用于正式和法律文本。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP08",
+   "label": "pienso que · me alegro de que",
+   "gist": {
+    "en": "Before que, keep de only if the verb really asks for it.",
+    "de": "Vor que steht de nur, wenn das Verb es wirklich verlangt.",
+    "zh": "que 前只有动词本身需要时才加 de。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pienso / creo"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me alegro de"
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "constar de · incidir en"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Test: “pienso algo” works, so: pienso que",
+     "de": "Probe: „pienso algo“ geht, also: pienso que",
+     "zh": "检验：可以说 pienso algo，所以用 pienso que"
+    },
+    {
+     "en": "Test: “me alegro de algo”, so: me alegro de que",
+     "de": "Probe: „me alegro de algo“, also: me alegro de que",
+     "zh": "检验：me alegro de algo，所以用 me alegro de que"
+    },
+    {
+     "en": "Formal verbs keep a fixed preposition: constar de, incidir en",
+     "de": "Gehobene Verben haben feste Präpositionen: constar de, incidir en",
+     "zh": "书面动词有固定介词：constar de、incidir en"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP08#2",
+     "tl": "Pienso que deberíamos cambiar el día de los ensayos.",
+     "tr": {
+      "en": "I think we should change the rehearsal day.",
+      "de": "Ich denke, wir sollten den Probentag ändern.",
+      "zh": "我觉得我们应该改一下排练的日子。"
+     },
+     "clip": "da1c3680863d7476e0da9dbfa08501e0"
+    },
+    {
+     "ctx": "es.gram.ESP08#3",
+     "tl": "El contrato consta de tres partes y dos anexos.",
+     "tr": {
+      "en": "The contract consists of three parts and two annexes.",
+      "de": "Der Vertrag besteht aus drei Teilen und zwei Anhängen.",
+      "zh": "合同由三部分和两个附件组成。"
+     },
+     "clip": "f17912e5c686b78eaa645fdfdcfc6ee0"
+    },
+    {
+     "ctx": "es.gram.ESP08#5",
+     "tl": "Me alegro de que hayas vuelto de vacaciones tan descansada.",
+     "tr": {
+      "en": "I'm glad you've come back from holiday so well rested.",
+      "de": "Ich freue mich, dass du so erholt aus dem Urlaub zurückgekommen bist.",
+      "zh": "很高兴你度假回来精神这么好。"
+     },
+     "clip": "d792b1cfe64c0de8a0287727b044d94b"
+    }
+   ],
+   "match": [
+    "\\b(que|de|en)\\b"
+   ],
+   "mistake": {
+    "wrong": "Pienso de que tienes razón.",
+    "right": "Pienso que tienes razón.",
+    "why": {
+     "en": "pensar takes a direct object, so no de (“dequeísmo”).",
+     "de": "pensar hat ein direktes Objekt, also kein de („dequeísmo“).",
+     "zh": "pensar 直接带宾语，不加 de（即 dequeísmo 错误）。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES106",
+    "label": "pensar en",
+    "text": {
+     "en": "pensar en is about having something on your mind; pensar que gives an opinion.",
+     "de": "pensar en: an etwas denken; pensar que: eine Meinung.",
+     "zh": "pensar en 是“想着”，pensar que 是表达看法。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES241",
+   "label": "a por · de entre · por entre",
+   "gist": {
+    "en": "Two prepositions together give a finer meaning.",
+    "de": "Zwei Präpositionen zusammen sagen es genauer.",
+    "zh": "两个介词连用，意思更细。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ir a por"
+     },
+     {
+      "slot": {
+       "en": "thing to fetch",
+       "de": "was man holt",
+       "zh": "要取的东西"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de entre"
+     },
+     {
+      "slot": {
+       "en": "group",
+       "de": "Gruppe",
+       "zh": "范围"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "para con"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "por entre"
+     },
+     {
+      "slot": {
+       "en": "gap",
+       "de": "Zwischenraum",
+       "zh": "缝隙"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "a por: to go and fetch something",
+     "de": "a por: etwas holen gehen",
+     "zh": "a por：去取某物"
+    },
+    {
+     "en": "de entre: out of a group",
+     "de": "de entre: aus einer Gruppe heraus",
+     "zh": "de entre：从一群中"
+    },
+    {
+     "en": "para con: attitude towards someone (formal)",
+     "de": "para con: Haltung gegenüber jemandem (förmlich)",
+     "zh": "para con：对某人的态度（正式）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES241#1",
+     "tl": "Voy a por las camisetas del club antes del partido; ¿alguien necesita una talla grande?",
+     "tr": {
+      "en": "I'm going to get the club shirts before the match; does anyone need a large size?",
+      "de": "Ich hole die Vereinstrikots vor dem Spiel; braucht jemand eine große Größe?",
+      "zh": "比赛前我去取俱乐部的球衣，有人要大号的吗？"
+     },
+     "clip": "4874699ae50bd884f7dd1a96682d410f"
+    },
+    {
+     "ctx": "es.gram.ES241#2",
+     "tl": "De entre todas las ofertas, elegimos la del proveedor portugués por su rapidez.",
+     "tr": {
+      "en": "From among all the offers, we chose the Portuguese supplier's because of its speed.",
+      "de": "Von allen Angeboten wählten wir das des portugiesischen Lieferanten wegen seiner Schnelligkeit.",
+      "zh": "在所有报价中，我们因为速度快而选择了那家葡萄牙供应商。"
+     },
+     "clip": "3a6b9206ac10a32b420a66cf54157d7d"
+    },
+    {
+     "ctx": "es.gram.ES241#4",
+     "tl": "Por las tardes, el sol entra por entre las persianas de la sala de reuniones.",
+     "tr": {
+      "en": "In the afternoons, the sun comes in through the gaps in the meeting room blinds.",
+      "de": "Nachmittags scheint die Sonne durch die Jalousien des Besprechungsraums.",
+      "zh": "下午，阳光会从会议室的百叶窗缝里照进来。"
+     },
+     "clip": "f930023e69d57a28d0e381ea8d3ccc04"
+    }
+   ],
+   "match": [
+    "\\b(a por|de entre|para con|por entre)\\b"
+   ],
+   "mistake": {
+    "wrong": "Voy a pan.",
+    "right": "Voy a por pan.",
+    "why": {
+     "en": "To fetch something is a por (in Spain).",
+     "de": "Etwas holen heißt in Spanien a por.",
+     "zh": "“去取”在西班牙说 a por。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES102",
+    "label": "por",
+    "text": {
+     "en": "por alone names a cause or route; a por names the thing you go to get.",
+     "de": "por allein: Grund oder Weg; a por: was man holen geht.",
+     "zh": "单用 por 表原因或路线；a por 指要去取的东西。"
+    }
+   },
+   "note": {
+    "en": "a por is normal in Spain. In Latin America people say ir por: Voy por pan.",
+    "de": "a por ist in Spanien normal. In Lateinamerika heißt es ir por: Voy por pan.",
+    "zh": "a por 是西班牙用法。拉美说 ir por：Voy por pan。"
+   }
+  },
+  {
+   "unit": "es.gram.ES242",
+   "label": "pensar en / de · quedar en / con",
+   "gist": {
+    "en": "Change the preposition and the verb changes its meaning.",
+    "de": "Andere Präposition, andere Bedeutung des Verbs.",
+    "zh": "换个介词，动词意思就变了。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pensar de"
+     },
+     {
+      "slot": {
+       "en": "topic",
+       "de": "Thema",
+       "zh": "对象"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedar en"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedar con"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "acabar con · dar con · contar con"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pensar de: your opinion; pensar en: on your mind",
+     "de": "pensar de: Meinung; pensar en: an etwas denken",
+     "zh": "pensar de：看法；pensar en：想着"
+    },
+    {
+     "en": "quedar en: agree to do; quedar con: arrange to meet (Spain)",
+     "de": "quedar en: vereinbaren; quedar con: sich verabreden (Spanien)",
+     "zh": "quedar en：约定做某事；quedar con：约人见面（西班牙）"
+    },
+    {
+     "en": "acabar con: put an end to; dar con: find; contar con: rely on",
+     "de": "acabar con: beenden; dar con: finden; contar con: rechnen mit",
+     "zh": "acabar con：终结；dar con：找到；contar con：指望"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES242#3",
+     "tl": "¿Qué piensas de la película que vimos el sábado? A mí me pareció demasiado larga.",
+     "tr": {
+      "en": "What do you think of the film we saw on Saturday? I found it too long.",
+      "de": "Was hältst du von dem Film, den wir am Samstag gesehen haben? Mir war er zu lang.",
+      "zh": "你觉得我们星期六看的那部电影怎么样？我觉得太长了。"
+     },
+     "clip": "490f5592e1ca7db481700139cd1827eb"
+    },
+    {
+     "ctx": "es.gram.ES242#4",
+     "tl": "Pídeme la cita por la mañana, que por la tarde he quedado con Lucía para tomar algo.",
+     "tr": {
+      "en": "Book me the appointment in the morning, because in the afternoon I'm meeting Lucía for a drink.",
+      "de": "Mach mir den Termin am Vormittag, denn am Nachmittag bin ich mit Lucía auf einen Drink verabredet.",
+      "zh": "帮我约上午的号吧，下午我约了露西娅去喝一杯。"
+     },
+     "clip": "e2e6ba3568e575b1a1b09f3015aa920d"
+    },
+    {
+     "ctx": "es.gram.ES242#5",
+     "tl": "Tras semanas de búsqueda, por fin di con un aspirador silencioso y potente a buen precio.",
+     "tr": {
+      "en": "After weeks of searching, I finally came across a quiet, powerful vacuum cleaner at a good price.",
+      "de": "Nach wochenlanger Suche bin ich endlich auf einen leisen, starken Staubsauger zu einem guten Preis gestoßen.",
+      "zh": "找了几个星期，我终于找到了一台既安静又强劲、价格还划算的吸尘器。"
+     },
+     "clip": "19d6841f201d45b9f790a05d587041d5"
+    }
+   ],
+   "match": [
+    "\\b(piens\\w*|quedad\\w*|quedamos|quedado|di con|acab\\w*|contar)\\b"
+   ],
+   "mistake": {
+    "wrong": "¿Qué piensas en la película?",
+    "right": "¿Qué piensas de la película?",
+    "why": {
+     "en": "Asking for an opinion takes de.",
+     "de": "Nach einer Meinung fragt man mit de.",
+     "zh": "询问看法用 de。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES106",
+    "label": "pensar en",
+    "text": {
+     "en": "There the preposition is fixed; here you choose it by meaning.",
+     "de": "Dort ist die Präposition fest; hier wählst du nach Sinn.",
+     "zh": "那里介词固定；这里按意思选择。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES338",
+   "label": "en aras de · a raíz de",
+   "gist": {
+    "en": "Set phrases of official and legal writing.",
+    "de": "Feste Wendungen aus Amts- und Rechtstexten.",
+    "zh": "公文和法律文本中的固定短语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en aras de"
+     },
+     {
+      "slot": {
+       "en": "aim",
+       "de": "Ziel",
+       "zh": "目的"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a raíz de"
+     },
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Auslöser",
+       "zh": "起因"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en virtud de / a tenor de"
+     },
+     {
+      "slot": {
+       "en": "basis",
+       "de": "Grundlage",
+       "zh": "依据"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de cara a / con miras a"
+     },
+     {
+      "slot": {
+       "en": "future aim",
+       "de": "Vorhaben",
+       "zh": "将来目标"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en aras de: for the sake of",
+     "de": "en aras de: im Interesse von",
+     "zh": "en aras de：为了……起见"
+    },
+    {
+     "en": "a raíz de: following something that happened",
+     "de": "a raíz de: infolge eines Ereignisses",
+     "zh": "a raíz de：由某事引起"
+    },
+    {
+     "en": "Read them; in conversation use simpler words",
+     "de": "Verstehen; im Gespräch einfacher formulieren",
+     "zh": "重在读懂；口语用更简单的说法"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES338#1",
+     "tl": "En aras de la objetividad, los catadores probarán los tés sin conocer su origen.",
+     "tr": {
+      "en": "In the interests of objectivity, the tasters will try the teas without knowing where they come from.",
+      "de": "Im Interesse der Objektivität werden die Verkoster die Tees probieren, ohne ihre Herkunft zu kennen.",
+      "zh": "为了保证客观，品鉴师将在不知道产地的情况下品尝这些茶。"
+     },
+     "clip": "3073646f107e24da1810e374dd381b79"
+    },
+    {
+     "ctx": "es.gram.ES338#3",
+     "tl": "A raíz de la avería del martes, el tren de las ocho sale siempre con retraso.",
+     "tr": {
+      "en": "As a result of Tuesday's breakdown, the eight o'clock train always leaves late.",
+      "de": "Infolge der Panne vom Dienstag fährt der Acht-Uhr-Zug jetzt immer verspätet ab.",
+      "zh": "自从周二出了故障，八点那趟火车总是晚点。"
+     },
+     "clip": "dcce9dafb290d3c97a0bf6dc2f63e164"
+    },
+    {
+     "ctx": "es.gram.ES338#4",
+     "tl": "En virtud de la garantía, la tienda tuvo que cambiarle la lavadora sin coste alguno.",
+     "tr": {
+      "en": "Under the terms of the guarantee, the shop had to replace her washing machine free of charge.",
+      "de": "Aufgrund der Garantie musste das Geschäft ihr die Waschmaschine kostenlos austauschen.",
+      "zh": "根据保修条款，商店不得不免费为她更换洗衣机。"
+     },
+     "clip": "bc2fbdc83355afec11626e5b7984bd6c"
+    }
+   ],
+   "match": [
+    "\\b(en aras de|a raíz de|en virtud de|de cara a|con miras a|a tenor de|so pena de)\\b"
+   ],
+   "mistake": {
+    "wrong": "En raíz de la avería, hay retrasos.",
+    "right": "A raíz de la avería, hay retrasos.",
+    "why": {
+     "en": "The phrase is fixed with a.",
+     "de": "Die Wendung steht fest mit a.",
+     "zh": "这个短语固定用 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES107",
+    "label": "según, en cuanto a",
+    "text": {
+     "en": "Those are everyday links; these sound official.",
+     "de": "Das sind Alltagsverbindungen; diese klingen amtlich.",
+     "zh": "那些是日常连接语；这些听起来像公文。"
+    }
+   }
+  }
+ ]
+}

@@ -106,11 +106,12 @@ Acceptance:
 - Culture QC (Q15) blocker-free for shipped capsules; calendar golden tests; E2E E8, E12 extended.
 - **ES proof**: Reyes and Semana Santa appear in the ES calendar window; an ES capsule passes fact-check; ES mosaic awards collectibles; ES story chapter 1 playable incl. audio; ES PD text (pre-1931, Spain life+80 satisfied) opens in the reader.
 
-## M7 — ES pilot (4–6 weeks)
-**Goal**: release the Spanish pack as a pilot to colleagues; prove the pack model end to end with outside users.
+## M7 — ES full course + colleague release (ADR-0078; built alongside the JA/FR content stages)
+**Goal**: release the Spanish pack as a full course (A1–C1) to colleagues; prove the pack model end to end with outside users.
+**Change 10 Dec 2026 (ADR-0078):** Spanish is a full course, not a pilot: `es-full` slice (grammar A1–C1 complete, lexemes ranks 1–4,000, exercises for every grammar point and active word), one shared course with Spain (`es-ES`) and Latin American (`es-419`) Spanish mixed by theme, notes where they differ, both always accepted, voice per variety; content by parallel Opus agents per level band, Fable 5.2 verification before each content commit. The owner's profile still does not study it; ES stays the proof. The original pilot deliverables below remain the minimum:
 Deliverables: `es-pilot` slice (LANGUAGE_PACK_SPEC §9.1: grammar d ≤ 62, lexemes ranks 1–1,500; ≥ 300 tracked units, 8-chapter season, ≥ 12 scenes, ≥ 20 natural items, ≥ 15 culture touches, ≥ 80 episode drills), es-azulejo world with Lola la Salamanquesa and the mosaic, ES transfer maps reviewed, pilot badge, onboarding copy for colleagues (UI de/en; colleagues pick ES as a study pack), a short colleague guide. Native-speaking colleagues review the risk-weighted ES sample **in conversation** with the owner, who edits the content; voluntary CC0 recordings are welcome. The app stores no feedback.
 Acceptance:
-- `check:packs es` passes at `pilot`; full E2E matrix with ES; 3+ colleagues complete onboarding with their own repertoires and a week of use; verbal feedback collected by the owner and fixes merged.
+- `check:packs es` passes at `full` (ADR-0078; `pilot` was the original bar); full E2E matrix with ES; 3+ colleagues complete onboarding with their own repertoires and a week of use; verbal feedback collected by the owner and fixes merged.
 - **ES proof**: this milestone is the proof.
 
 ## M8 — Capacitor wrapper (4–8 weeks)
@@ -139,9 +140,8 @@ Parked items keep their spec text (marked **[P]**) so the design stays coherent;
 | Separate drive mode | — (dropped) | car = auto mode of the commute player (ADR-0027) |
 | Calendar tables to 2040; southern-hemisphere season flips | ALGORITHMS §21 | 5-year tables regenerated per release; region scope |
 | Second packs repository | ADR-0015 | packs under `/packs/` until the site nears 700 MB |
-| `WebLLM` | ARCHITECTURE §3.3 | Mistral/Groq |
 
-(`WhisperWasmSTT` was un-parked by the owner on 4 Dec 2026 as `whisper-local`, ADR-0055.)
+(`WebLLM` was un-parked by the owner on 22 Dec 2026 as an optional, downloadable list of open models for free chat only, ADR-0095.) (`WhisperWasmSTT` was un-parked by the owner on 4 Dec 2026 as `whisper-local`, ADR-0055.)
 | On-phone FSRS parameter optimisation | ALGORITHMS §26.8 | ts-fsrs defaults (later than M8) |
 | JA ranks 7,501–10,000 (`ja-R3`); FR C1 content (`fr-R3`, after the C1 authoring pass) | LANGUAGE_PACK_SPEC §9 | earlier slices |
 

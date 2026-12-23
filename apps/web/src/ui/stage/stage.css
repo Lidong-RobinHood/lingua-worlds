@@ -1,0 +1,18 @@
+/* The 3D window (ADR-0100): the top of a poster card (ADR-0107) — water and sky in paper tones, names as small card-coloured plates. Tokens
+   of the app only; the canvas colours come from the pack's own palette (day and night). */
+/* opacity just under 1: a WebGL canvas partly covered by the sticky top bar showed a black strip as tall as the covered part in Chromium's software
+   compositor (occlusion culling); see docs/known-pitfalls.md */
+.stage { position: relative; opacity: 0.999; width: 100%; height: 100%; min-height: 168px; overflow: hidden; background: var(--c-surface-2, #efe4cf); outline-offset: -3px; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage-canvas:active { cursor: grabbing; }
+.stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-3); }
+.stage-fallback > * { max-width: 100%; max-height: 100%; }
+/* a name on a picture is the same small plate as a chip on a card (ADR-0107); the next city's wears the gold */
+.stage .stage-label { position: absolute; left: 0; top: 0; max-width: calc(100% - 12px); display: inline-flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center; gap: 0 6px; padding: 3px 10px; min-height: 28px; border: var(--poster-bw, 2px) solid var(--poster-ink, var(--c-text)); border-radius: var(--r-pill, 999px); background: var(--c-surface); color: var(--c-text); font: 700 var(--t-sm, 0.875rem)/1.25 var(--font-ui); text-align: center; overflow-wrap: anywhere; translate: -50% -100%; }
+.stage .stage-label small { font-weight: 500; font-size: 0.8em; }
+.stage button.stage-label { cursor: pointer; min-height: 44px; }
+.stage .stage-label[data-tone='next'] { background: var(--c-cta); color: var(--c-on-cta); }
+.stage .stage-label:focus-visible { outline: 3px solid var(--c-focus, #f5bb74); outline-offset: 2px; }
+/* the hint is smaller and quieter than the names */
+.stage .stage-hint { position: absolute; right: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 1px 8px; border: 1px solid var(--c-line); border-radius: var(--r-pill, 999px); background: var(--c-surface); color: var(--c-text-muted); font: 500 0.6875rem/1.4 var(--font-ui); pointer-events: none; }
+.stage:focus-visible { outline: 3px solid var(--c-focus, #f5bb74); }

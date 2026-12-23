@@ -3,7 +3,7 @@
 // with the theme of the day; the media corner names a work without a link; no request leaves the origin; axe clean.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { correctAnswer, onboard, trackForeignRequests, typeAnswer } from './helpers';
+import { correctAnswer, onboard, startSession, trackForeignRequests, typeAnswer, answerListen, echoInput } from './helpers';
 
 const LANG = 'es';
 
@@ -22,7 +22,7 @@ test('memory hooks in the Library (ES): a grammar point and a word show their ho
   const notes = detail.getByTestId('hook-notes');
   await expect(notes).toBeVisible();
   await expect(notes).toContainText('estar');
-  await expect(notes).toContainText('AI-drafted, unreviewed');
+  await expect(notes).toContainText('Written by AI · not yet checked');
   await expect(notes.locator('a')).toHaveCount(0);
   await expect(notes.locator('[data-kind]')).toHaveCount(2);
   for (const mode of ['light', 'dark'] as const) {
@@ -41,15 +41,16 @@ test('memory hooks in the Library (ES): a grammar point and a word show their ho
 });
 
 test('session (ES): theme of the day on the opener, hooks on the new-item card and after a miss, never beside an open recall', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   const foreign = trackForeignRequests(page);
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
-  await page.getByRole('button', { name: '5 min', exact: true }).click();
-  await page.getByRole('button', { name: /Start/ }).click();
+  // 15 min: the beginner on-ramp (ADR-0088) starts with short words; the everyday ones with hooks follow within the lesson
+  await startSession(page, 15);
 
   // first session of the day: the theme's scene opens the session and its note sits under it
   const opener = page.getByTestId('floor-opener');
   await opener.waitFor();
+  if ((await opener.getAttribute('data-asks')) === '1') await answerListen(page, { stay: true }); // ADR-0072: the text comes after the answer
   const theme = opener.getByTestId('theme-note');
   // voice first (ALGORITHMS §9.1): the theme note comes with the scene text, not before the voice
   const showText = opener.getByRole('button', { name: 'Show text' });
@@ -57,21 +58,27 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     await expect(theme).toHaveCount(0);
     await showText.click();
   }
+  // ADR-0090 (item 13): the scene's title and description fold under the opener's More
+  await expect(theme).toBeHidden();
+  await opener.getByTestId('opener-more-open').click();
   await expect(theme).toBeVisible();
   await expect(theme).toContainText('Scene of the day');
   await expect(theme.locator('[lang="es-ES"]')).toBeVisible();
   await axe(page, 'opener with theme');
-  await opener.getByRole('button', { name: 'Continue' }).click();
+  await opener.getByRole('button', { name: 'Next', exact: true }).click();
 
   let introHooks = 0;
   let missHooks = 0;
   let asked = 0;
   let media = 0;
   let themedEcho = 0;
-  for (let guard = 0; guard < 160; guard++) {
-    if (await page.getByRole('heading', { name: 'Nice work' }).isVisible()) break;
-    const gotIt = page.getByRole('button', { name: 'Got it' });
+  for (let guard = 0; guard < 400; guard++) {
+    if (await answerListen(page)) continue; // ADR-0072 listening cards
+    if (await page.getByTestId('stamp-moment').isVisible()) break;
+    const gotIt = page.getByTestId('intro-next');
     if (await gotIt.isVisible()) {
+      // ADR-0090 (item 14): the memory hook sits under the new-item card's More
+      if (await page.getByTestId('intro-more-open').isVisible()) await page.getByTestId('intro-more-open').click();
       if (await page.getByTestId('hook-notes').isVisible()) {
         if (introHooks === 0) await axe(page, 'intro with hook');
         introHooks++;
@@ -88,8 +95,8 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     const notice = page.getByTestId('notice');
     if (await notice.isVisible()) {
       await expect(page.getByTestId('hook-notes')).toHaveCount(0);
-      if (await notice.getByRole('button', { name: 'Continue' }).isVisible()) {
-        await notice.getByRole('button', { name: 'Continue' }).click();
+      if (await notice.getByRole('button', { name: 'Next', exact: true }).isVisible()) {
+        await notice.getByRole('button', { name: 'Next', exact: true }).click();
         continue;
       }
       const [a, b] = ((await notice.getAttribute('data-span')) ?? '0,0').split(',').map(Number);
@@ -108,9 +115,9 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
     const echo = page.getByTestId('floor-echo');
     if (await echo.isVisible()) {
       if (await echo.locator('label[data-themed]').count()) themedEcho++;
-      await echo.locator('input').fill((await echo.getAttribute('data-text')) ?? '');
+      await (await echoInput(page)).fill((await echo.getAttribute('data-text')) ?? '');
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: /^(Next|Continue)$/ }).click();
       continue;
     }
     let floorHit = false;
@@ -123,7 +130,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
           await expect(corner.locator('a')).toHaveCount(0);
           await axe(page, 'culture with media corner');
         }
-        await card.getByRole('button', { name: 'Continue' }).click();
+        await card.getByRole('button', { name: 'Next', exact: true }).click();
         floorHit = true;
         break;
       }
@@ -136,7 +143,7 @@ test('session (ES): theme of the day on the opener, hooks on the new-item card a
       const right = await correctAnswer(page, LANG);
       const wrong = asked % 2 === 1;
       await typeAnswer(page, wrong ? 'zzz' : right);
-      await page.getByRole('button', { name: wrong ? 'Check · not sure' : 'Check · sure' }).click();
+      await page.getByRole('button', { name: wrong ? "Not sure — check" : 'Check', exact: true }).click();
       asked++;
       const fb = page.getByTestId('feedback');
       await fb.waitFor();

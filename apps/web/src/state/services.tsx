@@ -1,6 +1,8 @@
 // Composition-root output handed to the UI (ARCHITECTURE §5: features never construct adapters).
 import { createContext, useContext } from 'react';
-import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, AppearancePort, Sfx, TTS } from '@lw/core';
+import type { CornerService, ExternalLinks, ShardIndex } from '@lw/core';
+import type { BackupService, JourneyService, ClipPlayer, CommuteService, EpisodePlayer, FloorContent, Clock, FilePort, LanguagePack, PlacementService, ReaderService, Recorder, Repos, Rng, SeedRunner, Sha256Hex, StoragePersistence, FunService, MockExamService, QuizService, DrillService, AppearancePort, PagePort, Sfx, TTS } from '@lw/core';
+import type { ThreadSource } from '@lw/core/tutor';
 import type { AiFacade } from '../app/aiFacade';
 import type { MessageKey } from '../i18n';
 
@@ -8,7 +10,12 @@ export interface PackEntry {
   pack: LanguagePack;
   /** Bundled content version (replaces c_* when it changes). */
   contentVersion: string;
+  /** ADR-0097: a hosted pack returns its units only; the sentences are fetched in pieces (see `hosted`). */
   loadContent(): Promise<{ units: unknown[]; contexts: unknown[] }>;
+  /** ADR-0097: the pack's sentences are hosted as small static pieces; `ver` names them, `index()` fetches the small index. */
+  hosted?: { ver: string; index(): Promise<ShardIndex> };
+  /** The units alone (no sentences): cheap to load before the pack is installed. */
+  loadUnits?(): Promise<unknown[]>;
   /** Floor starter set (ALGORITHMS §9); audio is kept only for clips this build actually bundles. */
   loadFloor(): Promise<FloorContent>;
 }
@@ -19,6 +26,9 @@ export interface Nav {
   /** A screen that must not be left silently (a running lesson) registers a guard: it gets the target path of a
    * browser back / hash change and returns false to stay (the route is restored and the screen asks). `undefined` clears. */
   guardLeave?(guard: ((to: string) => boolean) | undefined): void;
+  /** Back to the top of the page without a route change (a screen that replaces another inside the same route, e.g. the
+   * end of a lesson). The route change itself already does this. */
+  toTop?(): void;
 }
 
 export interface Services {
@@ -29,6 +39,8 @@ export interface Services {
   sha: Sha256Hex;
   files: FilePort;
   clips: ClipPlayer;
+  /** ADR-0102: the hosted conversation threads (the app's own static files), loaded with the chat screen. */
+  threads?: () => Promise<ThreadSource>;
   persistence: StoragePersistence;
   /** a lazy stand-in (compose.ts): only the async members are offered; `check` is synchronous, use `pack.check`. */
   runner: Omit<SeedRunner, 'check'>;
@@ -44,6 +56,10 @@ export interface Services {
   fun: FunService;
   /** UI_SPEC §3.15 practice mock: MC only here, 'mock' events (weight 0.3), never FSRS or mastery (M6). */
   mockExam: MockExamService;
+  /** ADR-0061 grammar quiz: 'quiz' events (Hard / Again at 0.5 on the unit's entry card), never mastery. */
+  quiz: QuizService;
+  /** ADR-0064 "Your mistakes", "Practise these" and the Library level rounds (normal reviews through the runner). */
+  drill: DrillService;
   /** device region for the culture calendar (ADR-0010); the per-pack override wins. */
   deviceRegion(): string | undefined;
   packs: PackEntry[];
@@ -69,8 +85,12 @@ export interface Services {
   sfx: Sfx;
   /** ADR-0056 Journey shell: passport stamps, journal pages and the optional voice note (on-demand engine chunk). */
   journey: JourneyService;
-  /** A device preference saved with `savePref` (the review flag of the Journey shell); null when unset. */
-  readPref(key: string): string | null;
+  /** ADR-0058 Library corner: the learner's own AI-written articles (on-demand engine chunk). */
+  corner: CornerService;
+  /** ADR-0058: opens a corner card's link in the browser, only on a tap (adapter; https only, no prefetch). */
+  links: ExternalLinks;
+  /** ADR-0104: page visibility and a read of the small device preferences (the call screen pauses in the background and says its first-call line once). */
+  page?: PagePort;
   /** Device voice for a word without a pack clip (word sheet, ADR-0052); local voices only, absent where there is none. */
   tts?: Pick<TTS, 'listVoices' | 'speak'>;
 }

@@ -3,7 +3,7 @@
 // search a word and open it, capture a word that is not in the course, axe clean in light and dark.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab, trackForeignRequests } from './helpers';
+import { dump, onboard, tab, trackForeignRequests, openMeRows } from './helpers';
 
 const LANG = 'es';
 
@@ -30,6 +30,9 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-world', LANG);
+  // the tab opens on the shelf (ADR-0101); the levels and the list are one row away
+  await expect(page.getByTestId('shelf')).toBeVisible();
+  await page.getByTestId('shelf-levels').click();
   // level chips are the pack's own labels
   for (const l of ['A1', 'A2', 'B1', 'B2', 'C1']) await expect(page.getByTestId(`lib-level-${l}`)).toBeVisible();
   await expect(page.getByTestId('lib-levelbar')).toHaveCount(5);
@@ -67,13 +70,13 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
   await page.getByRole('button', { name: /Library · español/ }).click();
   await expect(page.getByTestId('lib-level-A1')).toHaveAttribute('aria-pressed', 'true');
 
-  // a B2 point is beyond the pilot slice: "not in your course yet", no practice button
+  // since the level fill (owner, 9 Dec 2026) a B2 point is in the course too: new, with its own sentences
+  // ("not in your course yet" is still checked below with a word outside the course)
   await page.getByTestId('lib-level-B2').click();
   const b2 = page.getByTestId('lib-grammar-card').first();
-  await expect(b2.getByTestId('lib-status')).toHaveAttribute('data-status', 'not-in-course');
+  await expect(b2.getByTestId('lib-status')).toHaveAttribute('data-status', 'new');
   await b2.locator('.lib-card-main').click();
-  await expect(page.getByTestId('lib-your-status')).toContainText('Not in your course yet');
-  await expect(page.getByTestId('lib-practice')).toHaveCount(0);
+  await expect(page.getByTestId('lib-your-status')).not.toContainText('Not in your course yet');
   await page.getByRole('button', { name: /Library · español/ }).click();
 
   // vocabulary: search a course word, open it
@@ -115,6 +118,7 @@ test('Library (ES): levels, grammar detail, word search and detail, capture; axe
 test('Library is reachable from Me through the tab bar', async ({ page }) => {
   await onboard(page, { packs: [{ id: LANG, role: 'study', level: 'beginner' }] });
   await page.goto('./#/progress');
+  await openMeRows(page);
   await tab(page, 'Library');
   await expect(page.getByTestId('library')).toBeVisible();
 });

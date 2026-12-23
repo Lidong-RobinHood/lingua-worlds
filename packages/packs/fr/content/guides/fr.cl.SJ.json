@@ -1,0 +1,2194 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.SJ",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Subjunctive and mood",
+  "de": "Subjonctif und Modus",
+  "zh": "虚拟式与语式"
+ },
+ "purpose": {
+  "en": "After que, French picks a mood: the indicative states things, the subjunctive marks wishes, feelings, doubts and set linking words.",
+  "de": "Nach que wählt Französisch den Modus: Indikativ stellt fest, Subjonctif steht bei Wunsch, Gefühl, Zweifel und bestimmten Konjunktionen.",
+  "zh": "que 之后要选语式：直陈式陈述事实；虚拟式用于愿望、情感、怀疑和某些连词之后。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Before que",
+    "de": "Vor que",
+    "zh": "que 之前"
+   },
+   {
+    "en": "Mood",
+    "de": "Modus",
+    "zh": "语式"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "il faut que, je veux que"
+    },
+    {
+     "en": "subjunctive",
+     "de": "Subjonctif",
+     "zh": "虚拟式"
+    }
+   ],
+   [
+    {
+     "tl": "je suis content que"
+    },
+    {
+     "en": "subjunctive",
+     "de": "Subjonctif",
+     "zh": "虚拟式"
+    }
+   ],
+   [
+    {
+     "tl": "je doute que"
+    },
+    {
+     "en": "subjunctive",
+     "de": "Subjonctif",
+     "zh": "虚拟式"
+    }
+   ],
+   [
+    {
+     "tl": "je pense que, je crois que"
+    },
+    {
+     "en": "indicative",
+     "de": "Indikativ",
+     "zh": "直陈式"
+    }
+   ],
+   [
+    {
+     "tl": "je ne pense pas que"
+    },
+    {
+     "en": "mostly subjunctive",
+     "de": "meist Subjonctif",
+     "zh": "多用虚拟式"
+    }
+   ],
+   [
+    {
+     "tl": "bien que, pour que, avant que"
+    },
+    {
+     "en": "subjunctive",
+     "de": "Subjonctif",
+     "zh": "虚拟式"
+    }
+   ],
+   [
+    {
+     "tl": "parce que, pendant que, après que"
+    },
+    {
+     "en": "indicative",
+     "de": "Indikativ",
+     "zh": "直陈式"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF024",
+   "label": "il faut + infinitif",
+   "gist": {
+    "en": "Say what has to be done, or what is the better idea.",
+    "de": "Sagen, was sein muss oder was besser ist.",
+    "zh": "说明必须做什么，或怎样做更好。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il faut"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il vaut mieux"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il faut = you have to, one must",
+     "de": "il faut = man muss",
+     "zh": "il faut = 必须、得"
+    },
+    {
+     "en": "il vaut mieux = it is better to",
+     "de": "il vaut mieux = man sollte lieber",
+     "zh": "il vaut mieux = 最好"
+    },
+    {
+     "en": "il never changes here: it means no particular person",
+     "de": "il bleibt immer il und meint niemand Bestimmtes",
+     "zh": "这里的 il 固定不变，不指任何人"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF024#3",
+     "tl": "Il faut apporter votre carte au premier rendez-vous.",
+     "tr": {
+      "en": "You need to bring your card to the first appointment.",
+      "de": "Sie müssen Ihre Karte zum ersten Termin mitbringen.",
+      "zh": "第一次就诊时需要带上您的卡。"
+     },
+     "clip": "4ec2575325907ca706ed442c2826ba29"
+    },
+    {
+     "ctx": "fr.gram.FF024#1",
+     "tl": "Il faut ranger le salon avant l'arrivée des cousins !",
+     "tr": {
+      "en": "We have to tidy the living room before the cousins arrive!",
+      "de": "Wir müssen das Wohnzimmer aufräumen, bevor die Cousins kommen!",
+      "zh": "表兄弟们来之前得把客厅收拾好！"
+     },
+     "clip": "0de06701b87f3d1465ee11b8f09324fa"
+    },
+    {
+     "ctx": "fr.gram.FF024#2",
+     "tl": "Pour le concert, il vaut mieux réserver vos places à l'avance.",
+     "tr": {
+      "en": "For the concert, it's better to book your seats in advance.",
+      "de": "Für das Konzert sollten Sie Ihre Plätze besser im Voraus reservieren.",
+      "zh": "这场音乐会最好提前订座。"
+     },
+     "clip": "18dabcd3100ef67d6a51a864f4421e16"
+    }
+   ],
+   "match": [
+    "(il faut|il vaut mieux) "
+   ],
+   "mistake": {
+    "wrong": "Il faut de partir maintenant.",
+    "right": "Il faut partir maintenant.",
+    "why": {
+     "en": "The infinitive follows il faut directly, without de.",
+     "de": "Nach il faut steht der Infinitiv direkt, ohne de.",
+     "zh": "il faut 后直接接动词原形，不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF025",
+    "label": "il faut que",
+    "text": {
+     "en": "il faut + infinitive is general; il faut que + subjunctive names who must do it.",
+     "de": "il faut + Infinitiv ist allgemein; il faut que + Subjonctif nennt, wer muss.",
+     "zh": "il faut + 原形是泛指；il faut que + 虚拟式指明由谁来做。"
+    }
+   },
+   "note": {
+    "en": "il ne faut pas means “must not”, not “need not”.",
+    "de": "il ne faut pas heißt „darf nicht“, nicht „muss nicht“.",
+    "zh": "il ne faut pas 是“不可以”，不是“不必”。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF025",
+   "label": "il faut que j'y aille",
+   "gist": {
+    "en": "Understand these very frequent phrases as whole blocks.",
+    "de": "Diese sehr häufigen Wendungen als Ganzes verstehen.",
+    "zh": "把这些高频说法当作整块来理解。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il faut que j'y aille"
+     }
+    ],
+    [
+     {
+      "tl": "il faut qu'on se voie"
+     }
+    ],
+    [
+     {
+      "tl": "il faut que tu viennes"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il faut que + a person = that person has to",
+     "de": "il faut que + Person = diese Person muss",
+     "zh": "il faut que + 某人 = 某人得……"
+    },
+    {
+     "en": "The verb after que may look unusual: aille is from aller",
+     "de": "Das Verb nach que sieht oft fremd aus: aille = aller",
+     "zh": "que 后的动词形式可能很陌生：aille 来自 aller"
+    },
+    {
+     "en": "Listen for the whole phrase; the rules come later",
+     "de": "Hör auf die ganze Wendung; die Regel kommt später",
+     "zh": "先整句听熟，规则以后再学"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Il est tard, il faut que j'y aille.",
+     "tr": {
+      "en": "It's late, I have to go.",
+      "de": "Es ist spät, ich muss los.",
+      "zh": "不早了，我得走了。"
+     }
+    },
+    {
+     "tl": "Il faut qu'on se voie bientôt !",
+     "tr": {
+      "en": "We must meet up soon!",
+      "de": "Wir müssen uns bald mal treffen!",
+      "zh": "我们得赶紧聚一聚！"
+     }
+    },
+    {
+     "tl": "Il faut que tu viennes voir ça.",
+     "tr": {
+      "en": "You have to come and see this.",
+      "de": "Das musst du dir ansehen.",
+      "zh": "你得过来看看这个。"
+     }
+    }
+   ],
+   "match": [
+    "il faut qu"
+   ],
+   "mistake": {
+    "wrong": "Il faut que j'y vais.",
+    "right": "Il faut que j'y aille.",
+    "why": {
+     "en": "After il faut que, aller changes to aille.",
+     "de": "Nach il faut que wird aus aller die Form aille.",
+     "zh": "il faut que 之后，aller 变成 aille。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF024",
+    "label": "il faut + infinitif",
+    "text": {
+     "en": "To stay safe when speaking: Il faut partir says it without a new verb form.",
+     "de": "Sicher sprichst du mit Il faut partir, ganz ohne neue Verbform.",
+     "zh": "开口时想稳妥，可以说 Il faut partir，不需要新的动词形式。"
+    }
+   },
+   "hook": {
+    "en": "j'y aille = I'm off.",
+    "de": "j'y aille = ich muss los.",
+    "zh": "j'y aille = 我该走了。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ01",
+   "label": "que je parle · que je finisse",
+   "gist": {
+    "en": "Take the ils present, drop -ent, add the subjunctive endings.",
+    "de": "ils-Form im Präsens, -ent weg, Subjonctif-Endung dran.",
+    "zh": "取现在时 ils 形式，去掉 -ent，加虚拟式词尾。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ils finissent"
+     },
+     {
+      "tl": "→ que je finisse"
+     }
+    ],
+    [
+     {
+      "tl": "-e -es -e"
+     },
+     {
+      "tl": "-ions -iez -ent"
+     }
+    ],
+    [
+     {
+      "tl": "que nous parlions"
+     },
+     {
+      "tl": "que vous parliez"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Needed after il faut que, pour que and many others",
+     "de": "Gebraucht nach il faut que, pour que u. a.",
+     "zh": "用在 il faut que、pour que 等之后"
+    },
+    {
+     "en": "-er verbs: je, tu, il and ils sound like the present",
+     "de": "Bei -er-Verben klingen je, tu, il, ils wie im Präsens",
+     "zh": "-er 动词的 je、tu、il、ils 读音同现在时"
+    },
+    {
+     "en": "nous and vous look like the imparfait: partions",
+     "de": "nous und vous gleichen dem Imparfait: partions",
+     "zh": "nous、vous 的形式同未完成过去时：partions"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ01#2",
+     "tl": "Le train a du retard : il faut que les voyageurs attendent sur le quai B.",
+     "tr": {
+      "en": "The train is delayed: passengers need to wait on platform B.",
+      "de": "Der Zug hat Verspätung: Die Fahrgäste müssen auf Bahnsteig B warten.",
+      "zh": "火车晚点了，乘客需要在B站台等候。"
+     },
+     "clip": "8ec1ea0e6ba5992f76abc684534ab395"
+    },
+    {
+     "ctx": "fr.gram.SJ01#3",
+     "tl": "Madame, il est important que vous remplissiez ce formulaire pour traiter votre réclamation.",
+     "tr": {
+      "en": "Madam, it is important that you fill in this form so that we can process your complaint.",
+      "de": "Es ist wichtig, dass Sie dieses Formular ausfüllen, damit Ihre Reklamation bearbeitet werden kann.",
+      "zh": "女士，请您务必填写这张表格，以便处理您的投诉。"
+     },
+     "clip": "14522e36a74810807e996398dfa4a02b"
+    },
+    {
+     "ctx": "fr.gram.SJ01#4",
+     "tl": "Pour la sortie vélo de dimanche, il faut que chacun apporte son casque.",
+     "tr": {
+      "en": "For Sunday's bike ride, everyone needs to bring their helmet.",
+      "de": "Für die Radtour am Sonntag muss jeder seinen Helm mitbringen.",
+      "zh": "周日骑车出游，每个人都要带上头盔。"
+     },
+     "clip": "fb78396500eaf6fac2ccb5074f5baee8"
+    }
+   ],
+   "match": [
+    "que [^.!?]*(attendent|remplissiez|apporte|finisses)"
+   ],
+   "mistake": {
+    "wrong": "Il faut que tu finis ce soir.",
+    "right": "Il faut que tu finisses ce soir.",
+    "why": {
+     "en": "finir: ils finissent gives the stem finiss-, plus -es for tu.",
+     "de": "finir: aus ils finissent kommt finiss-, für tu plus -es.",
+     "zh": "finir：由 ils finissent 得词干 finiss-，tu 加 -es。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ02",
+    "label": "sois · aille · fasse",
+    "text": {
+     "en": "être, avoir, aller, faire and a few others do not follow this recipe.",
+     "de": "être, avoir, aller, faire und einige andere folgen diesem Muster nicht.",
+     "zh": "être、avoir、aller、faire 等少数动词不按这个规则。"
+    }
+   },
+   "note": {
+    "en": "nous and vous can use another stem: que je prenne, but que nous prenions.",
+    "de": "nous und vous haben teils einen anderen Stamm: que je prenne, aber que nous prenions.",
+    "zh": "nous、vous 有时词干不同：que je prenne，但 que nous prenions。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ02",
+   "label": "sois · aie · aille · fasse",
+   "gist": {
+    "en": "The frequent verbs with their own subjunctive forms.",
+    "de": "Häufige Verben mit eigenen Subjonctif-Formen.",
+    "zh": "常用动词的不规则虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "être: je sois"
+     },
+     {
+      "tl": "nous soyons"
+     }
+    ],
+    [
+     {
+      "tl": "avoir: j'aie"
+     },
+     {
+      "tl": "il ait"
+     }
+    ],
+    [
+     {
+      "tl": "aller: j'aille"
+     },
+     {
+      "tl": "faire: je fasse"
+     }
+    ],
+    [
+     {
+      "tl": "pouvoir: je puisse"
+     },
+     {
+      "tl": "savoir: je sache"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aller and vouloir return to their stem for nous: allions, voulions",
+     "de": "aller und vouloir bei nous normal: allions, voulions",
+     "zh": "aller、vouloir 在 nous 时回到原词干：allions、voulions"
+    },
+    {
+     "en": "faire, pouvoir, savoir keep one stem: fassions, puissions",
+     "de": "faire, pouvoir, savoir behalten den Stamm: fassions, puissions",
+     "zh": "faire、pouvoir、savoir 词干不变：fassions、puissions"
+    },
+    {
+     "en": "Also: vouloir → veuille, valoir → vaille, falloir → faille",
+     "de": "Ebenso: veuille (vouloir), vaille (valoir), faille (falloir)",
+     "zh": "另有：veuille（vouloir）、vaille（valoir）、faille（falloir）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ02#4",
+     "tl": "Mesdames et messieurs, il est nécessaire que vous alliez au quai quatre, le train change de voie.",
+     "tr": {
+      "en": "Ladies and gentlemen, you need to go to platform four, the train is changing tracks.",
+      "de": "Meine Damen und Herren, Sie müssen sich zu Bahnsteig vier begeben, der Zug wechselt das Gleis.",
+      "zh": "女士们，先生们，请前往四号站台，列车更换了轨道。"
+     },
+     "clip": "074947d13aac0dc98d613e857bf43ecb"
+    },
+    {
+     "ctx": "fr.gram.SJ02#5",
+     "tl": "Il faut que je puisse joindre le service client avant ce soir, mon colis est perdu.",
+     "tr": {
+      "en": "I need to be able to reach customer service before tonight, my parcel is lost.",
+      "de": "Ich muss den Kundenservice noch vor heute Abend erreichen können, mein Paket ist verloren gegangen.",
+      "zh": "我必须在今晚之前联系上客服，我的包裹丢了。"
+     },
+     "clip": "a1093fa2584b77d883472d88053b6f0e"
+    },
+    {
+     "ctx": "fr.gram.SJ02#3",
+     "tl": "Bonne nouvelle : pour être remboursé du voyage, il suffit qu'on fasse une note de frais.",
+     "tr": {
+      "en": "Good news: to get the trip reimbursed, we just need to fill in an expense report.",
+      "de": "Gute Nachricht: Um die Reise erstattet zu bekommen, reicht es, eine Spesenabrechnung zu machen.",
+      "zh": "好消息：要报销差旅费，只需填一张报销单就行。"
+     },
+     "clip": "84512a24d90fb0844ff50c7967ce5649"
+    }
+   ],
+   "match": [
+    "(alliez|puisse|fasse)"
+   ],
+   "mistake": {
+    "wrong": "Il faut que je fais les courses.",
+    "right": "Il faut que je fasse les courses.",
+    "why": {
+     "en": "After il faut que, faire becomes fasse.",
+     "de": "Nach il faut que heißt faire: fasse.",
+     "zh": "il faut que 之后，faire 要用 fasse。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ01",
+    "label": "que je finisse",
+    "text": {
+     "en": "Most verbs build the form from the ils present; these do not.",
+     "de": "Die meisten Verben bilden die Form aus der ils-Form, diese nicht.",
+     "zh": "多数动词由 ils 形式构成虚拟式，这些动词例外。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SJ03",
+   "label": "je veux que + subj.",
+   "gist": {
+    "en": "Wanting or needing someone else to act takes the subjunctive.",
+    "de": "Wunsch oder Forderung an andere: Subjonctif.",
+    "zh": "希望或要求别人做某事时用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person A wants",
+       "de": "A will",
+       "zh": "甲希望"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "person B",
+       "de": "B",
+       "zh": "乙"
+      }
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After vouloir, souhaiter, exiger, demander que",
+     "de": "Nach vouloir, souhaiter, exiger, demander que",
+     "zh": "用于 vouloir、souhaiter、exiger、demander que 之后"
+    },
+    {
+     "en": "After il faut que, il est nécessaire que",
+     "de": "Nach il faut que, il est nécessaire que",
+     "zh": "用于 il faut que、il est nécessaire que 之后"
+    },
+    {
+     "en": "Same person for both verbs: infinitive, je veux venir",
+     "de": "Gleiche Person: Infinitiv, je veux venir",
+     "zh": "主语相同则用原形：je veux venir"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ03#3",
+     "tl": "Je veux que tu goûtes ce dessert, il est vraiment incroyable !",
+     "tr": {
+      "en": "I want you to taste this dessert, it's really amazing!",
+      "de": "Ich will, dass du diesen Nachtisch probierst, er ist echt unglaublich!",
+      "zh": "我要你尝尝这道甜点，真是太好吃了！"
+     },
+     "clip": "4f85e0e788c19f7ccfebd2cd12b498e2"
+    },
+    {
+     "ctx": "fr.gram.SJ03#2",
+     "tl": "Selon un sondage, la plupart des salariés souhaitent que le télétravail devienne la norme.",
+     "tr": {
+      "en": "According to a survey, most employees want remote work to become the norm.",
+      "de": "Laut einer Umfrage wünschen sich die meisten Angestellten, dass Homeoffice zur Norm wird.",
+      "zh": "据一项调查，大多数员工希望远程办公成为常态。"
+     },
+     "clip": "83fbd0f34e30c4f543d89d7e529bbe10"
+    },
+    {
+     "ctx": "fr.gram.SJ03#5",
+     "tl": "Il est nécessaire que nous reportions la sortie, car une tempête est prévue samedi.",
+     "tr": {
+      "en": "We need to postpone the outing, because a storm is forecast for Saturday.",
+      "de": "Wir müssen den Ausflug verschieben, denn für Samstag ist ein Sturm vorhergesagt.",
+      "zh": "我们必须推迟这次出游，因为周六预报有暴风雨。"
+     },
+     "clip": "70dc85949b0a477220184ad99dafbefa"
+    }
+   ],
+   "match": [
+    "(veux|souhaitent|nécessaire) qu"
+   ],
+   "mistake": {
+    "wrong": "Je veux lui venir.",
+    "right": "Je veux qu'il vienne.",
+    "why": {
+     "en": "French cannot say “want him to come” with an infinitive: use que.",
+     "de": "„Ich will, dass er kommt“ braucht que, keinen Infinitiv.",
+     "zh": "“我想让他来”不能用原形结构，要用 que 从句。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ09",
+    "label": "infinitif",
+    "text": {
+     "en": "If the one who wants is also the one who acts, drop que and use the infinitive.",
+     "de": "Wer will und wer handelt ist gleich? Dann ohne que, mit Infinitiv.",
+     "zh": "想的人和做的人相同时，不用 que，直接用原形。"
+    }
+   },
+   "note": {
+    "en": "espérer que, when affirmative, takes the indicative: j'espère qu'il viendra.",
+    "de": "Bejahtes espérer que verlangt den Indikativ: j'espère qu'il viendra.",
+    "zh": "肯定句中的 espérer que 用直陈式：j'espère qu'il viendra。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ04",
+   "label": "content que + subj.",
+   "gist": {
+    "en": "A feeling about a fact takes the subjunctive.",
+    "de": "Ein Gefühl über eine Tatsache: Subjonctif.",
+    "zh": "对某事表达情感时，从句用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "feeling",
+       "de": "Gefühl",
+       "zh": "情感"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je regrette que"
+     },
+     {
+      "tl": "…"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After être content, ravi, triste, surpris, désolé",
+     "de": "Nach être content, ravi, triste, surpris, désolé",
+     "zh": "用于 être content、ravi、triste、surpris、désolé 之后"
+    },
+    {
+     "en": "Also regretter que, avoir peur que, c'est dommage que",
+     "de": "Auch regretter que, avoir peur que, c'est dommage que",
+     "zh": "还有 regretter que、avoir peur que、c'est dommage que"
+    },
+    {
+     "en": "Even if the fact is certain",
+     "de": "Auch wenn die Tatsache sicher ist",
+     "zh": "即使事情确定无疑也一样"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ04#1",
+     "tl": "Je suis contente que toute la famille soit réunie ce week-end.",
+     "tr": {
+      "en": "I'm happy that the whole family is together this weekend.",
+      "de": "Ich freue mich, dass die ganze Familie dieses Wochenende zusammen ist.",
+      "zh": "我很高兴这个周末全家人都聚在一起。"
+     },
+     "clip": "2c126c2f65df0bc8d375e4434bb26d0c"
+    },
+    {
+     "ctx": "fr.gram.SJ04#2",
+     "tl": "Je suis triste que tu ne puisses pas venir samedi, ça aurait été sympa.",
+     "tr": {
+      "en": "I'm sad that you can't come on Saturday, it would have been nice.",
+      "de": "Ich finde es traurig, dass du am Samstag nicht kommen kannst, das wäre schön gewesen.",
+      "zh": "你周六来不了，我很难过，本来会很开心的。"
+     },
+     "clip": "651ddec244bf036d431e22b15fca3c3d"
+    },
+    {
+     "ctx": "fr.gram.SJ04#5",
+     "tl": "Les commerçants ont peur que les livraisons aient du retard à cause de la grève.",
+     "tr": {
+      "en": "Shopkeepers are afraid that deliveries will be delayed because of the strike.",
+      "de": "Die Händler haben Angst, dass sich die Lieferungen wegen des Streiks verspäten.",
+      "zh": "商家担心罢工会导致送货延误。"
+     },
+     "clip": "5f563be9b2405009210e4ad6dce709b3"
+    }
+   ],
+   "match": [
+    "que [^.!?]*(soit|sois|puisses|aient)"
+   ],
+   "mistake": {
+    "wrong": "Je suis content que tu es là.",
+    "right": "Je suis content que tu sois là.",
+    "why": {
+     "en": "content que is a feeling, so être becomes sois.",
+     "de": "content que drückt ein Gefühl aus: also sois.",
+     "zh": "content que 表达情感，所以 être 用 sois。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ03",
+    "label": "je veux que",
+    "text": {
+     "en": "Wishes look forward to an action; feelings react to a fact. Both take this mood.",
+     "de": "Wünsche zielen auf Handlungen, Gefühle reagieren auf Fakten; beide mit Subjonctif.",
+     "zh": "愿望指向行动，情感回应事实，两者都用虚拟式。"
+    }
+   },
+   "note": {
+    "en": "In formal French, avoir peur que may add a ne that does not negate: qu'il ne pleuve.",
+    "de": "Gehoben steht nach avoir peur que oft ein ne ohne Verneinung: qu'il ne pleuve.",
+    "zh": "正式语体中 avoir peur que 后可加不表否定的 ne：qu'il ne pleuve。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ05",
+   "label": "je doute que + subj.",
+   "gist": {
+    "en": "Doubt and mere possibility take the subjunctive.",
+    "de": "Zweifel und bloße Möglichkeit: Subjonctif.",
+    "zh": "表示怀疑或仅仅可能时用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je doute que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il se peut que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est possible que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "douter que: you don't think it is true",
+     "de": "douter que: man hält es für unsicher",
+     "zh": "douter que：你认为未必如此"
+    },
+    {
+     "en": "il se peut que = it may be that",
+     "de": "il se peut que = es kann sein, dass",
+     "zh": "il se peut que = 也许会"
+    },
+    {
+     "en": "Present subjunctive also covers the future",
+     "de": "Der Subjonctif présent gilt auch für Künftiges",
+     "zh": "虚拟式现在时也表示将来"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ05#1",
+     "tl": "Je doute que le magasin veuille me rembourser ce produit défectueux.",
+     "tr": {
+      "en": "I doubt the shop will want to refund me for this faulty product.",
+      "de": "Ich bezweifle, dass der Laden mir dieses defekte Produkt erstatten will.",
+      "zh": "我怀疑商店不会愿意为这个有缺陷的产品给我退款。"
+     },
+     "clip": "f2d38de1ecc559e51de623a5a3dd9292"
+    },
+    {
+     "ctx": "fr.gram.SJ05#3",
+     "tl": "Il est possible que la livraison ait un jour de retard.",
+     "tr": {
+      "en": "The delivery may be one day late.",
+      "de": "Es ist möglich, dass sich die Lieferung um einen Tag verspätet.",
+      "zh": "送货有可能会晚一天。"
+     },
+     "clip": "e30612d1fc0ab4b8a987f4baa80ac7da"
+    },
+    {
+     "ctx": "fr.gram.SJ05#2",
+     "tl": "Il se peut que la réunion du club soit reportée à la semaine prochaine.",
+     "tr": {
+      "en": "The club meeting may be postponed to next week.",
+      "de": "Es kann sein, dass das Vereinstreffen auf nächste Woche verschoben wird.",
+      "zh": "俱乐部的会议可能会推迟到下周。"
+     },
+     "clip": "325e9e66264e813afea295f4bc3662f9"
+    }
+   ],
+   "match": [
+    "(doute|peut|possible) qu"
+   ],
+   "mistake": {
+    "wrong": "Je doute qu'il vient ce soir.",
+    "right": "Je doute qu'il vienne ce soir.",
+    "why": {
+     "en": "douter que puts the action in doubt: subjunctive vienne.",
+     "de": "Nach douter que steht der Subjonctif: vienne.",
+     "zh": "douter que 表怀疑，要用虚拟式 vienne。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ11",
+    "label": "il est probable que",
+    "text": {
+     "en": "Probable leans towards yes and takes the indicative; possible does not.",
+     "de": "probable neigt zum Ja und hat den Indikativ, possible nicht.",
+     "zh": "probable 偏向肯定，用直陈式；possible 则用虚拟式。"
+    }
+   },
+   "note": {
+    "en": "peut-être que takes the indicative: peut-être qu'il viendra.",
+    "de": "Nach peut-être que steht der Indikativ: peut-être qu'il viendra.",
+    "zh": "peut-être que 后用直陈式：peut-être qu'il viendra。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ06",
+   "label": "je ne pense pas que",
+   "gist": {
+    "en": "“I think” takes the indicative; “I don't think” usually the subjunctive.",
+    "de": "„Ich denke“: Indikativ; „ich denke nicht“: meist Subjonctif.",
+    "zh": "“我认为”用直陈式；“我不认为”通常用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je pense que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je ne pense pas que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pensez-vous que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The same for croire, trouver",
+     "de": "Ebenso bei croire und trouver",
+     "zh": "croire、trouver 同样如此"
+    },
+    {
+     "en": "Negation opens doubt, so the mood changes",
+     "de": "Verneinung schafft Zweifel, daher der Moduswechsel",
+     "zh": "否定带来怀疑，语式随之改变"
+    },
+    {
+     "en": "Inverted questions often take the subjunctive too",
+     "de": "Auch Inversionsfragen oft mit Subjonctif",
+     "zh": "倒装问句也常用虚拟式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ06#1",
+     "tl": "Je ne pense pas que le fournisseur puisse livrer avant lundi.",
+     "tr": {
+      "en": "I don't think the supplier can deliver before Monday.",
+      "de": "Ich glaube nicht, dass der Lieferant vor Montag liefern kann.",
+      "zh": "我认为供应商周一前没法送货。"
+     },
+     "clip": "85db729574596f1df778a2e4372182ec"
+    },
+    {
+     "ctx": "fr.gram.SJ06#8",
+     "tl": "Je crois que le magasin ouvre à neuf heures.",
+     "tr": {
+      "en": "I think the shop opens at nine.",
+      "de": "Ich glaube, der Laden öffnet um neun Uhr.",
+      "zh": "我觉得那家店九点开门。"
+     },
+     "clip": "9410a11b33bd60773dfe1a7b18e3f975"
+    },
+    {
+     "ctx": "fr.gram.SJ06#3",
+     "tl": "Les experts ne croient pas que la crise soit terminée.",
+     "tr": {
+      "en": "The experts don't believe the crisis is over.",
+      "de": "Die Experten glauben nicht, dass die Krise vorbei ist.",
+      "zh": "专家们不认为危机已经结束。"
+     },
+     "clip": "8754e208a022b947c8fc74f5f35fb628"
+    }
+   ],
+   "match": [
+    "(pense|crois|croient) "
+   ],
+   "mistake": {
+    "wrong": "Je crois qu'il soit chez lui.",
+    "right": "Je crois qu'il est chez lui.",
+    "why": {
+     "en": "Affirmative croire states your view: indicative.",
+     "de": "Bejahtes croire äußert eine Meinung: Indikativ.",
+     "zh": "肯定的 croire 表达看法，用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ05",
+    "label": "je doute que",
+    "text": {
+     "en": "douter que takes the subjunctive even without ne … pas.",
+     "de": "douter que verlangt den Subjonctif auch ohne Verneinung.",
+     "zh": "douter que 即使不带否定也用虚拟式。"
+    }
+   },
+   "note": {
+    "en": "After a negation or with est-ce que, the indicative also occurs, especially when the speaker is sure.",
+    "de": "Nach Verneinung oder mit est-ce que kommt auch der Indikativ vor, besonders bei Gewissheit.",
+    "zh": "否定句或 est-ce que 问句中也会用直陈式，尤其当说话人很确定时。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ07",
+   "label": "bien que · pour que · avant que",
+   "gist": {
+    "en": "Some linking words always bring the subjunctive.",
+    "de": "Manche Konjunktionen verlangen immer den Subjonctif.",
+    "zh": "有些连词后面固定用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pour que / afin que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "bien que / quoique"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avant que / jusqu'à ce que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Aim: pour que, afin que. Although: bien que, quoique",
+     "de": "Zweck: pour que, afin que. Obwohl: bien que, quoique",
+     "zh": "目的：pour que、afin que；让步：bien que、quoique"
+    },
+    {
+     "en": "Before and until: avant que, jusqu'à ce que",
+     "de": "Bevor und bis: avant que, jusqu'à ce que",
+     "zh": "“在……之前”“直到”：avant que、jusqu'à ce que"
+    },
+    {
+     "en": "Condition: à condition que, pourvu que, à moins que, sans que",
+     "de": "Bedingung: à condition que, pourvu que, à moins que, sans que",
+     "zh": "条件：à condition que、pourvu que、à moins que、sans que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ07#3",
+     "tl": "Bien que les ventes soient en hausse, le nombre de réclamations reste élevé.",
+     "tr": {
+      "en": "Although sales are rising, the number of complaints remains high.",
+      "de": "Obwohl die Verkäufe steigen, bleibt die Zahl der Reklamationen hoch.",
+      "zh": "尽管销量在上升，投诉数量依然很高。"
+     },
+     "clip": "0291538b1f195c20081b7ddbea6f3029"
+    },
+    {
+     "ctx": "fr.gram.SJ07#1",
+     "tl": "On peut faire la rando dimanche, à condition qu'il ne pleuve pas !",
+     "tr": {
+      "en": "We can do the hike on Sunday, provided it doesn't rain!",
+      "de": "Wir können am Sonntag wandern, vorausgesetzt, es regnet nicht!",
+      "zh": "我们周日可以去徒步，前提是不下雨！"
+     },
+     "clip": "87d3aace738f1ea5f8772127f1677a66"
+    },
+    {
+     "ctx": "fr.gram.SJ07#4",
+     "tl": "Allez, on prend un café avant que le chef revienne !",
+     "tr": {
+      "en": "Come on, let's grab a coffee before the boss comes back!",
+      "de": "Komm, wir trinken schnell einen Kaffee, bevor der Chef zurückkommt!",
+      "zh": "走，趁老板回来之前我们去喝杯咖啡！"
+     },
+     "clip": "296b58a79cebf4cfb33fc104461abd77"
+    }
+   ],
+   "match": [
+    "(bien qu|condition qu|avant que|pour que)"
+   ],
+   "mistake": {
+    "wrong": "Bien qu'il est fatigué, il travaille.",
+    "right": "Bien qu'il soit fatigué, il travaille.",
+    "why": {
+     "en": "bien que takes the subjunctive, even for a real fact.",
+     "de": "bien que verlangt den Subjonctif, auch bei Tatsachen.",
+     "zh": "bien que 后即使是事实也用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ08",
+    "label": "parce que · pendant que",
+    "text": {
+     "en": "Cause and time with parce que or pendant que stay in the indicative.",
+     "de": "Grund und Zeit mit parce que oder pendant que bleiben im Indikativ.",
+     "zh": "parce que、pendant que 表原因和时间时用直陈式。"
+    }
+   },
+   "note": {
+    "en": "avant que and à moins que may add a ne that does not negate, mostly in formal style.",
+    "de": "Nach avant que und à moins que steht gehoben oft ein ne ohne Verneinung.",
+    "zh": "avant que、à moins que 后在正式语体中可加不表否定的 ne。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ08",
+   "label": "parce que · après que",
+   "gist": {
+    "en": "Facts after these linking words stay in the indicative.",
+    "de": "Nach diesen Konjunktionen bleibt der Indikativ.",
+    "zh": "这些连词后叙述事实，用直陈式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "parce que / puisque"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pendant que / après que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "alors que / tandis que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Cause: parce que, puisque (as you already know)",
+     "de": "Grund: parce que, puisque (bekannter Grund)",
+     "zh": "原因：parce que；puisque 指对方已知的原因"
+    },
+    {
+     "en": "Time: pendant que, après que",
+     "de": "Zeit: pendant que, après que",
+     "zh": "时间：pendant que、après que"
+    },
+    {
+     "en": "Contrast: alors que, tandis que",
+     "de": "Gegensatz: alors que, tandis que",
+     "zh": "对比：alors que、tandis que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ08#7",
+     "tl": "Je travaille de chez moi aujourd'hui parce que ma fille est malade.",
+     "tr": {
+      "en": "I'm working from home today because my daughter is ill.",
+      "de": "Ich arbeite heute von zu Hause, weil meine Tochter krank ist.",
+      "zh": "我今天在家办公，因为女儿生病了。"
+     },
+     "clip": "78afce0555a0b838fbe481650d8a79c0"
+    },
+    {
+     "ctx": "fr.gram.SJ08#8",
+     "tl": "Puisque le magasin ferme à dix-neuf heures, on fera les courses demain matin.",
+     "tr": {
+      "en": "Since the shop closes at 7 p.m., we'll do the shopping tomorrow morning.",
+      "de": "Da der Laden um 19 Uhr schließt, gehen wir morgen früh einkaufen.",
+      "zh": "既然商店晚上七点关门，我们明天早上再去买东西。"
+     },
+     "clip": "921b7290481ee9100ba261cf7faae66f"
+    },
+    {
+     "ctx": "fr.gram.SJ08#1",
+     "tl": "Salut, pendant que tu prépares les colis, j'appelle le transporteur.",
+     "tr": {
+      "en": "Hi, while you get the parcels ready, I'll call the carrier.",
+      "de": "Hallo, während du die Pakete vorbereitest, rufe ich den Spediteur an.",
+      "zh": "嗨，你准备包裹的时候，我给承运商打电话。"
+     },
+     "clip": "5aa7ac61bd5aeb2971a537d0a8024a48"
+    }
+   ],
+   "match": [
+    "(parce qu|puisque|pendant qu|après qu|alors qu)"
+   ],
+   "mistake": {
+    "wrong": "Il reste au lit parce qu'il soit malade.",
+    "right": "Il reste au lit parce qu'il est malade.",
+    "why": {
+     "en": "parce que gives a real reason, so the verb is indicative.",
+     "de": "parce que nennt einen echten Grund: Indikativ.",
+     "zh": "parce que 说明实际原因，动词用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ07",
+    "label": "avant que",
+    "text": {
+     "en": "avant que takes the subjunctive; après que takes the indicative.",
+     "de": "avant que mit Subjonctif, après que mit Indikativ.",
+     "zh": "avant que 用虚拟式，après que 用直陈式。"
+    }
+   },
+   "note": {
+    "en": "Many native speakers use the subjunctive after après que; careful French keeps the indicative.",
+    "de": "Viele Muttersprachler nehmen nach après que den Subjonctif; gepflegt ist der Indikativ.",
+    "zh": "很多法国人在 après que 后用虚拟式；规范法语仍用直陈式。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ09",
+   "label": "avant de · pour + inf.",
+   "gist": {
+    "en": "One person for both actions: use an infinitive, not que.",
+    "de": "Gleiche Person bei beiden Handlungen: Infinitiv statt que.",
+    "zh": "两个动作是同一人时用原形，不用 que。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avant de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pour / afin de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sans / à condition de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "avant que becomes avant de",
+     "de": "Aus avant que wird avant de",
+     "zh": "avant que 改为 avant de"
+    },
+    {
+     "en": "pour que becomes pour, afin que becomes afin de",
+     "de": "pour que wird pour, afin que wird afin de",
+     "zh": "pour que 改为 pour，afin que 改为 afin de"
+    },
+    {
+     "en": "sans que → sans; à condition que → à condition de",
+     "de": "Ebenso sans und à condition de statt … que",
+     "zh": "sans que 改为 sans，à condition que 改为 à condition de"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ09#1",
+     "tl": "L'usine vérifiera ses stocks de matières premières avant de lancer la production.",
+     "tr": {
+      "en": "The factory will check its raw material stocks before starting production.",
+      "de": "Das Werk wird seine Rohstoffbestände prüfen, bevor es die Produktion startet.",
+      "zh": "工厂将在启动生产前检查原材料库存。"
+     },
+     "clip": "64e2aa1210605d6d8b48c4ce40b9f492"
+    },
+    {
+     "ctx": "fr.gram.SJ09#3",
+     "tl": "On passe chez mamie avant d'aller au marché, ça te va ?",
+     "tr": {
+      "en": "We'll stop by Grandma's before going to the market, is that OK with you?",
+      "de": "Wir schauen bei Oma vorbei, bevor wir auf den Markt gehen, passt dir das?",
+      "zh": "我们去市场之前先去奶奶家一趟，你看行吗？"
+     },
+     "clip": "322a9806f42268a2b00ad42291efa072"
+    },
+    {
+     "ctx": "fr.gram.SJ09#5",
+     "tl": "Avant de prendre rendez-vous, Thomas a vérifié son agenda pour la semaine.",
+     "tr": {
+      "en": "Before making an appointment, Thomas checked his diary for the week.",
+      "de": "Bevor Thomas einen Termin vereinbarte, prüfte er seinen Kalender für die Woche.",
+      "zh": "托马斯在预约之前查看了自己这一周的日程。"
+     },
+     "clip": "197a2a63c9bdb186a60e40935efe5871"
+    }
+   ],
+   "match": [
+    "(avant de|avant d'|pour |afin de)"
+   ],
+   "mistake": {
+    "wrong": "Je me lave les mains avant que je mange.",
+    "right": "Je me lave les mains avant de manger.",
+    "why": {
+     "en": "I do both things, so French uses avant de + infinitive.",
+     "de": "Beides tue ich selbst: avant de + Infinitiv.",
+     "zh": "两件事都是我做，所以用 avant de + 原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ07",
+    "label": "que + subjonctif",
+    "text": {
+     "en": "With two different people, keep que: avant que tu partes.",
+     "de": "Bei zwei verschiedenen Personen bleibt que: avant que tu partes.",
+     "zh": "主语不同时保留 que：avant que tu partes。"
+    }
+   },
+   "note": {
+    "en": "bien que takes no infinitive, even with one subject: Bien que je sois fatigué, je reste.",
+    "de": "bien que hat nie den Infinitiv: Bien que je sois fatigué, je reste.",
+    "zh": "bien que 后不接原形，主语相同也一样：Bien que je sois fatigué, je reste."
+   }
+  },
+  {
+   "unit": "fr.gram.SJ10",
+   "label": "que + aie / sois + participe",
+   "gist": {
+    "en": "For something already done, use the past subjunctive.",
+    "de": "Für schon Geschehenes: Subjonctif passé.",
+    "zh": "事情已经完成时用虚拟式过去时。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "aie / sois …",
+       "de": "aie oder sois …",
+       "zh": "aie / sois 等"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "qu'il ait"
+     },
+     {
+      "tl": "fini"
+     }
+    ],
+    [
+     {
+      "tl": "que tu sois"
+     },
+     {
+      "tl": "venu(e)"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Same triggers as the present subjunctive",
+     "de": "Dieselben Auslöser wie im Präsens",
+     "zh": "引发条件与虚拟式现在时相同"
+    },
+    {
+     "en": "avoir or être as in the passé composé",
+     "de": "avoir oder être wie im Passé composé",
+     "zh": "助动词 avoir/être 的选择同复合过去时"
+    },
+    {
+     "en": "Done before the main verb, or by a set time",
+     "de": "Vor dem Hauptverb oder bis zu einem Termin fertig",
+     "zh": "指在主句动作之前，或到某时刻为止已完成"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ10#4",
+     "tl": "Je suis content que vous soyez venu à la fête du service.",
+     "tr": {
+      "en": "I'm glad you came to the department party.",
+      "de": "Ich freue mich, dass Sie zur Feier der Abteilung gekommen sind.",
+      "zh": "我很高兴您来参加部门聚会。"
+     },
+     "clip": "ec969131fc4fb163269bccdd6304ef15"
+    },
+    {
+     "ctx": "fr.gram.SJ10#2",
+     "tl": "Bien que le fournisseur ait envoyé la facture, le paiement n'est pas parti.",
+     "tr": {
+      "en": "Although the supplier sent the invoice, the payment hasn't gone out.",
+      "de": "Obwohl der Lieferant die Rechnung geschickt hat, ist die Zahlung nicht rausgegangen.",
+      "zh": "虽然供应商已经寄了发票，但款项还没付出去。"
+     },
+     "clip": "a03454eb8b33865642c7958669d21bf3"
+    },
+    {
+     "ctx": "fr.gram.SJ10#3",
+     "tl": "Je ne crois pas qu'ils aient vérifié tous les lots.",
+     "tr": {
+      "en": "I don't think they checked all the batches.",
+      "de": "Ich glaube nicht, dass sie alle Chargen geprüft haben.",
+      "zh": "我不认为他们检查了所有批次。"
+     },
+     "clip": "5e119f7ce47cc90b861e56c27116ae10"
+    }
+   ],
+   "match": [
+    "(ayez|ait|aient|soyez|sois) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Je suis content que tu viennes hier.",
+    "right": "Je suis content que tu sois venu hier.",
+    "why": {
+     "en": "Yesterday is over, so the past form: sois venu.",
+     "de": "Gestern ist vorbei, also die Vergangenheitsform: sois venu.",
+     "zh": "昨天的事已经发生，要用过去时 sois venu。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ01",
+    "label": "subjonctif présent",
+    "text": {
+     "en": "The present is for what happens at the same time or later.",
+     "de": "Das Präsens steht für Gleichzeitiges oder Späteres.",
+     "zh": "现在时用于同时或之后发生的事。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SJ11",
+   "label": "il semble que / me semble que",
+   "gist": {
+    "en": "Small wording changes decide the mood.",
+    "de": "Kleine Unterschiede entscheiden über den Modus.",
+    "zh": "措辞的细微差别决定语式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il semble que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il me semble que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est probable que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est peu probable que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il semble que: it looks so, but nobody is sure",
+     "de": "il semble que: es scheint so, unsicher",
+     "zh": "il semble que：看起来如此，但不确定"
+    },
+    {
+     "en": "il me semble que: I rather think so",
+     "de": "il me semble que: ich glaube schon",
+     "zh": "il me semble que：我觉得是这样"
+    },
+    {
+     "en": "il paraît que (I hear that) takes the indicative",
+     "de": "il paraît que (man hört) mit Indikativ",
+     "zh": "il paraît que（听说）用直陈式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ11#1",
+     "tl": "Il est probable que la production reprendra lundi.",
+     "tr": {
+      "en": "Production will probably resume on Monday.",
+      "de": "Die Produktion wird wahrscheinlich am Montag wieder anlaufen.",
+      "zh": "生产很可能在周一恢复。"
+     },
+     "clip": "4ff17534b05f8e1299a2ef1a067bb700"
+    },
+    {
+     "ctx": "fr.gram.SJ11#4",
+     "tl": "Il me semble que tu as changé de coiffure !",
+     "tr": {
+      "en": "It seems to me you've changed your hairstyle!",
+      "de": "Mir scheint, du hast eine neue Frisur!",
+      "zh": "我觉得你换了发型！"
+     },
+     "clip": "873e65d8079a0b7cb3d2534d324affaf"
+    },
+    {
+     "ctx": "fr.gram.SJ11#3",
+     "tl": "Il semble que les enfants soient fatigués après le voyage.",
+     "tr": {
+      "en": "It seems the children are tired after the trip.",
+      "de": "Es scheint, dass die Kinder nach der Reise müde sind.",
+      "zh": "孩子们旅行后似乎很累。"
+     },
+     "clip": "8f838a73e56b29da0a3ecd3ae8e3aba2"
+    }
+   ],
+   "match": [
+    "il (est probable|me semble|semble) qu"
+   ],
+   "mistake": {
+    "wrong": "Il me semble qu'il ait raison.",
+    "right": "Il me semble qu'il a raison.",
+    "why": {
+     "en": "il me semble que is like “I think”: indicative.",
+     "de": "il me semble que ist wie „ich glaube“: Indikativ.",
+     "zh": "il me semble que 相当于“我认为”，用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ05",
+    "label": "il est possible que",
+    "text": {
+     "en": "possible takes the subjunctive, probable the indicative.",
+     "de": "possible verlangt den Subjonctif, probable den Indikativ.",
+     "zh": "possible 用虚拟式，probable 用直陈式。"
+    }
+   },
+   "note": {
+    "en": "il semble que also appears with the indicative when the speaker is nearly sure.",
+    "de": "il semble que steht auch mit Indikativ, wenn man sich fast sicher ist.",
+    "zh": "说话人几乎确定时，il semble que 后也可用直陈式。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ12",
+   "label": "le seul qui + subj.",
+   "gist": {
+    "en": "After “the only”, “the best” or a search, the subjunctive is usual.",
+    "de": "Nach „der einzige“, „der beste“ oder Suche meist Subjonctif.",
+    "zh": "在“唯一”“最……”或寻找之后，通常用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "the only / the most",
+       "de": "der einzige / der …ste",
+       "zh": "唯一 / 最……"
+      }
+     },
+     {
+      "tl": "qui / que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je cherche un…"
+     },
+     {
+      "tl": "qui"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After le seul, le premier, le dernier",
+     "de": "Nach le seul, le premier, le dernier",
+     "zh": "用在 le seul、le premier、le dernier 之后"
+    },
+    {
+     "en": "Superlatives: le plus beau … que j'aie vu",
+     "de": "Superlative: le plus beau … que j'aie vu",
+     "zh": "最高级：le plus beau … que j'aie vu"
+    },
+    {
+     "en": "Wanted, not yet found: un appartement qui soit…",
+     "de": "Gesucht, noch nicht gefunden: un appartement qui soit…",
+     "zh": "想找但还没找到：un appartement qui soit…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ12#7",
+     "tl": "C'est le plus beau paysage que j'aie jamais vu.",
+     "tr": {
+      "en": "It's the most beautiful landscape I've ever seen.",
+      "de": "Das ist die schönste Landschaft, die ich je gesehen habe.",
+      "zh": "这是我见过的最美的风景。"
+     },
+     "clip": "add4505237fbbdd506c18c9406ea87d5"
+    },
+    {
+     "ctx": "fr.gram.SJ12#3",
+     "tl": "C'est le seul fournisseur qui puisse livrer en quarante-huit heures, on garde son devis.",
+     "tr": {
+      "en": "It's the only supplier that can deliver within forty-eight hours, so we're keeping its quote.",
+      "de": "Das ist der einzige Lieferant, der in achtundvierzig Stunden liefern kann, wir behalten sein Angebot.",
+      "zh": "这是唯一能在四十八小时内交货的供应商，我们保留他的报价。"
+     },
+     "clip": "30033f9bab667b23d3e93a8351a9577a"
+    },
+    {
+     "ctx": "fr.gram.SJ12#8",
+     "tl": "Je cherche un appartement qui soit proche de la gare.",
+     "tr": {
+      "en": "I'm looking for a flat that is close to the station.",
+      "de": "Ich suche eine Wohnung, die in der Nähe des Bahnhofs liegt.",
+      "zh": "我在找一套离火车站近的公寓。"
+     },
+     "clip": "29b52911eaae20edd58f6fbac185157a"
+    }
+   ],
+   "match": [
+    "(aie|puisse|soit|est) "
+   ],
+   "mistake": {
+    "wrong": "J'ai un ami qui soit médecin.",
+    "right": "J'ai un ami qui est médecin.",
+    "why": {
+     "en": "The friend exists and nothing ranks him: indicative.",
+     "de": "Den Freund gibt es, ohne Rangfolge: Indikativ.",
+     "zh": "这位朋友确实存在，也没有比较级别，用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL07",
+    "label": "qui puisse",
+    "text": {
+     "en": "A search alone also calls for it: you cannot be sure such a thing exists.",
+     "de": "Auch eine bloße Suche genügt: Ob es so etwas gibt, ist offen.",
+     "zh": "单是寻找也要用它，因为这样的人或物未必存在。"
+    }
+   },
+   "note": {
+    "en": "To state a plain fact, the indicative is also heard: le seul que j'ai vu.",
+    "de": "Bei bloßer Tatsache hört man auch den Indikativ: le seul que j'ai vu.",
+    "zh": "单纯陈述事实时也能听到直陈式：le seul que j'ai vu。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ13",
+   "label": "quoi que · quel que soit",
+   "gist": {
+    "en": "“Whatever, wherever, however”: nothing changes the result.",
+    "de": "„Was / wo / wie auch immer“: Am Ergebnis ändert sich nichts.",
+    "zh": "“无论什么、哪里、怎样”，结果都不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quoi que / où que"
+     },
+     {
+      "slot": {
+       "en": "subject + subj.",
+       "de": "Subjekt + Subj.",
+       "zh": "主语 + 虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quel(le)(s) que"
+     },
+     {
+      "tl": "soit / soient"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "subj.",
+       "de": "Subj.",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quoi que = whatever, où que = wherever, qui que = whoever",
+     "de": "quoi que = was auch, où que = wo auch, qui que = wer auch",
+     "zh": "quoi que 无论什么，où que 无论哪里，qui que 无论谁"
+    },
+    {
+     "en": "quel agrees with the noun: quelle que soit l'heure",
+     "de": "quel richtet sich nach dem Nomen: quelle que soit l'heure",
+     "zh": "quel 与名词一致：quelle que soit l'heure"
+    },
+    {
+     "en": "si fort que soit ce thé = however strong this tea is",
+     "de": "si fort que soit ce thé = so stark der Tee auch ist",
+     "zh": "si fort que soit ce thé = 不管这茶多浓"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ13#8",
+     "tl": "Quelle que soit la météo, nous partirons samedi matin.",
+     "tr": {
+      "en": "Whatever the weather, we'll leave on Saturday morning.",
+      "de": "Egal, wie das Wetter ist, wir fahren am Samstagmorgen los.",
+      "zh": "不管天气如何，我们周六早上出发。"
+     },
+     "clip": "da8b7d7f61d686f76ad7b338d207f0b0"
+    },
+    {
+     "ctx": "fr.gram.SJ13#1",
+     "tl": "Quoi que tu décides, je serai là pour t'aider.",
+     "tr": {
+      "en": "Whatever you decide, I'll be there to help you.",
+      "de": "Was auch immer du entscheidest, ich werde da sein, um dir zu helfen.",
+      "zh": "无论你做什么决定，我都会帮你。"
+     },
+     "clip": "8d5f2cadfa5141ade3126babc7aa2ad1"
+    },
+    {
+     "ctx": "fr.gram.SJ13#7",
+     "tl": "Où que tu ailles, n'oublie pas de m'écrire.",
+     "tr": {
+      "en": "Wherever you go, don't forget to write to me.",
+      "de": "Wohin du auch gehst, vergiss nicht, mir zu schreiben.",
+      "zh": "不管你去哪儿，别忘了给我写信。"
+     },
+     "clip": "c5b68a9455f054c6bcfd864c0184a1cd"
+    }
+   ],
+   "match": [
+    "(quoi que|où que|quelle que)"
+   ],
+   "mistake": {
+    "wrong": "Quel que soit la météo, nous partirons.",
+    "right": "Quelle que soit la météo, nous partirons.",
+    "why": {
+     "en": "météo is feminine, so quel becomes quelle.",
+     "de": "météo ist feminin, also quelle.",
+     "zh": "météo 是阴性名词，所以用 quelle。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ07",
+    "label": "quoique",
+    "text": {
+     "en": "quoique in one word means “although”; quoi que in two words means “whatever”.",
+     "de": "quoique (ein Wort) heißt „obwohl“, quoi que (zwei Wörter) „was auch immer“.",
+     "zh": "连写的 quoique 意为“虽然”，分写的 quoi que 意为“无论什么”。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.SJ14",
+   "label": "Vive… ! · Qu'il entre !",
+   "gist": {
+    "en": "The subjunctive alone expresses wishes and orders to third persons.",
+    "de": "Der Subjonctif allein drückt Wünsche und Befehle an Dritte aus.",
+    "zh": "虚拟式单独使用，表达祝愿或对第三者的命令。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Qu'il / Qu'elle"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "Vive"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "Que je sache, …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Qu'il entre ! = Let him come in!",
+     "de": "Qu'il entre ! = Er soll hereinkommen!",
+     "zh": "Qu'il entre ! = 让他进来！"
+    },
+    {
+     "en": "Vive… ! = Long live…!",
+     "de": "Vive… ! = Es lebe …!",
+     "zh": "Vive… ! 意为“……万岁！”"
+    },
+    {
+     "en": "Que je sache = as far as I know",
+     "de": "Que je sache = soweit ich weiß",
+     "zh": "Que je sache = 据我所知"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Le candidat est arrivé ? Qu'il entre !",
+     "tr": {
+      "en": "Has the candidate arrived? Show him in!",
+      "de": "Ist der Bewerber da? Er soll hereinkommen!",
+      "zh": "应聘者到了吗？让他进来！"
+     }
+    },
+    {
+     "tl": "Vive les vacances !",
+     "tr": {
+      "en": "Hurray for the holidays!",
+      "de": "Hoch leben die Ferien!",
+      "zh": "假期万岁！"
+     }
+    },
+    {
+     "tl": "Que je sache, la réunion est toujours à dix heures.",
+     "tr": {
+      "en": "As far as I know, the meeting is still at ten.",
+      "de": "Soweit ich weiß, ist die Besprechung noch um zehn.",
+      "zh": "据我所知，会议还是十点开。"
+     }
+    }
+   ],
+   "match": [
+    "(qu'il entre|vive |que je sache|que personne)"
+   ],
+   "mistake": {
+    "wrong": "Que personne ne sort !",
+    "right": "Que personne ne sorte !",
+    "why": {
+     "en": "An order to a third person uses the subjunctive: sorte.",
+     "de": "Ein Befehl an Dritte steht im Subjonctif: sorte.",
+     "zh": "对第三者的命令用虚拟式：sorte。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ03",
+    "label": "je veux qu'il entre",
+    "text": {
+     "en": "It is like “I want” with the first half left out; only que and the verb remain.",
+     "de": "Wie „ich will, dass“ ohne den ersten Teil: Nur que und Verb bleiben.",
+     "zh": "相当于省去“我要”的部分，只留 que 和动词。"
+    }
+   },
+   "note": {
+    "en": "These are formal or set phrases. With a plural, both Vive and Vivent occur.",
+    "de": "Gehobene oder feste Wendungen. Beim Plural kommen Vive und Vivent vor.",
+    "zh": "这些是正式或固定说法。名词为复数时 Vive 和 Vivent 都可见。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ15",
+   "label": "nom · infinitif",
+   "gist": {
+    "en": "A noun or an infinitive often says it without que.",
+    "de": "Nomen oder Infinitiv sagen es oft ohne que.",
+    "zh": "用名词或原形往往可以绕开 que 从句。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il faut / il est conseillé de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "is needed…",
+       "de": "ist nötig …",
+       "zh": "很必要……"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Instead of que tu arrives: ton arrivée",
+     "de": "Statt que tu arrives: ton arrivée",
+     "zh": "que tu arrives 可换成 ton arrivée"
+    },
+    {
+     "en": "Instead of qu'on le rembourse: le remboursement",
+     "de": "Statt qu'on le rembourse: le remboursement",
+     "zh": "qu'on le rembourse 可换成 le remboursement"
+    },
+    {
+     "en": "Same subject: vouloir, souhaiter + infinitive",
+     "de": "Gleiche Person: vouloir, souhaiter + Infinitiv",
+     "zh": "主语相同：vouloir、souhaiter + 原形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.SJ15#2",
+     "tl": "Ton arrivée avant midi est indispensable pour la réunion avec le client.",
+     "tr": {
+      "en": "Your arrival before noon is essential for the meeting with the client.",
+      "de": "Deine Ankunft vor Mittag ist für das Treffen mit dem Kunden unerlässlich.",
+      "zh": "你中午前到达对与客户的会议至关重要。"
+     },
+     "clip": "a8b6b8a6f1ab9724ba6e0e2ae88db147"
+    },
+    {
+     "ctx": "fr.gram.SJ15#5",
+     "tl": "Le club souhaite accueillir de nouveaux membres dès la rentrée.",
+     "tr": {
+      "en": "The club wishes to welcome new members from the start of the new season.",
+      "de": "Der Verein möchte ab dem Herbst neue Mitglieder aufnehmen.",
+      "zh": "俱乐部希望从开学季起迎接新会员。"
+     },
+     "clip": "5ec3014ce75d65dd03be2ee48f563737"
+    },
+    {
+     "ctx": "fr.gram.SJ15#1",
+     "tl": "Avant de goûter, il est conseillé de laisser infuser le thé trois minutes.",
+     "tr": {
+      "en": "Before tasting, it is advisable to let the tea steep for three minutes.",
+      "de": "Vor dem Probieren empfiehlt es sich, den Tee drei Minuten ziehen zu lassen.",
+      "zh": "品尝之前，建议让茶泡三分钟。"
+     },
+     "clip": "650f73d8e1df49d7611744a6a79ebcd7"
+    }
+   ],
+   "match": [
+    "(arrivée|accueillir|laisser|venir)"
+   ],
+   "mistake": {
+    "wrong": "Je souhaite que je vienne.",
+    "right": "Je souhaite venir.",
+    "why": {
+     "en": "One subject for both verbs: the infinitive, not a que clause.",
+     "de": "Gleiches Subjekt: Infinitiv statt que-Satz.",
+     "zh": "两个动词主语相同，用原形而不是 que 从句。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ03",
+    "label": "que + subjonctif",
+    "text": {
+     "en": "Je veux qu'il parte needs the clause; son départ says the thing more formally.",
+     "de": "Je veux qu'il parte braucht den Nebensatz; son départ klingt förmlicher.",
+     "zh": "Je veux qu'il parte 需要从句；用 son départ 则更书面。"
+    }
+   },
+   "hook": {
+    "en": "A noun keeps the sentence short.",
+    "de": "Ein Nomen hält den Satz kurz.",
+    "zh": "名词让句子更简短。"
+   }
+  },
+  {
+   "unit": "fr.gram.SJ16",
+   "label": "qu'il vînt · qu'il fût",
+   "gist": {
+    "en": "A literary past form: recognise it, no need to use it.",
+    "de": "Literarische Vergangenheitsform: nur erkennen.",
+    "zh": "文学语体的过去形式，能认出即可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "qu'il fût"
+     },
+     {
+      "tl": "= qu'il soit"
+     }
+    ],
+    [
+     {
+      "tl": "qu'il eût"
+     },
+     {
+      "tl": "= qu'il ait"
+     }
+    ],
+    [
+     {
+      "tl": "qu'il vînt"
+     },
+     {
+      "tl": "= qu'il vienne"
+     }
+    ],
+    [
+     {
+      "tl": "qu'ils partissent"
+     },
+     {
+      "tl": "= qu'ils partent"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In novels, history books and very formal writing",
+     "de": "In Romanen, Geschichtsbüchern, sehr gehobenen Texten",
+     "zh": "见于小说、史书和非常正式的文章"
+    },
+    {
+     "en": "The il / elle form has a circumflex: fût, eût, vînt",
+     "de": "Die il-/elle-Form trägt den Zirkumflex: fût, eût, vînt",
+     "zh": "il/elle 形式带长音符：fût、eût、vînt"
+    },
+    {
+     "en": "Today people say the present subjunctive instead",
+     "de": "Heute sagt man stattdessen den Subjonctif présent",
+     "zh": "现代口语改用虚拟式现在时"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Il aurait fallu qu'il vînt.",
+     "tr": {
+      "en": "He ought to have come.",
+      "de": "Er hätte kommen müssen.",
+      "zh": "他本该来的。"
+     }
+    },
+    {
+     "tl": "Le roi voulait que tout fût prêt avant l'aube.",
+     "tr": {
+      "en": "The king wanted everything to be ready before dawn.",
+      "de": "Der König wollte, dass vor Tagesanbruch alles bereit sei.",
+      "zh": "国王要求黎明前一切就绪。"
+     }
+    },
+    {
+     "tl": "Bien qu'il eût raison, personne ne l'écouta.",
+     "tr": {
+      "en": "Although he was right, no one listened to him.",
+      "de": "Obwohl er recht hatte, hörte niemand auf ihn.",
+      "zh": "尽管他说得对，却没有人听。"
+     }
+    }
+   ],
+   "match": [
+    "(vînt|fût|eût)"
+   ],
+   "mistake": {
+    "wrong": "Bien qu'il eut raison, personne ne l'écouta.",
+    "right": "Bien qu'il eût raison, personne ne l'écouta.",
+    "why": {
+     "en": "bien que needs the subjunctive eût; eut without accent is indicative.",
+     "de": "bien que verlangt eût; eut ohne Akzent ist Indikativ.",
+     "zh": "bien que 要用虚拟式 eût；不带长音符的 eut 是直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ01",
+    "label": "subjonctif présent",
+    "text": {
+     "en": "Same moods and triggers; only the tense looks older and written.",
+     "de": "Gleiche Auslöser; nur die Zeitform ist alt und schriftlich.",
+     "zh": "引发条件相同，只是这个时态古雅、限于书面。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,983 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.OR",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Spelling and punctuation",
+  "de": "Rechtschreibung und Zeichen",
+  "zh": "拼写与标点"
+ },
+ "purpose": {
+  "en": "Write words with the right letters, accents and marks, and build new words from parts.",
+  "de": "Wörter mit richtigen Buchstaben, Akzenten und Zeichen schreiben und aus Teilen neue bilden.",
+  "zh": "用对字母、重音和标点，并学会用部件构词。"
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES130",
+   "label": "¿…?  ¡…!  · lunes, marzo",
+   "gist": {
+    "en": "Questions and exclamations are marked at both ends; days and months are small.",
+    "de": "Fragen und Ausrufe werden vorn und hinten markiert; Tage und Monate klein.",
+    "zh": "问句和感叹句首尾都有符号；星期和月份小写。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¿"
+     },
+     {
+      "slot": {
+       "en": "question",
+       "de": "Frage",
+       "zh": "问题"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "¡"
+     },
+     {
+      "slot": {
+       "en": "exclamation",
+       "de": "Ausruf",
+       "zh": "感叹"
+      }
+     },
+     {
+      "tl": "!"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The opening ¿ or ¡ goes where the question starts, even mid-sentence",
+     "de": "¿ oder ¡ steht dort, wo die Frage beginnt, auch mitten im Satz",
+     "zh": "¿ 或 ¡ 放在问句开始处，即使在句子中间"
+    },
+    {
+     "en": "lunes, marzo, español: small letter, unless they start a sentence",
+     "de": "lunes, marzo, español: klein, außer am Satzanfang",
+     "zh": "lunes、marzo、español：除句首外都小写"
+    },
+    {
+     "en": "Capitals for names of people and places: Málaga",
+     "de": "Großbuchstaben für Namen von Personen und Orten: Málaga",
+     "zh": "人名、地名首字母大写：Málaga"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES130#2",
+     "tl": "¡Qué alegría verte!",
+     "tr": {
+      "en": "How nice to see you!",
+      "de": "Wie schön, dich zu sehen!",
+      "zh": "见到你太高兴了！"
+     },
+     "clip": "4f0d9fa95a2cd60c80a19ba1277f652e"
+    },
+    {
+     "ctx": "es.gram.ES130#3",
+     "tl": "La entrega será el lunes 4 de marzo.",
+     "tr": {
+      "en": "The delivery will be on Monday 4 March.",
+      "de": "Die Lieferung erfolgt am Montag, dem 4. März.",
+      "zh": "交货时间是三月四日周一。"
+     },
+     "clip": "3387b1204b44a54d618dd3b7b44103ae"
+    },
+    {
+     "ctx": "es.gram.ES130#5",
+     "tl": "Mi madre preguntó: «¿Dónde está tu hermano?».",
+     "tr": {
+      "en": "My mother asked: \"Where's your brother?\"",
+      "de": "Meine Mutter fragte: „Wo ist dein Bruder?“",
+      "zh": "我妈妈问：“你哥哥在哪儿？”"
+     },
+     "clip": "0a424244933fef2c990fe7e5f904bd17"
+    }
+   ],
+   "match": [
+    "(¿|¡|lunes)"
+   ],
+   "mistake": {
+    "wrong": "La entrega será el Lunes.",
+    "right": "La entrega será el lunes.",
+    "why": {
+     "en": "Days of the week take a small letter in Spanish.",
+     "de": "Wochentage schreibt man im Spanischen klein.",
+     "zh": "西语里星期几用小写。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ESP06",
+    "label": "« » —",
+    "text": {
+     "en": "These are the basics; formal texts add raya and comillas.",
+     "de": "Hier die Grundlagen; förmliche Texte brauchen zudem raya und comillas.",
+     "zh": "这里是基础；正式文本还要用破折号和引号。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES129",
+   "label": "b/v · g/j · c/z/qu · h",
+   "gist": {
+    "en": "Some sounds have two spellings. Learn each word with its letter.",
+    "de": "Manche Laute haben zwei Schreibweisen. Lerne jedes Wort mit seinem Buchstaben.",
+    "zh": "有些音有两种写法，要连同字母一起记单词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ca, co, cu"
+     },
+     {
+      "tl": "·"
+     },
+     {
+      "tl": "que, qui"
+     }
+    ],
+    [
+     {
+      "tl": "za, zo, zu"
+     },
+     {
+      "tl": "·"
+     },
+     {
+      "tl": "ce, ci"
+     }
+    ],
+    [
+     {
+      "tl": "ja, jo, ju"
+     },
+     {
+      "tl": "·"
+     },
+     {
+      "tl": "ge, gi / je, ji"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "b and v sound the same: vamos, but también",
+     "de": "b und v klingen gleich: vamos, aber también",
+     "zh": "b 和 v 发音相同：vamos，但 también"
+    },
+    {
+     "en": "h is silent: hermano, hizo. ll and y sound alike for most speakers: llave",
+     "de": "h ist stumm: hermano, hizo. ll und y klingen meist gleich: llave",
+     "zh": "h 不发音：hermano、hizo。多数人 ll 和 y 读音相同：llave"
+    },
+    {
+     "en": "rr is the strong r between vowels: jarra",
+     "de": "rr ist das gerollte r zwischen Vokalen: jarra",
+     "zh": "元音之间的强颤音写作 rr：jarra"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES129#2",
+     "tl": "Les enviamos la factura con el número de pedido.",
+     "tr": {
+      "en": "We are sending you the invoice with the order number.",
+      "de": "Wir senden Ihnen die Rechnung mit der Bestellnummer.",
+      "zh": "我们把带订单号的发票寄给您。"
+     },
+     "clip": "457b9bae3fcc22f297335851ee9b3e0a"
+    },
+    {
+     "ctx": "es.gram.ES129#3",
+     "tl": "¿Vienes con nosotros a la playa el jueves?",
+     "tr": {
+      "en": "Are you coming to the beach with us on Thursday?",
+      "de": "Kommst du am Donnerstag mit uns an den Strand?",
+      "zh": "周四你跟我们去海滩吗？"
+     },
+     "clip": "5e25af8e9e76bf2457c8ba1c22f0152c"
+    },
+    {
+     "ctx": "es.gram.ES129#4",
+     "tl": "Una jarra de agua y dos zumos de naranja, por favor.",
+     "tr": {
+      "en": "A jug of water and two orange juices, please.",
+      "de": "Eine Karaffe Wasser und zwei Orangensäfte, bitte.",
+      "zh": "请来一壶水和两杯橙汁。"
+     },
+     "clip": "513a6dad5bc60a50471352de89e8c8fd"
+    }
+   ],
+   "match": [
+    "(v|z|j|h|ll|qu)"
+   ],
+   "mistake": {
+    "wrong": "Mañana bamos a la playa.",
+    "right": "Mañana vamos a la playa.",
+    "why": {
+     "en": "The forms of ir in the present start with v: voy, vas, vamos.",
+     "de": "Die Präsensformen von ir beginnen mit v: voy, vas, vamos.",
+     "zh": "动词 ir 的现在时以 v 开头：voy、vas、vamos。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES147",
+    "label": "be, uve, hache …",
+    "text": {
+     "en": "Letter names let you ask: ¿con be o con uve?",
+     "de": "Mit den Buchstabennamen kannst du fragen: ¿con be o con uve?",
+     "zh": "知道字母名称就能问：¿con be o con uve?"
+    }
+   },
+   "note": {
+    "en": "In Latin America and parts of Spain z and soft c sound like s, so zumo and casa/caza need extra care.",
+    "de": "In Lateinamerika und Teilen Spaniens klingen z und weiches c wie s; dort ist beim Schreiben mehr Vorsicht nötig.",
+    "zh": "拉美和西班牙部分地区 z 与软音 c 读作 s，拼写时更要留意。"
+   }
+  },
+  {
+   "unit": "es.gram.ES127",
+   "label": "á é í ó ú",
+   "gist": {
+    "en": "The written accent shows which syllable is stressed when the default does not.",
+    "de": "Der Akzent zeigt die betonte Silbe, wenn sie von der Grundregel abweicht.",
+    "zh": "当重音不按默认规则时，用重音符号标出。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "last syllable",
+       "de": "letzte Silbe",
+       "zh": "重读末音节"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "slot": {
+       "en": "vowel, n, s: accent",
+       "de": "Vokal, n, s: Akzent",
+       "zh": "元音、n、s 结尾：标"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "last but one",
+       "de": "vorletzte Silbe",
+       "zh": "重读倒数第二"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "slot": {
+       "en": "other ending: accent",
+       "de": "anderes Ende: Akzent",
+       "zh": "其他结尾：标"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "earlier",
+       "de": "weiter vorn",
+       "zh": "更靠前"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "slot": {
+       "en": "always accent",
+       "de": "immer Akzent",
+       "zh": "一律标"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stress on the end: canción, autobús, but papel",
+     "de": "Endbetont: canción, autobús, aber papel",
+     "zh": "末音节重读：canción、autobús，但 papel 不标"
+    },
+    {
+     "en": "Stress second to last: lápiz, árbol, but casa, joven",
+     "de": "Vorletzte Silbe: lápiz, árbol, aber casa, joven",
+     "zh": "倒数第二音节重读：lápiz、árbol，但 casa、joven 不标"
+    },
+    {
+     "en": "Third from the end or earlier: miércoles, público",
+     "de": "Drittletzte Silbe oder früher: miércoles, público",
+     "zh": "倒数第三或更前：miércoles、público"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES127#1",
+     "tl": "La reunión es el miércoles en la sala número dos.",
+     "tr": {
+      "en": "The meeting is on Wednesday in room number two.",
+      "de": "Die Besprechung ist am Mittwoch in Raum Nummer zwei.",
+      "zh": "会议在周三，在二号会议室。"
+     },
+     "clip": "3ab92e441c5e1e194aceaa5fd3965d4e"
+    },
+    {
+     "ctx": "es.gram.ES127#3",
+     "tl": "¿Me dejas tu lápiz? El mío se quedó en el autobús.",
+     "tr": {
+      "en": "Can you lend me your pencil? I left mine on the bus.",
+      "de": "Leihst du mir deinen Bleistift? Meiner ist im Bus liegen geblieben.",
+      "zh": "能借我你的铅笔吗？我的落在公交车上了。"
+     },
+     "clip": "dfcefdeb9ba9a8c74cacd66a40f07ca3"
+    },
+    {
+     "ctx": "es.gram.ES127#5",
+     "tl": "El público llenó el estadio el sábado.",
+     "tr": {
+      "en": "The crowd filled the stadium on Saturday.",
+      "de": "Das Publikum füllte am Samstag das Stadion.",
+      "zh": "周六观众坐满了体育场。"
+     },
+     "clip": "056de51dae63b4b81b26231e2cde8903"
+    }
+   ],
+   "match": [
+    "[áéíóú]"
+   ],
+   "mistake": {
+    "wrong": "El arbol es muy alto.",
+    "right": "El árbol es muy alto.",
+    "why": {
+     "en": "Stress is second to last and the word ends in l, so it needs the accent.",
+     "de": "Betont ist die vorletzte Silbe, das Wort endet auf l: Akzent nötig.",
+     "zh": "重音在倒数第二音节，词尾是 l，所以要标。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES128",
+    "label": "él / el, día",
+    "text": {
+     "en": "There the accent separates two words or splits two vowels.",
+     "de": "Dort trennt der Akzent zwei gleiche Wörter oder zwei Vokale.",
+     "zh": "那一条里重音用来区分同形词或分开两个元音。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES128",
+   "label": "él · tú · sí · qué · día",
+   "gist": {
+    "en": "An accent can tell two words apart, or split two vowels into two syllables.",
+    "de": "Ein Akzent unterscheidet gleiche Wörter oder trennt zwei Vokale in zwei Silben.",
+    "zh": "重音符号可区分同形词，或把两个元音分成两个音节。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "él"
+     },
+     {
+      "tl": "≠"
+     },
+     {
+      "tl": "el"
+     }
+    ],
+    [
+     {
+      "tl": "tú"
+     },
+     {
+      "tl": "≠"
+     },
+     {
+      "tl": "tu"
+     }
+    ],
+    [
+     {
+      "tl": "sí"
+     },
+     {
+      "tl": "≠"
+     },
+     {
+      "tl": "si"
+     }
+    ],
+    [
+     {
+      "tl": "más"
+     },
+     {
+      "tl": "≠"
+     },
+     {
+      "tl": "mas"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "él he, el the; tú you, tu your; sí yes, si if",
+     "de": "él er, el der; tú du, tu dein; sí ja, si wenn",
+     "zh": "él 他／el 冠词；tú 你／tu 你的；sí 是的／si 如果"
+    },
+    {
+     "en": "qué, cuál, dónde … carry an accent when they ask or exclaim",
+     "de": "qué, cuál, dónde … mit Akzent in Fragen und Ausrufen",
+     "zh": "qué、cuál、dónde 等在疑问、感叹时带重音"
+    },
+    {
+     "en": "Stressed i or u next to a, e, o: día, país, todavía",
+     "de": "Betontes i oder u neben a, e, o: día, país, todavía",
+     "zh": "i、u 重读且挨着 a、e、o 时标重音：día、país、todavía"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES128#1",
+     "tl": "Él dice que sí, pero no sé si es verdad.",
+     "tr": {
+      "en": "He says yes, but I don't know if it's true.",
+      "de": "Er sagt ja, aber ich weiß nicht, ob das stimmt.",
+      "zh": "他说是，但我不知道是不是真的。"
+     },
+     "clip": "3ac690efcb87cfd7dc111446f6d99d16"
+    },
+    {
+     "ctx": "es.gram.ES128#2",
+     "tl": "¿Qué plazo de entrega les va mejor, el de mayo o el de junio?",
+     "tr": {
+      "en": "Which delivery date suits you better, May or June?",
+      "de": "Welcher Liefertermin passt Ihnen besser, Mai oder Juni?",
+      "zh": "五月和六月的交货期，哪个对你们更合适？"
+     },
+     "clip": "4a5467dca60a7beeb32e9e1c3179f68f"
+    },
+    {
+     "ctx": "es.gram.ES128#3",
+     "tl": "¿Tú tienes tu llave o te abro?",
+     "tr": {
+      "en": "Do you have your key or shall I let you in?",
+      "de": "Hast du deinen Schlüssel oder soll ich dir aufmachen?",
+      "zh": "你带钥匙了吗，还是我给你开门？"
+     },
+     "clip": "e6f1b439428dc85f0d1025c082c99afd"
+    }
+   ],
+   "match": [
+    "(él|sí|qué|tú)"
+   ],
+   "mistake": {
+    "wrong": "Tu tienes la llave.",
+    "right": "Tú tienes la llave.",
+    "why": {
+     "en": "The pronoun “you” is tú; tu without accent means “your”.",
+     "de": "„du“ heißt tú; tu ohne Akzent heißt „dein“.",
+     "zh": "代词“你”是 tú；不带符号的 tu 是“你的”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES127",
+    "label": "árbol, canción",
+    "text": {
+     "en": "There the accent follows the stress rules alone.",
+     "de": "Dort folgt der Akzent allein den Betonungsregeln.",
+     "zh": "那一条里重音只按重读规则标。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES132",
+   "label": "des- · in- · re- · -ble · -dor",
+   "gist": {
+    "en": "Small pieces in front or behind turn one word into another.",
+    "de": "Kleine Teile vorn oder hinten machen aus einem Wort ein neues.",
+    "zh": "加在词首或词尾的小部件能变出新词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "des- / in- / re-"
+     },
+     {
+      "slot": {
+       "en": "word",
+       "de": "Wort",
+       "zh": "单词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词词干"
+      }
+     },
+     {
+      "tl": "-ble / -dor"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun stem",
+       "de": "Nomenstamm",
+       "zh": "名词词干"
+      }
+     },
+     {
+      "tl": "-ero"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "des- and in- turn around: deshacer, imposible; re- repeats: rehacer",
+     "de": "des- und in- kehren um: deshacer, imposible; re- wiederholt: rehacer",
+     "zh": "des-、in- 表相反：deshacer、imposible；re- 表重复：rehacer"
+    },
+    {
+     "en": "-ble: can be done (reciclable); -dor: who or what does it (comprador)",
+     "de": "-ble: kann man machen (reciclable); -dor: wer es tut (comprador)",
+     "zh": "-ble 表可以被……（reciclable）；-dor 表做事的人或物（comprador）"
+    },
+    {
+     "en": "-ero often names a job: cocinero",
+     "de": "-ero bezeichnet oft einen Beruf: cocinero",
+     "zh": "-ero 常表示职业：cocinero"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES132#1",
+     "tl": "Es imposible terminar todo hoy; rehacemos el plan mañana.",
+     "tr": {
+      "en": "It's impossible to finish everything today; we'll redo the plan tomorrow.",
+      "de": "Es ist unmöglich, heute alles fertigzumachen; wir überarbeiten den Plan morgen.",
+      "zh": "今天不可能全部完成，我们明天重做计划。"
+     },
+     "clip": "b3292611d538b4f96bc1c39a072833a4"
+    },
+    {
+     "ctx": "es.gram.ES132#2",
+     "tl": "El nuevo envase es reciclable y más ligero.",
+     "tr": {
+      "en": "The new packaging is recyclable and lighter.",
+      "de": "Die neue Verpackung ist recycelbar und leichter.",
+      "zh": "新包装可回收而且更轻。"
+     },
+     "clip": "82af317a3bdb8b10b9e8144fe4811ba6"
+    },
+    {
+     "ctx": "es.gram.ES132#3",
+     "tl": "Mi hermano es cocinero en un restaurante del centro.",
+     "tr": {
+      "en": "My brother is a cook in a restaurant in the centre.",
+      "de": "Mein Bruder ist Koch in einem Restaurant im Zentrum.",
+      "zh": "我哥哥是市中心一家餐厅的厨师。"
+     },
+     "clip": "46762c0c9be919d78e961620fe13cf93"
+    }
+   ],
+   "match": [
+    "(\\b(im|in|re|des)\\w+|ble\\b|ero\\b|dor)"
+   ],
+   "mistake": {
+    "wrong": "Es inposible terminar hoy.",
+    "right": "Es imposible terminar hoy.",
+    "why": {
+     "en": "Before p and b, in- becomes im-.",
+     "de": "Vor p und b wird in- zu im-.",
+     "zh": "在 p、b 前，in- 要写成 im-。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES131",
+    "label": "-ción, -dad, -ura",
+    "text": {
+     "en": "Those endings build abstract nouns; these change meaning or role.",
+     "de": "Jene Endungen bilden abstrakte Nomen; diese ändern Sinn oder Rolle.",
+     "zh": "那些词尾构成抽象名词；这些改变词义或角色。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES131",
+   "label": "-ción · -miento · -dad · -ura",
+   "gist": {
+    "en": "Endings that turn verbs and adjectives into nouns.",
+    "de": "Endungen, die aus Verben und Adjektiven Nomen machen.",
+    "zh": "把动词、形容词变成名词的词尾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-ción / -miento"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-dad / -ura"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "name or idea",
+       "de": "Name, Idee",
+       "zh": "人名或观念"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-ismo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "from a verb: organizar → organización, crecer → crecimiento",
+     "de": "aus Verben: organizar → organización, crecer → crecimiento",
+     "zh": "动词变名词：organizar → organización，crecer → crecimiento"
+    },
+    {
+     "en": "from an adjective: amable → amabilidad, feliz → felicidad, loco → locura",
+     "de": "aus Adjektiven: amable → amabilidad, feliz → felicidad, loco → locura",
+     "zh": "形容词变名词：amable → amabilidad，feliz → felicidad，loco → locura"
+    },
+    {
+     "en": "-ción, -dad, -ura are feminine; -miento, -ismo are masculine",
+     "de": "-ción, -dad, -ura sind feminin; -miento, -ismo maskulin",
+     "zh": "-ción、-dad、-ura 是阴性；-miento、-ismo 是阳性"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES131#1",
+     "tl": "La organización del evento ha sido un éxito.",
+     "tr": {
+      "en": "The organisation of the event has been a success.",
+      "de": "Die Organisation der Veranstaltung war ein Erfolg.",
+      "zh": "活动的组织非常成功。"
+     },
+     "clip": "6819e9a8265b1ff90cff161d8d485efd"
+    },
+    {
+     "ctx": "es.gram.ES131#2",
+     "tl": "Agradecemos su amabilidad y su rapidez.",
+     "tr": {
+      "en": "We appreciate your kindness and your speed.",
+      "de": "Wir danken Ihnen für Ihre Freundlichkeit und Ihre Schnelligkeit.",
+      "zh": "感谢您的热情和迅速。"
+     },
+     "clip": "d6eec5107d2878fb4e9ac29ce8ffde97"
+    },
+    {
+     "ctx": "es.gram.ES131#5",
+     "tl": "El crecimiento del turismo crea empleo en la costa.",
+     "tr": {
+      "en": "The growth of tourism creates jobs on the coast.",
+      "de": "Das Wachstum des Tourismus schafft Arbeitsplätze an der Küste.",
+      "zh": "旅游业的增长为沿海地区创造了就业。"
+     },
+     "clip": "7a885304a52d2a8e9482463346cfcefd"
+    }
+   ],
+   "match": [
+    "(ción|miento|dad|ura|ismo)"
+   ],
+   "mistake": {
+    "wrong": "Les deseo mucha felicitad.",
+    "right": "Les deseo mucha felicidad.",
+    "why": {
+     "en": "The noun ending is -dad, with a d on both sides of the a.",
+     "de": "Die Nomenendung heißt -dad, mit d vor und nach dem a.",
+     "zh": "名词词尾是 -dad，a 前后都是 d。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES132",
+    "label": "des-, in-, -ble",
+    "text": {
+     "en": "Prefixes and these other suffixes change meaning or role.",
+     "de": "Vorsilben und jene Suffixe ändern Sinn oder Rolle.",
+     "zh": "前缀和另一些后缀改变词义或角色。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP14",
+   "label": "fue · guion · rápidamente",
+   "gist": {
+    "en": "One-syllable words usually have no accent; -mente keeps the adjective’s one.",
+    "de": "Einsilber haben meist keinen Akzent; -mente behält den des Adjektivs.",
+    "zh": "单音节词一般不标重音；-mente 副词保留原形容词的重音。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "fue, fui, dio, vio, guion"
+     }
+    ],
+    [
+     {
+      "tl": "rápido / fácil"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "rápidamente / fácilmente"
+     }
+    ],
+    [
+     {
+      "tl": "almacén"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "almacenes"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "One syllable, no accent: fue, dio, fe, guion (pairs like tú/tu are the exception)",
+     "de": "Einsilber ohne Akzent: fue, dio, fe, guion (außer Paaren wie tú/tu)",
+     "zh": "单音节词不标重音：fue、dio、fe、guion（tú/tu 这类区分对除外）"
+    },
+    {
+     "en": "Adverbs in -mente keep the accent of the adjective: fácil → fácilmente",
+     "de": "Adverbien auf -mente behalten den Akzent: fácil → fácilmente",
+     "zh": "-mente 副词保留形容词的重音：fácil → fácilmente"
+    },
+    {
+     "en": "A plural can lose or gain an accent: almacén, almacenes; joven, jóvenes",
+     "de": "Im Plural kann der Akzent fallen oder kommen: almacenes, jóvenes",
+     "zh": "复数可能去掉或加上重音：almacenes、jóvenes"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP14#1",
+     "tl": "El domingo fue un día tranquilo en casa de mis abuelos.",
+     "tr": {
+      "en": "Sunday was a quiet day at my grandparents' house.",
+      "de": "Der Sonntag war ein ruhiger Tag bei meinen Großeltern.",
+      "zh": "周日在爷爷奶奶家度过了平静的一天。"
+     },
+     "clip": "6213e308c4a5464672c13a1bc41e3477"
+    },
+    {
+     "ctx": "es.gram.ESP14#2",
+     "tl": "Te mando el guion de la obra para que lo leas esta noche.",
+     "tr": {
+      "en": "I'm sending you the script of the play so you can read it tonight.",
+      "de": "Ich schicke dir das Skript des Theaterstücks, damit du es heute Abend liest.",
+      "zh": "我把剧本发给你，你今晚看看。"
+     },
+     "clip": "a1f09050916c6822001953f134d556a5"
+    },
+    {
+     "ctx": "es.gram.ESP14#3",
+     "tl": "Le atenderemos rápidamente si llama antes de las nueve.",
+     "tr": {
+      "en": "We will attend to you quickly if you call before nine.",
+      "de": "Wir kümmern uns schnell um Sie, wenn Sie vor neun anrufen.",
+      "zh": "如果您九点前来电，我们会尽快为您安排。"
+     },
+     "clip": "9e5e5cf1a5719542c4541b428eb75594"
+    }
+   ],
+   "match": [
+    "(fue|guion|mente)"
+   ],
+   "mistake": {
+    "wrong": "El domingo fué un día tranquilo.",
+    "right": "El domingo fue un día tranquilo.",
+    "why": {
+     "en": "fue has one syllable and no twin word to tell apart, so no accent.",
+     "de": "fue ist einsilbig und hat kein Gegenstück: also kein Akzent.",
+     "zh": "fue 是单音节词，也没有要区分的同形词，所以不标。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES127",
+    "label": "árbol, canción",
+    "text": {
+     "en": "The general stress rules apply to words of two or more syllables.",
+     "de": "Die Betonungsregeln gelten für Wörter mit zwei oder mehr Silben.",
+     "zh": "一般重音规则针对两个音节以上的词。"
+    }
+   },
+   "note": {
+    "en": "Older books print guión and fué. Since 2010 the RAE writes them without an accent.",
+    "de": "Ältere Bücher drucken guión und fué. Seit 2010 schreibt die RAE sie ohne Akzent.",
+    "zh": "旧书里可见 guión、fué。自 2010 年起皇家学院规范不标重音。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP06",
+   "label": "— …  « … »",
+   "gist": {
+    "en": "Formal texts set off asides with a long dash and quote with angle marks.",
+    "de": "Förmliche Texte rahmen Einschübe mit Gedankenstrich und zitieren mit « ».",
+    "zh": "正式文本用长破折号插入说明，用尖引号引用。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "—"
+     },
+     {
+      "slot": {
+       "en": "aside",
+       "de": "Einschub",
+       "zh": "插入语"
+      }
+     },
+     {
+      "tl": "—"
+     }
+    ],
+    [
+     {
+      "tl": "«"
+     },
+     {
+      "slot": {
+       "en": "quoted words",
+       "de": "Zitat",
+       "zh": "引文"
+      }
+     },
+     {
+      "tl": "»"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The dashes hug the aside, with no space inside: —según el ministerio—",
+     "de": "Die Striche liegen eng am Einschub: —según el ministerio—",
+     "zh": "破折号紧贴插入语，内侧不空格：—según el ministerio—"
+    },
+    {
+     "en": "« » for quotes; the full stop goes after the closing mark",
+     "de": "« » für Zitate; der Punkt steht nach dem Schlusszeichen",
+     "zh": "引用用 « »；句号放在后引号之后"
+    },
+    {
+     "en": "No comma between a subject and its verb",
+     "de": "Kein Komma zwischen Subjekt und Verb",
+     "zh": "主语和动词之间不加逗号"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP06#1",
+     "tl": "El informe —según el ministerio— se publicará en septiembre.",
+     "tr": {
+      "en": "The report, according to the ministry, will be published in September.",
+      "de": "Der Bericht wird – laut Ministerium – im September veröffentlicht.",
+      "zh": "据该部称，报告将于九月发布。"
+     },
+     "clip": "7ffad0b58b677d86a3084e3b3dda56e8"
+    },
+    {
+     "ctx": "es.gram.ESP06#3",
+     "tl": "Me dijo que la película era «genial», pero yo me dormí.",
+     "tr": {
+      "en": "She told me the film was 'great', but I fell asleep.",
+      "de": "Sie sagte mir, der Film sei „toll“, aber ich bin eingeschlafen.",
+      "zh": "她跟我说那部电影“很棒”，可我看睡着了。"
+     },
+     "clip": "4117f0cf43aa61168aee6867f21cd0f8"
+    },
+    {
+     "ctx": "es.gram.ESP06#5",
+     "tl": "El producto —según la caja— es «resistente», pero se rompió en dos días.",
+     "tr": {
+      "en": "The product, according to the box, is 'sturdy', but it broke in two days.",
+      "de": "Das Produkt ist – laut Verpackung – „robust“, ging aber nach zwei Tagen kaputt.",
+      "zh": "包装上说这个产品“很结实”，结果两天就坏了。"
+     },
+     "clip": "ed007b2de60b36e4364fb9e5c444d116"
+    }
+   ],
+   "match": [
+    "(—|«|informe)"
+   ],
+   "mistake": {
+    "wrong": "El informe anual, se publicará en septiembre.",
+    "right": "El informe anual se publicará en septiembre.",
+    "why": {
+     "en": "A comma never splits the subject from its verb.",
+     "de": "Ein Komma trennt nie das Subjekt von seinem Verb.",
+     "zh": "逗号不能把主语和谓语隔开。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES130",
+    "label": "¿ ¡",
+    "text": {
+     "en": "The basic marks come first; this is the style of reports and print.",
+     "de": "Erst die Grundzeichen; dies ist der Stil von Berichten und Druck.",
+     "zh": "先掌握基本符号；这是报告和出版物的写法。"
+    }
+   },
+   "note": {
+    "en": "« » is usual in print in Spain; much of Latin America prefers “ ”. Both are used.",
+    "de": "« » ist im Druck in Spanien üblich; in Lateinamerika oft “ ”. Beides kommt vor.",
+    "zh": "西班牙印刷品常用 « »；拉美多用 “ ”。两种都有人用。"
+   }
+  }
+ ]
+}

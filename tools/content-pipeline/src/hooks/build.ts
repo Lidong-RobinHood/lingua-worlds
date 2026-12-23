@@ -54,6 +54,7 @@ const dir = resolve(content, 'hooks');
 mkdirSync(dir, { recursive: true });
 writeFileSync(resolve(dir, 'hooks.json'), JSON.stringify(out.hooks, null, 1) + '\n');
 writeFileSync(resolve(dir, 'themes.json'), JSON.stringify(out.themes, null, 1) + '\n');
+const notesFile = resolve(generatedDir(pack), 'hooks-provenance-notes.md');
 // provenance: what is ours, which works are named (titles and facts only), what was left out
 const works = new Map<string, string>();
 for (const h of out.hooks) if (h.work) works.set(h.work.title, `${h.work.medium}${h.work.year ? `, ${h.work.year}` : ''}`);
@@ -74,6 +75,8 @@ writeFileSync(
     '',
     ...[...works].sort(([a], [b]) => a.localeCompare(b)).map(([t, m]) => `- ${t} — ${m}`),
     '',
+    // hand-written notes on later additions (e.g. trip-station themes) live beside the source, so rebuilds keep them
+    ...(existsSync(notesFile) ? [readFileSync(notesFile, 'utf8').trimEnd(), ''] : []),
   ].join('\n'),
 );
 const byKind = new Map<string, number>();

@@ -1,0 +1,3339 @@
+{
+ "about": "ADR-0063 accepted answers, input of `pnpm content:accept ja`. `same`: per grammar unit, groups of endings that are interchangeable in the gap (plain/polite, optional particle); the gap with the longest member found also accepts each other member of its group. `unitMeaning`: extra meanings accepted in every context of a word (synonyms of the gloss). `meaning`: per context, the word its own translation uses where that differs from the gloss. AI-drafted (Claude, 9 Dec 2026, learner check), unreviewed.",
+ "same": {
+  "ja.gram.G131": [
+   [
+    "に違いない",
+    "に違いありません",
+    "に違いないです"
+   ],
+   [
+    "に相違ない",
+    "に相違ありません"
+   ]
+  ],
+  "ja.gram.G250": [
+   [
+    "ものだ",
+    "ものです",
+    "もんだ"
+   ]
+  ],
+  "ja.gram.G251": [
+   [
+    "ことだ",
+    "ことです"
+   ]
+  ],
+  "ja.gram.G114": [
+   [
+    "わけがない",
+    "わけがありません",
+    "わけない"
+   ],
+   [
+    "はずがない",
+    "はずがありません",
+    "はずない"
+   ]
+  ],
+  "ja.gram.G115": [
+   [
+    "わけではない",
+    "わけではありません",
+    "わけじゃない",
+    "わけじゃありません",
+    "わけではございません"
+   ]
+  ],
+  "ja.gram.G121": [
+   [
+    "どころではない",
+    "どころではありません",
+    "どころじゃない",
+    "どころじゃありません"
+   ],
+   [
+    "どころではなかった",
+    "どころじゃなかった",
+    "どころではありませんでした"
+   ]
+  ],
+  "ja.gram.G105": [
+   [
+    "ほかない",
+    "ほかありません",
+    "ほかございません",
+    "ほかはない"
+   ],
+   [
+    "ほかなかった",
+    "ほかありませんでした"
+   ]
+  ],
+  "ja.gram.G254": [
+   [
+    "に過ぎない",
+    "に過ぎません"
+   ],
+   [
+    "に過ぎなかった",
+    "に過ぎませんでした"
+   ]
+  ],
+  "ja.gram.G174": [
+   [
+    "をきっかけに",
+    "をきっかけにして",
+    "をきっかけとして"
+   ]
+  ],
+  "ja.gram.G199": [
+   [
+    "をもとに",
+    "をもとにして"
+   ]
+  ],
+  "ja.gram.G161": [
+   [
+    "とたん",
+    "とたんに"
+   ]
+  ],
+  "ja.gram.G015": [
+   [
+    "以上",
+    "以上は"
+   ]
+  ],
+  "ja.gram.G173": [
+   [
+    "に際して",
+    "に際しては",
+    "に際し"
+   ]
+  ],
+  "ja.gram.G198": [
+   [
+    "に基づいて",
+    "に基づき"
+   ]
+  ],
+  "ja.gram.G262": [
+   [
+    "させられた",
+    "させられました"
+   ]
+  ],
+  "ja.gram.G272": [
+   [
+    "ちゃった",
+    "ちゃいました"
+   ],
+   [
+    "じゃった",
+    "じゃいました"
+   ]
+  ],
+  "ja.gram.G142": [
+   [
+    "わけだ",
+    "わけです",
+    "わけである"
+   ]
+  ],
+  "ja.gram.G091": [
+   [
+    "てならない",
+    "てなりません"
+   ],
+   [
+    "でならない",
+    "でなりません"
+   ],
+   [
+    "てならなかった",
+    "てなりませんでした"
+   ]
+  ],
+  "ja.gram.G275": [
+   [
+    "じゃん",
+    "じゃないですか",
+    "じゃない"
+   ]
+  ],
+  "ja.gram.GF052": [
+   [
+    "どうして",
+    "なぜ",
+    "なんで"
+   ],
+   [
+    "いくつ",
+    "何個"
+   ]
+  ],
+  "ja.gram.GF024": [
+   [
+    "ではありません",
+    "じゃありません",
+    "ではないです",
+    "じゃないです"
+   ]
+  ],
+  "ja.gram.GF025": [
+   [
+    "ではありませんでした",
+    "じゃありませんでした",
+    "ではなかったです",
+    "じゃなかったです"
+   ]
+  ],
+  "ja.gram.GF026": [
+   [
+    "かったです",
+    "かった"
+   ],
+   [
+    "くなかったです",
+    "くありませんでした",
+    "くなかった"
+   ],
+   [
+    "おいしかった",
+    "美味しかった",
+    "おいしかったです",
+    "美味しかったです"
+   ]
+  ],
+  "ja.gram.GF007": [
+   [
+    "へ",
+    "に"
+   ]
+  ],
+  "ja.gram.GF012": [
+   [
+    "あります",
+    "ある"
+   ],
+   [
+    "います",
+    "いる"
+   ],
+   [
+    "いました",
+    "いた"
+   ]
+  ],
+  "ja.gram.GF069": [
+   [
+    "にします",
+    "にする"
+   ],
+   [
+    "にしました",
+    "にした"
+   ]
+  ],
+  "ja.gram.GF059": [
+   [
+    "少し",
+    "すこし",
+    "ちょっと"
+   ],
+   [
+    "とても",
+    "すごく",
+    "大変",
+    "たいへん"
+   ],
+   [
+    "ずいぶん",
+    "かなり",
+    "だいぶ"
+   ],
+   [
+    "だいたい",
+    "大体",
+    "約",
+    "およそ"
+   ]
+  ],
+  "ja.gram.GF027": [
+   [
+    "ありません",
+    "ないです",
+    "ない"
+   ],
+   [
+    "ありませんでした",
+    "なかったです",
+    "なかった"
+   ]
+  ],
+  "ja.gram.GF100": [
+   [
+    "それから",
+    "そして"
+   ]
+  ],
+  "ja.gram.GF226": [
+   [
+    "ています",
+    "ている",
+    "てる"
+   ],
+   [
+    "でいます",
+    "でいる",
+    "でる"
+   ]
+  ],
+  "ja.gram.GF094": [
+   [
+    "ぐらい",
+    "くらい"
+   ]
+  ],
+  "ja.gram.GF198": [
+   [
+    "一番",
+    "いちばん"
+   ]
+  ],
+  "ja.gram.GF031": [
+   [
+    "じゃない",
+    "ではない"
+   ]
+  ],
+  "ja.gram.GF037": [
+   [
+    "ないでください",
+    "ないで",
+    "ないで下さい"
+   ]
+  ],
+  "ja.gram.GF035": [
+   [
+    "てもいいですか",
+    "てもいい",
+    "てもいいでしょうか"
+   ],
+   [
+    "でもいいですか",
+    "でもいい",
+    "でもいいでしょうか"
+   ]
+  ],
+  "ja.gram.GF036": [
+   [
+    "てはいけません",
+    "てはいけない"
+   ],
+   [
+    "ではいけません",
+    "ではいけない"
+   ]
+  ],
+  "ja.gram.GF075": [
+   [
+    "でも",
+    "しかし",
+    "だが"
+   ]
+  ],
+  "ja.gram.GF134": [
+   [
+    "でしょう",
+    "だろう"
+   ]
+  ],
+  "ja.gram.GF175": [
+   [
+    "ことがある",
+    "ことがあります"
+   ],
+   [
+    "ことがありません",
+    "ことがない",
+    "ことがないです"
+   ],
+   [
+    "ことがありませんでした",
+    "ことがなかった",
+    "ことがなかったです"
+   ]
+  ],
+  "ja.gram.GF229": [
+   [
+    "ことができる",
+    "ことができます",
+    "ことが出来る",
+    "ことが出来ます"
+   ],
+   [
+    "ことができました",
+    "ことができた",
+    "ことが出来ました"
+   ],
+   [
+    "ができる",
+    "が出来る",
+    "ができます"
+   ]
+  ],
+  "ja.gram.GF076": [
+   [
+    "けど",
+    "けれども",
+    "けれど",
+    "が"
+   ]
+  ],
+  "ja.gram.GF207": [
+   [
+    "と思います",
+    "と思う"
+   ],
+   [
+    "と言いました",
+    "と言った"
+   ]
+  ],
+  "ja.gram.GF208": [
+   [
+    "と言いました",
+    "と言った"
+   ],
+   [
+    "と言っていました",
+    "と言ってた",
+    "と言っていた"
+   ]
+  ],
+  "ja.gram.GF135": [
+   [
+    "かもしれません",
+    "かもしれない",
+    "かも",
+    "かも知れません",
+    "かも知れない"
+   ]
+  ],
+  "ja.gram.GF095": [
+   [
+    "しかない",
+    "しかありません"
+   ],
+   [
+    "しかなかった",
+    "しかありませんでした"
+   ]
+  ],
+  "ja.gram.GF126": [
+   [
+    "じゃないですか",
+    "ではないですか",
+    "じゃありませんか",
+    "ではありませんか"
+   ]
+  ],
+  "ja.gram.GF233": [
+   [
+    "てしまいました",
+    "てしまった",
+    "ちゃいました",
+    "ちゃった"
+   ],
+   [
+    "でしまいました",
+    "でしまった",
+    "じゃいました",
+    "じゃった"
+   ]
+  ],
+  "ja.gram.GF086": [
+   [
+    "もし",
+    "もしも"
+   ]
+  ],
+  "ja.gram.GF220": [
+   [
+    "かな",
+    "かしら",
+    "だろうか",
+    "でしょうか"
+   ]
+  ],
+  "ja.gram.GF087": [
+   [
+    "たらどう",
+    "たらいかが"
+   ],
+   [
+    "だらどう",
+    "だらいかが"
+   ],
+   [
+    "たら",
+    "たらどう"
+   ]
+  ],
+  "ja.gram.GF223": [
+   [
+    "ない",
+    "ないか"
+   ]
+  ],
+  "ja.gram.GF119": [
+   [
+    "かまいません",
+    "かまわないです",
+    "いいです",
+    "構いません"
+   ],
+   [
+    "かまわない",
+    "いい",
+    "構わない"
+   ]
+  ],
+  "ja.gram.GF140": [
+   [
+    "によると",
+    "によれば"
+   ]
+  ],
+  "ja.gram.GF118": [
+   [
+    "なくてもいい",
+    "なくてもかまわない",
+    "なくていい",
+    "なくても大丈夫"
+   ]
+  ],
+  "ja.gram.GF120": [
+   [
+    "なければならない",
+    "なければいけない",
+    "なくてはならない",
+    "なくてはいけない",
+    "ないといけない"
+   ],
+   [
+    "なければなりません",
+    "なければいけません",
+    "なくてはなりません",
+    "なくてはいけません",
+    "ないといけません"
+   ]
+  ],
+  "ja.gram.GF252": [
+   [
+    "なきゃ",
+    "なくちゃ"
+   ]
+  ],
+  "ja.gram.GF049": [
+   [
+    "の",
+    "が"
+   ]
+  ],
+  "ja.gram.GF115": [
+   [
+    "ような気がする",
+    "ような気がします"
+   ],
+   [
+    "ような気がした",
+    "ような気がしました"
+   ]
+  ],
+  "ja.gram.GF121": [
+   [
+    "べきだ",
+    "べきです"
+   ],
+   [
+    "べきではない",
+    "べきではありません",
+    "べきじゃない"
+   ]
+  ],
+  "ja.gram.GF240": [
+   [
+    "ている",
+    "てる"
+   ],
+   [
+    "ています",
+    "てます"
+   ]
+  ],
+  "ja.gram.GF256": [
+   [
+    "来れます",
+    "来られます"
+   ],
+   [
+    "食べれた",
+    "食べられた"
+   ],
+   [
+    "寝れなかった",
+    "寝られなかった"
+   ],
+   [
+    "出れない",
+    "出られない"
+   ],
+   [
+    "着れません",
+    "着られません"
+   ],
+   [
+    "来れる",
+    "来られる"
+   ]
+  ],
+  "ja.gram.GF180": [
+   [
+    "場合は",
+    "場合"
+   ]
+  ],
+  "ja.gram.GF068": [
+   [
+    "ため",
+    "ために"
+   ]
+  ],
+  "ja.gram.GF079": [
+   [
+    "わりには",
+    "わりに",
+    "割には",
+    "割に"
+   ]
+  ],
+  "ja.gram.GF104": [
+   [
+    "だけでなく",
+    "だけじゃなくて",
+    "だけではなく",
+    "ばかりでなく"
+   ]
+  ],
+  "ja.gram.GF122": [
+   [
+    "ことになっている",
+    "ことになっています",
+    "ことになってる"
+   ],
+   [
+    "ことになっております",
+    "ことになっています"
+   ]
+  ],
+  "ja.gram.GF127": [
+   [
+    "わけではない",
+    "わけではありません",
+    "わけじゃない",
+    "わけじゃありません",
+    "わけではございません"
+   ]
+  ],
+  "ja.gram.GF128": [
+   [
+    "わけがない",
+    "わけがありません",
+    "わけない"
+   ],
+   [
+    "はずがない",
+    "はずがありません",
+    "はずない"
+   ]
+  ],
+  "ja.gram.GF143": [
+   [
+    "にちがいない",
+    "にちがいありません",
+    "にちがいないです",
+    "に違いない",
+    "に違いありません",
+    "に違いないです"
+   ]
+  ],
+  "ja.gram.GF172": [
+   [
+    "とたん",
+    "とたんに"
+   ]
+  ],
+  "ja.gram.GF191": [
+   [
+    "に関して",
+    "に関しては"
+   ]
+  ],
+  "ja.gram.GF203": [
+   [
+    "に比べて",
+    "に比べると",
+    "と比べて",
+    "と比べると"
+   ]
+  ],
+  "ja.gram.GF214": [
+   [
+    "ということだ",
+    "ということです"
+   ],
+   [
+    "ということだった",
+    "ということでした"
+   ]
+  ],
+  "ja.gram.GF224": [
+   [
+    "ことだ",
+    "ことです"
+   ]
+  ],
+  "ja.gram.GF247": [
+   [
+    "させられた",
+    "させられました"
+   ]
+  ],
+  "ja.gram.GF107": [
+   [
+    "さえ",
+    "でさえ"
+   ]
+  ],
+  "ja.gram.GF130": [
+   [
+    "とは限らない",
+    "とは限りません",
+    "とは限らないです"
+   ]
+  ],
+  "ja.gram.GF131": [
+   [
+    "わけにはいかない",
+    "わけにはいきません",
+    "わけにはまいりません"
+   ],
+   [
+    "わけにはいかなかった",
+    "わけにはいきませんでした"
+   ]
+  ],
+  "ja.gram.GF144": [
+   [
+    "わけだ",
+    "わけです",
+    "わけである"
+   ]
+  ],
+  "ja.gram.GF123": [
+   [
+    "ことはない",
+    "ことはありません",
+    "ことはございません"
+   ]
+  ],
+  "ja.gram.GF124": [
+   [
+    "てはならない",
+    "てはなりません"
+   ],
+   [
+    "ではならない",
+    "ではなりません"
+   ]
+  ],
+  "ja.gram.GF145": [
+   [
+    "のではないか",
+    "のではないでしょうか",
+    "のではないだろうか",
+    "んじゃないか"
+   ]
+  ],
+  "ja.gram.GF184": [
+   [
+    "につれて",
+    "にしたがって",
+    "に従って"
+   ]
+  ],
+  "ja.gram.GF082": [
+   [
+    "一方で",
+    "一方"
+   ]
+  ],
+  "ja.gram.GF116": [
+   [
+    "てたまらなかった",
+    "てたまりませんでした"
+   ]
+  ],
+  "ja.gram.GF159": [
+   [
+    "一方です",
+    "一方だ"
+   ]
+  ],
+  "ja.gram.GF217": [
+   [
+    "と考えられます",
+    "と思われます"
+   ],
+   [
+    "と思われる",
+    "と考えられる"
+   ]
+  ],
+  "ja.gram.GF225": [
+   [
+    "ものだ",
+    "ものです"
+   ]
+  ],
+  "ja.gram.G215": [
+   [
+    "反面",
+    "一方で",
+    "一方"
+   ]
+  ],
+  "ja.gram.G094": [
+   [
+    "ずにはいられなかった",
+    "ないではいられなかった"
+   ],
+   [
+    "ずにはいられません",
+    "ないではいられません"
+   ],
+   [
+    "ずにはいられない",
+    "ないではいられない"
+   ],
+   [
+    "ずにはいられませんでした",
+    "ないではいられませんでした"
+   ]
+  ],
+  "ja.gram.G102": [
+   [
+    "わけにはいかなかった",
+    "わけにはいきませんでした"
+   ]
+  ],
+  "ja.gram.G274": [
+   [
+    "んで",
+    "ので"
+   ]
+  ],
+  "ja.gram.G106": [
+   [
+    "べきじゃない",
+    "べきではない"
+   ]
+  ],
+  "ja.gram.G133": [
+   [
+    "に決まってる",
+    "に決まっている"
+   ],
+   [
+    "に決まっています",
+    "に決まってます"
+   ]
+  ],
+  "ja.gram.G176": [
+   [
+    "に先立って",
+    "に先立ち"
+   ]
+  ],
+  "ja.gram.G002": [
+   [
+    "あまり",
+    "あまりに"
+   ]
+  ],
+  "ja.gram.G061": [
+   [
+    "にわたって",
+    "にわたり",
+    "に渡って",
+    "に渡り",
+    "に亘って",
+    "に亘り"
+   ]
+  ],
+  "ja.gram.G049": [
+   [
+    "次第で",
+    "次第では"
+   ]
+  ],
+  "ja.gram.G124": [
+   [
+    "とは限りません",
+    "とは限らない"
+   ]
+  ],
+  "ja.gram.G125": [
+   [
+    "ないことはない",
+    "なくはない"
+   ],
+   [
+    "ないことはありません",
+    "なくはありません"
+   ]
+  ],
+  "ja.gram.G177": [
+   [
+    "に伴い",
+    "に伴って"
+   ]
+  ],
+  "ja.gram.G204": [
+   [
+    "に反して",
+    "に反し"
+   ]
+  ],
+  "ja.gram.G258": [
+   [
+    "のではないだろうか",
+    "のではないでしょうか"
+   ],
+   [
+    "ではないだろうか",
+    "ではないでしょうか"
+   ]
+  ],
+  "ja.gram.G270": [
+   [
+    "てしまった",
+    "ちゃった"
+   ],
+   [
+    "てしまいました",
+    "ちゃいました"
+   ]
+  ],
+  "ja.gram.G025": [
+   [
+    "ながらも",
+    "ながら"
+   ]
+  ],
+  "ja.gram.G062": [
+   [
+    "を通じて",
+    "を通して"
+   ]
+  ],
+  "ja.gram.G092": [
+   [
+    "てたまらない",
+    "てたまりません"
+   ]
+  ],
+  "ja.gram.G191": [
+   [
+    "からすると",
+    "からすれば",
+    "から見て",
+    "から見ると"
+   ]
+  ],
+  "ja.gram.G230": [
+   [
+    "とされています",
+    "とされている",
+    "とされてる"
+   ],
+   [
+    "とされる",
+    "とされます"
+   ]
+  ],
+  "ja.gram.G265": [
+   [
+    "ておきます",
+    "ておく"
+   ],
+   [
+    "ておいた",
+    "ておきました"
+   ]
+  ],
+  "ja.gram.G050": [
+   [
+    "てからでないと",
+    "てからでなければ"
+   ]
+  ],
+  "ja.gram.G088": [
+   [
+    "に限る",
+    "に限ります"
+   ]
+  ],
+  "ja.gram.G222": [
+   [
+    "くらいなら",
+    "ぐらいなら"
+   ]
+  ],
+  "ja.gram.G282": [
+   [
+    "っていうか",
+    "というか",
+    "ていうか"
+   ]
+  ],
+  "ja.gram.G110": [
+   [
+    "までもない",
+    "までもありません"
+   ]
+  ],
+  "ja.gram.G123": [
+   [
+    "ものか",
+    "もんか"
+   ]
+  ],
+  "ja.gram.G139": [
+   [
+    "と考えられます",
+    "とみられます"
+   ],
+   [
+    "と考えられる",
+    "とみられる"
+   ],
+   [
+    "と考えられています",
+    "とみられています"
+   ]
+  ],
+  "ja.gram.G156": [
+   [
+    "づらい",
+    "にくい"
+   ]
+  ],
+  "ja.gram.G178": [
+   [
+    "につれて",
+    "にしたがって",
+    "に従って"
+   ]
+  ],
+  "ja.gram.G194": [
+   [
+    "といえば",
+    "というと",
+    "と言えば"
+   ]
+  ],
+  "ja.gram.G210": [
+   [
+    "はともかく",
+    "はさておき"
+   ]
+  ],
+  "ja.gram.G259": [
+   [
+    "と言える",
+    "といえる"
+   ],
+   [
+    "と言えます",
+    "といえます"
+   ]
+  ],
+  "ja.gram.G266": [
+   [
+    "てあります",
+    "てある"
+   ]
+  ],
+  "ja.gram.G284": [
+   [
+    "かな",
+    "かしら"
+   ]
+  ],
+  "ja.gram.G008": [
+   [
+    "ことだし",
+    "ことですし"
+   ]
+  ],
+  "ja.gram.G029": [
+   [
+    "わりには",
+    "わりに",
+    "割には",
+    "割に"
+   ]
+  ],
+  "ja.gram.G066": [
+   [
+    "ほどでもない",
+    "ほどではない"
+   ],
+   [
+    "ほどでもありません",
+    "ほどではありません"
+   ]
+  ],
+  "ja.gram.G074": [
+   [
+    "に加えて",
+    "に加え"
+   ]
+  ],
+  "ja.gram.G093": [
+   [
+    "てしょうがない",
+    "てしかたがない",
+    "てしかたない"
+   ],
+   [
+    "てしかたがありません",
+    "てしょうがありません"
+   ],
+   [
+    "てしょうがなかった",
+    "てしかたがなかった"
+   ]
+  ],
+  "ja.gram.G111": [
+   [
+    "ことはない",
+    "ことはありません"
+   ]
+  ],
+  "ja.gram.G141": [
+   [
+    "はずだ",
+    "はずです"
+   ]
+  ],
+  "ja.gram.G171": [
+   [
+    "つつあります",
+    "つつある"
+   ]
+  ],
+  "ja.gram.G195": [
+   [
+    "において",
+    "においては"
+   ]
+  ],
+  "ja.gram.G231": [
+   [
+    "と言われています",
+    "と言われている",
+    "と言われてる"
+   ]
+  ],
+  "ja.gram.G238": [
+   [
+    "ずに済みました",
+    "ずに済んだ",
+    "ずにすみました",
+    "ずにすんだ"
+   ]
+  ],
+  "ja.gram.G268": [
+   [
+    "てきました",
+    "てきた"
+   ]
+  ],
+  "ja.gram.G280": [
+   [
+    "もん",
+    "もの"
+   ]
+  ],
+  "ja.gram.G247": [
+   [
+    "なしには",
+    "なしに"
+   ]
+  ],
+  "ja.gram.G041": [
+   [
+    "増えようと",
+    "増えようが"
+   ],
+   [
+    "どうなろうと",
+    "どうなろうが"
+   ],
+   [
+    "降ろうが",
+    "降ろうと"
+   ],
+   [
+    "何と言おうと",
+    "何と言おうが"
+   ],
+   [
+    "混んでいようと",
+    "混んでいようが"
+   ],
+   [
+    "高かろうと",
+    "高かろうが"
+   ],
+   [
+    "失敗しようと",
+    "失敗しようが"
+   ],
+   [
+    "反対しようが",
+    "反対しようと"
+   ]
+  ],
+  "ja.gram.G100": [
+   [
+    "ざるを得ない",
+    "ざるをえない"
+   ],
+   [
+    "ざるを得ません",
+    "ざるをえません"
+   ]
+  ],
+  "ja.gram.G117": [
+   [
+    "かねます",
+    "かねる"
+   ]
+  ],
+  "ja.gram.G043": [
+   [
+    "ともなると",
+    "ともなれば"
+   ]
+  ],
+  "ja.gram.G090": [
+   [
+    "てやまない",
+    "てやみません"
+   ]
+  ],
+  "ja.gram.G132": [
+   [
+    "にほかならない",
+    "にほかなりません"
+   ]
+  ],
+  "ja.gram.G192": [
+   [
+    "にしてみれば",
+    "にしたら"
+   ]
+  ],
+  "ja.gram.G219": [
+   [
+    "に越したことはない",
+    "に越したことはありません",
+    "に越したことはございません"
+   ]
+  ],
+  "ja.gram.G033": [
+   [
+    "にせよ",
+    "にしろ",
+    "にしても"
+   ],
+   [
+    "にせよ玉露にせよ",
+    "にしろ玉露にしろ"
+   ],
+   [
+    "にしろしないにしろ",
+    "にせよしないにせよ"
+   ]
+  ],
+  "ja.gram.G104": [
+   [
+    "を余儀なくされた",
+    "を余儀なくされました"
+   ]
+  ],
+  "ja.gram.G118": [
+   [
+    "かねない",
+    "かねません"
+   ]
+  ],
+  "ja.gram.G158": [
+   [
+    "が早いか",
+    "や否や"
+   ]
+  ],
+  "ja.gram.G252": [
+   [
+    "ものがある",
+    "ものがあります"
+   ]
+  ],
+  "ja.gram.G137": [
+   [
+    "というものではない",
+    "というものではありません"
+   ],
+   [
+    "というものではありません",
+    "というものではございません"
+   ]
+  ],
+  "ja.gram.G253": [
+   [
+    "というものではない",
+    "というものではありません"
+   ],
+   [
+    "というものではありません",
+    "というものではございません"
+   ]
+  ],
+  "ja.gram.G180": [
+   [
+    "折に",
+    "折には"
+   ]
+  ],
+  "ja.gram.G009": [
+   [
+    "ゆえに",
+    "ゆえ",
+    "故に",
+    "故"
+   ]
+  ],
+  "ja.gram.G119": [
+   [
+    "得ない",
+    "えない"
+   ]
+  ],
+  "ja.gram.G040": [
+   [
+    "たら最後",
+    "たが最後"
+   ]
+  ],
+  "ja.gram.G026": [
+   [
+    "つつ",
+    "つつも"
+   ]
+  ],
+  "ja.gram.G096": [
+   [
+    "を禁じえない",
+    "を禁じ得ない"
+   ],
+   [
+    "を禁じえません",
+    "を禁じ得ません"
+   ],
+   [
+    "を禁じえなかった",
+    "を禁じ得なかった"
+   ],
+   [
+    "を禁じえませんでした",
+    "を禁じ得ませんでした"
+   ]
+  ],
+  "ja.gram.G143": [
+   [
+    "と言っても過言ではありません",
+    "といっても過言ではありません"
+   ],
+   [
+    "といっていい",
+    "と言っていい"
+   ]
+  ],
+  "ja.gram.G032": [
+   [
+    "かと思いきや",
+    "と思いきや"
+   ]
+  ],
+  "ja.gram.G181": [
+   [
+    "に至って",
+    "にいたって"
+   ],
+   [
+    "に至っては",
+    "にいたっては"
+   ]
+  ],
+  "ja.gram.G256": [
+   [
+    "ものではない",
+    "ものではありません",
+    "ものではないです",
+    "ものじゃない",
+    "ものではございません"
+   ]
+  ],
+  "ja.gram.G097": [
+   [
+    "かぎりだ",
+    "かぎりです",
+    "限りだ",
+    "限りです"
+   ],
+   [
+    "かぎりだった",
+    "かぎりでした",
+    "かぎりであった",
+    "限りだった",
+    "限りでした",
+    "限りであった"
+   ]
+  ],
+  "ja.gram.G136": [
+   [
+    "というものだ",
+    "というものです",
+    "というものである"
+   ]
+  ],
+  "ja.gram.G112": [
+   [
+    "には及ばない",
+    "には及びません"
+   ]
+  ],
+  "ja.gram.G046": [
+   [
+    "なくして",
+    "なくしては"
+   ]
+  ],
+  "ja.gram.G048": [
+   [
+    "いかんでは",
+    "いかんによっては"
+   ]
+  ],
+  "ja.gram.G098": [
+   [
+    "ことか",
+    "ことでしょうか",
+    "ことでしょう"
+   ]
+  ],
+  "ja.gram.G138": [
+   [
+    "ものと見られます",
+    "ものと思われます"
+   ],
+   [
+    "ものと見られる",
+    "ものと思われる"
+   ]
+  ],
+  "ja.gram.G257": [
+   [
+    "ものとします",
+    "ものとする"
+   ]
+  ],
+  "ja.gram.G087": [
+   [
+    "をおいてほかに",
+    "をおいて他に"
+   ]
+  ],
+  "ja.gram.G213": [
+   [
+    "いかんにかかわらず",
+    "いかんによらず",
+    "いかんに関わらず"
+   ]
+  ],
+  "ja.gram.G220": [
+   [
+    "に等しい",
+    "にひとしい"
+   ]
+  ],
+  "ja.gram.G261": [
+   [
+    "にほかなりません",
+    "に他なりません"
+   ],
+   [
+    "にほかならない",
+    "に他ならない"
+   ],
+   [
+    "にほかならなかった",
+    "に他ならなかった"
+   ]
+  ],
+  "ja.gram.GF053": [
+   [
+    "九時",
+    "9時"
+   ],
+   [
+    "八月十日",
+    "8月10日"
+   ],
+   [
+    "八百円",
+    "800円"
+   ],
+   [
+    "一万五千円",
+    "15000円",
+    "15,000円",
+    "1万5千円",
+    "1万5000円"
+   ],
+   [
+    "十五度",
+    "15度"
+   ],
+   [
+    "十歳",
+    "10歳",
+    "十才",
+    "10才"
+   ]
+  ],
+  "ja.gram.GF092": [
+   [
+    "十五日",
+    "15日"
+   ],
+   [
+    "三時",
+    "3時"
+   ]
+  ],
+  "ja.gram.GF111": [
+   [
+    "ほしい",
+    "欲しい"
+   ]
+  ],
+  "ja.gram.GF013": [
+   [
+    "そば",
+    "近く",
+    "側",
+    "傍"
+   ]
+  ],
+  "ja.gram.GF218": [
+   [
+    "よね",
+    "ね"
+   ]
+  ],
+  "ja.gram.GF054": [
+   [
+    "五枚",
+    "5枚"
+   ],
+   [
+    "二台",
+    "2台"
+   ],
+   [
+    "三つ",
+    "3つ"
+   ],
+   [
+    "二冊",
+    "2冊"
+   ],
+   [
+    "三回",
+    "3回"
+   ],
+   [
+    "一本",
+    "1本"
+   ]
+  ],
+  "ja.gram.GF074": [
+   [
+    "が",
+    "けど",
+    "けれど",
+    "けれども"
+   ]
+  ],
+  "ja.gram.GF017": [
+   [
+    "三人で",
+    "3人で"
+   ],
+   [
+    "一人で",
+    "1人で",
+    "ひとりで"
+   ]
+  ],
+  "ja.gram.GF032": [
+   [
+    "早く",
+    "速く"
+   ],
+   [
+    "きれいに",
+    "綺麗に"
+   ]
+  ],
+  "ja.gram.GF057": [
+   [
+    "三か月",
+    "3か月",
+    "三ヶ月",
+    "3ヶ月",
+    "三カ月",
+    "3カ月"
+   ],
+   [
+    "三時間",
+    "3時間"
+   ],
+   [
+    "二時間",
+    "2時間"
+   ],
+   [
+    "一時間",
+    "1時間"
+   ]
+  ],
+  "ja.gram.GF062": [
+   [
+    "から",
+    "ので"
+   ]
+  ],
+  "ja.gram.GF163": [
+   [
+    "あとで",
+    "後で"
+   ]
+  ],
+  "ja.gram.GF058": [
+   [
+    "ぜんぜん",
+    "全然"
+   ],
+   [
+    "ときどき",
+    "時々"
+   ],
+   [
+    "あまり",
+    "あんまり"
+   ]
+  ],
+  "ja.gram.GF199": [
+   [
+    "より",
+    "よりも"
+   ]
+  ],
+  "ja.gram.GF201": [
+   [
+    "のほうが",
+    "の方が"
+   ]
+  ],
+  "ja.gram.GF044": [
+   [
+    "こと",
+    "事"
+   ]
+  ],
+  "ja.gram.GF045": [
+   [
+    "見つかった",
+    "見つけた"
+   ],
+   [
+    "座っている",
+    "座ってる"
+   ]
+  ],
+  "ja.gram.GF061": [
+   [
+    "こういう",
+    "こんな",
+    "このような"
+   ],
+   [
+    "そんな",
+    "そういう",
+    "そのような"
+   ],
+   [
+    "どんな",
+    "どういう"
+   ]
+  ],
+  "ja.gram.GF063": [
+   [
+    "だから",
+    "それで",
+    "そのため",
+    "ですから",
+    "なので"
+   ]
+  ],
+  "ja.gram.GF146": [
+   [
+    "早く",
+    "速く"
+   ]
+  ],
+  "ja.gram.GF165": [
+   [
+    "とき",
+    "時"
+   ]
+  ],
+  "ja.gram.GF125": [
+   [
+    "ていない",
+    "てない",
+    "ていません"
+   ],
+   [
+    "ていません",
+    "ていない",
+    "てないです"
+   ],
+   [
+    "ていませんでした",
+    "ていなかった",
+    "てなかった"
+   ]
+  ],
+  "ja.gram.GF248": [
+   [
+    "てる",
+    "ている"
+   ],
+   [
+    "でる",
+    "でいる"
+   ]
+  ],
+  "ja.gram.GF041": [
+   [
+    "てくれない",
+    "てくれる",
+    "てもらえない"
+   ],
+   [
+    "ていただけませんか",
+    "てくださいませんか",
+    "ていただけますか",
+    "ていただけないでしょうか"
+   ],
+   [
+    "てもらえませんか",
+    "てくれませんか",
+    "てもらえますか"
+   ]
+  ],
+  "ja.gram.GF231": [
+   [
+    "ている",
+    "てる"
+   ]
+  ],
+  "ja.gram.GF065": [
+   [
+    "なので",
+    "だから"
+   ],
+   [
+    "ので",
+    "から"
+   ]
+  ],
+  "ja.gram.GF101": [
+   [
+    "それに",
+    "その上",
+    "さらに",
+    "そのうえ",
+    "しかも"
+   ]
+  ],
+  "ja.gram.GF136": [
+   [
+    "みたい",
+    "よう"
+   ]
+  ],
+  "ja.gram.GF138": [
+   [
+    "よう",
+    "みたい"
+   ]
+  ],
+  "ja.gram.GF151": [
+   [
+    "ほど",
+    "くらい",
+    "ぐらい"
+   ]
+  ],
+  "ja.gram.GF103": [
+   [
+    "しかも",
+    "そのうえ",
+    "その上",
+    "それに"
+   ]
+  ],
+  "ja.gram.GF055": [
+   [
+    "十五階",
+    "15階"
+   ],
+   [
+    "三番",
+    "3番"
+   ],
+   [
+    "一足",
+    "1足"
+   ],
+   [
+    "三羽",
+    "3羽"
+   ],
+   [
+    "二件",
+    "2件"
+   ],
+   [
+    "三杯",
+    "3杯"
+   ]
+  ],
+  "ja.gram.GF022": [
+   [
+    "おいしい",
+    "美味しい"
+   ]
+  ],
+  "ja.gram.GF023": [
+   [
+    "きれいな",
+    "綺麗な"
+   ],
+   [
+    "にぎやかな",
+    "賑やかな"
+   ]
+  ],
+  "ja.gram.GF034": [
+   [
+    "ください",
+    "下さい"
+   ]
+  ],
+  "ja.gram.GF029": [
+   [
+    "できなかった",
+    "出来なかった"
+   ]
+  ],
+  "ja.gram.GF030": [
+   [
+    "おもしろかった",
+    "面白かった"
+   ]
+  ],
+  "ja.gram.GF117": [
+   [
+    "ほうがいい",
+    "方がいい",
+    "ほうが良い",
+    "方が良い"
+   ]
+  ],
+  "ja.gram.GF147": [
+   [
+    "すぎ",
+    "過ぎ"
+   ]
+  ],
+  "ja.gram.GF211": [
+   [
+    "という",
+    "と言う",
+    "っていう"
+   ]
+  ],
+  "ja.gram.GF167": [
+   [
+    "あいだに",
+    "間に"
+   ],
+   [
+    "あいだ",
+    "間"
+   ]
+  ],
+  "ja.gram.GF066": [
+   [
+    "おいしくて",
+    "美味しくて"
+   ]
+  ],
+  "ja.gram.GF113": [
+   [
+    "ほしい",
+    "欲しい"
+   ],
+   [
+    "ほしかった",
+    "欲しかった"
+   ]
+  ],
+  "ja.gram.GF194": [
+   [
+    "とおりに",
+    "通りに"
+   ],
+   [
+    "とおり",
+    "通り"
+   ],
+   [
+    "どおり",
+    "通り"
+   ]
+  ],
+  "ja.gram.GF242": [
+   [
+    "ください",
+    "下さい"
+   ]
+  ],
+  "ja.gram.GF243": [
+   [
+    "ていただきました",
+    "て頂きました"
+   ],
+   [
+    "ていただけました",
+    "て頂けました"
+   ],
+   [
+    "てくださいました",
+    "て下さいました"
+   ]
+  ],
+  "ja.gram.GF090": [
+   [
+    "よかった",
+    "良かった"
+   ]
+  ],
+  "ja.gram.GF171": [
+   [
+    "たびに",
+    "度に"
+   ]
+  ],
+  "ja.gram.GF174": [
+   [
+    "てはじめて",
+    "て初めて"
+   ]
+  ],
+  "ja.gram.G081": [
+   [
+    "てはじめて",
+    "て初めて"
+   ]
+  ],
+  "ja.gram.GF185": [
+   [
+    "とともに",
+    "と共に"
+   ]
+  ],
+  "ja.gram.G179": [
+   [
+    "とともに",
+    "と共に"
+   ]
+  ],
+  "ja.gram.G216": [
+   [
+    "かわりに",
+    "代わりに"
+   ]
+  ],
+  "ja.gram.G241": [
+   [
+    "ごとく",
+    "如く"
+   ],
+   [
+    "ごとき",
+    "如き"
+   ]
+  ],
+  "ja.gram.G014": [
+   [
+    "からには",
+    "以上は"
+   ]
+  ],
+  "ja.gram.G077": [
+   [
+    "すら",
+    "さえ"
+   ]
+  ]
+ },
+ "unitMeaning": {
+  "ja.lexeme.発注": {
+   "en": [
+    "order",
+    "ordering",
+    "purchase order",
+    "place an order"
+   ],
+   "de": [
+    "bestellen",
+    "Auftrag"
+   ],
+   "zh": [
+    "订货",
+    "下单"
+   ]
+  },
+  "ja.lexeme.リードタイム": {
+   "en": [
+    "delivery time",
+    "turnaround time"
+   ],
+   "de": [
+    "Lieferzeit",
+    "Durchlaufzeit"
+   ],
+   "zh": [
+    "交货时间",
+    "前置时间"
+   ]
+  },
+  "ja.lexeme.入庫": {
+   "en": [
+    "goods receipt",
+    "receiving",
+    "stock in",
+    "warehousing"
+   ],
+   "de": [
+    "Wareneingang",
+    "einlagern"
+   ],
+   "zh": [
+    "入仓"
+   ]
+  },
+  "ja.lexeme.生産計画": {
+   "en": [
+    "production planning",
+    "production schedule"
+   ],
+   "de": [
+    "Produktionsplanung"
+   ],
+   "zh": [
+    "生产安排"
+   ]
+  },
+  "ja.lexeme.品質管理": {
+   "en": [
+    "quality management",
+    "QC"
+   ],
+   "de": [
+    "Qualitätskontrolle"
+   ],
+   "zh": [
+    "质量控制",
+    "品质管理"
+   ]
+  },
+  "ja.lexeme.規格外": {
+   "en": [
+    "out of spec",
+    "non-standard",
+    "substandard"
+   ],
+   "de": [
+    "nicht spezifikationsgerecht",
+    "Ausschuss"
+   ],
+   "zh": [
+    "不合格"
+   ]
+  },
+  "ja.lexeme.議事録": {
+   "en": [
+    "meeting minutes",
+    "minutes"
+   ],
+   "de": [
+    "Sitzungsprotokoll"
+   ],
+   "zh": [
+    "会议纪要"
+   ]
+  },
+  "ja.lexeme.お手数をおかけします": {
+   "en": [
+    "sorry to trouble you",
+    "sorry for the inconvenience",
+    "thank you for your trouble"
+   ],
+   "de": [
+    "entschuldigen Sie die Umstände",
+    "danke für Ihre Mühe"
+   ],
+   "zh": [
+    "麻烦您了"
+   ]
+  },
+  "ja.lexeme.為替": {
+   "en": [
+    "exchange rate",
+    "foreign exchange",
+    "currency exchange"
+   ],
+   "de": [
+    "Devisen",
+    "Wechselkurse"
+   ],
+   "zh": [
+    "汇率",
+    "外汇"
+   ]
+  },
+  "ja.lexeme.要因": {
+   "en": [
+    "cause",
+    "main cause",
+    "reason"
+   ],
+   "de": [
+    "Ursache",
+    "Grund"
+   ],
+   "zh": [
+    "原因"
+   ]
+  },
+  "ja.lexeme.迅速": {
+   "en": [
+    "quick",
+    "fast",
+    "prompt",
+    "rapid",
+    "speedy",
+    "quickly",
+    "promptly"
+   ],
+   "de": [
+    "rasch",
+    "zügig",
+    "prompt"
+   ],
+   "zh": [
+    "快速",
+    "迅速地"
+   ]
+  },
+  "ja.lexeme.見合わせる": {
+   "en": [
+    "put off",
+    "suspend",
+    "refrain from",
+    "hold back"
+   ],
+   "de": [
+    "verschieben",
+    "aussetzen",
+    "vorerst verzichten"
+   ],
+   "zh": [
+    "推迟",
+    "暂停"
+   ]
+  },
+  "ja.lexeme.手を打つ": {
+   "en": [
+    "take action",
+    "take steps",
+    "do something about it"
+   ],
+   "de": [
+    "etwas unternehmen",
+    "handeln"
+   ],
+   "zh": [
+    "想办法",
+    "采取对策"
+   ]
+  },
+  "ja.lexeme.納期": {
+   "en": [
+    "deadline",
+    "delivery date",
+    "due date"
+   ],
+   "de": [
+    "Lieferfrist",
+    "Liefertermin",
+    "Frist",
+    "Termin"
+   ],
+   "zh": [
+    "交期",
+    "期限"
+   ]
+  },
+  "ja.lexeme.調達先": {
+   "en": [
+    "supplier",
+    "source",
+    "vendor"
+   ],
+   "de": [
+    "Lieferant",
+    "Zulieferer"
+   ],
+   "zh": [
+    "供应商"
+   ]
+  },
+  "ja.lexeme.出庫": {
+   "en": [
+    "dispatch",
+    "shipping out",
+    "goods issue",
+    "issue"
+   ],
+   "de": [
+    "Warenausgang",
+    "auslagern"
+   ],
+   "zh": [
+    "出仓",
+    "发货"
+   ]
+  },
+  "ja.lexeme.工程": {
+   "en": [
+    "process",
+    "step",
+    "stage",
+    "production process"
+   ],
+   "de": [
+    "Arbeitsschritt",
+    "Schritt",
+    "Prozess",
+    "Arbeitsgang"
+   ],
+   "zh": [
+    "工艺",
+    "流程",
+    "步骤"
+   ]
+  },
+  "ja.lexeme.品質保証": {
+   "en": [
+    "QA"
+   ],
+   "de": [
+    "Qualitätsgarantie"
+   ],
+   "zh": [
+    "品质保证"
+   ]
+  },
+  "ja.lexeme.出荷判定": {
+   "en": [
+    "shipping decision",
+    "release for shipment",
+    "shipment release"
+   ],
+   "de": [
+    "Versandfreigabe",
+    "Freigabe"
+   ],
+   "zh": [
+    "出货决定"
+   ]
+  },
+  "ja.lexeme.議題": {
+   "en": [
+    "agenda",
+    "topic",
+    "item on the agenda"
+   ],
+   "de": [
+    "Thema",
+    "Tagesordnung"
+   ],
+   "zh": [
+    "议程",
+    "话题"
+   ]
+  },
+  "ja.lexeme.差し支えなければ": {
+   "en": [
+    "if you don't mind",
+    "if it's not a problem",
+    "if it is no trouble",
+    "if possible"
+   ],
+   "de": [
+    "wenn es Ihnen nichts ausmacht",
+    "wenn möglich"
+   ],
+   "zh": [
+    "如果不介意的话",
+    "方便的话"
+   ]
+  },
+  "ja.lexeme.決算": {
+   "en": [
+    "closing of accounts",
+    "financial statements",
+    "annual accounts",
+    "earnings"
+   ],
+   "de": [
+    "Abschluss",
+    "Bilanz",
+    "Geschäftszahlen"
+   ],
+   "zh": [
+    "结算",
+    "财报"
+   ]
+  },
+  "ja.lexeme.前提": {
+   "en": [
+    "assumption",
+    "precondition",
+    "prerequisite"
+   ],
+   "de": [
+    "Annahme",
+    "Prämisse"
+   ],
+   "zh": [
+    "先决条件"
+   ]
+  },
+  "ja.lexeme.円滑": {
+   "en": [
+    "smoothly",
+    "without problems"
+   ],
+   "de": [
+    "glatt",
+    "problemlos"
+   ],
+   "zh": [
+    "顺畅"
+   ]
+  },
+  "ja.lexeme.取り寄せる": {
+   "en": [
+    "order",
+    "get in",
+    "have sent"
+   ],
+   "de": [
+    "anfordern",
+    "kommen lassen"
+   ],
+   "zh": [
+    "调货",
+    "订购"
+   ]
+  },
+  "ja.lexeme.目処が立つ": {
+   "en": [
+    "be in sight",
+    "see the end",
+    "be on track",
+    "have a prospect"
+   ],
+   "de": [
+    "in Sicht sein",
+    "absehbar sein"
+   ],
+   "zh": [
+    "有头绪",
+    "有着落"
+   ]
+  },
+  "ja.lexeme.見積もり": {
+   "en": [
+    "quote",
+    "estimation"
+   ],
+   "de": [
+    "Kostenschätzung",
+    "Schätzung"
+   ],
+   "zh": [
+    "估算"
+   ]
+  },
+  "ja.lexeme.仕入れ値": {
+   "en": [
+    "cost price",
+    "buying price",
+    "wholesale price"
+   ],
+   "de": [
+    "Einkaufskosten",
+    "Großhandelspreis"
+   ],
+   "zh": [
+    "进货价"
+   ]
+  },
+  "ja.lexeme.棚卸し": {
+   "en": [
+    "inventory",
+    "stock count",
+    "stocktake",
+    "take stock"
+   ],
+   "de": [
+    "Bestandsaufnahme"
+   ],
+   "zh": [
+    "盘货",
+    "清点库存"
+   ]
+  },
+  "ja.lexeme.半製品": {
+   "en": [
+    "semi-finished goods",
+    "work in progress",
+    "half-finished product"
+   ],
+   "de": [
+    "Halbfabrikat",
+    "Zwischenprodukt"
+   ],
+   "zh": [
+    "半制品"
+   ]
+  },
+  "ja.lexeme.抜き取り検査": {
+   "en": [
+    "spot check",
+    "random inspection",
+    "sample inspection"
+   ],
+   "de": [
+    "Stichprobe",
+    "Stichprobenkontrolle"
+   ],
+   "zh": [
+    "抽检"
+   ]
+  },
+  "ja.lexeme.自主回収": {
+   "en": [
+    "recall",
+    "product recall"
+   ],
+   "de": [
+    "Rückruf",
+    "Rückrufaktion"
+   ],
+   "zh": [
+    "召回"
+   ]
+  },
+  "ja.lexeme.茶葉": {
+   "en": [
+    "tea leaf",
+    "leaf tea"
+   ],
+   "de": [
+    "Teeblatt"
+   ]
+  },
+  "ja.lexeme.了承": {
+   "en": [
+    "approval",
+    "agreement",
+    "consent",
+    "OK",
+    "understanding"
+   ],
+   "de": [
+    "Zustimmung",
+    "Einwilligung",
+    "Verständnis"
+   ],
+   "zh": [
+    "同意",
+    "认可"
+   ]
+  },
+  "ja.lexeme.収益": {
+   "en": [
+    "profit",
+    "revenue",
+    "income",
+    "returns"
+   ],
+   "de": [
+    "Gewinn",
+    "Einnahmen",
+    "Erlös"
+   ],
+   "zh": [
+    "利润",
+    "盈利"
+   ]
+  },
+  "ja.lexeme.根拠": {
+   "en": [
+    "reason",
+    "evidence",
+    "basis"
+   ],
+   "de": [
+    "Begründung",
+    "Grund",
+    "Beweis"
+   ],
+   "zh": [
+    "依据",
+    "理由"
+   ]
+  },
+  "ja.lexeme.速やか": {
+   "en": [
+    "quick",
+    "swift",
+    "promptly",
+    "quickly",
+    "without delay"
+   ],
+   "de": [
+    "schnell",
+    "umgehend",
+    "unverzüglich"
+   ],
+   "zh": [
+    "尽快",
+    "迅速地"
+   ]
+  },
+  "ja.lexeme.割り当てる": {
+   "en": [
+    "assign",
+    "allot",
+    "distribute"
+   ],
+   "de": [
+    "zuteilen",
+    "verteilen"
+   ],
+   "zh": [
+    "分派",
+    "分配给"
+   ]
+  }
+ },
+ "meaning": {
+  "ja.lexeme.入庫#1": {
+   "en": [
+    "come into stock",
+    "arrive in stock",
+    "in stock"
+   ],
+   "de": [
+    "einlagern",
+    "eingelagert"
+   ]
+  },
+  "ja.lexeme.入庫#2": {
+   "en": [
+    "arrive in stock",
+    "come into stock"
+   ],
+   "de": [
+    "einlagern",
+    "eingelagert"
+   ]
+  },
+  "ja.lexeme.入庫#3": {
+   "en": [
+    "receive into the warehouse",
+    "received",
+    "receive"
+   ],
+   "de": [
+    "einlagern",
+    "eingelagert"
+   ]
+  },
+  "ja.lexeme.入庫#4": {
+   "en": [
+    "in the warehouse",
+    "put into the warehouse"
+   ],
+   "de": [
+    "einlagern",
+    "eingelagert"
+   ]
+  },
+  "ja.lexeme.入庫#5": {
+   "de": [
+    "Wareneingangsbuchung",
+    "Wareneingang"
+   ]
+  },
+  "ja.lexeme.入庫#6": {
+   "en": [
+    "take in",
+    "taking in"
+   ],
+   "de": [
+    "einlagern",
+    "eingelagert"
+   ]
+  },
+  "ja.lexeme.お手数をおかけします#1": {
+   "de": [
+    "danke für die Mühe"
+   ],
+   "zh": [
+    "麻烦你了"
+   ]
+  },
+  "ja.lexeme.お手数をおかけします#6": {
+   "en": [
+    "we apologise for the inconvenience",
+    "apologise for the inconvenience",
+    "sorry for the inconvenience"
+   ]
+  },
+  "ja.lexeme.要因#2": {
+   "de": [
+    "Hauptgrund"
+   ]
+  },
+  "ja.lexeme.要因#5": {
+   "en": [
+    "cause"
+   ],
+   "de": [
+    "Ursache"
+   ]
+  },
+  "ja.lexeme.見合わせる#1": {
+   "de": [
+    "aussetzen",
+    "vorerst aussetzen"
+   ]
+  },
+  "ja.lexeme.見合わせる#2": {
+   "en": [
+    "holding off",
+    "hold off on"
+   ],
+   "de": [
+    "sich zurückhalten",
+    "zurückhalten"
+   ]
+  },
+  "ja.lexeme.見合わせる#3": {
+   "zh": [
+    "先算了",
+    "暂停"
+   ]
+  },
+  "ja.lexeme.見合わせる#4": {
+   "de": [
+    "absagen",
+    "verzichten"
+   ],
+   "zh": [
+    "不参加"
+   ]
+  },
+  "ja.lexeme.見合わせる#5": {
+   "de": [
+    "vorerst nicht",
+    "verzichten"
+   ],
+   "zh": [
+    "先不"
+   ]
+  },
+  "ja.lexeme.見合わせる#6": {
+   "en": [
+    "held off",
+    "hold off on"
+   ],
+   "de": [
+    "vorerst nicht",
+    "verzichten"
+   ],
+   "zh": [
+    "暂时不"
+   ]
+  },
+  "ja.lexeme.手を打つ#1": {
+   "en": [
+    "take some measures"
+   ],
+   "zh": [
+    "采取点措施"
+   ]
+  },
+  "ja.lexeme.手を打つ#3": {
+   "de": [
+    "gegensteuern"
+   ]
+  },
+  "ja.lexeme.手を打つ#4": {
+   "en": [
+    "take early measures"
+   ],
+   "de": [
+    "Maßnahmen treffen"
+   ]
+  },
+  "ja.lexeme.手を打つ#6": {
+   "en": [
+    "taken measures"
+   ],
+   "de": [
+    "Maßnahmen ergriffen"
+   ],
+   "zh": [
+    "采取了措施"
+   ]
+  },
+  "ja.lexeme.納期#4": {
+   "en": [
+    "delivery time",
+    "delivery times"
+   ],
+   "de": [
+    "Lieferzeit",
+    "Lieferzeiten"
+   ]
+  },
+  "ja.lexeme.納期#6": {
+   "de": [
+    "Abgabefrist"
+   ]
+  },
+  "ja.lexeme.調達先#2": {
+   "en": [
+    "supplier"
+   ]
+  },
+  "ja.lexeme.調達先#5": {
+   "zh": [
+    "采购渠道"
+   ]
+  },
+  "ja.lexeme.出庫#2": {
+   "en": [
+    "ship out",
+    "ship anything out"
+   ]
+  },
+  "ja.lexeme.出庫#3": {
+   "de": [
+    "Warenausgabe"
+   ]
+  },
+  "ja.lexeme.出庫#4": {
+   "en": [
+    "ship out",
+    "ship it out"
+   ]
+  },
+  "ja.lexeme.出庫#7": {
+   "en": [
+    "ship out",
+    "shipping goods out"
+   ]
+  },
+  "ja.lexeme.出庫#8": {
+   "en": [
+    "ship out",
+    "shipping goods out"
+   ],
+   "de": [
+    "auslagern",
+    "ausgelagert"
+   ]
+  },
+  "ja.lexeme.工程#1": {
+   "de": [
+    "Herstellungsprozess"
+   ]
+  },
+  "ja.lexeme.工程#2": {
+   "de": [
+    "Verpackungsschritt"
+   ]
+  },
+  "ja.lexeme.工程#5": {
+   "en": [
+    "schedule",
+    "work schedule"
+   ],
+   "de": [
+    "Zeitplan"
+   ]
+  },
+  "ja.lexeme.工程#6": {
+   "de": [
+    "Herstellungsprozess"
+   ]
+  },
+  "ja.lexeme.品質管理#5": {
+   "de": [
+    "Qualitätskontrolle"
+   ]
+  },
+  "ja.lexeme.規格外#1": {
+   "de": [
+    "nicht der Norm entsprechend",
+    "nicht normgerecht"
+   ],
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.規格外#2": {
+   "de": [
+    "außerhalb der Norm",
+    "nicht normgerecht"
+   ],
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.規格外#3": {
+   "de": [
+    "nicht spezifikationsgerecht",
+    "nicht der Spezifikation entsprechend"
+   ],
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.規格外#4": {
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.規格外#5": {
+   "de": [
+    "nicht normgerecht"
+   ],
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.規格外#6": {
+   "de": [
+    "nicht der Norm entsprechend",
+    "nicht normgerecht"
+   ],
+   "zh": [
+    "不合规格"
+   ]
+  },
+  "ja.lexeme.抹茶#3": {
+   "de": [
+    "Matcha-Exporte"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#1": {
+   "en": [
+    "if it's not a problem"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#2": {
+   "en": [
+    "if it's not a problem"
+   ],
+   "de": [
+    "wenn es keine Umstände macht"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#3": {
+   "en": [
+    "if it is not a problem"
+   ],
+   "de": [
+    "wenn es Ihnen keine Umstände bereitet",
+    "wenn es keine Umstände macht"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#4": {
+   "en": [
+    "if it's not a problem"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#5": {
+   "de": [
+    "wenn ich fragen darf"
+   ]
+  },
+  "ja.lexeme.差し支えなければ#6": {
+   "en": [
+    "if it is no inconvenience"
+   ],
+   "de": [
+    "wenn es Ihnen recht ist"
+   ],
+   "zh": [
+    "如果您不介意"
+   ]
+  },
+  "ja.lexeme.決算#2": {
+   "en": [
+    "closing period",
+    "closing"
+   ],
+   "de": [
+    "Abschlusszeitraum",
+    "Abschluss"
+   ]
+  },
+  "ja.lexeme.決算#4": {
+   "de": [
+    "Unternehmenszahlen"
+   ]
+  },
+  "ja.lexeme.決算#5": {
+   "en": [
+    "year-end accounts",
+    "accounts"
+   ]
+  },
+  "ja.lexeme.前提#3": {
+   "de": [
+    "vorausgesetzt"
+   ]
+  },
+  "ja.lexeme.前提#6": {
+   "de": [
+    "Grundannahme"
+   ]
+  },
+  "ja.lexeme.取り寄せる#1": {
+   "de": [
+    "kommen lassen"
+   ],
+   "zh": [
+    "调过来"
+   ]
+  },
+  "ja.lexeme.取り寄せる#2": {
+   "en": [
+    "sent for",
+    "send for"
+   ]
+  },
+  "ja.lexeme.取り寄せる#3": {
+   "en": [
+    "ordering",
+    "order online"
+   ]
+  },
+  "ja.lexeme.取り寄せる#4": {
+   "en": [
+    "ordering",
+    "order some"
+   ],
+   "zh": [
+    "订来"
+   ]
+  },
+  "ja.lexeme.取り寄せる#5": {
+   "zh": [
+    "调取"
+   ]
+  },
+  "ja.lexeme.取り寄せる#6": {
+   "en": [
+    "ordered"
+   ]
+  },
+  "ja.lexeme.目処が立つ#1": {
+   "en": [
+    "on track"
+   ],
+   "de": [
+    "absehbar"
+   ],
+   "zh": [
+    "有望"
+   ]
+  },
+  "ja.lexeme.目処が立つ#2": {
+   "de": [
+    "absehbar"
+   ]
+  },
+  "ja.lexeme.目処が立つ#3": {
+   "en": [
+    "can tell",
+    "tell"
+   ],
+   "de": [
+    "absehbar"
+   ],
+   "zh": [
+    "看得出"
+   ]
+  },
+  "ja.lexeme.目処が立つ#4": {
+   "en": [
+    "be expected",
+    "expected"
+   ],
+   "de": [
+    "absehbar"
+   ],
+   "zh": [
+    "有望"
+   ]
+  },
+  "ja.lexeme.目処が立つ#5": {
+   "en": [
+    "prospect",
+    "there is a prospect"
+   ],
+   "de": [
+    "absehbar"
+   ]
+  },
+  "ja.lexeme.目処が立つ#6": {
+   "en": [
+    "in sight"
+   ],
+   "de": [
+    "absehbar"
+   ]
+  },
+  "ja.lexeme.棚卸し#1": {
+   "en": [
+    "take stock",
+    "took stock"
+   ]
+  },
+  "ja.lexeme.棚卸し#6": {
+   "en": [
+    "take stock",
+    "took stock"
+   ]
+  },
+  "ja.lexeme.半製品#1": {
+   "en": [
+    "semi-finished piece",
+    "semi-finished pieces"
+   ],
+   "de": [
+    "Halbfertigstück",
+    "Halbfertigstücke"
+   ]
+  },
+  "ja.lexeme.半製品#6": {
+   "en": [
+    "semi-finished piece",
+    "semi-finished pieces"
+   ],
+   "de": [
+    "halbfertig",
+    "halbfertige Holzarbeit"
+   ]
+  },
+  "ja.lexeme.了承#1": {
+   "de": [
+    "zustimmen",
+    "zugestimmt"
+   ]
+  },
+  "ja.lexeme.了承#3": {
+   "en": [
+    "note",
+    "please note"
+   ]
+  },
+  "ja.lexeme.了承#4": {
+   "en": [
+    "agree",
+    "agreed"
+   ],
+   "de": [
+    "einverstanden"
+   ]
+  },
+  "ja.lexeme.了承#5": {
+   "de": [
+    "zustimmen",
+    "zugestimmt"
+   ]
+  },
+  "ja.lexeme.了承#6": {
+   "en": [
+    "agree",
+    "agreed"
+   ],
+   "de": [
+    "zustimmen",
+    "zugestimmt"
+   ]
+  },
+  "ja.lexeme.収益#7": {
+   "en": [
+    "money",
+    "bring in money"
+   ]
+  },
+  "ja.lexeme.リードタイム#4": {
+   "zh": [
+    "周期"
+   ]
+  },
+  "ja.lexeme.リードタイム#5": {
+   "de": [
+    "Zeit von der Bestellung bis zur Lieferung"
+   ],
+   "zh": [
+    "周期"
+   ]
+  },
+  "ja.lexeme.リードタイム#6": {
+   "de": [
+    "Transportzeit"
+   ],
+   "zh": [
+    "运输周期",
+    "周期"
+   ]
+  },
+  "ja.lexeme.品質保証#3": {
+   "de": [
+    "Qualitätssiegel"
+   ]
+  },
+  "ja.lexeme.出荷判定#3": {
+   "de": [
+    "Freigabeprüfung"
+   ]
+  },
+  "ja.lexeme.碾茶#6": {
+   "de": [
+    "Tencha-Ernte"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#1": {
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#2": {
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#3": {
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#4": {
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#5": {
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.抜き取り検査#6": {
+   "de": [
+    "stichprobenartig prüfen",
+    "stichprobenartig"
+   ],
+   "zh": [
+    "抽样检验"
+   ]
+  },
+  "ja.lexeme.自主回収#6": {
+   "de": [
+    "freiwillig zurückrufen",
+    "zurückgerufen"
+   ]
+  },
+  "ja.lexeme.根拠#2": {
+   "de": [
+    "Anhaltspunkt"
+   ]
+  },
+  "ja.lexeme.根拠#3": {
+   "de": [
+    "worauf wir unser Urteil stützen",
+    "stützen"
+   ]
+  },
+  "ja.lexeme.根拠#5": {
+   "de": [
+    "Anhaltspunkt"
+   ]
+  },
+  "ja.lexeme.根拠#6": {
+   "de": [
+    "beruhen",
+    "worauf etwas beruht"
+   ]
+  },
+  "ja.lexeme.速やか#1": {
+   "de": [
+    "prompt"
+   ]
+  },
+  "ja.lexeme.割り当てる#1": {
+   "de": [
+    "verteilen",
+    "verteilt"
+   ]
+  },
+  "ja.lexeme.割り当てる#2": {
+   "de": [
+    "zuteilen",
+    "teilt zu"
+   ]
+  },
+  "ja.lexeme.割り当てる#4": {
+   "de": [
+    "zuteilen",
+    "teilen zu"
+   ]
+  },
+  "ja.lexeme.割り当てる#5": {
+   "de": [
+    "verteilen",
+    "verteilt"
+   ]
+  },
+  "ja.lexeme.割り当てる#6": {
+   "de": [
+    "zuteilen",
+    "zugeteilt"
+   ],
+   "zh": [
+    "分给"
+   ]
+  },
+  "ja.lexeme.発注#2": {
+   "zh": [
+    "订购"
+   ]
+  },
+  "ja.lexeme.発注#3": {
+   "zh": [
+    "订",
+    "订购"
+   ]
+  },
+  "ja.lexeme.発注#4": {
+   "zh": [
+    "订购"
+   ]
+  },
+  "ja.lexeme.発注#5": {
+   "zh": [
+    "订购"
+   ]
+  },
+  "ja.lexeme.発注#6": {
+   "zh": [
+    "订",
+    "订购"
+   ]
+  },
+  "ja.lexeme.議事録#6": {
+   "zh": [
+    "纪要",
+    "会议纪要"
+   ]
+  }
+ }
+}

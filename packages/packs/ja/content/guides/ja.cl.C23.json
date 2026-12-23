@@ -1,0 +1,2423 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C23",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Basic particles and “there is”",
+  "de": "Grundpartikeln und „es gibt“",
+  "zh": "基本助词与存在句"
+ },
+ "purpose": {
+  "en": "The small words after nouns that show who does what, where and when, plus です, ある and いる.",
+  "de": "Die kleinen Wörter nach Nomen zeigen, wer was wo und wann tut. Dazu です, ある und いる.",
+  "zh": "名词后的助词说明谁、做什么、何时何地；还有です、ある、いる。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Particle",
+    "de": "Partikel",
+    "zh": "助词"
+   },
+   {
+    "en": "Job",
+    "de": "Aufgabe",
+    "zh": "作用"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "は"
+    },
+    {
+     "en": "topic",
+     "de": "Thema",
+     "zh": "话题"
+    }
+   ],
+   [
+    {
+     "tl": "が"
+    },
+    {
+     "en": "who / what exactly",
+     "de": "genau wer / was",
+     "zh": "指明是谁、什么"
+    }
+   ],
+   [
+    {
+     "tl": "を"
+    },
+    {
+     "en": "object, route",
+     "de": "Objekt, Weg",
+     "zh": "对象、经过处"
+    }
+   ],
+   [
+    {
+     "tl": "に"
+    },
+    {
+     "en": "point: time, goal, where it is",
+     "de": "Punkt: Zeit, Ziel, Standort",
+     "zh": "时间、目的地、所在"
+    }
+   ],
+   [
+    {
+     "tl": "で"
+    },
+    {
+     "en": "place of action, means",
+     "de": "Handlungsort, Mittel",
+     "zh": "动作场所、手段"
+    }
+   ],
+   [
+    {
+     "tl": "へ"
+    },
+    {
+     "en": "direction",
+     "de": "Richtung",
+     "zh": "方向"
+    }
+   ],
+   [
+    {
+     "tl": "の"
+    },
+    {
+     "en": "noun + noun",
+     "de": "Nomen + Nomen",
+     "zh": "名词接名词"
+    }
+   ],
+   [
+    {
+     "tl": "も"
+    },
+    {
+     "en": "also",
+     "de": "auch",
+     "zh": "也"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF001",
+   "label": "N1はN2です",
+   "gist": {
+    "en": "Say what or who something is, politely.",
+    "de": "Höflich sagen, was oder wer etwas ist.",
+    "zh": "礼貌地说明某人或某物是什么。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "です closes a noun sentence: job, identity, content.",
+     "de": "です schließt einen Nomensatz: Beruf, Identität, Inhalt.",
+     "zh": "です用在名词句末：职业、身份、内容。"
+    },
+    {
+     "en": "Verbs need no です: 行きます, not 行くです.",
+     "de": "Verben brauchen kein です: 行きます, nicht 行くです.",
+     "zh": "动词后不加です：说行きます，不说行くです。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF001#2",
+     "tl": "明日の会議の場所は、二階の部屋です。",
+     "tr": {
+      "en": "Tomorrow's meeting is in the room on the second floor.",
+      "de": "Die Besprechung morgen ist im Raum im ersten Stock.",
+      "zh": "明天开会的地点是二楼的房间。"
+     },
+     "clip": "d2ceb88ae033af225d2293037e0d9313"
+    },
+    {
+     "ctx": "ja.gram.GF001#3",
+     "tl": "田中さんの趣味は、料理と旅行ですよ。",
+     "tr": {
+      "en": "Tanaka's hobbies are cooking and travelling, you know.",
+      "de": "Tanakas Hobbys sind Kochen und Reisen, weißt du.",
+      "zh": "田中的爱好是做饭和旅行哦。"
+     },
+     "clip": "b0cfc03de92b9fa20547df571a9319ef"
+    },
+    {
+     "ctx": "ja.gram.GF001#4",
+     "tl": "その店のおすすめは、魚の料理です。",
+     "tr": {
+      "en": "That restaurant's recommendation is the fish dish.",
+      "de": "Die Empfehlung des Lokals ist das Fischgericht.",
+      "zh": "那家店的推荐菜是鱼料理。"
+     },
+     "clip": "96a2f0bd159f5dc8fa4a7f8dac1644de"
+    }
+   ],
+   "match": [
+    "です"
+   ],
+   "mistake": {
+    "wrong": "田中さんは医者だです。",
+    "right": "田中さんは医者です。",
+    "why": {
+     "en": "だ and です are the plain and polite form of the same word. Use one of them.",
+     "de": "だ und です sind dasselbe Wort, neutral und höflich. Nimm nur eines.",
+     "zh": "だ和です是同一个词的简体和礼貌体，只能用一个。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF215",
+    "label": "である",
+    "text": {
+     "en": "である is the written form for reports and essays; です is what you say politely.",
+     "de": "である ist die Schriftform für Berichte und Aufsätze; です sagt man höflich.",
+     "zh": "である是报告、论文的书面语；です是礼貌的说法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF002",
+   "label": "Nは",
+   "gist": {
+    "en": "は names what the sentence is about.",
+    "de": "は nennt, worum es im Satz geht.",
+    "zh": "は提出句子谈论的话题。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Set the topic first, then say something about it.",
+     "de": "Erst das Thema nennen, dann etwas darüber sagen.",
+     "zh": "先提出话题，再对它加以说明。"
+    },
+    {
+     "en": "は can stand for が or を, or follow に, で and others.",
+     "de": "は kann が oder を ersetzen oder nach に, で usw. stehen.",
+     "zh": "は可代替が、を，也可接在に、で等之后。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF002#1",
+     "tl": "今月、野菜の値段は少し高いです。",
+     "tr": {
+      "en": "This month, vegetable prices are a little high.",
+      "de": "Diesen Monat sind die Gemüsepreise etwas hoch.",
+      "zh": "这个月蔬菜的价格有点高。"
+     },
+     "clip": "463cb89bd71706a8b37ef5f0bc374964"
+    },
+    {
+     "ctx": "ja.gram.GF002#4",
+     "tl": "すみません、明日の午後は予約できますか。",
+     "tr": {
+      "en": "Excuse me, can I book an appointment for tomorrow afternoon?",
+      "de": "Entschuldigung, kann ich für morgen Nachmittag einen Termin bekommen?",
+      "zh": "不好意思，明天下午可以预约吗？"
+     },
+     "clip": "9e62f3c04af78b10c81d79ad4fedbe9c"
+    },
+    {
+     "ctx": "ja.gram.GF002#5",
+     "tl": "このかばん、色はいいけど、ちょっと重い。",
+     "tr": {
+      "en": "This bag has a nice colour, but it is a bit heavy.",
+      "de": "Die Farbe dieser Tasche ist schön, aber sie ist etwas schwer.",
+      "zh": "这个包颜色不错，但有点重。"
+     },
+     "clip": "d0cad8f87caafe6846c8e3bf6cb17386"
+    }
+   ],
+   "match": [
+    "は"
+   ],
+   "mistake": {
+    "wrong": "誰はこの部屋を予約しましたか。",
+    "right": "この部屋は誰が予約しましたか。",
+    "why": {
+     "en": "A question word asks for something unknown, so it cannot be the topic. Use が.",
+     "de": "Ein Fragewort fragt nach Unbekanntem und kann kein Thema sein. Nimm が.",
+     "zh": "疑问词指未知的内容，不能当话题，要用が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF003",
+    "label": "が",
+    "text": {
+     "en": "は: “as for this …”. が: “this one is the one that …”.",
+     "de": "は: „was das angeht …“. が: „genau das ist es, das …“.",
+     "zh": "は：“说到这个……”；が：“正是这个……”。"
+    }
+   },
+   "note": {
+    "en": "As a particle, は is read “wa”.",
+    "de": "Als Partikel wird は „wa“ gelesen.",
+    "zh": "は作助词时读作“wa”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF003",
+   "label": "Nが",
+   "gist": {
+    "en": "が picks out who or what it is, often as new information.",
+    "de": "が hebt hervor, wer oder was es ist, oft als neue Info.",
+    "zh": "が点明“是谁、是什么”，常带出新信息。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Question words as subject take が, and so does the answer.",
+     "de": "Fragewörter als Subjekt nehmen が, die Antwort auch.",
+     "zh": "疑问词作主语用が，回答也用が。"
+    },
+    {
+     "en": "Something you notice just now: 電車が来ました。",
+     "de": "Etwas, das man gerade bemerkt: 電車が来ました。",
+     "zh": "描述刚注意到的事：電車が来ました。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF003#3",
+     "tl": "このお店では、どのお茶が一番人気ですか。",
+     "tr": {
+      "en": "Which tea is the most popular in this shop?",
+      "de": "Welcher Tee ist in diesem Laden am beliebtesten?",
+      "zh": "这家店哪种茶最受欢迎？"
+     },
+     "clip": "7bc5d6b43b59c78e2eb2601995770a92"
+    },
+    {
+     "ctx": "ja.gram.GF003#5",
+     "tl": "駅に着くと、ちょうど電車が来ました。",
+     "tr": {
+      "en": "When I got to the station, a train was just arriving.",
+      "de": "Als ich am Bahnhof ankam, kam gerade ein Zug.",
+      "zh": "我一到车站，电车正好来了。"
+     },
+     "clip": "2d5f9b23c5b325c05ce7b4ddccca102e"
+    },
+    {
+     "ctx": "ja.gram.GF003#7",
+     "tl": "どの電車が空港に行きますか。",
+     "tr": {
+      "en": "Which train goes to the airport?",
+      "de": "Welcher Zug fährt zum Flughafen?",
+      "zh": "哪趟电车去机场？"
+     },
+     "clip": "be5e0497fbf9d5e1d1c1060c18812f53"
+    }
+   ],
+   "match": [
+    "が"
+   ],
+   "mistake": {
+    "wrong": "どのお茶は一番人気ですか。",
+    "right": "どのお茶が一番人気ですか。",
+    "why": {
+     "en": "どの… asks which one; the unknown item is marked with が, never は.",
+     "de": "どの… fragt „welches“; das Gesuchte bekommt が, nie は.",
+     "zh": "どの……问“哪一个”，未知的部分用が，不用は。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF002",
+    "label": "は",
+    "text": {
+     "en": "は sets the frame; the news comes after it. With が the news is the noun before it.",
+     "de": "Bei は folgt das Neue danach, bei が ist es das Nomen davor.",
+     "zh": "は之后是新信息；用が时，新信息是が前面的名词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF004",
+   "label": "Nを",
+   "gist": {
+    "en": "を marks the thing acted on, or the place you move through.",
+    "de": "を markiert das Objekt oder den Ort, durch den man sich bewegt.",
+    "zh": "を表示动作对象，或移动时经过的场所。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The thing acted on: ゲームを買う (buy a game).",
+     "de": "Die Sache, um die es geht: ゲームを買う (ein Spiel kaufen).",
+     "zh": "动作对象：ゲームを買う（买游戏）。"
+    },
+    {
+     "en": "The way you pass: 橋を渡る (cross the bridge).",
+     "de": "Die Strecke, die man nimmt: 橋を渡る (über die Brücke gehen).",
+     "zh": "经过的地方：橋を渡る（过桥）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF004#1",
+     "tl": "日曜日は、家族で川のそばの道を歩きました。",
+     "tr": {
+      "en": "On Sunday, I walked along the road by the river with my family.",
+      "de": "Am Sonntag bin ich mit meiner Familie den Weg am Fluss entlanggegangen.",
+      "zh": "星期天，我和家人沿着河边的路散步了。"
+     },
+     "clip": "9fe18e042053fcd0d3103a862a5f2b50"
+    },
+    {
+     "ctx": "ja.gram.GF004#2",
+     "tl": "昨日、新しいゲームを買ったよ。",
+     "tr": {
+      "en": "I bought a new game yesterday.",
+      "de": "Ich habe gestern ein neues Spiel gekauft.",
+      "zh": "我昨天买了个新游戏。"
+     },
+     "clip": "56cc3b586da6a1793c4c808f900e71f2"
+    },
+    {
+     "ctx": "ja.gram.GF004#5",
+     "tl": "午後、トラックが荷物を運ぶって。",
+     "tr": {
+      "en": "Apparently a truck will carry the goods this afternoon.",
+      "de": "Angeblich bringt heute Nachmittag ein Lkw die Ware.",
+      "zh": "听说下午卡车会来运货。"
+     },
+     "clip": "13308973d2a4e88a07420bef547e1b59"
+    }
+   ],
+   "match": [
+    "を"
+   ],
+   "mistake": {
+    "wrong": "毎朝、公園に散歩します。",
+    "right": "毎朝、公園を散歩します。",
+    "why": {
+     "en": "You stroll around inside the park, so it takes を. に would need 散歩に行きます.",
+     "de": "Man spaziert durch den Park, also を. Mit に hieße es 公園に散歩に行きます.",
+     "zh": "散步是在公园里走动，用を。用に要说公園に散歩に行きます。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF005",
+    "label": "に",
+    "text": {
+     "en": "を: the way you pass along. に: the point where you arrive.",
+     "de": "を: die Strecke, die man durchquert. に: der Ankunftspunkt.",
+     "zh": "を是经过的路线，に是到达点。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF005",
+   "label": "Nに",
+   "gist": {
+    "en": "に pins a point: time, goal, location of being, receiver.",
+    "de": "に markiert einen Punkt: Zeit, Ziel, Standort, Empfänger.",
+    "zh": "に指向一个点：时间、目的地、存在场所、对象。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "time",
+       "de": "Zeitpunkt",
+       "zh": "时间点"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "あります"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Clock times and dates take に. 明日 and 毎朝 do not.",
+     "de": "Uhrzeit und Datum stehen mit に, aber 明日 und 毎朝 nicht.",
+     "zh": "钟点、日期后用に；明日、毎朝后不加。"
+    },
+    {
+     "en": "Where something is: with ある and いる.",
+     "de": "Wo etwas ist: mit ある und いる.",
+     "zh": "事物在哪里：与ある、いる连用。"
+    },
+    {
+     "en": "Who receives: 隣の人に傘を貸す.",
+     "de": "Wer etwas bekommt: 隣の人に傘を貸す.",
+     "zh": "接受者：隣の人に傘を貸す。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF005#1",
+     "tl": "練習は、土曜日の十時に始まるよ。",
+     "tr": {
+      "en": "Practice starts at ten on Saturday.",
+      "de": "Das Training fängt am Samstag um zehn an.",
+      "zh": "练习星期六十点开始哦。"
+     },
+     "clip": "97ba63dc8d822fa6e3fdf63e3585d8e7"
+    },
+    {
+     "ctx": "ja.gram.GF005#3",
+     "tl": "新しい検査の機械は、工場の二階にあります。",
+     "tr": {
+      "en": "The new inspection machine is on the second floor of the factory.",
+      "de": "Die neue Prüfmaschine steht im ersten Stock der Fabrik.",
+      "zh": "新的检查机器在工厂的二楼。"
+     },
+     "clip": "2a131362bad3625fce5c9a4f1ffe4a8f"
+    },
+    {
+     "ctx": "ja.gram.GF005#7",
+     "tl": "毎朝、七時に起きます。",
+     "tr": {
+      "en": "I get up at seven every morning.",
+      "de": "Ich stehe jeden Morgen um sieben Uhr auf.",
+      "zh": "我每天早上七点起床。"
+     },
+     "clip": "715f80e22db4e67da71e64cfb23208d6"
+    }
+   ],
+   "match": [
+    "に"
+   ],
+   "mistake": {
+    "wrong": "部屋で猫がいます。",
+    "right": "部屋に猫がいます。",
+    "why": {
+     "en": "Being somewhere is not an action. ある and いる take に.",
+     "de": "Irgendwo zu sein ist keine Handlung. ある und いる verlangen に.",
+     "zh": "“在某处”不是动作，ある、いる用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF006",
+    "label": "で",
+    "text": {
+     "en": "で is where something is done; に is where something is or ends up.",
+     "de": "で: wo etwas getan wird; に: wo etwas ist oder ankommt.",
+     "zh": "で是动作发生的地方；に是存在或到达的地方。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF006",
+   "label": "Nで",
+   "gist": {
+    "en": "で shows where an action happens, or what you use for it.",
+    "de": "で zeigt, wo etwas geschieht oder womit man es tut.",
+    "zh": "で表示动作发生的场所，或使用的手段。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Place of an action: 図書館で読む.",
+     "de": "Ort einer Handlung: 図書館で読む.",
+     "zh": "动作场所：図書館で読む。"
+    },
+    {
+     "en": "Means or tool: バスで行く, はしで食べる.",
+     "de": "Mittel: バスで行く, はしで食べる.",
+     "zh": "手段工具：バスで行く、はしで食べる。"
+    },
+    {
+     "en": "Cause: 大雪で (because of heavy snow).",
+     "de": "Ursache: 大雪で (wegen starken Schneefalls).",
+     "zh": "原因：大雪で（因为大雪）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF006#1",
+     "tl": "週末は、家でゆっくり休みました。",
+     "tr": {
+      "en": "At the weekend, I relaxed at home.",
+      "de": "Am Wochenende habe ich mich zu Hause ausgeruht.",
+      "zh": "周末我在家好好休息了。"
+     },
+     "clip": "fa6b0ac4cf230ee3f7b1bdbe2417718b"
+    },
+    {
+     "ctx": "ja.gram.GF006#3",
+     "tl": "駅前のスーパーで安い卵を買った。",
+     "tr": {
+      "en": "I bought cheap eggs at the supermarket in front of the station.",
+      "de": "Ich habe im Supermarkt vor dem Bahnhof billige Eier gekauft.",
+      "zh": "我在车站前的超市买了便宜的鸡蛋。"
+     },
+     "clip": "101ea7eb85b279c5ed08429b246fee9f"
+    },
+    {
+     "ctx": "ja.gram.GF006#5",
+     "tl": "近くの公園で、毎朝体操をしています。",
+     "tr": {
+      "en": "I do exercises in the nearby park every morning.",
+      "de": "Ich mache jeden Morgen Gymnastik im Park in der Nähe.",
+      "zh": "我每天早上在附近的公园做体操。"
+     },
+     "clip": "cd4c33c29b6a5baf6c62413005b956e7"
+    }
+   ],
+   "match": [
+    "で"
+   ],
+   "mistake": {
+    "wrong": "図書館に勉強します。",
+    "right": "図書館で勉強します。",
+    "why": {
+     "en": "Studying is an action done there, so the place takes で.",
+     "de": "Lernen ist eine Handlung an diesem Ort, also で.",
+     "zh": "学习是在那里进行的动作，场所用で。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF005",
+    "label": "に",
+    "text": {
+     "en": "に marks where you go or where something is; 住む and 泊まる also take に.",
+     "de": "に steht für Ziel oder Standort; auch 住む und 泊まる nehmen に.",
+     "zh": "に表示去向或所在；住む、泊まる也用に。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF007",
+   "label": "Nへ",
+   "gist": {
+    "en": "へ points in the direction you are heading. Read it “e”.",
+    "de": "へ zeigt die Richtung. Gelesen „e“.",
+    "zh": "へ表示移动方向，读作“e”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "へ"
+     },
+     {
+      "tl": "行きます"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "へ"
+     },
+     {
+      "tl": "送ります"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With verbs of moving: 行く, 来る, 帰る, 送る.",
+     "de": "Mit Verben der Bewegung: 行く, 来る, 帰る, 送る.",
+     "zh": "与移动动词连用：行く、来る、帰る、送る。"
+    },
+    {
+     "en": "Before の to mean “to …”: 京都への旅.",
+     "de": "Vor の für „nach …“: 京都への旅.",
+     "zh": "后接の表示“去往……的”：京都への旅。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF007#1",
+     "tl": "来月から、部品を新しい工場へ送ります。",
+     "tr": {
+      "en": "From next month, we will send parts to the new factory.",
+      "de": "Ab nächstem Monat schicken wir die Teile an die neue Fabrik.",
+      "zh": "从下个月起，我们把零件送往新工厂。"
+     },
+     "clip": "1747a1cf69ccf61a606e3993138f5d32"
+    },
+    {
+     "ctx": "ja.gram.GF007#3",
+     "tl": "今度の日曜日、家族で海へ行くよ。",
+     "tr": {
+      "en": "On Sunday we're going to the sea as a family.",
+      "de": "Am Sonntag fahren wir mit der Familie ans Meer.",
+      "zh": "星期天全家去海边哦。"
+     },
+     "clip": "eab77ed669a3bb82a6d2d70ebd6707b9"
+    },
+    {
+     "ctx": "ja.gram.GF007#5",
+     "tl": "朝、熱があったので、すぐ病院へ行きました。",
+     "tr": {
+      "en": "I had a fever in the morning, so I went straight to the hospital.",
+      "de": "Morgens hatte ich Fieber, also bin ich gleich ins Krankenhaus gegangen.",
+      "zh": "早上发烧了，所以马上去了医院。"
+     },
+     "clip": "4a137855c35ec3333151a97cd5ab6b0c"
+    }
+   ],
+   "match": [
+    "へ"
+   ],
+   "mistake": {
+    "wrong": "来週、京都え行きます。",
+    "right": "来週、京都へ行きます。",
+    "why": {
+     "en": "The particle is written へ, although it sounds like え.",
+     "de": "Die Partikel schreibt man へ, obwohl sie wie え klingt.",
+     "zh": "这个助词读音像え，但要写作へ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF005",
+    "label": "に",
+    "text": {
+     "en": "With 行く both work: へ stresses the direction, に the arrival.",
+     "de": "Bei 行く geht beides: へ betont die Richtung, に das Ankommen.",
+     "zh": "和行く连用时两者都行：へ重方向，に重到达。"
+    }
+   },
+   "note": {
+    "en": "For where something is, use に, not へ.",
+    "de": "Für den Standort nimmt man に, nicht へ.",
+    "zh": "表示存在的地点用に，不用へ。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF008",
+   "label": "NのN",
+   "gist": {
+    "en": "の links two nouns; the first describes the second.",
+    "de": "の verbindet zwei Nomen; das erste bestimmt das zweite.",
+    "zh": "の连接两个名词，前者修饰后者。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Owner, group, topic, time, place: 会社の車.",
+     "de": "Besitz, Gruppe, Thema, Zeit, Ort: 会社の車.",
+     "zh": "所属、群体、内容、时间、地点：会社の車。"
+    },
+    {
+     "en": "Order is the reverse of “B of A”: A の B.",
+     "de": "Reihenfolge: A の B = „B von A“.",
+     "zh": "顺序是“A の B”，中心词在后。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF008#4",
+     "tl": "このお茶の色、ちょっと薄くない？",
+     "tr": {
+      "en": "Isn't the colour of this tea a bit pale?",
+      "de": "Ist die Farbe dieses Tees nicht etwas blass?",
+      "zh": "这茶的颜色是不是有点淡？"
+     },
+     "clip": "93a4b4f5deb9845291371f4fdd4beed0"
+    },
+    {
+     "ctx": "ja.gram.GF008#7",
+     "tl": "これは私の自転車です。",
+     "tr": {
+      "en": "This is my bicycle.",
+      "de": "Das ist mein Fahrrad.",
+      "zh": "这是我的自行车。"
+     },
+     "clip": "9c15002bce5953bb7d40cdd5e57b21b6"
+    },
+    {
+     "ctx": "ja.gram.GF008#8",
+     "tl": "日本語の授業は、月曜日にあります。",
+     "tr": {
+      "en": "The Japanese class is on Monday.",
+      "de": "Der Japanischunterricht ist am Montag.",
+      "zh": "日语课在星期一。"
+     },
+     "clip": "4021adac9c3cd588c9b6795ef1f9681f"
+    }
+   ],
+   "match": [
+    "の"
+   ],
+   "mistake": {
+    "wrong": "日本の高いの山に登りました。",
+    "right": "日本の高い山に登りました。",
+    "why": {
+     "en": "An い-adjective joins the noun directly. の is only for noun + noun.",
+     "de": "Ein い-Adjektiv steht direkt vor dem Nomen. の verbindet nur Nomen.",
+     "zh": "い形容词直接修饰名词，不像中文的“的”那样加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF016",
+    "label": "Nの",
+    "text": {
+     "en": "In これは私のです the noun after の is left out.",
+     "de": "In これは私のです fällt das Nomen nach の weg.",
+     "zh": "これは私のです中，の后面的名词省略了。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF009",
+   "label": "N1とN2",
+   "gist": {
+    "en": "と means “and” for a complete list, or “together with”.",
+    "de": "と heißt „und“ bei vollständiger Liste oder „zusammen mit“.",
+    "zh": "と表示全部列举的“和”，或“跟……一起”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "一緒に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Names everything: 新宿と渋谷 = these two only.",
+     "de": "Nennt alles: 新宿と渋谷 = nur diese zwei.",
+     "zh": "全部列出：新宿と渋谷就是这两个。"
+    },
+    {
+     "en": "Partner: 仲間と山に登る.",
+     "de": "Begleitung: 仲間と山に登る.",
+     "zh": "同伴：仲間と山に登る。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF009#1",
+     "tl": "この電車は、新宿と渋谷に止まります。",
+     "tr": {
+      "en": "This train stops at Shinjuku and Shibuya.",
+      "de": "Dieser Zug hält in Shinjuku und Shibuya.",
+      "zh": "这趟电车停靠新宿和涩谷。"
+     },
+     "clip": "8f90284a8a7532d4ac6cc51ace3631e5"
+    },
+    {
+     "ctx": "ja.gram.GF009#3",
+     "tl": "先月、クラブの仲間と一緒に山に登りました。",
+     "tr": {
+      "en": "Last month I climbed a mountain together with my club friends.",
+      "de": "Letzten Monat bin ich mit meinen Clubfreunden auf einen Berg gestiegen.",
+      "zh": "上个月我和俱乐部的伙伴一起去爬了山。"
+     },
+     "clip": "51a96a378135205378f5c4ef9d66d202"
+    },
+    {
+     "ctx": "ja.gram.GF009#4",
+     "tl": "来週、工場の人と新しい商品の話をします。",
+     "tr": {
+      "en": "Next week I will talk with the factory staff about the new product.",
+      "de": "Nächste Woche spreche ich mit den Leuten aus der Fabrik über das neue Produkt.",
+      "zh": "下周我要和工厂的人谈新商品的事。"
+     },
+     "clip": "e4c8eece77d4b78a7f61005f38a71b6f"
+    }
+   ],
+   "match": [
+    "と"
+   ],
+   "mistake": {
+    "wrong": "パンを食べてと、コーヒーを飲みます。",
+    "right": "パンを食べて、コーヒーと水を飲みます。",
+    "why": {
+     "en": "と joins nouns only. Verbs are linked with the て-form.",
+     "de": "と verbindet nur Nomen. Verben verbindet man mit der て-Form.",
+     "zh": "と只能连接名词，动词要用て形连接。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF206",
+    "label": "や",
+    "text": {
+     "en": "と lists everything; や gives examples and leaves room for more.",
+     "de": "と zählt alles auf; や nennt Beispiele, es kann mehr geben.",
+     "zh": "と是全部列举；や只举例，还有别的。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF010",
+   "label": "Nも",
+   "gist": {
+    "en": "も means “also, too”.",
+    "de": "も heißt „auch“.",
+    "zh": "も表示“也”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "も"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "も"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "も takes the place of は, が or を.",
+     "de": "も ersetzt は, が oder を.",
+     "zh": "も代替は、が、を。"
+    },
+    {
+     "en": "After に, で, と it is added: 次の駅でも.",
+     "de": "Nach に, で, と wird es angehängt: 次の駅でも.",
+     "zh": "に、で、と之后要叠加：次の駅でも。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF010#2",
+     "tl": "緑茶を飲んだあと、私は紅茶も少し飲みました。",
+     "tr": {
+      "en": "After drinking green tea, I also drank a little black tea.",
+      "de": "Nach dem grünen Tee habe ich auch etwas Schwarztee getrunken.",
+      "zh": "喝完绿茶后，我也喝了一点红茶。"
+     },
+     "clip": "d7ac315c92eb008a3da962d68007d9f3"
+    },
+    {
+     "ctx": "ja.gram.GF010#3",
+     "tl": "来週の出張、部長も一緒に行くんだって。",
+     "tr": {
+      "en": "Apparently the department head is also coming on next week's business trip.",
+      "de": "Angeblich kommt der Abteilungsleiter auf die Geschäftsreise nächste Woche auch mit.",
+      "zh": "听说下周出差部长也一起去。"
+     },
+     "clip": "61abc0e7e27cf4069d4e3c2481e57392"
+    },
+    {
+     "ctx": "ja.gram.GF010#4",
+     "tl": "次の駅では、反対側のドアも開きます。",
+     "tr": {
+      "en": "At the next station, the doors on the other side will also open.",
+      "de": "An der nächsten Station öffnen sich auch die Türen auf der anderen Seite.",
+      "zh": "下一站，另一侧的车门也会打开。"
+     },
+     "clip": "546602be8e3875a25c308a48a8300c31"
+    }
+   ],
+   "match": [
+    "も"
+   ],
+   "mistake": {
+    "wrong": "私はも行きます。",
+    "right": "私も行きます。",
+    "why": {
+     "en": "も replaces は; the two do not stand side by side here.",
+     "de": "も ersetzt は; beide stehen hier nicht nebeneinander.",
+     "zh": "も取代は，两者在这里不能连用。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF002",
+    "label": "は",
+    "text": {
+     "en": "は often sets one thing apart; も adds it to what was said.",
+     "de": "は grenzt oft ab; も reiht etwas ein.",
+     "zh": "は常带对比；も表示同样如此。"
+    }
+   },
+   "note": {
+    "en": "をも exists in formal writing for emphasis; in daily speech drop を.",
+    "de": "をも gibt es betont in förmlicher Sprache; im Alltag fällt を weg.",
+    "zh": "をも见于书面强调；日常口语省去を。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF011",
+   "label": "~か",
+   "gist": {
+    "en": "か turns a polite sentence into a question, or means “or”.",
+    "de": "か macht aus einem höflichen Satz eine Frage oder heißt „oder“.",
+    "zh": "か把礼貌句变成问句，或表示“或者”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "か"
+     },
+     {
+      "tl": "。"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "か"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Polite questions: statement + か, same word order.",
+     "de": "Höfliche Frage: Aussage + か, gleiche Wortstellung.",
+     "zh": "礼貌问句：陈述句 + か，语序不变。"
+    },
+    {
+     "en": "Between nouns: 山か海 = mountains or sea.",
+     "de": "Zwischen Nomen: 山か海 = Berge oder Meer.",
+     "zh": "名词之间：山か海即“山或海”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF011#1",
+     "tl": "こちらの商品は、明日までに届きますか。",
+     "tr": {
+      "en": "Will this product arrive by tomorrow?",
+      "de": "Kommt dieser Artikel bis morgen an?",
+      "zh": "这件商品明天之前能送到吗？"
+     },
+     "clip": "184e263709da852ba280dcc1b788f55f"
+    },
+    {
+     "ctx": "ja.gram.GF011#4",
+     "tl": "週末は家族で、山か海へ出かける人が多いです。",
+     "tr": {
+      "en": "On weekends, many people go to the mountains or the sea with their families.",
+      "de": "Am Wochenende fahren viele mit der Familie in die Berge oder ans Meer.",
+      "zh": "周末很多人和家人去山里或海边。"
+     },
+     "clip": "686ef5d868091a2a599b1ab92f20c4fb"
+    },
+    {
+     "ctx": "ja.gram.GF011#5",
+     "tl": "今度の土曜日、いっしょに映画を見ませんか。",
+     "tr": {
+      "en": "Won't you watch a film with me this Saturday?",
+      "de": "Wollen wir diesen Samstag zusammen einen Film sehen?",
+      "zh": "这个星期六一起去看电影好吗？"
+     },
+     "clip": "7038b645a3696fe453470c09664f9a1d"
+    }
+   ],
+   "match": [
+    "か"
+   ],
+   "mistake": {
+    "wrong": "部長も一緒に行くか。",
+    "right": "部長もいらっしゃいますか。",
+    "why": {
+     "en": "Plain …か sounds blunt, above all to a boss. Use a polite form before か.",
+     "de": "Neutrales …か klingt schroff, erst recht zum Chef. Davor höflich formulieren.",
+     "zh": "简体加か听起来生硬，对上司尤甚。要用敬体再加か。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF009",
+    "label": "と",
+    "text": {
+     "en": "と = A and B; か = A or B.",
+     "de": "と = A und B; か = A oder B.",
+     "zh": "と是“A和B”，か是“A或B”。"
+    }
+   },
+   "note": {
+    "en": "Among friends, rising tone (行く？) or の (行くの？) is usual.",
+    "de": "Unter Freunden fragt man meist nur mit Tonhöhe (行く？) oder の.",
+    "zh": "朋友间常用升调（行く？）或の（行くの？）。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF012",
+   "label": "Nがある／いる",
+   "gist": {
+    "en": "Say that something exists: ある for things, いる for the living.",
+    "de": "Sagen, dass es etwas gibt: ある für Dinge, いる für Lebewesen.",
+    "zh": "表示存在：物用ある，人和动物用いる。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "あります"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "います"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ある: objects, plants, events.",
+     "de": "ある: Gegenstände, Pflanzen, Ereignisse.",
+     "zh": "ある：物品、植物、活动。"
+    },
+    {
+     "en": "いる: people and animals.",
+     "de": "いる: Menschen und Tiere.",
+     "zh": "いる：人和动物。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF012#1",
+     "tl": "この町には、大きな工場が三つあります。",
+     "tr": {
+      "en": "There are three large factories in this town.",
+      "de": "In dieser Stadt gibt es drei große Fabriken.",
+      "zh": "这个城市有三家大工厂。"
+     },
+     "clip": "c323c6e70775563ba72dda4ef79349e7"
+    },
+    {
+     "ctx": "ja.gram.GF012#2",
+     "tl": "日曜日の朝、庭に知らない猫がいました。",
+     "tr": {
+      "en": "On Sunday morning, there was a strange cat in the garden.",
+      "de": "Am Sonntagmorgen war eine fremde Katze im Garten.",
+      "zh": "星期天早上，院子里有一只不认识的猫。"
+     },
+     "clip": "6dbeacef83bf9ef35290449b3840bbc5"
+    },
+    {
+     "ctx": "ja.gram.GF012#4",
+     "tl": "明日の午前、女性の先生はいますか。",
+     "tr": {
+      "en": "Is there a female doctor available tomorrow morning?",
+      "de": "Ist morgen Vormittag eine Ärztin da?",
+      "zh": "明天上午有女医生在吗？"
+     },
+     "clip": "cf299fbbec135510e0065efdb58b433a"
+    }
+   ],
+   "match": [
+    "あり|ある",
+    "いる|いま(す|せ|し)"
+   ],
+   "mistake": {
+    "wrong": "庭に犬があります。",
+    "right": "庭に犬がいます。",
+    "why": {
+     "en": "A dog is alive and moves by itself, so it takes いる.",
+     "de": "Ein Hund lebt und bewegt sich selbst, also いる.",
+     "zh": "狗是能自己活动的生物，要用いる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF001",
+    "label": "です",
+    "text": {
+     "en": "です says what something is; ある and いる say that it is there.",
+     "de": "です sagt, was etwas ist; ある/いる, dass es da ist.",
+     "zh": "です说明“是什么”；ある、いる说明“有、在”。"
+    }
+   },
+   "hook": {
+    "en": "Can it walk off on its own? Then いる.",
+    "de": "Kann es selbst weglaufen? Dann いる.",
+    "zh": "能自己走开的，用いる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF013",
+   "label": "Nの上・下・中…",
+   "gist": {
+    "en": "Positions are nouns: the thing + の + position + particle.",
+    "de": "Lagewörter sind Nomen: Ding + の + Lage + Partikel.",
+    "zh": "方位词是名词：物体 + の + 方位 + 助词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "上"
+     },
+     {
+      "tl": "に"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "中"
+     },
+     {
+      "tl": "で"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "隣"
+     },
+     {
+      "tl": "です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "上 on, 下 under, 前 front, 後ろ behind, 中 inside, 隣 next to",
+     "de": "上 auf, 下 unter, 前 vor, 後ろ hinter, 中 in, 隣 neben",
+     "zh": "上、下、前、後ろ（后面）、中（里面）、隣（隔壁）"
+    },
+    {
+     "en": "The particle comes after the position word: 机の上に.",
+     "de": "Die Partikel folgt dem Lagewort: 机の上に.",
+     "zh": "助词放在方位词后：机の上に。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF013#2",
+     "tl": "パンの売り場は、レジの前ですよ。",
+     "tr": {
+      "en": "The bread section is in front of the cash register.",
+      "de": "Die Brotabteilung ist vor der Kasse.",
+      "zh": "面包柜台在收银台前面哦。"
+     },
+     "clip": "aade0224cd998d2615a31e6eda81f3cd"
+    },
+    {
+     "ctx": "ja.gram.GF013#3",
+     "tl": "見て、山の上に白い雲があるよ。",
+     "tr": {
+      "en": "Look, there is a white cloud above the mountain.",
+      "de": "Schau, über dem Berg ist eine weiße Wolke.",
+      "zh": "你看，山上有一朵白云。"
+     },
+     "clip": "7f6d425d7b83846ffcfde99042c9ff67"
+    },
+    {
+     "ctx": "ja.gram.GF013#5",
+     "tl": "電話をしながら、机の中の注文書を探しました。",
+     "tr": {
+      "en": "While on the phone, I looked for the order form inside the desk.",
+      "de": "Während des Telefonats suchte ich das Bestellformular in der Schreibtischschublade.",
+      "zh": "我一边打电话，一边找桌子里的订单。"
+     },
+     "clip": "f34ebb2bce12dd4dbcdb9faaa09157a2"
+    }
+   ],
+   "match": [
+    "の(上|下|前|後ろ|中|隣|そば)"
+   ],
+   "mistake": {
+    "wrong": "椅子下にかばんがあります。",
+    "right": "椅子の下にかばんがあります。",
+    "why": {
+     "en": "Join the object and the position word with の.",
+     "de": "Ding und Lagewort werden mit の verbunden.",
+     "zh": "物体和方位词之间要加の，不能照中文“椅子下”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF008",
+    "label": "NのN",
+    "text": {
+     "en": "The same の as in 会社の車: here the second noun is a position.",
+     "de": "Dasselbe の wie in 会社の車, hier ist das zweite Nomen eine Lage.",
+     "zh": "和会社の車是同一个の，只是后面的名词表示方位。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF014",
+   "label": "Nが好き・わかる",
+   "gist": {
+    "en": "Liking, wanting, knowing how: the thing takes が.",
+    "de": "Mögen, wollen, können: die Sache bekommt が.",
+    "zh": "喜欢、想要、懂、会：对象用が。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "好きです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "わかります"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "できます"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Likes and skills: 好き, 嫌い, 上手. Also ほしい, わかる, できる.",
+     "de": "Vorlieben und Können: 好き, 嫌い, 上手. Auch ほしい, わかる, できる.",
+     "zh": "好き、嫌い、上手、ほしい、わかる、できる都用が。"
+    },
+    {
+     "en": "The person, if named, takes は: 私は…が好きです.",
+     "de": "Die Person steht mit は: 私は…が好きです.",
+     "zh": "人用は提出：私は……が好きです。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF014#1",
+     "tl": "説明書が英語だけで、使い方がわかりません。",
+     "tr": {
+      "en": "The manual is only in English, so I can't understand how to use it.",
+      "de": "Die Anleitung ist nur auf Englisch, deshalb verstehe ich die Bedienung nicht.",
+      "zh": "说明书只有英文，我看不懂使用方法。"
+     },
+     "clip": "a4e4b717e72ad4dd98fa837b7a039e0a"
+    },
+    {
+     "ctx": "ja.gram.GF014#2",
+     "tl": "妹はピアノができるから、教えてもらおう。",
+     "tr": {
+      "en": "My little sister can play the piano, so let's ask her to teach us.",
+      "de": "Meine Schwester kann Klavier spielen, lass sie es uns beibringen.",
+      "zh": "我妹妹会弹钢琴，请她教我们吧。"
+     },
+     "clip": "5ccd5cde2aced04ecfe72cb0f9ba8712"
+    },
+    {
+     "ctx": "ja.gram.GF014#4",
+     "tl": "この数字の意味がわかりません。説明してください。",
+     "tr": {
+      "en": "I don't understand what this number means. Please explain it.",
+      "de": "Ich verstehe die Bedeutung dieser Zahl nicht. Bitte erklären Sie sie.",
+      "zh": "我不明白这个数字的意思，请解释一下。"
+     },
+     "clip": "09d92189691cb2a028ae7f368542bb6c"
+    }
+   ],
+   "match": [
+    "が(好き|わか|ほし|でき)"
+   ],
+   "mistake": {
+    "wrong": "私は日本語をわかります。",
+    "right": "私は日本語がわかります。",
+    "why": {
+     "en": "わかる describes a state, not an action on something. Its target takes が.",
+     "de": "わかる ist ein Zustand, keine Handlung an etwas. Daher が.",
+     "zh": "わかる表示状态，不是对事物施加动作，对象用が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF004",
+    "label": "を",
+    "text": {
+     "en": "Action verbs take を (日本語を勉強する); these state words take が.",
+     "de": "Handlungsverben nehmen を (日本語を勉強する), diese Zustandswörter が.",
+     "zh": "动作动词用を（日本語を勉強する），这类状态词用が。"
+    }
+   },
+   "note": {
+    "en": "を好き is heard from many speakers, especially in longer sentences; が is the safe choice.",
+    "de": "を好き hört man oft, vor allem in längeren Sätzen; が ist sicher.",
+    "zh": "口语中常听到を好き（尤其在长句里）；用が最稳妥。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF015",
+   "label": "NはNが…",
+   "gist": {
+    "en": "Name the whole with は, then describe one part with が.",
+    "de": "Das Ganze mit は nennen, dann einen Teil mit が beschreiben.",
+    "zh": "用は提出整体，再用が描述其中一部分。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Features of a person, place or thing: この町は緑が多い.",
+     "de": "Merkmale von Person, Ort, Ding: この町は緑が多い.",
+     "zh": "描述人、地方、事物的特征：この町は緑が多い。"
+    },
+    {
+     "en": "The classic: 象は鼻が長い.",
+     "de": "Das Lehrbuchbeispiel: 象は鼻が長い.",
+     "zh": "经典例句：象は鼻が長い（大象鼻子长）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF015#1",
+     "tl": "新しい課長は、声がとても大きいですね。",
+     "tr": {
+      "en": "The new section chief has a very loud voice, doesn't he?",
+      "de": "Der neue Abteilungsleiter hat eine sehr laute Stimme, nicht wahr?",
+      "zh": "新来的科长声音很大啊。"
+     },
+     "clip": "422f96d73869528d3fdef3e26bb12b6c"
+    },
+    {
+     "ctx": "ja.gram.GF015#2",
+     "tl": "あの店は、スープがおいしいよ。",
+     "tr": {
+      "en": "That restaurant has delicious soup.",
+      "de": "In dem Lokal ist die Suppe lecker.",
+      "zh": "那家店的汤很好喝哦。"
+     },
+     "clip": "fab2c93247112301968f8d132fa07eb9"
+    },
+    {
+     "ctx": "ja.gram.GF015#4",
+     "tl": "北の地方は、冬が長くて寒いです。",
+     "tr": {
+      "en": "In the northern regions, winter is long and cold.",
+      "de": "Im Norden ist der Winter lang und kalt.",
+      "zh": "北方地区冬天又长又冷。"
+     },
+     "clip": "23462c941474d8978e30a49a32e9e2b4"
+    }
+   ],
+   "match": [
+    "は[^。]*が"
+   ],
+   "mistake": {
+    "wrong": "この町は緑を多いです。",
+    "right": "この町は緑が多いです。",
+    "why": {
+     "en": "多い is an adjective and takes no object. The part it describes gets が.",
+     "de": "多い ist ein Adjektiv ohne Objekt. Der beschriebene Teil bekommt が.",
+     "zh": "多い是形容词，不带宾语；被描述的部分用が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF008",
+    "label": "NのN",
+    "text": {
+     "en": "象の鼻は長い talks about the trunk; 象は鼻が長い talks about the elephant.",
+     "de": "象の鼻は長い spricht über den Rüssel, 象は鼻が長い über den Elefanten.",
+     "zh": "象の鼻は長い说的是鼻子；象は鼻が長い说的是大象。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF016",
+   "label": "Nの（もの）",
+   "gist": {
+    "en": "の can stand for a noun: “mine”, “the red one”.",
+    "de": "の kann ein Nomen ersetzen: „meins“, „das rote“.",
+    "zh": "の可以代替名词：“我的”“红的”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "です"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "の"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Owner: 私のです = it is mine.",
+     "de": "Besitz: 私のです = es ist meins.",
+     "zh": "所属：私のです = 是我的。"
+    },
+    {
+     "en": "Same kind: 前回のと同じ = the same as last time's.",
+     "de": "Gleiche Art: 前回のと同じ = wie das vom letzten Mal.",
+     "zh": "同类事物：前回のと同じ = 和上次的一样。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF016#1",
+     "tl": "これは、お客様のでしょうか。お忘れ物です。",
+     "tr": {
+      "en": "Is this yours, sir? You left it behind.",
+      "de": "Gehört das Ihnen? Sie haben es liegen lassen.",
+      "zh": "这是您的吗？您忘了东西。"
+     },
+     "clip": "7ee844b862a7121f657fa379c7c5caca"
+    },
+    {
+     "ctx": "ja.gram.GF016#2",
+     "tl": "届いた箱を開けましたが、これは私のではありません。",
+     "tr": {
+      "en": "I opened the box that arrived, but this is not mine.",
+      "de": "Ich habe das Paket geöffnet, aber das ist nicht meins.",
+      "zh": "我打开了送来的箱子，但这不是我的。"
+     },
+     "clip": "cbc8f6d3bbeb1249e6a8359cbfade4df"
+    },
+    {
+     "ctx": "ja.gram.GF016#5",
+     "tl": "これは、昨日の検査のとは違うデータです。",
+     "tr": {
+      "en": "This is different data from yesterday's inspection.",
+      "de": "Das sind andere Daten als die von der gestrigen Prüfung.",
+      "zh": "这和昨天检查的是不同的数据。"
+     },
+     "clip": "9369d88240fcaf5da1845ac03657741e"
+    }
+   ],
+   "match": [
+    "の"
+   ],
+   "mistake": {
+    "wrong": "赤いなのをください。",
+    "right": "赤いのをください。",
+    "why": {
+     "en": "After an い-adjective add の directly. な is for な-adjectives: きれいなの.",
+     "de": "Nach い-Adjektiven folgt の direkt. な nur bei な-Adjektiven: きれいなの.",
+     "zh": "い形容词后直接加の；な只用于な形容词：きれいなの。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF008",
+    "label": "NのN",
+    "text": {
+     "en": "私の傘 keeps the noun; 私の leaves it out because it is already clear.",
+     "de": "私の傘 nennt das Nomen; 私の lässt es weg, weil es klar ist.",
+     "zh": "私の傘说出了名词；名词已明确时只说私の。"
+    }
+   },
+   "note": {
+    "en": "の standing for a person can sound rude; politely name them: 担当の方.",
+    "de": "の für eine Person kann unhöflich klingen; besser: 担当の方.",
+    "zh": "用の指人可能显得失礼，应说“担当の方”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF017",
+   "label": "三人で・みんなで",
+   "gist": {
+    "en": "で after a number of people says “as a group of …”.",
+    "de": "で nach Personenzahl heißt „zu …“.",
+    "zh": "人数 + で表示“以几个人一起”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "みんな"
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "一人"
+     },
+     {
+      "tl": "で"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "How many take part: 三人で, 二人で, みんなで.",
+     "de": "Wie viele mitmachen: 三人で, 二人で, みんなで.",
+     "zh": "参与人数：三人で、二人で、みんなで。"
+    },
+    {
+     "en": "一人で = alone, by oneself.",
+     "de": "一人で = allein, selbst.",
+     "zh": "一人で = 独自、自己一个人。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF017#1",
+     "tl": "出張は三人で行ったから、楽しかった。",
+     "tr": {
+      "en": "The three of us went on the business trip, so it was fun.",
+      "de": "Wir sind zu dritt auf Geschäftsreise gefahren, deshalb war es lustig.",
+      "zh": "出差是三个人一起去的，所以很开心。"
+     },
+     "clip": "1e44ac31f8598addaa753a6baba4c28c"
+    },
+    {
+     "ctx": "ja.gram.GF017#4",
+     "tl": "次の日曜日、クラブのみんなでバーベキューしよう！",
+     "tr": {
+      "en": "Next Sunday, let's have a barbecue with everyone from the club!",
+      "de": "Lass uns nächsten Sonntag mit allen aus dem Club grillen!",
+      "zh": "下个星期天，俱乐部大家一起烧烤吧！"
+     },
+     "clip": "014880239913de779b4cf242e4366bd3"
+    },
+    {
+     "ctx": "ja.gram.GF017#5",
+     "tl": "来週、三人でそちらの工場に伺います。",
+     "tr": {
+      "en": "Next week, three of us will visit your factory.",
+      "de": "Nächste Woche besuchen wir Ihre Fabrik zu dritt.",
+      "zh": "下周我们三个人去贵工厂拜访。"
+     },
+     "clip": "52e8496331abfbefd9d52100353419a4"
+    }
+   ],
+   "match": [
+    "(人|みんな)で"
+   ],
+   "mistake": {
+    "wrong": "一人に旅行しました。",
+    "right": "一人で旅行しました。",
+    "why": {
+     "en": "The number of people doing something takes で, not に.",
+     "de": "Die Zahl der Handelnden steht mit で, nicht mit に.",
+     "zh": "做事的人数用で，不用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF009",
+    "label": "と",
+    "text": {
+     "en": "友達と = with a friend; 二人で = the two of us together.",
+     "de": "友達と = mit einem Freund; 二人で = zu zweit.",
+     "zh": "友達と是“和朋友”；二人で是“两个人一起”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF018",
+   "label": "Nから",
+   "gist": {
+    "en": "から names the starting point or the source.",
+    "de": "から nennt den Ausgangspunkt oder die Quelle.",
+    "zh": "から表示起点或来源。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "から"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "もらいます"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Where from: 南の国から来る.",
+     "de": "Woher: 南の国から来る.",
+     "zh": "从哪里：南の国から来る。"
+    },
+    {
+     "en": "From when: 月曜日から.",
+     "de": "Ab wann: 月曜日から.",
+     "zh": "从何时起：月曜日から。"
+    },
+    {
+     "en": "From whom: 母から手紙が届く.",
+     "de": "Von wem: 母から手紙が届く.",
+     "zh": "从谁那里：母から手紙が届く。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF018#1",
+     "tl": "隣の人から、庭でとれた野菜が届きました。",
+     "tr": {
+      "en": "Vegetables from their garden arrived from my neighbour.",
+      "de": "Von meinem Nachbarn kam Gemüse aus seinem Garten.",
+      "zh": "邻居送来了自家院子里种的蔬菜。"
+     },
+     "clip": "723352cd0abb6037b10f58416934990b"
+    },
+    {
+     "ctx": "ja.gram.GF018#4",
+     "tl": "このバナナは、南の国から来ているそうです。",
+     "tr": {
+      "en": "These bananas apparently come from a southern country.",
+      "de": "Diese Bananen kommen angeblich aus einem Land im Süden.",
+      "zh": "据说这些香蕉来自南方的国家。"
+     },
+     "clip": "910638557daa015d757eb56b34a537e0"
+    },
+    {
+     "ctx": "ja.gram.GF018#5",
+     "tl": "おばあちゃんから手紙が届いたよ。",
+     "tr": {
+      "en": "A letter came from Grandma.",
+      "de": "Von Oma ist ein Brief gekommen.",
+      "zh": "奶奶寄来了一封信哦。"
+     },
+     "clip": "4ae1ef1b761aabb33971d870e79811d1"
+    }
+   ],
+   "match": [
+    "から"
+   ],
+   "mistake": {
+    "wrong": "このバナナは南の国で来ました。",
+    "right": "このバナナは南の国から来ました。",
+    "why": {
+     "en": "Coming from somewhere needs から. で would mark where an action happens.",
+     "de": "Herkunft braucht から. で markiert den Ort einer Handlung.",
+     "zh": "“从某地来”用から；で表示动作场所。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF005",
+    "label": "に",
+    "text": {
+     "en": "With もらう a person takes に or から; a school or company usually takes から.",
+     "de": "Bei もらう: Person mit に oder から, Institution meist から.",
+     "zh": "もらう前，人用に或から均可；学校、公司一般用から。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF019",
+   "label": "N1はN2にN3をあげる",
+   "gist": {
+    "en": "Giver は, receiver に, thing を.",
+    "de": "Geber は, Empfänger に, Sache を.",
+    "zh": "给的人用は，接受者用に，东西用を。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun 1",
+       "de": "Nomen 1",
+       "zh": "名词1"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "noun 2",
+       "de": "Nomen 2",
+       "zh": "名词2"
+      }
+     },
+     {
+      "tl": "に"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun 3",
+       "de": "Nomen 3",
+       "zh": "名词3"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "あげる give, 教える teach or tell, 貸す lend.",
+     "de": "あげる geben, 教える beibringen, 貸す leihen.",
+     "zh": "あげる给、教える教或告诉、貸す借出。"
+    },
+    {
+     "en": "に and を may swap places; the verb stays last.",
+     "de": "に und を sind vertauschbar; das Verb bleibt hinten.",
+     "zh": "に和を的部分可调换，动词留在句末。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF019#3",
+     "tl": "新人の佐藤さんに、注文のしかたを教えてあげて。",
+     "tr": {
+      "en": "Please teach Sato, the new person, how to place orders.",
+      "de": "Zeig bitte Sato, der Neuen, wie man bestellt.",
+      "zh": "请教新人佐藤怎么下单。"
+     },
+     "clip": "749f1e26e0b90cffd5b12b42ed240464"
+    },
+    {
+     "ctx": "ja.gram.GF019#4",
+     "tl": "工場長は、新しい社員に機械の使い方を教えました。",
+     "tr": {
+      "en": "The factory manager taught the new employees how to use the machine.",
+      "de": "Der Fabrikleiter hat den neuen Mitarbeitern die Bedienung der Maschine erklärt.",
+      "zh": "厂长教新员工怎么使用机器。"
+     },
+     "clip": "bbe1e7b67a698245ddcf9028c6e91859"
+    },
+    {
+     "ctx": "ja.gram.GF019#5",
+     "tl": "この銀行は、町の小さな店にお金を貸すそうです。",
+     "tr": {
+      "en": "This bank reportedly lends money to small shops in town.",
+      "de": "Diese Bank leiht angeblich kleinen Läden in der Stadt Geld.",
+      "zh": "据说这家银行把钱借给镇上的小商店。"
+     },
+     "clip": "a5c4c820d90d475e6f93d929cf8ddf3c"
+    }
+   ],
+   "match": [
+    "に[^。]*を",
+    "を[^。]*に"
+   ],
+   "mistake": {
+    "wrong": "兄は私に本をあげました。",
+    "right": "兄は私に本をくれました。",
+    "why": {
+     "en": "Giving to me or my side is くれる. あげる goes away from me.",
+     "de": "Geben an mich oder meine Seite heißt くれる. あげる geht von mir weg.",
+     "zh": "给我或我方要用くれる；あげる是向外给。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF018",
+    "label": "もらう",
+    "text": {
+     "en": "もらう turns it round: the receiver is the subject, the giver takes に/から.",
+     "de": "もらう dreht es um: Empfänger ist Subjekt, Geber steht mit に/から.",
+     "zh": "もらう反过来：接受者作主语，给的人用に或から。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF020",
+   "label": "一週間に三回",
+   "gist": {
+    "en": "に gives a rate: so many times per period or person.",
+    "de": "に gibt eine Rate an: so oft pro Zeitraum oder Person.",
+    "zh": "に表示比率：每段时间几次、每人几个。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "period",
+       "de": "Zeitraum",
+       "zh": "时间段"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数量词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "一人"
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "一つ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Period に count: 一日に二回, 一か月に一度.",
+     "de": "Zeitraum に Anzahl: 一日に二回, 一か月に一度.",
+     "zh": "时间段 に 次数：一日に二回、一か月に一度。"
+    },
+    {
+     "en": "Per person: 一人に一つ.",
+     "de": "Pro Person: 一人に一つ.",
+     "zh": "按人：一人に一つ。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF020#1",
+     "tl": "この駅には、一時間に四本の電車が止まります。",
+     "tr": {
+      "en": "Four trains an hour stop at this station.",
+      "de": "An diesem Bahnhof halten vier Züge pro Stunde.",
+      "zh": "这个车站每小时停靠四班电车。"
+     },
+     "clip": "97a159f2e9c1f8c3373213814667f2fc"
+    },
+    {
+     "ctx": "ja.gram.GF020#4",
+     "tl": "原料は、三か月に一回まとめて届く予定です。",
+     "tr": {
+      "en": "The raw materials are scheduled to arrive in one batch every three months.",
+      "de": "Die Rohstoffe sollen alle drei Monate gesammelt geliefert werden.",
+      "zh": "原料预计每三个月统一送一次。"
+     },
+     "clip": "9d8a52b1f345ac4955acc3cd15871cfa"
+    },
+    {
+     "ctx": "ja.gram.GF020#5",
+     "tl": "検査は、一週間に一回行っています。",
+     "tr": {
+      "en": "We carry out inspections once a week.",
+      "de": "Die Prüfung führen wir einmal pro Woche durch.",
+      "zh": "检查每周进行一次。"
+     },
+     "clip": "42b0576ef42c57dc97161bc3bebf6595"
+    }
+   ],
+   "match": [
+    "(間|日|週|月|時間|人|回|年)に"
+   ],
+   "mistake": {
+    "wrong": "一日を三回、薬を飲みます。",
+    "right": "一日に三回、薬を飲みます。",
+    "why": {
+     "en": "The period in a frequency takes に, not を.",
+     "de": "Der Zeitraum bei Häufigkeiten steht mit に, nicht を.",
+     "zh": "表示频率的时间段用に，不用を。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF006",
+    "label": "で",
+    "text": {
+     "en": "一週間で三回 counts within one span: three times in that week.",
+     "de": "一週間で三回 zählt in einem Zeitraum: dreimal binnen einer Woche.",
+     "zh": "一週間で三回指在这一周之内共三次。"
+    }
+   },
+   "note": {
+    "en": "Short set forms drop に: 週三回, 月一回.",
+    "de": "Kurzformen lassen に weg: 週三回, 月一回.",
+    "zh": "缩略说法不用に：週三回、月一回。"
+   }
+  }
+ ]
+}

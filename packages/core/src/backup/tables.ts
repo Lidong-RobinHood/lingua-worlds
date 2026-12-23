@@ -44,6 +44,9 @@ export const LANG_BACKUP_TABLES = {
   stamps: ['id'],
   journal: ['id'],
   journalVoice: ['entryId'],
+  // ADR-0058 Library corner: articles the learner's own AI wrote (a deleted one stays deleted on this device; restoring
+  // an older backup can bring it back)
+  cornerArticles: ['id'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CoreBackupTable = keyof typeof CORE_BACKUP_TABLES;
@@ -58,6 +61,7 @@ export const LWW_TIME_FIELD: Partial<Record<string, string>> = {
   contextsSeen: 'lastShownAt',
   seen: 'firstSeenAt',
   captures: 'ts',
+  cornerArticles: 'ts',
   conversations: 'ts',
   writings: 'ts',
   probeState: 'step',

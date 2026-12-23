@@ -1,0 +1,918 @@
+{
+ "version": 1,
+ "topic": "languages",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "prononciation",
+   "level": "A2",
+   "title": [
+    "La prononciation",
+    "Pronunciation",
+    "Aussprache",
+    "发音"
+   ],
+   "opener": {
+    "examples": [
+     "je trouve la prononciation difficile",
+     "je n'arrive pas à dire « grenouille »",
+     "mon accent est fort",
+     "j'ai du mal à prononcer",
+     "la prononciation, c'est dur",
+     "je voudrais améliorer ma prononciation",
+     "j'ai un accent quand je parle français",
+     "je n'aime pas mon accent"
+    ],
+    "react": [
+     [
+      "Oh, tu sais, un petit accent, c’est charmant !",
+      "Oh, you know, a little accent is charming!",
+      "Oh, weißt du, ein kleiner Akzent ist charmant!",
+      "哦，其实带点口音很迷人！"
+     ]
+    ],
+    "keys": [
+     [
+      "prononciation",
+      "prononcer",
+      "accent",
+      "sons",
+      "voyelles",
+      "nasales",
+      "grenouille"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Quel son est le plus difficile ?",
+       "Which sound is the hardest?",
+       "Welcher Laut ist am schwersten?",
+       "哪个音最难？"
+      ]
+     ],
+     "again": [
+      [
+       "Il y a un son qui te donne du mal ?",
+       "Is there a sound that gives you trouble?",
+       "Gibt es einen Laut, der dir Mühe macht?",
+       "有哪个音让你很头疼？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "r",
+       "examples": [
+        "le r",
+        "le « r »",
+        "la lettre r",
+        "r",
+        "rue",
+        "le son r",
+        "les r",
+        "les mots avec r"
+       ],
+       "react": [
+        [
+         "Ah, le fameux ! Hugo dit qu’il faut faire le lion, ça marche bien.",
+         "Ah, the famous one! Hugo says you have to be a lion, it works well.",
+         "Ah, das berühmte! Hugo sagt, man muss den Löwen machen, das klappt gut.",
+         "啊，大名鼎鼎的那个！雨果说要学狮子叫，很管用。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "vowels",
+       "examples": [
+        "les voyelles",
+        "u",
+        "le u",
+        "le « u »",
+        "ou et u",
+        "les nasales",
+        "an et on",
+        "les sons nasaux"
+       ],
+       "react": [
+        [
+         "Oui, la bouche change à peine, et c’est déjà un autre mot.",
+         "Yes, your mouth hardly moves and it is already another word.",
+         "Ja, der Mund bewegt sich kaum, und schon ist es ein anderes Wort.",
+         "对，嘴形几乎没变，就成了另一个词。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "les liaisons",
+        "les accents",
+        "les consonnes",
+        "les mots longs",
+        "l'intonation",
+        "le rythme",
+        "les e muets",
+        "tous les sons"
+       ],
+       "react": [
+        [
+         "Je te comprends, et en plus, on n’écrit pas ce qu’on dit !",
+         "I understand, and on top of that we do not write what we say!",
+         "Versteh ich, und dazu schreiben wir nicht, was wir sagen!",
+         "我理解，而且我们写的和念的还不一样！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, en anglais, je n’arrive pas à dire « squirrel », même après dix essais.",
+       "In English I cannot say \"squirrel\", even after ten tries.",
+       "Im Englischen schaffe ich „squirrel“ nicht, auch nach zehn Versuchen.",
+       "我说不出英语的“squirrel”，试十遍都不行。"
+      ]
+     ],
+     "taken": [
+      [
+       "Même les Français du sud et du nord ne parlent pas pareil.",
+       "Even the French from the south and the north do not speak the same.",
+       "Sogar Franzosen aus dem Süden und Norden reden verschieden.",
+       "连法国南方人和北方人说话都不一样。"
+      ],
+      [
+       "Parle lentement, et tout le monde te comprendra, j’en suis sûre.",
+       "Speak slowly and everybody will understand you, I am sure.",
+       "Sprich langsam, dann verstehen dich alle, da bin ich sicher.",
+       "慢慢说，大家都会听懂的，我相信。"
+      ],
+      [
+       "Tu devrais m’entendre en italien, ça te rassurerait !",
+       "You should hear me in Italian, that would reassure you!",
+       "Du solltest mich mal Italienisch reden hören, das würde dich beruhigen!",
+       "你听听我说意大利语，就放心了！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu t’entraînes comment ?",
+       "And how do you practise?",
+       "Und wie übst du?",
+       "你怎么练习？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce que tu fais pour t’améliorer ?",
+       "What do you do to improve?",
+       "Was machst du, um besser zu werden?",
+       "你做什么来进步？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "listen",
+       "examples": [
+        "j'écoute",
+        "j'écoute des chansons",
+        "je regarde des films",
+        "j'écoute la radio",
+        "des podcasts",
+        "j'écoute des gens",
+        "j'écoute des dialogues",
+        "je répète après l'audio"
+       ],
+       "react": [
+        [
+         "Bonne idée, continue comme ça !",
+         "Good idea, keep it up!",
+         "Gute Idee, mach weiter so!",
+         "好办法，继续保持！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "speak",
+       "examples": [
+        "je parle",
+        "je répète",
+        "je parle à mes amis",
+        "je parle tout seul",
+        "je parle avec un ami",
+        "devant le miroir",
+        "je lis à voix haute",
+        "je répète les mots"
+       ],
+       "react": [
+        [
+         "Bravo ! Il faut oser, et tu oses, c’est le plus dur.",
+         "Well done! You have to dare, and you do, that is the hardest part.",
+         "Bravo! Man muss sich trauen, und das tust du, das ist das Schwerste.",
+         "真棒！要敢说，你敢说，这最难。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "pas encore",
+        "je ne m'entraîne pas",
+        "je ne sais pas",
+        "ça dépend",
+        "je n'ai pas le temps",
+        "je ne fais rien de spécial",
+        "j'oublie"
+       ],
+       "react": [
+        [
+         "Pas grave ! Essaie avec une chanson, dans la cuisine, personne n’entend.",
+         "Never mind! Try with a song in the kitchen, nobody can hear.",
+         "Nicht schlimm! Versuch es mit einem Lied in der Küche, da hört dich keiner.",
+         "没关系！在厨房唱首歌试试，没人听见。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, je répète des mots devant mon miroir, et je me trouve drôle !",
+       "I repeat words in front of my mirror and find myself funny!",
+       "Ich wiederhole Wörter vor dem Spiegel und finde mich komisch!",
+       "我对着镜子重复单词，觉得自己好笑！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je lis mes recettes italiennes à voix haute, c’est très drôle !",
+       "I read my Italian recipes out loud, it is very funny!",
+       "Ich lese meine italienischen Rezepte laut vor, das ist sehr lustig!",
+       "我把意大利菜谱大声读出来，可好笑了！"
+      ],
+      [
+       "Cinq minutes par jour, et tu entendras la différence.",
+       "Five minutes a day and you will hear the difference.",
+       "Fünf Minuten am Tag, und du hörst den Unterschied.",
+       "每天五分钟，你就能听出差别。"
+      ],
+      [
+       "Et si on ne te comprend pas, tu souris, et tu répètes !",
+       "And if people do not understand you, smile and say it again!",
+       "Und wenn man dich nicht versteht, lächle und sag es noch mal!",
+       "别人没听懂，就笑一笑，再说一遍！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erreur-drole",
+   "level": "A2",
+   "title": [
+    "Une erreur drôle",
+    "A funny mistake",
+    "Ein lustiger Fehler",
+    "一个好笑的错误"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai fait une erreur drôle en français",
+     "hier, j'ai dit un mot bizarre",
+     "une fois, j'ai confondu deux mots",
+     "l'année dernière, j'ai fait une grosse faute",
+     "j'ai dit « chaud » au lieu de « froid »",
+     "j'ai fait rire tout le monde avec une erreur",
+     "j'ai confondu deux mots, c'était drôle",
+     "hier, j'ai fait une erreur de prononciation"
+    ],
+    "react": [
+     [
+      "Haha, j’adore déjà cette histoire !",
+      "Haha, I already love this story!",
+      "Haha, die Geschichte gefällt mir jetzt schon!",
+      "哈哈，我已经喜欢上这个故事了！"
+     ]
+    ],
+    "keys": [
+     [
+      "erreur",
+      "faute",
+      "confondu",
+      "confondre",
+      "drôle",
+      "bizarre",
+      "rire"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et les gens, ils ont dit quoi ?",
+       "And what did people say?",
+       "Und was haben die Leute gesagt?",
+       "别人怎么说？"
+      ]
+     ],
+     "again": [
+      [
+       "Et les gens autour de toi, ils ont réagi comment ?",
+       "And the people around you, how did they react?",
+       "Und die Leute um dich herum, wie haben sie reagiert?",
+       "你周围的人怎么反应？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "laugh",
+       "examples": [
+        "ils ont ri",
+        "tout le monde a ri",
+        "on a rigolé",
+        "ils ont souri",
+        "on a beaucoup ri",
+        "ils ont ri gentiment",
+        "ça a fait rire",
+        "j'ai ri aussi"
+       ],
+       "react": [
+        [
+         "Haha, j’aurais ri aussi !",
+         "Haha, I would have laughed too!",
+         "Haha, ich hätte auch gelacht!",
+         "哈哈，我也会笑的！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "correct",
+       "examples": [
+        "ils m'ont corrigé",
+        "on m'a corrigé",
+        "mon ami m'a corrigé",
+        "la serveuse m'a corrigé",
+        "ils m'ont expliqué",
+        "on m'a dit le bon mot",
+        "ils m'ont aidé",
+        "on m'a repris"
+       ],
+       "react": [
+        [
+         "Ça, c’est gentil !",
+         "Now that is kind!",
+         "Das ist aber nett!",
+         "真是热心！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "ils n'ont rien dit",
+        "personne n'a rien remarqué",
+        "ils ont compris quand même",
+        "ils ont fait semblant de rien",
+        "personne ne l'a vu",
+        "ils m'ont compris",
+        "ils étaient gentils"
+       ],
+       "react": [
+        [
+         "Tu vois, on te comprend même quand tu te trompes.",
+         "You see, people understand you even when you get it wrong.",
+         "Siehst du, man versteht dich sogar, wenn du Fehler machst.",
+         "你看，说错了人家也懂。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, à Turin, la serveuse a ri, et puis elle m’a offert le café.",
+       "In Turin the waitress laughed, and then she gave me the coffee for free.",
+       "In Turin hat die Kellnerin gelacht und mir dann den Kaffee spendiert.",
+       "在都灵，服务员笑了，然后请我喝了咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Mon papa a commandé un cheval au lieu d’un chocolat, un jour.",
+       "My dad once ordered a horse instead of a chocolate.",
+       "Mein Papa hat mal ein Pferd statt einer Schokolade bestellt.",
+       "我爸有一次想点巧克力，却点了一匹马。"
+      ],
+      [
+       "Dans dix ans, tu raconteras encore cette histoire.",
+       "In ten years you will still be telling this story.",
+       "In zehn Jahren erzählst du die Geschichte immer noch.",
+       "十年后你还会讲这个故事。"
+      ],
+      [
+       "Je te rassure, ça m’arrive aussi en français, le matin !",
+       "Don’t worry, it happens to me in French too, in the morning!",
+       "Keine Sorge, das passiert mir morgens auch auf Französisch!",
+       "放心，早上我说法语也会出错！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et depuis, tu connais le bon mot ?",
+       "And do you know the right word now?",
+       "Und kennst du seitdem das richtige Wort?",
+       "从那以后，你记住正确的词了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce mot, tu le sais par cœur, maintenant ?",
+       "Do you know that word by heart now?",
+       "Kannst du das Wort jetzt auswendig?",
+       "那个词，你现在记牢了吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, je m'en souviens",
+        "oui, depuis ce jour",
+        "oui, très bien",
+        "oui, je ne l'oublie plus",
+        "oui, c'est facile maintenant",
+        "bien sûr",
+        "oui, jamais oublié"
+       ],
+       "react": [
+        [
+         "Tu vois, ça a servi à quelque chose.",
+         "You see, it was good for something.",
+         "Siehst du, es war zu etwas gut.",
+         "你看，没白错。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas encore",
+        "non, j'ai oublié",
+        "je ne m'en souviens plus",
+        "non, je me trompe toujours",
+        "pas vraiment",
+        "non, je confonds encore",
+        "encore non"
+       ],
+       "react": [
+        [
+         "Haha, alors, on aura une deuxième histoire !",
+         "Haha, then we will get a second story!",
+         "Haha, dann gibt es bald eine zweite Geschichte!",
+         "哈哈，那我们很快又有新故事了！"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "un peu",
+        "parfois",
+        "presque",
+        "ça dépend",
+        "j'hésite encore",
+        "la plupart du temps",
+        "je crois",
+        "de temps en temps"
+       ],
+       "react": [
+        [
+         "Bientôt, tu ne réfléchiras même plus !",
+         "Soon you will not even think about it!",
+         "Bald denkst du gar nicht mehr darüber nach!",
+         "很快你想都不用想了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui : « conto », c’est l’addition, pas une histoire pour enfants.",
+       "I do: \"conto\" is the bill, not a children’s story.",
+       "Ich ja: „conto“ ist die Rechnung, keine Kindergeschichte.",
+       "我记住了：“conto”是账单，不是童话故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je garde mes erreurs dans un carnet, avec un petit dessin !",
+       "I keep my mistakes in a notebook, with a little drawing!",
+       "Ich sammle meine Fehler in einem Heft, mit einer kleinen Zeichnung!",
+       "我把自己的错误记在本子里，还配张小画！"
+      ],
+      [
+       "Bravo quand même, moi, je serais devenue toute rouge !",
+       "Well done anyway, I would have gone bright red!",
+       "Trotzdem bravo, ich wäre knallrot geworden!",
+       "还是很棒，换我脸都红透了！"
+      ],
+      [
+       "Inès raconte mes erreurs à toute la boutique, avec les détails !",
+       "Inès tells the whole shop about my mistakes, with the details!",
+       "Inès erzählt meine Fehler im ganzen Laden, mit allen Details!",
+       "伊内丝把我的错讲给全店听，还讲得特别详细！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "film-en-francais",
+   "level": "A2",
+   "title": [
+    "Des films en français",
+    "Films in French",
+    "Filme auf Französisch",
+    "看法语电影"
+   ],
+   "opener": {
+    "examples": [
+     "je regarde des films en français",
+     "j'aime les films français",
+     "je regarde les dessins animés en français",
+     "je regarde des vidéos en français",
+     "j'aime les séries françaises",
+     "je regarde une série en français",
+     "j'aime regarder des films en français",
+     "je regarde souvent des séries françaises"
+    ],
+    "react": [
+     [
+      "Ah, le soir, sur le canapé, et en plus tu apprends !",
+      "Ah, in the evening, on the sofa, and you learn too!",
+      "Ah, abends auf dem Sofa, und du lernst auch noch dabei!",
+      "啊，晚上窝在沙发上，还能学法语！"
+     ]
+    ],
+    "keys": [
+     [
+      "film",
+      "films",
+      "séries",
+      "sous-titres",
+      "radio",
+      "vidéos",
+      "chansons",
+      "dessins animés"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu mets les sous-titres ?",
+       "And do you put the subtitles on?",
+       "Und schaltest du Untertitel ein?",
+       "你开字幕吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu regardes ça avec du texte en bas, ou sans rien ?",
+       "Do you watch with text at the bottom, or without anything?",
+       "Schaust du mit Text unten oder ganz ohne?",
+       "你看的时候下面有字幕，还是什么都没有？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "with",
+       "examples": [
+        "avec des sous-titres",
+        "avec",
+        "oui",
+        "sous-titrés",
+        "avec les sous-titres anglais",
+        "avec sous-titres",
+        "avec les sous-titres de ma langue",
+        "oui, sinon je ne comprends pas"
+       ],
+       "react": [
+        [
+         "Pareil, impossible sans !",
+         "Same here, impossible without!",
+         "Ich auch, ohne geht es nicht!",
+         "我也是，没字幕不行！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "without",
+       "examples": [
+        "sans",
+        "sans sous-titres",
+        "sans rien",
+        "en français seulement",
+        "sans les sous-titres",
+        "non",
+        "je préfère sans",
+        "je veux tout comprendre sans"
+       ],
+       "react": [
+        [
+         "Waouh, tu as du courage ! Moi, je perds le fil au bout de cinq minutes.",
+         "Wow, you are brave! I lose the thread after five minutes.",
+         "Wow, mutig! Ich verliere nach fünf Minuten den Faden.",
+         "哇，真勇敢！我五分钟就跟不上了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "les deux",
+        "ça dépend",
+        "parfois avec, parfois sans",
+        "d'abord avec, ensuite sans",
+        "je commence avec",
+        "avec puis sans",
+        "un peu des deux",
+        "quand c'est difficile, avec"
+       ],
+       "react": [
+        [
+         "Malin, je vais essayer !",
+         "Clever, I will try that!",
+         "Schlau, das probiere ich!",
+         "真聪明，我也试试！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, pour mes séries italiennes, toujours, et je lis plus que je n’écoute !",
+       "Always for my Italian series, and I read more than I listen!",
+       "Bei meinen italienischen Serien immer, und ich lese mehr, als ich höre!",
+       "我看意大利剧总开字幕，看字比听的还多！"
+      ]
+     ],
+     "taken": [
+      [
+       "Avec Hugo, on regarde des dessins animés en italien, et il comprend mieux que moi.",
+       "Hugo and I watch cartoons in Italian, and he understands better than me.",
+       "Mit Hugo schaue ich Zeichentrick auf Italienisch, und er versteht mehr als ich.",
+       "我和雨果看意大利语动画片，他比我还懂。"
+      ],
+      [
+       "Le plus dur, ce sont les acteurs qui parlent tout bas.",
+       "The hardest are the actors who mumble.",
+       "Am schlimmsten sind die Schauspieler, die so leise reden.",
+       "最难的是那些小声嘟囔的演员。"
+      ],
+      [
+       "Moi, je mets sur pause toutes les deux minutes, un vrai supplice pour Léa.",
+       "I press pause every two minutes, real torture for Léa.",
+       "Ich drücke alle zwei Minuten auf Pause, eine echte Qual für Léa.",
+       "我每两分钟就按一次暂停，蕾雅都受不了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu comprends bien ce qu’ils disent ?",
+       "And do you understand what they say?",
+       "Und verstehst du gut, was sie sagen?",
+       "他们说的你都能听懂吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu comprends combien, à peu près ?",
+       "How much do you understand, roughly?",
+       "Wie viel verstehst du ungefähr?",
+       "你大概能听懂多少？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "much",
+       "examples": [
+        "beaucoup",
+        "presque tout",
+        "assez",
+        "je comprends bien",
+        "la plupart",
+        "oui, beaucoup",
+        "tout",
+        "oui, presque tout"
+       ],
+       "react": [
+        [
+         "Chapeau, vraiment !",
+         "Hats off, really!",
+         "Hut ab, wirklich!",
+         "真佩服你！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "little",
+       "examples": [
+        "un peu",
+        "très peu",
+        "pas beaucoup",
+        "seulement des mots",
+        "quelques mots",
+        "presque rien",
+        "je comprends peu",
+        "pas grand-chose"
+       ],
+       "react": [
+        [
+         "Ça vient petit à petit ! Au début, on attrape un mot par-ci, par-là.",
+         "It comes little by little! At first you catch a word here and there.",
+         "Das kommt nach und nach! Am Anfang schnappt man hier und da ein Wort auf.",
+         "慢慢来！刚开始只能抓住零星几个词。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "la moitié",
+        "ça dépend",
+        "plus ou moins",
+        "la moitié environ",
+        "selon le film",
+        "je comprends l'histoire",
+        "l'idée générale",
+        "à peu près"
+       ],
+       "react": [
+        [
+         "C’est assez pour suivre l’histoire, et savoir qui est le méchant !",
+         "That is enough to follow the story and know who the villain is!",
+         "Das reicht, um der Geschichte zu folgen und den Bösen zu erkennen!",
+         "够跟上剧情，知道谁是坏人了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "amount",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, en italien, la moitié, et j’invente le reste.",
+       "In Italian, half, and I make up the rest.",
+       "Ich im Italienischen die Hälfte, und den Rest erfinde ich.",
+       "我看意大利剧懂一半，剩下的靠编。"
+      ]
+     ],
+     "taken": [
+      [
+       "Les premières minutes sont les plus dures, après, on s’habitue aux voix.",
+       "The first minutes are the hardest, then you get used to the voices.",
+       "Die ersten Minuten sind am schwersten, danach gewöhnt man sich an die Stimmen.",
+       "开头几分钟最难，后来就习惯那些声音了。"
+      ],
+      [
+       "Moi, quand je suis perdue, je regarde les visages !",
+       "When I am lost I look at the faces!",
+       "Wenn ich nicht mitkomme, schaue ich auf die Gesichter!",
+       "我跟不上时，就看演员的表情！"
+      ],
+      [
+       "Tu me diras ce que tu regardes, j’ai toujours besoin d’idées !",
+       "Tell me what you watch, I always need ideas!",
+       "Sag mir mal, was du schaust, ich brauche immer Ideen!",
+       "告诉我你在看什么，我总缺好片子！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

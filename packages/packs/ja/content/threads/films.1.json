@@ -1,0 +1,1307 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "eiga-mita",
+   "level": "A1",
+   "title": [
+    "見た映画",
+    "A film I saw",
+    "Ein Film, den ich gesehen habe",
+    "看过的电影"
+   ],
+   "opener": {
+    "examples": [
+     "昨日、映画を見ました",
+     "先週、映画を見ました",
+     "映画を見に行きました",
+     "映画館で映画を見ました",
+     "えいがをみました",
+     "家で映画を見ました",
+     "新しい映画を見ました",
+     "この前、映画を見ました"
+    ],
+    "react": [
+     [
+      "映画、いいですね。私も好きです。",
+      "Films are great. I like them too.",
+      "Filme sind toll. Ich mag sie auch.",
+      "电影真好。我也喜欢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "映画",
+      "えいが",
+      "シネマ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな映画でしたか？",
+       "What kind of film was it?",
+       "Was für ein Film war es?",
+       "是什么样的电影？"
+      ]
+     ],
+     "again": [
+      [
+       "映画は、どんな話でしたか？",
+       "What was the film about?",
+       "Worum ging es in dem Film?",
+       "电影讲了什么？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "fun",
+       "examples": [
+        "おもしろい映画でした",
+        "コメディーです",
+        "笑える映画です",
+        "楽しい映画です",
+        "アニメです",
+        "明るい映画です",
+        "こめでぃーです",
+        "コメディー",
+        "笑える映画",
+        "楽しい映画",
+        "アニメ",
+        "明るい映画",
+        "こめでぃー"
+       ],
+       "react": [
+        [
+         "笑うと、元気が出ますよね。",
+         "A good laugh cheers you up.",
+         "Lachen tut gut.",
+         "笑一笑就有精神了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "action",
+       "examples": [
+        "アクションです",
+        "冒険の映画です",
+        "スリルがありました",
+        "どきどきしました",
+        "戦いの映画です",
+        "SFです",
+        "あくしょんです",
+        "アクション",
+        "冒険の映画",
+        "戦いの映画",
+        "あくしょん"
+       ],
+       "react": [
+        [
+         "私は、すぐ目をとじてしまいます。",
+         "I always shut my eyes.",
+         "Ich mache immer die Augen zu.",
+         "我总会马上闭上眼睛。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drama",
+       "examples": [
+        "人の話です",
+        "ドラマです",
+        "家族の話です",
+        "実話です",
+        "静かな映画です",
+        "古い映画です",
+        "旅の映画です",
+        "人の話",
+        "ドラマ",
+        "家族の話",
+        "静かな映画",
+        "古い映画",
+        "旅の映画"
+       ],
+       "react": [
+        [
+         "ハンカチがいる映画ですね。",
+         "A film for a handkerchief.",
+         "Ein Film mit Taschentuch.",
+         "是要带手帕的电影呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私は古い白黒の映画を見ました。",
+       "I watched an old black-and-white film.",
+       "Ich habe einen alten Schwarz-Weiß-Film gesehen.",
+       "我看了一部老的黑白电影。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は古い白黒の映画を見ました。",
+       "I watched an old black-and-white film.",
+       "Ich habe einen alten Schwarz-Weiß-Film gesehen.",
+       "我看了一部老黑白片。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "だれと見ましたか？",
+       "Who did you watch it with?",
+       "Mit wem hast du ihn gesehen?",
+       "和谁一起看的？"
+      ]
+     ],
+     "again": [
+      [
+       "ひとりで見ましたか？",
+       "Did you watch alone?",
+       "Hast du allein geschaut?",
+       "是一个人看的吗？"
+      ]
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人で見ました",
+        "ひとりで見ました",
+        "自分だけです",
+        "はい、ひとりです",
+        "はい",
+        "ひとりでした",
+        "ひとり",
+        "自分だけ"
+       ],
+       "react": [
+        [
+         "私もです。静かに見られますよね。",
+         "Me too. You can watch in peace.",
+         "Ich auch. So schaut man in Ruhe.",
+         "我也是。可以安静地看。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "with",
+       "examples": [
+        "友だちです",
+        "友だちと見ました",
+        "家族です",
+        "家族と見ました",
+        "みんなで見ました",
+        "いいえ",
+        "いっしょに見ました",
+        "友だち"
+       ],
+       "react": [
+        [
+         "見たあとの話が、楽しいですよね。",
+         "Talking about it afterwards is the fun part.",
+         "Das Reden danach macht Spaß.",
+         "看完之后聊天最开心了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "家でひとりで見ました。",
+       "I watched it alone at home.",
+       "Ich habe ihn allein zu Hause gesehen.",
+       "我在家里一个人看的。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、いつもお茶といっしょです。",
+       "I always watch with a cup of tea.",
+       "Bei mir ist immer ein Tee dabei.",
+       "我总是有茶作伴。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "おもしろかったですか？",
+       "Was it good?",
+       "War er gut?",
+       "好看吗？"
+      ]
+     ],
+     "again": [
+      [
+       "映画は、よかったですか？",
+       "Was the film good?",
+       "Hat dir der Film gefallen?",
+       "电影好看吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "good",
+       "examples": [
+        "はい、おもしろかったです",
+        "はい",
+        "とてもよかったです",
+        "おもしろかったです",
+        "最高でした",
+        "感動しました",
+        "よかったです",
+        "とてもよかった",
+        "おもしろかった",
+        "よかった"
+       ],
+       "react": [
+        [
+         "いいなあ！私も見たいです。",
+         "How nice! I want to see it too.",
+         "Schön! Den will ich auch sehen.",
+         "真好！我也想看。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "soso",
+       "examples": [
+        "まあまあでした",
+        "ふつうでした",
+        "普通です",
+        "いまひとつでした",
+        "少し長かったです",
+        "まあまあです",
+        "どちらでもありません",
+        "少し長かった",
+        "まあまあ"
+       ],
+       "react": [
+        [
+         "ふふ、そういう日もありますね。",
+         "Hehe, there are days like that.",
+         "Hihi, das kommt vor.",
+         "呵呵，也有这样的时候。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "bad",
+       "examples": [
+        "いいえ",
+        "つまらなかったです",
+        "よくなかったです",
+        "おもしろくなかったです",
+        "わかりませんでした",
+        "眠くなりました",
+        "ねむかったです",
+        "つまらなかった",
+        "よくなかった",
+        "おもしろくなかった",
+        "ねむかった"
+       ],
+       "react": [
+        [
+         "あら、時計ばかり見てしまいますね。",
+         "Oh, then you just watch the clock.",
+         "Oh, da schaut man nur auf die Uhr.",
+         "哎呀，那就光看表了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "私の見た映画は、静かでよかったです。",
+       "It was very quiet, and I liked it.",
+       "Er war sehr still, und er hat mir gefallen.",
+       "电影很安静，我很喜欢。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、見たあと、しばらくぼんやりします。",
+       "After a film I daydream for a while.",
+       "Nach einem Film träume ich erst mal.",
+       "我看完会发一会儿呆。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ],
+      [
+       "お話を聞くの、楽しいです。",
+       "I enjoy hearing about it.",
+       "Es macht mir Spaß, dir zuzuhören.",
+       "听你说这些很开心。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "hon-yomu",
+   "level": "A1",
+   "title": [
+    "読んでいる本",
+    "A book I am reading",
+    "Ein Buch, das ich lese",
+    "正在读的书"
+   ],
+   "opener": {
+    "examples": [
+     "今、本を読んでいます",
+     "小説を読んでいます",
+     "本を読むのが好きです",
+     "毎日少し本を読みます",
+     "新しい本を買いました",
+     "本を読み始めました",
+     "ほんをよんでいます",
+     "この本はおもしろいです",
+     "読書が好きです"
+    ],
+    "react": [
+     [
+      "本の話、うれしいです。",
+      "I am happy to talk about books.",
+      "Über Bücher rede ich gern.",
+      "聊书我很高兴。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "本",
+      "小説",
+      "ほん",
+      "しょうせつ",
+      "読書",
+      "読んで",
+      "読み",
+      "よんで"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな本ですか？",
+       "What kind of book is it?",
+       "Was für ein Buch ist es?",
+       "是什么样的书？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな種類の本ですか？",
+       "What kind of book?",
+       "Welche Art von Buch?",
+       "是哪一类的书？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "novel",
+       "examples": [
+        "小説です",
+        "物語です",
+        "小説",
+        "ミステリーです",
+        "歴史の小説です",
+        "旅の小説です",
+        "しょうせつです",
+        "ミステリー",
+        "歴史の小説",
+        "旅の小説",
+        "しょうせつ"
+       ],
+       "react": [
+        [
+         "次のページが、気になりますよね。",
+         "You always want the next page.",
+         "Man will immer die nächste Seite.",
+         "总惦记着下一页呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "manga",
+       "examples": [
+        "マンガです",
+        "まんがです",
+        "絵のある本です",
+        "絵本です",
+        "アニメの本です",
+        "画集です",
+        "写真の本です",
+        "マンガ",
+        "まんが",
+        "絵のある本",
+        "アニメの本",
+        "写真の本"
+       ],
+       "react": [
+        [
+         "私も、子どものころ夢中でした。",
+         "I was mad about those as a child too.",
+         "Als Kind war ich auch verrückt danach.",
+         "我小时候也很着迷。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "info",
+       "examples": [
+        "勉強の本です",
+        "仕事の本です",
+        "歴史の本です",
+        "料理の本です",
+        "実用書です",
+        "説明の本です",
+        "べんきょうのほんです",
+        "勉強の本",
+        "仕事の本",
+        "歴史の本",
+        "料理の本",
+        "実用書",
+        "説明の本",
+        "べんきょうのほん"
+       ],
+       "react": [
+        [
+         "えらいですね。私は眠くなります。",
+         "Well done. I would fall asleep.",
+         "Alle Achtung. Ich würde einschlafen.",
+         "真了不起。我会看困的。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "今は旅の小説を読んでいます。",
+       "I am reading a travel novel.",
+       "Ich lese gerade einen Reiseroman.",
+       "我在读一本旅行小说。"
+      ]
+     ],
+     "taken": [
+      [
+       "今は旅の小説を読んでいます。",
+       "I am reading a travel novel.",
+       "Ich lese einen Reiseroman.",
+       "我在读一本旅行小说。"
+      ],
+      [
+       "本屋さんに行きたくなりました。",
+       "Now I want to go to a bookshop.",
+       "Jetzt will ich in eine Buchhandlung.",
+       "我都想去书店了。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "どこで読みますか？",
+       "Where do you read?",
+       "Wo liest du?",
+       "在哪里读？"
+      ]
+     ],
+     "again": [
+      [
+       "本は、どこで読むのが好きですか？",
+       "Where do you like to read?",
+       "Wo liest du am liebsten?",
+       "最喜欢在哪里读书？"
+      ]
+     ],
+     "takes": [
+      "place"
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "家です",
+        "部屋です",
+        "ベッドです",
+        "ソファです",
+        "寝る前です",
+        "うちです",
+        "いえです",
+        "ベッド",
+        "ソファ",
+        "寝る前"
+       ],
+       "react": [
+        [
+         "好きなかっこうで読めますね。",
+         "You can curl up any way you like.",
+         "Da kann man sich hinlümmeln, wie man will.",
+         "可以随便什么姿势看呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "move",
+       "examples": [
+        "電車の中です",
+        "バスの中です",
+        "通勤のときです",
+        "移動中です",
+        "駅です",
+        "でんしゃです",
+        "電車です",
+        "電車の中",
+        "バスの中",
+        "通勤のとき",
+        "移動中",
+        "でんしゃ"
+       ],
+       "react": [
+        [
+         "あっという間に着きますね。",
+         "You arrive in no time.",
+         "Da ist man im Nu da.",
+         "一下子就到了呢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "カフェです",
+        "公園です",
+        "図書館です",
+        "喫茶店です",
+        "外です",
+        "庭です",
+        "かふぇです",
+        "カフェ",
+        "図書館",
+        "喫茶店",
+        "かふぇ"
+       ],
+       "react": [
+        [
+         "気持ちよさそう！まねします。",
+         "Sounds lovely! I will copy you.",
+         "Klingt schön! Das mache ich nach.",
+         "好舒服的样子！我也学学。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "寝る前に、小さな明かりで読みます。",
+       "I read before bed by a small light.",
+       "Ich lese vor dem Schlafen bei einem kleinen Licht.",
+       "我睡前借着一盏小灯读。"
+      ]
+     ],
+     "taken": [
+      [
+       "私はふとんの中です。三ページで寝ます。",
+       "I read in bed. Three pages, and I am asleep.",
+       "Ich lese im Bett. Drei Seiten, und ich schlafe.",
+       "我在被窝里看。三页就睡着了。"
+      ],
+      [
+       "様子が、目に浮かぶようです。",
+       "I can almost see it.",
+       "Ich sehe es fast vor mir.",
+       "好像就在眼前一样。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "毎日、読みますか？",
+       "Do you read every day?",
+       "Liest du jeden Tag?",
+       "每天都读吗？"
+      ]
+     ],
+     "again": [
+      [
+       "読む時間は、毎日ありますか？",
+       "Do you have reading time every day?",
+       "Hast du jeden Tag Lesezeit?",
+       "每天都有读书的时间吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "はい、毎日です",
+        "はい",
+        "毎日読みます",
+        "ほとんど毎日です",
+        "毎日少しです",
+        "毎晩読みます",
+        "まいにちです",
+        "ほとんど毎日",
+        "毎日少し",
+        "まいにち"
+       ],
+       "react": [
+        [
+         "毎日ですか。本もうれしいですね。",
+         "Every day? The book must be glad.",
+         "Jeden Tag? Da freut sich das Buch.",
+         "每天啊。书也很高兴吧。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "いいえ",
+        "ときどきです",
+        "週末だけです",
+        "たまにです",
+        "あまり読みません",
+        "時間があるときです",
+        "しゅうまつだけです",
+        "ときどき",
+        "週末だけ",
+        "たまに",
+        "時間があるとき",
+        "しゅうまつだけ"
+       ],
+       "react": [
+        [
+         "本は、待っていてくれますからね。",
+         "Books will wait for you, after all.",
+         "Bücher warten ja auf einen.",
+         "书会等着你的嘛。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "毎日少しずつです。",
+       "I read a little every day.",
+       "Ich lese jeden Tag ein bisschen.",
+       "我每天读一点点。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、一ページだけの日もあります。",
+       "Some days I read just one page.",
+       "An manchen Tagen lese ich nur eine Seite.",
+       "我有时候一天只看一页。"
+      ],
+      [
+       "いい本に会えるといいですね。",
+       "I hope you find good books.",
+       "Hoffentlich findest du gute Bücher.",
+       "希望你遇到好书。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dorama",
+   "level": "A1",
+   "title": [
+    "ドラマ",
+    "A series",
+    "Eine Serie",
+    "电视剧"
+   ],
+   "opener": {
+    "examples": [
+     "ドラマを見ています",
+     "ドラマが好きです",
+     "毎週ドラマを見ます",
+     "新しいシリーズを見ています",
+     "動画サイトでドラマを見ます",
+     "どらまをみています",
+     "アニメを見ています",
+     "連続ドラマを見ています",
+     "ドラマにはまっています"
+    ],
+    "react": [
+     [
+      "ドラマですか。続きが気になりますよね。",
+      "A series? You always want to know what comes next.",
+      "Eine Serie? Man will immer wissen, wie es weitergeht.",
+      "电视剧啊。总想知道后续呢。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ドラマ",
+      "シリーズ",
+      "アニメ",
+      "連続",
+      "どらま",
+      "連ドラ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "どんな話ですか？",
+       "What is the story about?",
+       "Worum geht es?",
+       "是什么样的故事？"
+      ]
+     ],
+     "again": [
+      [
+       "どんなドラマですか？",
+       "What kind of series is it?",
+       "Was für eine Serie ist es?",
+       "是什么样的剧？"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "family",
+       "examples": [
+        "家族の話です",
+        "町の話です",
+        "日常の話です",
+        "ホームドラマです",
+        "友だちの話です",
+        "仕事の話です",
+        "かぞくのはなしです",
+        "家族の話",
+        "町の話",
+        "日常の話",
+        "ホームドラマ",
+        "友だちの話",
+        "仕事の話",
+        "かぞくのはなし"
+       ],
+       "react": [
+        [
+         "そういう話は、ほっとします。",
+         "Stories like that are comforting.",
+         "Solche Geschichten tun gut.",
+         "这样的故事很温馨呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mystery",
+       "examples": [
+        "ミステリーです",
+        "事件の話です",
+        "推理です",
+        "サスペンスです",
+        "謎があります",
+        "どきどきする話です",
+        "みすてりーです",
+        "ミステリー",
+        "事件の話",
+        "サスペンス",
+        "どきどきする話",
+        "みすてりー"
+       ],
+       "react": [
+        [
+         "私は、いつも犯人を間違えます。",
+         "I always guess the wrong person.",
+         "Ich tippe immer auf den Falschen.",
+         "我总是猜错凶手。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "fun",
+       "examples": [
+        "コメディーです",
+        "笑える話です",
+        "おもしろい話です",
+        "わらえます",
+        "コメディー",
+        "笑える話",
+        "おもしろい話"
+       ],
+       "react": [
+        [
+         "笑って寝るのが、いちばんですね。",
+         "Going to bed laughing is the best.",
+         "Lachend ins Bett gehen ist das Beste.",
+         "笑着去睡觉最好了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "歴史の話です",
+        "学校の話です",
+        "アニメです",
+        "あにめです",
+        "時代劇です",
+        "外国のドラマです",
+        "歴史の話",
+        "学校の話",
+        "アニメ",
+        "あにめ",
+        "時代劇",
+        "外国のドラマ"
+       ],
+       "react": [
+        [
+         "へえ、私も見てみたいです。",
+         "Oh, I would like to watch it too.",
+         "Ach, das würde ich auch gern sehen.",
+         "哎，我也想看看。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "小さな町の話が好きです。",
+       "I like stories about small towns.",
+       "Ich mag Geschichten über kleine Städte.",
+       "我喜欢小城故事。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、小さな町の静かな話が好きです。",
+       "I like quiet stories from small towns.",
+       "Ich mag ruhige Geschichten aus kleinen Orten.",
+       "我喜欢小镇上安静的故事。"
+      ],
+      [
+       "ちょうど、気になっていたんです。",
+       "I was just wondering about that.",
+       "Genau das habe ich mich gefragt.",
+       "我正想知道呢。"
+      ],
+      [
+       "あなたの好みが、少し分かってきました。",
+       "I am starting to know your taste.",
+       "Langsam kenne ich deinen Geschmack.",
+       "我渐渐了解你的喜好了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "毎週、見ますか？",
+       "Do you watch every week?",
+       "Schaust du jede Woche?",
+       "每周都看吗？"
+      ]
+     ],
+     "again": [
+      [
+       "見る日は、決まっていますか？",
+       "Do you have a set day to watch?",
+       "Hast du einen festen Tag zum Schauen?",
+       "有固定的观看日吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "weekly",
+       "examples": [
+        "はい、毎週です",
+        "はい",
+        "毎週見ます",
+        "決まっています",
+        "毎晩見ます",
+        "毎日少しです",
+        "まいしゅうです",
+        "毎日少し",
+        "まいしゅう"
+       ],
+       "react": [
+        [
+         "一週間、待つのも楽しみのうちですね。",
+         "Waiting a week is part of the fun.",
+         "Eine Woche zu warten, gehört dazu.",
+         "等一个星期也是乐趣呢。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "binge",
+       "examples": [
+        "まとめて見ます",
+        "いっぺんに見ます",
+        "週末にまとめて見ます",
+        "時間があるときです",
+        "いいえ",
+        "一気に見ます",
+        "一日で見ます",
+        "時間があるとき"
+       ],
+       "react": [
+        [
+         "ふふ、気づくと朝ですよね。",
+         "Hehe, and suddenly it is morning.",
+         "Hihi, und plötzlich ist es Morgen.",
+         "呵呵，回过神来天都亮了。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "雨の日に、まとめて見ます。",
+       "I watch in one go on rainy days.",
+       "An Regentagen schaue ich mehrere Folgen am Stück.",
+       "我在下雨天一口气看完。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、雨の日に三話続けて見ます。",
+       "On rainy days I watch three in a row.",
+       "An Regentagen schaue ich drei Folgen am Stück.",
+       "我下雨天会连看三集。"
+      ],
+      [
+       "「あと一話」が、難しいですよね。",
+       "\"Just one more\" is the hard part.",
+       "„Nur noch eine Folge“ ist das Schwierige.",
+       "“再看一集”最难戒了。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "どこで見ますか？",
+       "Where do you watch?",
+       "Wo schaust du?",
+       "在哪里看？"
+      ]
+     ],
+     "again": [
+      [
+       "何で見ますか？",
+       "On what do you watch?",
+       "Worauf schaust du?",
+       "用什么看？"
+      ]
+     ],
+     "takes": [
+      "place",
+      "thing"
+     ],
+     "expects": [
+      {
+       "id": "tv",
+       "examples": [
+        "テレビです",
+        "居間です",
+        "リビングです",
+        "家のテレビです",
+        "大きな画面です",
+        "てれびです",
+        "部屋のテレビです",
+        "テレビ",
+        "リビング",
+        "家のテレビ",
+        "大きな画面",
+        "てれび",
+        "部屋のテレビ"
+       ],
+       "react": [
+        [
+         "みかんとお茶も、ほしいですね。",
+         "Add mandarins and tea, and it is perfect.",
+         "Dazu noch Mandarinen und Tee.",
+         "还得配上橘子和茶呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "スマホです",
+        "携帯です",
+        "タブレットです",
+        "電車の中です",
+        "寝る前です",
+        "パソコンです",
+        "すまほです",
+        "スマホ",
+        "タブレット",
+        "電車の中",
+        "寝る前",
+        "パソコン",
+        "すまほ"
+       ],
+       "react": [
+        [
+         "ふとんの中でも見られますね。",
+         "You can even watch in bed.",
+         "Das geht sogar im Bett.",
+         "在被窝里也能看呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "カフェです",
+        "外です",
+        "友だちの家です",
+        "学校です",
+        "会社です",
+        "ベッドです",
+        "ベッドの中です",
+        "カフェ",
+        "友だちの家",
+        "ベッド",
+        "ベッドの中"
+       ],
+       "react": [
+        [
+         "へえ、そこで見るんですね。",
+         "Oh, so that is where you watch.",
+         "Ach, dort schaust du also.",
+         "哎，原来在那里看啊。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "居間の小さなテレビで見ます。",
+       "I watch on the small TV in the living room.",
+       "Ich schaue auf dem kleinen Fernseher im Wohnzimmer.",
+       "我在客厅的小电视上看。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは、小さなテレビでがまんしています。",
+       "At home I make do with a tiny TV.",
+       "Bei mir muss ein winziger Fernseher reichen.",
+       "我家用小电视凑合着看。"
+      ],
+      [
+       "今夜も、楽しんでくださいね。",
+       "Enjoy it tonight too.",
+       "Viel Spaß auch heute Abend.",
+       "今晚也好好享受吧。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

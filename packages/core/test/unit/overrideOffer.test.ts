@@ -1,5 +1,6 @@
-// ALGORITHMS §3 "I was right" override (clarified after the learner verification): offered after a miss unless the
-// answer shares no letter at all with any accepted answer after normalisation (e.g. "zzz") — a cheap garbage guard.
+// ALGORITHMS §3 "I was right" override (clarified after the learner verification, tightened 9 Dec 2026): offered after
+// a miss only when at least half of the letters of an accepted answer (counted with repeats, the longer of the two
+// strings as the base) also occur in the answer — a near miss, not an unrelated word that shares one letter.
 import { describe, expect, it } from 'vitest';
 import { overrideOffered } from '../../src';
 
@@ -16,7 +17,14 @@ describe('overrideOffered', () => {
   });
   it('spaces and punctuation never count as shared; any accepted alternative may share', () => {
     expect(overrideOffered('?? !!', ['a b.'], fold)).toBe(false);
-    expect(overrideOffered('xyz', ['abc', 'yes'], fold)).toBe(true);
+    expect(overrideOffered('yeah', ['abc', 'yes'], fold)).toBe(true);
+  });
+  it('an unrelated answer that shares only a letter or two is not offered (learner check 9 Dec 2026)', () => {
+    expect(overrideOffered('xyz', ['abc', 'yes'], fold)).toBe(false);
+    expect(overrideOffered('bonjour', ['Como'], fold)).toBe(false);
+    expect(overrideOffered('bonjour', ['partions'], fold)).toBe(false);
+    expect(overrideOffered('Fleisch', ['meat'], fold)).toBe(false);
+    expect(overrideOffered('thanks', ['thank you'], fold)).toBe(true);
   });
   it('works for any script (characters, not a word list)', () => {
     expect(overrideOffered('たべる', ['食べる'], fold)).toBe(true);

@@ -91,3 +91,63 @@ To check on the owner's iPhone (Home Screen app) and Android phone: the micropho
 - `:has()` is used for "a sheet is open → toasts move to the top edge" (Safari 15.4+, Chrome 105+).
 
 To check on the phone: with the keyboard open in a lesson (iPhone Home Screen app and Android), the question stays visible above the answer field and Check stays above the keyboard; after a miss with a memory hook, Next is visible without scrolling; the "Say it" card in a lesson and "Speak" in the reader for Japanese and French (microphone prompt, playback of the own recording next to the model).
+
+## A focused button in a "fixed" dock can scroll the page (learner check S2-7, 7 Dec 2026)
+- **`position: fixed` stops being fixed while an ancestor has a `transform`** (the ancestor becomes its containing block). Screens enter with a short transform animation (`lw-screen-in`), so during that animation the bottom dock (`.j-dock`) sits at the end of the screen, not at the bottom of the viewport. React's `autoFocus` calls a plain `focus()`, which then scrolled the page down to the button — the place screen opened scrolled (seen in Chromium at 412 × 500; it depends on whether the focus lands before or after the route's scroll reset, so it was not reproducible every time). Fix: docked buttons take focus with `focus({ preventScroll: true })` through the `focusOnMount` callback ref (`apps/web/src/ui/components/focusOnMount.ts`), never `autoFocus`.
+- **A screen that replaces another inside the same route keeps the old scroll position** (learner check round 6, N2, 9 Dec 2026). The scroll reset runs on a route change only (`bootstrap.ts`). The end of a lesson (stamp moment, first-lesson finish) replaces the last card without a route change, so on a short screen (320 × 568, Chromium) it opened 48 px down, with the "Back in …" heading out of sight; the cause was not the docked button's focus (that already used `preventScroll`). Fix: `Nav.toTop()` (composition root: `window.scrollTo(0, 0)`), called by the lesson when it reaches its end. Test: `apps/web/e2e/small-screen.spec.ts`.
+
+To check on the phone: open a place you have visited before from the Journal (and finish a lesson to its stamp) — both screens start at the top.
+
+## Built-in on-device AI (Chrome Prompt API) per platform (9 Dec 2026, ADR-0066)
+- **Feature-detect only.** The API is the `LanguageModel` global (`availability()` → `unavailable` / `downloadable` / `downloading` / `available`, `create()`, `session.prompt()`); an older origin-trial shape was `ai.languageModel.capabilities()` (`readily` / `after-download` / `no`). Safari/iOS (incl. Home Screen apps) and Firefox have neither: the switch shows "Not available on this device."
+- **`create()` on a `downloadable` model starts the browser's multi-gigabyte model download** (and may need a user gesture). The adapter therefore never calls `create()` unless the model is `available`, except in `download()`, which only runs from a tap.
+- **Playwright's Chromium exposes `LanguageModel` and reports `downloadable`** (found 9 Dec 2026), contrary to the assumption that test browsers have no model. A feature button then shows "Get on-device AI first?" instead of the offline path. e2e tests call `hideBuiltInAi(page)` (also inside `mockProviders`) or mock the model with an init script; no test may tap the real "Get on-device AI".
+- To check on the owner's devices: Chrome desktop with the model (download time, answer time for writing feedback, quality of JSON answers), Android Chrome (availability), iPhone (absent, offline paths unchanged).
+
+## Reward sounds and the iOS audio context (16 Dec 2026, ADR-0080)
+- **iOS (Safari and Home Screen apps) only unlocks Web Audio inside a user gesture.** An `AudioContext` created or resumed in a timer (for example after waiting for the target-language voice to finish) can stay `suspended` and play nothing. `WebSfx.play()` therefore creates and resumes the context synchronously when it is called (the Check tap) and defers only the notes; `play()` from an effect without a tap (the finish "complete" chime) relies on the context already unlocked by an earlier answer in the lesson.
+- **A chime that waits for the voice must not play late.** Waiting is capped at ~1.5 s, and a newer cue or `Sfx.cancel()` (called when the lesson moves to the next card) drops a waiting one (generation counter; unit test with fake timers in `packages/providers/test/sfx.test.ts`). Before, a chime could wait ~5 s and sound over the next card or a miss.
+- **Open, check on the iPhone (Home Screen app) — not yet verified on a device:** the first right answer of a lesson plays its chime after a clip; the chime still plays after the screen was locked and unlocked mid-lesson (the context may go `interrupted`, not `suspended`); the finish chime plays; with the mute switch on, nothing plays (Web Audio follows the ringer switch on iOS).
+
+## Lesson cards: animations inside a closed `<details>`; the card sting on iOS (17 Dec 2026, ADR-0082)
+- **Chromium never advances a CSS animation inside a closed `<details>`** (its content is skipped from rendering), so the animation's `finished` promise never settles. The e2e `axe()` helper waits for all finite animations before it measures, and hung until the test timed out (`word-details.spec.ts`, "es lesson …"). Rule: animate a fold-out's content only under `details[open]` (see `.fb-more[open] > .stack` in `tasks.css`).
+- **Open, check on the iPhone (Home Screen app) — not yet verified on a device:** the card sting is started from the card change (a React effect right after the "Next" tap, not inside the tap handler itself). It uses the same `wake()` path as the reward chime, which keeps the context alive once a gesture unlocked it. Check that the sting is heard on card 2, after the screen was locked and unlocked, and that it never sounds over the target-language voice.
+
+## Chromium: CSS animations inside a closed `<details>` never finish (18 Dec 2026, ADR-0090)
+Chromium renders a closed `<details>`' content as "content-visibility: hidden" (skipped, not `display: none`), so a CSS
+entry animation on an element inside it starts but is never advanced: its `finished` promise stays pending. The e2e
+axe helper waits for all finite animations, so a page with such a folded "More" hung axe until the test timed out
+(romaji-jmdict, word-details on the JA opener). Fix: `.card-more:not([open])` switches animations off for its content
+(`features/session/tasks.css`). Any new disclosure that hides animated content should do the same.
+
+## Downloadable language models: runtime and test-environment quirks (22 Dec 2026, ADR-0095)
+- **Headless Chromium here has WebGPU only through the software renderer (swiftshader) and no `shader-f16`**, so the
+  16-bit (q4f16) builds cannot run in CI or in this sandbox; the app then shows those rows as "Not possible" (reason
+  `no-f16`) unless the model has a 32-bit build. Software WebGPU is very slow: a real generation test there measures
+  almost nothing about a phone or a real graphics chip.
+- **The 4-bit embedding table uses `GatherBlockQuantized`, which the WebAssembly (CPU) runtime of onnxruntime-web
+  1.31.1 does not implement** (for the 4-bit and the 8-bit `embed_tokens` files alike). A CPU-only route for these
+  Qwen3.5 builds therefore does not exist; the catalogue has no `wasm` build.
+- **transformers.js asks for `config.json` and the tokeniser files at revision `main`, ignoring the pinned revision.**
+  The worker's cache `match` rewrites any revision segment to the pinned one; without it the offline guard
+  (`network-blocked`) fires.
+- **The WebGPU bundle of onnxruntime-web loads `ort-wasm-simd-threaded.asyncify.{mjs,wasm}`, not the `jsep` files**
+  (28.7 MB). Both are copied from the app's own site into the runtime cache bucket and handed to the runtime as blob/
+  bytes, so nothing of the runtime is fetched while a model runs.
+- **A Playwright incognito context fails `cache.put` of large files ("Unexpected internal error")**; use a persistent
+  context (and enough free disk) for download tests. The store reports such a failure as "not enough space" when free
+  space is low, otherwise as an unknown error with the browser's message.
+- **No browser event signals memory pressure**; unloading uses idle (3 min), background (60 s), out-of-memory errors
+  and lost GPU device.
+- **Open, check on devices:** download and one chat on a desktop Chrome with a real GPU, an Android phone with 8 GB, and
+  that iPhone/iPad shows "Not possible"; the Hugging Face CDN host (`us.aws.cdn.hf.co`) may differ by region.
+
+## Hosted content, the preview server and the service worker (22 Dec 2026, ADR-0097)
+- `vite preview` takes `base` from the environment too: start it with `VITE_BASE=/lingua-worlds/` like the build, otherwise every `/lingua-worlds/…` file answers with the HTML fallback and the page crashes before it renders (looks like "Target crashed" in Playwright).
+- Workbox `globPatterns` include `.json`: the hosted sentence pieces (`content/**`) and the recordings lists must be in `globIgnores`, or the install downloads the whole course. `cleanupOutdatedCaches` does not remove a runtime cache that was renamed: `trimLightCaches` deletes `lingua-worlds-pack-content` on start.
+- A page the service worker does not control yet (the very first visit) fills no runtime cache: measure and test a returning visit (`serviceWorker.ready`, then reload).
+- The leave guard of a running lesson answers in-app hash changes only; a test that must leave a lesson navigates through `about:blank`.
+
+- **WebGL canvas under a sticky bar (22 Dec 2026, Chromium with software rendering).** When the opaque sticky top bar covers part of the 3D stage, the compositor skips the covered part
+  and shows a black strip of the same height at the *bottom* of the canvas. Not a drawing fault (redrawing does not help). `.stage { opacity: 0.999 }` takes the stage out of the occlusion
+  culling and the strip is gone. Seen in headless Chromium (SwiftShader) only; phones with a GPU were not checked.

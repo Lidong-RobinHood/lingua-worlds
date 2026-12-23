@@ -1,6 +1,20 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from './Icon';
 import { useI18n } from '../../state/i18n';
+
+/** A modal keeps Tab inside: from its last control on to the first, and back. */
+function keepTabInside(e: KeyboardEvent<HTMLDivElement>) {
+  const panel = e.currentTarget;
+  const stops = [...panel.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select, textarea, [tabindex="0"]')].filter((x) => x.getClientRects().length > 0);
+  const first = stops[0];
+  const last = stops.at(-1);
+  const at = panel.ownerDocument.activeElement;
+  if (!first || !last) return;
+  const leaving = e.shiftKey ? at === first || at === panel : at === last;
+  if (!leaving) return;
+  e.preventDefault();
+  (e.shiftKey ? last : first).focus();
+}
 
 /** Bottom sheet (ADR-0048): modal dialog that slides up from the bottom edge; a close button, Escape or the backdrop
  * (full viewport) closes it; focus moves in and back. Long content scrolls inside; `actions` stay pinned at the bottom. */
@@ -11,8 +25,8 @@ export function Sheet({ label, onClose, children, testId, actions }: { label: st
   const dragFrom = useRef<number | undefined>(undefined);
   useEffect(() => {
     const prev = ref.current?.ownerDocument.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    return () => prev?.focus?.();
+    ref.current?.focus({ preventScroll: true });
+    return () => prev?.focus?.({ preventScroll: true });
   }, []);
   return (
     <>
@@ -30,6 +44,7 @@ export function Sheet({ label, onClose, children, testId, actions }: { label: st
             e.stopPropagation();
             onClose();
           }
+          if (e.key === 'Tab') keepTabInside(e);
         }}
       >
         <div

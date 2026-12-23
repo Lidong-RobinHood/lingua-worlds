@@ -1,0 +1,2795 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C11",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Guessing and judging",
+  "de": "Vermuten und urteilen",
+  "zh": "推测与判断"
+ },
+ "purpose": {
+  "en": "Say how sure you are and where you got it: your own guess, how it looks, what you heard, or a firm judgement.",
+  "de": "Sag, wie sicher du bist und woher du es hast: Vermutung, Anschein, Gehörtes oder festes Urteil.",
+  "zh": "说明有多确定、依据是什么：自己推测、看起来、听说，还是明确的判断。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "Based on",
+    "de": "Grundlage",
+    "zh": "依据"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "stem＋そうだ"
+    },
+    {
+     "en": "what you see right now",
+     "de": "was du gerade siehst",
+     "zh": "眼前所见"
+    }
+   ],
+   [
+    {
+     "tl": "plain＋そうだ"
+    },
+    {
+     "en": "what you were told",
+     "de": "was man dir gesagt hat",
+     "zh": "听来的消息"
+    }
+   ],
+   [
+    {
+     "tl": "らしい"
+    },
+    {
+     "en": "outside information",
+     "de": "Informationen von außen",
+     "zh": "外部信息"
+    }
+   ],
+   [
+    {
+     "tl": "ようだ・みたいだ"
+    },
+    {
+     "en": "your own reading of signs",
+     "de": "deine Deutung der Zeichen",
+     "zh": "自己根据迹象判断"
+    }
+   ],
+   [
+    {
+     "tl": "はずだ"
+    },
+    {
+     "en": "reasons you know",
+     "de": "Gründe, die du kennst",
+     "zh": "已知的道理"
+    }
+   ],
+   [
+    {
+     "tl": "にちがいない"
+    },
+    {
+     "en": "strong conviction",
+     "de": "feste Überzeugung",
+     "zh": "强烈确信"
+    }
+   ],
+   [
+    {
+     "tl": "かもしれない"
+    },
+    {
+     "en": "a mere possibility",
+     "de": "bloße Möglichkeit",
+     "zh": "只是可能"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF134",
+   "label": "でしょう・だろう",
+   "gist": {
+    "en": "Probably. With a rising voice: …, right?",
+    "de": "Wohl, vermutlich. Mit steigender Stimme: …, oder?",
+    "zh": "大概……；语调上升则是“对吧？”"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "でしょう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "だろう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A guess: 明日は雨でしょう",
+     "de": "Vermutung: 明日は雨でしょう",
+     "zh": "推测：明日は雨でしょう"
+    },
+    {
+     "en": "Seeking agreement (voice up): 寒いでしょう？",
+     "de": "Zustimmung suchen (Stimme hoch): 寒いでしょう？",
+     "zh": "寻求认同（升调）：寒いでしょう？"
+    },
+    {
+     "en": "だろう: plain style, more often men in speech",
+     "de": "だろう: schlichter Stil, gesprochen eher männlich",
+     "zh": "だろう：普通体，口语中男性多用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF134#7",
+     "tl": "明日は、午後から雨が降るでしょう。",
+     "tr": {
+      "en": "Tomorrow it will probably rain from the afternoon.",
+      "de": "Morgen wird es ab dem Nachmittag wohl regnen.",
+      "zh": "明天下午开始可能会下雨。"
+     },
+     "clip": "841eaad29e86812d379072b02d061373"
+    },
+    {
+     "ctx": "ja.gram.GF134#4",
+     "tl": "円安だから、旅行代も高くなるだろうね。",
+     "tr": {
+      "en": "With the weak yen, travel costs will probably go up too.",
+      "de": "Wegen des schwachen Yen werden wohl auch die Reisekosten steigen.",
+      "zh": "日元贬值了，旅费大概也会变贵吧。"
+     },
+     "clip": "7e6fa64470dd4f889fb4903f66d4dfd6"
+    },
+    {
+     "ctx": "ja.gram.GF134#1",
+     "tl": "あの角の店なら、夜でも開いているだろうと思った。",
+     "tr": {
+      "en": "I thought the shop on that corner would probably be open even at night.",
+      "de": "Ich dachte, der Laden an der Ecke hat wohl auch nachts offen.",
+      "zh": "我想那个街角的店晚上应该也开着吧。"
+     },
+     "clip": "7ea41da9d7d8edcd7e738093b97fe4e5"
+    }
+   ],
+   "match": [
+    "でしょう|だろう"
+   ],
+   "mistake": {
+    "wrong": "明日は雨だでしょう。",
+    "right": "明日は雨でしょう。",
+    "why": {
+     "en": "No だ before でしょう: it is already a form of です.",
+     "de": "Vor でしょう steht kein だ: Es ist selbst eine Form von です.",
+     "zh": "でしょう前不加だ，它本身就是です的一种形式。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF135",
+    "label": "かもしれない",
+    "text": {
+     "en": "でしょう expects it; かもしれない only says it is possible.",
+     "de": "でしょう rechnet damit; かもしれない hält es nur für möglich.",
+     "zh": "でしょう认为多半如此；かもしれない只表示有可能。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF135",
+   "label": "かもしれない",
+   "gist": {
+    "en": "Might, maybe: it is possible.",
+    "de": "Vielleicht: Es ist möglich.",
+    "zh": "也许、可能。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "かもしれない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "かもしれません"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "An open possibility: 雨かもしれない",
+     "de": "Offene Möglichkeit: 雨かもしれない",
+     "zh": "不确定的可能：雨かもしれない"
+    },
+    {
+     "en": "Softening news: 少し遅れるかもしれません",
+     "de": "Nachricht abfedern: 少し遅れるかもしれません",
+     "zh": "委婉告知：少し遅れるかもしれません"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF135#2",
+     "tl": "すみません、今日は少し遅れるかもしれません。",
+     "tr": {
+      "en": "Sorry, I might be a little late today.",
+      "de": "Sorry, ich komme heute vielleicht etwas später.",
+      "zh": "抱歉，我今天可能会晚一点。"
+     },
+     "clip": "10494399d204f31a48ab475c7946e849"
+    },
+    {
+     "ctx": "ja.gram.GF135#3",
+     "tl": "明日の予約、仕事で行けないかもしれない。",
+     "tr": {
+      "en": "I might not be able to make tomorrow's appointment because of work.",
+      "de": "Den Termin morgen schaffe ich wegen der Arbeit vielleicht nicht.",
+      "zh": "明天的预约，可能因为工作去不了。"
+     },
+     "clip": "0aa2ee748c9dc488f585599d9a0b3579"
+    },
+    {
+     "ctx": "ja.gram.GF135#5",
+     "tl": "大雪の影響で、配達が遅れるかもしれません。",
+     "tr": {
+      "en": "Because of the heavy snow, deliveries may be delayed.",
+      "de": "Wegen des starken Schneefalls kann es zu Lieferverzögerungen kommen.",
+      "zh": "受大雪影响，配送可能会延迟。"
+     },
+     "clip": "a0ee5f5f097ec9156f96e873906207bb"
+    }
+   ],
+   "match": [
+    "かもしれ"
+   ],
+   "mistake": {
+    "wrong": "あの人は学生だかもしれない。",
+    "right": "あの人は学生かもしれない。",
+    "why": {
+     "en": "A noun or な-adjective joins かもしれない without だ.",
+     "de": "Nomen und な-Adjektive stehen ohne だ vor かもしれない.",
+     "zh": "名词和な形容词后直接接かもしれない，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF134",
+    "label": "でしょう",
+    "text": {
+     "en": "かもしれない leaves it open; でしょう leans clearly to yes.",
+     "de": "かもしれない lässt es offen; でしょう neigt klar zum Ja.",
+     "zh": "かもしれない不下定论；でしょう明显倾向于肯定。"
+    }
+   },
+   "note": {
+    "en": "Casual speech often stops at かも: 行けないかも。",
+    "de": "Locker reicht oft かも: 行けないかも。",
+    "zh": "口语常只说かも：行けないかも。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF136",
+   "label": "みたい（だ）",
+   "gist": {
+    "en": "Seems like; is like. Casual.",
+    "de": "Scheint so; wie ein/e … Locker.",
+    "zh": "好像、像……一样。口语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "みたいだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "みたいな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A guess from signs: 風邪をひいたみたい",
+     "de": "Aus Anzeichen schließen: 風邪をひいたみたい",
+     "zh": "根据迹象推测：風邪をひいたみたい"
+    },
+    {
+     "en": "A likeness: お城みたいだった",
+     "de": "Vergleich: お城みたいだった",
+     "zh": "比喻：お城みたいだった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF136#5",
+     "tl": "熱はないけど、風邪をひいたみたいです。",
+     "tr": {
+      "en": "I don't have a fever, but I seem to have caught a cold.",
+      "de": "Ich habe kein Fieber, aber ich habe mich wohl erkältet.",
+      "zh": "虽然没发烧，但好像感冒了。"
+     },
+     "clip": "18bd6a0b8afc2448eaa6f4b16378e263"
+    },
+    {
+     "ctx": "ja.gram.GF136#7",
+     "tl": "隣の家、誰か引っ越してきたみたいだね。",
+     "tr": {
+      "en": "Looks like someone has moved into the house next door.",
+      "de": "Sieht so aus, als wäre jemand ins Nachbarhaus eingezogen.",
+      "zh": "隔壁好像有人搬进来了。"
+     },
+     "clip": "ca09ba333f54c442e41d7704d1a27cde"
+    },
+    {
+     "ctx": "ja.gram.GF136#8",
+     "tl": "旅行先のホテル、すごく広くて、まるでお城みたいだった。",
+     "tr": {
+      "en": "The hotel on our trip was huge, just like a castle.",
+      "de": "Das Hotel im Urlaub war riesig, wie ein Schloss.",
+      "zh": "旅行住的酒店特别大，简直像城堡一样。"
+     },
+     "clip": "870a051ecd218a1237558893941e6edb"
+    }
+   ],
+   "match": [
+    "みたい"
+   ],
+   "mistake": {
+    "wrong": "彼は学生だみたいです。",
+    "right": "彼は学生みたいです。",
+    "why": {
+     "en": "みたい follows a noun or な-adjective directly, without だ.",
+     "de": "みたい steht direkt nach Nomen oder な-Adjektiv, ohne だ.",
+     "zh": "みたい直接接名词或な形容词，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "ようだ",
+    "text": {
+     "en": "Same meaning; ようだ is more formal and takes の after nouns.",
+     "de": "Gleiche Bedeutung; ようだ ist förmlicher und braucht の nach Nomen.",
+     "zh": "意思相同；ようだ更正式，名词后要加の。"
+    }
+   },
+   "note": {
+    "en": "Before a noun: みたいな. Before a verb or adjective: みたいに.",
+    "de": "Vor Nomen: みたいな. Vor Verb oder Adjektiv: みたいに.",
+    "zh": "修饰名词用みたいな，修饰动词或形容词用みたいに。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF137",
+   "label": "stem＋そうだ",
+   "gist": {
+    "en": "Looks …: a judgement from what you see.",
+    "de": "Sieht … aus: Urteil nach dem Augenschein.",
+    "zh": "看起来……：凭眼前情形判断。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "stem (V / い / な)",
+       "de": "Stamm (V / い / な)",
+       "zh": "词干（动词／い／な）"
+      }
+     },
+     {
+      "tl": "そうだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "stem of adjective",
+       "de": "Adjektivstamm",
+       "zh": "形容词词干"
+      }
+     },
+     {
+      "tl": "そうな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "How something looks: 楽しそう",
+     "de": "Wie etwas wirkt: 楽しそう",
+     "zh": "看上去的样子：楽しそう"
+    },
+    {
+     "en": "About to happen: 遅れそうです",
+     "de": "Gleich passiert es: 遅れそうです",
+     "zh": "眼看要发生：遅れそうです"
+    },
+    {
+     "en": "Two special forms: よさそう, なさそう",
+     "de": "Zwei Sonderformen: よさそう, なさそう",
+     "zh": "两个特殊形式：よさそう、なさそう"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF137#1",
+     "tl": "大雪で、今日は電車が遅れそうです。",
+     "tr": {
+      "en": "Because of the heavy snow, the train looks likely to be late today.",
+      "de": "Wegen des starken Schnees sieht es so aus, als hätte der Zug heute Verspätung.",
+      "zh": "因为大雪，今天电车看样子要晚点。"
+     },
+     "clip": "93588ba5aee0f2ecc53f11820c93f642"
+    },
+    {
+     "ctx": "ja.gram.GF137#5",
+     "tl": "この部品、なんだかすぐ壊れそうだね。",
+     "tr": {
+      "en": "This part looks like it'll break soon.",
+      "de": "Dieses Teil sieht aus, als würde es bald kaputtgehen.",
+      "zh": "这个零件看起来很快就会坏。"
+     },
+     "clip": "cc56c9dea7d807ef0e31916fc4a373f6"
+    },
+    {
+     "ctx": "ja.gram.GF137#4",
+     "tl": "今回のサンプルは、品質に問題はなさそうです。",
+     "tr": {
+      "en": "This sample doesn't seem to have any quality problems.",
+      "de": "Bei diesem Muster scheint es keine Qualitätsprobleme zu geben.",
+      "zh": "这次的样品质量上看起来没有问题。"
+     },
+     "clip": "c4b96241154c6482a8311b8f05946c41"
+    }
+   ],
+   "match": [
+    "そう"
+   ],
+   "mistake": {
+    "wrong": "このかばんは便利なそうです。",
+    "right": "このかばんは便利そうです。",
+    "why": {
+     "en": "For “looks”, a な-adjective drops な before そう.",
+     "de": "Bei „sieht aus“ fällt das な vor そう weg.",
+     "zh": "表示“看起来”时，な形容词去掉な再接そう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF139",
+    "label": "plain＋そうだ",
+    "text": {
+     "en": "おいしそう: it looks tasty. おいしいそう: I hear it is tasty.",
+     "de": "おいしそう: sieht lecker aus. おいしいそう: soll lecker sein.",
+     "zh": "おいしそう是看着好吃；おいしいそう是听说好吃。"
+    }
+   },
+   "note": {
+    "en": "Not for what is plain to see: きれい is said, not きれいそう. かわいそう means “poor thing”.",
+    "de": "Nicht für Offensichtliches: きれい, nicht きれいそう. かわいそう heißt „arm dran“.",
+    "zh": "一眼可见的特征直接说きれい，不说きれいそう。かわいそう是“可怜”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF138",
+   "label": "ようだ・ような・ように",
+   "gist": {
+    "en": "It seems; like; as if.",
+    "de": "Anscheinend; wie; als ob.",
+    "zh": "似乎；像……一样。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "ようだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "ようだ・ような・ように"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Inference from evidence: 誰もいないようだ",
+     "de": "Schluss aus Anzeichen: 誰もいないようだ",
+     "zh": "根据迹象推断：誰もいないようだ"
+    },
+    {
+     "en": "Comparison: 夏のような暑さ",
+     "de": "Vergleich: 夏のような暑さ",
+     "zh": "比喻：夏のような暑さ"
+    },
+    {
+     "en": "Polite hedging: 間違いがあるようです",
+     "de": "Höflich abschwächen: 間違いがあるようです",
+     "zh": "委婉指出：間違いがあるようです"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF138#2",
+     "tl": "隣の家、今日は誰もいないようだ。",
+     "tr": {
+      "en": "It seems nobody is home next door today.",
+      "de": "Im Nachbarhaus scheint heute niemand zu sein.",
+      "zh": "隔壁今天好像没人。"
+     },
+     "clip": "da7e077e64ab87669eeecccbe2cd66e4"
+    },
+    {
+     "ctx": "ja.gram.GF138#3",
+     "tl": "ご注文の数量に、間違いがあるようです。",
+     "tr": {
+      "en": "There seems to be a mistake in the quantity you ordered.",
+      "de": "In Ihrer Bestellmenge scheint ein Fehler zu sein.",
+      "zh": "您订购的数量好像有误。"
+     },
+     "clip": "ff14d8201ce1f7a37e36b24a8d32212d"
+    },
+    {
+     "ctx": "ja.gram.GF138#4",
+     "tl": "工場の中は、まるで夏のような暑さでした。",
+     "tr": {
+      "en": "Inside the factory it was hot as if it were summer.",
+      "de": "In der Fabrik war es heiß wie im Sommer.",
+      "zh": "工厂里热得像夏天一样。"
+     },
+     "clip": "2efef9ed306506533950c72c2b6bdef9"
+    }
+   ],
+   "match": [
+    "よう"
+   ],
+   "mistake": {
+    "wrong": "外は雨だようだ。",
+    "right": "外は雨のようだ。",
+    "why": {
+     "en": "A noun takes の before ようだ; a な-adjective takes な.",
+     "de": "Nach Nomen steht の vor ようだ, nach な-Adjektiv な.",
+     "zh": "名词接ようだ要加の，な形容词加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF142",
+    "label": "らしい",
+    "text": {
+     "en": "ようだ: I conclude it from what I notice. らしい: I gather it from others.",
+     "de": "ようだ: Ich schließe es aus Beobachtung. らしい: Ich habe es von anderen.",
+     "zh": "ようだ是自己观察得出；らしい多是从别处听来。"
+    }
+   },
+   "note": {
+    "en": "ように before a verb can also mean “so that” — a different use.",
+    "de": "ように vor Verben kann auch „damit“ heißen – ein anderer Gebrauch.",
+    "zh": "ように用在动词前还可表示目的“以便”，是另一种用法。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF139",
+   "label": "plain＋そうだ",
+   "gist": {
+    "en": "I hear that …: passing on information.",
+    "de": "Es soll …: Gehörtes weitergeben.",
+    "zh": "听说……：转达消息。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な + だ)",
+       "de": "Grundform (Nomen/な + だ)",
+       "zh": "普通形（名词／な＋だ）"
+      }
+     },
+     {
+      "tl": "そうだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "そうです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "News you pass on: 来月閉店するそうです",
+     "de": "Neuigkeit weitergeben: 来月閉店するそうです",
+     "zh": "转告消息：来月閉店するそうです"
+    },
+    {
+     "en": "The tense goes before そう: 開いていたそうです",
+     "de": "Die Zeit steht vor そう: 開いていたそうです",
+     "zh": "时态放在そう前：開いていたそうです"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF139#1",
+     "tl": "注文した荷物は、明日届くそうだよ。",
+     "tr": {
+      "en": "I heard the package we ordered arrives tomorrow.",
+      "de": "Ich habe gehört, das bestellte Paket kommt morgen.",
+      "zh": "听说订的货明天到。"
+     },
+     "clip": "6f605e7ef2dd36c33391e79dee4dd034"
+    },
+    {
+     "ctx": "ja.gram.GF139#3",
+     "tl": "部長は、来週海外に出張するそうです。",
+     "tr": {
+      "en": "I heard the manager is going abroad on business next week.",
+      "de": "Der Chef soll nächste Woche eine Dienstreise ins Ausland machen.",
+      "zh": "听说部长下周要去国外出差。"
+     },
+     "clip": "c6c6ce5718ab5113ad8ca0c1a8ee2043"
+    },
+    {
+     "ctx": "ja.gram.GF139#5",
+     "tl": "お客様の話では、箱が開いていたそうです。",
+     "tr": {
+      "en": "According to the customer, the box had been open.",
+      "de": "Laut dem Kunden war die Schachtel offen.",
+      "zh": "据顾客说，箱子是开着的。"
+     },
+     "clip": "4ea0cd527753c1640d4f53d139cd464a"
+    }
+   ],
+   "match": [
+    "そう(です|だ)"
+   ],
+   "mistake": {
+    "wrong": "明日は雨そうです。",
+    "right": "明日は雨だそうです。",
+    "why": {
+     "en": "In hearsay a noun keeps だ before そうだ.",
+     "de": "Beim Weitergeben behält das Nomen sein だ vor そうだ.",
+     "zh": "表示传闻时，名词要保留だ再接そうだ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF137",
+    "label": "stem＋そうだ",
+    "text": {
+     "en": "降るそうだ: I hear it will rain. 降りそうだ: it looks like rain.",
+     "de": "降るそうだ: Es soll regnen. 降りそうだ: Es sieht nach Regen aus.",
+     "zh": "降るそうだ是听说会下雨；降りそうだ是看着要下雨。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF140",
+   "label": "〜によると／によれば",
+   "gist": {
+    "en": "According to …: name your source.",
+    "de": "Laut …: die Quelle nennen.",
+    "zh": "据……说：指明消息来源。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "tl": "によると、"
+     },
+     {
+      "slot": {
+       "en": "report",
+       "de": "Inhalt",
+       "zh": "内容"
+      }
+     },
+     {
+      "tl": "そうだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "source",
+       "de": "Quelle",
+       "zh": "来源"
+      }
+     },
+     {
+      "tl": "によれば、"
+     },
+     {
+      "slot": {
+       "en": "report",
+       "de": "Inhalt",
+       "zh": "内容"
+      }
+     },
+     {
+      "tl": "らしい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "News, forecasts, what someone said",
+     "de": "Nachrichten, Vorhersagen, Aussagen",
+     "zh": "新闻、预报、某人的话"
+    },
+    {
+     "en": "Close with そうだ, らしい or ということだ",
+     "de": "Mit そうだ, らしい oder ということだ enden",
+     "zh": "句末用そうだ、らしい或ということだ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF140#1",
+     "tl": "店の人によると、この料理が一番人気だそうです。",
+     "tr": {
+      "en": "According to the staff, this dish is the most popular.",
+      "de": "Laut der Bedienung ist dieses Gericht am beliebtesten.",
+      "zh": "据店员说，这道菜最受欢迎。"
+     },
+     "clip": "ec36f9e1a885687f7bc67796780715e2"
+    },
+    {
+     "ctx": "ja.gram.GF140#4",
+     "tl": "管理人さんによると、来週水道の工事があるそうです。",
+     "tr": {
+      "en": "According to the building manager, there will be water-pipe work next week.",
+      "de": "Laut dem Hausmeister gibt es nächste Woche Arbeiten an der Wasserleitung.",
+      "zh": "据管理员说，下周要进行水管施工。"
+     },
+     "clip": "a4f9f2978ed13c991c450098fbe0ccc2"
+    },
+    {
+     "ctx": "ja.gram.GF140#5",
+     "tl": "担当者の話によると、部品が足りないそうです。",
+     "tr": {
+      "en": "According to the person in charge, there aren't enough parts.",
+      "de": "Laut dem Zuständigen fehlen Teile.",
+      "zh": "据负责人说，零件不够。"
+     },
+     "clip": "c3fceed848d69f638345f9a8d990a44c"
+    }
+   ],
+   "match": [
+    "によ(ると|れば)"
+   ],
+   "mistake": {
+    "wrong": "天気予報がよると、明日は雨だそうです。",
+    "right": "天気予報によると、明日は雨だそうです。",
+    "why": {
+     "en": "The source takes に: 〜によると is one fixed piece.",
+     "de": "Die Quelle bekommt に: 〜によると ist ein festes Stück.",
+     "zh": "来源后用に：〜によると是固定说法。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF139",
+    "label": "そうだ",
+    "text": {
+     "en": "によると says who; そうだ at the end marks it as hearsay.",
+     "de": "によると nennt die Quelle; そうだ am Ende markiert Gehörtes.",
+     "zh": "によると指出来源；句末的そうだ表明是转述。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF141",
+   "label": "はずだ",
+   "gist": {
+    "en": "Should be: I expect it, and I have a reason.",
+    "de": "Müsste: Ich erwarte es und habe einen Grund.",
+    "zh": "应该……：有根据的预期。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (な: な)",
+       "de": "Grundform (な: な)",
+       "zh": "普通形（な形用な）"
+      }
+     },
+     {
+      "tl": "はずだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "はずだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Expectation: 五分後に来るはずだ",
+     "de": "Erwartung: 五分後に来るはずだ",
+     "zh": "预期：五分後に来るはずだ"
+    },
+    {
+     "en": "Reality differs: 送ったはずなのに…",
+     "de": "Die Wirklichkeit passt nicht: 送ったはずなのに…",
+     "zh": "与事实不符：送ったはずなのに……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF141#1",
+     "tl": "次の電車は、五分後に来るはずだよ。",
+     "tr": {
+      "en": "The next train should come in five minutes.",
+      "de": "Der nächste Zug müsste in fünf Minuten kommen.",
+      "zh": "下一班电车应该五分钟后到。"
+     },
+     "clip": "a2e9e8900e1db4267ef530bb331ce195"
+    },
+    {
+     "ctx": "ja.gram.GF141#2",
+     "tl": "商品は昨日お届けしたはずですが、届いていませんか。",
+     "tr": {
+      "en": "The item should have been delivered yesterday; has it not arrived?",
+      "de": "Die Ware müsste gestern geliefert worden sein – ist sie nicht angekommen?",
+      "zh": "商品应该昨天就送到了，您没收到吗？"
+     },
+     "clip": "eab403a23f90d3956942ad1c75b82bad"
+    },
+    {
+     "ctx": "ja.gram.GF141#7",
+     "tl": "鍵は、かばんの中に入れたはずなんですが、見つかりません。",
+     "tr": {
+      "en": "I'm sure I put the key in my bag, but I cannot find it.",
+      "de": "Ich müsste den Schlüssel in die Tasche gesteckt haben, aber ich finde ihn nicht.",
+      "zh": "钥匙我应该放进包里了，可是找不到。"
+     },
+     "clip": "8f682f2bc48095f910ca6c122a70c2d8"
+    }
+   ],
+   "match": [
+    "はず"
+   ],
+   "mistake": {
+    "wrong": "彼は学生はずです。",
+    "right": "彼は学生のはずです。",
+    "why": {
+     "en": "はず is a noun, so another noun needs の before it.",
+     "de": "はず ist ein Nomen, daher braucht ein Nomen davor の.",
+     "zh": "はず是名词性的词，前面接名词要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF143",
+    "label": "にちがいない",
+    "text": {
+     "en": "はずだ rests on facts you can name; にちがいない voices your conviction.",
+     "de": "はずだ stützt sich auf nennbare Fakten; にちがいない drückt Überzeugung aus.",
+     "zh": "はずだ基于说得出的依据；にちがいない强调内心确信。"
+    }
+   },
+   "note": {
+    "en": "Not for duty. “I have to go” is 行かなければならない.",
+    "de": "Keine Pflicht. „Ich muss gehen“ ist 行かなければならない.",
+    "zh": "不表示义务。“必须去”说行かなければならない。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF142",
+   "label": "らしい",
+   "gist": {
+    "en": "Apparently; also: typical of.",
+    "de": "Anscheinend; auch: typisch für.",
+    "zh": "听说好像；也表示“像样的”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "らしい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "らしい"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something you heard: 辞めるらしいよ",
+     "de": "Etwas Gehörtes: 辞めるらしいよ",
+     "zh": "听来的事：辞めるらしいよ"
+    },
+    {
+     "en": "Typical: 春らしい天気",
+     "de": "Typisch: 春らしい天気",
+     "zh": "典型特征：春らしい天気"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF142#1",
+     "tl": "山田くん、仕事を辞めるらしいよ。",
+     "tr": {
+      "en": "Apparently Yamada is quitting his job.",
+      "de": "Yamada kündigt angeblich seinen Job.",
+      "zh": "听说山田要辞职了。"
+     },
+     "clip": "136d133d882fd34609083f88eff168b2"
+    },
+    {
+     "ctx": "ja.gram.GF142#2",
+     "tl": "今年は、風邪をひく人が多いらしいです。",
+     "tr": {
+      "en": "Apparently a lot of people are catching colds this year.",
+      "de": "Dieses Jahr sollen sich viele Leute erkälten.",
+      "zh": "据说今年感冒的人很多。"
+     },
+     "clip": "d9aedeeaa868819caf5259c0076ca720"
+    },
+    {
+     "ctx": "ja.gram.GF142#7",
+     "tl": "隣の部屋の人は、来月結婚するらしいです。",
+     "tr": {
+      "en": "Apparently the person in the next flat is getting married next month.",
+      "de": "Der Nachbar von nebenan heiratet anscheinend nächsten Monat.",
+      "zh": "隔壁房间的人好像下个月要结婚了。"
+     },
+     "clip": "7bb5c0f0d61015bd154be5117242d4d8"
+    }
+   ],
+   "match": [
+    "らしい"
+   ],
+   "mistake": {
+    "wrong": "あの人は先生だらしい。",
+    "right": "あの人は先生らしい。",
+    "why": {
+     "en": "らしい follows a noun directly, without だ.",
+     "de": "らしい steht direkt nach dem Nomen, ohne だ.",
+     "zh": "らしい直接接名词，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "ようだ",
+    "text": {
+     "en": "らしい leans on what others say; ようだ on your own observation.",
+     "de": "らしい stützt sich auf andere; ようだ auf eigene Beobachtung.",
+     "zh": "らしい依据别人的话；ようだ依据自己的观察。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF143",
+   "label": "にちがいない",
+   "gist": {
+    "en": "Must be: I am sure, though I have not checked.",
+    "de": "Bestimmt: Ich bin sicher, ohne es geprüft zu haben.",
+    "zh": "一定是：虽未证实，但很确信。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "にちがいない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "にちがいありません"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A firm guess: また寝坊したにちがいない",
+     "de": "Feste Vermutung: また寝坊したにちがいない",
+     "zh": "很有把握的推测：また寝坊したにちがいない"
+    },
+    {
+     "en": "Often with きっと or a reason: 〜から",
+     "de": "Oft mit きっと oder Grund: 〜から",
+     "zh": "常与きっと或理由（〜から）连用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF143#7",
+     "tl": "部屋の電気がついているから、兄はもう帰っているにちがいありません。",
+     "tr": {
+      "en": "The light in his room is on, so my brother must already be home.",
+      "de": "Das Licht in seinem Zimmer brennt, mein Bruder muss also schon zu Hause sein.",
+      "zh": "房间的灯亮着，哥哥一定已经回来了。"
+     },
+     "clip": "b2009fc3243d7b9a656275fe81ba6efc"
+    },
+    {
+     "ctx": "ja.gram.GF143#8",
+     "tl": "あんなに練習したのだから、彼女は合格するにちがいありません。",
+     "tr": {
+      "en": "She practised so much, so she is sure to pass.",
+      "de": "Sie hat so viel geübt, sie besteht ganz bestimmt.",
+      "zh": "她练习了那么多，一定会通过的。"
+     },
+     "clip": "6bcaf4272d97cd93dfa4b8e8b6978e56"
+    },
+    {
+     "ctx": "ja.gram.GF143#4",
+     "tl": "あいつのことだから、また寝坊したにちがいないよ。",
+     "tr": {
+      "en": "Knowing him, he must have overslept again.",
+      "de": "So wie ich ihn kenne, hat er bestimmt wieder verschlafen.",
+      "zh": "就他那样，肯定又睡过头了。"
+     },
+     "clip": "ea46c9dbd7e9496159e2dcd587c91c91"
+    }
+   ],
+   "match": [
+    "にちがい"
+   ],
+   "mistake": {
+    "wrong": "あの人は学生だにちがいない。",
+    "right": "あの人は学生にちがいない。",
+    "why": {
+     "en": "No だ before にちがいない after a noun or な-adjective.",
+     "de": "Nach Nomen oder な-Adjektiv steht kein だ vor にちがいない.",
+     "zh": "名词、な形容词接にちがいない时不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF141",
+    "label": "はずだ",
+    "text": {
+     "en": "はずだ: by rights it should be so. にちがいない: I am convinced it is.",
+     "de": "はずだ: Eigentlich müsste es so sein. にちがいない: Ich bin überzeugt.",
+     "zh": "はずだ是按理应该；にちがいない是我确信如此。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF144",
+   "label": "わけだ",
+   "gist": {
+    "en": "So that's why; no wonder.",
+    "de": "Ach, deshalb; kein Wunder.",
+    "zh": "怪不得；难怪如此。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (な: な)",
+       "de": "Grundform (な: な)",
+       "zh": "普通形（な形用な）"
+      }
+     },
+     {
+      "tl": "わけだ"
+     }
+    ],
+    [
+     {
+      "tl": "どうりで"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     },
+     {
+      "tl": "わけだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A new fact explains what you noticed",
+     "de": "Ein neuer Fakt erklärt, was dir auffiel",
+     "zh": "新得知的事解释了原先的现象"
+    },
+    {
+     "en": "Spelling out what follows: つまり〜わけだ",
+     "de": "Folgerung aussprechen: つまり〜わけだ",
+     "zh": "归纳结论：つまり〜わけだ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF144#4",
+     "tl": "隣の人、引っ越したんだ。どうりで静かなわけだ。",
+     "tr": {
+      "en": "So the neighbour moved out. That explains why it's so quiet.",
+      "de": "Der Nachbar ist also ausgezogen. Daher ist es so ruhig.",
+      "zh": "隔壁的人搬走了啊。难怪这么安静。"
+     },
+     "clip": "cd8ce68868b3cc102be02fb58b13448a"
+    },
+    {
+     "ctx": "ja.gram.GF144#1",
+     "tl": "店主が毎朝市場に行ってるんだって。どうりでおいしいわけだ。",
+     "tr": {
+      "en": "The owner goes to the market every morning. No wonder it's so tasty.",
+      "de": "Der Wirt geht jeden Morgen auf den Markt. Kein Wunder, dass es so gut schmeckt.",
+      "zh": "听说店主每天早上都去市场。难怪这么好吃。"
+     },
+     "clip": "6ee96d5c6173bfcff002eb6b6e38cd5b"
+    },
+    {
+     "ctx": "ja.gram.GF144#7",
+     "tl": "毎日三時間も練習しているんですか。上手なわけですね。",
+     "tr": {
+      "en": "You practise three hours every day? No wonder you are good.",
+      "de": "Sie trainieren jeden Tag drei Stunden? Kein Wunder, dass Sie so gut sind.",
+      "zh": "每天练习三个小时啊，难怪这么厉害。"
+     },
+     "clip": "628fe4a60233ecd9d309a598c9a4ecb6"
+    }
+   ],
+   "match": [
+    "わけ"
+   ],
+   "mistake": {
+    "wrong": "毎朝市場に行くのか。おいしいのわけだ。",
+    "right": "毎朝市場に行くのか。おいしいわけだ。",
+    "why": {
+     "en": "An い-adjective joins わけ directly, without の.",
+     "de": "Ein い-Adjektiv steht direkt vor わけ, ohne の.",
+     "zh": "い形容词直接接わけ，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF141",
+    "label": "はずだ",
+    "text": {
+     "en": "はずだ expects something; わけだ explains something you already see.",
+     "de": "はずだ erwartet etwas; わけだ erklärt, was du schon siehst.",
+     "zh": "はずだ是预期；わけだ是解释已经看到的事实。"
+    }
+   },
+   "hook": {
+    "en": "Fact first, then the “aha”: わけだ.",
+    "de": "Erst der Fakt, dann das Aha: わけだ.",
+    "zh": "先有原因，后有恍然大悟：わけだ。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF145",
+   "label": "のではないか",
+   "gist": {
+    "en": "Isn't it perhaps …? A soft opinion.",
+    "de": "Ist es nicht vielleicht …? Eine sanfte Meinung.",
+    "zh": "是不是……呢：委婉地提出看法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な + な)",
+       "de": "Grundform (Nomen/な + な)",
+       "zh": "普通形（名词／な＋な）"
+      }
+     },
+     {
+      "tl": "のではないか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "のではないでしょうか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Voicing a view politely in meetings",
+     "de": "Meinung höflich äußern, etwa in Besprechungen",
+     "zh": "会议等场合委婉发表意见"
+    },
+    {
+     "en": "Sharing a worry: 休みなのではないか",
+     "de": "Eine Sorge äußern: 休みなのではないか",
+     "zh": "表达担心：休みなのではないか"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF145#1",
+     "tl": "この資料、少し分かりにくいのではないでしょうか。",
+     "tr": {
+      "en": "Isn't this document a little hard to understand?",
+      "de": "Ist diese Unterlage nicht etwas schwer verständlich?",
+      "zh": "这份资料是不是有点难懂呢？"
+     },
+     "clip": "711f830e5e38fa04ddcbf69cfd739bde"
+    },
+    {
+     "ctx": "ja.gram.GF145#2",
+     "tl": "あの店、日曜は休みなのではないかと思うけど。",
+     "tr": {
+      "en": "I have a feeling that shop might be closed on Sundays.",
+      "de": "Ich glaube, der Laden hat sonntags vielleicht geschlossen.",
+      "zh": "我觉得那家店星期天可能不营业。"
+     },
+     "clip": "fa37806422d79de5645fa73be060f406"
+    },
+    {
+     "ctx": "ja.gram.GF145#5",
+     "tl": "あの空き地、マンションが建つのではないかってみんな言ってるよ。",
+     "tr": {
+      "en": "Everyone is saying a block of flats might go up on that empty lot.",
+      "de": "Alle sagen, auf dem leeren Grundstück wird wohl ein Wohnhaus gebaut.",
+      "zh": "大家都在说那块空地可能要盖公寓。"
+     },
+     "clip": "5deb96d23d33a896cb97fbd3536094b8"
+    }
+   ],
+   "match": [
+    "のではない"
+   ],
+   "mistake": {
+    "wrong": "あの店は休みだのではないでしょうか。",
+    "right": "あの店は休みなのではないでしょうか。",
+    "why": {
+     "en": "Before の, a noun takes な instead of だ.",
+     "de": "Vor の bekommt das Nomen な statt だ.",
+     "zh": "名词接の时用な，不用だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF135",
+    "label": "かもしれない",
+    "text": {
+     "en": "かもしれない: it is possible. のではないか: I rather think so.",
+     "de": "かもしれない: Es ist möglich. のではないか: Ich glaube eher ja.",
+     "zh": "かもしれない只说可能；のではないか表示自己倾向如此。"
+    }
+   },
+   "note": {
+    "en": "Despite ない it leans to yes. Casual: んじゃない？",
+    "de": "Trotz ない meint es eher Ja. Locker: んじゃない？",
+    "zh": "虽有ない，意思偏肯定。口语：んじゃない？"
+   }
+  },
+  {
+   "unit": "ja.gram.G131",
+   "label": "に違いない・に相違ない",
+   "gist": {
+    "en": "Surely: the written and business form of firm belief.",
+    "de": "Gewiss: feste Überzeugung, auch schriftlich.",
+    "zh": "肯定是：书面、商务中的确信表达。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "に違いない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "に相違ない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reassuring in business: 間に合うに違いありません",
+     "de": "Geschäftlich zuversichtlich: 間に合うに違いありません",
+     "zh": "商务中表示有把握：間に合うに違いありません"
+    },
+    {
+     "en": "相違ない: stiff, in reports and formal writing",
+     "de": "相違ない: steif, in Berichten und Schriftsprache",
+     "zh": "相違ない：很书面，用于报告等"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G131#2",
+     "tl": "この計画なら、来月の納期に間に合うに違いありません。",
+     "tr": {
+      "en": "With this plan, we will surely make next month's delivery deadline.",
+      "de": "Mit diesem Plan schaffen wir den Liefertermin nächsten Monat ganz sicher.",
+      "zh": "按这个计划，一定能赶上下个月的交期。"
+     },
+     "clip": "73c069369e9761710f8016d6b320086c"
+    },
+    {
+     "ctx": "ja.gram.G131#3",
+     "tl": "円安がこれだけ続けば、輸入品の値上げはまだ続くに違いない。",
+     "tr": {
+      "en": "If the weak yen goes on this long, import prices are sure to keep rising.",
+      "de": "Wenn der schwache Yen so lange anhält, werden die Preise für Importwaren sicher weiter steigen.",
+      "zh": "日元贬值持续这么久，进口商品肯定还会继续涨价。"
+     },
+     "clip": "755f9756e7b7e956fdd373462da57dfb"
+    },
+    {
+     "ctx": "ja.gram.G131#4",
+     "tl": "連休の行楽地は、家族連れで大変な混雑となるに相違ありません。",
+     "tr": {
+      "en": "Holiday spots during the long weekend will undoubtedly be extremely crowded with families.",
+      "de": "Ausflugsziele werden über das lange Wochenende zweifellos von Familien völlig überlaufen sein.",
+      "zh": "长假期间的旅游景点必定会因家庭出游而十分拥挤。"
+     },
+     "clip": "4e517cb31d3a7bd9be43c1266b50a589"
+    }
+   ],
+   "match": [
+    "に(違い|相違)"
+   ],
+   "mistake": {
+    "wrong": "彼は何か隠しているの違いない。",
+    "right": "彼は何か隠しているに違いない。",
+    "why": {
+     "en": "The pattern is に違いない, attached straight to the plain form.",
+     "de": "Das Muster heißt に違いない, direkt an die Grundform.",
+     "zh": "句型是に違いない，直接接普通形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G141",
+    "label": "はずだ",
+    "text": {
+     "en": "はずだ is a reasoned expectation; に違いない is conviction.",
+     "de": "はずだ ist begründete Erwartung; に違いない Überzeugung.",
+     "zh": "はずだ是按理推断；に違いない是确信。"
+    }
+   },
+   "note": {
+    "en": "For a weak guess use かもしれない instead.",
+    "de": "Für eine schwache Vermutung nimm かもしれない.",
+    "zh": "把握不大时用かもしれない。"
+   }
+  },
+  {
+   "unit": "ja.gram.G132",
+   "label": "にほかならない",
+   "gist": {
+    "en": "Is nothing other than; it is precisely …",
+    "de": "Ist nichts anderes als; gerade deshalb.",
+    "zh": "无非是、正是……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にほかならない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "からにほかならない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Naming the real nature: 努力の結果にほかならない",
+     "de": "Das Wesen benennen: 努力の結果にほかならない",
+     "zh": "点明实质：努力の結果にほかならない"
+    },
+    {
+     "en": "Insisting on the cause: 〜たからにほかならない",
+     "de": "Die Ursache betonen: 〜たからにほかならない",
+     "zh": "强调原因：〜たからにほかならない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G132#2",
+     "tl": "歩留まりの改善は、現場の努力の結果にほかなりません。",
+     "tr": {
+      "en": "The improvement in yield is nothing but the result of the efforts on the shop floor.",
+      "de": "Die verbesserte Ausbeute ist nichts anderes als das Ergebnis der Bemühungen in der Produktion.",
+      "zh": "成品率的提高完全是现场努力的结果。"
+     },
+     "clip": "65b78337d734c4c7927ea22fc505261f"
+    },
+    {
+     "ctx": "ja.gram.G132#3",
+     "tl": "物価が上がったのは、円安が進んだからにほかならない。",
+     "tr": {
+      "en": "Prices went up for no other reason than the weakening yen.",
+      "de": "Die Preise sind aus keinem anderen Grund gestiegen als wegen des schwächeren Yen.",
+      "zh": "物价上涨，无非是因为日元贬值了。"
+     },
+     "clip": "688fe22a06c4bd7addea89e8a4ebb92f"
+    },
+    {
+     "ctx": "ja.gram.G132#5",
+     "tl": "君が合格できたのは、毎日こつこつ勉強したからにほかなりません。",
+     "tr": {
+      "en": "You passed for no other reason than that you studied steadily every day.",
+      "de": "Du hast nur deshalb bestanden, weil du jeden Tag fleißig gelernt hast.",
+      "zh": "你能考上，完全是因为每天踏踏实实地学习。"
+     },
+     "clip": "abb4a08120483b8d87ee9fe730a095fc"
+    }
+   ],
+   "match": [
+    "にほかな(ら|り)"
+   ],
+   "mistake": {
+    "wrong": "これは努力の結果だにほかならない。",
+    "right": "これは努力の結果にほかならない。",
+    "why": {
+     "en": "The noun joins にほかならない without だ.",
+     "de": "Das Nomen steht ohne だ vor にほかならない.",
+     "zh": "名词直接接にほかならない，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G131",
+    "label": "に違いない",
+    "text": {
+     "en": "に違いない guesses firmly; にほかならない declares what it is.",
+     "de": "に違いない vermutet fest; にほかならない stellt fest, was es ist.",
+     "zh": "に違いない是确信的推测；にほかならない是断定实质。"
+    }
+   },
+   "note": {
+    "en": "Speeches and writing; heavy in small talk.",
+    "de": "Reden und Texte; im Plaudern zu gewichtig.",
+    "zh": "用于演讲和文章，闲聊中显得太重。"
+   }
+  },
+  {
+   "unit": "ja.gram.G133",
+   "label": "に決まっている",
+   "gist": {
+    "en": "Of course it is; bound to be.",
+    "de": "Klar doch; das kann nur so sein.",
+    "zh": "肯定是、当然是。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "に決まっている"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (noun/な: no だ)",
+       "de": "Grundform (Nomen/な ohne だ)",
+       "zh": "普通形（名词／な去だ）"
+      }
+     },
+     {
+      "tl": "に決まってる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A blunt, personal certainty",
+     "de": "Unverblümte, persönliche Gewissheit",
+     "zh": "直率而主观的断定"
+    },
+    {
+     "en": "Predicting the obvious: 混んでいるに決まってる",
+     "de": "Das Offensichtliche voraussagen: 混んでいるに決まってる",
+     "zh": "预言显而易见的事：混んでいるに決まってる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G133#2",
+     "tl": "あんな安い原料じゃ、品質が落ちるに決まってるって思ったんだ。",
+     "tr": {
+      "en": "I thought quality was bound to drop with such cheap raw materials.",
+      "de": "Ich dachte, mit so billigen Rohstoffen sinkt die Qualität ganz sicher.",
+      "zh": "我就想，用那么便宜的原料，质量肯定会下降。"
+     },
+     "clip": "8ad951b528b7461207d5c243fd9dce79"
+    },
+    {
+     "ctx": "ja.gram.G133#4",
+     "tl": "金曜日の夜なんて、どこの店も混んでいるに決まってますよ。",
+     "tr": {
+      "en": "On a Friday night, every place is bound to be crowded.",
+      "de": "Am Freitagabend sind doch alle Lokale sicher voll.",
+      "zh": "星期五晚上，哪家店肯定都人很多。"
+     },
+     "clip": "063d7d06e1bc8d8679f0dbd1d6d45c59"
+    },
+    {
+     "ctx": "ja.gram.G133#5",
+     "tl": "この店のラーメン？おいしいに決まってるじゃん。",
+     "tr": {
+      "en": "This shop's ramen? Of course it's delicious.",
+      "de": "Die Ramen hier? Die sind natürlich lecker.",
+      "zh": "这家店的拉面？当然好吃啦。"
+     },
+     "clip": "08a2787faddaef2332f5caea4c4b2a6e"
+    }
+   ],
+   "match": [
+    "に決まって"
+   ],
+   "mistake": {
+    "wrong": "あんなの、嘘だに決まってる。",
+    "right": "あんなの、嘘に決まってる。",
+    "why": {
+     "en": "No だ between a noun and に決まっている.",
+     "de": "Zwischen Nomen und に決まっている steht kein だ.",
+     "zh": "名词和に決まっている之间不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G131",
+    "label": "に違いない",
+    "text": {
+     "en": "に違いない suits writing; に決まっている is chatty and subjective.",
+     "de": "に違いない passt auch schriftlich; に決まっている ist locker und subjektiv.",
+     "zh": "に違いない也可书面用；に決まっている口语化、主观。"
+    }
+   },
+   "note": {
+    "en": "With a date or choice it can simply mean “has been decided”: 来週に決まっている.",
+    "de": "Bei Termin oder Wahl auch „steht fest“: 来週に決まっている.",
+    "zh": "接日期、选项时也可指“已定下”：来週に決まっている。"
+   }
+  },
+  {
+   "unit": "ja.gram.G134",
+   "label": "らしい（伝聞／典型）",
+   "gist": {
+    "en": "Two meanings: “I hear” and “just like a …”.",
+    "de": "Zwei Bedeutungen: „soll“ und „typisch“.",
+    "zh": "两个意思：听说；像……的样子。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "らしい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "らしい / らしくない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Hearsay after a verb or clause",
+     "de": "Hörensagen nach Verb oder Satz",
+     "zh": "动词或句子后：传闻"
+    },
+    {
+     "en": "Typical of: 春らしい, 君らしくない",
+     "de": "Typisch: 春らしい, 君らしくない",
+     "zh": "典型：春らしい、君らしくない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G134#1",
+     "tl": "あの病院、来週からネットで予約ができるらしいですよ。",
+     "tr": {
+      "en": "Apparently that clinic will take online bookings from next week.",
+      "de": "Bei der Klinik kann man angeblich ab nächster Woche online Termine buchen.",
+      "zh": "听说那家医院从下周起可以网上预约了。"
+     },
+     "clip": "30711f954fab7b96f480c7869858d932"
+    },
+    {
+     "tl": "今日は春らしい暖かい一日でした。",
+     "tr": {
+      "en": "Today was a warm day, just like spring.",
+      "de": "Heute war ein warmer Tag, so richtig frühlingshaft.",
+      "zh": "今天很暖和，很有春天的感觉。"
+     }
+    },
+    {
+     "ctx": "ja.gram.G134#3",
+     "tl": "倉庫の報告によれば、荷物は税関で止まっているらしかった。",
+     "tr": {
+      "en": "According to the warehouse's report, the shipment was apparently held at customs.",
+      "de": "Laut dem Bericht des Lagers hing die Sendung offenbar beim Zoll fest.",
+      "zh": "根据仓库的报告，货物似乎被扣在了海关。"
+     },
+     "clip": "f07c9b1aecfda987823641765284bb7e"
+    }
+   ],
+   "match": [
+    "らし"
+   ],
+   "mistake": {
+    "wrong": "今日は春のらしい天気ですね。",
+    "right": "今日は春らしい天気ですね。",
+    "why": {
+     "en": "“Typical of” らしい sticks straight to the noun, without の.",
+     "de": "Das „typisch“-らしい hängt ohne の direkt am Nomen.",
+     "zh": "表示典型特征的らしい直接接名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "ようだ",
+    "text": {
+     "en": "春らしい: truly spring, in spring. 春のようだ: like spring, though it is not.",
+     "de": "春らしい: echt Frühling. 春のようだ: wie Frühling, obwohl keiner ist.",
+     "zh": "春らしい是有春天该有的样子；春のようだ是像春天（其实不是）。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G135",
+   "label": "かのようだ",
+   "gist": {
+    "en": "As if: it looks that way, but it is not.",
+    "de": "Als ob: Es wirkt so, ist aber nicht so.",
+    "zh": "仿佛……似的（实际并非如此）。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "かのようだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "かのように"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "かのような"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Acting as though: 何事もなかったかのように",
+     "de": "So tun als ob: 何事もなかったかのように",
+     "zh": "装作：何事もなかったかのように"
+    },
+    {
+     "en": "Vivid comparison in descriptions",
+     "de": "Bildhafter Vergleich in Beschreibungen",
+     "zh": "描写中的生动比喻"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G135#1",
+     "tl": "受付の方は、私の予約がなかったかのように対応されました。",
+     "tr": {
+      "en": "The receptionist acted as if I had no appointment.",
+      "de": "Die Rezeptionistin verhielt sich, als hätte ich keinen Termin.",
+      "zh": "前台的人表现得好像我根本没有预约一样。"
+     },
+     "clip": "1031ea7fa76c680779949415f75ca85d"
+    },
+    {
+     "ctx": "ja.gram.G135#3",
+     "tl": "荷物は、何事もなかったかのように翌日届いたんだ。",
+     "tr": {
+      "en": "The parcel arrived the next day as if nothing had happened.",
+      "de": "Das Paket kam am nächsten Tag an, als wäre nichts gewesen.",
+      "zh": "包裹第二天就像什么事都没发生过一样送到了。"
+     },
+     "clip": "3fd31168bc35cc64ed163238ce4303d0"
+    },
+    {
+     "ctx": "ja.gram.G135#5",
+     "tl": "出張先のホテルは、まるで自分の家にいるかのように快適でした。",
+     "tr": {
+      "en": "The hotel on my business trip was as comfortable as if I were at home.",
+      "de": "Das Hotel auf der Dienstreise war so gemütlich, als wäre ich zu Hause.",
+      "zh": "出差住的酒店舒适得就像在自己家一样。"
+     },
+     "clip": "8c02de630718829257b79a241401c891"
+    }
+   ],
+   "match": [
+    "かのよう"
+   ],
+   "mistake": {
+    "wrong": "彼は何も知らないのように振る舞った。",
+    "right": "彼は何も知らないかのように振る舞った。",
+    "why": {
+     "en": "After a clause the “as if” needs か: かのように.",
+     "de": "Nach einem Satz braucht „als ob“ das か: かのように.",
+     "zh": "句子后表示“仿佛”要有か：かのように。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF138",
+    "label": "ようだ",
+    "text": {
+     "en": "ようだ may well be true; かのようだ signals it is not.",
+     "de": "ようだ kann stimmen; かのようだ zeigt: Es ist nicht so.",
+     "zh": "ようだ可能是事实；かのようだ暗示并非事实。"
+    }
+   },
+   "note": {
+    "en": "Nouns and な-adjectives use である: 夢であるかのようだ.",
+    "de": "Nomen und な-Adjektive nehmen である: 夢であるかのようだ.",
+    "zh": "名词和な形容词用である：夢であるかのようだ。"
+   }
+  },
+  {
+   "unit": "ja.gram.G136",
+   "label": "というものだ",
+   "gist": {
+    "en": "That is what … means; that's just how it is.",
+    "de": "Das ist eben …; so ist das.",
+    "zh": "这才叫……；本来就是如此。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence + の",
+       "de": "Satz + の",
+       "zh": "句子＋の"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "ideal or rule",
+       "de": "Ideal oder Regel",
+       "zh": "理念或常理"
+      }
+     },
+     {
+      "tl": "というものだ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A general judgement about how things are",
+     "de": "Allgemeines Urteil, wie die Dinge sind",
+     "zh": "对常理作出评价"
+    },
+    {
+     "en": "What a true friend, adult or business does",
+     "de": "Was echte Freunde, Erwachsene, Firmen tun",
+     "zh": "说明真正的朋友、大人等应有的样子"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G136#2",
+     "tl": "困ったときに助け合うのが、隣人というものです。",
+     "tr": {
+      "en": "Helping each other in hard times is what neighbours are for.",
+      "de": "Sich in schwierigen Zeiten gegenseitig zu helfen, das macht Nachbarn aus.",
+      "zh": "有困难时互相帮助，这才叫邻居。"
+     },
+     "clip": "758a3b7fc30a218829c691875cd436ac"
+    },
+    {
+     "ctx": "ja.gram.G136#3",
+     "tl": "期日までに納品するのが、取引の基本というものです。",
+     "tr": {
+      "en": "Delivering by the due date is the very basis of doing business.",
+      "de": "Pünktlich zum Termin zu liefern, das ist nun einmal die Grundlage jedes Geschäfts.",
+      "zh": "在期限前交货，这才是交易的基本。"
+     },
+     "clip": "3e02cb2dfaa2f4b2e89862cd9dad7e58"
+    },
+    {
+     "ctx": "ja.gram.G136#7",
+     "tl": "約束を守るのが、大人というものです。",
+     "tr": {
+      "en": "Keeping your promises is what being an adult means.",
+      "de": "Versprechen zu halten, das gehört eben zum Erwachsensein.",
+      "zh": "遵守约定，这才是大人该有的样子。"
+     },
+     "clip": "188698211348f1a1f84f807afe69b648"
+    }
+   ],
+   "match": [
+    "というもの"
+   ],
+   "mistake": {
+    "wrong": "困ったときに助け合うが、隣人というものです。",
+    "right": "困ったときに助け合うのが、隣人というものです。",
+    "why": {
+     "en": "A verb needs の before が to act as the topic.",
+     "de": "Ein Verb braucht の vor が, um Subjekt zu sein.",
+     "zh": "动词作主语要先加の再接が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G137",
+    "label": "というものではない",
+    "text": {
+     "en": "というものだ affirms a rule; というものではない rejects a simple one.",
+     "de": "というものだ bejaht eine Regel; というものではない verwirft eine zu einfache.",
+     "zh": "というものだ肯定常理；というものではない否定简单化的看法。"
+    }
+   },
+   "note": {
+    "en": "Not for plain personal facts.",
+    "de": "Nicht für bloße persönliche Fakten.",
+    "zh": "不用于陈述个人的一般事实。"
+   }
+  },
+  {
+   "unit": "ja.gram.G137",
+   "label": "というものではない",
+   "gist": {
+    "en": "It is not as simple as that.",
+    "de": "So einfach ist es nicht.",
+    "zh": "并不是说……就行。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ば-form",
+       "de": "ば-Form",
+       "zh": "ば形"
+      }
+     },
+     {
+      "tl": "いい"
+     },
+     {
+      "tl": "というものではない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "というものではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rejecting “more is better” and the like",
+     "de": "„Mehr ist besser“ u. Ä. zurückweisen",
+     "zh": "反驳“越多越好”之类的看法"
+    },
+    {
+     "en": "Often after 〜ばいい",
+     "de": "Oft nach 〜ばいい",
+     "zh": "常接在〜ばいい后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G137#1",
+     "tl": "出張の回数を増やせばよいというものではありません。",
+     "tr": {
+      "en": "It is not simply a matter of making more business trips.",
+      "de": "Es geht nicht einfach darum, mehr Dienstreisen zu machen.",
+      "zh": "并不是增加出差次数就行了。"
+     },
+     "clip": "9b4c41c5f08a72316134f03149322618"
+    },
+    {
+     "ctx": "ja.gram.G137#3",
+     "tl": "謝ればいいというものではないよ。",
+     "tr": {
+      "en": "It's not just a matter of apologising.",
+      "de": "Mit einer Entschuldigung ist es nicht getan.",
+      "zh": "不是道个歉就完事了。"
+     },
+     "clip": "4e5cd091a26f0ce665fb00e5362de889"
+    },
+    {
+     "ctx": "ja.gram.G137#5",
+     "tl": "安く仕入れればいいというものではありません。品質も大切です。",
+     "tr": {
+      "en": "It is not just a matter of buying cheaply. Quality matters too.",
+      "de": "Es geht nicht nur darum, billig einzukaufen. Qualität ist auch wichtig.",
+      "zh": "并不是进货便宜就行，质量也很重要。"
+     },
+     "clip": "bd4bdc00533eb0e57f92f044c2bf2ae4"
+    }
+   ],
+   "match": [
+    "というものでは"
+   ],
+   "mistake": {
+    "wrong": "安ければいいのものではありません。",
+    "right": "安ければいいというものではありません。",
+    "why": {
+     "en": "The fixed piece is というものではない: it quotes the idea you reject.",
+     "de": "Fest ist というものではない: という zitiert die abgelehnte Idee.",
+     "zh": "固定说法是というものではない，という引出被否定的想法。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G136",
+    "label": "というものだ",
+    "text": {
+     "en": "The positive form states how things are; this one corrects a shortcut.",
+     "de": "Die bejahte Form sagt, wie es ist; diese korrigiert eine Verkürzung.",
+     "zh": "肯定式说明常理；否定式纠正片面想法。"
+    }
+   },
+   "note": {
+    "en": "わけではない is close but simply denies an inference.",
+    "de": "わけではない ist ähnlich, verneint aber nur eine Folgerung.",
+    "zh": "わけではない相近，只是否定某种推论。"
+   }
+  },
+  {
+   "unit": "ja.gram.G138",
+   "label": "ものと見られる・思われる",
+   "gist": {
+    "en": "It is believed that …: news and report style.",
+    "de": "Vermutlich …: Nachrichten- und Berichtsstil.",
+    "zh": "据认为……：新闻、报告语体。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "ものと見られる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "Grundform",
+       "zh": "普通形"
+      }
+     },
+     {
+      "tl": "ものと思われる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Forecasts in news: 下がるものと見られます",
+     "de": "Prognosen in Nachrichten: 下がるものと見られます",
+     "zh": "新闻预测：下がるものと見られます"
+    },
+    {
+     "en": "Keeps the speaker out of the judgement",
+     "de": "Der Sprecher bleibt außen vor",
+     "zh": "不突出说话人本人"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G138#1",
+     "tl": "週末にかけて、気温はさらに下がるものと見られます。",
+     "tr": {
+      "en": "Temperatures are expected to fall further towards the weekend.",
+      "de": "Zum Wochenende hin dürften die Temperaturen weiter sinken.",
+      "zh": "预计到周末气温将进一步下降。"
+     },
+     "clip": "6e77155aa87c68fe92bc0fee8fe03fc7"
+    },
+    {
+     "ctx": "ja.gram.G138#3",
+     "tl": "部品の入荷は、来月中旬になるものと思われます。",
+     "tr": {
+      "en": "The parts are expected to arrive in the middle of next month.",
+      "de": "Die Teile werden voraussichtlich Mitte nächsten Monats eintreffen.",
+      "zh": "零部件预计将于下月中旬到货。"
+     },
+     "clip": "2e4c2a3bc0d4873b032d10432b65a377"
+    },
+    {
+     "ctx": "ja.gram.G138#7",
+     "tl": "物価の上昇は、来年以降も続くものと見られます。",
+     "tr": {
+      "en": "Rising prices are expected to continue from next year onwards.",
+      "de": "Es wird erwartet, dass die Preise auch ab nächstem Jahr weiter steigen.",
+      "zh": "预计物价上涨在明年以后仍将持续。"
+     },
+     "clip": "a313bc5d32f96c4f661b0a156e0d5462"
+    }
+   ],
+   "match": [
+    "ものと"
+   ],
+   "mistake": {
+    "wrong": "気温はさらに下がるのものと見られます。",
+    "right": "気温はさらに下がるものと見られます。",
+    "why": {
+     "en": "The plain form stands directly before もの, without の.",
+     "de": "Die Grundform steht direkt vor もの, ohne の.",
+     "zh": "普通形直接接もの，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G139",
+    "label": "と考えられる",
+    "text": {
+     "en": "ものと見られる is mostly news; と考えられる gives a reasoned explanation.",
+     "de": "ものと見られる ist Nachrichtenstil; と考えられる erklärt begründet.",
+     "zh": "ものと見られる多见于新闻；と考えられる用于有理据的解释。"
+    }
+   },
+   "note": {
+    "en": "In conversation say と思う.",
+    "de": "Im Gespräch sagt man と思う.",
+    "zh": "日常对话用と思う。"
+   }
+  },
+  {
+   "unit": "ja.gram.G139",
+   "label": "と考えられる・とみられる",
+   "gist": {
+    "en": "Is thought to be: an impersonal, written view.",
+    "de": "Gilt als: unpersönlich, schriftlich.",
+    "zh": "一般认为：客观的书面表达。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain sentence or noun",
+       "de": "Satz oder Nomen",
+       "zh": "句子或名词"
+      }
+     },
+     {
+      "tl": "と考えられる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain sentence or noun",
+       "de": "Satz oder Nomen",
+       "zh": "句子或名词"
+      }
+     },
+     {
+      "tl": "とみられる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Explaining causes in reports: 原因と考えられます",
+     "de": "Ursachen in Berichten: 原因と考えられます",
+     "zh": "报告中分析原因：原因と考えられます"
+    },
+    {
+     "en": "News estimates: 続くとみられています",
+     "de": "Schätzungen in Nachrichten: 続くとみられています",
+     "zh": "新闻推测：続くとみられています"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G139#1",
+     "tl": "部長が遅れているのは、電車の遅延が原因と考えられます。",
+     "tr": {
+      "en": "The manager's lateness is thought to be caused by a train delay.",
+      "de": "Die Verspätung des Abteilungsleiters ist vermutlich auf eine Zugverspätung zurückzuführen.",
+      "zh": "部长迟到，可以认为是电车延误造成的。"
+     },
+     "clip": "4fb8c3b0f92352830ad5c830c606ebda"
+    },
+    {
+     "ctx": "ja.gram.G139#2",
+     "tl": "売上が増えたのは、新しいメニューの効果と考えられます。",
+     "tr": {
+      "en": "The rise in sales is considered to be the effect of the new menu.",
+      "de": "Der Umsatzanstieg ist vermutlich auf die neue Speisekarte zurückzuführen.",
+      "zh": "销售额增加，可以认为是新菜单的效果。"
+     },
+     "clip": "8b153c91c8808d8cd6aba3750337c0fe"
+    },
+    {
+     "ctx": "ja.gram.G139#4",
+     "tl": "台風は明日の朝、関東に最も近づくとみられます。",
+     "tr": {
+      "en": "The typhoon is expected to come closest to the Kanto region tomorrow morning.",
+      "de": "Der Taifun wird voraussichtlich morgen früh der Kanto-Region am nächsten kommen.",
+      "zh": "预计台风明天早上最接近关东地区。"
+     },
+     "clip": "d7437b8a2a0f7d25af15f8a9d9894a6e"
+    }
+   ],
+   "match": [
+    "と(考え|みられ|見られ)"
+   ],
+   "mistake": {
+    "wrong": "遅れの原因は停電と考えれます。",
+    "right": "遅れの原因は停電と考えられます。",
+    "why": {
+     "en": "考える becomes 考えられる: keep the ら.",
+     "de": "考える wird 考えられる: Das ら bleibt.",
+     "zh": "考える的被动／自发形是考えられる，不能漏掉ら。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G138",
+    "label": "ものと見られる",
+    "text": {
+     "en": "The added もの makes the report style even more formal.",
+     "de": "Das zusätzliche もの macht den Berichtsstil noch förmlicher.",
+     "zh": "多了もの，报道语气更郑重。"
+    }
+   },
+   "note": {
+    "en": "In papers and reports it often replaces と思う.",
+    "de": "In Fachtexten ersetzt es oft と思う.",
+    "zh": "论文、报告中常用它代替と思う。"
+   }
+  },
+  {
+   "unit": "ja.gram.G140",
+   "label": "〜まい",
+   "gist": {
+    "en": "Will not (a vow) or probably not. Literary.",
+    "de": "Werde nicht (Vorsatz) oder wohl nicht. Gehoben.",
+    "zh": "决不……；大概不……。书面语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "godan: dictionary form",
+       "de": "Godan: Wörterbuchform",
+       "zh": "五段：辞书形"
+      }
+     },
+     {
+      "tl": "まい"
+     }
+    ],
+    [
+     {
+      "tl": "食べまい / 食べるまい"
+     }
+    ],
+    [
+     {
+      "tl": "するまい・すまい"
+     },
+     {
+      "tl": "くるまい・こまい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A resolve, about yourself: 二度と行くまい",
+     "de": "Vorsatz über sich selbst: 二度と行くまい",
+     "zh": "自己的决心：二度と行くまい"
+    },
+    {
+     "en": "A guess about others: 進むまい",
+     "de": "Vermutung über anderes: 進むまい",
+     "zh": "对他人或事态的推测：進むまい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G140#1",
+     "tl": "もう同じミスはするまいと、彼は誓った。",
+     "tr": {
+      "en": "He swore he would never make the same mistake again.",
+      "de": "Er schwor, denselben Fehler nie wieder zu machen.",
+      "zh": "他发誓再也不犯同样的错误。"
+     },
+     "clip": "4bbe65a61b243140e12caa1a427db05e"
+    },
+    {
+     "ctx": "ja.gram.G140#2",
+     "tl": "景気の回復は、そう簡単には進むまいと考えております。",
+     "tr": {
+      "en": "We believe the economic recovery will probably not progress that easily.",
+      "de": "Wir gehen davon aus, dass die Konjunkturerholung nicht so leicht vorankommen wird.",
+      "zh": "我们认为经济复苏恐怕不会那么顺利。"
+     },
+     "clip": "ea5d2f8c4a3727d6a3fc14045b2d18fc"
+    },
+    {
+     "ctx": "ja.gram.G140#4",
+     "tl": "あいつのことだから、約束の時間には来るまい。",
+     "tr": {
+      "en": "Knowing him, he probably won't show up on time.",
+      "de": "So wie ich ihn kenne, wird er nicht pünktlich kommen.",
+      "zh": "以他的性格，大概不会准时来。"
+     },
+     "clip": "7e1b6bcc80b980b1ff323e46eb667f50"
+    }
+   ],
+   "match": [
+    "まい"
+   ],
+   "mistake": {
+    "wrong": "あの店にはもう行かまい。",
+    "right": "あの店にはもう行くまい。",
+    "why": {
+     "en": "Godan verbs keep the dictionary form: 行くまい.",
+     "de": "Godan-Verben behalten die Wörterbuchform: 行くまい.",
+     "zh": "五段动词用辞书形接まい：行くまい。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF134",
+    "label": "だろう",
+    "text": {
+     "en": "進まないだろう is the everyday way to say 進むまい (guess).",
+     "de": "進まないだろう sagt im Alltag dasselbe wie 進むまい.",
+     "zh": "日常说法是進まないだろう，相当于推测的進むまい。"
+    }
+   },
+   "note": {
+    "en": "For your own plans today people say つもりはない or ないようにする.",
+    "de": "Im Alltag sagt man つもりはない oder ないようにする.",
+    "zh": "现代口语表达打算时多说つもりはない或ないようにする。"
+   }
+  },
+  {
+   "unit": "ja.gram.G141",
+   "label": "はずがない・はずなのに",
+   "gist": {
+    "en": "It can't be; and: it should be, but …",
+    "de": "Das kann nicht sein; bzw.: müsste, aber …",
+    "zh": "不可能……；本应该……却……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form (な: な)",
+       "de": "Grundform (な: な)",
+       "zh": "普通形（な形用な）"
+      }
+     },
+     {
+      "tl": "はずがない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form (な: な)",
+       "de": "Grundform (な: な)",
+       "zh": "普通形（な形用な）"
+      }
+     },
+     {
+      "tl": "はずなのに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Strong denial with a reason: 忘れるはずがない",
+     "de": "Begründetes Abstreiten: 忘れるはずがない",
+     "zh": "有理由地否认：忘れるはずがない"
+    },
+    {
+     "en": "Something does not add up: 入れたはずなのに",
+     "de": "Etwas passt nicht zusammen: 入れたはずなのに",
+     "zh": "对不上号时：入れたはずなのに"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G141#8",
+     "tl": "彼はまじめな人だから、約束を忘れるはずがありません。",
+     "tr": {
+      "en": "He's a conscientious person, so there's no way he would forget a promise.",
+      "de": "Er ist ein gewissenhafter Mensch, er kann das Versprechen unmöglich vergessen haben.",
+      "zh": "他是个认真的人，不可能忘记约定。"
+     },
+     "clip": "37780f338fba8096f9931b6899645afc"
+    },
+    {
+     "ctx": "ja.gram.G141#7",
+     "tl": "鍵はかばんに入れたはずなのに、見つかりません。",
+     "tr": {
+      "en": "I'm sure I put the key in my bag, yet I can't find it.",
+      "de": "Ich habe den Schlüssel doch in die Tasche gesteckt, aber ich finde ihn nicht.",
+      "zh": "钥匙应该放进包里了，可是找不到。"
+     },
+     "clip": "f0e91ae492c2cfe08b75c935e457b6db"
+    },
+    {
+     "ctx": "ja.gram.G141#3",
+     "tl": "昨日買ったばかりだから、壊れているはずがないと思いました。",
+     "tr": {
+      "en": "I'd only bought it yesterday, so I thought it couldn't possibly be broken.",
+      "de": "Ich hatte es erst gestern gekauft und dachte, es könne unmöglich kaputt sein.",
+      "zh": "昨天才买的，我以为不可能坏。"
+     },
+     "clip": "71f82eceb1e51e88477d924763f5dc49"
+    }
+   ],
+   "match": [
+    "はず"
+   ],
+   "mistake": {
+    "wrong": "彼はまじめのはずです。",
+    "right": "彼はまじめなはずです。",
+    "why": {
+     "en": "な-adjectives keep な before はず; only nouns take の.",
+     "de": "な-Adjektive behalten vor はず ihr な; の ist für Nomen.",
+     "zh": "な形容词接はず用な；名词才用の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G142",
+    "label": "わけだ",
+    "text": {
+     "en": "はず: I expect it from reasons. わけ: now I see why it is so.",
+     "de": "はず: Ich erwarte es. わけ: Jetzt verstehe ich, warum es so ist.",
+     "zh": "はず是据理预期；わけ是明白了为何如此。"
+    }
+   },
+   "note": {
+    "en": "ないはずだ “surely not” is milder than はずがない “no way”.",
+    "de": "ないはずだ („wohl nicht“) ist milder als はずがない („unmöglich“).",
+    "zh": "ないはずだ（应该不会）比はずがない（绝不可能）语气弱。"
+   }
+  },
+  {
+   "unit": "ja.gram.G142",
+   "label": "〜わけだ",
+   "gist": {
+    "en": "Naturally, then: cause given, result understood.",
+    "de": "Kein Wunder: Aus dem Grund folgt das.",
+    "zh": "自然如此：由原因得出结论。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "。"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     },
+     {
+      "tl": "わけだ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     },
+     {
+      "tl": "わけである"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Stating a logical consequence, also in reports",
+     "de": "Logische Folge nennen, auch in Berichten",
+     "zh": "陈述逻辑结果，也用于报告"
+    },
+    {
+     "en": "Reacting to a reason you just learned",
+     "de": "Auf einen neu gehörten Grund reagieren",
+     "zh": "得知原因后作出反应"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G142#1",
+     "tl": "本日の最高気温は三十五度を超えました。暑いわけです。",
+     "tr": {
+      "en": "Today's high exceeded 35 degrees. No wonder it's so hot.",
+      "de": "Die Höchsttemperatur lag heute über 35 Grad. Kein Wunder, dass es so heiß ist.",
+      "zh": "今天最高气温超过了三十五度，难怪这么热。"
+     },
+     "clip": "3f040a1d0799d0efddccb57c08342519"
+    },
+    {
+     "ctx": "ja.gram.G142#2",
+     "tl": "駅前に新しいスーパーができたんですね。道が混むわけです。",
+     "tr": {
+      "en": "So a new supermarket opened in front of the station. No wonder the roads are busy.",
+      "de": "Am Bahnhof hat also ein neuer Supermarkt aufgemacht. Kein Wunder, dass die Straßen so voll sind.",
+      "zh": "原来车站前开了新超市啊，难怪路上这么堵。"
+     },
+     "clip": "36612350e1af86f1e93067fcc869e896"
+    },
+    {
+     "ctx": "ja.gram.G142#4",
+     "tl": "設備が二台も止まっていたのだから、生産が遅れたわけである。",
+     "tr": {
+      "en": "Two machines had been down, which is why production fell behind.",
+      "de": "Zwei Anlagen waren ausgefallen, deshalb geriet die Produktion also in Verzug.",
+      "zh": "两台设备都停了，生产自然就延误了。"
+     },
+     "clip": "313d2eb4337594a53242571226952bec"
+    }
+   ],
+   "match": [
+    "わけ"
+   ],
+   "mistake": {
+    "wrong": "窓が開いているのか。うるさいだわけだ。",
+    "right": "窓が開いているのか。うるさいわけだ。",
+    "why": {
+     "en": "An い-adjective joins わけだ without だ.",
+     "de": "Ein い-Adjektiv steht ohne だ vor わけだ.",
+     "zh": "い形容词接わけだ时不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G141",
+    "label": "はずだ",
+    "text": {
+     "en": "はずだ looks forward to a fact; わけだ accounts for one.",
+     "de": "はずだ erwartet eine Tatsache; わけだ erklärt sie.",
+     "zh": "はずだ预测事实；わけだ解释事实。"
+    }
+   },
+   "note": {
+    "en": "For a new fact with no reason behind it, わけだ sounds odd.",
+    "de": "Ohne erkennbaren Grund klingt わけだ seltsam.",
+    "zh": "没有前提依据的新信息不能用わけだ。"
+   }
+  },
+  {
+   "unit": "ja.gram.G143",
+   "label": "といっていい・過言ではない",
+   "gist": {
+    "en": "One may well say; it is no exaggeration to say.",
+    "de": "Man kann wohl sagen; nicht übertrieben.",
+    "zh": "可以说……；说……也不为过。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / sentence",
+       "de": "Nomen / Satz",
+       "zh": "名词／句子"
+      }
+     },
+     {
+      "tl": "といっていい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / sentence",
+       "de": "Nomen / Satz",
+       "zh": "名词／句子"
+      }
+     },
+     {
+      "tl": "と言っても過言ではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A bold summary that stays polite",
+     "de": "Kühne, aber höfliche Zuspitzung",
+     "zh": "大胆而得体的总结"
+    },
+    {
+     "en": "過言ではない: speeches, articles, praise",
+     "de": "過言ではない: Reden, Artikel, Lob",
+     "zh": "過言ではない：演讲、文章、称赞"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G143#1",
+     "tl": "今年の夏は、記録的な暑さと言っても過言ではありません。",
+     "tr": {
+      "en": "It is no exaggeration to say this summer's heat has been record-breaking.",
+      "de": "Man kann ohne Übertreibung sagen, dass dieser Sommer rekordverdächtig heiß war.",
+      "zh": "说今年夏天是创纪录的炎热也不为过。"
+     },
+     "clip": "f7a0baf7485f9d07fa9767b3cb5cc609"
+    },
+    {
+     "ctx": "ja.gram.G143#2",
+     "tl": "この商店街は、町の中心といっていいでしょう。",
+     "tr": {
+      "en": "You could say this shopping street is the heart of the town.",
+      "de": "Diese Einkaufsstraße kann man wohl als Herz der Stadt bezeichnen.",
+      "zh": "这条商店街可以说是镇上的中心吧。"
+     },
+     "clip": "89dfe34c3277c2b165b485b3d0d449f5"
+    },
+    {
+     "ctx": "ja.gram.G143#3",
+     "tl": "今回の注文は、今年一番の大口といっていいね。",
+     "tr": {
+      "en": "You could say this order is the biggest one this year.",
+      "de": "Diese Bestellung ist wohl die größte in diesem Jahr.",
+      "zh": "这次的订单可以说是今年最大的一笔了。"
+     },
+     "clip": "3a75a9509c76b8ef8038a4628963c5ee"
+    }
+   ],
+   "match": [
+    "と(言って|いって)"
+   ],
+   "mistake": {
+    "wrong": "今年一番の暑さと言っても過言ありません。",
+    "right": "今年一番の暑さと言っても過言ではありません。",
+    "why": {
+     "en": "The set phrase is 過言ではない: “is not an exaggeration”.",
+     "de": "Fest ist 過言ではない: „ist keine Übertreibung“.",
+     "zh": "固定说法是過言ではない，即“并不夸张”。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G132",
+    "label": "にほかならない",
+    "text": {
+     "en": "過言ではない admits it is a strong claim; にほかならない states it as fact.",
+     "de": "過言ではない räumt eine starke These ein; にほかならない setzt sie als Fakt.",
+     "zh": "過言ではない承认说法很强；にほかならない则断定为事实。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+/* ADR-0081 weekly goal dots and milestone badges. Colours are the world tokens only (no red); motion uses the duration
+   tokens and is off under reduced motion and focus mode (UI_SPEC §8): the badge is then static. */
+.week-dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-1); width: 100%; max-width: 360px; }
+.week-day { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); min-width: 0; }
+.week-dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--c-line); background: var(--c-surface); color: var(--c-on-primary); }
+.week-dot[data-on='true'] { background: var(--c-primary); border-color: var(--c-primary); animation: lw-dot-in var(--d-slow) var(--ease-world) both; }
+.week-dot[data-today='true'] { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.week-short { font-size: var(--t-xs); color: var(--c-text-muted); line-height: 1.2; }
+@keyframes lw-dot-in { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+
+.rewards-card { display: flex; flex-direction: column; gap: var(--s-3); }
+.rewards-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.rewards-head h2 { margin: 0; font-size: var(--t-md); }
+
+.ms-badge { position: relative; display: inline-grid; place-items: center; flex: none; }
+.ms-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ms-badge .ms-rays path { fill: var(--c-ornament); }
+.ms-badge .ms-disc { fill: var(--c-accent); stroke: var(--c-line-edge, var(--c-line)); stroke-width: 2; }
+.ms-badge .ms-rim { stroke: var(--c-on-accent); opacity: 0.55; }
+.ms-badge[data-kind='met'] .ms-disc { fill: var(--c-surface-2); }
+.ms-badge[data-kind='met'] .ms-rim { stroke: var(--c-text-muted); }
+.ms-badge .ms-num { position: relative; font-weight: var(--fw-black); font-size: 0.95em; color: var(--c-on-accent); line-height: 1; }
+.ms-badge[data-kind='met'] .ms-num { color: var(--c-text); }
+.ms-badge.pop { animation: lw-badge-pop var(--d-reward) var(--ease-world) both; }
+@keyframes lw-badge-pop { 0% { transform: scale(0.4) rotate(-20deg); } 60% { transform: scale(1.12) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+
+.ms-list { display: flex; flex-wrap: wrap; gap: var(--s-3); list-style: none; margin: 0; padding: 0; }
+.ms-list li { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); width: 76px; text-align: center; font-size: var(--t-xs); }
+
+.celebrate { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); text-align: center; }
+.celebrate h2 { margin: 0; }
+.celebrate p { margin: 0; }
+
+:root[data-motion='reduced'] .ms-badge.pop, :root[data-focus='on'] .ms-badge.pop, :root[data-motion='reduced'] .week-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ms-badge.pop, .week-dot { animation: none; } }
+/* ADR-0083: the week as seven small dots in the Journal's top bar */
+.week-mini { display: inline-flex; align-items: center; gap: 5px; padding: 0 var(--s-1); }
+.week-mini i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--c-text-muted); }
+.week-mini i[data-on='true'] { background: var(--c-primary); border-color: var(--c-primary); }
+.week-mini i[data-today='true'] { outline: 2px solid var(--c-accent); outline-offset: 1.5px; }
+/* ADR-0083 Me in design A: the days practised as a big number with seven bars; the passport as a page of stamps */
+.me-trail { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s-1) var(--s-4); }
+.me-welcome { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.me-big { display: flex; align-items: center; gap: var(--s-2); margin: 0; color: var(--c-primary); }
+.me-big b { color: var(--c-text); }
+.me-big b { font: 900 3rem/1 var(--font-display); font-stretch: condensed; }
+.me-bars { display: flex; align-items: flex-end; gap: 6px; height: 40px; }
+.me-bars i { flex: 1; max-width: 22px; height: 30%; border-radius: 4px; background: var(--c-line); }
+.me-bars i[data-on='true'] { height: 100%; background: var(--c-primary); }
+.me-stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.me-stamps li { position: relative; display: grid; justify-items: center; gap: 2px; text-align: center; }
+.me-visits { position: absolute; top: 0; right: 4px; padding: 1px 6px; border-radius: 999px; background: var(--c-primary); color: var(--c-on-primary); font: 800 var(--t-xs)/1.4 var(--font-ui); }
+
+/* ADR-0087: the weekly goal offer is one question and six big number taps (≥ 56 px); the suggested one is ringed */
+.week-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.week-pick { min-height: 56px; border: 2px solid var(--c-line); border-radius: var(--r-md, 14px); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: var(--t-xl, 1.5rem); font-weight: 800; cursor: pointer; }
+.week-pick[data-suggested='true'] { border-color: var(--c-primary); }
+.week-pick:active { background: var(--c-primary-soft); }

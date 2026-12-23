@@ -77,7 +77,7 @@ describe('es tap-lookup over the seed lexicon', () => {
   });
   it('counts closed-class words as known keys for coverage', () => {
     const text = 'El agua y el café.';
-    const counts = textLemmaCounts(text, segmentsOf(pack, text), lx, { fold: foldOf(pack), lemmaCandidates });
+    const counts = textLemmaCounts(text, segmentsOf(pack, text), lx, { fold: foldOf(pack), lemmaCandidates, alwaysKnown });
     const known = lx.alwaysKnownKey(alwaysKnown);
     expect(Object.keys(counts).filter(known).sort()).toEqual(['~el', '~y']);
   });

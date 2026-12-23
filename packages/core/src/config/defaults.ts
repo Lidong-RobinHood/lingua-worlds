@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 8;
+export const ENGINE_PARAMS_VERSION = 24;
 
 export const DAY_START_HOUR = 4;
 
@@ -48,10 +48,27 @@ export const EVIDENCE_WEIGHT = {
   slowCorrect: 0.7,
   /** ADR-0047: a correct word-pieces answer (Hard, never mastery-eligible). */
   pieces: 0.5,
+  /** ADR-0061 grammar quiz ("counts a little"): a right answer is Hard, a miss is Again; never mastery-eligible. */
+  quiz: 0.5,
+  quizMiss: 0.5,
 } as const;
 
-/** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen. */
-export const PIECES_MAX_STABILITY_DAYS = 2;
+/** ADR-0061 grammar quiz (ENGINE_PARAMS_VERSION 10): questions per round (the five types mixed, met units only). */
+export const QUIZ = { items: 8 } as const;
+/** ADR-0064 (ENGINE_PARAMS_VERSION 11): items per "Practise these" (mistakes) and per Library level round (met units). */
+export const DRILL = { items: 8 } as const;
+/** ADR-0096 (ENGINE_PARAMS_VERSION 23): the quick Revise round over everything met (words and grammar). `items` per
+ * round, at most `mistakes` of them open mistakes, a unit whose recall chance is at or above `strongAt` is not drilled. */
+export const REVISE = { items: 5, mistakes: 2, strongAt: 0.95 } as const;
+/** ADR-0108 (ENGINE_PARAMS_VERSION 24): a round of one level. At least `fresh` of the REVISE.items places go to units never
+ * asked before while there are any; `spare` further candidates get their sentences in the same request batch, so a unit
+ * without a usable sentence is replaced without a second one. A card seeded here falls due 0 to spreadDays − 1 days later
+ * than the §26.2 seed (by unit id, probation moved alike), so an evening of revising does not fill one day's lesson. */
+export const REVISE_LEVEL = { fresh: 2, spare: 5, spreadDays: 21 } as const;
+
+/** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen; addendum 4 (owner 16 Dec 2026,
+ * ENGINE_PARAMS_VERSION 17): pieces come first until an item is well learned (was 2). */
+export const PIECES_MAX_STABILITY_DAYS = 21;
 /** ADR-0047: distractor pieces added to the answer's own pieces (2 for answers of ≤ 2 pieces, else 3). */
 export const PIECES_DISTRACTORS = { min: 2, max: 3 } as const;
 /** ADR-0047 comfort cap (owner: learner comfort): answers needing more pieces than this stay typed. */
@@ -114,6 +131,7 @@ export const HINT_FADE_REVIEWS = 2;
 export const MEMORY_HOOKS_SHOWN = 2;
 
 // ---- session builder and immersion floor (ALGORITHMS §9)
+// firstOfDay: one scene closest to this window (ADR-0068, version 12), never a second scene to fill it
 export const OPENER_SEC = { firstOfDay: [10, 20], later: [0, 5] } as const;
 export const NATURAL_MOMENT_MIN = { audioSec: { 2: 8, 5: 15, long: 45 }, textTokens: { 2: 25, 5: 50, long: 150 } } as const;
 /** Planning estimates for floor items (§9.5 filler durations) and the §26.1 first-encounter steps. */
@@ -352,7 +370,7 @@ export const STT_CHECK = { utterances: 40, correctUtterances: 20, wrongUtterance
 /** PRIVACY §4: passphrase vault (PBKDF2-SHA-256, 16-byte salt, lock after 15 min idle). */
 export const VAULT_KDF = { iterations: 600_000, saltBytes: 16, idleLockMin: 15 } as const;
 /** PROMPTS §8 default temperatures; `low` JSON reliability lowers grading to 0.2. */
-export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2 } as const;
+export const PROMPT_TEMPERATURE = { grading: 0.2, conversation: 0.7, hooks: 0.8, lowReliability: 0.2, corner: 0.7 } as const;
 /** PROMPTS §2: learner text per writing-correct call (longer texts are split by paragraph). */
 export const WRITING_MAX_CHARS = 1500;
 /** PROMPTS §2 rubric: at most 3 focus categories; ≤ 5 other notes. PROMPTS §0.3: ≤ 3 focus tags in LearnerContext. */
@@ -369,6 +387,25 @@ export const COPY_SIMILARITY_NGRAM = 3;
 export const HOOK_PHONETIC_MIN = 0.5;
 /** Spec-silent operational limits (owner may tune): per-call timeout and per-provider client-side rate limit. */
 export const LLM_TIMEOUT_MS = 30_000;
+/** ADR-0066 (not an engine parameter): the on-device model is slower on modest hardware, so it gets more time. */
+export const ON_DEVICE_LLM_TIMEOUT_MS = 60_000;
+/**
+ * ADR-0066 (not an engine parameter): AI tasks that prefer a cloud provider when both are on (long structured
+ * output); every other task prefers the on-device model. With only one side available, that side does every task.
+ */
+export const AI_HEAVY_TASKS: readonly string[] = ['writing', 'corner', 'transfer', 'contexts'];
+/** ADR-0066 (not an engine parameter; owner, 9 Dec 2026): tasks that never use the on-device model (Library articles). */
+export const AI_CLOUD_ONLY_TASKS: readonly string[] = ['corner'];
+/**
+ * ADR-0095 (not an engine parameter; owner 22 Dec 2026): tasks a downloaded open model may take: free conversation only.
+ * Writing feedback only for a catalogue entry with `corrections: true`, and only without a cloud provider.
+ */
+export const LOCAL_MODEL_TASKS: readonly string[] = ['conversation'];
+export const LOCAL_MODEL_CORRECTION_TASKS: readonly string[] = ['writing'];
+/** ADR-0095: one reply of a downloaded model (a small model on a phone-class device is slow), idle unload, reply length. */
+export const LOCAL_MODEL_TIMEOUT_MS = 180_000;
+export const LOCAL_MODEL_IDLE_MS = 3 * 60_000;
+export const LOCAL_MODEL_MAX_NEW_TOKENS = 200;
 export const STT_TIMEOUT_MS = 30_000;
 export const PROVIDER_RATE_LIMIT = { perMinute: 20, cooldownSecAfter429: 60 } as const;
 
@@ -408,3 +445,92 @@ export const COVERAGE_LEVEL_PRIOR = { enabled: true, marginD: 0 } as const;
  * database and travels in the backup file (DATA_MODEL §0 exception for this one small recording). It has no effect on
  * scheduling, ratings or mastery. */
 export const JOURNAL_VOICE = { maxMs: 30_000, maxBytes: 600_000 } as const;
+
+/** ADR-0058 Library corner (ENGINE_PARAMS_VERSION 9). Reading practice only: nothing here touches scheduling, ratings
+ * or mastery. Shipped articles: 80–180 words in scripts written with spaces, 200–400 characters in scripts without
+ * (pack checks); "Fetch new articles" asks the learner's own AI for `fetchCount` articles per tap (one call) on a topic of
+ * at most `topicMaxChars`, and the device keeps at most `keepMax` generated articles per language (oldest dropped). */
+export const CORNER = {
+  articleWords: [80, 180],
+  articleChars: [200, 400],
+  phrases: [3, 5],
+  fetchCount: 3,
+  topicMaxChars: 60,
+  keepMax: 30,
+  generatedSentenceMaxChars: 220,
+  generatedMaxSentences: 16,
+} as const;
+
+/** ADR-0070 (version 13): a typed answer of ≥ minLen letters that is `maxEdits` letter away (wrong, missing, extra or
+ * swapped) is right but weak (partial 'minor', tag TYPO → Hard, never mastery-eligible) — unless the slip makes another
+ * word the pack knows. Lenient check mode only. */
+export const TYPO = { minLen: 4, maxEdits: 1 } as const;
+
+/** ADR-0072 (version 14): one listening exercise per screen lesson of ≥ minMinutes with sound on; planned at estSec. */
+export const LISTEN = { minMinutes: 5, estSec: 25 } as const;
+/** ADR-0076 food stop (ENGINE_PARAMS_VERSION 15): the place's food lines shown from these reading positions (beginner always). */
+export const FOOD_BAND = { intermediateFrom: 35, advancedFrom: 62 } as const;
+/** ADR-0077 script course (ENGINE_PARAMS_VERSION 16): a group counts as practised at this share of right first answers. */
+export const SCRIPT_COURSE = { passShare: 0.8 } as const;
+
+/** ADR-0081 rewards without guilt (ENGINE_PARAMS_VERSION 18): celebrated once per profile and pack when the count of
+ * honestly mastered units (ALGORITHMS §8; productive + reading/listening, never "needs refresh") crosses one of these. */
+export const MILESTONES_KNOWN: readonly number[] = [10, 25, 50, 100, 250, 500, 1000, 2000, 4000];
+/** ADR-0081 gentler first steps: units met at all (learning, mastered or needs refresh), labelled "met", never "known". */
+export const MILESTONES_MET: readonly number[] = [10, 50];
+/** ADR-0081 weekly goal: "practise N days a week" (local week from Monday, DAY_START_HOUR); replaces any daily streak. */
+export const WEEKLY_GOAL_DAYS = { min: 2, max: 7, default: 4 } as const;
+/** ADR-0080 rewards (owner 16 Dec 2026, ENGINE_PARAMS_VERSION 19): presentation only, never read by ratings, FSRS or
+ * mastery. A combo is shown at `comboFirst` right answers in a row and then at every multiple of `comboEvery`; the finish
+ * screen counts an item as "now in long-term memory" when its FSRS stability crossed `longTermStabilityDays` this
+ * session; `praiseWords` = how many short praise words the app rotates through (one i18n key each); `barEndowed` = the
+ * share of the lesson bar already filled at the start (endowed progress, Kivetz et al. 2006; visual only — the "7 / 20"
+ * text and the bar's aria values stay the honest counts). */
+export const REWARDS = { comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08 } as const;
+
+/** ADR-0088 beginner on-ramp (ENGINE_PARAMS_VERSION 20, ALGORITHMS §6.3b): a learner with seed 0 ("New to it", "Not
+ * sure" before a placement) gets new units easiest first and never above the top of the pack's first level band (its
+ * second level's d0, else `maxDifficulty`) until `units` units were met; units with a practice sentence of ≤ `maxTokens`
+ * tokens come first and the sentences shown are cut to that length when the unit has one (`charsPerToken` letters per
+ * token for unspaced text without a pack segmenter). `scanUnits` = how many eligible units per plan get their sentence
+ * lengths looked up. Word pieces are offered on every recall then, a one-word answer as whole-word pieces.
+ * Addendum (owner 18 Dec 2026, ENGINE_PARAMS_VERSION 21): the echo line is cut to its first clause when longer than
+ * `maxTokens` — a part between ; : or commas counts as a clause from `clauseMinTokens` tokens; a listening item fits a
+ * beginner with a sentence of ≤ `maxTokens` tokens and options of ≤ `optionChars` characters (else the closest one). */
+export const ONRAMP = { units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24 } as const;
+
+/**
+ * ADR-0094 (owner 22 Dec 2026, ENGINE_PARAMS_VERSION 22): a city opens after a fixed count. The k-th city of a line that
+ * is not open from the start opens when the learner has met `CITY_OPEN_COUNT × k` more course words and patterns
+ * (units with evidence, counted from the start) — the ticket reads "Tarragona · 12 of 30". `CITY_RULE_FROM` is the day
+ * the rule began (UTC ms): evidence before it, and the first placement, belong to the learner's start (what opened
+ * then stays open; nothing is counted twice).
+ */
+export const CITY_OPEN_COUNT = 30;
+export const CITY_RULE_FROM = Date.UTC(2026, 11, 22);
+/** ADR-0093 built-in partner (new constants; no existing default changed, so ENGINE_PARAMS_VERSION stays): intent
+ * matching thresholds on a 0–1 scale (`match` takes the line as that intent, `near` asks "did you mean …?", below it the
+ * line is off-topic), the score of a line that differs from a form only by accents, how close two edits must be to
+ * count as a typo, the key-word path (`keywords` score when every required group is there and the line shares at least
+ * `keywordGram` of the form's character pairs and has at most `extraWords` more words), the margin that separates two
+ * intents; the dialogue hint ladder (`againAt`, `hintAt`, `modelAt` = misses before each rung) and the notes limit of
+ * the end report; phrase finder: results, the per-slice time budget of the lazy index build, rows per page. */
+export const INTENT_MATCH = { match: 0.74, near: 0.55, accents: 0.97, closeEdit: 0.78, keywords: 0.8, keywordGram: 0.3, keywordF1: 0.4, extraWords: 6, margin: 0.05 } as const;
+export const DIALOGUE = { maxNotes: 3, againAt: 1, hintAt: 2, modelAt: 3 } as const;
+/** ADR-0093 addendum (owner 22 Dec 2026: "only suggest a line if I can't keep going, and don't make it too easy"):
+ * nothing is suggested when a turn starts. Help comes in steps 1 (the partner says the line again), 2 (the first word or
+ * two of a possible reply), 3 (a whole line) — only after `afterMs[k-1]` ms without any input, or after k replies the
+ * partner did not understand, or when the learner asks (one step at a time, never straight to 3). `startWords` = how
+ * many words (characters in scripts without spaces: `startChars`) step 2 shows. A line said after step 3 is assisted. */
+export const HELP_STEPS = { afterMs: [10000, 22000, 36000], startWords: 2, startChars: 3 } as const;
+/** ADR-0104 call screen. `blinkEverySec` / `mouthSmooth` / `nodDecay`: the face; `idleAfterSec`: the drawing stops after this long without speech or touch;
+ *  `maxFps`: at most this many frames a second; `sendAfterMs`: a spoken line is sent this long after it was shown, unless the learner taps it to correct it;
+ *  `slowRate`: the speed of "she says it again more slowly" (help step 1); `keepMax`: lines kept at the end of a call. */
+export const CALL = { blinkEverySec: 4.3, idleAfterSec: 6, mouthSmooth: 0.4, nodDecay: 0.94, maxFps: 30, envelopeFps: 30, sendAfterMs: 2500, slowRate: 0.8, keepMax: 3 } as const;
+export const PHRASE_FINDER = { results: 3, sliceMs: 8, pageRows: 400, minQueryChars: 2, nearestPool: 40 } as const;
+
+/** ADR-0098 free chat ("Chat freely"): built-in small talk and the model chat. No engine default changed (ENGINE_PARAMS_VERSION stays).
+ *  `maxLearnerTurns` ends a very long chat kindly; `maxLineChars` bounds what the engine reads of one line; `topicAsks` = follow-up
+ *  questions asked inside one topic before the partner moves on; `recallEvery` = every n-th partner turn may remember an earlier
+ *  like; `modelHistoryTurns` = turns sent to a model (minimisation, PROMPTS §0.2); `modelMaxTokens` keeps a reply to a few sentences. */
+export const CHAT = { maxLearnerTurns: 40, maxLineChars: 300, maxPartnerLines: 2, topicAsks: 2, recallEvery: 4, missesBeforeNewTopic: 3, checkAloneFactor: 2, modelHistoryTurns: 10, modelMaxTokens: 120, modelMaxLearnerTurns: 30, modelTimeoutMs: 9000, modelMaxChars: 260, modelMaxSentences: 3 } as const;

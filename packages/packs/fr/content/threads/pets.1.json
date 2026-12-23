@@ -1,0 +1,998 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "chien-chez-moi",
+   "level": "A1",
+   "title": [
+    "Mon chien",
+    "My dog",
+    "Mein Hund",
+    "我的狗"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un chien",
+     "j'ai deux chiens",
+     "j'aime les chiens",
+     "j'ai un chien depuis deux ans",
+     "je vis avec mon chien",
+     "j'adore mon chien",
+     "chez moi, il y a un chien"
+    ],
+    "react": [
+     [
+      "Oh, un chien ! Celui de ma sœur Léa est têtu !",
+      "Oh, a dog! My sister Léa’s is stubborn!",
+      "Oh, ein Hund! Der von meiner Schwester Léa ist stur!",
+      "哦，有狗！我妹妹蕾雅那只可倔了！"
+     ]
+    ],
+    "keys": [
+     [
+      "chien",
+      "chiens",
+      "toutou"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et il est comment ?",
+       "And what is he like?",
+       "Und wie ist er so?",
+       "它长什么样？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un grand chien, ou un petit ?",
+       "Is it a big dog or a small one?",
+       "Ist es ein großer Hund oder ein kleiner?",
+       "是大狗还是小狗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "grand",
+        "très grand",
+        "gros",
+        "énorme",
+        "un grand chien",
+        "il est grand",
+        "il est gros",
+        "assez grand"
+       ],
+       "react": [
+        [
+         "Oh là là, et lui, il se croit petit !",
+         "Wow, and he thinks he is small!",
+         "Oh là là, und er hält sich für klein!",
+         "哇，它还以为自己很小呢！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "small",
+       "examples": [
+        "petit",
+        "très petit",
+        "tout petit",
+        "un petit chien",
+        "il est petit",
+        "mini",
+        "il est minuscule",
+        "assez petit"
+       ],
+       "react": [
+        [
+         "Oh, comme Nougat, chez Léa !",
+         "Oh, like Nougat, at Léa’s!",
+         "Oh, wie Nougat, bei Léa!",
+         "哦，跟蕾雅家的牛轧糖一样！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "moyen",
+        "ni grand ni petit",
+        "entre les deux",
+        "normal",
+        "de taille moyenne",
+        "un chien moyen",
+        "pas trop grand",
+        "ni l'un ni l'autre"
+       ],
+       "react": [
+        [
+         "Juste bien pour les câlins !",
+         "Just right for cuddles!",
+         "Genau richtig zum Knuddeln!",
+         "抱起来正好！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "nice",
+       "examples": [
+        "gentil",
+        "il est gentil",
+        "très mignon",
+        "il est mignon",
+        "noir",
+        "blanc",
+        "il est drôle",
+        "très doux",
+        "il est vieux",
+        "calme",
+        "fou",
+        "adorable"
+       ],
+       "react": [
+        [
+         "Oh, je l’aime déjà !",
+         "Oh, I love him already!",
+         "Oh, ich mag ihn jetzt schon!",
+         "哦，我已经喜欢上它了！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Nougat tient dans un sac à dos.",
+       "Nougat fits in a backpack.",
+       "Nougat passt in einen Rucksack.",
+       "努加能装进一个背包里。"
+      ]
+     ],
+     "taken": [
+      [
+       "Léa dit que Nougat se prend pour un lion.",
+       "Léa says Nougat thinks he is a lion.",
+       "Léa sagt, Nougat hält sich für einen Löwen.",
+       "蕾雅说努加以为自己是只狮子。"
+      ],
+      [
+       "Mon neveu Hugo voudrait le connaître, c’est sûr.",
+       "My nephew Hugo would want to meet him, for sure.",
+       "Mein Neffe Hugo würde ihn bestimmt gern kennenlernen.",
+       "我外甥雨果肯定想认识它。"
+      ],
+      [
+       "Moi, je n’en ai pas, mais je dis bonjour à tous.",
+       "I do not have one, but I say hello to all of them.",
+       "Ich habe keinen, aber ich sage allen Hallo.",
+       "我没有狗，但见谁家的都打招呼。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Il dort où ?",
+       "Where does he sleep?",
+       "Wo schläft er?",
+       "它睡在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Il a son panier, ou il dort avec toi ?",
+       "Does he have his basket, or sleep with you?",
+       "Hat er seinen Korb, oder schläft er bei dir?",
+       "它有自己的窝，还是跟你睡？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bed",
+       "examples": [
+        "sur mon lit",
+        "dans mon lit",
+        "avec moi",
+        "dans ma chambre",
+        "sur le lit",
+        "à côté de moi",
+        "sous la couverture",
+        "dans mon lit, bien sûr"
+       ],
+       "react": [
+        [
+         "Alors, tu n’as jamais froid aux pieds !",
+         "Then your feet are never cold!",
+         "Dann hast du nie kalte Füße!",
+         "那你的脚从来不冷！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "basket",
+       "examples": [
+        "dans son panier",
+        "dans un panier",
+        "dans sa niche",
+        "dans son coin",
+        "par terre",
+        "sur son coussin",
+        "dehors",
+        "dans la cuisine"
+       ],
+       "react": [
+        [
+         "Bien élevé, lui !",
+         "Well brought up!",
+         "Gut erzogen!",
+         "真有教养！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sofa",
+       "examples": [
+        "sur le canapé",
+        "dans le salon",
+        "sur le fauteuil",
+        "sur le sofa",
+        "il dort où il veut",
+        "partout",
+        "sur le tapis",
+        "dans le salon, partout"
+       ],
+       "react": [
+        [
+         "Et toi, tu t’assois par terre, je connais.",
+         "And you sit on the floor, I know how it is.",
+         "Und du sitzt auf dem Boden, das kenne ich.",
+         "你就只好坐地上，我懂。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Nougat dort sur le canapé de Léa, bien sûr.",
+       "Nougat sleeps on Léa’s sofa, of course.",
+       "Nougat schläft natürlich auf Léas Sofa.",
+       "努加当然睡在蕾雅的沙发上。"
+      ]
+     ],
+     "taken": [
+      [
+       "Fais-lui une caresse de ma part !",
+       "Give him a stroke from me!",
+       "Streichle ihn von mir!",
+       "替我摸摸它！"
+      ],
+      [
+       "Mon papa dit non au canapé, et après, il craque.",
+       "My dad says no to the sofa, and then he gives in.",
+       "Mein Papa sagt Nein zum Sofa, und dann wird er weich.",
+       "我爸说不许上沙发，后来又心软了。"
+      ],
+      [
+       "Un chien trouve toujours la meilleure place !",
+       "A dog always finds the best spot!",
+       "Ein Hund findet immer den besten Platz!",
+       "狗总能找到最好的位置！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chat-chez-moi",
+   "level": "A1",
+   "title": [
+    "Mon chat",
+    "My cat",
+    "Meine Katze",
+    "我的猫"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un chat",
+     "j'ai deux chats",
+     "j'aime les chats",
+     "mon chat est vieux",
+     "j'ai un petit chat",
+     "mon chat s'appelle Minou",
+     "j'adore mon chat",
+     "chez moi, il y a un chat"
+    ],
+    "react": [
+     [
+      "Oh, un chat ! Moi, j’ai la visite de Moustache, celui d’Odette.",
+      "Oh, a cat! I get visits from Moustache, Odette’s cat.",
+      "Oh, eine Katze! Mich besucht Moustache, der Kater von Odette.",
+      "哦，猫！奥黛特的猫小胡子常来看我。"
+     ]
+    ],
+    "keys": [
+     [
+      "chat",
+      "chats",
+      "chatte",
+      "chaton",
+      "minou"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Quelle est sa couleur ?",
+       "What is his colour?",
+       "Welche Farbe hat er?",
+       "它是什么颜色的？"
+      ]
+     ],
+     "again": [
+      [
+       "Il est noir, blanc, roux ?",
+       "Is he black, white, ginger?",
+       "Ist er schwarz, weiß, rot?",
+       "黑的、白的，还是橘色的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dark",
+       "examples": [
+        "noir",
+        "gris",
+        "tout noir",
+        "gris foncé",
+        "sombre",
+        "marron foncé",
+        "noir et gris",
+        "noir comme la nuit"
+       ],
+       "react": [
+        [
+         "Chic, une petite panthère !",
+         "Chic, a little panther!",
+         "Schick, ein kleiner Panther!",
+         "真酷，像只小黑豹！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "light",
+       "examples": [
+        "blanc",
+        "tout blanc",
+        "crème",
+        "beige",
+        "il est blanc",
+        "blanc comme la neige",
+        "gris clair",
+        "elle est toute blanche"
+       ],
+       "react": [
+        [
+         "Comme un petit nuage !",
+         "Like a little cloud!",
+         "Wie eine kleine Wolke!",
+         "像一朵小云！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "tigré",
+        "tacheté",
+        "mélangé",
+        "rayé",
+        "avec des taches",
+        "il est tigré",
+        "gris tigré"
+       ],
+       "react": [
+        [
+         "Un petit tigre dans le salon !",
+         "A little tiger in the living room!",
+         "Ein kleiner Tiger im Wohnzimmer!",
+         "客厅里的小老虎！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "orange",
+       "examples": [
+        "roux",
+        "orange",
+        "il est roux",
+        "roux et blanc",
+        "tout roux",
+        "elle est rousse",
+        "blond",
+        "roux, avec les yeux verts"
+       ],
+       "react": [
+        [
+         "Oh, on dit que les roux font plein de bêtises !",
+         "Oh, they say ginger cats get up to all sorts!",
+         "Oh, rote Katzen machen angeblich viel Unsinn!",
+         "哦，听说橘猫最爱捣蛋！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "noir et blanc",
+        "tricolore",
+        "de toutes les couleurs",
+        "blanc et gris",
+        "blanc avec des taches",
+        "noir, blanc et roux",
+        "gris et blanc",
+        "deux couleurs"
+       ],
+       "react": [
+        [
+         "Oh, une vraie œuvre d’art !",
+         "Oh, a real work of art!",
+         "Oh, ein echtes Kunstwerk!",
+         "哦，简直是件艺术品！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moustache est gris, avec le nez blanc, comme dans du lait !",
+       "Moustache is grey with a white nose, as if dipped in milk!",
+       "Moustache ist grau mit weißer Nase, wie in Milch getunkt!",
+       "小胡子是灰色的，鼻子雪白，像蘸了牛奶！"
+      ]
+     ],
+     "taken": [
+      [
+       "Il a l’air beau ! Moustache serait jaloux.",
+       "He sounds beautiful! Moustache would be jealous.",
+       "Klingt hübsch! Moustache wäre neidisch.",
+       "听起来真漂亮！小胡子会嫉妒的。"
+      ],
+      [
+       "Moi, je les trouve tous beaux, même quand ils boudent.",
+       "I find them all beautiful, even when they sulk.",
+       "Ich finde sie alle schön, auch wenn sie schmollen.",
+       "我觉得猫都好看，生闷气时也好看。"
+      ],
+      [
+       "Et ses poils sont sur tous tes pulls, je parie !",
+       "And the hair is on all your jumpers, I bet!",
+       "Und die Haare sind auf all deinen Pullis, wetten!",
+       "我敢说你的毛衣上全是它的毛！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et il fait quoi, toute la journée ?",
+       "And what does he do all day?",
+       "Und was macht er den ganzen Tag?",
+       "它整天都做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Il fait quoi, ton chat, de ses journées ?",
+       "What does your cat do with his days?",
+       "Was macht deine Katze mit ihren Tagen?",
+       "你的猫一天都做些什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sleep",
+       "examples": [
+        "il dort",
+        "il dort beaucoup",
+        "il dort toute la journée",
+        "il dort presque tout le temps",
+        "il fait la sieste",
+        "il dort sur le canapé",
+        "il se repose",
+        "il dort au soleil"
+       ],
+       "react": [
+        [
+         "Quelle belle vie !",
+         "What a nice life!",
+         "Was für ein Leben!",
+         "多好的日子！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "il joue",
+        "il court partout",
+        "il joue avec tout",
+        "il chasse",
+        "il court",
+        "il saute partout",
+        "il joue avec ma main",
+        "il joue avec une balle"
+       ],
+       "react": [
+        [
+         "Haha, et à trois heures du matin aussi, je parie !",
+         "Haha, and at three in the morning too, I bet!",
+         "Haha, und um drei Uhr nachts auch, wetten!",
+         "哈哈，我敢说凌晨三点也这样！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "watch",
+       "examples": [
+        "il regarde par la fenêtre",
+        "il regarde dehors",
+        "il se promène",
+        "il explore",
+        "il sort",
+        "il est dehors",
+        "il regarde les oiseaux"
+       ],
+       "react": [
+        [
+         "Il surveille tout le quartier, c’est son travail.",
+         "He watches over the whole neighbourhood, that is his job.",
+         "Er überwacht das ganze Viertel, das ist sein Job.",
+         "它在看守整个街区，这是它的工作。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "il mange",
+        "il mange beaucoup",
+        "il mange et il dort",
+        "il demande à manger",
+        "il mange tout le temps",
+        "il attend son repas",
+        "il crie pour manger",
+        "manger"
+       ],
+       "react": [
+        [
+         "Pareil pour Moustache, il a toujours faim !",
+         "Same with Moustache, he is always hungry!",
+         "Genau wie Moustache, der hat immer Hunger!",
+         "小胡子也一样，总是饿！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "follow",
+       "examples": [
+        "il me suit partout",
+        "il me regarde",
+        "il veut des câlins",
+        "il reste avec moi",
+        "il vient sur mes genoux",
+        "il me parle",
+        "il s'assoit sur mon ordinateur",
+        "des câlins"
+       ],
+       "react": [
+        [
+         "Oh, c’est de l’amour, ça !",
+         "Oh, now that is love!",
+         "Oh, das ist Liebe!",
+         "哦，这就是爱！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Moustache mange chez Odette, et puis il mange chez moi !",
+       "Moustache eats at Odette’s, and then he eats at mine!",
+       "Moustache frisst bei Odette, und dann frisst er bei mir!",
+       "小胡子在奥黛特家吃完，又来我家吃！"
+      ]
+     ],
+     "taken": [
+      [
+       "Bref, chez toi, c’est lui le chef !",
+       "In short, he is the boss at your place!",
+       "Kurz gesagt, bei dir ist er der Chef!",
+       "总之，你家它说了算！"
+      ],
+      [
+       "Moustache, lui, s’assoit toujours sur mon livre.",
+       "Moustache always sits on my book.",
+       "Moustache setzt sich immer auf mein Buch.",
+       "小胡子总是坐在我的书上。"
+      ],
+      [
+       "Les chats, on ne sait jamais ce qu’ils pensent.",
+       "With cats you never know what they are thinking.",
+       "Bei Katzen weiß man nie, was sie denken.",
+       "猫在想什么，谁也不知道。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pas-d-animal",
+   "level": "A1",
+   "title": [
+    "Pas d’animal",
+    "No pet",
+    "Kein Haustier",
+    "没有宠物"
+   ],
+   "opener": {
+    "examples": [
+     "je n'ai pas d'animal",
+     "je n'ai pas de chien",
+     "je n'ai pas de chat",
+     "chez moi, il n'y a pas d'animaux",
+     "je n'ai aucun animal",
+     "je n'ai jamais eu d'animal",
+     "pas d'animaux chez moi",
+     "je n'ai pas d'animal de compagnie"
+    ],
+    "react": [
+     [
+      "Moi non plus, mais je connais tous ceux des voisins !",
+      "Me neither, but I know all the neighbours’ pets!",
+      "Ich auch nicht, aber ich kenne alle von den Nachbarn!",
+      "我也没有，不过邻居家的我都认识！"
+     ]
+    ],
+    "keys": [
+     [
+      "animal",
+      "animaux",
+      "compagnie",
+      "chien",
+      "chat"
+     ]
+    ],
+    "next": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu aimerais en avoir un ?",
+       "Would you like to have one?",
+       "Möchtest du eins haben?",
+       "你想养一只吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu voudrais un animal chez toi ?",
+       "Would you like an animal at home?",
+       "Möchtest du ein Tier bei dir?",
+       "你想在家里养个动物吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, j'aimerais",
+        "oui, un jour",
+        "bien sûr",
+        "j'adore les animaux",
+        "oui, beaucoup",
+        "oui, mais pas maintenant",
+        "oui, plus tard"
+       ],
+       "react": [
+        [
+         "Je te comprends ! Moi, je craque devant chaque chaton.",
+         "I understand! I melt at every kitten.",
+         "Versteh ich! Ich schmelze bei jedem Kätzchen dahin.",
+         "我理解！我见到小猫就心软。"
+        ]
+       ],
+       "answer": "yes",
+       "next": "s2"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, merci",
+        "pas du tout",
+        "je n'aime pas les animaux",
+        "non, pas vraiment",
+        "non, c'est trop de travail",
+        "non, j'hésite",
+        "non, jamais"
+       ],
+       "react": [
+        [
+         "Et pas de poils sur le canapé !",
+         "And no hair on the sofa!",
+         "Und keine Haare auf dem Sofa!",
+         "沙发上也没有毛！"
+        ]
+       ],
+       "answer": "no",
+       "next": "s2"
+      },
+      {
+       "id": "mid",
+       "examples": [
+        "peut-être",
+        "je ne sais pas",
+        "ça dépend",
+        "un jour, peut-être",
+        "pourquoi pas",
+        "je réfléchis",
+        "pas maintenant",
+        "si j'ai le temps"
+       ],
+       "react": [
+        [
+         "Prends ton temps, c’est pour longtemps, un animal.",
+         "Take your time, a pet is for a long time.",
+         "Lass dir Zeit, ein Tier hat man lange.",
+         "慢慢想，养宠物是长久的事。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Oui, un chat, mais je voyage trop !",
+       "Yes, a cat, but I travel too much!",
+       "Ja, eine Katze, aber ich reise zu viel!",
+       "想养猫，可我出门太多！"
+      ]
+     ],
+     "taken": [
+      [
+       "Je n’ai déjà pas beaucoup de place pour mes livres !",
+       "I already do not have much room for my books!",
+       "Ich habe schon für meine Bücher kaum Platz!",
+       "我连放书的地方都不够！"
+      ],
+      [
+       "Hugo veut un chien, un chat et un cheval.",
+       "Hugo wants a dog, a cat and a horse.",
+       "Hugo will einen Hund, eine Katze und ein Pferd.",
+       "雨果想要一只狗、一只猫，还有一匹马。"
+      ],
+      [
+       "Chez mes parents, les poules ont chacune un nom.",
+       "At my parents’ each hen has a name.",
+       "Bei meinen Eltern hat jedes Huhn einen Namen.",
+       "我爸妈家的母鸡每只都有名字。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ceux des autres, tu les caresses ?",
+       "And other people’s pets, do you stroke them?",
+       "Und die von anderen, streichelst du die?",
+       "别人家的，你会摸摸吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Dans la rue, tu regardes les chiens ?",
+       "In the street, do you look at dogs?",
+       "Schaust du auf der Straße Hunde an?",
+       "在街上，你会看那些狗吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, toujours",
+        "bien sûr",
+        "oui, j'adore",
+        "oui, je les caresse",
+        "oui, je leur parle",
+        "oui, ils sont mignons"
+       ],
+       "react": [
+        [
+         "Les câlins sans le travail, malin !",
+         "The cuddles without the work, clever!",
+         "Knuddeln ohne die Arbeit, schlau!",
+         "只享受不干活，真聪明！"
+        ]
+       ],
+       "answer": "yes",
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, jamais",
+        "non, je n'aime pas",
+        "non, je suis allergique",
+        "rarement",
+        "non, pas du tout"
+       ],
+       "react": [
+        [
+         "Pas de souci, on peut aussi les regarder de loin.",
+         "No worries, you can also watch them from afar.",
+         "Kein Problem, man kann sie auch von Weitem anschauen.",
+         "没关系，远远看着也行。"
+        ]
+       ],
+       "answer": "no",
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, toujours ! Je dis bonjour au chien avant son maître.",
+       "Always! I say hello to the dog before its owner.",
+       "Ich immer! Ich begrüße den Hund vor dem Herrchen.",
+       "我每次都摸！先跟狗打招呼，再跟主人打招呼。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’aime surtout les chiens qui ont l’air sérieux.",
+       "I especially like dogs that look serious.",
+       "Ich mag vor allem Hunde, die ernst gucken.",
+       "我最喜欢一脸严肃的狗。"
+      ],
+      [
+       "Au parc, il y en a de toutes les tailles.",
+       "In the park there are all sizes.",
+       "Im Park gibt es sie in allen Größen.",
+       "公园里大大小小都有。"
+      ],
+      [
+       "Certains demandent des câlins, d’autres pas du tout !",
+       "Some ask for cuddles, others not at all!",
+       "Manche wollen kuscheln, andere gar nicht!",
+       "有的爱撒娇，有的完全不理人！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -10,21 +10,23 @@
 // "common" chip) with the pack's credit line; character meanings, readings, strokes and levels from the pack's
 // character dictionary; romanisation of the word and of its line when the learner turned it on (Settings; addendum 4 also puts a line under the text).
 import { useEffect, useState } from 'react';
-import { romaniseLine } from '@lw/core';
+import { romaniseLine, helpLangs } from '@lw/core';
 import type { GlossaryIndex, PackCharInfo, PackScript, Romaniser, WordDetailProvider, WordSense, WordStatus } from '@lw/core';
 import { Sheet } from '../../ui/components/Screen';
 import { Icon } from '../../ui/components/Icon';
-import { useI18n } from '../../state/i18n';
+import { languageName, useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useServices, type PackEntry } from '../../state/services';
 import { RubyWord } from './TapWords';
+import { useTReader } from './useTReader';
 import type { OpenWord } from './useWordLookup';
 
 type Example = { id: string; text: string; gloss: Record<string, string>; audio?: { clipHash: string; durMs: number } };
 
 export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: PackEntry; onClose(): void }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { lang: uiLang } = useI18n();
+  const t = useTReader();
   const { profile } = useProfile();
   const pack = entry.pack;
   const lang = pack.manifest.lang;
@@ -66,7 +68,7 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
     };
   }, [s, pack, profile, sheet, source.text, guarded, tl]);
 
-  const support = [...(profile?.supportLangs ?? []), uiLang];
+  const support = [...helpLangs(profile), uiLang];
   const pick = (g: Record<string, string> | undefined) => {
     if (!g) return undefined;
     const l = support.find((x) => g[x]) ?? Object.keys(g)[0];
@@ -217,6 +219,12 @@ export function WordSheet({ word, entry, onClose }: { word: OpenWord; entry: Pac
                 <p className="word-gloss" data-testid="lookup-gloss" lang={g.l}>
                   {g.text}
                   {v.drafted && v.dict && <span className="muted small"> · {t('word.draftedTag')}</span>}
+                </p>
+              )}
+              {v.dict && v.dl && v.dl !== uiLang && (
+                // ADR-0059: the licensed dictionary has no text in the app language — say which language it is
+                <p className="muted small" data-testid="word-dict-lang">
+                  {t('word.dictInLang', { lang: languageName(v.dl, uiLang) })}
                 </p>
               )}
               {v.dict && (

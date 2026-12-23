@@ -1,0 +1,903 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "samedi",
+   "level": "A1",
+   "title": [
+    "Samedi",
+    "Saturday",
+    "Samstag",
+    "星期六"
+   ],
+   "opener": {
+    "examples": [
+     "samedi je vais au marché",
+     "ce week-end je reste à la maison",
+     "samedi je vais sortir",
+     "samedi je vais voir des amis",
+     "ce week-end je fais des courses",
+     "ce samedi je vais me promener",
+     "j'ai prévu quelque chose samedi",
+     "ce week-end je pars en ville",
+     "samedi je vais faire du sport"
+    ],
+    "react": [
+     [
+      "Oh, sympa ! Vivement samedi, alors.",
+      "Oh, nice! Roll on Saturday, then.",
+      "Oh, nett! Hoffentlich ist bald Samstag.",
+      "哦，不错！真盼着周六快来。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "samedi",
+      "week-end",
+      "weekend",
+      "fin de semaine"
+     ]
+    ]
+   },
+   "when": "plan",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et le soir, tu fais quoi ?",
+       "And in the evening, what are you doing?",
+       "Und abends, was machst du da?",
+       "那晚上你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu as aussi un plan pour le soir ?",
+       "Do you have a plan for the evening too?",
+       "Hast du auch für den Abend einen Plan?",
+       "晚上也有安排吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "home",
+       "examples": [
+        "rien",
+        "non",
+        "je reste chez moi",
+        "je me repose",
+        "je dors",
+        "je regarde un film",
+        "je regarde la télé",
+        "à la maison",
+        "rien de spécial",
+        "je me couche tôt"
+       ],
+       "react": [
+        [
+         "Une soirée tranquille, c’est bien aussi.",
+         "A quiet evening is nice too.",
+         "Ein ruhiger Abend ist auch schön.",
+         "安安静静的晚上也不错。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "oui",
+        "je sors",
+        "je vois des amis",
+        "avec des amis",
+        "je vais au cinéma",
+        "je vais à une fête",
+        "un concert",
+        "je vais danser",
+        "on sort",
+        "je vais dans un bar"
+       ],
+       "react": [
+        [
+         "Oh, amuse-toi bien !",
+         "Oh, have fun!",
+         "Oh, viel Spaß!",
+         "哦，玩得开心！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "je mange au restaurant",
+        "un dîner",
+        "je cuisine",
+        "on mange ensemble",
+        "un repas en famille",
+        "je vais au restaurant",
+        "je dîne avec ma famille",
+        "une pizza",
+        "un barbecue"
+       ],
+       "react": [
+        [
+         "Miam, bon appétit !",
+         "Yum, enjoy your meal!",
+         "Mmh, guten Appetit!",
+         "好香，祝你好胃口！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, le samedi soir, je regarde souvent un film avec Inès.",
+       "On Saturday evenings I often watch a film with Inès.",
+       "Samstagabends schaue ich oft einen Film mit Inès.",
+       "周六晚上我常和伊内丝看电影。"
+      ]
+     ],
+     "taken": [
+      [
+       "Eh bien, quel programme !",
+       "Well, what a programme!",
+       "Na, das ist ein Programm!",
+       "哇，安排得真满！"
+      ],
+      [
+       "D’accord ! Moi, je ne sais jamais avant six heures du soir.",
+       "Okay! I never know before six in the evening.",
+       "Okay! Ich weiß es nie vor sechs Uhr abends.",
+       "好的！我总要到晚上六点才知道。"
+      ],
+      [
+       "Ça me plairait aussi.",
+       "I would like that too.",
+       "Das würde mir auch gefallen.",
+       "我也会喜欢的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et dimanche, tu te reposes ?",
+       "And on Sunday, do you rest?",
+       "Und am Sonntag ruhst du dich aus?",
+       "那星期天休息吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Dimanche, c’est repos ?",
+       "Is Sunday for resting?",
+       "Ist der Sonntag zum Ausruhen?",
+       "星期天是休息日吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "je me repose",
+        "oui, je dors",
+        "oui, enfin",
+        "je dors",
+        "je ne fais rien",
+        "je reste au lit",
+        "oui, toute la journée",
+        "j'espère"
+       ],
+       "react": [
+        [
+         "Tu l’as bien mérité !",
+         "You have earned it!",
+         "Das hast du dir verdient!",
+         "你应得的！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, je travaille",
+        "je travaille",
+        "non, je fais du sport",
+        "je vois ma famille",
+        "non, je fais le ménage",
+        "pas vraiment",
+        "non, j'ai beaucoup de choses à faire",
+        "non, je sors"
+       ],
+       "react": [
+        [
+         "Ouh là, quelle énergie !",
+         "Wow, what energy!",
+         "Wow, so viel Energie!",
+         "哇，精力真好！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Oui, le dimanche, je lis au lit avec un café !",
+       "Yes, on Sundays I read in bed with a coffee!",
+       "Ja, sonntags lese ich im Bett mit einem Kaffee!",
+       "对，星期天我在床上喝着咖啡看书！"
+      ]
+     ],
+     "taken": [
+      [
+       "Alors, bon week-end à toi !",
+       "Then have a good weekend!",
+       "Dann ein schönes Wochenende!",
+       "那祝你周末愉快！"
+      ],
+      [
+       "Tu me raconteras lundi.",
+       "Tell me about it on Monday.",
+       "Erzähl es mir am Montag.",
+       "周一讲给我听。"
+      ],
+      [
+       "Le week-end est toujours trop court !",
+       "The weekend is always too short!",
+       "Das Wochenende ist immer zu kurz!",
+       "周末总是太短！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dimanche",
+   "level": "A1",
+   "title": [
+    "Dimanche",
+    "Sunday",
+    "Sonntag",
+    "星期天"
+   ],
+   "opener": {
+    "examples": [
+     "le dimanche je me repose",
+     "dimanche je ne fais rien",
+     "dimanche c'est calme chez moi",
+     "dimanche je reste à la maison",
+     "le dimanche j'aime dormir",
+     "dimanche je lis",
+     "le dimanche je cuisine",
+     "dimanche c'est mon jour préféré",
+     "le dimanche je vois ma famille"
+    ],
+    "react": [
+     [
+      "Le dimanche, c’est mon jour préféré aussi !",
+      "Sunday is my favourite day too!",
+      "Der Sonntag ist auch mein Lieblingstag!",
+      "星期天也是我最喜欢的日子！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "dimanche"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "C’est quoi, ton petit-déjeuner du dimanche ?",
+       "What is your Sunday breakfast?",
+       "Was gibt es bei dir sonntags zum Frühstück?",
+       "你星期天早餐吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu manges quoi, le dimanche matin ?",
+       "What do you eat on Sunday mornings?",
+       "Was isst du am Sonntagmorgen?",
+       "星期天早上你吃什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sweet",
+       "examples": [
+        "un croissant",
+        "des croissants",
+        "des crêpes",
+        "un pain au chocolat",
+        "une tartine",
+        "du pain et de la confiture",
+        "un gâteau",
+        "des céréales",
+        "des pancakes",
+        "des fruits"
+       ],
+       "react": [
+        [
+         "Oh, garde-moi une place à table !",
+         "Oh, save me a seat at the table!",
+         "Oh, halt mir einen Platz am Tisch frei!",
+         "哦，给我留个座位！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "savory",
+       "examples": [
+        "des œufs",
+        "des oeufs",
+        "du riz",
+        "du fromage",
+        "du pain et du fromage",
+        "une omelette",
+        "de la soupe",
+        "du jambon",
+        "des œufs et du pain",
+        "du poisson"
+       ],
+       "react": [
+        [
+         "Du salé le matin ! Je veux bien goûter.",
+         "Something savoury in the morning! I would like to try.",
+         "Herzhaft am Morgen! Das würde ich gern probieren.",
+         "早上吃咸的！我也想尝尝。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "drink",
+       "examples": [
+        "un café",
+        "juste un café",
+        "un thé",
+        "du café",
+        "je bois un café",
+        "un jus d'orange",
+        "un chocolat chaud",
+        "seulement un café",
+        "du thé"
+       ],
+       "react": [
+        [
+         "C’est simple, mais c’est bon !",
+         "It is simple, but good!",
+         "Einfach, aber gut!",
+         "简单，但很好！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "rien",
+        "je ne mange pas",
+        "je dors",
+        "je mange à midi",
+        "pas de petit-déjeuner",
+        "je ne prends pas de petit-déjeuner",
+        "je mange tard",
+        "je me lève trop tard"
+       ],
+       "react": [
+        [
+         "Haha, tu passes directement à midi !",
+         "Haha, you go straight to lunch!",
+         "Haha, du gehst direkt zum Mittagessen über!",
+         "哈哈，你直接跳到午饭！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, un croissant de la boulangerie et un grand café au lait.",
+       "For me, a croissant from the bakery and a big milky coffee.",
+       "Bei mir ein Croissant vom Bäcker und ein großer Milchkaffee.",
+       "我吃面包店的可颂，配一大杯牛奶咖啡。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça donne envie d’être dimanche !",
+       "That makes me wish it were Sunday!",
+       "Da wünscht man sich, es wäre Sonntag!",
+       "听得我真希望今天是星期天！"
+      ],
+      [
+       "Bien ! Le dimanche, on a le temps.",
+       "Good! On Sundays there is time.",
+       "Gut! Sonntags hat man Zeit.",
+       "真好！星期天有的是时间。"
+      ],
+      [
+       "Et on reste en pyjama, bien sûr !",
+       "And we stay in our pyjamas, of course!",
+       "Und man bleibt im Pyjama, klar!",
+       "当然，还要穿着睡衣！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et le soir, tu penses déjà à lundi ?",
+       "And in the evening, are you already thinking about Monday?",
+       "Und abends, denkst du da schon an Montag?",
+       "到了晚上，你会想到周一吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le dimanche soir, tu penses à la semaine ?",
+       "On Sunday evening, do you think about the week?",
+       "Denkst du am Sonntagabend an die Woche?",
+       "星期天晚上你会想到新的一周吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "un peu",
+        "oui, un peu",
+        "oui, toujours",
+        "souvent",
+        "je pense à lundi",
+        "oui, déjà",
+        "oui, vers le soir",
+        "oui, je prépare ma semaine",
+        "oui, j'y pense"
+       ],
+       "react": [
+        [
+         "Pareil pour moi, vers cinq heures, ça commence.",
+         "Same for me, it starts around five o'clock.",
+         "Geht mir auch so, gegen fünf Uhr fängt es an.",
+         "我也是，五点左右就开始了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas du tout",
+        "jamais",
+        "non, pas vraiment",
+        "j'y pense pas",
+        "je ne pense pas à lundi",
+        "non, j'attends lundi",
+        "non, ça va",
+        "pas vraiment"
+       ],
+       "react": [
+        [
+         "Tu as raison, chaque chose en son temps !",
+         "You are right, everything in its own time!",
+         "Recht hast du, alles zu seiner Zeit!",
+         "你说得对，什么时候做什么事！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Un peu, oui. Alors, j’appelle mes parents, et ça va mieux.",
+       "A little, yes. So I call my parents, and I feel better.",
+       "Ein bisschen, ja. Dann rufe ich meine Eltern an, und es geht besser.",
+       "会想一点。然后我给爸妈打电话，就好多了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Un bon film, et lundi peut attendre !",
+       "A good film, and Monday can wait!",
+       "Ein guter Film, und der Montag kann warten!",
+       "看部好电影，周一先等等！"
+      ],
+      [
+       "Bon courage pour la semaine, en tout cas !",
+       "Good luck for the week, anyway!",
+       "Jedenfalls einen guten Start in die Woche!",
+       "总之，新的一周加油！"
+      ],
+      [
+       "Lundi arrive toujours trop vite, je trouve.",
+       "Monday always comes too fast, I think.",
+       "Der Montag kommt immer zu schnell, finde ich.",
+       "我觉得周一总来得太快。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "promenade-week-end",
+   "level": "A1",
+   "title": [
+    "Une promenade",
+    "A walk",
+    "Ein Spaziergang",
+    "散步"
+   ],
+   "opener": {
+    "examples": [
+     "je me promène le week-end",
+     "j'aime marcher",
+     "on a fait une promenade",
+     "je vais me promener",
+     "je marche au bord de l'eau",
+     "je fais une promenade dimanche",
+     "j'adore me balader",
+     "je me balade en ville",
+     "je fais une balade"
+    ],
+    "react": [
+     [
+      "J’adore marcher, moi aussi !",
+      "I love walking too!",
+      "Ich gehe auch so gern spazieren!",
+      "我也喜欢散步！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "promène",
+      "promene",
+      "promenade",
+      "balade",
+      "balader",
+      "marcher",
+      "marche",
+      "marcher"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu marches longtemps ?",
+       "Do you walk for long?",
+       "Gehst du lange spazieren?",
+       "你走很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est une petite balade, ou une grande ?",
+       "Is it a short walk or a long one?",
+       "Ist es ein kleiner oder ein großer Spaziergang?",
+       "是小走一会儿，还是走很远？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "long",
+       "examples": [
+        "oui",
+        "une heure",
+        "deux heures",
+        "oui, deux heures",
+        "longtemps",
+        "trois heures",
+        "toute la journée",
+        "dix kilomètres",
+        "des heures",
+        "oui, assez longtemps",
+        "plusieurs heures"
+       ],
+       "react": [
+        [
+         "Bravo ! Il faut de bonnes chaussures.",
+         "Well done! You need good shoes.",
+         "Bravo! Da braucht man gute Schuhe.",
+         "真棒！得有双好鞋。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "short",
+       "examples": [
+        "non",
+        "pas longtemps",
+        "vingt minutes",
+        "dix minutes",
+        "une demi-heure",
+        "trente minutes",
+        "non, pas trop",
+        "un peu",
+        "non, juste un peu",
+        "un petit tour"
+       ],
+       "react": [
+        [
+         "Ça suffit pour prendre l’air !",
+         "That is enough to get some fresh air!",
+         "Das reicht, um frische Luft zu schnappen!",
+         "够透透气了！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, une heure au bord de la Saône, puis un thé.",
+       "An hour along the Saône for me, then a tea.",
+       "Ich gehe eine Stunde an der Saône entlang, dann gibt es Tee.",
+       "我沿索恩河走一小时，然后喝杯茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "Oui, on marche, on marche, et on oublie l’heure !",
+       "Yes, we walk and walk and forget the time!",
+       "Ja, man geht und geht und vergisst die Zeit!",
+       "是啊，走着走着就忘了时间！"
+      ],
+      [
+       "Moi, je m’arrête toujours pour regarder les bateaux.",
+       "I always stop to look at the boats.",
+       "Ich bleibe immer stehen und schaue mir die Boote an.",
+       "我总会停下来看船。"
+      ],
+      [
+       "Ça dépend du soleil, chez moi !",
+       "With me it depends on the sun!",
+       "Bei mir hängt es von der Sonne ab!",
+       "我嘛，要看有没有太阳！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu y vas avec quelqu’un ?",
+       "Do you go with somebody?",
+       "Gehst du mit jemandem?",
+       "你和谁一起去吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est mieux seul ou à deux ?",
+       "Is it better alone or with someone?",
+       "Ist es allein oder zu zweit besser?",
+       "一个人好，还是两个人好？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "seul",
+        "seule",
+        "tout seul",
+        "toute seule",
+        "non, seul",
+        "souvent seul",
+        "souvent seule",
+        "toujours seul",
+        "toujours seule",
+        "personne"
+       ],
+       "react": [
+        [
+         "Je te comprends, c’est si calme.",
+         "I understand you, it is so calm.",
+         "Versteh ich, das ist so ruhig.",
+         "我懂，那么安静。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "with",
+       "examples": [
+        "avec quelqu'un",
+        "avec un ami",
+        "avec ma famille",
+        "avec ma copine",
+        "avec mon copain",
+        "avec mes amis",
+        "avec ma mère",
+        "oui, avec ma sœur",
+        "avec mes enfants",
+        "à deux",
+        "avec mon mari",
+        "avec ma femme"
+       ],
+       "react": [
+        [
+         "À deux, le chemin est plus court !",
+         "With company, the way is shorter!",
+         "Zu zweit ist der Weg kürzer!",
+         "有人陪，路就变短了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "dog",
+       "examples": [
+        "avec mon chien",
+        "mon chien",
+        "avec le chien",
+        "oui, avec mon chien",
+        "je promène mon chien"
+       ],
+       "react": [
+        [
+         "Oh, dis-lui bonjour de ma part !",
+         "Oh, say hello to him from me!",
+         "Oh, grüß ihn von mir!",
+         "哦，替我向它问好！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Souvent toute seule. Parfois, Inès vient et on parle trop !",
+       "Often on my own. Sometimes Inès comes and we talk too much!",
+       "Oft allein. Manchmal kommt Inès mit, und wir reden zu viel!",
+       "我常一个人。有时伊内丝来，我们就聊个没完！"
+      ]
+     ],
+     "taken": [
+      [
+       "La prochaine fois, pense à moi !",
+       "Think of me next time!",
+       "Denk nächstes Mal an mich!",
+       "下次想着我！"
+      ],
+      [
+       "Et après, un bon chocolat chaud !",
+       "And afterwards a nice hot chocolate!",
+       "Und danach eine heiße Schokolade!",
+       "走完再来杯热巧克力！"
+      ],
+      [
+       "Bonne balade, alors !",
+       "Enjoy your walk, then!",
+       "Dann viel Spaß beim Spazierengehen!",
+       "那祝你散步愉快！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

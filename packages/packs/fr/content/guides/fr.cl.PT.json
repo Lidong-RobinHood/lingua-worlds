@@ -1,0 +1,2698 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.PT",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Telling the past",
+  "de": "Vergangenes erzählen",
+  "zh": "讲述过去"
+ },
+ "purpose": {
+  "en": "French splits the past into what happened, how it was and what came before. Choosing the right layer makes a story clear.",
+  "de": "Französisch trennt: was geschah, wie es war, was davor war. Die richtige Ebene macht deine Erzählung klar.",
+  "zh": "法语把过去分成：发生了什么、当时怎样、更早发生了什么。选对层次，叙述才清楚。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Tense",
+    "de": "Zeit",
+    "zh": "时态"
+   },
+   {
+    "en": "Role",
+    "de": "Rolle",
+    "zh": "作用"
+   },
+   {
+    "tl": "il / elle"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "passé composé"
+    },
+    {
+     "en": "what happened",
+     "de": "was geschah",
+     "zh": "发生了什么"
+    },
+    {
+     "tl": "il a fini"
+    }
+   ],
+   [
+    {
+     "tl": "imparfait"
+    },
+    {
+     "en": "habit, scene",
+     "de": "Gewohnheit, Kulisse",
+     "zh": "习惯、场景"
+    },
+    {
+     "tl": "il finissait"
+    }
+   ],
+   [
+    {
+     "tl": "plus-que-parfait"
+    },
+    {
+     "en": "earlier still",
+     "de": "noch davor",
+     "zh": "更早"
+    },
+    {
+     "tl": "il avait fini"
+    }
+   ],
+   [
+    {
+     "tl": "passé simple"
+    },
+    {
+     "en": "written story",
+     "de": "Schrifterzählung",
+     "zh": "书面叙事"
+    },
+    {
+     "tl": "il finit"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF013",
+   "label": "venir de + infinitif",
+   "gist": {
+    "en": "Something has only just happened.",
+    "de": "Etwas ist gerade eben passiert.",
+    "zh": "事情刚刚发生。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "venir (present)",
+       "de": "venir (Präsens)",
+       "zh": "venir 现在时"
+      }
+     },
+     {
+      "tl": "de / d’"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je viens"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "tl": "manger"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "venir stays in the present, although the action is over",
+     "de": "venir steht im Präsens, obwohl alles vorbei ist",
+     "zh": "动作虽已结束，venir 仍用现在时"
+    },
+    {
+     "en": "It replaces “just” and “gerade eben”",
+     "de": "Entspricht „gerade eben“",
+     "zh": "相当于中文的“刚刚”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF013#1",
+     "tl": "L'usine vient de lancer une nouvelle ligne de production.",
+     "tr": {
+      "en": "The factory has just launched a new production line.",
+      "de": "Die Fabrik hat gerade eine neue Produktionslinie gestartet.",
+      "zh": "工厂刚刚启用了一条新生产线。"
+     },
+     "clip": "9ebc82a6c9bd3db65f76bcd8f3cf903a"
+    },
+    {
+     "ctx": "fr.gram.FF013#2",
+     "tl": "Tu as entendu ? Le prix du gaz vient de baisser !",
+     "tr": {
+      "en": "Did you hear? The price of gas has just gone down!",
+      "de": "Hast du gehört? Der Gaspreis ist gerade gesunken!",
+      "zh": "你听说了吗？燃气价格刚刚降了！"
+     },
+     "clip": "d30530a0d442512c660d9e9ef23c5a69"
+    },
+    {
+     "ctx": "fr.gram.FF013#4",
+     "tl": "Je viens de voir ton message, je te rappelle ce soir.",
+     "tr": {
+      "en": "I've just seen your message, I'll call you back tonight.",
+      "de": "Ich habe gerade deine Nachricht gesehen, ich rufe dich heute Abend zurück.",
+      "zh": "我刚看到你的消息，今晚给你回电话。"
+     },
+     "clip": "0c2e553e1d49bb72334d7f49ceff7b2b"
+    }
+   ],
+   "match": [
+    "\\b(viens|vient|venons|venez|viennent) (de |d['’])"
+   ],
+   "mistake": {
+    "wrong": "J'ai venu de manger.",
+    "right": "Je viens de manger.",
+    "why": {
+     "en": "For “I have just …” venir is in the present: je viens de.",
+     "de": "Für „ich habe gerade …“ steht venir im Präsens: je viens de.",
+     "zh": "表示“刚……”时，venir 用现在时：je viens de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF021",
+    "label": "aller + infinitif",
+    "text": {
+     "en": "aller + infinitive is about to happen; venir de + infinitive has just happened.",
+     "de": "aller + Infinitiv kommt gleich; venir de + Infinitiv ist gerade passiert.",
+     "zh": "aller + 原形是即将发生；venir de + 原形是刚发生。"
+    }
+   },
+   "note": {
+    "en": "In a past story use the imparfait: Je venais de partir = I had just left.",
+    "de": "In einer Erzählung im Imparfait: Je venais de partir = ich war gerade gegangen.",
+    "zh": "讲过去的事时用未完成过去时：Je venais de partir 我那时刚走。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF014",
+   "label": "hier · dernier · il y a",
+   "gist": {
+    "en": "Words that say when something happened.",
+    "de": "Wörter, die sagen, wann etwas war.",
+    "zh": "说明事情什么时候发生的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il y a"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时间段"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "week, year, day…",
+       "de": "Woche, Jahr, Tag …",
+       "zh": "周、年、星期几……"
+      }
+     },
+     {
+      "tl": "dernier / dernière"
+     }
+    ],
+    [
+     {
+      "tl": "hier · avant-hier"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "il y a trois jours: three days ago",
+     "de": "il y a trois jours: vor drei Tagen",
+     "zh": "il y a trois jours：三天前"
+    },
+    {
+     "en": "l’année dernière, samedi dernier: no preposition",
+     "de": "l’année dernière, samedi dernier: ohne Präposition",
+     "zh": "l’année dernière、samedi dernier：不加介词"
+    },
+    {
+     "en": "How long something lasted: pendant",
+     "de": "Wie lange etwas dauerte: pendant",
+     "zh": "持续了多久：用 pendant"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF014#1",
+     "tl": "Nous avons passé la commande il y a trois jours, mais rien n'est arrivé.",
+     "tr": {
+      "en": "We placed the order three days ago, but nothing has arrived.",
+      "de": "Wir haben die Bestellung vor drei Tagen aufgegeben, aber nichts ist angekommen.",
+      "zh": "我们三天前下了订单，但什么都没到。"
+     },
+     "clip": "5a77193f2195008194d4299863518c38"
+    },
+    {
+     "ctx": "fr.gram.FF014#3",
+     "tl": "Mon oncle m'a raconté que les prix ont beaucoup augmenté l'année dernière.",
+     "tr": {
+      "en": "My uncle told me that prices went up a lot last year.",
+      "de": "Mein Onkel hat mir erzählt, dass die Preise letztes Jahr stark gestiegen sind.",
+      "zh": "我叔叔跟我说，去年物价涨了很多。"
+     },
+     "clip": "291cf2b54baced2f6a910a434ae3312b"
+    },
+    {
+     "ctx": "fr.gram.FF014#5",
+     "tl": "Tu sais, j'ai croisé Lucie au cinéma avant-hier.",
+     "tr": {
+      "en": "You know, I ran into Lucie at the cinema the day before yesterday.",
+      "de": "Weißt du, ich habe Lucie vorgestern im Kino getroffen.",
+      "zh": "你知道吗，我前天在电影院碰到了露西。"
+     },
+     "clip": "39b2a926bcef91eee7e7a4ed41860143"
+    }
+   ],
+   "match": [
+    "(hier|derni(er|ère)|il y a|pendant)"
+   ],
+   "mistake": {
+    "wrong": "J'ai appelé avant trois jours.",
+    "right": "J'ai appelé il y a trois jours.",
+    "why": {
+     "en": "“Ago” is il y a, placed before the time span. avant means “before”.",
+     "de": "„Vor drei Tagen“ heißt il y a trois jours. avant heißt „bevor, vor einem Zeitpunkt“.",
+     "zh": "“……前”用 il y a，放在时间段前面；avant 是“在某时刻之前”。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT08",
+    "label": "depuis",
+    "text": {
+     "en": "il y a dates a moment that is past; depuis starts something that still goes on.",
+     "de": "il y a nennt einen vergangenen Zeitpunkt; depuis den Beginn von etwas, das noch andauert.",
+     "zh": "il y a 指过去的某一刻；depuis 指一直持续到现在的起点。"
+    }
+   },
+   "note": {
+    "en": "With a finished past duration use pendant, not pour: J’ai habité là pendant deux ans.",
+    "de": "Für eine abgeschlossene Dauer pendant, nicht pour: J’ai habité là pendant deux ans.",
+    "zh": "过去已结束的时长用 pendant，不用 pour：J’ai habité là pendant deux ans。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF015",
+   "label": "j’ai fini · j’ai mangé",
+   "gist": {
+    "en": "The everyday past for completed events, built with avoir.",
+    "de": "Die Alltagsvergangenheit mit avoir für Abgeschlossenes.",
+    "zh": "用 avoir 构成的常用过去时，表示已完成的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "avoir (present)",
+       "de": "avoir (Präsens)",
+       "zh": "avoir 现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "-er → -é"
+     },
+     {
+      "tl": "manger → mangé"
+     }
+    ],
+    [
+     {
+      "tl": "-ir → -i"
+     },
+     {
+      "tl": "finir → fini"
+     }
+    ],
+    [
+     {
+      "tl": "-re → -u"
+     },
+     {
+      "tl": "vendre → vendu"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For what happened, once or a counted number of times",
+     "de": "Für das, was passiert ist, einmal oder gezählt",
+     "zh": "表示发生过的事，一次或几次"
+    },
+    {
+     "en": "Used in speech where English often says “did”",
+     "de": "Gesprochen die normale Vergangenheit, auch für „ich kaufte“",
+     "zh": "口语里讲“做了什么”就用它"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF015#2",
+     "tl": "Hier soir, on a mangé dans un petit resto près du port.",
+     "tr": {
+      "en": "Last night we ate in a little restaurant near the harbour.",
+      "de": "Gestern Abend haben wir in einem kleinen Lokal am Hafen gegessen.",
+      "zh": "昨晚我们在港口附近的一家小餐馆吃了饭。"
+     },
+     "clip": "cb08042a24d864e011d36732461b03bf"
+    },
+    {
+     "ctx": "fr.gram.FF015#3",
+     "tl": "Ce jour-là, elle a choisi une robe rouge pour le mariage de sa sœur.",
+     "tr": {
+      "en": "That day, she chose a red dress for her sister's wedding.",
+      "de": "An jenem Tag wählte sie ein rotes Kleid für die Hochzeit ihrer Schwester.",
+      "zh": "那天，她为姐姐的婚礼挑了一条红裙子。"
+     },
+     "clip": "5da87e0643293e87bc6953c92b1601b8"
+    },
+    {
+     "ctx": "fr.gram.FF015#5",
+     "tl": "Tu sais, les voisins ont vendu leur maison !",
+     "tr": {
+      "en": "You know, the neighbours have sold their house!",
+      "de": "Weißt du, die Nachbarn haben ihr Haus verkauft!",
+      "zh": "你知道吗，邻居把房子卖了！"
+     },
+     "clip": "95cac2d6cc977fbd569b7c3b9b8ada1f"
+    }
+   ],
+   "match": [
+    "(ai|as|a|avons|avez|ont) \\p{L}+(é|i|u)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "J'ai finir mon travail.",
+    "right": "J'ai fini mon travail.",
+    "why": {
+     "en": "After avoir comes the participle (fini), not the infinitive.",
+     "de": "Nach avoir steht das Partizip (fini), nicht der Infinitiv.",
+     "zh": "avoir 后面用过去分词（fini），不用原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT03",
+    "label": "imparfait",
+    "text": {
+     "en": "passé composé: what happened. imparfait: how things were.",
+     "de": "Passé composé: was geschah. Imparfait: wie es war.",
+     "zh": "复合过去时讲发生了什么；未完成过去时讲当时怎样。"
+    }
+   },
+   "hook": {
+    "en": "avoir + participle: it happened, it is done.",
+    "de": "avoir + Partizip: passiert und fertig.",
+    "zh": "avoir + 分词：事情发生了，做完了。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF016",
+   "label": "fait · pris · mis · vu",
+   "gist": {
+    "en": "Common verbs whose participle you learn by heart.",
+    "de": "Häufige Verben, deren Partizip man auswendig lernt.",
+    "zh": "常用动词的不规则过去分词，需要记住。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "faire → fait"
+     },
+     {
+      "tl": "dire → dit"
+     },
+     {
+      "tl": "écrire → écrit"
+     }
+    ],
+    [
+     {
+      "tl": "prendre → pris"
+     },
+     {
+      "tl": "mettre → mis"
+     }
+    ],
+    [
+     {
+      "tl": "voir → vu"
+     },
+     {
+      "tl": "lire → lu"
+     },
+     {
+      "tl": "boire → bu"
+     }
+    ],
+    [
+     {
+      "tl": "avoir → eu"
+     },
+     {
+      "tl": "être → été"
+     },
+     {
+      "tl": "pouvoir → pu"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "All of these take avoir, être too: j’ai été",
+     "de": "Alle mit avoir, auch être: j’ai été",
+     "zh": "这些都用 avoir，être 也是：j’ai été"
+    },
+    {
+     "en": "vouloir works the same way: voulu",
+     "de": "Ebenso vouloir: voulu",
+     "zh": "vouloir 同样：voulu"
+    },
+    {
+     "en": "eu sounds like the letter u",
+     "de": "eu spricht man wie ü",
+     "zh": "eu 读作字母 u 的音"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF016#1",
+     "tl": "L'usine a pris du retard à cause d'une panne.",
+     "tr": {
+      "en": "The factory has fallen behind because of a breakdown.",
+      "de": "Das Werk ist wegen einer Panne in Verzug geraten.",
+      "zh": "工厂因为故障而进度落后了。"
+     },
+     "clip": "3f74c99a74df414a80a2069c28507c0a"
+    },
+    {
+     "ctx": "fr.gram.FF016#3",
+     "tl": "Ce week-end, on a fait un grand pique-nique avec les cousins!",
+     "tr": {
+      "en": "This weekend we had a big picnic with the cousins!",
+      "de": "Dieses Wochenende haben wir mit den Cousins ein großes Picknick gemacht!",
+      "zh": "这个周末我们和表兄弟姐妹们搞了一次大野餐！"
+     },
+     "clip": "b0521bef80d2839e10d24236ded998da"
+    },
+    {
+     "ctx": "fr.gram.FF016#5",
+     "tl": "Le médecin a écrit une ordonnance et m'a donné un autre rendez-vous.",
+     "tr": {
+      "en": "The doctor wrote a prescription and gave me another appointment.",
+      "de": "Der Arzt hat ein Rezept geschrieben und mir einen weiteren Termin gegeben.",
+      "zh": "医生开了处方，又给我约了下次就诊。"
+     },
+     "clip": "118306d9418ed5d372898139999ec39b"
+    }
+   ],
+   "match": [
+    "(ai|as|a|avons|avez|ont)( bien)? (fait|pris|mis|eu|été|vu|dit|écrit|lu|bu|voulu|pu)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "J'ai prendu le bus.",
+    "right": "J'ai pris le bus.",
+    "why": {
+     "en": "prendre has the participle pris, like apprendre → appris.",
+     "de": "prendre hat das Partizip pris, ebenso apprendre → appris.",
+     "zh": "prendre 的过去分词是 pris，apprendre → appris 同理。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "-é · -i · -u",
+    "text": {
+     "en": "Regular verbs build it from the ending; these change the stem.",
+     "de": "Regelmäßige Verben bilden es über die Endung; diese ändern den Stamm.",
+     "zh": "规则动词只换词尾；这些动词连词干也变。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF017",
+   "label": "je suis allé(e)",
+   "gist": {
+    "en": "Some verbs of movement and all se-verbs use être.",
+    "de": "Einige Bewegungsverben und alle se-Verben nehmen être.",
+    "zh": "部分移动动词和所有 se 动词用 être。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "être (present)",
+       "de": "être (Präsens)",
+       "zh": "être 现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il est"
+     },
+     {
+      "tl": "parti"
+     }
+    ],
+    [
+     {
+      "tl": "je me suis"
+     },
+     {
+      "tl": "levé(e)"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aller, venir, arriver, partir, rester, tomber…",
+     "de": "aller, venir, arriver, partir, rester, tomber …",
+     "zh": "aller、venir、arriver、partir、rester、tomber 等"
+    },
+    {
+     "en": "The participle agrees with the subject: elle est partie",
+     "de": "Das Partizip richtet sich nach dem Subjekt: elle est partie",
+     "zh": "分词和主语配合：elle est partie"
+    },
+    {
+     "en": "se-verbs: je me suis, tu t’es, il s’est",
+     "de": "se-Verben: je me suis, tu t’es, il s’est",
+     "zh": "se 动词：je me suis、tu t’es、il s’est"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF017#1",
+     "tl": "Le train pour Lille est parti avec vingt minutes de retard.",
+     "tr": {
+      "en": "The train to Lille left twenty minutes late.",
+      "de": "Der Zug nach Lille ist mit zwanzig Minuten Verspätung abgefahren.",
+      "zh": "开往里尔的火车晚点二十分钟出发了。"
+     },
+     "clip": "f573477a23f574d86d030ad5db5dee4c"
+    },
+    {
+     "ctx": "fr.gram.FF017#2",
+     "tl": "Salut, mon colis est arrivé cassé, je suis vraiment déçu.",
+     "tr": {
+      "en": "Hi, my parcel arrived broken, I'm really disappointed.",
+      "de": "Hallo, mein Paket ist kaputt angekommen, ich bin echt enttäuscht.",
+      "zh": "嗨，我的包裹到的时候是坏的，我真的很失望。"
+     },
+     "clip": "aabc3d46fcee4d7020cd1fcad5ca4724"
+    },
+    {
+     "ctx": "fr.gram.FF017#3",
+     "tl": "Hier soir, les membres du club sont venus nombreux à la réunion.",
+     "tr": {
+      "en": "Last night, many club members came to the meeting.",
+      "de": "Gestern Abend sind viele Vereinsmitglieder zur Versammlung gekommen.",
+      "zh": "昨晚很多俱乐部成员来参加了聚会。"
+     },
+     "clip": "7b198c8ac23063ed26b3157e97e94112"
+    }
+   ],
+   "match": [
+    "(suis|es|est|sommes|êtes|sont) (parti|arrivé|venu|allé|resté|tombé|levé)(e|s|es)?(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Elle a allé au marché.",
+    "right": "Elle est allée au marché.",
+    "why": {
+     "en": "aller takes être, and the participle agrees with elle.",
+     "de": "aller nimmt être, und das Partizip richtet sich nach elle.",
+     "zh": "aller 用 être，分词要和 elle 配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "avoir",
+    "text": {
+     "en": "Most verbs take avoir; only this small group and se-verbs take être.",
+     "de": "Die meisten Verben nehmen avoir; nur diese kleine Gruppe und se-Verben être.",
+     "zh": "大多数动词用 avoir；只有这一小组和 se 动词用 être。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF018",
+   "label": "n’ai pas vu · ai déjà fini",
+   "gist": {
+    "en": "ne…pas and short adverbs go around the helper verb.",
+    "de": "ne…pas und kurze Adverbien stehen beim Hilfsverb.",
+    "zh": "ne…pas 和短副词放在助动词周围。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je n’ai"
+     },
+     {
+      "tl": "pas"
+     },
+     {
+      "tl": "vu"
+     }
+    ],
+    [
+     {
+      "tl": "j’ai"
+     },
+     {
+      "tl": "déjà / bien / encore"
+     },
+     {
+      "tl": "fini"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ne before avoir/être, pas after it, then the participle",
+     "de": "ne vor avoir/être, pas danach, dann das Partizip",
+     "zh": "ne 在助动词前，pas 在后，最后是分词"
+    },
+    {
+     "en": "Same place: jamais, rien, plus",
+     "de": "Gleiche Stelle: jamais, rien, plus",
+     "zh": "jamais、rien、plus 位置相同"
+    },
+    {
+     "en": "With se-verbs: je ne me suis pas levé",
+     "de": "Mit se-Verben: je ne me suis pas levé",
+     "zh": "se 动词：je ne me suis pas levé"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF018#1",
+     "tl": "Léa n'a pas reçu mon message, alors elle est restée chez elle.",
+     "tr": {
+      "en": "Léa didn't receive my message, so she stayed at home.",
+      "de": "Léa hat meine Nachricht nicht bekommen, also ist sie zu Hause geblieben.",
+      "zh": "莱娅没收到我的消息，所以她待在家里了。"
+     },
+     "clip": "a27053fc14a579af996e2172022f44e7"
+    },
+    {
+     "ctx": "fr.gram.FF018#2",
+     "tl": "Je n'ai pas encore pris de rendez-vous chez le dentiste.",
+     "tr": {
+      "en": "I haven't made an appointment with the dentist yet.",
+      "de": "Ich habe noch keinen Termin beim Zahnarzt gemacht.",
+      "zh": "我还没约牙医。"
+     },
+     "clip": "3bd53d939e167e342d976d9a5fe61351"
+    },
+    {
+     "ctx": "fr.gram.FF018#3",
+     "tl": "Je dois dire que ce produit n'a jamais fonctionné correctement.",
+     "tr": {
+      "en": "I must say that this product has never worked properly.",
+      "de": "Ich muss sagen, dass dieses Produkt nie richtig funktioniert hat.",
+      "zh": "我不得不说，这个产品从来没有正常工作过。"
+     },
+     "clip": "95cda1b45e25983d4a013d855ec41e76"
+    }
+   ],
+   "match": [
+    "(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont) (pas|jamais|déjà|bien|encore|rien|toujours|plus)"
+   ],
+   "mistake": {
+    "wrong": "Je n'ai vu pas le film.",
+    "right": "Je n'ai pas vu le film.",
+    "why": {
+     "en": "pas comes right after the helper, before the participle.",
+     "de": "pas steht direkt nach dem Hilfsverb, vor dem Partizip.",
+     "zh": "pas 紧跟在助动词后、分词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "passé composé",
+    "text": {
+     "en": "In a simple tense ne…pas wraps the verb; here it wraps only avoir or être.",
+     "de": "Im Präsens umschließt ne…pas das Verb; hier nur avoir oder être.",
+     "zh": "简单时态中 ne…pas 包住动词；这里只包住 avoir 或 être。"
+    }
+   },
+   "note": {
+    "en": "In speech ne is often dropped: j’ai pas vu. personne comes after the participle: je n’ai vu personne.",
+    "de": "Gesprochen fällt ne oft weg: j’ai pas vu. personne steht nach dem Partizip: je n’ai vu personne.",
+    "zh": "口语常省略 ne：j’ai pas vu。personne 放在分词后：je n’ai vu personne。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF019",
+   "label": "-ais · -ait · -ions · -aient",
+   "gist": {
+    "en": "The past for habits and for how things were.",
+    "de": "Die Vergangenheit für Gewohnheiten und Zustände.",
+    "zh": "表示过去的习惯和状态。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "stem of the nous form",
+       "de": "Stamm der nous-Form",
+       "zh": "nous 变位的词干"
+      }
+     },
+     {
+      "tl": "-ais -ais -ait -ions -iez -aient"
+     }
+    ],
+    [
+     {
+      "tl": "nous prenons → je prenais"
+     }
+    ],
+    [
+     {
+      "tl": "être → j’étais"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Habits: tous les samedis, chaque été",
+     "de": "Gewohnheiten: tous les samedis, chaque été",
+     "zh": "习惯：tous les samedis、chaque été"
+    },
+    {
+     "en": "Description: age, weather, feelings, places",
+     "de": "Beschreibung: Alter, Wetter, Gefühle, Orte",
+     "zh": "描写：年龄、天气、心情、地点"
+    },
+    {
+     "en": "Only être has its own stem: ét-",
+     "de": "Nur être hat einen eigenen Stamm: ét-",
+     "zh": "只有 être 有特殊词干：ét-"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF019#4",
+     "tl": "Quand j'étais petit, je prenais le train avec mon grand-père.",
+     "tr": {
+      "en": "When I was little, I used to take the train with my grandfather.",
+      "de": "Als ich klein war, bin ich mit meinem Großvater Zug gefahren.",
+      "zh": "我小时候常和爷爷一起坐火车。"
+     },
+     "clip": "c5af2495163f96742febf40ad4d9554d"
+    },
+    {
+     "ctx": "fr.gram.FF019#7",
+     "tl": "Quand nous étions enfants, nous passions l'été chez nos grands-parents.",
+     "tr": {
+      "en": "When we were children, we used to spend the summer at our grandparents'.",
+      "de": "Als wir Kinder waren, verbrachten wir den Sommer bei unseren Großeltern.",
+      "zh": "我们小时候，夏天都在祖父母家度过。"
+     },
+     "clip": "0111b2ecdcee2416c886456e372e0a46"
+    },
+    {
+     "ctx": "fr.gram.FF019#8",
+     "tl": "Avant, ma mère faisait le pain elle-même tous les dimanches.",
+     "tr": {
+      "en": "In the past, my mother used to make the bread herself every Sunday.",
+      "de": "Früher hat meine Mutter jeden Sonntag das Brot selbst gebacken.",
+      "zh": "以前，我妈妈每个星期天都自己做面包。"
+     },
+     "clip": "20a65a8c62d6e0132ae4ba5377abfbe2"
+    }
+   ],
+   "match": [
+    "\\p{L}+(ais|ait|ions|iez|aient)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Quand j'étais petit, je prendais le train.",
+    "right": "Quand j'étais petit, je prenais le train.",
+    "why": {
+     "en": "Start from nous pren-ons: the stem is pren-, not prend-.",
+     "de": "Ausgangspunkt ist nous pren-ons: Stamm pren-, nicht prend-.",
+     "zh": "从 nous pren-ons 出发：词干是 pren-，不是 prend-。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "passé composé",
+    "text": {
+     "en": "The imparfait gives the habit or setting; the passé composé gives one completed event.",
+     "de": "Das Imparfait gibt Gewohnheit oder Rahmen; das Passé composé ein einzelnes Ereignis.",
+     "zh": "未完成过去时给出习惯或背景；复合过去时给出一次完成的事。"
+    }
+   },
+   "note": {
+    "en": "Spelling keeps the sound: je mangeais, je commençais.",
+    "de": "Die Schreibung erhält den Laut: je mangeais, je commençais.",
+    "zh": "为保持发音：je mangeais、je commençais。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF020",
+   "label": "il lisait · il est arrivé",
+   "gist": {
+    "en": "One tense for what was going on, one for what happened.",
+    "de": "Eine Zeit für das Laufende, eine für das Eintretende.",
+    "zh": "一个时态讲正在进行的事，另一个讲突然发生的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "imparfait: going on",
+       "de": "Imparfait: läuft gerade",
+       "zh": "未完成过去时：进行中"
+      }
+     },
+     {
+      "tl": "quand"
+     },
+     {
+      "slot": {
+       "en": "passé composé: event",
+       "de": "Passé composé: Ereignis",
+       "zh": "复合过去时：事件"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Imparfait: already going on, no end in view",
+     "de": "Imparfait: schon im Gang, Ende offen",
+     "zh": "未完成过去时：已在进行，不看结束"
+    },
+    {
+     "en": "Passé composé: it cuts in or moves the story on",
+     "de": "Passé composé: kommt dazwischen oder treibt weiter",
+     "zh": "复合过去时：打断或推动情节"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF020#2",
+     "tl": "On contrôlait le lot quand l'alarme a sonné.",
+     "tr": {
+      "en": "We were checking the batch when the alarm went off.",
+      "de": "Wir prüften gerade die Charge, als der Alarm losging.",
+      "zh": "我们正在检查那批货时，警报响了。"
+     },
+     "clip": "461ef092228f7dc17245de4a92a1410c"
+    },
+    {
+     "ctx": "fr.gram.FF020#3",
+     "tl": "Je lisais votre rapport quand le directeur est entré dans mon bureau.",
+     "tr": {
+      "en": "I was reading your report when the director came into my office.",
+      "de": "Ich las gerade Ihren Bericht, als der Direktor in mein Büro kam.",
+      "zh": "主管走进我办公室的时候，我正在看您的报告。"
+     },
+     "clip": "54cfef8b78e4d0a2e7bf36ca6c1c4bd9"
+    },
+    {
+     "ctx": "fr.gram.FF020#4",
+     "tl": "Nous mangions tranquillement quand le serveur a fait tomber les verres.",
+     "tr": {
+      "en": "We were eating quietly when the waiter dropped the glasses.",
+      "de": "Wir aßen in aller Ruhe, als der Kellner die Gläser fallen ließ.",
+      "zh": "我们正安静地吃饭，服务员把杯子摔了。"
+     },
+     "clip": "74fd61b64356446fdeb29508cf7bcca7"
+    }
+   ],
+   "match": [
+    "\\p{L}+(ais|ait|ions|iez|aient)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "J'ai lu quand tu es arrivé.",
+    "right": "Je lisais quand tu es arrivé.",
+    "why": {
+     "en": "J’ai lu says you started reading when I arrived. Reading already under way: je lisais.",
+     "de": "J’ai lu heißt: Du kamst, dann las ich. Lief das Lesen schon: je lisais.",
+     "zh": "J’ai lu 表示你到了我才开始读；本来就在读要说 je lisais。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF019",
+    "label": "imparfait",
+    "text": {
+     "en": "Alone the imparfait describes; next to an event it becomes its background.",
+     "de": "Allein beschreibt das Imparfait; neben einem Ereignis ist es dessen Hintergrund.",
+     "zh": "单独用时是描写；和事件连用时就是背景。"
+    }
+   },
+   "hook": {
+    "en": "Background: imparfait. Action: passé composé.",
+    "de": "Kulisse: Imparfait. Aktion: Passé composé.",
+    "zh": "背景用未完成过去时，动作用复合过去时。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT01",
+   "label": "être + participe",
+   "gist": {
+    "en": "Which verbs build the past with être, including all se-verbs.",
+    "de": "Welche Verben die Vergangenheit mit être bilden, samt se-Verben.",
+    "zh": "哪些动词用 être 构成过去时，包括所有 se 动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aller · venir · arriver · partir"
+     }
+    ],
+    [
+     {
+      "tl": "entrer · sortir · monter · descendre"
+     }
+    ],
+    [
+     {
+      "tl": "naître · mourir · rester · tomber"
+     }
+    ],
+    [
+     {
+      "tl": "retourner · passer · rentrer"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Also their relatives: revenir, devenir",
+     "de": "Auch Verwandte: revenir, devenir",
+     "zh": "派生词也是：revenir、devenir"
+    },
+    {
+     "en": "Every se-verb: elles se sont rendues",
+     "de": "Jedes se-Verb: elles se sont rendues",
+     "zh": "所有 se 动词：elles se sont rendues"
+    },
+    {
+     "en": "With a direct object: avoir. J’ai sorti la poubelle.",
+     "de": "Mit direktem Objekt: avoir. J’ai sorti la poubelle.",
+     "zh": "带直接宾语时用 avoir：J’ai sorti la poubelle。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT01#1",
+     "tl": "Le fournisseur m'a écrit : les palettes sont arrivées hier soir à l'entrepôt.",
+     "tr": {
+      "en": "The supplier wrote to me: the pallets arrived at the warehouse last night.",
+      "de": "Der Lieferant hat mir geschrieben: Die Paletten sind gestern Abend im Lager angekommen.",
+      "zh": "供应商给我写信说：托盘昨晚已经到达仓库了。"
+     },
+     "clip": "d0adf71edcfc8a4ac2feccadd3895e27"
+    },
+    {
+     "ctx": "fr.gram.PT01#3",
+     "tl": "Pour info, Claire est rentrée de vacances hier et elle est passée au bureau ce matin.",
+     "tr": {
+      "en": "FYI, Claire got back from holiday yesterday and she came by the office this morning.",
+      "de": "Zur Info: Claire ist gestern aus dem Urlaub zurückgekommen und heute Morgen im Büro vorbeigekommen.",
+      "zh": "告诉大家一下，克莱尔昨天休假回来了，今天早上她来过办公室。"
+     },
+     "clip": "76bbfb921e4ddf8c407656b8bc2e2ee0"
+    },
+    {
+     "ctx": "fr.gram.PT01#5",
+     "tl": "Samedi, de nombreux consommateurs se sont rendus dans les magasins dès l'ouverture des soldes.",
+     "tr": {
+      "en": "On Saturday, many consumers went to the shops as soon as the sales opened.",
+      "de": "Am Samstag sind zahlreiche Verbraucher gleich zum Beginn des Schlussverkaufs in die Geschäfte gegangen.",
+      "zh": "周六，打折季一开始，众多消费者就涌向了商店。"
+     },
+     "clip": "7b0f2ba93fe7e94143b7fdb299e6c6ed"
+    }
+   ],
+   "match": [
+    "(suis|es|est|sommes|êtes|sont) (\\p{L}+ )?\\p{L}+(é|i|u)(e|s|es)?(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Nous avons rentré tard hier soir.",
+    "right": "Nous sommes rentrés tard hier soir.",
+    "why": {
+     "en": "rentrer in the sense “get home” takes être.",
+     "de": "rentrer im Sinn „heimkommen“ nimmt être.",
+     "zh": "rentrer 表示“回家”时用 être。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "avoir",
+    "text": {
+     "en": "Movement alone is not enough: courir, marcher and voyager take avoir.",
+     "de": "Bewegung allein genügt nicht: courir, marcher und voyager nehmen avoir.",
+     "zh": "光是移动还不够：courir、marcher、voyager 用 avoir。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PT02",
+   "label": "elle est partie · ils sont venus",
+   "gist": {
+    "en": "With être the participle changes like an adjective.",
+    "de": "Mit être wird das Partizip wie ein Adjektiv angeglichen.",
+    "zh": "用 être 时，分词像形容词一样配合。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il est parti"
+     },
+     {
+      "tl": "elle est partie"
+     }
+    ],
+    [
+     {
+      "tl": "ils sont partis"
+     },
+     {
+      "tl": "elles sont parties"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "+e feminine, +s plural, +es both",
+     "de": "+e weiblich, +s Plural, +es beides",
+     "zh": "阴性加 e，复数加 s，阴性复数加 es"
+    },
+    {
+     "en": "A mixed group counts as masculine plural",
+     "de": "Gemischte Gruppen: männlicher Plural",
+     "zh": "男女混合按阳性复数"
+    },
+    {
+     "en": "Usually silent, but it must be written",
+     "de": "Meist stumm, muss aber geschrieben werden",
+     "zh": "通常不发音，但必须写出"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT02#1",
+     "tl": "Les personnes qui sont descendues à Dijon peuvent prendre le train suivant sans supplément.",
+     "tr": {
+      "en": "People who got off at Dijon may take the next train at no extra charge.",
+      "de": "Fahrgäste, die in Dijon ausgestiegen sind, können ohne Aufpreis den nächsten Zug nehmen.",
+      "zh": "在第戎下车的旅客可免费乘坐下一班列车。"
+     },
+     "clip": "f4ea237e68eed46648e1d2571a9b814e"
+    },
+    {
+     "ctx": "fr.gram.PT02#2",
+     "tl": "Les deux boîtes sont arrivées abîmées, et la commande est partie avec une semaine de retard.",
+     "tr": {
+      "en": "Both boxes arrived damaged, and the order was sent out a week late.",
+      "de": "Die zwei Kartons sind beschädigt angekommen, und die Bestellung ist mit einer Woche Verspätung verschickt worden.",
+      "zh": "两个箱子到的时候都坏了，而且订单晚了一周才发出。"
+     },
+     "clip": "f71fb4ae5d01e8d95d9d67380c22f6bc"
+    },
+    {
+     "ctx": "fr.gram.PT02#3",
+     "tl": "Samedi, les filles du club sont allées randonner et elles sont rentrées très tard.",
+     "tr": {
+      "en": "On Saturday, the girls from the club went hiking and they got back very late.",
+      "de": "Am Samstag sind die Mädchen aus dem Verein wandern gegangen und sehr spät zurückgekommen.",
+      "zh": "周六，俱乐部的女孩们去徒步，很晚才回来。"
+     },
+     "clip": "096aa875df829828dc55ccaf07b93e94"
+    }
+   ],
+   "match": [
+    "(sont|est|sommes) (\\p{L}+ )?\\p{L}+(é|i|u)(e|s|es)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Elles sont parti hier.",
+    "right": "Elles sont parties hier.",
+    "why": {
+     "en": "elles is feminine plural, so the participle takes -es.",
+     "de": "elles ist weiblich Plural, also endet das Partizip auf -es.",
+     "zh": "elles 是阴性复数，分词要加 -es。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "avoir + COD",
+    "text": {
+     "en": "With avoir there is no agreement with the subject, only with a direct object placed before.",
+     "de": "Mit avoir keine Angleichung ans Subjekt, nur an ein vorangestelltes direktes Objekt.",
+     "zh": "用 avoir 时不和主语配合，只和前置的直接宾语配合。"
+    }
+   },
+   "note": {
+    "en": "se-verbs differ when se is not the direct object: elles se sont parlé; elle s’est lavé les mains.",
+    "de": "se-Verben ohne se als direktes Objekt: elles se sont parlé; elle s’est lavé les mains.",
+    "zh": "se 不是直接宾语时不配合：elles se sont parlé；elle s’est lavé les mains。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT03",
+   "label": "j’habitais · je faisais",
+   "gist": {
+    "en": "The imparfait paints habits, settings and states.",
+    "de": "Das Imparfait malt Gewohnheiten, Kulisse und Zustände.",
+    "zh": "未完成过去时描绘习惯、场景和状态。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "nous stem",
+       "de": "nous-Stamm",
+       "zh": "nous 词干"
+      }
+     },
+     {
+      "tl": "-ais -ait -ions -iez -aient"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Repeated: what used to happen",
+     "de": "Wiederholt: was immer wieder geschah",
+     "zh": "反复：过去常常发生的事"
+    },
+    {
+     "en": "Lasting: how it was then",
+     "de": "Andauernd: wie es damals war",
+     "zh": "持续：当时的情况"
+    },
+    {
+     "en": "Markers: avant, autrefois, à l’époque",
+     "de": "Signale: avant, autrefois, à l’époque",
+     "zh": "常见标志：avant、autrefois、à l’époque"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT03#1",
+     "tl": "Quand j'habitais à Lyon, je faisais mes courses au marché tous les samedis.",
+     "tr": {
+      "en": "When I lived in Lyon, I did my shopping at the market every Saturday.",
+      "de": "Als ich in Lyon wohnte, habe ich jeden Samstag auf dem Markt eingekauft.",
+      "zh": "我住在里昂的时候，每周六都去市场买东西。"
+     },
+     "clip": "aebe9a8fa7bb6dafbbe25a8a62b5ab3e"
+    },
+    {
+     "ctx": "fr.gram.PT03#3",
+     "tl": "Autrefois, ce quartier comptait de nombreux petits commerces et tous les habitants se connaissaient.",
+     "tr": {
+      "en": "In the past, this neighbourhood had many small shops and all the residents knew each other.",
+      "de": "Früher gab es in diesem Viertel viele kleine Geschäfte, und alle Bewohner kannten sich.",
+      "zh": "过去，这个街区有很多小商店，居民们彼此都认识。"
+     },
+     "clip": "074e91b55d58ca170773e293a64e1147"
+    },
+    {
+     "ctx": "fr.gram.PT03#4",
+     "tl": "Avant, nos clients passaient leurs commandes par téléphone ; maintenant, tout se fait en ligne.",
+     "tr": {
+      "en": "Before, our customers placed their orders by phone; now everything is done online.",
+      "de": "Früher haben unsere Kunden ihre Bestellungen telefonisch aufgegeben; jetzt läuft alles online.",
+      "zh": "以前我们的客户都是打电话下单，现在一切都在网上进行。"
+     },
+     "clip": "552503a68573c32565b7c35d53dbea8a"
+    }
+   ],
+   "match": [
+    "\\p{L}+(ais|ait|ions|iez|aient)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Avant, j'utilisais à fumer.",
+    "right": "Avant, je fumais.",
+    "why": {
+     "en": "French has no verb for “used to”: the imparfait already says it.",
+     "de": "Kein Extraverb für „früher immer“: Das Imparfait sagt es allein.",
+     "zh": "法语不需要单独的“过去常常”动词，未完成过去时本身就表达了。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT04",
+    "label": "PC / imparfait",
+    "text": {
+     "en": "The same verb in the passé composé would mean one completed occasion or a closed count.",
+     "de": "Im Passé composé wäre es ein abgeschlossenes Mal oder eine feste Anzahl.",
+     "zh": "同一动词用复合过去时，就指一次完成的事或确定的次数。"
+    }
+   },
+   "note": {
+    "en": "A habit with a closed frame can take the passé composé: Pendant un an, j’ai couru tous les jours.",
+    "de": "Eine klar begrenzte Gewohnheit kann im Passé composé stehen: Pendant un an, j’ai couru tous les jours.",
+    "zh": "有明确起止的习惯可用复合过去时：Pendant un an, j’ai couru tous les jours。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT04",
+   "label": "je dormais quand il a sonné",
+   "gist": {
+    "en": "In a story, the imparfait sets the scene, the passé composé moves it.",
+    "de": "Beim Erzählen: Imparfait für die Kulisse, Passé composé für die Handlung.",
+    "zh": "讲故事时，未完成过去时铺背景，复合过去时推情节。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "imparfait",
+       "de": "Imparfait",
+       "zh": "未完成过去时"
+      }
+     },
+     {
+      "tl": "quand / lorsque"
+     },
+     {
+      "slot": {
+       "en": "passé composé",
+       "de": "Passé composé",
+       "zh": "复合过去时"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "passé composé",
+       "de": "Passé composé",
+       "zh": "复合过去时"
+      }
+     },
+     {
+      "tl": "et puis"
+     },
+     {
+      "slot": {
+       "en": "passé composé",
+       "de": "Passé composé",
+       "zh": "复合过去时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Scene: weather, what people were doing",
+     "de": "Kulisse: Wetter, was gerade lief",
+     "zh": "场景：天气、人们正在做什么"
+    },
+    {
+     "en": "Events in a row: each in the passé composé",
+     "de": "Ereignisse nacheinander: alle im Passé composé",
+     "zh": "接连发生的事：都用复合过去时"
+    },
+    {
+     "en": "Ask: was it already going on, or did it happen then?",
+     "de": "Frage dich: lief es schon, oder geschah es da?",
+     "zh": "问自己：当时已在进行，还是那时才发生？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT04#1",
+     "tl": "Je préparais la commande quand le fournisseur a appelé pour changer le prix.",
+     "tr": {
+      "en": "I was preparing the order when the supplier called to change the price.",
+      "de": "Ich bereitete gerade die Bestellung vor, als der Lieferant anrief, um den Preis zu ändern.",
+      "zh": "我正在准备订单时，供应商打来电话要改价格。"
+     },
+     "clip": "a5e23b31baad2b40dae74bd97c7adcb8"
+    },
+    {
+     "ctx": "fr.gram.PT04#3",
+     "tl": "L'économie se portait bien lorsque la crise a éclaté et que les prix ont commencé à grimper.",
+     "tr": {
+      "en": "The economy was doing well when the crisis broke out and prices began to climb.",
+      "de": "Die Wirtschaft stand gut da, als die Krise ausbrach und die Preise zu steigen begannen.",
+      "zh": "危机爆发、物价开始攀升时，经济原本运行良好。"
+     },
+     "clip": "e3062ee636ec1769d4ae8f1c7941859e"
+    },
+    {
+     "ctx": "fr.gram.PT04#4",
+     "tl": "Samedi, toute la famille déjeunait dans le jardin quand l'orage a commencé.",
+     "tr": {
+      "en": "On Saturday, the whole family was having lunch in the garden when the storm started.",
+      "de": "Am Samstag aß die ganze Familie im Garten zu Mittag, als das Gewitter begann.",
+      "zh": "星期六，全家人正在花园里吃午饭，暴风雨就来了。"
+     },
+     "clip": "b92a44925b8e934842800b9e2d87c5d1"
+    }
+   ],
+   "match": [
+    "\\p{L}+(ais|ait|ions|iez|aient)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Il a fait nuit et la rue a été vide quand je suis sorti.",
+    "right": "Il faisait nuit et la rue était vide quand je suis sorti.",
+    "why": {
+     "en": "Darkness and the empty street are the scene around your going out.",
+     "de": "Dunkelheit und leere Straße sind die Kulisse deines Hinausgehens.",
+     "zh": "天黑和街上没人是你出门时的背景。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT03",
+    "label": "imparfait",
+    "text": {
+     "en": "PT03 is one tense alone; here each clause needs its own decision.",
+     "de": "Beim Imparfait allein geht es um eine Zeit; hier entscheidest du für jeden Satzteil neu.",
+     "zh": "单讲未完成过去时只用一种时态；这里每个分句都要单独判断。"
+    }
+   },
+   "note": {
+    "en": "German past forms and the English simple past do not show this split, so decide by meaning.",
+    "de": "Deutsches Perfekt und Präteritum bilden den Unterschied nicht ab: nach dem Sinn wählen.",
+    "zh": "德语过去时和英语一般过去时体现不出这种区别，要按意思选。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT05",
+   "label": "j’ai su · je savais",
+   "gist": {
+    "en": "Some verbs mean something else in the passé composé.",
+    "de": "Manche Verben bedeuten im Passé composé etwas anderes.",
+    "zh": "有些动词用复合过去时意思会变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "j’ai su"
+     },
+     {
+      "slot": {
+       "en": "found out",
+       "de": "habe erfahren",
+       "zh": "得知了"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "j’ai connu"
+     },
+     {
+      "slot": {
+       "en": "met",
+       "de": "habe kennengelernt",
+       "zh": "结识了"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "j’ai pu"
+     },
+     {
+      "slot": {
+       "en": "managed to",
+       "de": "habe es geschafft",
+       "zh": "办成了"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "j’ai voulu"
+     },
+     {
+      "slot": {
+       "en": "tried to",
+       "de": "habe versucht",
+       "zh": "试图去做"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "je savais, je connaissais: knew, a lasting state",
+     "de": "je savais, je connaissais: wusste, kannte (Zustand)",
+     "zh": "je savais、je connaissais：知道、认识（持续状态）"
+    },
+    {
+     "en": "Passé composé: the moment it changed or a result",
+     "de": "Passé composé: der Moment des Wechsels oder ein Ergebnis",
+     "zh": "复合过去时：发生变化的那一刻或结果"
+    },
+    {
+     "en": "je n’ai pas voulu: I refused",
+     "de": "je n’ai pas voulu: ich habe mich geweigert",
+     "zh": "je n’ai pas voulu：我拒绝了"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT05#1",
+     "tl": "Le technicien a pu réparer la machine avant la fin de la réunion.",
+     "tr": {
+      "en": "The technician managed to repair the machine before the end of the meeting.",
+      "de": "Der Techniker konnte die Maschine noch vor Ende der Besprechung reparieren.",
+      "zh": "技术员在会议结束前成功修好了机器。"
+     },
+     "clip": "6be12c6155a210d953f39797727cc07e"
+    },
+    {
+     "ctx": "fr.gram.PT05#2",
+     "tl": "Tu savais? Moi, j'ai su hier que Paul quittait l'entreprise!",
+     "tr": {
+      "en": "Did you know? I found out yesterday that Paul was leaving the company!",
+      "de": "Wusstest du das? Ich habe gestern erfahren, dass Paul die Firma verlässt!",
+      "zh": "你知道吗？我昨天才得知保罗要离开公司了！"
+     },
+     "clip": "0320a567ffc77dabc26f82fbaf521352"
+    },
+    {
+     "ctx": "fr.gram.PT05#4",
+     "tl": "C'est dans ce magasin que j'ai connu ma meilleure amie.",
+     "tr": {
+      "en": "It was in this shop that I met my best friend.",
+      "de": "In diesem Geschäft habe ich meine beste Freundin kennengelernt.",
+      "zh": "我就是在这家店里认识我最好的朋友的。"
+     },
+     "clip": "5163bd8d03e446613847f2efb9133ea8"
+    }
+   ],
+   "match": [
+    "(pu|su|connu|voulu|savais|connaissais|pouvais|voulais|voulions)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Hier à midi, je savais la nouvelle par la radio.",
+    "right": "Hier à midi, j'ai su la nouvelle par la radio.",
+    "why": {
+     "en": "The radio told you at noon: j’ai su. je savais would mean you knew already.",
+     "de": "Das Radio meldete es mittags: j’ai su. je savais hieße, du wusstest es schon.",
+     "zh": "中午从广播得知用 j’ai su；je savais 表示早就知道。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT04",
+    "label": "PC / imparfait",
+    "text": {
+     "en": "Usually the tense changes only the view; with these verbs the translation changes too.",
+     "de": "Sonst ändert die Zeit nur die Sicht; bei diesen Verben auch die Übersetzung.",
+     "zh": "一般时态只改变视角；这些动词连译法也要变。"
+    }
+   },
+   "note": {
+    "en": "Nous voulions réserver is also a polite way to ask now.",
+    "de": "Nous voulions réserver ist auch eine höfliche Bitte für jetzt.",
+    "zh": "Nous voulions réserver 也是现在提出请求的客气说法。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT06",
+   "label": "j’avais fini",
+   "gist": {
+    "en": "The past before another past moment.",
+    "de": "Die Vergangenheit vor der Vergangenheit.",
+    "zh": "过去的过去。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "avoir/être in imparfait",
+       "de": "avoir/être im Imparfait",
+       "zh": "avoir/être 的未完成过去时"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il avait"
+     },
+     {
+      "tl": "fermé"
+     }
+    ],
+    [
+     {
+      "tl": "elle était"
+     },
+     {
+      "tl": "partie"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Already done when something else happened",
+     "de": "Schon geschehen, als etwas anderes passierte",
+     "zh": "另一件事发生时已经完成"
+    },
+    {
+     "en": "Reported speech: Il a dit qu’il avait payé.",
+     "de": "Indirekte Rede: Il a dit qu’il avait payé.",
+     "zh": "间接引语：Il a dit qu’il avait payé。"
+    },
+    {
+     "en": "Regret: Si j’avais su !",
+     "de": "Bedauern: Si j’avais su !",
+     "zh": "遗憾：Si j’avais su !"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT06#2",
+     "tl": "Quand je suis arrivé au club, le cours avait commencé depuis dix minutes.",
+     "tr": {
+      "en": "When I arrived at the club, the class had started ten minutes before.",
+      "de": "Als ich im Verein ankam, hatte der Kurs schon vor zehn Minuten begonnen.",
+      "zh": "我到俱乐部的时候，课已经开始十分钟了。"
+     },
+     "clip": "f47fe64767704ad03f58c9f1b318fbf7"
+    },
+    {
+     "ctx": "fr.gram.PT06#3",
+     "tl": "Je te l'avais dit: le fournisseur avait changé ses prix en janvier.",
+     "tr": {
+      "en": "I'd told you: the supplier had changed his prices in January.",
+      "de": "Ich hatte es dir gesagt: Der Lieferant hatte im Januar seine Preise geändert.",
+      "zh": "我早跟你说过：供应商一月份就改了价格。"
+     },
+     "clip": "ce8b2e6acf40a71fb5e21954dfcb1f1b"
+    },
+    {
+     "ctx": "fr.gram.PT06#5",
+     "tl": "Ma collègue m'a raconté qu'elle était partie seule en Islande l'été précédent.",
+     "tr": {
+      "en": "My colleague told me she had gone to Iceland alone the previous summer.",
+      "de": "Meine Kollegin erzählte mir, dass sie im Sommer davor allein nach Island gereist war.",
+      "zh": "我同事告诉我，她前一年夏天独自去了冰岛。"
+     },
+     "clip": "1e01fadec0fb9c75c3be2613bafcf1e0"
+    }
+   ],
+   "match": [
+    "(avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient) (\\p{L}+ )?\\p{L}+(é|i|u|is|it|ie|ée|és)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Quand je suis arrivé, le magasin a déjà fermé.",
+    "right": "Quand je suis arrivé, le magasin avait déjà fermé.",
+    "why": {
+     "en": "The shop closed before you got there, so it goes one step further back.",
+     "de": "Der Laden schloss vor deiner Ankunft, also eine Stufe weiter zurück.",
+     "zh": "商店在你到之前就关了，要再往前推一层。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "passé composé",
+    "text": {
+     "en": "The passé composé is the later event; the plus-que-parfait was already over then.",
+     "de": "Das Passé composé ist das spätere Ereignis; das Plus-que-parfait war da schon vorbei.",
+     "zh": "复合过去时是后发生的事；愈过去时在那时已结束。"
+    }
+   },
+   "hook": {
+    "en": "Same helper as the passé composé, moved into the imparfait.",
+    "de": "Hilfsverb wie im Passé composé, nur im Imparfait.",
+    "zh": "和复合过去时同一个助动词，改成未完成过去时。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT07",
+   "label": "la veille · soudain",
+   "gist": {
+    "en": "A story has layers, and time words point to each.",
+    "de": "Eine Erzählung hat Ebenen; Zeitwörter zeigen sie an.",
+    "zh": "叙述有层次，时间词提示该用哪一层。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "la veille"
+     },
+     {
+      "slot": {
+       "en": "plus-que-parfait",
+       "de": "Plus-que-parfait",
+       "zh": "愈过去时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ce matin-là"
+     },
+     {
+      "slot": {
+       "en": "imparfait",
+       "de": "Imparfait",
+       "zh": "未完成过去时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "soudain / puis"
+     },
+     {
+      "slot": {
+       "en": "passé composé",
+       "de": "Passé composé",
+       "zh": "复合过去时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before the story: plus-que-parfait",
+     "de": "Vorgeschichte: Plus-que-parfait",
+     "zh": "故事之前：愈过去时"
+    },
+    {
+     "en": "Background: imparfait. Turning points: passé composé",
+     "de": "Hintergrund: Imparfait. Wendepunkte: Passé composé",
+     "zh": "背景：未完成过去时；转折：复合过去时"
+    },
+    {
+     "en": "A lively teller may switch to the present",
+     "de": "Lebhaftes Erzählen wechselt auch ins Präsens",
+     "zh": "讲得生动时可改用现在时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT07#1",
+     "tl": "Le camion était déjà en route quand, soudain, le fournisseur a téléphoné pour annuler la livraison.",
+     "tr": {
+      "en": "The truck was already on its way when suddenly the supplier phoned to cancel the delivery.",
+      "de": "Der Lkw war schon unterwegs, als plötzlich der Lieferant anrief, um die Lieferung abzusagen.",
+      "zh": "卡车已经在路上了，这时供应商突然打电话来取消送货。"
+     },
+     "clip": "6814a6462a90d81c6b24fccdf52e967f"
+    },
+    {
+     "ctx": "fr.gram.PT07#3",
+     "tl": "Ce matin, je buvais tranquillement mon café quand un collègue est entré en riant.",
+     "tr": {
+      "en": "This morning I was quietly drinking my coffee when a colleague came in laughing.",
+      "de": "Heute Morgen trank ich in Ruhe meinen Kaffee, als ein Kollege lachend hereinkam.",
+      "zh": "今天早上我正安静地喝着咖啡，一位同事笑着走了进来。"
+     },
+     "clip": "613acd81c35bc8e296159f34a5f87a8d"
+    },
+    {
+     "ctx": "fr.gram.PT07#4",
+     "tl": "Nous avions réservé une table la veille, mais à notre arrivée, le restaurant était complet.",
+     "tr": {
+      "en": "We had booked a table the day before, but when we arrived the restaurant was full.",
+      "de": "Wir hatten am Vortag einen Tisch reserviert, aber bei unserer Ankunft war das Restaurant voll.",
+      "zh": "我们前一天就订了桌，可是到了以后餐厅已经满了。"
+     },
+     "clip": "4ca20e1e70363b3b97ef088da0817c86"
+    }
+   ],
+   "match": [
+    "\\p{L}+(ais|ait|ions|iez|aient)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "La veille, il a neigé ; ce matin-là, tout était blanc.",
+    "right": "La veille, il avait neigé ; ce matin-là, tout était blanc.",
+    "why": {
+     "en": "The snow fell before that morning, which is already past: plus-que-parfait.",
+     "de": "Der Schnee fiel vor jenem Morgen, der schon vergangen ist: Plus-que-parfait.",
+     "zh": "雪是在那个早晨之前下的，而那个早晨已是过去，用愈过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT04",
+    "label": "PC / imparfait",
+    "text": {
+     "en": "Here a third layer (earlier) and the historic present join the two basic tenses.",
+     "de": "Zu den zwei Grundzeiten kommen Vorzeitigkeit und historisches Präsens.",
+     "zh": "在两种基本时态上，再加“更早”一层和历史现在时。"
+    }
+   },
+   "note": {
+    "en": "soudain usually calls for a completed event; markers are clues, not fixed rules.",
+    "de": "soudain verlangt meist ein abgeschlossenes Ereignis; Signalwörter sind Hinweise, keine Gesetze.",
+    "zh": "soudain 后通常是完成的事件；时间词是线索，不是铁律。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT08",
+   "label": "depuis · ça fait … que",
+   "gist": {
+    "en": "Say how long, since when, or how long something takes.",
+    "de": "Sagen, seit wann, wie lange oder in welcher Zeit.",
+    "zh": "表达从何时起、持续多久、花了多长时间。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "présent"
+     },
+     {
+      "tl": "depuis"
+     },
+     {
+      "slot": {
+       "en": "start or span",
+       "de": "Beginn / Dauer",
+       "zh": "起点或时长"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ça fait / il y a"
+     },
+     {
+      "slot": {
+       "en": "span",
+       "de": "Dauer",
+       "zh": "时长"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "présent"
+     }
+    ],
+    [
+     {
+      "tl": "en / pendant"
+     },
+     {
+      "slot": {
+       "en": "span",
+       "de": "Dauer",
+       "zh": "时长"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Still going on: present + depuis",
+     "de": "Dauert noch an: Präsens + depuis",
+     "zh": "仍在持续：现在时 + depuis"
+    },
+    {
+     "en": "en deux semaines: the time it needed",
+     "de": "en deux semaines: so lange brauchte es",
+     "zh": "en deux semaines：花了两周完成"
+    },
+    {
+     "en": "pendant trois mois: for that whole span",
+     "de": "pendant trois mois: drei Monate lang",
+     "zh": "pendant trois mois：持续三个月"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT08#2",
+     "tl": "Ça fait dix ans que j'habite dans ce quartier.",
+     "tr": {
+      "en": "I've been living in this neighbourhood for ten years.",
+      "de": "Ich wohne schon seit zehn Jahren in diesem Viertel.",
+      "zh": "我在这个街区住了十年了。"
+     },
+     "clip": "44b7c41696fb67c48af547f15d62833a"
+    },
+    {
+     "ctx": "fr.gram.PT08#3",
+     "tl": "Salut, on attend ta commande depuis lundi, tu as des nouvelles?",
+     "tr": {
+      "en": "Hi, we've been waiting for your order since Monday, any news?",
+      "de": "Hallo, wir warten seit Montag auf deine Bestellung, gibt es Neuigkeiten?",
+      "zh": "嗨，我们从周一就在等你的订单，有消息吗？"
+     },
+     "clip": "9120598ac8ad9fada156e18ff85e8235"
+    },
+    {
+     "ctx": "fr.gram.PT08#4",
+     "tl": "L'usine a fabriqué ces nouvelles pièces en seulement deux semaines.",
+     "tr": {
+      "en": "The factory made these new parts in only two weeks.",
+      "de": "Das Werk hat diese neuen Teile in nur zwei Wochen hergestellt.",
+      "zh": "工厂只用了两周就生产出了这些新零件。"
+     },
+     "clip": "0eca515ff2b1b216132b99589cb61f1c"
+    }
+   ],
+   "match": [
+    "(depuis|ça fait|il y a|pendant|en|dans) "
+   ],
+   "mistake": {
+    "wrong": "J'ai appris le français depuis trois ans.",
+    "right": "J'apprends le français depuis trois ans.",
+    "why": {
+     "en": "You are still learning, so French uses the present.",
+     "de": "Du lernst noch, also steht im Französischen das Präsens.",
+     "zh": "现在还在学，所以法语用现在时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV04",
+    "label": "dans · en",
+    "text": {
+     "en": "dans counts from now to a future point; en gives the time needed.",
+     "de": "dans zählt ab jetzt bis zu einem Zeitpunkt; en nennt die benötigte Zeit.",
+     "zh": "dans 是从现在起多久以后；en 是所需时间。"
+    }
+   },
+   "note": {
+    "en": "With a negative, depuis can take the passé composé: Je ne l’ai pas vu depuis lundi.",
+    "de": "Verneint geht depuis auch mit Passé composé: Je ne l’ai pas vu depuis lundi.",
+    "zh": "否定句里 depuis 可搭配复合过去时：Je ne l’ai pas vu depuis lundi。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT09",
+   "label": "viens de · vais + infinitif",
+   "gist": {
+    "en": "Two forms that keep the past and future close to now.",
+    "de": "Zwei Formen, die Vergangenes und Künftiges ans Jetzt binden.",
+    "zh": "两种贴近“现在”的过去和将来表达。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je viens de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je vais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "viens de: moments ago",
+     "de": "viens de: vor wenigen Augenblicken",
+     "zh": "viens de：刚刚"
+    },
+    {
+     "en": "vais: about to, or decided",
+     "de": "vais: gleich oder beschlossen",
+     "zh": "vais：即将或已决定"
+    },
+    {
+     "en": "Far from now: passé composé or futur simple",
+     "de": "Weiter weg: Passé composé oder Futur simple",
+     "zh": "离现在较远：用复合过去时或简单将来时"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT09#1",
+     "tl": "Je viens de passer la commande, tu vas recevoir la confirmation dans une minute.",
+     "tr": {
+      "en": "I've just placed the order, you're going to get the confirmation in a minute.",
+      "de": "Ich habe gerade die Bestellung aufgegeben, du bekommst gleich die Bestätigung.",
+      "zh": "我刚下了订单，你马上就会收到确认。"
+     },
+     "clip": "65047fb838281fbe0336c2b646980843"
+    },
+    {
+     "ctx": "fr.gram.PT09#2",
+     "tl": "Nous venons de valider le planning : la fabrication du nouveau lot va commencer lundi.",
+     "tr": {
+      "en": "We have just approved the schedule: production of the new batch will start on Monday.",
+      "de": "Wir haben soeben den Zeitplan freigegeben: Die Fertigung der neuen Charge beginnt am Montag.",
+      "zh": "我们刚刚批准了计划：新批次的生产将于周一开始。"
+     },
+     "clip": "0a9efaced3042eadeac1238890ac5dcf"
+    },
+    {
+     "ctx": "fr.gram.PT09#4",
+     "tl": "Grande nouvelle : ma sœur vient d'avoir un bébé, on va lui rendre visite ce week-end !",
+     "tr": {
+      "en": "Big news: my sister has just had a baby, we're going to visit her this weekend!",
+      "de": "Große Neuigkeit: Meine Schwester hat gerade ein Baby bekommen, wir besuchen sie dieses Wochenende!",
+      "zh": "大新闻：我姐姐刚生了宝宝，这个周末我们要去看她！"
+     },
+     "clip": "010bd9cdc5b3d8bc9f562398118214da"
+    }
+   ],
+   "match": [
+    "(viens|vient|venons) (de |d['’])",
+    "(vais|vas|va|allons|allez|vont) \\p{L}+(er|ir|re)"
+   ],
+   "mistake": {
+    "wrong": "Je viens de le voir la semaine dernière.",
+    "right": "Je viens de le voir, il y a deux minutes.",
+    "why": {
+     "en": "venir de means just now; with la semaine dernière say je l’ai vu.",
+     "de": "venir de heißt „gerade eben“; mit la semaine dernière: je l’ai vu.",
+     "zh": "venir de 指刚刚；说上周要用 je l’ai vu。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF023",
+    "label": "futur simple",
+    "text": {
+     "en": "The futur simple looks further or sounds like a promise; aller stays close to now.",
+     "de": "Das Futur simple blickt weiter oder klingt wie ein Versprechen; aller bleibt nah.",
+     "zh": "简单将来时更远或像承诺；aller 贴近现在。"
+    }
+   },
+   "note": {
+    "en": "In everyday speech aller + infinitive is also used for later events.",
+    "de": "Im Alltag steht aller + Infinitiv auch für Späteres.",
+    "zh": "口语中 aller + 原形也常用于较远的事。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT10",
+   "label": "il fut · ils prirent",
+   "gist": {
+    "en": "The written story past: you only need to recognise it.",
+    "de": "Die Erzählvergangenheit der Schrift: nur erkennen.",
+    "zh": "书面叙事过去时：能认出即可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-er: il entra"
+     },
+     {
+      "tl": "ils entrèrent"
+     }
+    ],
+    [
+     {
+      "tl": "il prit · il mit · il dit"
+     },
+     {
+      "tl": "ils prirent"
+     }
+    ],
+    [
+     {
+      "tl": "il fut · il eut · il fit"
+     },
+     {
+      "tl": "il vint"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In novels, tales, history and some press",
+     "de": "In Romanen, Märchen, Geschichte, teils Presse",
+     "zh": "见于小说、童话、历史和部分报刊"
+    },
+    {
+     "en": "Means the same as the passé composé",
+     "de": "Bedeutet dasselbe wie das Passé composé",
+     "zh": "意思与复合过去时相同"
+    },
+    {
+     "en": "Watch out: fut is from être, fit from faire, vint from venir",
+     "de": "Achtung: fut kommt von être, fit von faire, vint von venir",
+     "zh": "注意：fut 来自 être，fit 来自 faire，vint 来自 venir"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Le roi entra dans la salle et tout le monde se tut.",
+     "tr": {
+      "en": "The king entered the hall and everyone fell silent.",
+      "de": "Der König betrat den Saal, und alle verstummten.",
+      "zh": "国王走进大厅，所有人都安静了下来。"
+     }
+    },
+    {
+     "tl": "Elle fut la première femme à diriger ce journal.",
+     "tr": {
+      "en": "She was the first woman to run this newspaper.",
+      "de": "Sie war die erste Frau an der Spitze dieser Zeitung.",
+      "zh": "她是第一位主管这家报纸的女性。"
+     }
+    },
+    {
+     "tl": "Les deux frères prirent le bateau et ne revinrent jamais.",
+     "tr": {
+      "en": "The two brothers took the boat and never came back.",
+      "de": "Die beiden Brüder nahmen das Boot und kehrten nie zurück.",
+      "zh": "两兄弟上了船，再也没有回来。"
+     }
+    }
+   ],
+   "match": [
+    "(entra|fut|prirent|revinrent|ouvrit)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Elle ouvra la porte et sortit.",
+    "right": "Elle ouvrit la porte et sortit.",
+    "why": {
+     "en": "ouvrir ends like partir here: il ouvrit, not ouvra.",
+     "de": "ouvrir hat hier die Endung -it: il ouvrit, nicht ouvra.",
+     "zh": "ouvrir 在这里用 -it：il ouvrit，不是 ouvra。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF015",
+    "label": "passé composé",
+    "text": {
+     "en": "Speech and messages use the passé composé for the same events.",
+     "de": "Gesprochen und in Nachrichten an Freunde steht dafür das Passé composé.",
+     "zh": "同样的事，口语和日常消息用复合过去时。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PT11",
+   "label": "il eut fini · qu’il vînt",
+   "gist": {
+    "en": "Two rare literary forms to understand when reading.",
+    "de": "Zwei seltene Literaturformen zum Verstehen.",
+    "zh": "两种罕见的文学形式，阅读时看懂即可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "eut / fut"
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "qu’il vînt · fût · eût"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dès qu’il eut fini: as soon as he had finished",
+     "de": "dès qu’il eut fini: sobald er fertig war",
+     "zh": "dès qu’il eut fini：他一做完"
+    },
+    {
+     "en": "vînt, fût, eût: subjunctive of the past in books",
+     "de": "vînt, fût, eût: Vergangenheits-Subjonctif in Büchern",
+     "zh": "vînt、fût、eût：书面语中的过去虚拟式"
+    },
+    {
+     "en": "The circumflex marks the il form of this past subjunctive",
+     "de": "Der Zirkumflex markiert die il-Form dieses Subjonctif",
+     "zh": "这种过去虚拟式的 il 形式带长音符号 ^"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Dès qu’il eut fini son discours, il quitta la salle.",
+     "tr": {
+      "en": "As soon as he had finished his speech, he left the hall.",
+      "de": "Sobald er seine Rede beendet hatte, verließ er den Saal.",
+      "zh": "他一讲完话就离开了大厅。"
+     }
+    },
+    {
+     "tl": "Quand elle fut partie, un grand silence tomba sur la maison.",
+     "tr": {
+      "en": "When she had gone, a deep silence fell over the house.",
+      "de": "Als sie fort war, legte sich tiefe Stille über das Haus.",
+      "zh": "她走后，屋子里一片寂静。"
+     }
+    },
+    {
+     "tl": "Il fallait qu’il vînt avant la nuit.",
+     "tr": {
+      "en": "He had to come before nightfall.",
+      "de": "Er musste vor Einbruch der Nacht kommen.",
+      "zh": "他必须在天黑前赶来。"
+     }
+    }
+   ],
+   "match": [
+    "(eut|fut|vînt)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Dès qu'il eût fini, il sortit.",
+    "right": "Dès qu'il eut fini, il sortit.",
+    "why": {
+     "en": "After dès que this is the passé antérieur, without a circumflex.",
+     "de": "Nach dès que steht das Passé antérieur, ohne Zirkumflex.",
+     "zh": "dès que 后是先过去时，不带 ^。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT06",
+    "label": "plus-que-parfait",
+    "text": {
+     "en": "Both mean “earlier”; the passé antérieur goes with a story told in the passé simple.",
+     "de": "Beide sind vorzeitig; das Passé antérieur gehört zur Erzählung im Passé simple.",
+     "zh": "两者都表示“更早”；先过去时配合简单过去时的叙述。"
+    }
+   },
+   "note": {
+    "en": "Today speech and most writing use qu’il vienne instead of qu’il vînt.",
+    "de": "Heute sagt und schreibt man meist qu’il vienne statt qu’il vînt.",
+    "zh": "如今口语和多数书面语用 qu’il vienne，而不用 qu’il vînt。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT12",
+   "label": "annonce · départ",
+   "gist": {
+    "en": "Headlines and notes use the present or just nouns for events.",
+    "de": "Schlagzeilen nutzen Präsens oder nur Nomen für Ereignisse.",
+    "zh": "标题常用现在时，或只用名词来说事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "présent"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "when / what",
+       "de": "wann / was",
+       "zh": "时间/内容"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The present can report what has just happened or is decided",
+     "de": "Präsens auch für eben Geschehenes oder Beschlossenes",
+     "zh": "现在时可报道刚发生或已决定的事"
+    },
+    {
+     "en": "Nouns replace verbs: départ vendredi",
+     "de": "Nomen statt Verben: départ vendredi",
+     "zh": "名词代替动词：départ vendredi"
+    },
+    {
+     "en": "In a lively story the present stands for the past",
+     "de": "Lebhaft erzählt: Präsens für Vergangenes",
+     "zh": "生动讲述时用现在时说过去"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT12#1",
+     "tl": "L'usine de la région relance sa production après trois semaines d'arrêt.",
+     "tr": {
+      "en": "The regional factory restarts production after a three-week shutdown.",
+      "de": "Die Fabrik der Region nimmt nach drei Wochen Stillstand die Produktion wieder auf.",
+      "zh": "该地区的工厂停工三周后恢复生产。"
+     },
+     "clip": "cda8051fe2b19e2e665b861daf4afc79"
+    },
+    {
+     "ctx": "fr.gram.PT12#2",
+     "tl": "Le gouvernement annonce une baisse des impôts pour les petites entreprises.",
+     "tr": {
+      "en": "The government announces a tax cut for small businesses.",
+      "de": "Die Regierung kündigt eine Steuersenkung für kleine Unternehmen an.",
+      "zh": "政府宣布为小企业减税。"
+     },
+     "clip": "5c6ab50e7cb0af97e05a84a2dd788d38"
+    },
+    {
+     "ctx": "fr.gram.PT12#3",
+     "tl": "Week-end en famille: départ vendredi soir, retour dimanche après le déjeuner.",
+     "tr": {
+      "en": "Family weekend: departure Friday evening, return Sunday after lunch.",
+      "de": "Familienwochenende: Abfahrt Freitagabend, Rückkehr Sonntag nach dem Mittagessen.",
+      "zh": "家庭周末：周五晚上出发，周日午饭后返回。"
+     },
+     "clip": "8f0d0e67a1295ca65648badaea4698aa"
+    }
+   ],
+   "match": [
+    "(relance|annonce|départ)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Le gouvernement est annonçant une baisse des impôts.",
+    "right": "Le gouvernement annonce une baisse des impôts.",
+    "why": {
+     "en": "French has no “is + -ing” form: the simple present does it.",
+     "de": "Keine Verlaufsform mit être: Das einfache Präsens genügt.",
+     "zh": "法语没有“être + 现在分词”的进行时，直接用现在时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT07",
+    "label": "narration",
+    "text": {
+     "en": "A story mixes past tenses; a headline flattens them into the present.",
+     "de": "Eine Erzählung mischt Vergangenheiten; die Schlagzeile macht daraus Präsens.",
+     "zh": "叙述混用多种过去时；标题统一成现在时。"
+    }
+   },
+   "note": {
+    "en": "Read the present in a headline by its context: it may be past, now or soon.",
+    "de": "Das Präsens der Schlagzeile kann vergangen, jetzig oder baldig sein.",
+    "zh": "标题里的现在时可能指过去、现在或即将，要看语境。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT13",
+   "label": "quand · dès que · après que",
+   "gist": {
+    "en": "Time words link two actions; the tense shows their order.",
+    "de": "Zeitkonjunktionen verbinden zwei Handlungen; die Zeit zeigt die Folge.",
+    "zh": "时间连词连接两个动作，时态表明先后。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quand / dès que"
+     },
+     {
+      "tl": "futur"
+     },
+     {
+      "tl": "futur / impératif"
+     }
+    ],
+    [
+     {
+      "tl": "dès que"
+     },
+     {
+      "tl": "futur antérieur"
+     },
+     {
+      "tl": "impératif"
+     }
+    ],
+    [
+     {
+      "tl": "après que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     },
+     {
+      "tl": "…"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Future event after quand, lorsque, dès que: future",
+     "de": "Künftiges nach quand, lorsque, dès que: Futur",
+     "zh": "quand、lorsque、dès que 后说将来用将来时"
+    },
+    {
+     "en": "Must be finished first: futur antérieur",
+     "de": "Muss erst fertig sein: Futur antérieur",
+     "zh": "须先完成：用先将来时"
+    },
+    {
+     "en": "pendant que, tandis que: both at once; tandis que can also contrast",
+     "de": "pendant que, tandis que: gleichzeitig; tandis que auch Gegensatz",
+     "zh": "pendant que、tandis que：同时；tandis que 也可表对比"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT13#1",
+     "tl": "Quand tu arriveras chez mamie, appelle-moi tout de suite!",
+     "tr": {
+      "en": "When you get to granny's, call me right away!",
+      "de": "Wenn du bei Oma ankommst, ruf mich sofort an!",
+      "zh": "你到奶奶家后马上给我打电话！"
+     },
+     "clip": "aac9baabc675ad564495c6ab7681e3cc"
+    },
+    {
+     "ctx": "fr.gram.PT13#4",
+     "tl": "Après que le livreur a déposé le paquet, quelqu'un l'a volé!",
+     "tr": {
+      "en": "After the delivery man dropped off the package, someone stole it!",
+      "de": "Nachdem der Bote das Paket abgestellt hatte, hat es jemand gestohlen!",
+      "zh": "快递员放下包裹后，有人把它偷走了！"
+     },
+     "clip": "010ed388389d9fb5f1d0877c792402db"
+    },
+    {
+     "ctx": "fr.gram.PT13#5",
+     "tl": "Les colis partiront dès que le camion sera chargé.",
+     "tr": {
+      "en": "The parcels will leave as soon as the truck is loaded.",
+      "de": "Die Pakete gehen los, sobald der Lkw beladen ist.",
+      "zh": "卡车一装好货，包裹就发出。"
+     },
+     "clip": "4a7f03d3ee5c041cb627a393f2a4a5c5"
+    }
+   ],
+   "match": [
+    "(quand|lorsque|dès que|après que|pendant que|tandis que)"
+   ],
+   "mistake": {
+    "wrong": "Quand j'aurais le temps, je viendrai.",
+    "right": "Quand j'aurai le temps, je viendrai.",
+    "why": {
+     "en": "j’aurais is conditional (would). A future moment needs j’aurai.",
+     "de": "j’aurais ist Konditional (hätte). Ein künftiger Moment braucht j’aurai.",
+     "zh": "j’aurais 是条件式；将来的时间要用 j’aurai。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FU03",
+    "label": "quand / si",
+    "text": {
+     "en": "After quand the future; after si meaning “if”, the present.",
+     "de": "Nach quand Futur; nach si („falls“) Präsens.",
+     "zh": "quand 后用将来时；表示“如果”的 si 后用现在时。"
+    }
+   },
+   "note": {
+    "en": "après que takes the indicative in standard French, though the subjunctive is often heard.",
+    "de": "Nach après que steht normsprachlich der Indikativ, oft hört man den Subjonctif.",
+    "zh": "标准法语中 après que 后用直陈式，但口语常听到虚拟式。"
+   }
+  },
+  {
+   "unit": "fr.gram.PT14",
+   "label": "en train de · finir par",
+   "gist": {
+    "en": "Phrases that show a start, a middle, an end or going on.",
+    "de": "Wendungen für Anfang, Verlauf, Ende und Weiterlaufen.",
+    "zh": "表示开始、进行、结局和持续的短语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se mettre à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "être en train de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "finir par"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "continuer à · ne pas arrêter de"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se mettre à: to start",
+     "de": "se mettre à: anfangen",
+     "zh": "se mettre à：开始"
+    },
+    {
+     "en": "en train de: right in the middle of it",
+     "de": "en train de: gerade mittendrin",
+     "zh": "en train de：正在做"
+    },
+    {
+     "en": "finir par: to end up doing, at last",
+     "de": "finir par: schließlich doch tun",
+     "zh": "finir par：最后还是……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PT14#1",
+     "tl": "Après une heure d'attente, on a fini par commander une pizza.",
+     "tr": {
+      "en": "After waiting an hour, we ended up ordering a pizza.",
+      "de": "Nach einer Stunde Warten haben wir schließlich eine Pizza bestellt.",
+      "zh": "等了一个小时后，我们最后点了个披萨。"
+     },
+     "clip": "344495f8911afd69531f88be1f452a6a"
+    },
+    {
+     "ctx": "fr.gram.PT14#3",
+     "tl": "Il s'est mis à neiger juste avant midi.",
+     "tr": {
+      "en": "It started snowing just before noon.",
+      "de": "Kurz vor Mittag fing es an zu schneien.",
+      "zh": "快到中午时开始下雪了。"
+     },
+     "clip": "14e2fdbe728ac6dc511e69111581f91e"
+    },
+    {
+     "ctx": "fr.gram.PT14#5",
+     "tl": "Le client était en train de signer le bon de commande quand l'appel a été coupé.",
+     "tr": {
+      "en": "The customer was in the middle of signing the order form when the call was cut off.",
+      "de": "Der Kunde war gerade dabei, den Bestellschein zu unterschreiben, als der Anruf abbrach.",
+      "zh": "客户正在签订单时，电话断了。"
+     },
+     "clip": "370f1c443f46fcba31837c2a447532c9"
+    }
+   ],
+   "match": [
+    "(fini par|mis à|en train de)"
+   ],
+   "mistake": {
+    "wrong": "Après une heure, il a fini d'accepter.",
+    "right": "Après une heure, il a fini par accepter.",
+    "why": {
+     "en": "“In the end he agreed” is finir par. finir de means finishing a task.",
+     "de": "„Am Ende doch“ heißt finir par. finir de heißt, etwas zu Ende bringen.",
+     "zh": "“最后同意了”用 finir par；finir de 是做完某事。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF013",
+    "label": "venir de",
+    "text": {
+     "en": "venir de looks back at what just ended; en train de looks at what is under way.",
+     "de": "venir de blickt auf eben Beendetes; en train de auf Laufendes.",
+     "zh": "venir de 看刚结束的；en train de 看正在进行的。"
+    }
+   },
+   "note": {
+    "en": "en train de is not used with states such as savoir or avoir faim.",
+    "de": "en train de steht nicht bei Zuständen wie savoir oder avoir faim.",
+    "zh": "en train de 不用于 savoir、avoir faim 这类状态。"
+   }
+  },
+  {
+   "unit": "fr.gram.FRP07",
+   "label": "il naquit · je suis né",
+   "gist": {
+    "en": "In writing, keep one narrative past and choose it by who tells.",
+    "de": "Schriftlich bei einer Erzählzeit bleiben, je nach Blickwinkel.",
+    "zh": "书面叙述要保持一种叙事时态，按叙述视角选择。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "about others, literary",
+       "de": "über andere, literarisch",
+       "zh": "讲他人、文学体"
+      }
+     },
+     {
+      "tl": "passé simple"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "about yourself",
+       "de": "über dich selbst",
+       "zh": "讲自己"
+      }
+     },
+     {
+      "tl": "passé composé"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Biography, tale, history: passé simple",
+     "de": "Biografie, Märchen, Geschichte: Passé simple",
+     "zh": "传记、故事、历史：简单过去时"
+    },
+    {
+     "en": "Your own life in a letter or talk: passé composé",
+     "de": "Eigenes Leben in Brief oder Vortrag: Passé composé",
+     "zh": "书信、谈话中讲自己：复合过去时"
+    },
+    {
+     "en": "Within one line of narrative, do not switch",
+     "de": "Innerhalb eines Erzählstrangs nicht wechseln",
+     "zh": "同一叙述线索内不要换时态"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP07#1",
+     "tl": "Le fondateur de l'entreprise ouvrit son premier bureau dans un petit garage.",
+     "tr": {
+      "en": "The company's founder opened his first office in a small garage.",
+      "de": "Der Firmengründer eröffnete sein erstes Büro in einer kleinen Garage.",
+      "zh": "公司创始人在一间小车库里开设了第一间办公室。"
+     },
+     "clip": "8fafa6a0a84b60deaf0edc269122661a"
+    },
+    {
+     "ctx": "fr.gram.FRP07#3",
+     "tl": "Elle entra dans la boutique, regarda les prix et ressortit aussitôt.",
+     "tr": {
+      "en": "She went into the shop, looked at the prices and came straight back out.",
+      "de": "Sie betrat den Laden, sah sich die Preise an und ging sofort wieder hinaus.",
+      "zh": "她走进店里，看了看价格，马上又出来了。"
+     },
+     "clip": "1077caaba82efe024bfea4fef35d9838"
+    },
+    {
+     "ctx": "fr.gram.FRP07#5",
+     "tl": "Mon arrière-grand-père naquit dans ce quartier; moi, je suis né à la campagne.",
+     "tr": {
+      "en": "My great-grandfather was born in this neighbourhood; I was born in the countryside.",
+      "de": "Mein Urgroßvater wurde in diesem Viertel geboren; ich bin auf dem Land geboren.",
+      "zh": "我曾祖父出生在这个街区，而我出生在乡下。"
+     },
+     "clip": "4c64ccd0b60f8da005e1f5c7208cdca9"
+    }
+   ],
+   "match": [
+    "(ouvrit|entra|regarda|naquit)(?!\\p{L})"
+   ],
+   "mistake": {
+    "wrong": "Elle entra dans la boutique et a regardé les prix.",
+    "right": "Elle entra dans la boutique et regarda les prix.",
+    "why": {
+     "en": "Two actions in one literary narrative: keep the passé simple.",
+     "de": "Zwei Handlungen in einer literarischen Erzählung: beim Passé simple bleiben.",
+     "zh": "同一段文学叙述中的两个动作，都用简单过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PT10",
+    "label": "passé simple",
+    "text": {
+     "en": "PT10 is reading the forms; here you choose and write them consistently.",
+     "de": "Dort geht es ums Erkennen; hier wählst du und schreibst einheitlich.",
+     "zh": "前者是认读这些形式；这里要选择并前后一致地书写。"
+    }
+   },
+   "note": {
+    "en": "A writer may switch on purpose, e.g. from the past story to a comment about today.",
+    "de": "Bewusster Wechsel ist möglich, etwa von der Erzählung zum Kommentar über heute.",
+    "zh": "作者可有意转换，比如从往事转到对今天的评论。"
+   }
+  }
+ ]
+}

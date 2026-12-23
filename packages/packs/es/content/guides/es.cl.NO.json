@@ -1,0 +1,3469 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.NO",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Nouns and the words around them",
+  "de": "Nomen und ihre Begleiter",
+  "zh": "名词及其修饰语"
+ },
+ "purpose": {
+  "en": "Gender, articles, adjectives, amounts and comparisons: the words that build a noun phrase.",
+  "de": "Genus, Artikel, Adjektive, Mengen und Vergleiche: alles rund ums Nomen.",
+  "zh": "性、冠词、形容词、数量和比较：构成名词短语的一切。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "before a noun",
+    "de": "vor einem Nomen",
+    "zh": "名词前"
+   },
+   {
+    "en": "elsewhere",
+    "de": "sonst",
+    "zh": "其他位置"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "much, very",
+     "de": "viel, sehr",
+     "zh": "很多、很"
+    },
+    {
+     "tl": "mucho / mucha"
+    },
+    {
+     "tl": "muy bien · comer mucho"
+    }
+   ],
+   [
+    {
+     "en": "good",
+     "de": "gut",
+     "zh": "好"
+    },
+    {
+     "tl": "un buen día"
+    },
+    {
+     "tl": "es bueno"
+    }
+   ],
+   [
+    {
+     "en": "great, big",
+     "de": "großartig, groß",
+     "zh": "伟大、大"
+    },
+    {
+     "tl": "un gran día"
+    },
+    {
+     "tl": "una casa grande"
+    }
+   ],
+   [
+    {
+     "en": "first",
+     "de": "erste",
+     "zh": "第一"
+    },
+    {
+     "tl": "el primer día"
+    },
+    {
+     "tl": "el primero"
+    }
+   ],
+   [
+    {
+     "en": "some",
+     "de": "irgendein",
+     "zh": "某个"
+    },
+    {
+     "tl": "algún libro"
+    },
+    {
+     "tl": "alguno de ellos"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES001",
+   "label": "el -o · la -a · -s / -es",
+   "gist": {
+    "en": "Every noun is masculine or feminine, and the article shows which.",
+    "de": "Jedes Nomen ist maskulin oder feminin; der Artikel zeigt es.",
+    "zh": "每个名词分阴阳性，冠词能看出来。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el"
+     },
+     {
+      "slot": {
+       "en": "noun, mostly -o",
+       "de": "Nomen, meist -o",
+       "zh": "名词，多以 -o 结尾"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la"
+     },
+     {
+      "slot": {
+       "en": "noun, mostly -a",
+       "de": "Nomen, meist -a",
+       "zh": "名词，多以 -a 结尾"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "vowel",
+       "de": "Vokal",
+       "zh": "元音"
+      }
+     },
+     {
+      "tl": "+ -s"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "consonant",
+       "de": "Konsonant",
+       "zh": "辅音"
+      }
+     },
+     {
+      "tl": "+ -es"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The plural adds -s or -es: casas, precios, trenes",
+     "de": "Der Plural bekommt -s oder -es: casas, precios, trenes",
+     "zh": "复数加 -s 或 -es：casas、precios、trenes"
+    },
+    {
+     "en": "Many words in -ma are masculine: el problema, el sistema, el programa",
+     "de": "Viele Wörter auf -ma sind maskulin: el problema, el sistema",
+     "zh": "很多 -ma 结尾的词是阳性：el problema、el sistema"
+    },
+    {
+     "en": "Also el mapa, el viaje; learn each noun with its article",
+     "de": "Auch el mapa, el viaje: Lerne jedes Nomen mit Artikel",
+     "zh": "还有 el mapa、el viaje；记名词时连冠词一起记"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES001#1",
+     "tl": "El problema de la fábrica es el sistema antiguo; los nuevos programas llegan en mayo.",
+     "tr": {
+      "en": "The factory's problem is the old system; the new programs arrive in May.",
+      "de": "Das Problem der Fabrik ist das alte System; die neuen Programme kommen im Mai.",
+      "zh": "工厂的问题是系统太旧；新程序五月到。"
+     },
+     "clip": "a58914d7bbb24c8d06c6b7d4294616d4"
+    },
+    {
+     "ctx": "es.gram.ES001#2",
+     "tl": "Hoy los precios de las casas suben, pero los sueldos no.",
+     "tr": {
+      "en": "Today house prices are going up, but wages aren't.",
+      "de": "Heute steigen die Hauspreise, aber die Gehälter nicht.",
+      "zh": "如今房价在涨，工资却没涨。"
+     },
+     "clip": "22fc10b78a9bf83f7020d0d4bc5bb9bd"
+    },
+    {
+     "ctx": "es.gram.ES001#3",
+     "tl": "Este fin de semana vamos al pueblo: el viaje es largo, pero los niños están contentos.",
+     "tr": {
+      "en": "This weekend we're going to the village: the trip is long, but the kids are happy.",
+      "de": "Dieses Wochenende fahren wir ins Dorf: Die Fahrt ist lang, aber die Kinder freuen sich.",
+      "zh": "这个周末我们回村里：路程很长，但孩子们很开心。"
+     },
+     "clip": "8feed8475a8b22150b13a23aa4939610"
+    }
+   ],
+   "match": [
+    "\\b(el|la|los|las)\\b"
+   ],
+   "mistake": {
+    "wrong": "Tengo una problema con la factura.",
+    "right": "Tengo un problema con la factura.",
+    "why": {
+     "en": "problema ends in -a but is masculine.",
+     "de": "problema endet auf -a, ist aber maskulin.",
+     "zh": "problema 虽以 -a 结尾，却是阳性。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES010",
+    "label": "la mano, los lápices",
+    "text": {
+     "en": "The next step: the words that break these patterns.",
+     "de": "Der nächste Schritt: Wörter, die aus dem Muster fallen.",
+     "zh": "下一步：不按这些规律的词。"
+    }
+   },
+   "hook": {
+    "en": "The article is part of the word.",
+    "de": "Der Artikel gehört zum Wort.",
+    "zh": "冠词是单词的一部分。"
+   }
+  },
+  {
+   "unit": "es.gram.ES002",
+   "label": "el / la · un / una",
+   "gist": {
+    "en": "el, la for something known or meant in general; un, una for one of many.",
+    "de": "el, la für Bekanntes und Allgemeines; un, una für irgendeines.",
+    "zh": "el、la 指已知或泛指；un、una 指其中一个。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el / los"
+     },
+     {
+      "slot": {
+       "en": "masculine",
+       "de": "maskulin",
+       "zh": "阳性名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la / las"
+     },
+     {
+      "slot": {
+       "en": "feminine",
+       "de": "feminin",
+       "zh": "阴性名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "un / una / unos / unas"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "General statements keep the article: el café sube de precio",
+     "de": "Allgemeines braucht den Artikel: el café sube de precio",
+     "zh": "泛指时保留冠词：el café sube de precio"
+    },
+    {
+     "en": "An unnamed amount takes none: quiero agua, como pan",
+     "de": "Eine unbestimmte Menge ohne Artikel: quiero agua, como pan",
+     "zh": "不定量时不加冠词：quiero agua、como pan"
+    },
+    {
+     "en": "Feminine words with stressed a- take el, un: el agua, las aguas",
+     "de": "Feminine Wörter mit betontem a- nehmen el, un: el agua, las aguas",
+     "zh": "以重读 a- 开头的阴性词用 el、un：el agua、las aguas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES002#1",
+     "tl": "Ya estoy en el tren. Hay una cafetería, pero el agua cuesta tres euros.",
+     "tr": {
+      "en": "I'm on the train now. There's a café, but the water costs three euros.",
+      "de": "Ich bin schon im Zug. Es gibt ein Bordcafé, aber das Wasser kostet drei Euro.",
+      "zh": "我已经在火车上了。车上有个咖啡车厢，但水要三欧元。"
+     },
+     "clip": "54b5ff8883ae2c4debd14cd05ea5162d"
+    },
+    {
+     "ctx": "es.gram.ES002#2",
+     "tl": "Hola: pedí unos zapatos y unas camisetas, y solo llegó una camiseta.",
+     "tr": {
+      "en": "Hi: I ordered some shoes and some T-shirts, and only one T-shirt arrived.",
+      "de": "Hallo: Ich habe Schuhe und T-Shirts bestellt, und es ist nur ein T-Shirt angekommen.",
+      "zh": "你好：我订了几双鞋和几件 T 恤，结果只到了一件 T 恤。"
+     },
+     "clip": "97906ac05da5831c3889ef9fc4ad2518"
+    },
+    {
+     "ctx": "es.gram.ES002#4",
+     "tl": "El proveedor anuncia que el agua mineral y el café suben de precio en enero.",
+     "tr": {
+      "en": "The supplier announces that mineral water and coffee will go up in price in January.",
+      "de": "Der Lieferant kündigt an, dass Mineralwasser und Kaffee im Januar teurer werden.",
+      "zh": "供应商宣布，矿泉水和咖啡一月份涨价。"
+     },
+     "clip": "66619ba47a7921e14623b4075bd2852b"
+    }
+   ],
+   "match": [
+    "\\b(el|la|los|las|un|una|unos|unas)\\b"
+   ],
+   "mistake": {
+    "wrong": "La agua está muy fría.",
+    "right": "El agua está muy fría.",
+    "why": {
+     "en": "Before a stressed a, the feminine article is el; the word stays feminine.",
+     "de": "Vor betontem a heißt der Artikel el; das Wort bleibt feminin.",
+     "zh": "重读 a 前冠词用 el，但词仍是阴性。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES006",
+    "label": "al, del; el lunes",
+    "text": {
+     "en": "There: where Spanish uses the article with days and body parts.",
+     "de": "Dort: der Artikel bei Wochentagen und Körperteilen.",
+     "zh": "那一条讲星期和身体部位前的冠词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES003",
+   "label": "casa grande",
+   "gist": {
+    "en": "An adjective usually follows its noun and matches it in gender and number.",
+    "de": "Das Adjektiv steht meist nach dem Nomen und passt in Genus und Zahl.",
+    "zh": "形容词通常放在名词后，并与之性数一致。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "-o / -a / -os / -as"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both change together: silla nueva → sillas nuevas, zapato negro → zapatos negros",
+     "de": "Beide ändern sich: silla nueva → sillas nuevas, zapato negro → zapatos negros",
+     "zh": "两者一起变：silla nueva → sillas nuevas，zapato negro → zapatos negros"
+    },
+    {
+     "en": "Adjectives in -e or a consonant have one form for both genders: grande, azul",
+     "de": "Adjektive auf -e oder Konsonant: eine Form für beide Genera",
+     "zh": "以 -e 或辅音结尾的形容词阴阳同形：grande、azul"
+    },
+    {
+     "en": "In the plural: grandes, azules",
+     "de": "Im Plural: grandes, azules",
+     "zh": "复数形式：grandes、azules"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES003#1",
+     "tl": "Mi barrio tiene calles estrechas y una plaza pequeña con árboles muy altos.",
+     "tr": {
+      "en": "My neighbourhood has narrow streets and a small square with very tall trees.",
+      "de": "Mein Viertel hat enge Straßen und einen kleinen Platz mit sehr hohen Bäumen.",
+      "zh": "我住的街区街道狭窄，还有一个小广场，广场上的树非常高。"
+     },
+     "clip": "dc41ebdf6090cb3e824d5c3b3cb53676"
+    },
+    {
+     "ctx": "es.gram.ES003#3",
+     "tl": "Para la semana próxima necesitamos cajas grandes y etiquetas rojas.",
+     "tr": {
+      "en": "For next week we need large boxes and red labels.",
+      "de": "Für nächste Woche brauchen wir große Kisten und rote Etiketten.",
+      "zh": "下周我们需要大箱子和红色标签。"
+     },
+     "clip": "5b02cdfdd4dedcd4fbba5d795555c3ae"
+    },
+    {
+     "ctx": "es.gram.ES003#8",
+     "tl": "Para el sábado quiero comprar unos zapatos negros y una camisa blanca.",
+     "tr": {
+      "en": "For Saturday I want to buy some black shoes and a white shirt.",
+      "de": "Für Samstag möchte ich schwarze Schuhe und ein weißes Hemd kaufen.",
+      "zh": "我想买一双黑鞋和一件白衬衫，周六穿。"
+     },
+     "clip": "fba0e02f6ff315d7d9eb459c4b75408c"
+    }
+   ],
+   "match": [
+    "(estrechas|pequeña|grande|rojas|negros|blanca)"
+   ],
+   "mistake": {
+    "wrong": "Viven en una grande casa.",
+    "right": "Viven en una casa grande.",
+    "why": {
+     "en": "For size, grande goes after the noun; before it, it becomes gran and means great.",
+     "de": "Für die Größe steht grande hinten; davor heißt es gran und meint „großartig“.",
+     "zh": "指大小时 grande 放名词后；放前面要缩成 gran，意思是“很棒、伟大”。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES244",
+    "label": "gran hombre",
+    "text": {
+     "en": "Some adjectives may stand before the noun and then mean something else.",
+     "de": "Manche Adjektive können davor stehen und bedeuten dann anderes.",
+     "zh": "有些形容词放在前面时意思会变。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES244",
+   "label": "gran hombre ≠ hombre grande",
+   "gist": {
+    "en": "A few adjectives change their meaning with their place.",
+    "de": "Einige Adjektive ändern mit der Stellung ihre Bedeutung.",
+    "zh": "少数形容词位置不同，意思不同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pobre perro = poor thing; perro pobre = without money",
+     "de": "pobre perro = armer Kerl; perro pobre = ohne Geld",
+     "zh": "pobre perro：可怜的狗；perro pobre：没钱的"
+    },
+    {
+     "en": "antiguo mercado = former; mercado antiguo = old",
+     "de": "antiguo mercado = ehemalig; mercado antiguo = alt",
+     "zh": "antiguo mercado：原来的市场；mercado antiguo：古老的市场"
+    },
+    {
+     "en": "el mismo modelo = the same; la única tienda = the only one",
+     "de": "el mismo modelo = dasselbe; la única tienda = der einzige Laden",
+     "zh": "el mismo modelo：同一款；la única tienda：唯一的店"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES244#2",
+     "tl": "El pobre perro estaba mojado y temblaba de frío bajo la lluvia.",
+     "tr": {
+      "en": "The poor dog was wet and shivering with cold in the rain.",
+      "de": "Der arme Hund war nass und zitterte im Regen vor Kälte.",
+      "zh": "那只可怜的狗浑身湿透，在雨里冻得发抖。"
+     },
+     "clip": "8d9a9f815dd677fedcf0d1c99860bab1"
+    },
+    {
+     "ctx": "es.gram.ES244#3",
+     "tl": "El antiguo mercado del barrio se convertirá en una biblioteca.",
+     "tr": {
+      "en": "The neighbourhood's former market will be turned into a library.",
+      "de": "Die ehemalige Markthalle des Viertels wird zu einer Bibliothek umgebaut.",
+      "zh": "这个街区以前的市场将被改建成图书馆。"
+     },
+     "clip": "3c2bd59698f0302fc1d001cc56f6f561"
+    },
+    {
+     "ctx": "es.gram.ES244#5",
+     "tl": "No te preocupes, es un simple cambio de horario.",
+     "tr": {
+      "en": "Don't worry, it's just a change of schedule.",
+      "de": "Keine Sorge, es ist nur eine Änderung des Zeitplans.",
+      "zh": "别担心，只是改一下时间安排而已。"
+     },
+     "clip": "38247a0da4662a78ead7407d5c1d2d63"
+    }
+   ],
+   "match": [
+    "(pobre|antiguo|simple|\\bgran\\b)"
+   ],
+   "mistake": {
+    "wrong": "Fue un grande día para todos.",
+    "right": "Fue un gran día para todos.",
+    "why": {
+     "en": "Before a singular noun grande shortens to gran.",
+     "de": "Vor einem Nomen im Singular wird grande zu gran.",
+     "zh": "在单数名词前，grande 缩为 gran。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES003",
+    "label": "casa grande",
+    "text": {
+     "en": "After the noun the adjective keeps its plain, literal sense.",
+     "de": "Nach dem Nomen behält das Adjektiv den wörtlichen Sinn.",
+     "zh": "放在名词后是字面意思。"
+    }
+   },
+   "hook": {
+    "en": "Before: how you see it. After: what kind it is.",
+    "de": "Davor: wie man es sieht. Danach: welche Art es ist.",
+    "zh": "前面是评价，后面是分类。"
+   }
+  },
+  {
+   "unit": "es.gram.ES005",
+   "label": "mi · tu · su · nuestro",
+   "gist": {
+    "en": "Short words for “my, your, his” that match the thing owned.",
+    "de": "Kurze Wörter für „mein, dein, sein“, passend zum Besitz.",
+    "zh": "表示“我的、你的、他的”，与所属物一致。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mi / tu / su"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "mis / tus / sus"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nuestro, -a, -os, -as"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The number follows the thing: mi madre, mis padres",
+     "de": "Die Zahl richtet sich nach dem Besitz: mi madre, mis padres",
+     "zh": "数随所属物：mi madre、mis padres"
+    },
+    {
+     "en": "nuestro and vuestro also change for gender: nuestra casa",
+     "de": "nuestro und vuestro passen auch im Genus: nuestra casa",
+     "zh": "nuestro、vuestro 还随性变化：nuestra casa"
+    },
+    {
+     "en": "su can be his, her, their or your (usted); add de él, de usted if unclear",
+     "de": "su: sein, ihr oder Ihr; notfalls de él, de usted ergänzen",
+     "zh": "su 可指他的、她的、他们的、您的；不清楚时加 de él、de usted"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES005#9",
+     "tl": "Mañana es el cumpleaños de mi madre y vamos a comer todos juntos.",
+     "tr": {
+      "en": "Tomorrow is my mother's birthday and we are all going to eat together.",
+      "de": "Morgen hat meine Mutter Geburtstag, und wir essen alle zusammen.",
+      "zh": "明天是我妈妈的生日，我们全家一起吃饭。"
+     },
+     "clip": "f14c91fb9d4f4e72fb4412527c8eb23e"
+    },
+    {
+     "ctx": "es.gram.ES005#11",
+     "tl": "Nuestro jefe vuelve de vacaciones el lunes y quiere vernos a todos.",
+     "tr": {
+      "en": "Our boss is back from holiday on Monday and wants to see all of us.",
+      "de": "Unser Chef kommt am Montag aus dem Urlaub zurück und möchte uns alle sehen.",
+      "zh": "我们的老板周一休假回来，想见我们所有人。"
+     },
+     "clip": "15c52a2d3d1777160110af0c9e714a81"
+    },
+    {
+     "ctx": "es.gram.ES005#12",
+     "tl": "Mis padres viven en Sevilla y su casa tiene un patio muy bonito.",
+     "tr": {
+      "en": "My parents live in Seville and their house has a very pretty courtyard.",
+      "de": "Meine Eltern wohnen in Sevilla, und ihr Haus hat einen sehr schönen Innenhof.",
+      "zh": "我父母住在塞维利亚，他们家有一个很漂亮的院子。"
+     },
+     "clip": "be1634f32068ffc6dbd2f4e5e07b7d46"
+    }
+   ],
+   "match": [
+    "\\b(mi|mis|tu|tus|su|sus|nuestro|nuestra)\\b"
+   ],
+   "mistake": {
+    "wrong": "Mis hermana vive en Sevilla.",
+    "right": "Mi hermana vive en Sevilla.",
+    "why": {
+     "en": "One sister, so the singular mi.",
+     "de": "Eine Schwester, also Singular: mi.",
+     "zh": "只有一个姐妹，用单数 mi。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES011",
+    "label": "el mío, un amigo mío",
+    "text": {
+     "en": "The long forms go after the noun or stand alone.",
+     "de": "Die langen Formen stehen nach dem Nomen oder allein.",
+     "zh": "长形式放在名词后或单独使用。"
+    }
+   },
+   "note": {
+    "en": "vuestro belongs to vosotros, used in Spain. In Latin America “your” for several people is su.",
+    "de": "vuestro gehört zu vosotros (Spanien). In Lateinamerika heißt „euer“ su.",
+    "zh": "vuestro 对应西班牙的 vosotros。拉美对多人说“你们的”用 su。"
+   }
+  },
+  {
+   "unit": "es.gram.ES004",
+   "label": "este · ese · aquel",
+   "gist": {
+    "en": "Three distances: near me, near you, far from both.",
+    "de": "Drei Entfernungen: bei mir, bei dir, weit von beiden.",
+    "zh": "三种距离：近我、近你、离双方都远。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "este / esta / estos / estas"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ese / esa / esos / esas"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "aquel / aquella, aquellos / -as"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "este invierno, esta chaqueta: here or now",
+     "de": "este invierno, esta chaqueta: hier oder jetzt",
+     "zh": "este invierno、esta chaqueta：这里、现在"
+    },
+    {
+     "en": "ese: near the listener, or just mentioned",
+     "de": "ese: beim Gegenüber oder eben erwähnt",
+     "zh": "ese：靠近听者，或刚提到的"
+    },
+    {
+     "en": "aquel: over there, or long ago: aquel verano",
+     "de": "aquel: dort drüben oder lange her: aquel verano",
+     "zh": "aquel：远处或很久以前：aquel verano"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES004#1",
+     "tl": "Hola: me gusta esta chaqueta, pero esa de la foto es más barata. ¿Tienen aquella azul?",
+     "tr": {
+      "en": "Hello: I like this jacket, but that one in the photo is cheaper. Do you have that blue one over there?",
+      "de": "Hallo: Mir gefällt diese Jacke, aber die auf dem Foto ist billiger. Haben Sie die blaue dort drüben?",
+      "zh": "你好：我喜欢这件夹克，不过照片上那件更便宜。你们有远处那件蓝色的吗？"
+     },
+     "clip": "f3ba913110b6c84577124113fb1bc8ca"
+    },
+    {
+     "ctx": "es.gram.ES004#4",
+     "tl": "Quiero estas cajas de aquí y esas que tiene usted ahí, por favor.",
+     "tr": {
+      "en": "I'd like these boxes here and those ones you have there, please.",
+      "de": "Ich möchte diese Kisten hier und die, die Sie da haben, bitte.",
+      "zh": "我要这儿的这些箱子，还有您那儿的那些，谢谢。"
+     },
+     "clip": "ff517f3fc9717b43ff48d0f41ad20ea0"
+    },
+    {
+     "ctx": "es.gram.ES004#5",
+     "tl": "¿Esta máquina o aquella del fondo? Esa que dices está rota.",
+     "tr": {
+      "en": "This machine or that one at the back? The one you mean is broken.",
+      "de": "Diese Maschine oder die dort hinten? Die, die du meinst, ist kaputt.",
+      "zh": "这台机器还是最里面那台？你说的那台坏了。"
+     },
+     "clip": "acee2969cd6fa35b83efe7f45b12b13d"
+    }
+   ],
+   "match": [
+    "\\b(este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella)\\b"
+   ],
+   "mistake": {
+    "wrong": "Quiero esto camisa, por favor.",
+    "right": "Quiero esta camisa, por favor.",
+    "why": {
+     "en": "Before a noun use este / esta; esto stands alone for a thing not named.",
+     "de": "Vor einem Nomen steht este / esta; esto steht allein.",
+     "zh": "名词前用 este / esta；esto 只能单独用。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES403",
+    "label": "aquí · ahí · allí",
+    "text": {
+     "en": "The same three distances, but for places.",
+     "de": "Dieselben drei Stufen, aber für Orte.",
+     "zh": "同样的三级距离，但指地点。"
+    }
+   },
+   "note": {
+    "en": "In everyday speech, especially in Latin America, ese often covers what aquel does.",
+    "de": "Im Alltag, besonders in Lateinamerika, übernimmt ese oft die Rolle von aquel.",
+    "zh": "日常口语中，尤其在拉美，ese 常代替 aquel。"
+   }
+  },
+  {
+   "unit": "es.gram.ES403",
+   "label": "aquí · ahí · allí",
+   "gist": {
+    "en": "Here, there near you, and over there.",
+    "de": "Hier, da bei dir und dort drüben.",
+    "zh": "这里、你那里、那边。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aquí"
+     },
+     {
+      "tl": "≈"
+     },
+     {
+      "tl": "este"
+     }
+    ],
+    [
+     {
+      "tl": "ahí"
+     },
+     {
+      "tl": "≈"
+     },
+     {
+      "tl": "ese"
+     }
+    ],
+    [
+     {
+      "tl": "allí"
+     },
+     {
+      "tl": "≈"
+     },
+     {
+      "tl": "aquel"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "aquí: where the speaker is",
+     "de": "aquí: beim Sprecher",
+     "zh": "aquí：说话人所在处"
+    },
+    {
+     "en": "ahí: close by, often by the listener",
+     "de": "ahí: in der Nähe, oft beim Gegenüber",
+     "zh": "ahí：不远处，常在听者身边"
+    },
+    {
+     "en": "allí: far from both, or a place you mentioned",
+     "de": "allí: weit von beiden oder ein erwähnter Ort",
+     "zh": "allí：离双方都远，或提到过的地方"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES403#1",
+     "tl": "Aquí le envío la lista de precios que nos pidió ayer.",
+     "tr": {
+      "en": "Here is the price list you asked us for yesterday.",
+      "de": "Hier schicke ich Ihnen die Preisliste, um die Sie uns gestern gebeten haben.",
+      "zh": "这是您昨天向我们要的价目表，现发给您。"
+     },
+     "clip": "806cb1b7b604dad3796499bc237aba8f"
+    },
+    {
+     "ctx": "es.gram.ES403#2",
+     "tl": "La caja rota está ahí, al lado de tu mesa; ¿la ves?",
+     "tr": {
+      "en": "The broken box is there, next to your desk; can you see it?",
+      "de": "Die kaputte Kiste steht da, neben deinem Tisch; siehst du sie?",
+      "zh": "那个破箱子就在那儿，你桌子旁边，看到了吗？"
+     },
+     "clip": "91663cf6e91ebcb4ee55ccda3dab4469"
+    },
+    {
+     "ctx": "es.gram.ES403#3",
+     "tl": "¿Ves aquel edificio alto? Allí trabajaba yo antes.",
+     "tr": {
+      "en": "Do you see that tall building over there? I used to work there.",
+      "de": "Siehst du das hohe Gebäude dort drüben? Dort habe ich früher gearbeitet.",
+      "zh": "你看到那边那栋高楼了吗？我以前在那里工作。"
+     },
+     "clip": "f897c38f0d1c5be1885310c473e654a0"
+    }
+   ],
+   "match": [
+    "(aquí|ahí|allí)"
+   ],
+   "mistake": {
+    "wrong": "Ven, siéntate en aquí.",
+    "right": "Ven, siéntate aquí.",
+    "why": {
+     "en": "These adverbs already mean “in this place”: no en before them.",
+     "de": "Diese Adverbien heißen schon „an diesem Ort“: kein en davor.",
+     "zh": "这些副词本身就含“在某处”，前面不加 en。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES004",
+    "label": "este · ese · aquel",
+    "text": {
+     "en": "Those point at a noun; these say where.",
+     "de": "Jene zeigen auf ein Nomen; diese sagen wo.",
+     "zh": "那组指事物，这组说地点。"
+    }
+   },
+   "note": {
+    "en": "Much of Latin America also says acá and allá, and uses ahí widely.",
+    "de": "In weiten Teilen Lateinamerikas sagt man auch acá und allá, und ahí sehr breit.",
+    "zh": "拉美很多地方也说 acá、allá，ahí 用得很广。"
+   }
+  },
+  {
+   "unit": "es.gram.ES006",
+   "label": "al · del · el lunes",
+   "gist": {
+    "en": "a + el and de + el merge; days and body parts take the article.",
+    "de": "a + el und de + el verschmelzen; Tage und Körperteile mit Artikel.",
+    "zh": "a + el、de + el 要缩合；星期和身体部位前用冠词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a + el"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "al"
+     }
+    ],
+    [
+     {
+      "tl": "de + el"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "del"
+     }
+    ],
+    [
+     {
+      "tl": "el / los"
+     },
+     {
+      "slot": {
+       "en": "weekday",
+       "de": "Wochentag",
+       "zh": "星期几"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me duele la / el"
+     },
+     {
+      "slot": {
+       "en": "body part",
+       "de": "Körperteil",
+       "zh": "身体部位"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "el lunes = on Monday; los lunes = on Mondays; no en",
+     "de": "el lunes = am Montag; los lunes = montags; ohne en",
+     "zh": "el lunes 是周一那天，los lunes 是每周一，都不加 en"
+    },
+    {
+     "en": "me duele la cabeza, not my head",
+     "de": "me duele la cabeza, ohne „mein“",
+     "zh": "me duele la cabeza，不说“我的头”"
+    },
+    {
+     "en": "Jobs after ser have no article: es enfermero; also hablo inglés",
+     "de": "Berufe nach ser ohne Artikel: es enfermero; auch hablo inglés",
+     "zh": "ser 后的职业不加冠词：es enfermero；hablo inglés 也不加"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES006#2",
+     "tl": "Los paquetes salen del almacén el lunes y llegan al cliente el miércoles.",
+     "tr": {
+      "en": "The parcels leave the warehouse on Monday and reach the customer on Wednesday.",
+      "de": "Die Pakete verlassen das Lager am Montag und kommen am Mittwoch beim Kunden an.",
+      "zh": "包裹周一从仓库发出，周三送到客户手中。"
+     },
+     "clip": "6eb9c5f86b99aba4a175fc4e74f1424c"
+    },
+    {
+     "ctx": "es.gram.ES006#3",
+     "tl": "Me encanta el té japonés, pero después de tres tazas me duele la cabeza.",
+     "tr": {
+      "en": "I love Japanese tea, but after three cups I get a headache.",
+      "de": "Ich liebe japanischen Tee, aber nach drei Tassen bekomme ich Kopfschmerzen.",
+      "zh": "我很喜欢日本茶，但喝三杯之后就头疼。"
+     },
+     "clip": "b75c09c7614af80673d2d5b230dd9694"
+    },
+    {
+     "ctx": "es.gram.ES006#4",
+     "tl": "¡Hola! El martes vuelvo del viaje y el jueves voy al médico, que me duele la espalda.",
+     "tr": {
+      "en": "Hi! I get back from the trip on Tuesday and on Thursday I'm going to the doctor, because my back hurts.",
+      "de": "Hallo! Am Dienstag komme ich von der Reise zurück, und am Donnerstag gehe ich zum Arzt, weil mir der Rücken wehtut.",
+      "zh": "嗨！我周二出差回来，周四去看医生，因为我背疼。"
+     },
+     "clip": "1813c63f5356a3cb6efb2eaf1f5cb28a"
+    }
+   ],
+   "match": [
+    "(\\bal\\b|del|el lunes|el martes|la cabeza|la espalda)"
+   ],
+   "mistake": {
+    "wrong": "Vuelvo a el trabajo mañana.",
+    "right": "Vuelvo al trabajo mañana.",
+    "why": {
+     "en": "a followed by el always becomes al.",
+     "de": "a vor el wird immer al.",
+     "zh": "a 后接 el 一定缩成 al。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES005",
+    "label": "mi, tu, su",
+    "text": {
+     "en": "With body parts Spanish takes the article, not the possessive.",
+     "de": "Bei Körperteilen steht der Artikel, nicht das Possessivwort.",
+     "zh": "说身体部位用冠词，不用物主词。"
+    }
+   },
+   "note": {
+    "en": "A job with a description takes un: es un médico excelente.",
+    "de": "Mit Beschreibung steht un: es un médico excelente.",
+    "zh": "职业带修饰语时可加 un：es un médico excelente。"
+   }
+  },
+  {
+   "unit": "es.gram.ES007",
+   "label": "mucho · poco · todo · cada",
+   "gist": {
+    "en": "Words for how much: most change to match a noun; before an adjective they don’t.",
+    "de": "Mengenwörter: beim Nomen meist angeglichen, vor Adjektiven unverändert.",
+    "zh": "表数量的词：修饰名词多要配合，修饰形容词不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mucho / poco / demasiado"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "bastante(s)"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cada"
+     },
+     {
+      "tl": "+"
+     },
+     {
+      "slot": {
+       "en": "singular noun",
+       "de": "Nomen im Singular",
+       "zh": "单数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "todo/a(s) + el, la…"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "They agree with the noun: mucha lluvia, muchas personas, pocas tiendas",
+     "de": "Sie passen sich dem Nomen an: mucha lluvia, muchas personas, pocas tiendas",
+     "zh": "随名词变化：mucha lluvia、muchas personas、pocas tiendas"
+    },
+    {
+     "en": "cada never changes: cada vecino, cada casa",
+     "de": "cada bleibt immer gleich: cada vecino, cada casa",
+     "zh": "cada 不变化：cada vecino、cada casa"
+    },
+    {
+     "en": "otro takes no un: otro café",
+     "de": "otro ohne un: otro café (noch ein Kaffee)",
+     "zh": "otro 前不加 un：otro café"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES007#1",
+     "tl": "Buenos días, señora Navarro. ¿Tiene usted mucho trabajo esta semana? Yo tengo demasiadas reuniones.",
+     "tr": {
+      "en": "Good morning, Mrs Navarro. Do you have a lot of work this week? I have too many meetings.",
+      "de": "Guten Morgen, Frau Navarro. Haben Sie diese Woche viel Arbeit? Ich habe zu viele Besprechungen.",
+      "zh": "早上好，Navarro 女士。您这周工作多吗？我的会太多了。"
+     },
+     "clip": "94d4f843dd68aa8e92acf5608b4ca8ae"
+    },
+    {
+     "ctx": "es.gram.ES007#4",
+     "tl": "Mañana habrá mucha lluvia en el norte y poco sol en todas las regiones del país.",
+     "tr": {
+      "en": "Tomorrow there will be a lot of rain in the north and little sun in all regions of the country.",
+      "de": "Morgen gibt es viel Regen im Norden und wenig Sonne in allen Regionen des Landes.",
+      "zh": "明天北部有大量降雨，全国各地区日照都很少。"
+     },
+     "clip": "8ffb97b7a11a430fd814553a7d57cce8"
+    },
+    {
+     "ctx": "es.gram.ES007#5",
+     "tl": "En mi calle hay pocas tiendas, pero cada vecino conoce a todos los demás.",
+     "tr": {
+      "en": "There are few shops on my street, but every neighbour knows all the others.",
+      "de": "In meiner Straße gibt es wenige Läden, aber jeder Nachbar kennt alle anderen.",
+      "zh": "我住的那条街商店很少，但每个邻居都认识其他所有人。"
+     },
+     "clip": "c3c7c6be3be777583ee35f8291b6f157"
+    }
+   ],
+   "match": [
+    "(much[oa]s?|poc[oa]s?|cada|demasiad)"
+   ],
+   "mistake": {
+    "wrong": "Había mucho personas en la terraza.",
+    "right": "Había muchas personas en la terraza.",
+    "why": {
+     "en": "Before a noun mucho agrees: personas is feminine plural.",
+     "de": "Vor dem Nomen passt sich mucho an: personas ist feminin Plural.",
+     "zh": "名词前 mucho 要配合：personas 是阴性复数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES402",
+    "label": "muy / mucho",
+    "text": {
+     "en": "Before an adjective use muy, not mucho.",
+     "de": "Vor einem Adjektiv steht muy, nicht mucho.",
+     "zh": "形容词前用 muy，不用 mucho。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES402",
+   "label": "muy / mucho · bien / bueno",
+   "gist": {
+    "en": "muy goes with qualities, mucho with amounts; bien says how, bueno what kind.",
+    "de": "muy: Eigenschaft, mucho: Menge; bien: wie, bueno: was für ein.",
+    "zh": "muy 修饰性质，mucho 表数量；bien 说怎样，bueno 说事物好。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "muy"
+     },
+     {
+      "slot": {
+       "en": "adjective, adverb",
+       "de": "Adjektiv, Adverb",
+       "zh": "形容词、副词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "mucho"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "bien / mal"
+     }
+    ],
+    [
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "noun is",
+       "de": "Nomen ist",
+       "zh": "名词是"
+      }
+     },
+     {
+      "tl": "bueno / malo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "muy bueno, muy bien, but mucho mejor and mucho dinero",
+     "de": "muy bueno, muy bien, aber mucho mejor und mucho dinero",
+     "zh": "muy bueno、muy bien，但说 mucho mejor、mucho dinero"
+    },
+    {
+     "en": "comimos mucho: after a verb, mucho",
+     "de": "comimos mucho: nach dem Verb mucho",
+     "zh": "comimos mucho：动词后用 mucho"
+    },
+    {
+     "en": "estar bien = to be well or fine; ser bueno = to be good",
+     "de": "estar bien = gut gehen, in Ordnung; ser bueno = gut sein",
+     "zh": "estar bien：身体好、没问题；ser bueno：质量或人品好"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES402#1",
+     "tl": "Este año las ventas van muy bien, según el informe del banco.",
+     "tr": {
+      "en": "This year sales are going very well, according to the bank's report.",
+      "de": "Laut dem Bericht der Bank laufen die Verkäufe dieses Jahr sehr gut.",
+      "zh": "根据银行的报告，今年的销售情况非常好。"
+     },
+     "clip": "1990b85dcd8f54492e7932a6621d7886"
+    },
+    {
+     "ctx": "es.gram.ES402#2",
+     "tl": "El domingo comimos mucho en casa de la abuela y luego dormimos la siesta.",
+     "tr": {
+      "en": "On Sunday we ate a lot at grandma's and then had a nap.",
+      "de": "Am Sonntag haben wir bei Oma viel gegessen und danach Mittagsschlaf gehalten.",
+      "zh": "星期天我们在奶奶家吃了很多，然后睡了个午觉。"
+     },
+     "clip": "90c9f86da44662236561a13673ad0277"
+    },
+    {
+     "ctx": "es.gram.ES402#5",
+     "tl": "Las zapatillas son muy cómodas, pero cuestan mucho dinero.",
+     "tr": {
+      "en": "The trainers are very comfortable, but they cost a lot of money.",
+      "de": "Die Turnschuhe sind sehr bequem, aber sie kosten viel Geld.",
+      "zh": "这双运动鞋很舒服，但是要花很多钱。"
+     },
+     "clip": "b706b486fd72ecad599179203830b4b7"
+    }
+   ],
+   "match": [
+    "(muy|mucho|bien|bueno)"
+   ],
+   "mistake": {
+    "wrong": "El vino está mucho bueno.",
+    "right": "El vino está muy bueno.",
+    "why": {
+     "en": "Before an adjective: muy.",
+     "de": "Vor einem Adjektiv steht muy.",
+     "zh": "形容词前用 muy。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES007",
+    "label": "mucho, mucha, muchos",
+    "text": {
+     "en": "mucho before a noun changes its ending.",
+     "de": "Vor einem Nomen ändert mucho die Endung.",
+     "zh": "名词前的 mucho 要变词尾。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES008",
+   "label": "un · buen · gran · cien",
+   "gist": {
+    "en": "Some words lose their end right before a noun.",
+    "de": "Manche Wörter verlieren direkt vor dem Nomen ihr Ende.",
+    "zh": "有些词紧挨名词时要去掉词尾。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "buen / mal / primer / tercer"
+     },
+     {
+      "slot": {
+       "en": "masc. singular",
+       "de": "mask. Singular",
+       "zh": "阳性单数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "un / algún / ningún"
+     },
+     {
+      "slot": {
+       "en": "masc. singular",
+       "de": "mask. Singular",
+       "zh": "阳性单数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "gran"
+     },
+     {
+      "slot": {
+       "en": "singular noun",
+       "de": "Nomen im Singular",
+       "zh": "单数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cien"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "buen amigo, but buena amiga and amigo bueno",
+     "de": "buen amigo, aber buena amiga und amigo bueno",
+     "zh": "buen amigo，但说 buena amiga、amigo bueno"
+    },
+    {
+     "en": "gran works for both genders: un gran horno, una gran idea",
+     "de": "gran für beide Genera: un gran horno, una gran idea",
+     "zh": "gran 阴阳通用：un gran horno、una gran idea"
+    },
+    {
+     "en": "cien cajas, cien mil; with more units ciento: ciento dos",
+     "de": "cien cajas, cien mil; mit Zehnern und Einern: ciento dos",
+     "zh": "cien cajas、cien mil；后接个位十位用 ciento：ciento dos"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES008#1",
+     "tl": "Javier es un buen amigo: el primer día en la ciudad me enseñó todo el barrio.",
+     "tr": {
+      "en": "Javier is a good friend: on my first day in the city he showed me the whole neighbourhood.",
+      "de": "Javier ist ein guter Freund: Am ersten Tag in der Stadt hat er mir das ganze Viertel gezeigt.",
+      "zh": "Javier 是个好朋友：我到城里的第一天，他带我逛遍了整个街区。"
+     },
+     "clip": "4da61bf99f46be077f439000d36568fe"
+    },
+    {
+     "ctx": "es.gram.ES008#3",
+     "tl": "Este horno es un gran producto y no tiene ningún defecto; lo recomiendo.",
+     "tr": {
+      "en": "This oven is a great product and has no defects at all; I recommend it.",
+      "de": "Dieser Ofen ist ein großartiges Produkt und hat keinen einzigen Mangel; ich empfehle ihn.",
+      "zh": "这台烤箱是一款很棒的产品，没有任何缺陷；我推荐它。"
+     },
+     "clip": "c46a5a476ccb071053174d5b158f10ed"
+    },
+    {
+     "ctx": "es.gram.ES008#4",
+     "tl": "El tercer camión llega mañana con cien cajas; el primero ya está aquí.",
+     "tr": {
+      "en": "The third lorry arrives tomorrow with a hundred boxes; the first one is already here.",
+      "de": "Der dritte Lkw kommt morgen mit hundert Kisten; der erste ist schon da.",
+      "zh": "第三辆卡车明天带着一百箱货到；第一辆已经到了。"
+     },
+     "clip": "8108ad4d34988900849f1088f7dd9669"
+    }
+   ],
+   "match": [
+    "(buen|gran|ningún|primer|tercer|cien)"
+   ],
+   "mistake": {
+    "wrong": "Hoy es el primero día de clase.",
+    "right": "Hoy es el primer día de clase.",
+    "why": {
+     "en": "Before a masculine singular noun primero becomes primer.",
+     "de": "Vor maskulinem Nomen im Singular wird primero zu primer.",
+     "zh": "阳性单数名词前 primero 变 primer。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES003",
+    "label": "casa grande",
+    "text": {
+     "en": "After the noun the full form returns: un día grande, un amigo bueno.",
+     "de": "Nach dem Nomen steht wieder die volle Form: un amigo bueno.",
+     "zh": "放在名词后用完整形式：un amigo bueno。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES009",
+   "label": "más … que · tan … como",
+   "gist": {
+    "en": "To compare: more, less, just as, and the most.",
+    "de": "Vergleichen: mehr, weniger, genauso und am meisten.",
+    "zh": "比较：更、不如、一样、最。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "más / menos"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que"
+     }
+    ],
+    [
+     {
+      "tl": "tan"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "como"
+     }
+    ],
+    [
+     {
+      "tl": "el / la más"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "de"
+     }
+    ],
+    [
+     {
+      "tl": "mejor · peor · mayor · menor"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cheaper than: más barato que; as dear as: tan caro como; the best: el mejor",
+     "de": "billiger als: más barato que; so teuer wie: tan caro como; der beste: el mejor",
+     "zh": "比……便宜：más barato que；和……一样贵：tan caro como；最好的：el mejor"
+    },
+    {
+     "en": "good → better is mejor, bad → worse is peor",
+     "de": "gut → besser: mejor; schlecht → schlechter: peor",
+     "zh": "更好说 mejor，更差说 peor"
+    },
+    {
+     "en": "Before a number: más de dos euros",
+     "de": "Vor einer Zahl: más de dos euros",
+     "zh": "数字前用 más de：más de dos euros"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES009#1",
+     "tl": "Oye, el correo del proveedor dice que el precio nuevo es más barato que el de enero.",
+     "tr": {
+      "en": "Hey, the supplier's email says the new price is cheaper than the one in January.",
+      "de": "Du, in der E-Mail des Lieferanten steht, dass der neue Preis günstiger ist als der vom Januar.",
+      "zh": "哎，供应商的邮件说新价格比一月份的便宜。"
+     },
+     "clip": "b7b5294c7a9c162b458558973a6d72a1"
+    },
+    {
+     "ctx": "es.gram.ES009#7",
+     "tl": "Este restaurante es tan caro como el otro, pero la comida es mejor.",
+     "tr": {
+      "en": "This restaurant is as expensive as the other one, but the food is better.",
+      "de": "Dieses Restaurant ist genauso teuer wie das andere, aber das Essen ist besser.",
+      "zh": "这家餐厅和另一家一样贵，但菜更好吃。"
+     },
+     "clip": "08641969e31a39cb19361cb96d08c0eb"
+    },
+    {
+     "ctx": "es.gram.ES009#8",
+     "tl": "Para mí, el viernes es el mejor día de la semana.",
+     "tr": {
+      "en": "For me, Friday is the best day of the week.",
+      "de": "Für mich ist Freitag der beste Tag der Woche.",
+      "zh": "对我来说，星期五是一周中最好的一天。"
+     },
+     "clip": "5977df8eb2550c18c2fa3cbc24d26e71"
+    }
+   ],
+   "match": [
+    "(más|tan|mejor)"
+   ],
+   "mistake": {
+    "wrong": "Este restaurante es más mejor que el otro.",
+    "right": "Este restaurante es mejor que el otro.",
+    "why": {
+     "en": "mejor already means “more good”.",
+     "de": "mejor heißt schon „besser“; más ist zu viel.",
+     "zh": "mejor 本身就是“更好”，不能再加 más。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES014",
+    "label": "más de lo que",
+    "text": {
+     "en": "Comparing with a whole clause needs de lo que.",
+     "de": "Vor einem ganzen Satz braucht man de lo que.",
+     "zh": "与整个句子比较时要用 de lo que。"
+    }
+   },
+   "note": {
+    "en": "más bueno and más grande exist for kindness and physical size in everyday speech.",
+    "de": "más bueno (gutherzig) und más grande (körperlich größer) sind im Alltag üblich.",
+    "zh": "口语中 más bueno（更善良）、más grande（个头更大）是可以说的。"
+   }
+  },
+  {
+   "unit": "es.gram.ES010",
+   "label": "la mano · el día · lápices",
+   "gist": {
+    "en": "Common words that break the usual gender and plural patterns.",
+    "de": "Häufige Wörter gegen die üblichen Genus- und Pluralmuster.",
+    "zh": "几个不按常规变性、变复数的常用词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "la mano · el día · el mapa"
+     }
+    ],
+    [
+     {
+      "tl": "-z"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-ces"
+     }
+    ],
+    [
+     {
+      "tl": "joven · examen"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "jóvenes · exámenes"
+     }
+    ],
+    [
+     {
+      "tl": "el lunes"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "los lunes"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "la mano is feminine although it ends in -o",
+     "de": "la mano ist feminin trotz -o",
+     "zh": "la mano 以 -o 结尾却是阴性"
+    },
+    {
+     "en": "Final z turns into c in the plural: lápiz → lápices, vez → veces",
+     "de": "Auslautendes z wird im Plural c: lápiz → lápices, vez → veces",
+     "zh": "词尾 z 复数变 c：lápiz → lápices，vez → veces"
+    },
+    {
+     "en": "The stress stays on the same syllable, so an accent may appear",
+     "de": "Die Betonung bleibt, darum kommt manchmal ein Akzent dazu",
+     "zh": "重读音节不变，所以有时要添上重音符号"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES010#3",
+     "tl": "¡Mira la noticia! Dicen que este año los exámenes van a ser más fáciles.",
+     "tr": {
+      "en": "Look at the news! They say the exams are going to be easier this year.",
+      "de": "Schau dir die Nachricht an! Es heißt, die Prüfungen werden dieses Jahr leichter.",
+      "zh": "快看这条新闻！说今年的考试会更简单。"
+     },
+     "clip": "50194410483c23e446bae863faecc8d6"
+    },
+    {
+     "ctx": "es.gram.ES010#4",
+     "tl": "Buenos días, quería pedir cita porque me duele la mano derecha desde el lunes.",
+     "tr": {
+      "en": "Good morning, I would like to make an appointment because my right hand has been hurting since Monday.",
+      "de": "Guten Morgen, ich möchte einen Termin vereinbaren, weil mir seit Montag die rechte Hand wehtut.",
+      "zh": "早上好，我想预约一下，因为我的右手从星期一开始就疼。"
+     },
+     "clip": "f4745a45a4f40c5a60ac6602780726b3"
+    },
+    {
+     "ctx": "es.gram.ES010#5",
+     "tl": "Compré dos lápices para dibujar y los dos se rompieron el primer día.",
+     "tr": {
+      "en": "I bought two pencils for drawing and both of them broke on the first day.",
+      "de": "Ich habe zwei Zeichenstifte gekauft, und beide sind am ersten Tag kaputtgegangen.",
+      "zh": "我买了两支画画用的铅笔，第一天两支就都断了。"
+     },
+     "clip": "27dbe998997c3371ab39559031188100"
+    }
+   ],
+   "match": [
+    "(mano|lápices|exámenes)"
+   ],
+   "mistake": {
+    "wrong": "Me duelen los manos.",
+    "right": "Me duelen las manos.",
+    "why": {
+     "en": "mano is feminine: la mano, las manos.",
+     "de": "mano ist feminin: la mano, las manos.",
+     "zh": "mano 是阴性：la mano、las manos。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES001",
+    "label": "el -o, la -a",
+    "text": {
+     "en": "There the regular pattern these words leave.",
+     "de": "Dort das regelmäßige Muster, aus dem diese Wörter fallen.",
+     "zh": "那一条是一般规律，这些是例外。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES011",
+   "label": "mío · tuyo · suyo · nuestro",
+   "gist": {
+    "en": "Long forms for “mine, yours” and “a friend of mine”.",
+    "de": "Lange Formen für „meiner, deiner“ und „ein Freund von mir“.",
+    "zh": "表示“我的那个”“我的一个朋友”的长形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el / la"
+     },
+     {
+      "slot": {
+       "en": "mío, tuyo, suyo…",
+       "de": "mío, tuyo, suyo …",
+       "zh": "mío、tuyo、suyo 等"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "un / una"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "mío / mía"
+     }
+    ],
+    [
+     {
+      "tl": "ser"
+     },
+     {
+      "slot": {
+       "en": "mío, nuestro…",
+       "de": "mío, nuestro …",
+       "zh": "mío、nuestro 等"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "They agree with the thing: la culpa es nuestra",
+     "de": "Sie passen zum Besitz: la culpa es nuestra",
+     "zh": "与所属物一致：la culpa es nuestra"
+    },
+    {
+     "en": "un amigo mío = a friend of mine",
+     "de": "un amigo mío = ein Freund von mir",
+     "zh": "un amigo mío 是“我的一个朋友”"
+    },
+    {
+     "en": "After ser the article is usually dropped: es tuyo",
+     "de": "Nach ser meist ohne Artikel: es tuyo",
+     "zh": "ser 后一般省冠词：es tuyo"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES011#1",
+     "tl": "Esta noche viene un amigo mío de Valencia.",
+     "tr": {
+      "en": "A friend of mine from Valencia is coming tonight.",
+      "de": "Heute Abend kommt ein Freund von mir aus Valencia.",
+      "zh": "今晚我一个瓦伦西亚的朋友要来。"
+     },
+     "clip": "0886c44c2e0302049f7526a8534108d5"
+    },
+    {
+     "ctx": "es.gram.ES011#2",
+     "tl": "¿Este bolígrafo es tuyo o mío?",
+     "tr": {
+      "en": "Is this pen yours or mine?",
+      "de": "Ist dieser Kuli deiner oder meiner?",
+      "zh": "这支笔是你的还是我的？"
+     },
+     "clip": "3d3b1cbd039a59362d9812cd63dd16d3"
+    },
+    {
+     "ctx": "es.gram.ES011#4",
+     "tl": "Mi coche está en el taller, así que usamos el suyo.",
+     "tr": {
+      "en": "My car is at the garage, so we're using theirs.",
+      "de": "Mein Auto ist in der Werkstatt, also nehmen wir ihres.",
+      "zh": "我的车在修车厂，所以我们用他们的。"
+     },
+     "clip": "5eb038e2b8eb810d3533775104aa52fa"
+    }
+   ],
+   "match": [
+    "(mío|tuyo|suyo|nuestr[oa])"
+   ],
+   "mistake": {
+    "wrong": "Es un amigo de mí.",
+    "right": "Es un amigo mío.",
+    "why": {
+     "en": "“Of mine” is mío after the noun, not de mí.",
+     "de": "„Von mir“ als Besitz heißt mío, nicht de mí.",
+     "zh": "表所属的“我的”用 mío，不用 de mí。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES005",
+    "label": "mi, tu, su",
+    "text": {
+     "en": "The short forms go before the noun.",
+     "de": "Die kurzen Formen stehen vor dem Nomen.",
+     "zh": "短形式放在名词前。"
+    }
+   },
+   "note": {
+    "en": "de mí is right after verbs and nouns about me: se acuerda de mí.",
+    "de": "de mí ist richtig nach Verben: se acuerda de mí.",
+    "zh": "动词后表示“关于我”仍用 de mí：se acuerda de mí。"
+   }
+  },
+  {
+   "unit": "es.gram.ES143",
+   "label": "director → directora",
+   "gist": {
+    "en": "Say a woman’s job or title in the feminine.",
+    "de": "Berufe und Titel von Frauen stehen in der femininen Form.",
+    "zh": "指女性的职业和头衔用阴性。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "-o / -or",
+       "de": "-o / -or",
+       "zh": "-o / -or 结尾"
+      }
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "-a / -ora"
+     }
+    ],
+    [
+     {
+      "tl": "el / la"
+     },
+     {
+      "slot": {
+       "en": "-ista word",
+       "de": "Wort auf -ista",
+       "zh": "-ista 结尾词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often -o becomes -a, -or becomes -ora: ingeniera, directora",
+     "de": "Oft wird -o zu -a, -or zu -ora: ingeniera, directora",
+     "zh": "常见：-o 变 -a，-or 变 -ora：ingeniera、directora"
+    },
+    {
+     "en": "-ista and many others change only the article: la taxista",
+     "de": "-ista und viele andere ändern nur den Artikel: la taxista",
+     "zh": "-ista 等词只换冠词：la taxista"
+    },
+    {
+     "en": "juez → jueza; la juez is also used",
+     "de": "juez → jueza; auch la juez ist üblich",
+     "zh": "juez → jueza；也可说 la juez"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES143#1",
+     "tl": "La nueva directora de ventas empieza el lunes.",
+     "tr": {
+      "en": "The new sales director starts on Monday.",
+      "de": "Die neue Vertriebsleiterin fängt am Montag an.",
+      "zh": "新的销售女总监周一上任。"
+     },
+     "clip": "f16e19232caa800915ccc2992fbd632b"
+    },
+    {
+     "ctx": "es.gram.ES143#3",
+     "tl": "La presidenta de la asociación presentó el informe anual.",
+     "tr": {
+      "en": "The president of the association presented the annual report.",
+      "de": "Die Präsidentin des Verbands stellte den Jahresbericht vor.",
+      "zh": "协会女主席发布了年度报告。"
+     },
+     "clip": "91021a1ebcacc698432f922cbf9ed03a"
+    },
+    {
+     "ctx": "es.gram.ES143#4",
+     "tl": "Mi hermana es taxista y mi cuñada, periodista.",
+     "tr": {
+      "en": "My sister is a taxi driver and my sister-in-law a journalist.",
+      "de": "Meine Schwester ist Taxifahrerin und meine Schwägerin Journalistin.",
+      "zh": "我姐姐是出租车司机，我嫂子是记者。"
+     },
+     "clip": "568e4ce50442c6ab200c297b461302c9"
+    }
+   ],
+   "match": [
+    "(directora|presidenta|taxista|ingeniera|doctora)"
+   ],
+   "mistake": {
+    "wrong": "Mi hermana es el doctor del pueblo.",
+    "right": "Mi hermana es la doctora del pueblo.",
+    "why": {
+     "en": "doctor has a feminine form: la doctora.",
+     "de": "doctor hat eine feminine Form: la doctora.",
+     "zh": "doctor 有阴性形式 la doctora。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES001",
+    "label": "el / la",
+    "text": {
+     "en": "The same gender rules, applied to people.",
+     "de": "Dieselben Genusregeln, auf Personen angewandt.",
+     "zh": "同样的性别规则用于人。"
+    }
+   },
+   "note": {
+    "en": "la médica and la presidente are also heard; usage differs between countries.",
+    "de": "la médica und la presidente hört man ebenfalls; je nach Land verschieden.",
+    "zh": "也能听到 la médica、la presidente；各国习惯不同。"
+   }
+  },
+  {
+   "unit": "es.gram.ES015",
+   "label": "-mente",
+   "gist": {
+    "en": "Turn an adjective into “how?”: rápida → rápidamente.",
+    "de": "Aus Adjektiven wird ein „Wie?“: rápida → rápidamente.",
+    "zh": "把形容词变成“怎样地”：rápida → rápidamente。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "feminine adjective",
+       "de": "Adjektiv feminin",
+       "zh": "形容词阴性"
+      }
+     },
+     {
+      "tl": "-mente"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adj. 1",
+       "de": "Adj. 1",
+       "zh": "形容词一"
+      }
+     },
+     {
+      "tl": "y"
+     },
+     {
+      "slot": {
+       "en": "adj. 2",
+       "de": "Adj. 2",
+       "zh": "形容词二"
+      }
+     },
+     {
+      "tl": "-mente"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Take the feminine first: clara → claramente; one form: fácil → fácilmente",
+     "de": "Erst die feminine Form: clara → claramente; nur eine: fácil → fácilmente",
+     "zh": "先取阴性：clara → claramente；只有一形的：fácil → fácilmente"
+    },
+    {
+     "en": "With two adverbs only the last takes -mente: tranquila y amablemente",
+     "de": "Bei zweien bekommt nur das letzte -mente: tranquila y amablemente",
+     "zh": "两个并列时只有后一个加 -mente：tranquila y amablemente"
+    },
+    {
+     "en": "despacio, bien, pronto are adverbs as they are",
+     "de": "despacio, bien, pronto sind schon Adverbien",
+     "zh": "despacio、bien、pronto 本身就是副词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES015#2",
+     "tl": "Le responderemos rápidamente a su consulta.",
+     "tr": {
+      "en": "We will reply to your enquiry quickly.",
+      "de": "Wir werden Ihre Anfrage schnell beantworten.",
+      "zh": "我们会尽快回复您的咨询。"
+     },
+     "clip": "fb1d030f0fbfaf6536f94e46e227357f"
+    },
+    {
+     "ctx": "es.gram.ES015#4",
+     "tl": "El abuelo explica las cosas tranquila y amablemente.",
+     "tr": {
+      "en": "Grandad explains things calmly and kindly.",
+      "de": "Opa erklärt die Dinge ruhig und freundlich.",
+      "zh": "爷爷总是心平气和、和蔼地解释事情。"
+     },
+     "clip": "f6c1df94271119e8adca7975df5bf92d"
+    },
+    {
+     "ctx": "es.gram.ES015#5",
+     "tl": "Las ventas han subido ligeramente este trimestre.",
+     "tr": {
+      "en": "Sales have risen slightly this quarter.",
+      "de": "Der Umsatz ist in diesem Quartal leicht gestiegen.",
+      "zh": "本季度销售额略有上升。"
+     },
+     "clip": "0a1ef846d92e63b53f624227ed585871"
+    }
+   ],
+   "match": [
+    "mente"
+   ],
+   "mistake": {
+    "wrong": "Habla muy claromente.",
+    "right": "Habla muy claramente.",
+    "why": {
+     "en": "-mente is added to the feminine form.",
+     "de": "-mente hängt an der femininen Form.",
+     "zh": "-mente 接在阴性形式后。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES402",
+    "label": "bien / bueno",
+    "text": {
+     "en": "bien and mal are the adverbs of bueno and malo.",
+     "de": "bien und mal sind die Adverbien zu bueno und malo.",
+     "zh": "bien、mal 是 bueno、malo 对应的副词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES146",
+   "label": "mismo · propio · solo",
+   "gist": {
+    "en": "Four small words for “same or self”, “own”, “alone” and “too much”.",
+    "de": "Vier Wörter für „selbst, derselbe“, „eigen“, „allein“ und „zu viel“.",
+    "zh": "四个小词：同样或亲自、自己的、独自、过多。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "yo mismo / misma"
+     }
+    ],
+    [
+     {
+      "tl": "el mismo / lo mismo"
+     }
+    ],
+    [
+     {
+      "tl": "su propio"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "demasiado"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lo hice yo misma: I did it myself; agrees with the person",
+     "de": "lo hice yo misma: selbst; passt zur Person",
+     "zh": "lo hice yo misma：我亲自做的；随人变性"
+    },
+    {
+     "en": "vive solo = lives alone; solo vive allí = only lives there",
+     "de": "vive solo = lebt allein; solo vive allí = wohnt nur dort",
+     "zh": "vive solo 独自生活；solo vive allí 只住那里"
+    },
+    {
+     "en": "demasiado caro (fixed); demasiadas cosas (agrees)",
+     "de": "demasiado caro (unverändert); demasiadas cosas (angeglichen)",
+     "zh": "demasiado caro 不变；demasiadas cosas 要配合"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES146#1",
+     "tl": "Lo hice yo misma para no molestar a nadie.",
+     "tr": {
+      "en": "I did it myself so as not to bother anyone.",
+      "de": "Ich habe es selbst gemacht, um niemanden zu stören.",
+      "zh": "我自己做的，免得麻烦别人。"
+     },
+     "clip": "6064d9942fe1a754cde4792417f22d68"
+    },
+    {
+     "ctx": "es.gram.ES146#2",
+     "tl": "Cada cliente usa su propio sistema de pedidos.",
+     "tr": {
+      "en": "Each customer uses their own ordering system.",
+      "de": "Jeder Kunde nutzt sein eigenes Bestellsystem.",
+      "zh": "每个客户使用自己的订货系统。"
+     },
+     "clip": "64b138d3ed50beee02126f42c3bbb3d0"
+    },
+    {
+     "ctx": "es.gram.ES146#3",
+     "tl": "Hoy he comido demasiado; no puedo ni moverme.",
+     "tr": {
+      "en": "I've eaten too much today; I can't even move.",
+      "de": "Heute habe ich zu viel gegessen; ich kann mich kaum bewegen.",
+      "zh": "今天吃太多了，动都动不了。"
+     },
+     "clip": "fc3c18480a10e7bdaa798f1425a34d93"
+    }
+   ],
+   "match": [
+    "(mism[oa]|propio|demasiado)"
+   ],
+   "mistake": {
+    "wrong": "Estoy demasiada cansada.",
+    "right": "Estoy demasiado cansada.",
+    "why": {
+     "en": "Before an adjective demasiado never changes.",
+     "de": "Vor einem Adjektiv bleibt demasiado unverändert.",
+     "zh": "形容词前 demasiado 不变化。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES007",
+    "label": "mucho, poco",
+    "text": {
+     "en": "demasiado behaves like these: agreeing only with nouns.",
+     "de": "demasiado verhält sich wie diese: Angleichung nur beim Nomen.",
+     "zh": "demasiado 用法同它们：只和名词配合。"
+    }
+   },
+   "note": {
+    "en": "solo is normally written without an accent; the RAE allows sólo only where it could be misread.",
+    "de": "solo schreibt man normalerweise ohne Akzent; die RAE erlaubt sólo nur bei Verwechslungsgefahr.",
+    "zh": "solo 一般不标重音；只有可能产生歧义时，皇家学院才允许写 sólo。"
+   }
+  },
+  {
+   "unit": "es.gram.ES012",
+   "label": "-ito · -ísimo · -ón · -azo",
+   "gist": {
+    "en": "Endings that add warmth, smallness, size or emphasis.",
+    "de": "Endungen für Zärtlichkeit, Kleinheit, Größe oder Nachdruck.",
+    "zh": "添上亲切、小、大或强调色彩的词尾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "word",
+       "de": "Wort",
+       "zh": "单词"
+      }
+     },
+     {
+      "tl": "-ito / -ita"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "-ísimo / -ísima"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "-ón / -azo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-ito is often affection or politeness, not size: un momentito",
+     "de": "-ito heißt oft Zuneigung oder Höflichkeit: un momentito",
+     "zh": "-ito 常表亲昵或客气，不一定指小：un momentito"
+    },
+    {
+     "en": "-ísimo = really very: buenísima, pequeñísima",
+     "de": "-ísimo = äußerst: buenísima, pequeñísima",
+     "zh": "-ísimo 表“极其”：buenísima、pequeñísima"
+    },
+    {
+     "en": "-ón, -azo: big or strong; some are fixed words",
+     "de": "-ón, -azo: groß oder heftig; manche sind feste Wörter",
+     "zh": "-ón、-azo 表大或猛；有些已是固定词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES012#1",
+     "tl": "¡Qué perrito más bonito! ¿Es tuyo?",
+     "tr": {
+      "en": "What a lovely little dog! Is it yours?",
+      "de": "Was für ein süßes Hündchen! Ist das deins?",
+      "zh": "好可爱的小狗！是你的吗？"
+     },
+     "clip": "5597a05b5f3f2191543041979e6b8585"
+    },
+    {
+     "ctx": "es.gram.ES012#2",
+     "tl": "Esta sopa está buenísima; ¿me da la receta?",
+     "tr": {
+      "en": "This soup is really delicious; will you give me the recipe?",
+      "de": "Diese Suppe ist superlecker; geben Sie mir das Rezept?",
+      "zh": "这汤太好喝了，能给我菜谱吗？"
+     },
+     "clip": "1cf13653e6b0fa6493e3ff113e6fa0a6"
+    },
+    {
+     "ctx": "es.gram.ES012#3",
+     "tl": "Dame un momentito, que termino este correo.",
+     "tr": {
+      "en": "Give me a moment, I'm finishing this email.",
+      "de": "Gib mir einen Moment, ich schreibe noch diese E-Mail fertig.",
+      "zh": "稍等一下，我把这封邮件写完。"
+     },
+     "clip": "4c72d663d2ba4bbd15c0ba6c4d18f7c2"
+    }
+   ],
+   "match": [
+    "(ito|ita|ísim[oa])"
+   ],
+   "mistake": {
+    "wrong": "La sopa está muy buenísima.",
+    "right": "La sopa está buenísima.",
+    "why": {
+     "en": "-ísimo already means “very”, so no muy.",
+     "de": "-ísimo enthält schon „sehr“, also ohne muy.",
+     "zh": "-ísimo 已含“很”，不再加 muy。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES402",
+    "label": "muy bueno",
+    "text": {
+     "en": "muy bueno is plain; buenísimo is warmer and stronger.",
+     "de": "muy bueno ist neutral; buenísimo herzlicher und stärker.",
+     "zh": "muy bueno 较平实；buenísimo 更热情更强。"
+    }
+   },
+   "note": {
+    "en": "Which endings are favoured varies: -ito almost everywhere, -ico or -illo in some regions.",
+    "de": "Die Vorlieben sind regional: -ito fast überall, -ico oder -illo mancherorts.",
+    "zh": "各地偏好不同：-ito 几乎通行，有些地区爱用 -ico 或 -illo。"
+   }
+  },
+  {
+   "unit": "es.gram.ES013",
+   "label": "lo + adj · lo que · lo de",
+   "gist": {
+    "en": "lo speaks about an idea or “the … thing” that has no noun.",
+    "de": "lo spricht über eine Idee oder „das …“ ohne Nomen.",
+    "zh": "lo 指没有名词的事情：“……的事／地方”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo de"
+     },
+     {
+      "slot": {
+       "en": "name or topic",
+       "de": "Name, Thema",
+       "zh": "人名或话题"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lo importante, lo mejor, lo malo: the important, best, bad thing",
+     "de": "lo importante, lo mejor, lo malo: das Wichtige, Beste, Schlechte",
+     "zh": "lo importante、lo mejor、lo malo：重要的、最好的、糟糕的是"
+    },
+    {
+     "en": "lo que necesitamos = what we need",
+     "de": "lo que necesitamos = was wir brauchen",
+     "zh": "lo que necesitamos 是“我们需要的东西”"
+    },
+    {
+     "en": "lo de Carlos = the matter about Carlos",
+     "de": "lo de Carlos = die Sache mit Carlos",
+     "zh": "lo de Carlos 是“卡洛斯那件事”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES013#1",
+     "tl": "Lo más importante es terminar el proyecto a tiempo.",
+     "tr": {
+      "en": "The most important thing is to finish the project on time.",
+      "de": "Das Wichtigste ist, das Projekt rechtzeitig fertigzustellen.",
+      "zh": "最重要的是按时完成项目。"
+     },
+     "clip": "3e69deb02862080d9851c664652225e7"
+    },
+    {
+     "ctx": "es.gram.ES013#2",
+     "tl": "Lo que necesitamos es una fecha de entrega fija.",
+     "tr": {
+      "en": "What we need is a fixed delivery date.",
+      "de": "Was wir brauchen, ist ein fester Liefertermin.",
+      "zh": "我们需要的是一个确定的交货日期。"
+     },
+     "clip": "75d1e5c33c3c7189ece236f25b8c4a2e"
+    },
+    {
+     "ctx": "es.gram.ES013#3",
+     "tl": "¿Te has enterado de lo de Carlos? ¡Se casa!",
+     "tr": {
+      "en": "Have you heard about Carlos? He's getting married!",
+      "de": "Hast du das mit Carlos gehört? Er heiratet!",
+      "zh": "你听说卡洛斯的事了吗？他要结婚了！"
+     },
+     "clip": "ea3e01f133672b0d1fad96f02c1dec85"
+    }
+   ],
+   "match": [
+    "\\blo (más|que|de|importante)\\b"
+   ],
+   "mistake": {
+    "wrong": "El importante es que vengas.",
+    "right": "Lo importante es que vengas.",
+    "why": {
+     "en": "For an abstract “the important thing” use lo; el points to a man or a noun.",
+     "de": "Für „das Wichtige“ steht lo; el meint eine Person oder ein Nomen.",
+     "zh": "抽象的“重要的是”用 lo；el 指某人或某个名词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ESP12",
+    "label": "lo difícil que es",
+    "text": {
+     "en": "There lo + adjective + que means “how …”.",
+     "de": "Dort heißt lo + Adjektiv + que „wie …“.",
+     "zh": "那里 lo + 形容词 + que 表示“有多……”。"
+    }
+   },
+   "hook": {
+    "en": "No noun? Then lo.",
+    "de": "Kein Nomen? Dann lo.",
+    "zh": "没有名词，就用 lo。"
+   }
+  },
+  {
+   "unit": "es.gram.ES239",
+   "label": "lo bueno es que + ind. / subj.",
+   "gist": {
+    "en": "After “the important thing is that”, the mood tells fact from wish.",
+    "de": "Nach „das Wichtige ist, dass“ trennt der Modus Tatsache und Wunsch.",
+    "zh": "“重要的是……”后，语式区分事实和期望。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo bueno / malo / curioso es que"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo importante / mejor es que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo más probable es que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reporting a fact: lo bueno es que no cuesta nada",
+     "de": "Tatsache berichten: lo bueno es que no cuesta nada",
+     "zh": "陈述事实：lo bueno es que no cuesta nada"
+    },
+    {
+     "en": "Advice, wish or guess: lo mejor es que salgan por la mañana",
+     "de": "Rat, Wunsch, Vermutung: lo mejor es que salgan por la mañana",
+     "zh": "建议、愿望、推测：lo mejor es que salgan por la mañana"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES239#1",
+     "tl": "Lo importante es que la familia esté unida en estos momentos.",
+     "tr": {
+      "en": "The important thing is that the family stays together at times like these.",
+      "de": "Wichtig ist, dass die Familie in diesen Zeiten zusammenhält.",
+      "zh": "重要的是，在这种时候一家人要团结在一起。"
+     },
+     "clip": "2e279f0602f0ef04336c5ab1f6930424"
+    },
+    {
+     "ctx": "es.gram.ES239#2",
+     "tl": "Lo bueno es que la entrada no cuesta nada, así que vente.",
+     "tr": {
+      "en": "The good thing is that entry doesn't cost anything, so come along.",
+      "de": "Das Gute ist, dass der Eintritt nichts kostet, also komm mit.",
+      "zh": "好在门票不要钱，你也来吧。"
+     },
+     "clip": "68148b248254dc3c60a77d70aa5083df"
+    },
+    {
+     "ctx": "es.gram.ES239#3",
+     "tl": "Lo más probable es que te den cita para la semana que viene.",
+     "tr": {
+      "en": "Most likely they'll give you an appointment for next week.",
+      "de": "Höchstwahrscheinlich bekommst du einen Termin für nächste Woche.",
+      "zh": "他们很可能会给你约到下周。"
+     },
+     "clip": "c55cdb067fb61c2c6d082e8b20904a49"
+    }
+   ],
+   "match": [
+    "es que"
+   ],
+   "mistake": {
+    "wrong": "Lo más probable es que llueve mañana.",
+    "right": "Lo más probable es que llueva mañana.",
+    "why": {
+     "en": "A guess about what may happen takes the subjunctive.",
+     "de": "Eine Vermutung verlangt den Subjuntivo.",
+     "zh": "对可能发生之事的推测用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES013",
+    "label": "lo importante",
+    "text": {
+     "en": "lo + adjective is the same; here it is about the verb after es que.",
+     "de": "lo + Adjektiv ist gleich; hier geht es um das Verb nach es que.",
+     "zh": "lo + 形容词相同；这里看 es que 后的动词。"
+    }
+   },
+   "note": {
+    "en": "If the fact is already true, many speakers keep the indicative: lo importante es que estás bien.",
+    "de": "Steht die Tatsache fest, bleibt oft der Indikativ: lo importante es que estás bien.",
+    "zh": "若已是事实，很多人用直陈式：lo importante es que estás bien。"
+   }
+  },
+  {
+   "unit": "es.gram.ES140",
+   "label": "la gente está",
+   "gist": {
+    "en": "The verb and adjective follow the head noun, however long the phrase.",
+    "de": "Verb und Adjektiv folgen dem Kernnomen, auch in langen Gruppen.",
+    "zh": "短语再长，动词和形容词也随中心名词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "head noun",
+       "de": "Kernnomen",
+       "zh": "中心名词"
+      }
+     },
+     {
+      "tl": "…"
+     },
+     {
+      "slot": {
+       "en": "matching form",
+       "de": "passende Form",
+       "zh": "相应形式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la gente / la familia"
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two nouns together take a plural: las cajas y los palés llegarán",
+     "de": "Zwei Nomen zusammen: Plural: las cajas y los palés llegarán",
+     "zh": "两个名词并列用复数：las cajas y los palés llegarán"
+    },
+    {
+     "en": "la gente, la familia are singular, even for many people",
+     "de": "la gente, la familia sind Singular, auch für viele Menschen",
+     "zh": "la gente、la familia 虽指多人，仍是单数"
+    },
+    {
+     "en": "el número de … agrees with número: ha aumentado",
+     "de": "el número de … richtet sich nach número: ha aumentado",
+     "zh": "el número de … 随 número：ha aumentado"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES140#2",
+     "tl": "Las cajas grandes y los palés de madera llegarán el martes.",
+     "tr": {
+      "en": "The large boxes and the wooden pallets will arrive on Tuesday.",
+      "de": "Die großen Kisten und die Holzpaletten kommen am Dienstag.",
+      "zh": "大箱子和木托盘周二到。"
+     },
+     "clip": "2f3bfe5e2239800c72a787808364232c"
+    },
+    {
+     "ctx": "es.gram.ES140#3",
+     "tl": "Toda la gente del grupo está muy contenta con el viaje.",
+     "tr": {
+      "en": "Everyone in the group is very happy with the trip.",
+      "de": "Alle in der Gruppe sind sehr zufrieden mit der Reise.",
+      "zh": "团里的所有人对这次旅行都很满意。"
+     },
+     "clip": "99bee9bc9cf08bec5c812613158760ad"
+    },
+    {
+     "ctx": "es.gram.ES140#5",
+     "tl": "El número de turistas extranjeros ha aumentado este verano.",
+     "tr": {
+      "en": "The number of foreign tourists has increased this summer.",
+      "de": "Die Zahl der ausländischen Touristen ist diesen Sommer gestiegen.",
+      "zh": "今年夏天外国游客的数量增加了。"
+     },
+     "clip": "acc13d3561d0696f39168e1aeabfd620"
+    }
+   ],
+   "match": [
+    "(llegarán|está|ha aumentado)"
+   ],
+   "mistake": {
+    "wrong": "La gente del grupo están contentos.",
+    "right": "La gente del grupo está contenta.",
+    "why": {
+     "en": "gente is one feminine singular noun.",
+     "de": "gente ist ein femininer Singular.",
+     "zh": "gente 是阴性单数名词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES313",
+    "label": "la mayoría de los…",
+    "text": {
+     "en": "With quantity words like mayoría both numbers are possible.",
+     "de": "Bei Mengenwörtern wie mayoría geht beides.",
+     "zh": "mayoría 这类数量词后单复数都可能。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES313",
+   "label": "la mayoría de los … han",
+   "gist": {
+    "en": "After “most of the …” the verb may look at the group or at its members.",
+    "de": "Nach „die Mehrheit der …“ kann das Verb zur Gruppe oder zu den Teilen passen.",
+    "zh": "“大多数……”后，动词可随整体，也可随成员。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "la mayoría / el 30 % de los…"
+     },
+     {
+      "slot": {
+       "en": "plural verb",
+       "de": "Verb im Plural",
+       "zh": "复数动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "soy de los que"
+     },
+     {
+      "slot": {
+       "en": "3rd person plural",
+       "de": "3. Person Plural",
+       "zh": "第三人称复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With a plural noun after de, the plural verb is the common choice",
+     "de": "Mit Plural nach de ist der Plural des Verbs üblich",
+     "zh": "de 后是复数名词时，动词多用复数"
+    },
+    {
+     "en": "With ser or estar the adjective is plural too: están listos",
+     "de": "Mit ser oder estar auch das Adjektiv: están listos",
+     "zh": "和 ser、estar 连用时形容词也用复数：están listos"
+    },
+    {
+     "en": "soy de los que prefieren: the verb belongs to los que",
+     "de": "soy de los que prefieren: das Verb gehört zu los que",
+     "zh": "soy de los que prefieren：动词随 los que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES313#1",
+     "tl": "La mayoría de los proveedores ya han confirmado que podrán mantener los precios hasta junio.",
+     "tr": {
+      "en": "Most of the suppliers have already confirmed that they will be able to hold their prices until June.",
+      "de": "Die meisten Lieferanten haben bereits bestätigt, dass sie ihre Preise bis Juni halten können.",
+      "zh": "大多数供应商已经确认，他们能把价格维持到六月。"
+     },
+     "clip": "7fadb48cdc3bb9a5647d3bb4ad0b6490"
+    },
+    {
+     "ctx": "es.gram.ES313#2",
+     "tl": "El 30 % de las piezas revisadas presentaban pequeñas grietas en el borde.",
+     "tr": {
+      "en": "Thirty per cent of the parts inspected had small cracks along the edge.",
+      "de": "30 % der geprüften Teile wiesen kleine Risse am Rand auf.",
+      "zh": "被检查的零件中有30%边缘有细小裂纹。"
+     },
+     "clip": "44cb4e6297dd3d7fc0d1521a16669685"
+    },
+    {
+     "ctx": "es.gram.ES313#3",
+     "tl": "Yo soy de los que prefieren llegar pronto y marcharse pronto, la verdad.",
+     "tr": {
+      "en": "To be honest, I'm one of those people who'd rather arrive early and leave early.",
+      "de": "Ich gehöre ehrlich gesagt zu denen, die lieber früh kommen und früh gehen.",
+      "zh": "说实话，我属于那种喜欢早来早走的人。"
+     },
+     "clip": "ebba39354a6c42029002fdd14488329b"
+    }
+   ],
+   "match": [
+    "(mayoría|30 %|de los que)"
+   ],
+   "mistake": {
+    "wrong": "La mayoría de los niños está cansado.",
+    "right": "La mayoría de los niños están cansados.",
+    "why": {
+     "en": "A masculine singular adjective fits neither mayoría nor niños.",
+     "de": "Ein maskuliner Singular passt weder zu mayoría noch zu niños.",
+     "zh": "阳性单数形容词和 mayoría、niños 都配不上。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES140",
+    "label": "la gente está",
+    "text": {
+     "en": "A collective noun alone stays singular.",
+     "de": "Ein Sammelnomen allein bleibt Singular.",
+     "zh": "单独的集合名词保持单数。"
+    }
+   },
+   "note": {
+    "en": "la mayoría … ha confirmado is also correct. soy de los que pienso is heard, but careful writing uses piensan.",
+    "de": "Auch la mayoría … ha confirmado ist richtig. soy de los que pienso hört man; sorgfältig: piensan.",
+    "zh": "la mayoría … ha confirmado 也对。口语有 soy de los que pienso，书面宜用 piensan。"
+   }
+  },
+  {
+   "unit": "es.gram.ES141",
+   "label": "ambos · varios · cualquier",
+   "gist": {
+    "en": "Words for “both, several, any, all”.",
+    "de": "Wörter für „beide, mehrere, jeder beliebige, ganz“.",
+    "zh": "表示“两者、几个、任何、全部”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ambos / ambas"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "varios / varias"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cualquier"
+     },
+     {
+      "slot": {
+       "en": "singular noun",
+       "de": "Nomen im Singular",
+       "zh": "单数名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "todo el / toda la"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ambos = both, with no article",
+     "de": "ambos = beide, ohne Artikel",
+     "zh": "ambos 是“两者都”，不加冠词"
+    },
+    {
+     "en": "cualquier before a noun, cualquiera alone",
+     "de": "cualquier vor dem Nomen, cualquiera allein",
+     "zh": "名词前用 cualquier，单独用 cualquiera"
+    },
+    {
+     "en": "todo el verano = the whole summer; todos los veranos = every summer",
+     "de": "todo el verano = den ganzen Sommer; todos los veranos = jeden Sommer",
+     "zh": "todo el verano 整个夏天；todos los veranos 每年夏天"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES141#1",
+     "tl": "Ambos informes tienen varios errores de cálculo.",
+     "tr": {
+      "en": "Both reports have several calculation errors.",
+      "de": "Beide Berichte haben mehrere Rechenfehler.",
+      "zh": "两份报告都有几个计算错误。"
+     },
+     "clip": "f1b6e4fa0b786969bc7a2d392fea181d"
+    },
+    {
+     "ctx": "es.gram.ES141#2",
+     "tl": "Puede llamarnos a cualquier hora del día.",
+     "tr": {
+      "en": "You can call us at any time of day.",
+      "de": "Sie können uns zu jeder Tageszeit anrufen.",
+      "zh": "您可以在一天中任何时间给我们打电话。"
+     },
+     "clip": "934de1aa2e38b698e975a7adc919c55f"
+    },
+    {
+     "ctx": "es.gram.ES141#3",
+     "tl": "Cualquiera puede aprender a cocinar con un poco de paciencia.",
+     "tr": {
+      "en": "Anyone can learn to cook with a little patience.",
+      "de": "Jeder kann mit ein bisschen Geduld kochen lernen.",
+      "zh": "只要有点耐心，谁都能学会做饭。"
+     },
+     "clip": "779a33825df1cb74f3d612e291bedc7f"
+    }
+   ],
+   "match": [
+    "(ambos|cualquier|cualquiera)"
+   ],
+   "mistake": {
+    "wrong": "Los ambos informes tienen errores.",
+    "right": "Ambos informes tienen errores.",
+    "why": {
+     "en": "ambos already includes “the”, so no article.",
+     "de": "ambos schließt „die“ schon ein: kein Artikel.",
+     "zh": "ambos 本身已限定，不加冠词。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES007",
+    "label": "mucho, cada, todo",
+    "text": {
+     "en": "The basic quantity words come first; these are more precise.",
+     "de": "Erst die einfachen Mengenwörter; diese sind genauer.",
+     "zh": "先学基本数量词；这些更精确。"
+    }
+   },
+   "note": {
+    "en": "sendos means “one each” (recibieron sendos premios), not “both”; it is mainly written.",
+    "de": "sendos heißt „je ein“ (recibieron sendos premios), nicht „beide“; meist geschrieben.",
+    "zh": "sendos 指“各一个”（recibieron sendos premios），不是“两者”，多见于书面。"
+   }
+  },
+  {
+   "unit": "es.gram.ES014",
+   "label": "cuanto más … más · de lo que",
+   "gist": {
+    "en": "Compare with a whole idea, and show things growing together.",
+    "de": "Mit einem ganzen Gedanken vergleichen oder Mitwachsen zeigen.",
+    "zh": "和整个想法比较，或表示同步变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "más / menos"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词或数量"
+      }
+     },
+     {
+      "tl": "de lo que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cuanto más"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "分句"
+      }
+     },
+     {
+      "slot": {
+       "en": "main clause",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cada vez más / menos"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "más caro de lo que pensaba = more expensive than I thought",
+     "de": "más caro de lo que pensaba = teurer, als ich dachte",
+     "zh": "más caro de lo que pensaba：比我想的贵"
+    },
+    {
+     "en": "Counting a noun: más coches de los que había (de los/las que)",
+     "de": "Zählbare Nomen: de los que / de las que",
+     "zh": "比较可数名词时用 de los que / de las que"
+    },
+    {
+     "en": "cuanto más practico, más seguro me siento",
+     "de": "cuanto más practico, más seguro me siento: je … desto",
+     "zh": "cuanto más…, más…：越……越……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES014#1",
+     "tl": "Cuanto más practico, más seguro me siento en las reuniones.",
+     "tr": {
+      "en": "The more I practise, the more confident I feel in meetings.",
+      "de": "Je mehr ich übe, desto sicherer fühle ich mich in Besprechungen.",
+      "zh": "我练得越多，开会时就越有自信。"
+     },
+     "clip": "9cb5acaf0a893e52982b35a3ae95fb57"
+    },
+    {
+     "ctx": "es.gram.ES014#2",
+     "tl": "El proyecto ha costado más de lo que esperábamos.",
+     "tr": {
+      "en": "The project has cost more than we expected.",
+      "de": "Das Projekt hat mehr gekostet, als wir erwartet hatten.",
+      "zh": "这个项目的花费比我们预期的多。"
+     },
+     "clip": "33e793526a9cc6002b0975fad1d9f4d5"
+    },
+    {
+     "ctx": "es.gram.ES014#5",
+     "tl": "Hoy se venden menos coches de los que se vendían hace diez años.",
+     "tr": {
+      "en": "Fewer cars are sold today than were sold ten years ago.",
+      "de": "Heute werden weniger Autos verkauft als vor zehn Jahren.",
+      "zh": "如今卖出的汽车比十年前少。"
+     },
+     "clip": "09ec15c4facfcd279f5b2ac50dd3cd99"
+    }
+   ],
+   "match": [
+    "(cuanto más|de lo que|de los que)"
+   ],
+   "mistake": {
+    "wrong": "Es más difícil que pensaba.",
+    "right": "Es más difícil de lo que pensaba.",
+    "why": {
+     "en": "Before a verb, “than” is de lo que.",
+     "de": "Vor einem Verb heißt „als“ de lo que.",
+     "zh": "后接动词的“比”要用 de lo que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES009",
+    "label": "más … que",
+    "text": {
+     "en": "que compares two things; de lo que compares with a clause.",
+     "de": "que vergleicht zwei Dinge; de lo que mit einem Satz.",
+     "zh": "que 比较两样东西；de lo que 与分句比较。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP12",
+   "label": "lo + adj + que",
+   "gist": {
+    "en": "“How difficult it is” inside a sentence: lo difícil que es.",
+    "de": "„Wie schwer das ist“ im Satz: lo difícil que es.",
+    "zh": "句中表达“有多难”：lo difícil que es。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo"
+     },
+     {
+      "slot": {
+       "en": "adjective / adverb",
+       "de": "Adjektiv/Adverb",
+       "zh": "形容词或副词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The adjective agrees with what it describes: lo cómoda que resulta",
+     "de": "Das Adjektiv passt sich an: lo cómoda que resulta",
+     "zh": "形容词随所指变化：lo cómoda que resulta"
+    },
+    {
+     "en": "With adverbs: lo rápido que pasa la semana",
+     "de": "Mit Adverbien: lo rápido que pasa la semana",
+     "zh": "接副词：lo rápido que pasa la semana"
+    },
+    {
+     "en": "Often after no sabes, no te imaginas, mira",
+     "de": "Oft nach no sabes, no te imaginas, mira",
+     "zh": "常接在 no sabes、no te imaginas、mira 后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP12#1",
+     "tl": "La directora no sabía lo grave que era el problema hasta ver los datos.",
+     "tr": {
+      "en": "The director didn't know how serious the problem was until she saw the data.",
+      "de": "Die Direktorin wusste nicht, wie ernst das Problem war, bis sie die Daten sah.",
+      "zh": "主管直到看到数据，才知道问题有多严重。"
+     },
+     "clip": "a669fe6345d7e911f4bc917b75430d0d"
+    },
+    {
+     "ctx": "es.gram.ESP12#2",
+     "tl": "No te imaginas lo rápido que pasa la semana cuando hay mucho trabajo.",
+     "tr": {
+      "en": "You can't imagine how quickly the week goes by when there's a lot of work.",
+      "de": "Du kannst dir nicht vorstellen, wie schnell die Woche vergeht, wenn viel Arbeit da ist.",
+      "zh": "工作多的时候，你想象不到一周过得有多快。"
+     },
+     "clip": "d3a02dd62ef21910ab5154f8b6a683e0"
+    },
+    {
+     "ctx": "es.gram.ESP12#4",
+     "tl": "Le sorprenderá lo cómoda que resulta esta chaqueta.",
+     "tr": {
+      "en": "You'll be surprised how comfortable this jacket is.",
+      "de": "Sie werden überrascht sein, wie bequem diese Jacke ist.",
+      "zh": "您会惊讶这件夹克有多舒服。"
+     },
+     "clip": "2180a64c6592f4d7a7a0cd683a07dae4"
+    }
+   ],
+   "match": [
+    "\\blo \\S+ que\\b"
+   ],
+   "mistake": {
+    "wrong": "No sabes lo difícil es.",
+    "right": "No sabes lo difícil que es.",
+    "why": {
+     "en": "que links the adjective to its verb.",
+     "de": "que verbindet Adjektiv und Verb.",
+     "zh": "形容词和动词之间要用 que 连接。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES013",
+    "label": "lo importante",
+    "text": {
+     "en": "Without que it names a thing: lo difícil = the hard part.",
+     "de": "Ohne que benennt es etwas: lo difícil = das Schwierige.",
+     "zh": "不带 que 时指事情：lo difícil 是“难处”。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP05",
+   "label": "el hecho de que …",
+   "gist": {
+    "en": "Turns a whole event into the subject or object of a formal sentence.",
+    "de": "Macht aus einem ganzen Geschehen ein Satzglied im gehobenen Stil.",
+    "zh": "把整件事变成正式句子里的主语或宾语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el hecho de que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The subjunctive is usual, especially when you judge the fact",
+     "de": "Meist mit Subjuntivo, besonders beim Bewerten",
+     "zh": "通常用虚拟式，尤其在评价时"
+    },
+    {
+     "en": "The whole phrase is singular: el hecho … complica",
+     "de": "Die ganze Gruppe ist Singular: el hecho … complica",
+     "zh": "整个短语是单数：el hecho … complica"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP05#1",
+     "tl": "El hecho de que el vuelo saliera tan temprano complicó todo el viaje.",
+     "tr": {
+      "en": "The fact that the flight left so early complicated the whole trip.",
+      "de": "Die Tatsache, dass der Flug so früh startete, erschwerte die ganze Reise.",
+      "zh": "航班起飞得那么早，这让整个行程都变得麻烦。"
+     },
+     "clip": "e9fd0d9d86403b14c233475ee2307507"
+    },
+    {
+     "ctx": "es.gram.ESP05#2",
+     "tl": "El hecho de que haya obras no justifica tantos retrasos, según los viajeros.",
+     "tr": {
+      "en": "The fact that there are works does not justify so many delays, say the passengers.",
+      "de": "Dass gebaut wird, rechtfertigt nach Ansicht der Reisenden nicht so viele Verspätungen.",
+      "zh": "乘客们认为，有施工并不能成为频繁晚点的理由。"
+     },
+     "clip": "17e29a2483de0e53768c05aa6b77f369"
+    },
+    {
+     "ctx": "es.gram.ESP05#4",
+     "tl": "El hecho de que seamos pocos no impide organizar el concurso.",
+     "tr": {
+      "en": "The fact that there are few of us does not stop us from organising the contest.",
+      "de": "Die Tatsache, dass wir wenige sind, hindert uns nicht daran, den Wettbewerb zu organisieren.",
+      "zh": "我们人少并不妨碍举办比赛。"
+     },
+     "clip": "928e001c77e204ea3aa71c3b0eb9f302"
+    }
+   ],
+   "match": [
+    "el hecho de que"
+   ],
+   "mistake": {
+    "wrong": "El hecho de que los trenes salgan tarde molestan a todos.",
+    "right": "El hecho de que los trenes salgan tarde molesta a todos.",
+    "why": {
+     "en": "The subject is el hecho, so the verb is singular.",
+     "de": "Subjekt ist el hecho, also Verb im Singular.",
+     "zh": "主语是 el hecho，动词用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES312",
+    "label": "el + infinitive",
+    "text": {
+     "en": "Another way to make an action into a noun, shorter and literary.",
+     "de": "Ein anderer Weg zum Nomen: kürzer und literarischer.",
+     "zh": "另一种把动作名词化的办法，更简洁、书面。"
+    }
+   },
+   "note": {
+    "en": "The indicative also occurs when the fact is simply being reported.",
+    "de": "Wird die Tatsache nur mitgeteilt, kommt auch der Indikativ vor.",
+    "zh": "若只是陈述事实，也会见到直陈式。"
+   }
+  },
+  {
+   "unit": "es.gram.ES312",
+   "label": "el ir y venir",
+   "gist": {
+    "en": "The infinitive can act as a noun; English would often use “-ing”.",
+    "de": "Der Infinitiv kann Nomen sein: das Kommen und Gehen.",
+    "zh": "动词原形可以当名词用。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "el / su / un"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "de …"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "As a subject use the infinitive: fumar, caminar",
+     "de": "Als Subjekt steht der Infinitiv: fumar, caminar",
+     "zh": "作主语用原形：fumar、caminar"
+    },
+    {
+     "en": "With el, su, constante it sounds formal or literary",
+     "de": "Mit el, su, constante klingt es gehoben oder literarisch",
+     "zh": "加 el、su、constante 时较正式或有文学味"
+    },
+    {
+     "en": "A few are ordinary nouns with a plural: los deberes",
+     "de": "Einige sind echte Nomen mit Plural: los deberes",
+     "zh": "少数已是普通名词，有复数：los deberes"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES312#1",
+     "tl": "El constante ir y venir de los niños no dejó dormir la siesta al abuelo.",
+     "tr": {
+      "en": "The children's constant coming and going kept Grandpa from having his nap.",
+      "de": "Das ständige Kommen und Gehen der Kinder ließ den Opa keinen Mittagsschlaf halten.",
+      "zh": "孩子们不停地进进出出，爷爷没法睡午觉。"
+     },
+     "clip": "db16a24e5ad41cc15387fc21aa1ad05a"
+    },
+    {
+     "ctx": "es.gram.ES312#4",
+     "tl": "Lo peor del aparato es su continuo pitar cada vez que termina un programa.",
+     "tr": {
+      "en": "The worst thing about the appliance is its constant beeping every time it finishes a programme.",
+      "de": "Das Schlimmste an dem Gerät ist sein ständiges Piepen, jedes Mal, wenn ein Programm endet.",
+      "zh": "这台机器最糟糕的是，每次程序结束都会不停地嘀嘀响。"
+     },
+     "clip": "42e78bc14eb1bcdeed7d13c61ff092b1"
+    },
+    {
+     "ctx": "es.gram.ES312#8",
+     "tl": "Le agradecemos el haber respondido con tanta rapidez a nuestra solicitud.",
+     "tr": {
+      "en": "We thank you for having responded so quickly to our request.",
+      "de": "Wir danken Ihnen, dass Sie so schnell auf unsere Anfrage geantwortet haben.",
+      "zh": "感谢您如此迅速地回复我们的请求。"
+     },
+     "clip": "d1e7171078408ac88f656a0aacff647d"
+    }
+   ],
+   "match": [
+    "(ir y venir|pitar|haber respondido|subir|caminar)"
+   ],
+   "mistake": {
+    "wrong": "Caminando es muy sano.",
+    "right": "Caminar es muy sano.",
+    "why": {
+     "en": "A Spanish gerund cannot be the subject; use the infinitive.",
+     "de": "Das Gerundium kann nicht Subjekt sein; nimm den Infinitiv.",
+     "zh": "西语副动词不能作主语，要用原形。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ESP05",
+    "label": "el hecho de que",
+    "text": {
+     "en": "With a subject of its own, a que clause is often clearer.",
+     "de": "Mit eigenem Subjekt ist ein que-Satz oft klarer.",
+     "zh": "动作有自己的主语时，用 que 从句常更清楚。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES314",
+   "label": "una grave falta",
+   "gist": {
+    "en": "Before the noun, an adjective judges or colours; it does not sort.",
+    "de": "Vor dem Nomen wertet oder malt das Adjektiv; es ordnet nicht ein.",
+    "zh": "放在名词前的形容词表评价或渲染，不表分类。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "judging adjective",
+       "de": "wertendes Adj.",
+       "zh": "评价性形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "classifying adj.",
+       "de": "einordnendes Adj.",
+       "zh": "分类形容词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical in press, letters and literature: un lamentable incidente",
+     "de": "Typisch in Presse, Briefen, Literatur: un lamentable incidente",
+     "zh": "常见于新闻、书信和文学：un lamentable incidente"
+    },
+    {
+     "en": "Set phrases of courtesy: su amable colaboración",
+     "de": "Höflichkeitsformeln: su amable colaboración",
+     "zh": "客套固定说法：su amable colaboración"
+    },
+    {
+     "en": "Nationality and type stay after: la economía española",
+     "de": "Nationalität und Art bleiben hinten: la economía española",
+     "zh": "国籍和类别仍放后面：la economía española"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES314#2",
+     "tl": "Un lamentable incidente en la vía retrasó todos los trenes de la mañana.",
+     "tr": {
+      "en": "An unfortunate incident on the track delayed all the morning trains.",
+      "de": "Ein bedauerlicher Zwischenfall auf den Gleisen verzögerte alle Züge am Vormittag.",
+      "zh": "铁轨上发生的一起令人遗憾的事故导致上午所有列车晚点。"
+     },
+     "clip": "55dd80632bb4df37ccff9a770e07b6cd"
+    },
+    {
+     "ctx": "es.gram.ES314#3",
+     "tl": "Les pedimos disculpas por este grave error en su factura.",
+     "tr": {
+      "en": "We apologise for this serious error on your invoice.",
+      "de": "Wir entschuldigen uns für diesen schwerwiegenden Fehler in Ihrer Rechnung.",
+      "zh": "对于您账单上的这一严重错误，我们深表歉意。"
+     },
+     "clip": "e2270285c439edc20cd1cf84133ffb60"
+    },
+    {
+     "ctx": "es.gram.ES314#7",
+     "tl": "Estimados vecinos: les agradecemos su amable colaboración durante las obras del portal.",
+     "tr": {
+      "en": "Dear residents: we thank you for your kind cooperation during the works on the entrance.",
+      "de": "Liebe Nachbarinnen und Nachbarn, wir danken Ihnen für Ihre freundliche Mithilfe während der Bauarbeiten am Hauseingang.",
+      "zh": "各位邻居：感谢大家在楼门施工期间的热心配合。"
+     },
+     "clip": "0c6aa9ae81a82b33c2bf45ec5fe3bc9c"
+    }
+   ],
+   "match": [
+    "(lamentable|grave|amable|economía española)"
+   ],
+   "mistake": {
+    "wrong": "La española economía crece.",
+    "right": "La economía española crece.",
+    "why": {
+     "en": "An adjective that says which kind goes after the noun.",
+     "de": "Ein Adjektiv, das die Art nennt, steht nach dem Nomen.",
+     "zh": "说明类别的形容词放在名词后。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES244",
+    "label": "un gran hombre",
+    "text": {
+     "en": "There the place changes the meaning; here only the tone.",
+     "de": "Dort ändert die Stellung den Sinn; hier nur den Ton.",
+     "zh": "那里位置改变意思，这里只改变语气。"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,920 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "les-collegues",
+   "level": "A2",
+   "title": [
+    "Les collègues",
+    "Colleagues",
+    "Kollegen",
+    "同事"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai de bons collègues",
+     "mes collègues sont sympas",
+     "je déjeune avec mes collègues",
+     "j'ai une collègue très drôle",
+     "mon collègue m'a aidé",
+     "j'aime mes collègues",
+     "je travaille avec des gens agréables",
+     "j'ai un nouveau collègue",
+     "je parle avec mes collègues"
+    ],
+    "react": [
+     [
+      "Ah, de bons collègues, ça change tout !",
+      "Ah, good colleagues change everything!",
+      "Ah, gute Kollegen machen viel aus!",
+      "啊，有好同事就是不一样！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Oh, je suis désolée. Ça rend les journées longues.",
+      "Oh, I am sorry. That makes the days long.",
+      "Oh, das tut mir leid. Da werden die Tage lang.",
+      "哦，真遗憾。那样日子就很难熬。"
+     ]
+    ],
+    "keys": [
+     [
+      "collègue",
+      "collègues",
+      "collegue",
+      "collegues",
+      "équipe",
+      "equipe"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Il y a beaucoup de monde, dans ton équipe ?",
+       "Are there many people in your team?",
+       "Sind viele Leute in deinem Team?",
+       "你们团队人多吗？"
+      ]
+     ],
+     "again": [
+      [
+       "L’équipe est grande ou petite ?",
+       "Is the team big or small?",
+       "Ist das Team groß oder klein?",
+       "团队大还是小？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "deux",
+        "trois",
+        "quatre",
+        "peu",
+        "pas beaucoup",
+        "une petite équipe",
+        "seulement trois",
+        "on est quatre",
+        "cinq",
+        "petite équipe",
+        "non, on est peu"
+       ],
+       "react": [
+        [
+         "Comme chez nous, on se connaît tous très bien !",
+         "Like at mine, we all know each other very well!",
+         "Wie bei uns, da kennen sich alle sehr gut!",
+         "跟我们一样，大家都很熟！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "beaucoup",
+        "une vingtaine",
+        "trente",
+        "oui, beaucoup",
+        "une grande équipe",
+        "cinquante",
+        "plein",
+        "une cinquantaine",
+        "des dizaines",
+        "oui, nombreux",
+        "plus de vingt"
+       ],
+       "react": [
+        [
+         "Oh, moi, je n’arriverais pas à retenir tous les prénoms !",
+         "Oh, I could never remember all the names!",
+         "Oh, ich könnte mir die ganzen Namen nicht merken!",
+         "哦，那么多名字我可记不住！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "amount",
+      "yesno"
+     ],
+     "back": [
+      [
+       "À la boutique, on est trois : Inès, ma patronne Nadine et moi.",
+       "There are three of us at the shop: Inès, my boss Nadine and me.",
+       "Im Laden sind wir zu dritt: Inès, meine Chefin Nadine und ich.",
+       "店里就三个人：伊内丝、老板娜丁和我。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ah, je vois. L’important, c’est la bonne ambiance.",
+       "Ah, I see. The main thing is a good atmosphere.",
+       "Ah, verstehe. Hauptsache, die Stimmung ist gut.",
+       "啊，明白。气氛好最重要。"
+      ],
+      [
+       "D’accord ! Et il y a toujours un rigolo dans le groupe.",
+       "Okay! And there is always a joker in the group.",
+       "Okay! Und einen Spaßvogel gibt es immer.",
+       "好的！每个团队总有个爱搞笑的。"
+      ],
+      [
+       "Chez nous, Inès parle comme dix personnes.",
+       "At ours, Inès talks enough for ten people.",
+       "Bei uns redet Inès für zehn.",
+       "我们这儿，伊内丝一个人能顶十个人说话。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et en dehors du travail, tu les vois aussi ?",
+       "And do you see them outside work too?",
+       "Und siehst du sie auch außerhalb der Arbeit?",
+       "下班后你们也见面吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Le soir ou le week-end, tu sors avec eux ?",
+       "Do you go out with them in the evening or at the weekend?",
+       "Gehst du abends oder am Wochenende mit ihnen aus?",
+       "晚上或周末你和他们出去吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, parfois",
+        "on boit un verre",
+        "on sort le vendredi",
+        "oui, on est amis",
+        "on mange ensemble",
+        "oui, une collègue",
+        "de temps en temps",
+        "parfois"
+       ],
+       "react": [
+        [
+         "Ah, là, ce sont presque des amis !",
+         "Ah, then they are almost friends!",
+         "Ah, dann sind es ja fast Freunde!",
+         "啊，那简直就是朋友了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "jamais",
+        "non, jamais",
+        "pas vraiment",
+        "seulement au travail",
+        "non, je rentre chez moi",
+        "rarement",
+        "non, je préfère ma famille",
+        "non, ils habitent loin"
+       ],
+       "react": [
+        [
+         "Normal, après le travail, on a envie d’autre chose.",
+         "Of course, after work you want something different.",
+         "Klar, nach der Arbeit will man etwas anderes.",
+         "正常，下班后就想换换脑子。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Oui, le vendredi, je bois un verre avec Inès.",
+       "Yes, on Fridays I have a drink with Inès.",
+       "Ja, freitags trinke ich etwas mit Inès.",
+       "会，星期五我和伊内丝去喝一杯。"
+      ]
+     ],
+     "taken": [
+      [
+       "D’accord. Nous, on parle encore de la boutique, même au bar !",
+       "Okay. We still talk about the shop, even at the bar!",
+       "Okay. Wir reden sogar in der Bar noch über den Laden!",
+       "好的。我们连在酒吧都还聊店里的事！"
+      ],
+      [
+       "Ah oui, ça se fait doucement, ces choses-là.",
+       "Ah yes, these things take time.",
+       "Ah ja, so etwas braucht Zeit.",
+       "嗯，这种事得慢慢来。"
+      ],
+      [
+       "En tout cas, ils ont l’air sympas.",
+       "Anyway, they sound nice.",
+       "Jedenfalls klingen sie nett.",
+       "不管怎样，他们听起来人不错。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pause-dejeuner",
+   "level": "A2",
+   "title": [
+    "La pause de midi",
+    "The lunch break",
+    "Die Mittagspause",
+    "午休"
+   ],
+   "opener": {
+    "examples": [
+     "à midi je mange un sandwich",
+     "je déjeune au bureau",
+     "à midi je mange avec mes collègues",
+     "je ramène mon repas au travail",
+     "je fais une pause à midi",
+     "je mange à la cantine",
+     "à midi je sors manger",
+     "je prends une pause déjeuner",
+     "le midi je mange vite"
+    ],
+    "react": [
+     [
+      "Ah, midi, le meilleur moment de la journée !",
+      "Ah, noon, the best time of the day!",
+      "Ah, Mittag, die beste Zeit des Tages!",
+      "啊，中午，一天里最棒的时候！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "midi",
+      "déjeuner",
+      "dejeuner",
+      "cantine",
+      "pause"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et après, tu as encore un peu de temps pour toi ?",
+       "And after that, do you still have a little time for yourself?",
+       "Und danach, hast du noch ein bisschen Zeit für dich?",
+       "吃完后你还有点自己的时间吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu fais quoi, après avoir mangé ?",
+       "What do you do after eating?",
+       "Was machst du nach dem Essen?",
+       "吃完饭你做什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "un café",
+        "je bois un café",
+        "je prends un café",
+        "un café avec mes collègues",
+        "je discute avec mes collègues",
+        "je bois un thé",
+        "oui, un petit café",
+        "on boit un café"
+       ],
+       "react": [
+        [
+         "Le café d’après manger, c’est sacré !",
+         "The after-lunch coffee is sacred!",
+         "Der Kaffee nach dem Essen ist heilig!",
+         "饭后咖啡，雷打不动！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "walk",
+       "examples": [
+        "oui",
+        "oui, un peu",
+        "je me promène",
+        "je marche un peu",
+        "je fais un tour",
+        "oui, je sors",
+        "je lis",
+        "je regarde mon téléphone",
+        "oui, vingt minutes",
+        "je me repose"
+       ],
+       "react": [
+        [
+         "Tant mieux, ça fait du bien avant l’après-midi.",
+         "Good, that does you good before the afternoon.",
+         "Schön, das tut gut vor dem Nachmittag.",
+         "真好，下午前歇一歇很舒服。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, pas de temps",
+        "je retourne travailler",
+        "je recommence tout de suite",
+        "non, je travaille",
+        "je n'ai pas le temps",
+        "jamais",
+        "non, jamais",
+        "je travaille tout de suite"
+       ],
+       "react": [
+        [
+         "Oh, c’est dur, ça ! Prends au moins cinq minutes.",
+         "Oh, that is tough! Take at least five minutes.",
+         "Oh, das ist hart! Nimm dir wenigstens fünf Minuten.",
+         "哦，真辛苦！至少歇五分钟吧。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Quand il fait beau, je m’assois sur un banc, sans téléphone.",
+       "When the weather is nice, I sit on a bench, without my phone.",
+       "Bei schönem Wetter setze ich mich auf eine Bank, ohne Handy.",
+       "天气好时，我坐在长椅上，不看手机。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ah, je vois. Chez nous, Nadine nous laisse trente minutes.",
+       "Ah, I see. At ours, Nadine gives us thirty minutes.",
+       "Ah, verstehe. Bei uns gibt uns Nadine dreißig Minuten.",
+       "啊，明白。我们这儿娜丁给三十分钟。"
+      ],
+      [
+       "D’accord. L’après-midi passe plus vite comme ça.",
+       "Okay. The afternoon goes faster that way.",
+       "Okay. So vergeht der Nachmittag schneller.",
+       "好的。这样下午过得更快。"
+      ],
+      [
+       "Moi, si je m’assois au soleil, je ne repars plus !",
+       "If I sit down in the sun, I never leave!",
+       "Wenn ich mich in die Sonne setze, stehe ich nicht mehr auf!",
+       "我一坐到太阳底下就不想走了！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ton déjeuner de rêve, ce serait quoi ?",
+       "And what would your dream lunch be?",
+       "Und was wäre dein Traum-Mittagessen?",
+       "你梦想中的午餐是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Si tu pouvais choisir, tu mangerais quoi, à midi ?",
+       "If you could choose, what would you eat at noon?",
+       "Was würdest du mittags essen, wenn du wählen könntest?",
+       "如果能选，中午你想吃什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "dish",
+       "examples": [
+        "des pâtes",
+        "une pizza",
+        "un bon steak",
+        "des sushis",
+        "du poulet",
+        "un curry",
+        "une bonne soupe",
+        "du riz",
+        "un burger",
+        "une salade"
+       ],
+       "react": [
+        [
+         "Oh, commandes-en deux, s’il te plaît !",
+         "Oh, order two of them, please!",
+         "Oh, bestell bitte gleich zwei!",
+         "哦，请点两份！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "place",
+       "examples": [
+        "au restaurant",
+        "à la maison",
+        "un pique-nique",
+        "au bord de la mer",
+        "la cuisine de ma mère",
+        "un repas de ma mère",
+        "chez ma grand-mère",
+        "dans un bon restaurant",
+        "avec mes amis"
+       ],
+       "react": [
+        [
+         "Ah, je ferme les yeux et j’y suis déjà.",
+         "Ah, I close my eyes and I am already there.",
+         "Ah, ich mache die Augen zu und bin schon dort.",
+         "啊，我闭上眼就像已经在那儿了。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, un grand plat de pâtes et une sieste !",
+       "For me a big plate of pasta and a nap!",
+       "Bei mir ein großer Teller Nudeln und ein Nickerchen!",
+       "我要一大盘意面，外加一个午觉！"
+      ]
+     ],
+     "taken": [
+      [
+       "Miam, il est quelle heure… c’est bientôt midi, j’espère.",
+       "Yum, what time is it... almost noon, I hope.",
+       "Mmh, wie spät ist es … hoffentlich bald Mittag.",
+       "好馋，几点了……希望快到中午了。"
+      ],
+      [
+       "Ça me changerait de ma tartine !",
+       "That would be a change from my slice of bread!",
+       "Das wäre mal was anderes als mein Brot!",
+       "那可比我的面包片强多了！"
+      ],
+      [
+       "J’espère que tu l’auras bientôt !",
+       "I hope you get it soon!",
+       "Hoffentlich bekommst du es bald!",
+       "希望你很快就能吃到！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travail-a-la-maison",
+   "level": "A2",
+   "title": [
+    "Travailler à la maison",
+    "Working from home",
+    "Von zu Hause arbeiten",
+    "在家工作"
+   ],
+   "opener": {
+    "examples": [
+     "je travaille à la maison",
+     "je travaille depuis chez moi",
+     "je fais du télétravail",
+     "aujourd'hui je suis en télétravail",
+     "je travaille sur la table de la cuisine",
+     "mon bureau est à la maison",
+     "je travaille chez moi deux jours par semaine",
+     "je télétravaille",
+     "je travaille dans mon salon"
+    ],
+    "react": [
+     [
+      "Ah, travailler en chaussons, quel bonheur !",
+      "Ah, working in slippers, what a joy!",
+      "Ah, in Hausschuhen arbeiten, herrlich!",
+      "啊，穿着拖鞋工作，多幸福！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ah, au moins, la maison reste la maison !",
+      "Ah, at least home stays home!",
+      "Ah, dann bleibt das Zuhause wenigstens Zuhause!",
+      "啊，至少家还是家！"
+     ]
+    ],
+    "keys": [
+     [
+      "télétravail",
+      "teletravail",
+      "télétravaille",
+      "teletravaille",
+      "maison",
+      "chez moi"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et tu arrives à te concentrer ?",
+       "And do you manage to concentrate?",
+       "Und kannst du dich konzentrieren?",
+       "你能集中注意力吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce n’est pas trop difficile, avec tout ce qu’il y a autour ?",
+       "Is it not too hard, with everything around you?",
+       "Ist das nicht schwer, mit all der Ablenkung?",
+       "周围那么多东西，不会很难吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, très bien",
+        "oui, c'est calme",
+        "mieux qu'au bureau",
+        "oui, sans problème",
+        "c'est plus calme",
+        "oui, je travaille mieux",
+        "oui, facilement",
+        "j'aime le silence"
+       ],
+       "react": [
+        [
+         "Chapeau ! Il faut de la discipline.",
+         "Hats off! That takes discipline.",
+         "Respekt! Das braucht Disziplin.",
+         "佩服！这需要自制力。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "c'est difficile",
+        "non, c'est difficile",
+        "non, mes enfants sont là",
+        "il y a du bruit",
+        "non, pas trop",
+        "je regarde mon téléphone",
+        "je regarde trop mon téléphone",
+        "le frigo est trop près"
+       ],
+       "react": [
+        [
+         "Haha, moi non plus, le frigo est trop près !",
+         "Haha, me neither, the fridge is too close!",
+         "Haha, ich auch nicht, der Kühlschrank ist zu nah!",
+         "哈哈，我也不行，冰箱离得太近了！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "ça dépend",
+        "parfois",
+        "le matin, oui",
+        "ça dépend des jours",
+        "un peu",
+        "pas toujours",
+        "le matin seulement",
+        "plus ou moins"
+       ],
+       "react": [
+        [
+         "Normal, il y a des jours plus faciles que d’autres.",
+         "Of course, some days are easier than others.",
+         "Klar, manche Tage sind leichter als andere.",
+         "正常，有些日子就是比较容易。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, au bout d’une heure, je fais une lessive ou un gâteau !",
+       "After an hour, I end up doing laundry or baking a cake!",
+       "Nach einer Stunde mache ich Wäsche oder backe Kuchen!",
+       "我过一个小时就去洗衣服或烤蛋糕了！"
+      ]
+     ],
+     "taken": [
+      [
+       "D’accord. Chez moi, le chat de la voisine vient me distraire.",
+       "Okay. At my place, the neighbour's cat comes to distract me.",
+       "Okay. Bei mir lenkt mich die Katze der Nachbarin ab.",
+       "好的。在我家，邻居的猫会来捣乱。"
+      ],
+      [
+       "Je vois. Moi, sans horaire, je suis perdue.",
+       "I see. Without a schedule I am lost.",
+       "Verstehe. Ohne festen Plan bin ich verloren.",
+       "明白。没有时间表我就乱套了。"
+      ],
+      [
+       "On apprend petit à petit, je crois.",
+       "We learn little by little, I think.",
+       "Man lernt es nach und nach, glaube ich.",
+       "我觉得是慢慢学会的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "C’est quoi, le meilleur côté, pour toi ?",
+       "What is the best part for you?",
+       "Was ist für dich das Beste daran?",
+       "对你来说最大的好处是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Qu’est-ce qui te plaît le plus, dans le travail à la maison ?",
+       "What do you like most about working at home?",
+       "Was gefällt dir am meisten am Arbeiten zu Hause?",
+       "在家工作你最喜欢哪一点？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "time",
+       "examples": [
+        "pas de trajet",
+        "je ne perds pas de temps",
+        "plus de temps",
+        "gagner du temps",
+        "le temps",
+        "je me lève plus tard",
+        "pas de transport",
+        "pas de route",
+        "je gagne du temps",
+        "le temps de trajet"
+       ],
+       "react": [
+        [
+         "Oh oui, une heure de plus sous la couette !",
+         "Oh yes, an extra hour under the duvet!",
+         "Oh ja, eine Stunde länger unter der Decke!",
+         "对啊，能在被窝里多赖一小时！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "comfort",
+       "examples": [
+        "le confort",
+        "être en pyjama",
+        "le calme",
+        "le silence",
+        "être tranquille",
+        "mon chez-moi",
+        "mes vêtements",
+        "mon fauteuil",
+        "être à l'aise",
+        "le canapé",
+        "la tranquillité"
+       ],
+       "react": [
+        [
+         "Je te comprends, on est tellement mieux chez soi.",
+         "I understand you, home is so much nicer.",
+         "Versteh ich, zu Hause ist es viel schöner.",
+         "我懂，在家舒服多了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "manger chez moi",
+        "mes repas",
+        "la cuisine",
+        "mon déjeuner",
+        "un bon déjeuner",
+        "cuisiner à midi",
+        "déjeuner à la maison",
+        "mon café",
+        "le thé"
+       ],
+       "react": [
+        [
+         "Rien que pour ça, je signe !",
+         "Just for that, sign me up!",
+         "Allein dafür bin ich dabei!",
+         "光冲这一点我就报名！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "ma famille",
+        "être avec mes enfants",
+        "mes enfants",
+        "mon chat",
+        "mon chien",
+        "je vois ma famille",
+        "être avec mon chien"
+       ],
+       "react": [
+        [
+         "Oh, les meilleurs collègues du monde !",
+         "Oh, the best colleagues in the world!",
+         "Oh, die besten Kollegen der Welt!",
+         "哦，全世界最好的同事！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, c’est le café qui reste chaud. À la boutique, je l’oublie toujours.",
+       "For me, coffee that stays hot. At the shop I always forget it.",
+       "Bei mir der Kaffee, der warm bleibt. Im Laden vergesse ich ihn immer.",
+       "我是咖啡能一直热着。在店里我老忘了喝。"
+      ]
+     ],
+     "taken": [
+      [
+       "C’est vrai, on oublie vite que c’est une chance.",
+       "True, we quickly forget how lucky that is.",
+       "Stimmt, man vergisst schnell, was für ein Glück das ist.",
+       "确实，我们很容易忘了这是种幸运。"
+      ],
+      [
+       "Ah, là, tu me rends un peu jalouse !",
+       "Ah, now you are making me a bit jealous!",
+       "Ah, jetzt werde ich ein bisschen neidisch!",
+       "啊，你让我有点嫉妒了！"
+      ],
+      [
+       "Il faut que je raconte ça à Nadine !",
+       "I must tell Nadine that!",
+       "Das muss ich Nadine erzählen!",
+       "我得告诉娜丁！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

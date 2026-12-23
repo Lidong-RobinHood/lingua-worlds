@@ -57,7 +57,9 @@ export class BrowserTTS implements TTS {
   async speak(text: string, opts: TtsOpts): Promise<SpeakHandle> {
     const synth = this.synth;
     const voices = synth ? synth.getVoices().filter((v) => v.localService && sameLang(v.lang, opts.lang)) : [];
-    const voice = voices.find((v) => v.voiceURI === opts.voiceId) ?? voices.find((v) => v.lang.replace('_', '-').toLowerCase() === opts.lang.toLowerCase()) ?? voices[0];
+    const tag = (v: SynthVoice) => v.lang.replace('_', '-').toLowerCase();
+    const exact = (l: string) => voices.find((v) => tag(v) === l.toLowerCase());
+    const voice = voices.find((v) => v.voiceURI === opts.voiceId) ?? [opts.lang, ...(opts.langFallbacks ?? [])].map(exact).find(Boolean) ?? voices[0];
     if (!synth || !voice) return { done: Promise.resolve(), stop: () => undefined };
     synth.cancel();
     const u = this.makeUtterance(text);

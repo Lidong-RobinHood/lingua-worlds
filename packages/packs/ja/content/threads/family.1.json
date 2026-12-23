@@ -1,0 +1,1135 @@
+{
+ "version": 1,
+ "topic": "family",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kyodai",
+   "level": "A1",
+   "title": [
+    "きょうだい",
+    "Brothers and sisters",
+    "Geschwister",
+    "兄弟姐妹"
+   ],
+   "opener": {
+    "examples": [
+     "姉がいます",
+     "兄と弟がいます",
+     "兄が二人います",
+     "妹が一人います",
+     "私には兄がいます",
+     "姉も妹もいません",
+     "ひとりっこです",
+     "あねがいます",
+     "弟と住んでいます",
+     "兄弟は二人です"
+    ],
+    "react": [
+     [
+      "きょうだいがいるんですね。うちは三人です。",
+      "So you have siblings. There are three of us.",
+      "Du hast also Geschwister. Wir sind zu dritt.",
+      "你有兄弟姐妹啊。我们家是三个。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "姉",
+      "兄",
+      "弟",
+      "妹",
+      "きょうだい",
+      "兄弟",
+      "あね",
+      "あに",
+      "おとうと",
+      "いもうと",
+      "ひとりっこ",
+      "一人っ子",
+      "姉妹"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "一人っ子なんですね。うちは三人でした。",
+      "So you are an only child. We were three.",
+      "Du bist also Einzelkind. Wir waren zu dritt.",
+      "你是独生子女啊。我们家是三个孩子。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "ご家族は、何人ですか？",
+       "How many are in your family?",
+       "Wie viele seid ihr in der Familie?",
+       "你家有几口人？"
+      ]
+     ],
+     "again": [
+      [
+       "家族は、全部で何人ですか？",
+       "How many in all?",
+       "Wie viele insgesamt?",
+       "一共几个人？"
+      ]
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "small",
+       "examples": [
+        "三人です",
+        "二人です",
+        "四人です",
+        "三人家族です",
+        "少ないです",
+        "さんにんです",
+        "三人家族",
+        "少ない",
+        "さんにん"
+       ],
+       "react": [
+        [
+         "うちより静かそうです。",
+         "That sounds quieter than my family.",
+         "Das klingt ruhiger als bei uns.",
+         "听起来比我家安静。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "big",
+       "examples": [
+        "五人です",
+        "六人です",
+        "大家族です",
+        "七人です",
+        "たくさんです",
+        "おおぜいです",
+        "五人家族",
+        "大家族",
+        "たくさん",
+        "おおぜい"
+       ],
+       "react": [
+        [
+         "わあ、にぎやかそうですね。",
+         "Wow, that sounds lively!",
+         "Oh, da ist sicher viel los!",
+         "哇，好热闹的样子！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "alone",
+       "examples": [
+        "ひとりです",
+        "一人です",
+        "私だけです",
+        "一人暮らしです",
+        "ひとりで住んでいます",
+        "ひとり",
+        "私だけ",
+        "一人暮らし"
+       ],
+       "react": [
+        [
+         "私もひとり暮らしです。おそろいですね。",
+         "I live alone too. That makes two of us.",
+         "Ich wohne auch allein. Da sind wir schon zwei.",
+         "我也是一个人住。我们一样呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "両親と姉と弟の五人家族です。",
+       "My family home had five: parents, sister and brother.",
+       "Mein Elternhaus: Eltern, Schwester und Bruder, also fünf.",
+       "我老家有五口人：父母、姐姐和弟弟。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは五人で、食卓が少し狭かったです。",
+       "We were five, and the table was a bit small.",
+       "Wir waren fünf, und der Tisch war etwas eng.",
+       "我家五口人，餐桌有点挤。"
+      ],
+      [
+       "へえ、それは知りませんでした。",
+       "Oh, I did not know that.",
+       "Ach, das wusste ich nicht.",
+       "哎，这我还不知道呢。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "いちばんよく話すのは、だれですか？",
+       "Who do you talk to most?",
+       "Mit wem sprichst du am meisten?",
+       "你最常和谁聊天？"
+      ]
+     ],
+     "again": [
+      [
+       "だれと、いちばん話しますか？",
+       "Who do you talk with most?",
+       "Mit wem redest du am meisten?",
+       "你和谁聊得最多？"
+      ]
+     ],
+     "takes": [
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "sib",
+       "examples": [
+        "姉です",
+        "弟です",
+        "妹です",
+        "兄です",
+        "あねです",
+        "きょうだいです",
+        "姉と話します",
+        "きょうだい"
+       ],
+       "react": [
+        [
+         "やっぱり、きょうだいは話しやすいですよね。",
+         "Siblings really are easy to talk to.",
+         "Mit Geschwistern redet es sich eben leicht.",
+         "果然还是跟兄弟姐妹最好聊。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "parent",
+       "examples": [
+        "母です",
+        "父です",
+        "両親です",
+        "おかあさんです",
+        "母とよく話します",
+        "ははです",
+        "おかあさん"
+       ],
+       "react": [
+        [
+         "仲がいいんですね。うらやましい！",
+         "You are close. I envy you!",
+         "Ihr versteht euch gut. Da werde ich neidisch!",
+         "你们感情真好。好羡慕！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "friend",
+       "examples": [
+        "友だちです",
+        "ともだちです",
+        "友達",
+        "友だち",
+        "ともだち"
+       ],
+       "react": [
+        [
+         "友だちには、何でも話せますよね。",
+         "You can tell a friend anything.",
+         "Freunden kann man eben alles erzählen.",
+         "跟朋友什么都能说嘛。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "work",
+       "examples": [
+        "会社の人です",
+        "同僚です",
+        "職場の人です",
+        "近所の人です",
+        "かいしゃのひとです",
+        "隣の人です",
+        "会社の人",
+        "職場の人",
+        "近所の人",
+        "かいしゃのひと",
+        "隣の人"
+       ],
+       "react": [
+        [
+         "毎日会う人とは、話が合いますよね。",
+         "You get along with people you see every day.",
+         "Mit Leuten, die man täglich sieht, redet man gern.",
+         "天天见面的人，总有话聊。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "pet",
+       "examples": [
+        "犬です",
+        "猫です",
+        "ペットです",
+        "いぬです",
+        "ねこです",
+        "うさぎです",
+        "ペット",
+        "うさぎ"
+       ],
+       "react": [
+        [
+         "私も隣の猫に話しかけています。返事はないです。",
+         "I talk to the neighbour's cat too. It never answers.",
+         "Ich rede auch mit der Nachbarskatze. Sie antwortet nie.",
+         "我也常跟邻居家的猫说话。它从不回答。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "姉とはよく電話で話します。",
+       "I often talk to my sister on the phone.",
+       "Ich telefoniere oft mit meiner Schwester.",
+       "我常常和姐姐打电话。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは、姉がいちばんよくしゃべります。",
+       "In my family, my sister talks the most.",
+       "Bei uns redet meine Schwester am meisten.",
+       "我家数姐姐话最多。"
+      ],
+      [
+       "話せる人がいるのは、うれしいですよね。",
+       "It is good to have someone to talk to.",
+       "Es ist schön, jemanden zum Reden zu haben.",
+       "有人可以说说话，挺开心的。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "よく連絡しますか？",
+       "Do you keep in touch often?",
+       "Meldet ihr euch oft?",
+       "你们常联系吗？"
+      ]
+     ],
+     "again": [
+      [
+       "メッセージも送りますか？",
+       "Do you send messages too?",
+       "Schreibt ihr euch auch?",
+       "也发消息吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、よく",
+        "はい",
+        "毎日です",
+        "毎週です",
+        "ほとんど毎日です",
+        "よくします",
+        "ほとんど毎日"
+       ],
+       "react": [
+        [
+         "まめですねえ。見習います。",
+         "You are so good at it. I should learn from you.",
+         "Du meldest dich ja fleißig. Da nehme ich mir ein Beispiel.",
+         "你真勤快。我得向你学习。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "あまり",
+        "ときどきです",
+        "たまにです",
+        "少しだけです",
+        "あまりしません",
+        "ときどき",
+        "たまに",
+        "少しだけ"
+       ],
+       "react": [
+        [
+         "私もつい、あとまわしにします。",
+         "I tend to put it off too.",
+         "Ich schiebe es auch gern auf.",
+         "我也总是往后拖。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "週に一度、姉にメッセージを送ります。",
+       "I message my sister once a week.",
+       "Ich schreibe meiner Schwester einmal die Woche.",
+       "我每周给姐姐发一次消息。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は返事が遅くて、よく姉に笑われます。",
+       "I answer late, and my sister laughs at me for it.",
+       "Ich antworte spät, und meine Schwester lacht darüber.",
+       "我回消息慢，常被姐姐笑话。"
+      ],
+      [
+       "今夜、私も姉にメッセージを送ります。",
+       "I will message my sister tonight too.",
+       "Heute Abend schreibe ich meiner Schwester auch.",
+       "今晚我也给姐姐发个消息。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kazoku-shokuji",
+   "level": "A1",
+   "title": [
+    "家族のごはん",
+    "A meal with the family",
+    "Essen mit der Familie",
+    "和家人吃饭"
+   ],
+   "opener": {
+    "examples": [
+     "家族でごはんを食べました",
+     "昨日、家族と晩ごはんを食べました",
+     "日曜日に、みんなで食事をしました",
+     "家族みんなでごはんを食べました",
+     "きのう、りょうしんとごはんを食べました",
+     "おばあちゃんの家で食べました",
+     "昨日は家族と外で食べました"
+    ],
+    "react": [
+     [
+      "家族とごはんですか。うらやましい！",
+      "A meal with the family? I envy you!",
+      "Essen mit der Familie? Beneidenswert!",
+      "跟家人一起吃饭啊。真羡慕！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "家族",
+      "みんな",
+      "両親",
+      "母",
+      "父",
+      "祖母",
+      "おばあちゃん",
+      "かぞく",
+      "りょうしん"
+     ],
+     [
+      "ごはん",
+      "食事",
+      "食べ",
+      "晩ごはん",
+      "夕食",
+      "しょくじ"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "みんな、集まりましたか？",
+       "Did everyone come together?",
+       "Sind alle gekommen?",
+       "大家都到了吗？"
+      ]
+     ],
+     "again": [
+      [
+       "全員そろいましたか？",
+       "Was everyone there?",
+       "Waren alle da?",
+       "人都到齐了吗？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "はい、みんな来ました",
+        "はい",
+        "全員来ました",
+        "みんないました",
+        "そろいました",
+        "はい、そろいました"
+       ],
+       "react": [
+        [
+         "全員そろったんですか。すごい！",
+         "Everyone was there? Amazing!",
+         "Alle waren da? Toll!",
+         "全员到齐了？真厉害！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "いいえ",
+        "ひとり来ませんでした",
+        "来られない人もいました",
+        "全員ではありません",
+        "兄は来ませんでした",
+        "いいえ、少なかったです",
+        "いいえ、少なかった"
+       ],
+       "react": [
+        [
+         "あら、それは少し残念でした。",
+         "Oh, that is a bit of a pity.",
+         "Oh, das ist ein bisschen schade.",
+         "哎呀，那有点可惜。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "うちは、みんな集まるのが少し大変でした。",
+       "It was a bit hard to get my family together.",
+       "Bei uns alle zusammenzubekommen, war etwas schwierig.",
+       "我家要凑齐人有点不容易。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは、いつも誰かが遅れました。",
+       "In my family someone was always late.",
+       "Bei uns kam immer jemand zu spät.",
+       "我家总有人迟到。"
+      ],
+      [
+       "みんなの予定を合わせるの、大変ですよね。",
+       "It is hard to find a day that suits everyone.",
+       "Einen Termin für alle zu finden, ist schwer.",
+       "要凑大家的时间，可不容易。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "にぎやかでしたか、静かでしたか？",
+       "Was it lively or quiet?",
+       "War es lebhaft oder ruhig?",
+       "热闹还是安静？"
+      ]
+     ],
+     "again": [
+      [
+       "どんな雰囲気でしたか？",
+       "What was the mood?",
+       "Wie war die Stimmung?",
+       "气氛怎么样？"
+      ]
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "expects": [
+      {
+       "id": "lively",
+       "examples": [
+        "にぎやかでした",
+        "とてもにぎやかでした",
+        "うるさかったです",
+        "みんな話しました",
+        "笑いました",
+        "楽しかったです",
+        "うるさかった",
+        "楽しかった"
+       ],
+       "react": [
+        [
+         "笑い声が聞こえてきそうです。",
+         "I can almost hear the laughter.",
+         "Ich höre euch fast lachen.",
+         "好像都能听到笑声了。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "静かでした",
+        "しずかでした",
+        "あまり話しませんでした",
+        "ゆっくりでした",
+        "おだやかでした",
+        "のんびりでした"
+       ],
+       "react": [
+        [
+         "静かなごはんも、ほっとしますよね。",
+         "A quiet meal is relaxing too.",
+         "Ein ruhiges Essen tut auch gut.",
+         "安安静静吃饭，也很舒服。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "back": [
+      [
+       "うちの食卓は、いつもにぎやかでした。",
+       "My family was always lively.",
+       "Bei uns ging es immer lebhaft zu.",
+       "我家总是很热闹。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは、テレビの音もにぎやかでした。",
+       "In my home the TV was noisy too.",
+       "Bei uns war auch der Fernseher laut.",
+       "我家连电视声都很吵。"
+      ],
+      [
+       "その食卓、ちょっとのぞいてみたいです。",
+       "I would like to peek at that table.",
+       "In die Runde würde ich gern mal schauen.",
+       "真想偷偷看一眼那张餐桌。"
+      ],
+      [
+       "そうだったんですね。",
+       "So that is how it was.",
+       "So war das also.",
+       "原来是那样啊。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "食べたあと、何をしましたか？",
+       "What did you do after eating?",
+       "Was habt ihr nach dem Essen gemacht?",
+       "吃完以后做了什么？"
+      ]
+     ],
+     "again": [
+      [
+       "そのあと、どうしましたか？",
+       "What happened afterwards?",
+       "Was war danach?",
+       "之后怎么样了？"
+      ]
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "expects": [
+      {
+       "id": "chat",
+       "examples": [
+        "話しました",
+        "おしゃべりしました",
+        "お茶を飲みました",
+        "ゆっくりしました",
+        "みんなで話しました",
+        "テレビを見ました"
+       ],
+       "react": [
+        [
+         "食後のお茶とおしゃべり、最高です。",
+         "Tea and a chat after dinner, the best.",
+         "Tee und Plaudern nach dem Essen, herrlich.",
+         "饭后喝茶聊天，最棒了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "clean",
+       "examples": [
+        "かたづけました",
+        "皿を洗いました",
+        "手伝いました",
+        "片づけをしました",
+        "洗い物をしました"
+       ],
+       "react": [
+        [
+         "お疲れさまでした。お皿も喜んでいますね。",
+         "Well done. The plates must be happy too.",
+         "Gut gemacht. Die Teller freuen sich auch.",
+         "辛苦了。盘子也很高兴吧。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "帰りました",
+        "すぐ帰りました",
+        "家に帰りました",
+        "何もしませんでした",
+        "寝ました"
+       ],
+       "react": [
+        [
+         "おなかいっぱいだと、眠くなりますよね。",
+         "A full stomach makes you sleepy.",
+         "Mit vollem Bauch wird man müde.",
+         "吃饱了就犯困呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "back": [
+      [
+       "うちは、食べたあと、みんなでお茶を飲みます。",
+       "At my place we all drink tea afterwards.",
+       "Bei uns trinken danach alle Tee.",
+       "我家吃完饭，大家一起喝茶。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちは食べたあと、父がすぐ寝ていました。",
+       "In my family, my father fell asleep right after eating.",
+       "Bei uns schlief mein Vater nach dem Essen sofort ein.",
+       "我家一吃完，爸爸马上就睡着了。"
+      ],
+      [
+       "私も家族とごはんが食べたくなりました。",
+       "Now I want to eat with my family too.",
+       "Jetzt möchte ich auch mit meiner Familie essen.",
+       "我也想跟家人一起吃饭了。"
+      ],
+      [
+       "お話を聞くの、楽しいです。",
+       "I enjoy hearing about it.",
+       "Es macht mir Spaß, dir zuzuhören.",
+       "听你说这些很开心。"
+      ]
+     ]
+    }
+   ],
+   "when": "past"
+  },
+  {
+   "id": "oya",
+   "level": "A1",
+   "title": [
+    "ご両親",
+    "Parents",
+    "Eltern",
+    "父母"
+   ],
+   "opener": {
+    "examples": [
+     "母はやさしいです",
+     "父は元気です",
+     "母は毎日歩いています",
+     "母に電話しました",
+     "ちちとははは元気です",
+     "父は会社で働いています",
+     "私の母は料理が上手です"
+    ],
+    "react": [
+     [
+      "ご両親のこと、もっと聞きたいです。",
+      "I would like to hear more about your parents.",
+      "Ich möchte gern mehr über deine Eltern hören.",
+      "我想多听听你父母的事。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "母",
+      "父",
+      "両親",
+      "おかあさん",
+      "おとうさん",
+      "はは",
+      "ちち",
+      "りょうしん"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "ご両親は、どんな人ですか？",
+       "What are your parents like?",
+       "Wie sind deine Eltern?",
+       "你的父母是什么样的人？"
+      ]
+     ],
+     "again": [
+      [
+       "お母さんは、どんな人ですか？",
+       "What is your mother like?",
+       "Wie ist deine Mutter?",
+       "你妈妈是什么样的人？"
+      ]
+     ],
+     "takes": [
+      "feeling",
+      "person"
+     ],
+     "expects": [
+      {
+       "id": "kind",
+       "examples": [
+        "やさしいです",
+        "優しい人です",
+        "おだやかです",
+        "親切です",
+        "いい人です",
+        "しんせつです",
+        "やさしい",
+        "優しい人",
+        "おだやか",
+        "いい人",
+        "しんせつ"
+       ],
+       "react": [
+        [
+         "やさしいご両親、いいですねえ。",
+         "Kind parents, how lovely.",
+         "Liebe Eltern, wie schön.",
+         "父母这么温柔，真好。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "おもしろいです",
+        "面白い人です",
+        "明るいです",
+        "よく笑います",
+        "元気です",
+        "にぎやかです",
+        "おもしろい",
+        "面白い人",
+        "明るい",
+        "にぎやか"
+       ],
+       "react": [
+        [
+         "ふふ、家が明るくなりますね。",
+         "Hehe, that brightens up a home.",
+         "Hihi, da ist zu Hause gute Laune.",
+         "呵呵，家里都亮堂了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "strict",
+       "examples": [
+        "きびしいです",
+        "まじめです",
+        "厳しい人です",
+        "うるさいです",
+        "せっかちです",
+        "しっかりしています",
+        "きびしい",
+        "まじめ",
+        "厳しい人",
+        "うるさい",
+        "せっかち"
+       ],
+       "react": [
+        [
+         "うちの母も、お茶にはきびしいです。",
+         "My mother is strict too, about tea.",
+         "Meine Mutter ist auch streng, beim Tee.",
+         "我妈妈在茶上也很严格。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "母は静かで、ちょっと頑固です。",
+       "My mother is quiet and a little stubborn.",
+       "Meine Mutter ist ruhig und ein bisschen stur.",
+       "我妈妈很安静，有点固执。"
+      ]
+     ],
+     "taken": [
+      [
+       "うちの母は、静かなのに頑固です。",
+       "My mother is quiet, and yet stubborn.",
+       "Meine Mutter ist still und trotzdem stur.",
+       "我妈妈话不多，却很固执。"
+      ],
+      [
+       "どんな人か、会ってみたくなりました。",
+       "Now I would like to meet them.",
+       "Jetzt würde ich diesen Menschen gern kennenlernen.",
+       "我都想见见那个人了。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "よく会いますか？",
+       "Do you meet often?",
+       "Seht ihr euch oft?",
+       "常常见面吗？"
+      ]
+     ],
+     "again": [
+      [
+       "どのくらい会いますか？",
+       "How often do you meet?",
+       "Wie oft trefft ihr euch?",
+       "多久见一次？"
+      ]
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "expects": [
+      {
+       "id": "often",
+       "examples": [
+        "はい、よく会います",
+        "よく会います",
+        "毎週会います",
+        "近くに住んでいます",
+        "毎日会います",
+        "はい"
+       ],
+       "react": [
+        [
+         "いつでも会えると、安心ですね。",
+         "It is reassuring to be able to meet any time.",
+         "Sich jederzeit sehen zu können, beruhigt.",
+         "随时能见面，就安心了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "seldom",
+       "examples": [
+        "いいえ",
+        "あまり会いません",
+        "ときどきです",
+        "年に二回です",
+        "遠いです",
+        "会えません",
+        "ときどき",
+        "年に二回"
+       ],
+       "react": [
+        [
+         "次に会う日が、楽しみですね。",
+         "Something to look forward to, the next visit.",
+         "Da freut man sich aufs nächste Treffen.",
+         "下次见面，值得期待呢。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "back": [
+      [
+       "母は京都にいるので、よく会います。",
+       "My mother lives in Kyoto, so we meet often.",
+       "Meine Mutter wohnt in Kyoto, wir sehen uns oft.",
+       "我妈妈住在京都，所以常见面。"
+      ]
+     ],
+     "taken": [
+      [
+       "私が行くと、母はすぐお茶を出します。",
+       "When I visit, my mother brings tea right away.",
+       "Wenn ich komme, bringt meine Mutter gleich Tee.",
+       "我一去，妈妈马上就端茶来。"
+      ],
+      [
+       "今度、うちの母にも電話してみます。",
+       "I will give my mother a call too.",
+       "Ich rufe meine Mutter auch mal an.",
+       "我也给我妈妈打个电话吧。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

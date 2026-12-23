@@ -25,13 +25,17 @@ let t = Date.UTC(2026, 2, 2, 9);
 const clock: Clock = { now: () => new Date(t), localDayKey: (d) => d.toISOString().slice(0, 10) };
 const sched = new SchedulerService({ maxIntervalDays: 365, fuzz: false, shortTerm: true });
 
-describe('SeedRunner on the ES fixture', () => {
+// full ES content (words 1–4,000): loading 25k sentences into the test DB takes seconds
+describe('SeedRunner on the ES fixture', { timeout: 30_000 }, () => {
   it('loads content once per version', async () => {
     const repos = await DexieRepos.open(freshIdb());
     const r = new SeedRunner(repos, sched, clock, seededRng(1));
     expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(true);
     expect(await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }))).toBe(false);
     expect((await (await repos.lang(LANG)).listUnits()).length).toBe(units.length);
+    // About shows the share of AI-drafted sentences: counted once at install, not per unit on every visit
+    const meta = await (await repos.lang(LANG)).contentMeta();
+    expect(meta).toMatchObject({ contexts: contexts.length, unreviewedContexts: contexts.filter((c) => c.review !== 'approved').length });
   });
 
   it('runs a 2-minute session: new units in order, events logged, replay equals cache, override voids', async () => {
@@ -74,6 +78,21 @@ describe('SeedRunner on the ES fixture', () => {
     // the next plan the same day has no new units beyond the cap and nothing due yet besides learning steps
     const again = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
     expect(again.steps.every((s) => !steps.slice(1).some((p) => p.task.unitId === s.task.unitId && s.intro))).toBe(true);
+  });
+
+  it('S2-4: a unit whose forms the pack marks interchangeable accepts either form in the same slot; others do not', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(5));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    const { steps } = await r.plan({ profileId: 'p5', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    const s = steps.find((x) => x.task.checkWith === 'pack')!;
+    const exp = s.task.expected[0]!;
+    const cued = (same: boolean): LanguagePack => ({ ...pack, cues: { load: async () => ({ kind: 'means', items: { [s.task.unitId]: { p: exp, m: { en: 'x' }, ...(same ? { same: true as const } : {}), forms: [{ p: exp, keys: [exp] }, { p: 'qqalt', keys: ['qqalt'] }] } } }) } });
+    t += 20_000;
+    expect((await r.submit({ step: s, pack: cued(false), profileId: 'p5', sessionId: 's5', profile: 'grow', response: 'qqalt', confidence: 'sure', rtMs: 7000, hintsUsed: 0 })).check.correct).toBe(false);
+    const r2 = new SeedRunner(repos, sched, clock, seededRng(6));
+    t += 20_000;
+    expect((await r2.submit({ step: s, pack: cued(true), profileId: 'p5', sessionId: 's5', profile: 'grow', response: 'qqalt', confidence: 'sure', rtMs: 7000, hintsUsed: 0 })).check.correct).toBe(true);
   });
 
   it('with floor content the plan carries a §9 screen plan whose floor report is complete (text fallback without clips, voice first with them)', async () => {
@@ -141,14 +160,25 @@ describe('SeedRunner on the ES fixture', () => {
     }
     t += 10_000;
     const pre = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 5000 });
-    expect(pre).toEqual({ correct: true, collapse: true });
+    expect(pre).toMatchObject({ correct: true, collapse: true, check: { correct: true }, expected: g.pretest!.expected });
     t += 1000;
     await r.notice({ step: g, pack, notice: g.notice![0]!, hit: true, profileId: 'p1', sessionId: 's7', rtMs: 3000 });
     t += 1000;
-    await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    // learner check 9 Dec 2026: the verdict line needs the right answer even after "I don't know"
+    const dunno = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: null, rtMs: 1000 });
+    expect(dunno).toMatchObject({ correct: false, expected: g.pretest!.expected });
+    expect(dunno.check).toBeUndefined();
     const repo = await repos.lang(LANG);
     const ev = await repo.listEvents('p1');
     expect(ev.map((e) => [e.kind, e.facet, e.evidenceWeight])).toEqual([['pretest', 'W', 0.3], ['exposure', 'R', 0.15], ['pretest', 'W', 0.3]]);
+    expect(await repo.listCards('p1')).toEqual([]);
+    // ADR-0059 help ladder on the guess-first card: a guess after "Show the pattern" records the hint, stays
+    // evidence-only (weight 0.3, no card) and never collapses the explanation
+    t += 1000;
+    const hinted = await r.pretest({ step: g, pack, profileId: 'p1', sessionId: 's7', response: g.pretest!.expected[0]!, confidence: 'sure', rtMs: 4000, hintsUsed: 1 });
+    expect(hinted).toMatchObject({ correct: true, collapse: false });
+    const last = (await repo.listEvents('p1')).at(-1)!;
+    expect([last.kind, last.hintsUsed, last.evidenceWeight, last.masteryEligible]).toEqual(['pretest', 1, 0.3, false]);
     expect(await repo.listCards('p1')).toEqual([]);
   });
 
@@ -224,6 +254,7 @@ describe('SeedRunner on the ES fixture', () => {
     const after = await r.progress({ profileId: 'p1', lang: LANG, manifest });
     expect(after.summary.learning).toBe(new Set(steps.map((s) => s.task.unitId)).size);
     expect(after.summary.productive.mastered + after.summary.receptive.mastered).toBe(0);
+    expect(await r.masterySummary({ profileId: 'p1', lang: LANG })).toEqual(after.summary); // ADR-0081 milestones read the same counters
     expect(after.rulers.reading.label).toMatch(/≈ A1|< /);
     // UI_SPEC §3.18 path map: every unit in curriculum order, states agree with the counters
     const path = await r.pathUnits({ profileId: 'p1', lang: LANG });
@@ -319,4 +350,78 @@ describe('SeedRunner on the ES fixture', () => {
     const prog = await r.progress({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
     expect(prog.summary.learning).toBe(learning.length);
   });
+
+  it('ADR-0094 cities open after a fixed count: the start is the first placement, the count is the course units met since; a moving level estimate changes neither', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(12));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    t = Date.UTC(2027, 0, 5, 9); // after the day the rule began (CITY_RULE_FROM)
+    const manifest = { ...pack.manifest, levels: [{ label: 'A1', cefrApprox: 'A1', d0: 12 }, { label: 'A2', cefrApprox: 'A2', d0: 35 }, { label: 'B1', cefrApprox: 'B1', d0: 53 }] };
+    const open = (beforeSession?: string) => r.cityOpening({ profileId: 'p1', lang: LANG, manifest, ...(beforeSession !== undefined ? { beforeSession } : {}) });
+    const fresh = await open();
+    expect(fresh).toEqual({ startLevel: (await r.levels({ profileId: 'p1', lang: LANG, manifest })).reading.position, progress: 0, unit: 'mixed' });
+    // the first placement is the learner's start: it moves the starting level, never the count
+    for (const skill of ['written_production', 'reading'] as const) {
+      for (;;) {
+        const step = await r.probeNext({ profileId: 'p1', lang: LANG, manifest, skill, sessionId: 'pl1', supportLangs: ['en'] });
+        if (!step) break;
+        t += 5000;
+        await r.probeSubmit({ task: step.task, pack, profileId: 'p1', sessionId: 'pl1', response: step.task.expected[0]!, confidence: 'sure', rtMs: 4000 });
+      }
+    }
+    const placed = await open();
+    expect(placed.startLevel).toBeGreaterThan(fresh.startLevel);
+    expect(placed.progress).toBe(0);
+    // a lesson: every unit it touches is counted once; the stamp moment's "before" leaves this session out
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sg', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const touched = new Set(steps.map((s) => s.task.unitId));
+    const after = await open();
+    expect(after.progress).toBe(touched.size);
+    expect(after.progress).toBeGreaterThan(0);
+    expect(after.startLevel).toBe(placed.startLevel);
+    expect(await open('sg')).toEqual(placed);
+    // a bad lesson (the level estimate may move either way): the opening's start does not move and the count never falls
+    t += 86_400_000;
+    const bad = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of bad.steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'sb', profile: 'grow', response: 'zzz', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const later = await open();
+    expect(bad.steps.length).toBeGreaterThan(0);
+    expect(later.startLevel).toBe(placed.startLevel);
+    expect(later.progress).toBeGreaterThanOrEqual(after.progress);
+    // the same estimate as before this session is what the old "before" read
+    const noEvidence = await new SeedRunner(await DexieRepos.open(freshIdb()), sched, clock, seededRng(13)).levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect((await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest, beforeSession: 'sg' })).reading.position).toBeLessThanOrEqual(noEvidence.reading.position + 200);
+  });
+
+  it('ADR-0094 an existing tester keeps what their level opened: evidence from before the rule began is the start, nothing is counted twice', async () => {
+    const repos = await DexieRepos.open(freshIdb());
+    const r = new SeedRunner(repos, sched, clock, seededRng(14));
+    await r.ensureContent(LANG, 'v1', async () => ({ units, contexts }));
+    t = Date.UTC(2026, 11, 10, 9); // before CITY_RULE_FROM
+    const { steps } = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'old', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    const oldUnits = new Set(steps.map((s) => s.task.unitId));
+    t = Date.UTC(2027, 0, 5, 9);
+    const o = await r.cityOpening({ profileId: 'p1', lang: LANG, manifest: pack.manifest });
+    expect(o.progress).toBe(0);
+    // their start level is the estimate their old evidence gave: exactly what the old rule would have used
+    expect(o.startLevel).toBe((await r.levels({ profileId: 'p1', lang: LANG, manifest: pack.manifest })).reading.position);
+    const next = await r.plan({ profileId: 'p1', lang: LANG, minutes: 2, profile: 'grow', supportLangs: ['en'] });
+    for (const s of next.steps) {
+      t += 20_000;
+      await r.submit({ step: s, pack, profileId: 'p1', sessionId: 'new', profile: 'grow', response: s.task.expected[0] ?? '', confidence: 'sure', rtMs: 7000, hintsUsed: 0 });
+    }
+    expect((await r.cityOpening({ profileId: 'p1', lang: LANG, manifest: pack.manifest })).progress).toBe(new Set(next.steps.map((s) => s.task.unitId).filter((id) => !oldUnits.has(id))).size);
+  });
 });
+

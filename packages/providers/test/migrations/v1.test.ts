@@ -20,6 +20,24 @@ describe('migrations', () => {
     expect(await db.table('requestLog').count()).toBe(1);
     db.close();
   });
+  it('core v1 → v2 (ADR-0059): the first former gloss language becomes the app language, the list is dropped', async () => {
+    const deps = freshIdb();
+    const fixtures = {
+      profiles: [
+        { id: 'owner', displayName: '', uiLang: 'en', supportLangs: ['de', 'en'], updatedAt: 1 },
+        { id: 'p2', displayName: '', uiLang: 'zh', supportLangs: [], updatedAt: 1 },
+        { id: 'p3', displayName: '', uiLang: 'de', updatedAt: 1 },
+      ],
+    };
+    const db = await migrateFrom((v) => openCoreDb(deps, v), 1, fixtures);
+    expect(db.verno).toBe(CORE_DB_VERSION);
+    expect(await db.table('profiles').toArray()).toEqual([
+      { id: 'owner', displayName: '', uiLang: 'de', updatedAt: 1 },
+      { id: 'p2', displayName: '', uiLang: 'zh', updatedAt: 1 },
+      { id: 'p3', displayName: '', uiLang: 'de', updatedAt: 1 },
+    ]);
+    db.close();
+  });
   it('lang v1 → current keeps cards and events', async () => {
     const deps = freshIdb();
     const fixtures = {

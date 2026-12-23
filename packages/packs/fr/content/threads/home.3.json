@@ -1,0 +1,1135 @@
+{
+ "version": 1,
+ "topic": "home",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "le-demenagement",
+   "level": "A2",
+   "title": [
+    "Déménager",
+    "Moving house",
+    "Umziehen",
+    "搬家"
+   ],
+   "opener": {
+    "examples": [
+     "je déménage bientôt",
+     "je vais déménager",
+     "je cherche un nouvel appartement",
+     "on déménage ce mois-ci",
+     "je change d'appartement",
+     "je prépare mon déménagement",
+     "je pars bientôt dans un nouvel appartement"
+    ],
+    "react": [
+     [
+      "Oh, quelle aventure ! Bon courage pour les cartons.",
+      "Oh, what an adventure! Good luck with the boxes.",
+      "Oh, was für ein Abenteuer! Viel Kraft für die Kartons.",
+      "哦，真是一场冒险！打包箱子要加油啊。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "déménage",
+      "déménager",
+      "demenage",
+      "demenager",
+      "déménagé",
+      "demenage",
+      "déménagement",
+      "demenagement",
+      "nouvel appartement",
+      "nouvelle maison"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu changes de ville, ou tu restes dans le coin ?",
+       "Are you changing towns, or staying in the area?",
+       "Ziehst du in eine andere Stadt oder bleibst du in der Gegend?",
+       "你是换城市，还是留在附近？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce sera où, ton nouveau chez-toi ?",
+       "Where will your new home be?",
+       "Wo wird dein neues Zuhause sein?",
+       "你的新家会在哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "near",
+       "examples": [
+        "dans la même ville",
+        "pas loin",
+        "dans le même quartier",
+        "à côté",
+        "en centre-ville",
+        "dans la rue d'à côté",
+        "à dix minutes",
+        "même ville",
+        "tout près",
+        "en ville",
+        "je reste dans le coin",
+        "je reste ici"
+       ],
+       "react": [
+        [
+         "Tant mieux, tu gardes ta boulangerie et tes habitudes !",
+         "Good, you keep your bakery and your habits!",
+         "Umso besser, du behältst deine Bäckerei und deine Gewohnheiten!",
+         "太好了，面包店和老习惯都能留着！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "far",
+       "examples": [
+        "à Paris",
+        "dans une autre ville",
+        "à l'étranger",
+        "dans un autre pays",
+        "à Marseille",
+        "à Berlin",
+        "très loin",
+        "loin d'ici",
+        "à Lyon",
+        "à Madrid",
+        "au bord de la mer",
+        "je change de ville",
+        "une autre ville"
+       ],
+       "react": [
+        [
+         "Oh, un vrai nouveau départ, alors !",
+         "Oh, a real fresh start, then!",
+         "Oh, also ein richtiger Neuanfang!",
+         "哦，那是全新的开始！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, la dernière fois, j’ai juste traversé le Rhône !",
+       "Last time, I only crossed the Rhône!",
+       "Beim letzten Mal bin ich nur über die Rhône gezogen!",
+       "我上次搬家只是过了罗讷河！"
+      ]
+     ],
+     "taken": [
+      [
+       "D’accord ! J’espère qu’il y aura une bonne boulangerie en bas.",
+       "Okay! I hope there is a good bakery downstairs.",
+       "Okay! Hoffentlich gibt es unten eine gute Bäckerei.",
+       "好的！希望楼下有家好面包店。"
+      ],
+      [
+       "Moi, il m’a fallu deux mois pour me sentir chez moi.",
+       "It took me two months to feel at home.",
+       "Ich habe zwei Monate gebraucht, um mich zu Hause zu fühlen.",
+       "我花了两个月才有家的感觉。"
+      ],
+      [
+       "C’est excitant, et un peu fatigant aussi.",
+       "It is exciting, and a bit tiring too.",
+       "Das ist aufregend, und auch ein bisschen anstrengend.",
+       "很兴奋，也有点累人。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu as des amis pour t’aider à tout porter ?",
+       "Do you have friends to help you carry everything?",
+       "Hast du Freunde, die dir beim Tragen helfen?",
+       "有朋友帮你搬东西吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un va t’aider pour les cartons ?",
+       "Is somebody going to help you with the boxes?",
+       "Hilft dir jemand mit den Kartons?",
+       "有人帮你搬箱子吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, mes amis",
+        "oui, ma famille",
+        "mon frère",
+        "mes parents",
+        "mes amis m'aident",
+        "oui, des amis",
+        "ma mère",
+        "mon copain",
+        "oui, un ami",
+        "oui, mes collègues"
+       ],
+       "react": [
+        [
+         "Ah, super ! Pense aux pizzas pour les remercier.",
+         "Ah, great! Remember the pizzas to thank them.",
+         "Ah, super! Denk an die Pizza als Dankeschön.",
+         "啊，太好了！记得请他们吃披萨。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "personne",
+        "je fais tout seul",
+        "je fais tout seule",
+        "non, personne",
+        "je me débrouille",
+        "non, seul",
+        "je n'ai pas d'aide"
+       ],
+       "react": [
+        [
+         "Aïe ! Fais des petits cartons, ton dos te dira merci.",
+         "Ouch! Pack small boxes, your back will thank you.",
+         "Autsch! Pack kleine Kartons, dein Rücken wird es dir danken.",
+         "哎呀！箱子装小一点，你的背会感谢你。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "firm",
+       "examples": [
+        "une entreprise de déménagement",
+        "des déménageurs",
+        "une entreprise",
+        "non, je paie des déménageurs",
+        "des professionnels",
+        "on a pris des déménageurs"
+       ],
+       "react": [
+        [
+         "Le luxe !",
+         "Such luxury!",
+         "Luxus!",
+         "真奢侈！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, mes amis sont venus, et j’ai commandé des pizzas pour tout le monde.",
+       "My friends came, and I ordered pizzas for everybody.",
+       "Meine Freunde sind gekommen, und ich habe für alle Pizza bestellt.",
+       "我朋友们都来了，我给大家点了披萨。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, j’avais trois cartons de livres. Mes amis m’en parlent encore !",
+       "I had three boxes of books. My friends still talk about it!",
+       "Ich hatte drei Kartons Bücher. Meine Freunde reden heute noch davon!",
+       "我有三箱书，朋友们到现在还念叨！"
+      ],
+      [
+       "Tout finit par trouver sa place, tu verras.",
+       "Everything finds its place in the end, you will see.",
+       "Am Ende findet alles seinen Platz, du wirst sehen.",
+       "最后什么都会有地方放的，放心。"
+      ],
+      [
+       "Écris bien sur chaque carton, sinon c’est la catastrophe !",
+       "Label every box well, or it is a disaster!",
+       "Beschrifte jeden Karton gut, sonst wird es eine Katastrophe!",
+       "每个箱子都写清楚，不然就惨了！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "objet-prefere",
+   "level": "B1",
+   "title": [
+    "Un objet que j’aime",
+    "An object I like",
+    "Ein Gegenstand, den ich mag",
+    "我喜欢的一件东西"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai un objet que j'adore",
+     "mon objet préféré est une lampe",
+     "j'ai un fauteuil que j'aime",
+     "j'ai gardé un vieil objet",
+     "j'ai un objet de ma grand-mère",
+     "j'ai un objet qui me suit partout",
+     "mon objet préféré est un livre",
+     "chez moi j'ai une vieille horloge",
+     "mon objet préféré est ma tasse"
+    ],
+    "react": [
+     [
+      "Oh, j’aime beaucoup les objets qui racontent quelque chose.",
+      "Oh, I really like objects that tell a story.",
+      "Oh, ich mag Dinge sehr, die etwas erzählen.",
+      "哦，我很喜欢有故事的东西。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "objet",
+      "fauteuil",
+      "lampe",
+      "horloge",
+      "tasse",
+      "objets",
+      "vase",
+      "tableau"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et qu’est-ce qu’il a de si spécial, pour toi ?",
+       "And what is so special about it for you?",
+       "Und was ist für dich so besonders daran?",
+       "它对你来说特别在哪儿？"
+      ]
+     ],
+     "again": [
+      [
+       "Pourquoi est-ce que tu y tiens autant ?",
+       "Why does it mean so much to you?",
+       "Warum hängst du so daran?",
+       "你为什么这么珍惜它？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "memory",
+       "examples": [
+        "c'est un souvenir",
+        "un cadeau",
+        "c'est un cadeau de ma mère",
+        "ça me rappelle ma grand-mère",
+        "il était à mon grand-père",
+        "c'est un souvenir de famille",
+        "un ami me l'a offert",
+        "ça me rappelle un voyage",
+        "ça me rappelle mon enfance",
+        "il vient de ma famille"
+       ],
+       "react": [
+        [
+         "Ah, alors il est irremplaçable.",
+         "Ah, then it is irreplaceable.",
+         "Ah, dann ist er unersetzlich.",
+         "啊，那它是无可替代的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "beauty",
+       "examples": [
+        "il est beau",
+        "elle est belle",
+        "j'aime la couleur",
+        "la couleur",
+        "il est très joli",
+        "elle est vieille et belle",
+        "la forme",
+        "je le trouve beau",
+        "c'est très beau",
+        "il est unique"
+       ],
+       "react": [
+        [
+         "Oui, parfois on tombe juste amoureux d’une jolie chose.",
+         "Yes, sometimes you simply fall in love with a pretty thing.",
+         "Ja, manchmal verliebt man sich einfach in etwas Schönes.",
+         "是啊，有时候就是会爱上一件漂亮的东西。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "use",
+       "examples": [
+        "il est pratique",
+        "il est confortable",
+        "c'est confortable",
+        "je l'utilise tous les jours",
+        "c'est utile",
+        "très pratique",
+        "je m'en sers beaucoup",
+        "il est solide",
+        "il me détend"
+       ],
+       "react": [
+        [
+         "Au moins, il ne prend pas la poussière !",
+         "At least it does not gather dust!",
+         "Wenigstens setzt es keinen Staub an!",
+         "至少它不会放着积灰！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "reason",
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Mon fauteuil vert, je l’ai trouvé aux puces et je l’ai porté jusqu’au troisième étage !",
+       "I found my green armchair at the flea market and carried it up to the third floor!",
+       "Meinen grünen Sessel habe ich auf dem Flohmarkt gefunden und in den dritten Stock getragen!",
+       "我的绿扶手椅是跳蚤市场淘来的，还一路扛上了三楼！"
+      ]
+     ],
+     "taken": [
+      [
+       "C’est difficile à expliquer, mais je vois très bien.",
+       "It is hard to explain, but I know exactly what you mean.",
+       "Schwer zu erklären, aber ich weiß genau, was du meinst.",
+       "很难解释，但我完全明白。"
+      ],
+      [
+       "J’aime bien quand tu me racontes ça.",
+       "I like it when you tell me this.",
+       "Ich mag es, wenn du mir so etwas erzählst.",
+       "我喜欢听你讲这些。"
+      ],
+      [
+       "Ça lui donne une histoire, du coup.",
+       "That gives it a story, then.",
+       "Damit bekommt es eine Geschichte.",
+       "这样它就有故事了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu t’en sers tous les jours, ou tu le gardes précieusement ?",
+       "Do you use it every day, or do you keep it safe?",
+       "Benutzt du es jeden Tag oder hütest du es wie einen Schatz?",
+       "你每天都用，还是小心收着？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est un objet de tous les jours, ou un objet rare ?",
+       "Is it an everyday object, or a rare one?",
+       "Ist es ein Alltagsgegenstand oder ein seltener?",
+       "是每天用的东西，还是珍藏的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "daily",
+       "examples": [
+        "tous les jours",
+        "chaque jour",
+        "je m'en sers tout le temps",
+        "je l'utilise tous les jours",
+        "tout le temps",
+        "chaque matin",
+        "je l'utilise souvent",
+        "presque tous les jours",
+        "chaque soir",
+        "je l'ai toujours avec moi"
+       ],
+       "react": [
+        [
+         "C’est bien, un objet doit vivre !",
+         "That is good, an object should be used!",
+         "Gut so, ein Gegenstand soll leben!",
+         "真好，东西就该用起来！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "kept",
+       "examples": [
+        "je le garde",
+        "précieusement",
+        "je le range",
+        "je le garde dans un tiroir",
+        "je ne m'en sers jamais",
+        "je le garde pour les grandes occasions",
+        "je le garde bien",
+        "rarement",
+        "il est dans une vitrine",
+        "je le garde pour plus tard"
+       ],
+       "react": [
+        [
+         "Je fais pareil avec le carnet de Jeanne, il ne sort presque jamais.",
+         "I do the same with Jeanne's notebook, it hardly ever comes out.",
+         "Mache ich mit Jeannes Heft genauso, es kommt fast nie raus.",
+         "珍妮的笔记本我也这样收着，几乎不拿出来。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "any",
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je m’assois dedans tous les soirs avec un livre.",
+       "I sit in it every evening with a book.",
+       "Ich setze mich jeden Abend mit einem Buch hinein.",
+       "我每天晚上都坐在里面看书。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je comprends. Certains objets, on les voit tous les jours sans les toucher.",
+       "I understand. Some objects you see every day without touching them.",
+       "Verstehe. Manche Dinge sieht man jeden Tag, ohne sie anzufassen.",
+       "我懂。有些东西天天看见，却不去碰。"
+      ],
+      [
+       "Chez moi, le chat d’Odette s’est installé sur le mien.",
+       "At my place, Odette's cat has settled on mine.",
+       "Bei mir hat sich Odettes Katze auf meinem breitgemacht.",
+       "在我家，奥黛特的猫已经霸占了我的那件。"
+      ],
+      [
+       "L’essentiel, c’est qu’il soit bien chez toi.",
+       "The main thing is that it is happy at your place.",
+       "Hauptsache, es hat es gut bei dir.",
+       "关键是它在你家待得好好的。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et si tu déménageais, tu l’emporterais en premier ?",
+       "And if you moved, would you take it first?",
+       "Und wenn du umziehen würdest, würdest du es als Erstes mitnehmen?",
+       "如果搬家，你会先带走它吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu le prendrais avec toi, dans un nouvel appartement ?",
+       "Would you take it with you to a new flat?",
+       "Würdest du es in eine neue Wohnung mitnehmen?",
+       "换新公寓你会带上它吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, bien sûr",
+        "évidemment",
+        "oui, tout de suite",
+        "absolument",
+        "sans hésiter",
+        "je l'emporterais partout",
+        "oui, en premier"
+       ],
+       "react": [
+        [
+         "Ah oui, évidemment !",
+         "Ah yes, of course!",
+         "Ah ja, natürlich!",
+         "啊，那当然！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "peut-être pas",
+        "non, pas en premier",
+        "il est trop lourd",
+        "pas forcément",
+        "je ne pense pas",
+        "non, il est trop grand",
+        "je ne sais pas",
+        "d'abord mon chat",
+        "d'abord mes livres"
+       ],
+       "react": [
+        [
+         "Haha, d’accord, il attendra le deuxième voyage !",
+         "Haha, all right, it can wait for the second trip!",
+         "Haha, okay, dann wartet es auf die zweite Fuhre!",
+         "哈哈，好吧，那它等第二趟！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, oui, même si mon fauteuil ne passe pas dans l’escalier !",
+       "I would, even if my armchair does not fit through the stairwell!",
+       "Ich schon, auch wenn mein Sessel nicht durchs Treppenhaus passt!",
+       "我会，哪怕扶手椅过不了楼梯！"
+      ]
+     ],
+     "taken": [
+      [
+       "On ne sait vraiment ce qu’on aime que le jour des cartons !",
+       "You only really know what you love on packing day!",
+       "Was man wirklich mag, merkt man erst beim Packen!",
+       "到打包那天才知道自己真正喜欢什么！"
+      ],
+      [
+       "Moi, je mettrais le carnet de Jeanne dans mon sac.",
+       "I would put Jeanne's notebook in my bag.",
+       "Ich würde Jeannes Heft in meine Tasche stecken.",
+       "我会把珍妮的笔记本放进包里。"
+      ],
+      [
+       "Il a de la chance d’être chez toi, cet objet.",
+       "That object is lucky to be with you.",
+       "Das Ding hat Glück, dass es bei dir ist.",
+       "这件东西跟着你真有福气。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la-vue",
+   "level": "B1",
+   "title": [
+    "La vue de la fenêtre",
+    "The view from the window",
+    "Der Blick aus dem Fenster",
+    "窗外的景色"
+   ],
+   "opener": {
+    "examples": [
+     "j'aime la vue de ma fenêtre",
+     "de ma fenêtre on voit la mer",
+     "ma fenêtre donne sur un parc",
+     "je regarde par la fenêtre",
+     "de ma fenêtre je vois les toits",
+     "j'ai une belle vue de chez moi",
+     "par ma fenêtre on voit les montagnes",
+     "ma fenêtre donne sur la rue",
+     "j'ai une vue sur la ville"
+    ],
+    "react": [
+     [
+      "Oh, la chance ! Une vue, ça change tout.",
+      "Oh, lucky you! A view changes everything.",
+      "Oh, du hast Glück! Eine Aussicht macht viel aus.",
+      "哦，真幸运！有风景就是不一样。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ah, dommage. Reste à mettre un joli rideau, alors.",
+      "Ah, pity. A pretty curtain will have to do, then.",
+      "Ah, schade. Dann bleibt nur ein hübscher Vorhang.",
+      "啊，可惜。那就挂个漂亮窗帘吧。"
+     ]
+    ],
+    "keys": [
+     [
+      "fenêtre",
+      "fenetre",
+      "fenêtres",
+      "vue",
+      "balcon"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et la lumière, elle change beaucoup dans la journée ?",
+       "And the light, does it change a lot during the day?",
+       "Und das Licht, ändert es sich am Tag sehr?",
+       "一天里光线变化大吗？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est très différent entre le matin et le soir ?",
+       "Is it very different between morning and evening?",
+       "Ist es morgens und abends sehr unterschiedlich?",
+       "早上和晚上差别大吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "oui, tout le temps",
+        "oui, énormément",
+        "oui, selon le soleil",
+        "beaucoup",
+        "oui, complètement",
+        "oui, ça change toute la journée",
+        "oui, surtout le soir",
+        "oui, c'est différent le matin"
+       ],
+       "react": [
+        [
+         "On ne s’en lasse pas, hein !",
+         "You never get tired of it, do you!",
+         "Da sieht man sich nicht satt, was!",
+         "怎么看都不腻吧！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, toujours pareil",
+        "pas beaucoup",
+        "peu",
+        "non, pas du tout",
+        "ça ne change pas",
+        "un peu"
+       ],
+       "react": [
+        [
+         "Bon, au moins, pas de surprise !",
+         "Well, at least no surprises!",
+         "Na, wenigstens keine Überraschungen!",
+         "好吧，至少没有意外！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Chez moi, les toits de Lyon deviennent presque roses en fin de journée.",
+       "At my place, the roofs of Lyon turn almost pink at the end of the day.",
+       "Bei mir werden die Dächer von Lyon am Abend fast rosa.",
+       "在我家，傍晚里昂的屋顶几乎变成粉红色。"
+      ]
+     ],
+     "taken": [
+      [
+       "Il faudrait prendre une photo à chaque heure, pour voir.",
+       "You should take a photo every hour, just to see.",
+       "Man müsste jede Stunde ein Foto machen, zum Vergleich.",
+       "应该每小时拍一张照片看看。"
+      ],
+      [
+       "Moi, je n’avais jamais fait attention avant d’habiter ici.",
+       "I had never paid attention before living here.",
+       "Ich habe früher nie darauf geachtet, erst seit ich hier wohne.",
+       "住到这儿之前，我从没注意过。"
+      ],
+      [
+       "Tu regardes bien, je trouve.",
+       "You look closely, I think.",
+       "Du schaust genau hin, finde ich.",
+       "我觉得你观察得很仔细。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu regardes plutôt dehors le matin ou le soir ?",
+       "Do you look outside more in the morning or in the evening?",
+       "Schaust du eher morgens oder abends hinaus?",
+       "你更常在早上还是晚上看窗外？"
+      ]
+     ],
+     "again": [
+      [
+       "À quel moment tu regardes le plus par la fenêtre ?",
+       "When do you look out of the window most?",
+       "Wann schaust du am meisten aus dem Fenster?",
+       "你什么时候最爱看窗外？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "le matin",
+        "au réveil",
+        "tôt le matin",
+        "très tôt",
+        "dès le lever",
+        "au lever du soleil",
+        "avec mon café",
+        "le matin avec mon café",
+        "au petit matin",
+        "quand je me lève"
+       ],
+       "react": [
+        [
+         "Moi aussi, je commence par là, avec une tasse à la main.",
+         "I start with that too, with a cup in my hand.",
+         "So fange ich auch an, mit einer Tasse in der Hand.",
+         "我也是这样开始一天，手里端着杯子。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "evening",
+       "examples": [
+        "le soir",
+        "la nuit",
+        "au coucher du soleil",
+        "après le travail",
+        "avant de dormir",
+        "tard le soir",
+        "quand il fait nuit",
+        "le soir, après le dîner",
+        "le soir surtout",
+        "au crépuscule"
+       ],
+       "react": [
+        [
+         "Ah, quand les lumières s’allument une par une, j’adore.",
+         "Ah, when the lights come on one by one, I love that.",
+         "Ah, wenn nacheinander die Lichter angehen, das liebe ich.",
+         "啊，灯一盏盏亮起来的时候，我好喜欢。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "any",
+       "examples": [
+        "tout le temps",
+        "à midi",
+        "l'après-midi",
+        "quand je travaille",
+        "n'importe quand",
+        "souvent",
+        "toute la journée",
+        "pendant la pause",
+        "l'après-midi surtout",
+        "quand il pleut"
+       ],
+       "react": [
+        [
+         "Haha, tu dois connaître tout le quartier, à force !",
+         "Haha, by now you must know the whole neighbourhood!",
+         "Haha, da kennst du sicher schon die ganze Nachbarschaft!",
+         "哈哈，看久了你一定认识整个街区！"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "time"
+     ],
+     "back": [
+      [
+       "Moi, je regarde le soir, quand les lumières s’allument.",
+       "I look in the evening, when the lights come on.",
+       "Ich schaue abends, wenn die Lichter angehen.",
+       "我喜欢晚上看，灯一盏盏亮起来的时候。"
+      ]
+     ],
+     "taken": [
+      [
+       "Moi, je peux rester là dix minutes sans rien faire.",
+       "I can stay there for ten minutes doing nothing.",
+       "Ich kann da zehn Minuten stehen und nichts tun.",
+       "我能在那儿待十分钟什么都不干。"
+      ],
+      [
+       "C’est la meilleure des télés, une fenêtre !",
+       "A window is the best television!",
+       "Ein Fenster ist der beste Fernseher!",
+       "窗户就是最好的电视！"
+      ],
+      [
+       "D’accord. Ici, le soir, je compte les cheminées.",
+       "Okay. Here, in the evening, I count the chimneys.",
+       "Okay. Ich zähle hier abends die Schornsteine.",
+       "好的。我晚上在这儿数烟囱。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et si tu pouvais choisir, tu voudrais voir quoi de ta fenêtre ?",
+       "And if you could choose, what would you like to see from your window?",
+       "Und wenn du wählen könntest, was würdest du gern aus deinem Fenster sehen?",
+       "如果能选，你想从窗户看到什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce serait quoi, la vue de tes rêves ?",
+       "What would be the view of your dreams?",
+       "Was wäre deine Traumaussicht?",
+       "你梦想中的窗景是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sea",
+       "examples": [
+        "la mer",
+        "l'océan",
+        "une plage",
+        "le bord de mer",
+        "la mer, bien sûr",
+        "un lac",
+        "une rivière",
+        "de l'eau"
+       ],
+       "react": [
+        [
+         "Ah, on partagerait la même fenêtre, alors !",
+         "Ah, then we would share the same window!",
+         "Ah, dann könnten wir uns ein Fenster teilen!",
+         "啊，那我们可以共用一扇窗！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nature",
+       "examples": [
+        "la montagne",
+        "les montagnes",
+        "une forêt",
+        "des arbres",
+        "un jardin",
+        "la campagne",
+        "la nature",
+        "un parc",
+        "les étoiles"
+       ],
+       "react": [
+        [
+         "Oh oui, avec le chant des oiseaux en plus.",
+         "Oh yes, with birdsong as well.",
+         "Oh ja, und dazu noch Vogelgesang.",
+         "哦对，还有鸟叫声。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "city",
+       "examples": [
+        "la ville",
+        "une grande ville",
+        "Paris",
+        "la tour Eiffel",
+        "New York",
+        "les toits de Paris",
+        "une rue animée",
+        "une belle place",
+        "des lumières"
+       ],
+       "react": [
+        [
+         "Une ville la nuit, c’est un spectacle, c’est vrai !",
+         "A city at night is quite a show, true!",
+         "Eine Stadt bei Nacht ist ein Schauspiel, stimmt!",
+         "夜晚的城市确实是一场秀！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "same",
+       "examples": [
+        "rien",
+        "la même chose",
+        "je ne changerais rien",
+        "la mienne me plaît",
+        "la même vue",
+        "j'aime ma vue",
+        "rien d'autre",
+        "je garde la mienne"
+       ],
+       "react": [
+        [
+         "Alors tu as déjà tout ce qu’il te faut !",
+         "Then you already have everything you need!",
+         "Dann hast du schon alles, was du brauchst!",
+         "那你已经什么都不缺了！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "place"
+     ],
+     "back": [
+      [
+       "La mer, sans hésiter ! Mais à Lyon, ça va être compliqué.",
+       "The sea, no question! But in Lyon that will be tricky.",
+       "Das Meer, ganz klar! Aber in Lyon wird das schwierig.",
+       "当然是大海！不过在里昂可不容易。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça, ce serait un réveil de rêve !",
+       "Now that would be a dream way to wake up!",
+       "Das wäre ein Traum beim Aufwachen!",
+       "那样醒来简直像做梦！"
+      ],
+      [
+       "Envoie-moi une carte postale de là-bas !",
+       "Send me a postcard from there!",
+       "Schick mir von dort eine Postkarte!",
+       "到时从那儿给我寄张明信片！"
+      ],
+      [
+       "On a le droit de rêver, après tout.",
+       "We are allowed to dream, after all.",
+       "Träumen darf man ja schließlich.",
+       "毕竟做梦是允许的。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -64,9 +64,34 @@ export interface SpeakBoxProps {
   onText?(text: string, providerId: string): void;
   /** Shows "Use typing instead". */
   onTyping?(): void;
+  /** ADR-0090 (item 13): one mic button only — the route line and the setup link live behind the caller's ⓘ
+   * (`SpeechRouteInfo`), and "Play the model" waits for the learner's own recording */
+  compact?: boolean;
+  /** ADR-0104 (call screen): told when the phase changes, so the call can pause its help clock while the learner speaks */
+  onPhase?(phase: 'idle' | 'listening' | 'working' | 'result'): void;
 }
 
-export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, onTyping }: SpeakBoxProps) {
+/** The route said in one line, with the setup link when a recogniser could be switched on (for an ⓘ sheet). */
+export function SpeechRouteInfo({ lang }: { lang: string }) {
+  const t = useTSpeak();
+  const nav = useNav();
+  const { route } = useSpeechRoute(lang);
+  if (!route) return null;
+  const recognise = route.kind === 'recognise';
+  const line = route.kind === 'none' ? 'speak.via.none' : recognise ? VIA[route.via]! : 'speak.via.selfCheck';
+  return (
+    <>
+      <p>{t(line)}</p>
+      {route.kind !== 'none' && !recognise && route.offer.length > 0 && (
+        <button type="button" className="linkbtn" onClick={() => nav.go('/settings/ai')}>
+          {t('speak.setup')}
+        </button>
+      )}
+    </>
+  );
+}
+
+export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, onTyping, compact, onPhase }: SpeakBoxProps) {
   const s = useServices();
   const t = useTSpeak();
   const nav = useNav();
@@ -81,6 +106,9 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
   const session = useRef<SttSession | null>(null);
   const mine = useRef<BlobLike | null>(null);
   const live = useRef(true);
+  useEffect(() => {
+    onPhase?.(phase);
+  }, [phase]);
   /** the result (self-check or what was heard): scrolled into view above a lesson's sticky Continue (learner check 7 Dec 2026) */
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -201,9 +229,11 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
   const selfResult = phase === 'result' && !recognise && hasMine;
   return (
     <div className="stack speak-box" data-testid="speak-box" data-route={recognise ? route.via : 'selfCheck'} data-phase={phase}>
-      <p className="muted small">
-        {t(recognise ? VIA[route.via]! : 'speak.via.selfCheck')} {!recognise && route.offer.length > 0 && setupLink}
-      </p>
+      {!compact && (
+        <p className="muted small">
+          {t(recognise ? VIA[route.via]! : 'speak.via.selfCheck')} {!recognise && route.offer.length > 0 && setupLink}
+        </p>
+      )}
       {gate.gate}
       {!selfResult && (
         <div className="row">
@@ -223,7 +253,7 @@ export function SpeakBox({ lang, mode, expected, normalise, playModel, onText, o
           )}
           {/* one "Play the model" at a time (learner check 7 Dec 2026): here before and after speaking, beside
               "Play my recording" in the self-check */}
-          {playModel && !listening && (
+          {playModel && !listening && !(compact && phase === 'idle') && (
             <button type="button" className="btn" onClick={playModel}>
               ▶ {t('speak.playModel')}
             </button>

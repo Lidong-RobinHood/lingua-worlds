@@ -36,7 +36,8 @@ export function LevelBar({ label, count, kind, onSelect, selected }: { label: st
         <span className="lib-bar-seg lib-bar-seg--refresh" style={{ width: pct(count.needsRefresh, count.total) }} />
         <span className="lib-bar-seg lib-bar-seg--learning" style={{ width: pct(count.learning, count.total) }} />
       </span>
-      <span className="small">
+      {/* ADR-0087: the bar shows it; the counts in words are for screen readers */}
+      <span className="sr-only">
         {text}
         {count.needsRefresh > 0 && <span className="muted"> · {tLib('library.levelRefresh', { n: count.needsRefresh })}</span>}
         {count.inCourse > 0 && <span className="muted"> · {tLib('library.levelInCourse', { n: count.inCourse })}</span>}

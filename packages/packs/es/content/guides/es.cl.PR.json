@@ -1,0 +1,3717 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.PR",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Pronouns",
+  "de": "Pronomen",
+  "zh": "代词"
+ },
+ "purpose": {
+  "en": "How to point to people and things without naming them again, and where the little word goes.",
+  "de": "Wie du auf Personen und Dinge verweist, ohne sie zu wiederholen, und wo das kleine Wort steht.",
+  "zh": "不重复名称也能指人指物，以及这些小词放在哪里。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Who?",
+    "de": "Wer?",
+    "zh": "谁"
+   },
+   {
+    "en": "direct: what, whom",
+    "de": "direkt: was, wen",
+    "zh": "直接宾语"
+   },
+   {
+    "en": "indirect: to whom",
+    "de": "indirekt: wem",
+    "zh": "间接宾语"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "yo"
+    },
+    {
+     "tl": "me"
+    },
+    {
+     "tl": "me"
+    }
+   ],
+   [
+    {
+     "tl": "tú"
+    },
+    {
+     "tl": "te"
+    },
+    {
+     "tl": "te"
+    }
+   ],
+   [
+    {
+     "tl": "él, ella, usted"
+    },
+    {
+     "tl": "lo, la"
+    },
+    {
+     "tl": "le"
+    }
+   ],
+   [
+    {
+     "tl": "nosotros"
+    },
+    {
+     "tl": "nos"
+    },
+    {
+     "tl": "nos"
+    }
+   ],
+   [
+    {
+     "tl": "vosotros"
+    },
+    {
+     "tl": "os"
+    },
+    {
+     "tl": "os"
+    }
+   ],
+   [
+    {
+     "tl": "ellos, ustedes"
+    },
+    {
+     "tl": "los, las"
+    },
+    {
+     "tl": "les"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES016",
+   "label": "yo, tú, él, usted…",
+   "gist": {
+    "en": "The verb ending already says who; add the pronoun only for a reason.",
+    "de": "Die Verbendung sagt schon, wer; das Pronomen braucht einen Grund.",
+    "zh": "动词词尾已表明是谁；有需要时才加主语代词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb ending",
+       "de": "Verbendung",
+       "zh": "动词词尾"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "yo / tú / él"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "usted / ustedes"
+     },
+     {
+      "slot": {
+       "en": "3rd person verb",
+       "de": "Verb in 3. Person",
+       "zh": "第三人称动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Leave it out in normal talk: Vivo en Lima. Trabajo aquí.",
+     "de": "Im Normalfall weglassen: Vivo en Lima. Trabajo aquí.",
+     "zh": "平常说话省略主语：Vivo en Lima. Trabajo aquí."
+    },
+    {
+     "en": "Use it to contrast or to clear up who: yo abro y tú preparas.",
+     "de": "Zum Gegenüberstellen oder Klarstellen: yo abro y tú preparas.",
+     "zh": "对比或避免混淆时说出来：yo abro y tú preparas。"
+    },
+    {
+     "en": "usted is the polite “you”; its verb looks like the one for él.",
+     "de": "usted ist das höfliche „Sie“; das Verb steht wie bei él.",
+     "zh": "usted 是尊称“您”，动词形式与 él 相同。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES016#2",
+     "tl": "Mañana empezamos a las seis: yo abro la fábrica y tú preparas las máquinas.",
+     "tr": {
+      "en": "Tomorrow we start at six: I'll open the factory and you'll get the machines ready.",
+      "de": "Morgen fangen wir um sechs an: Ich schließe die Fabrik auf und du bereitest die Maschinen vor.",
+      "zh": "明天我们六点开始：我开工厂的门，你准备机器。"
+     },
+     "clip": "9d0ad51568b59cab7e844053742f0c95"
+    },
+    {
+     "ctx": "es.gram.ES016#5",
+     "tl": "¿Vienes al cine el sábado? Yo no puedo, pero Marta sí.",
+     "tr": {
+      "en": "Are you coming to the cinema on Saturday? I can't, but Marta can.",
+      "de": "Kommst du am Samstag mit ins Kino? Ich kann nicht, aber Marta schon.",
+      "zh": "你星期六来看电影吗？我去不了，不过 Marta 能去。"
+     },
+     "clip": "583589bf37d796770d07a5ea66682187"
+    },
+    {
+     "ctx": "es.gram.ES016#8",
+     "tl": "Perdone, ¿usted es el señor Ruiz? Le esperan en la recepción.",
+     "tr": {
+      "en": "Excuse me, are you Mr Ruiz? They are waiting for you at reception.",
+      "de": "Entschuldigung, sind Sie Herr Ruiz? Man erwartet Sie am Empfang.",
+      "zh": "打扰一下，您是鲁伊斯先生吗？前台有人在等您。"
+     },
+     "clip": "ba2bb14c7e89ca46e324d53ad9d875d5"
+    }
+   ],
+   "match": [
+    "\\b(yo|tú|usted|ustedes|él|ella)(?![a-zá-úñ])"
+   ],
+   "mistake": {
+    "wrong": "¿Usted eres de aquí?",
+    "right": "¿Usted es de aquí?",
+    "why": {
+     "en": "usted means “you” but takes the same verb form as él: usted es.",
+     "de": "usted heißt „Sie“, hat aber dieselbe Verbform wie él: usted es.",
+     "zh": "usted 指“您”，动词却用与 él 相同的形式：usted es。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES018",
+    "label": "para mí, contigo",
+    "text": {
+     "en": "After a preposition the forms change: para mí, not para yo.",
+     "de": "Nach Präpositionen ändert sich die Form: para mí, nicht para yo.",
+     "zh": "介词后代词要变形：para mí，不说 para yo。"
+    }
+   },
+   "hook": {
+    "en": "The verb already carries the person.",
+    "de": "Die Person steckt schon im Verb.",
+    "zh": "人称已经藏在动词里。"
+   }
+  },
+  {
+   "unit": "es.gram.ES017",
+   "label": "vosotros / ustedes",
+   "gist": {
+    "en": "Plural “you”: Spain tells friends from strangers, Latin America uses ustedes.",
+    "de": "„Ihr/Sie“ in der Mehrzahl: Spanien trennt vertraut und höflich, Lateinamerika nicht.",
+    "zh": "复数的“你们”：西班牙分亲疏，拉美统一用 ustedes。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "vosotros / vosotras"
+     },
+     {
+      "tl": "-áis / -éis / -ís"
+     }
+    ],
+    [
+     {
+      "tl": "ustedes"
+     },
+     {
+      "slot": {
+       "en": "3rd person plural",
+       "de": "3. Person Plural",
+       "zh": "第三人称复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Spain: vosotros for people you call tú: friends, family, children.",
+     "de": "Spanien: vosotros für Leute, die du duzt: Freunde, Familie, Kinder.",
+     "zh": "西班牙：对以 tú 相称的人用 vosotros，如朋友、家人、孩子。"
+    },
+    {
+     "en": "Spain: ustedes is the polite plural: Señores, ustedes tienen razón.",
+     "de": "Spanien: ustedes ist die höfliche Mehrzahl: Señores, ustedes tienen razón.",
+     "zh": "西班牙：ustedes 是礼貌复数：Señores, ustedes tienen razón。"
+    },
+    {
+     "en": "Its partners: os and vuestro.",
+     "de": "Dazu gehören os und vuestro.",
+     "zh": "与之配套的是 os 和 vuestro。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES017#1",
+     "tl": "En el hotel, Ana preguntó a sus compañeros: «¿Vosotros cenáis aquí o salís a la ciudad?».",
+     "tr": {
+      "en": "At the hotel, Ana asked her colleagues: 'Are you having dinner here or going out into the city?'",
+      "de": "Im Hotel fragte Ana ihre Kollegen: „Esst ihr hier zu Abend oder geht ihr in die Stadt?“",
+      "zh": "在酒店里，Ana 问同事们：“你们在这儿吃晚饭，还是去城里？”"
+     },
+     "clip": "0484d14a3b669d6c4b41fca4119a9ffc"
+    },
+    {
+     "ctx": "es.gram.ES017#2",
+     "tl": "En el tren, el revisor dijo a unos jóvenes: «Chicos, ¿tenéis los billetes? Los necesito ahora».",
+     "tr": {
+      "en": "On the train, the ticket inspector said to some young people: 'Guys, have you got your tickets? I need them now.'",
+      "de": "Im Zug sagte der Schaffner zu ein paar Jugendlichen: „Leute, habt ihr die Fahrkarten? Ich brauche sie jetzt.“",
+      "zh": "在火车上，检票员对几个年轻人说：“伙计们，你们有车票吗？我现在要看。”"
+     },
+     "clip": "737607ed596bb5a95a62b1d6aa2c6ca3"
+    },
+    {
+     "ctx": "es.gram.ES017#4",
+     "tl": "¿Venís al club de baile el jueves? Empezamos a las siete.",
+     "tr": {
+      "en": "Are you (all) coming to the dance club on Thursday? We start at seven.",
+      "de": "Kommt ihr am Donnerstag in den Tanzclub? Wir fangen um sieben an.",
+      "zh": "你们星期四来舞蹈俱乐部吗？我们七点开始。"
+     },
+     "clip": "73c09bfbd980124e620a5deee3f2bb33"
+    }
+   ],
+   "match": [
+    "(\\bvosotros\\b|áis(?![a-z])|éis(?![a-z])|\\bVenís\\b)"
+   ],
+   "mistake": {
+    "wrong": "Chicos, ¿vosotros tienen hambre?",
+    "right": "Chicos, ¿vosotros tenéis hambre?",
+    "why": {
+     "en": "vosotros has its own verb endings; tienen belongs to ustedes.",
+     "de": "vosotros hat eigene Endungen; tienen gehört zu ustedes.",
+     "zh": "vosotros 有专门的词尾；tienen 属于 ustedes。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES401",
+    "label": "ustedes (América)",
+    "text": {
+     "en": "In Latin America ustedes is used with everyone, friends included; vosotros is not used.",
+     "de": "In Lateinamerika gilt ustedes für alle, auch für Freunde; vosotros entfällt.",
+     "zh": "在拉美对所有人（包括朋友）都用 ustedes，不用 vosotros。"
+    }
+   },
+   "note": {
+    "en": "Both are correct Spanish. In Spain ustedes is mostly formal; in Latin America and much of the Canaries it is the everyday plural.",
+    "de": "Beides ist richtig. In Spanien ist ustedes eher förmlich; in Lateinamerika und oft auf den Kanaren ist es der Alltagsplural.",
+    "zh": "两种都正确。在西班牙 ustedes 多表尊称；在拉美及加那利群岛大部分地区是日常复数。"
+   }
+  },
+  {
+   "unit": "es.gram.ES018",
+   "label": "para mí, contigo",
+   "gist": {
+    "en": "After a preposition use mí and ti; “with me” is one word: conmigo.",
+    "de": "Nach Präpositionen stehen mí und ti; „mit mir“ ist ein Wort: conmigo.",
+    "zh": "介词后用 mí、ti；“和我”合成一个词：conmigo。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "para / a / de / sin"
+     },
+     {
+      "tl": "mí / ti / él / ella"
+     }
+    ],
+    [
+     {
+      "tl": "conmigo / contigo / consigo"
+     }
+    ],
+    [
+     {
+      "tl": "entre"
+     },
+     {
+      "tl": "tú y yo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only mí and ti change; él, ella, usted, nosotros, ellos stay as they are.",
+     "de": "Nur mí und ti ändern sich; él, ella, usted, nosotros, ellos bleiben.",
+     "zh": "只有 mí、ti 变形；él、ella、usted、nosotros、ellos 不变。"
+    },
+    {
+     "en": "consigo: with oneself, with yourself (usted), with them.",
+     "de": "consigo: bei sich (auch bei usted und ustedes).",
+     "zh": "consigo：随身、和自己（也用于 usted、ustedes）。"
+    },
+    {
+     "en": "After entre and según: tú and yo.",
+     "de": "Nach entre und según stehen tú und yo.",
+     "zh": "entre 和 según 后用 tú、yo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES018#1",
+     "tl": "Estimado señor Pérez: para mí es importante saber si el paquete llega el jueves.",
+     "tr": {
+      "en": "Dear Mr Pérez: it is important for me to know whether the parcel arrives on Thursday.",
+      "de": "Sehr geehrter Herr Pérez, für mich ist es wichtig zu wissen, ob das Paket am Donnerstag ankommt.",
+      "zh": "尊敬的 Pérez 先生：对我来说，知道包裹是否周四到很重要。"
+     },
+     "clip": "3e33079b5ab20efb6dff9b2a2062742b"
+    },
+    {
+     "ctx": "es.gram.ES018#2",
+     "tl": "En la cata de té, Lucía se sentó conmigo y probamos cinco tés verdes.",
+     "tr": {
+      "en": "At the tea tasting, Lucía sat with me and we tried five green teas.",
+      "de": "Bei der Teeverkostung setzte sich Lucía zu mir, und wir probierten fünf grüne Tees.",
+      "zh": "在品茶会上，Lucía 坐在我旁边，我们尝了五种绿茶。"
+     },
+     "clip": "b1b036c550b4b2487fc2771c004b1f5e"
+    },
+    {
+     "ctx": "es.gram.ES018#3",
+     "tl": "En el viaje de trabajo, Marcos le dijo a Pilar: «Entre tú y yo, el hotel es un poco feo».",
+     "tr": {
+      "en": "On the business trip, Marcos said to Pilar: 'Between you and me, the hotel is a bit ugly.'",
+      "de": "Auf der Dienstreise sagte Marcos zu Pilar: „Unter uns, das Hotel ist ein bisschen hässlich.“",
+      "zh": "出差时，Marcos 对 Pilar 说：“咱俩私下说，这家酒店有点难看。”"
+     },
+     "clip": "0884bbe351041f6dcaa7dc4c13d9e28a"
+    }
+   ],
+   "match": [
+    "(\\bpara mí|\\bconmigo\\b|\\bentre tú y yo\\b)"
+   ],
+   "mistake": {
+    "wrong": "¿Quieres venir con mí al mercado?",
+    "right": "¿Quieres venir conmigo al mercado?",
+    "why": {
+     "en": "con + mí and con + ti fuse: conmigo, contigo.",
+     "de": "con + mí und con + ti verschmelzen: conmigo, contigo.",
+     "zh": "con + mí、con + ti 要合写：conmigo、contigo。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES016",
+    "label": "yo, tú",
+    "text": {
+     "en": "Subject forms (yo, tú) do the action; after a preposition you need mí, ti.",
+     "de": "Als Subjekt stehen yo, tú; nach Präpositionen mí, ti.",
+     "zh": "作主语用 yo、tú；介词后用 mí、ti。"
+    }
+   },
+   "note": {
+    "en": "mí (me) has an accent, mi (my) has none. ti never has one.",
+    "de": "mí (mir/mich) mit Akzent, mi (mein) ohne. ti hat nie einen.",
+    "zh": "mí（我）带重音，mi（我的）不带。ti 从不带重音。"
+   }
+  },
+  {
+   "unit": "es.gram.ES019",
+   "label": "me gusta, le duele",
+   "gist": {
+    "en": "With gustar the thing is the subject; the person is me, te, le, nos, os, les.",
+    "de": "Bei gustar ist die Sache das Subjekt; die Person steht als me, te, le, nos, os, les.",
+    "zh": "gustar 句中事物是主语，人用 me、te、le、nos、os、les 表示。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / le / nos / os / les"
+     },
+     {
+      "tl": "gusta"
+     },
+     {
+      "slot": {
+       "en": "one thing / verb",
+       "de": "eine Sache / Verb",
+       "zh": "单数事物或动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me / te / le / nos / os / les"
+     },
+     {
+      "tl": "gustan"
+     },
+     {
+      "slot": {
+       "en": "several things",
+       "de": "mehrere Sachen",
+       "zh": "复数事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The verb counts the things, not the people: me gustan los tés.",
+     "de": "Das Verb richtet sich nach den Sachen: me gustan los tés.",
+     "zh": "动词的数看事物，不看人：me gustan los tés。"
+    },
+    {
+     "en": "Same pattern: doler, encantar, molestar, interesar, preocupar.",
+     "de": "Ebenso: doler, encantar, molestar, interesar, preocupar.",
+     "zh": "同样用法：doler、encantar、molestar、interesar、preocupar。"
+    },
+    {
+     "en": "Name the person with a: a mi madre le gusta.",
+     "de": "Die Person nennst du mit a: a mi madre le gusta.",
+     "zh": "点明是谁时加 a：a mi madre le gusta。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES019#1",
+     "tl": "Me encanta el otoño, pero a mi madre le gusta más la primavera.",
+     "tr": {
+      "en": "I love autumn, but my mother prefers spring.",
+      "de": "Ich liebe den Herbst, aber meiner Mutter gefällt der Frühling besser.",
+      "zh": "我很喜欢秋天，但我妈妈更喜欢春天。"
+     },
+     "clip": "c8da764d73066d13e6c10bf7bdab5516"
+    },
+    {
+     "ctx": "es.gram.ES019#2",
+     "tl": "Buenas tardes, señor Gómez. ¿Le molesta el ruido de las obras de la calle?",
+     "tr": {
+      "en": "Good afternoon, Mr Gómez. Does the noise from the roadworks bother you?",
+      "de": "Guten Tag, Herr Gómez. Stört Sie der Lärm von der Baustelle auf der Straße?",
+      "zh": "下午好，Gómez 先生。街上施工的噪音打扰到您了吗？"
+     },
+     "clip": "c946e710ee51e95f820b1183d36e77ca"
+    },
+    {
+     "ctx": "es.gram.ES019#4",
+     "tl": "A los compañeros de la fábrica no les gustan nada los turnos de noche.",
+     "tr": {
+      "en": "The colleagues at the factory don't like the night shifts at all.",
+      "de": "Den Kollegen in der Fabrik gefallen die Nachtschichten überhaupt nicht.",
+      "zh": "工厂的同事们一点也不喜欢上夜班。"
+     },
+     "clip": "399139fcc8449aa685af564f7da8f41f"
+    }
+   ],
+   "match": [
+    "\\b(me|te|le|nos|os|les) (\\w+ ){0,1}?(gusta|gustan|encanta|molesta|interesan|duele|preocupa)"
+   ],
+   "mistake": {
+    "wrong": "Yo gusto el chocolate.",
+    "right": "Me gusta el chocolate.",
+    "why": {
+     "en": "The chocolate does the pleasing, so it is the subject; you are me.",
+     "de": "Die Schokolade „gefällt“, ist also Subjekt; du bist me.",
+     "zh": "是巧克力让人喜欢，它是主语；“我”用 me。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES020",
+    "label": "lo, la",
+    "text": {
+     "en": "lo, la take the thing you act on; with gustar you are me, le, and the thing leads the verb.",
+     "de": "lo, la stehen für das direkte Objekt; bei gustar bist du me, le, und die Sache steuert das Verb.",
+     "zh": "lo、la 代替直接宾语；gustar 句中人用 me、le，动词随事物变化。"
+    }
+   },
+   "hook": {
+    "en": "Read me gusta as “it pleases me”.",
+    "de": "Lies me gusta als „es gefällt mir“.",
+    "zh": "把 me gusta 理解为“它令我喜欢”。"
+   }
+  },
+  {
+   "unit": "es.gram.ES020",
+   "label": "lo, la, los, las",
+   "gist": {
+    "en": "They stand for what the action hits and match its gender and number.",
+    "de": "Sie ersetzen das direkte Objekt und richten sich nach Genus und Zahl.",
+    "zh": "代替直接宾语，性数要一致。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / lo / la"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nos / os / los / las"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Match the noun: el té → lo, la carta → la, las cajas → las.",
+     "de": "Wie das Nomen: el té → lo, la carta → la, las cajas → las.",
+     "zh": "看名词：el té → lo，la carta → la，las cajas → las。"
+    },
+    {
+     "en": "A woman you address as usted: la recojo, la llevo.",
+     "de": "Eine Frau, die du siezt: la recojo, la llevo.",
+     "zh": "用 usted 称呼女士时：la recojo、la llevo。"
+    },
+    {
+     "en": "The pronoun goes before the conjugated verb: no lo vio.",
+     "de": "Das Pronomen steht vor dem konjugierten Verb: no lo vio.",
+     "zh": "代词放在变位动词前：no lo vio。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES020#1",
+     "tl": "¿La cita con el dentista? La tengo el martes a las cinco.",
+     "tr": {
+      "en": "The dentist appointment? I've got it on Tuesday at five.",
+      "de": "Der Zahnarzttermin? Den habe ich am Dienstag um fünf.",
+      "zh": "看牙医的预约？我约在周二五点。"
+     },
+     "clip": "05ac339700480acf71d7a498edb95746"
+    },
+    {
+     "ctx": "es.gram.ES020#4",
+     "tl": "En la feria del té, este té verde es el favorito: todo el mundo lo prueba y lo compra.",
+     "tr": {
+      "en": "At the tea fair, this green tea is the favourite: everyone tries it and buys it.",
+      "de": "Auf der Teemesse ist dieser grüne Tee der Favorit: Alle probieren ihn und kaufen ihn.",
+      "zh": "在茶博会上，这款绿茶最受欢迎：大家都尝一尝，然后买下来。"
+     },
+     "clip": "06fb2e66d107a27d9af10344c6c0b438"
+    },
+    {
+     "ctx": "es.gram.ES020#5",
+     "tl": "Señora Castro, la recojo en el aeropuerto a las nueve y la llevo al hotel.",
+     "tr": {
+      "en": "Mrs Castro, I'll pick you up at the airport at nine and take you to the hotel.",
+      "de": "Frau Castro, ich hole Sie um neun am Flughafen ab und bringe Sie zum Hotel.",
+      "zh": "Castro 女士，我九点去机场接您，然后送您去酒店。"
+     },
+     "clip": "43ed818201946179ace809c14fecd655"
+    }
+   ],
+   "match": [
+    "\\b(lo|la|los|las)\\b"
+   ],
+   "mistake": {
+    "wrong": "El pan está muy bueno; le compré esta mañana.",
+    "right": "El pan está muy bueno; lo compré esta mañana.",
+    "why": {
+     "en": "A thing that is bought takes lo or la, not le.",
+     "de": "Eine Sache, die man kauft, braucht lo oder la, nicht le.",
+     "zh": "被买的东西用 lo 或 la，不用 le。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES019",
+    "label": "le, les",
+    "text": {
+     "en": "lo/la: what you see, buy, call. le/les: to whom you give or say something.",
+     "de": "lo/la: was du siehst, kaufst, anrufst. le/les: wem du etwas gibst oder sagst.",
+     "zh": "lo/la 指所见、所买、所叫的对象；le/les 指给谁、对谁说。"
+    }
+   },
+   "note": {
+    "en": "In much of Spain le is also heard and accepted for one man: a Juan le vi.",
+    "de": "In Teilen Spaniens ist le für einen Mann üblich und akzeptiert: a Juan le vi.",
+    "zh": "西班牙许多地区指单个男性也可用 le：a Juan le vi。"
+   }
+  },
+  {
+   "unit": "es.gram.ES021",
+   "label": "a + persona",
+   "gist": {
+    "en": "A specific person or pet as direct object takes a; a thing does not.",
+    "de": "Eine bestimmte Person (oder ein Haustier) als Objekt braucht a, eine Sache nicht.",
+    "zh": "直接宾语是特定的人或宠物时加 a，事物不加。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Person with a, thing without: veo a mis primos; veo la mesa.",
+     "de": "Person mit a, Sache ohne: veo a mis primos; veo la mesa.",
+     "zh": "人加 a，物不加：veo a mis primos；veo la mesa。"
+    },
+    {
+     "en": "a + el becomes al: llamo al médico.",
+     "de": "a + el wird zu al: llamo al médico.",
+     "zh": "a + el 缩合为 al：llamo al médico。"
+    },
+    {
+     "en": "After tener, usually no a: tengo dos hermanas.",
+     "de": "Nach tener meist ohne a: tengo dos hermanas.",
+     "zh": "tener 后通常不加 a：tengo dos hermanas。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES021#3",
+     "tl": "Mira, allí veo a mis primos, pero no veo nuestra mesa.",
+     "tr": {
+      "en": "Look, I can see my cousins over there, but I can't see our table.",
+      "de": "Schau, da drüben sehe ich meine Cousins, aber unseren Tisch sehe ich nicht.",
+      "zh": "你看，我看到我表兄弟们在那儿，但没看到我们的桌子。"
+     },
+     "clip": "a8b6d4c06cc1881d389c27ef83894bbf"
+    },
+    {
+     "ctx": "es.gram.ES021#4",
+     "tl": "Buenas tardes, busco a la señora que me atendió ayer en la tienda.",
+     "tr": {
+      "en": "Good afternoon, I'm looking for the lady who served me in the shop yesterday.",
+      "de": "Guten Tag, ich suche die Dame, die mich gestern im Laden bedient hat.",
+      "zh": "下午好，我在找昨天在店里接待我的那位女士。"
+     },
+     "clip": "4df76e42d1c69f9be6c8e4d4534ab2f6"
+    },
+    {
+     "ctx": "es.gram.ES021#7",
+     "tl": "Estoy en la estación. Espero a mi hermana, que llega en el tren de las ocho.",
+     "tr": {
+      "en": "I'm at the station. I'm waiting for my sister, who is arriving on the eight o'clock train.",
+      "de": "Ich bin am Bahnhof. Ich warte auf meine Schwester, sie kommt mit dem Zug um acht.",
+      "zh": "我在车站。我在等我姐姐，她坐八点的火车到。"
+     },
+     "clip": "e20cd5acf22a561d43672fa60624f5d8"
+    }
+   ],
+   "match": [
+    "\\b(a|al) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Esta noche llamo mi abuelo.",
+    "right": "Esta noche llamo a mi abuelo.",
+    "why": {
+     "en": "Your grandfather is a specific person, so he needs a.",
+     "de": "Der Großvater ist eine bestimmte Person und braucht a.",
+     "zh": "祖父是特定的人，前面要加 a。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES019",
+    "label": "a … le",
+    "text": {
+     "en": "This a marks who receives the action; with gustar, a names who likes, together with le.",
+     "de": "Dieses a markiert das direkte Objekt; bei gustar nennt a die Person, zusammen mit le.",
+     "zh": "此处 a 标记直接宾语；gustar 句中的 a 要和 le 一起指明感受者。"
+    }
+   },
+   "hook": {
+    "en": "People get an a.",
+    "de": "Menschen bekommen ein a.",
+    "zh": "对人要加 a。"
+   }
+  },
+  {
+   "unit": "es.gram.ES022",
+   "label": "me levanto",
+   "gist": {
+    "en": "Some verbs carry a pronoun for the same person as the subject.",
+    "de": "Manche Verben haben ein Pronomen für dieselbe Person wie das Subjekt.",
+    "zh": "有些动词带一个与主语同一人称的代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nos / os / se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Daily things: levantarse, ducharse, sentarse, llamarse, mudarse.",
+     "de": "Alltägliches: levantarse, ducharse, sentarse, llamarse, mudarse.",
+     "zh": "日常动作：levantarse、ducharse、sentarse、llamarse、mudarse。"
+    },
+    {
+     "en": "The pronoun changes with the person: me quedo, te quedas, se queda.",
+     "de": "Das Pronomen wechselt mit der Person: me quedo, te quedas, se queda.",
+     "zh": "代词随人称变化：me quedo、te quedas、se queda。"
+    },
+    {
+     "en": "Without it the action goes to someone else: levanto la caja.",
+     "de": "Ohne Pronomen trifft die Handlung etwas anderes: levanto la caja.",
+     "zh": "不带代词时动作施于他人或他物：levanto la caja。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES022#2",
+     "tl": "Me pruebo estos pantalones y nos vamos, ¿vale?",
+     "tr": {
+      "en": "I'll try these trousers on and then we'll go, OK?",
+      "de": "Ich probiere diese Hose an, und dann gehen wir, okay?",
+      "zh": "我试一下这条裤子，然后我们就走，好吗？"
+     },
+     "clip": "3e66b2427c8c0a5c62278527aab42e50"
+    },
+    {
+     "ctx": "es.gram.ES022#3",
+     "tl": "Buenos días, señora Ruiz. Con esta lluvia me quedo en casa y trabajo desde aquí.",
+     "tr": {
+      "en": "Good morning, Mrs Ruiz. With this rain I'm staying at home and working from here.",
+      "de": "Guten Morgen, Frau Ruiz. Bei diesem Regen bleibe ich zu Hause und arbeite von hier aus.",
+      "zh": "早上好，Ruiz 女士。下这么大的雨，我就待在家里在这儿工作。"
+     },
+     "clip": "f8e8d14bb174e6b12e43efbaa68721fa"
+    },
+    {
+     "ctx": "es.gram.ES022#4",
+     "tl": "Hola, vecinos: me llamo Daniel y me mudo al tercer piso el sábado.",
+     "tr": {
+      "en": "Hello, neighbours: my name is Daniel and I'm moving into the third floor on Saturday.",
+      "de": "Hallo, liebe Nachbarn: Ich heiße Daniel und ziehe am Samstag in den dritten Stock.",
+      "zh": "邻居们好：我叫 Daniel，星期六搬到三楼。"
+     },
+     "clip": "615fbce1e6cd6dada94a81e2a37cb734"
+    }
+   ],
+   "match": [
+    "\\b(me|te|se|nos|os) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Los sábados levanto a las diez.",
+    "right": "Los sábados me levanto a las diez.",
+    "why": {
+     "en": "Getting up is levantarse; levantar alone means lifting something.",
+     "de": "Aufstehen heißt levantarse; levantar allein heißt etwas hochheben.",
+     "zh": "起床是 levantarse；单用 levantar 是举起某物。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES029",
+    "label": "irse, dormirse",
+    "text": {
+     "en": "Here se points back to the subject; with irse or dormirse it changes what the verb means.",
+     "de": "Hier verweist se aufs Subjekt; bei irse, dormirse ändert es die Bedeutung.",
+     "zh": "这里 se 指回主语；irse、dormirse 中它改变了动词意思。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES023",
+   "label": "se lo, me la, te los",
+   "gist": {
+    "en": "With two pronouns the person comes first; le and les turn into se.",
+    "de": "Bei zwei Pronomen kommt die Person zuerst; le und les werden zu se.",
+    "zh": "两个代词连用时人在前；le、les 要变成 se。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / nos / os"
+     },
+     {
+      "tl": "lo / la / los / las"
+     }
+    ],
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "lo / la / los / las"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "le or les + lo, la, los, las → se lo, se la, se los, se las.",
+     "de": "le oder les + lo, la, los, las → se lo, se la, se los, se las.",
+     "zh": "le 或 les + lo、la、los、las → se lo、se la、se los、se las。"
+    },
+    {
+     "en": "lo/la/los/las match the thing: las fotos → se las enseñé.",
+     "de": "lo/la/los/las richten sich nach der Sache: las fotos → se las enseñé.",
+     "zh": "lo/la/los/las 与事物一致：las fotos → se las enseñé。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES023#1",
+     "tl": "¿El informe? Se lo mandé al jefe ayer.",
+     "tr": {
+      "en": "The report? I sent it to the boss yesterday.",
+      "de": "Der Bericht? Den habe ich gestern dem Chef geschickt.",
+      "zh": "报告？我昨天发给老板了。"
+     },
+     "clip": "cf758a7f2b289055d546f63839d6e46e"
+    },
+    {
+     "ctx": "es.gram.ES023#2",
+     "tl": "Las muestras se las enviamos mañana por mensajero.",
+     "tr": {
+      "en": "We'll send you the samples tomorrow by courier.",
+      "de": "Die Muster schicken wir Ihnen morgen per Kurier.",
+      "zh": "样品我们明天用快递寄给您。"
+     },
+     "clip": "6db86e37245a88842bf14ca3c282b189"
+    },
+    {
+     "ctx": "es.gram.ES023#3",
+     "tl": "¿Me dejas el libro? —Sí, te lo llevo mañana.",
+     "tr": {
+      "en": "Will you lend me the book? —Yes, I'll bring it to you tomorrow.",
+      "de": "Leihst du mir das Buch? —Ja, ich bringe es dir morgen.",
+      "zh": "你能把书借我吗？——好，我明天给你带去。"
+     },
+     "clip": "5cc18f8e89feaa65505e389d27e9ebfd"
+    }
+   ],
+   "match": [
+    "\\b(se|me|te|nos|os) (lo|la|los|las)\\b"
+   ],
+   "mistake": {
+    "wrong": "¿El recibo? Le lo mando esta tarde.",
+    "right": "¿El recibo? Se lo mando esta tarde.",
+    "why": {
+     "en": "le cannot stand before lo; it becomes se.",
+     "de": "le kann nicht vor lo stehen; es wird zu se.",
+     "zh": "le 不能放在 lo 前面，要改成 se。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES022",
+    "label": "me levanto",
+    "text": {
+     "en": "This se stands for le or les (to him, to them), not for “himself”.",
+     "de": "Dieses se steht für le oder les (ihm, ihnen), nicht für „sich“.",
+     "zh": "这个 se 代替 le、les（给他/他们），不表示“自己”。"
+    }
+   },
+   "hook": {
+    "en": "Person before thing.",
+    "de": "Person vor Sache.",
+    "zh": "先人后物。"
+   }
+  },
+  {
+   "unit": "es.gram.ES024",
+   "label": "quiero verlo / lo quiero ver",
+   "gist": {
+    "en": "Before a conjugated verb; after and joined to infinitive, gerund or “do it!”.",
+    "de": "Vor dem konjugierten Verb; angehängt an Infinitiv, Gerundium, bejahten Befehl.",
+    "zh": "放在变位动词前，或连写在原形、副动词、肯定命令式后。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo"
+     },
+     {
+      "tl": "quiero ver"
+     }
+    ],
+    [
+     {
+      "tl": "quiero"
+     },
+     {
+      "tl": "verlo"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "yes-command / -ando",
+       "de": "Befehl ohne no / -ando",
+       "zh": "肯定命令式或副动词"
+      }
+     },
+     {
+      "tl": "+ lo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two places with a verb chain: lo voy a probar = voy a probarlo.",
+     "de": "In Verbketten zwei Plätze: lo voy a probar = voy a probarlo.",
+     "zh": "动词短语中有两个位置：lo voy a probar = voy a probarlo。"
+    },
+    {
+     "en": "Never in the middle: not quiero lo ver.",
+     "de": "Nie dazwischen: nicht quiero lo ver.",
+     "zh": "绝不插在中间：不说 quiero lo ver。"
+    },
+    {
+     "en": "Gluing on may need an accent: dármelo, arreglándolo.",
+     "de": "Beim Anhängen braucht es oft Akzente: dármelo, arreglándolo.",
+     "zh": "连写后常需加重音：dármelo、arreglándolo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES024#1",
+     "tl": "Quiero verlo antes de firmar, pero no lo encuentro.",
+     "tr": {
+      "en": "I want to see it before signing, but I can't find it.",
+      "de": "Ich will es vor der Unterschrift sehen, aber ich finde es nicht.",
+      "zh": "签字前我想看一下，但我找不到。"
+     },
+     "clip": "5d4c0394246d2db065bb0d5b9efb1f06"
+    },
+    {
+     "ctx": "es.gram.ES024#3",
+     "tl": "¿El regalo? Tienes que dármelo mañana, que hoy no estoy.",
+     "tr": {
+      "en": "The present? You have to give it to me tomorrow, I'm not in today.",
+      "de": "Das Geschenk? Du musst es mir morgen geben, heute bin ich nicht da.",
+      "zh": "礼物？你明天给我吧，我今天不在。"
+     },
+     "clip": "989e4f76ea8269734415352515e9ea64"
+    },
+    {
+     "ctx": "es.gram.ES024#5",
+     "tl": "¿El vino? Lo vamos a probar ahora mismo.",
+     "tr": {
+      "en": "The wine? We're going to try it right now.",
+      "de": "Den Wein? Den probieren wir jetzt gleich.",
+      "zh": "那瓶酒？我们现在就尝尝。"
+     },
+     "clip": "4ad2c4ae8fd6367a3c6727938226d5c1"
+    }
+   ],
+   "match": [
+    "(\\b(lo|la|se la) \\w+|(dár|ver|brir)(me)?lo\\b)"
+   ],
+   "mistake": {
+    "wrong": "No puedo lo abrir.",
+    "right": "No puedo abrirlo.",
+    "why": {
+     "en": "The pronoun goes before puedo or at the end of abrir, not between.",
+     "de": "Das Pronomen steht vor puedo oder hinten an abrir, nicht dazwischen.",
+     "zh": "代词放在 puedo 前或接在 abrir 后，不能夹在中间。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES023",
+    "label": "se lo",
+    "text": {
+     "en": "se lo is about which pronouns and in what order; here it is about where they stand.",
+     "de": "Bei se lo geht es um Formen und Reihenfolge, hier um den Platz im Satz.",
+     "zh": "se lo 讲用哪些代词及顺序；这里讲放在哪里。"
+    }
+   },
+   "note": {
+    "en": "A negative command takes the pronoun in front: no lo abras.",
+    "de": "Beim verneinten Befehl steht es davor: no lo abras.",
+    "zh": "否定命令式中代词放在前面：no lo abras。"
+   }
+  },
+  {
+   "unit": "es.gram.ES025",
+   "label": "a mí me, le … a Juan",
+   "gist": {
+    "en": "Spanish often names the person twice: with a … and with a pronoun.",
+    "de": "Die Person wird oft doppelt genannt: mit a … und mit Pronomen.",
+    "zh": "西语常把人说两次：a 短语加代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a mí / a ti / a Marta"
+     },
+     {
+      "tl": "me / te / le"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le / les"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "a mí, a ti, a él need the short pronoun too: a mí me encanta.",
+     "de": "a mí, a ti, a él brauchen auch das kurze Pronomen: a mí me encanta.",
+     "zh": "a mí、a ti、a él 必须同时带短代词：a mí me encanta。"
+    },
+    {
+     "en": "A person at the front gets the pronoun as well: a mi abuela le regalamos…",
+     "de": "Auch bei vorangestellter Person: a mi abuela le regalamos…",
+     "zh": "人提到句首时也要带代词：a mi abuela le regalamos…"
+    },
+    {
+     "en": "After the verb, le … a Javier is the usual way.",
+     "de": "Nach dem Verb ist le … a Javier üblich.",
+     "zh": "放在动词后时，通常也说 le … a Javier。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES025#1",
+     "tl": "A mí me encanta este bar, pero a Marta no le gusta.",
+     "tr": {
+      "en": "I love this bar, but Marta doesn't like it.",
+      "de": "Ich liebe diese Bar, aber Marta mag sie nicht.",
+      "zh": "我很喜欢这家酒吧，但玛尔塔不喜欢。"
+     },
+     "clip": "59302d26b4b89517d8292f54172fdc5d"
+    },
+    {
+     "ctx": "es.gram.ES025#2",
+     "tl": "Le di el informe a Javier esta mañana.",
+     "tr": {
+      "en": "I gave Javier the report this morning.",
+      "de": "Ich habe Javier heute Morgen den Bericht gegeben.",
+      "zh": "今天上午我把报告给了哈维尔。"
+     },
+     "clip": "0d7404e14292f1e72c126f1bc1a1f47a"
+    },
+    {
+     "ctx": "es.gram.ES025#4",
+     "tl": "A mi abuela le regalamos un libro de cocina.",
+     "tr": {
+      "en": "We gave my grandmother a cookbook.",
+      "de": "Wir haben meiner Großmutter ein Kochbuch geschenkt.",
+      "zh": "我们送了奶奶一本菜谱。"
+     },
+     "clip": "0e41dfb4a7d0d6a59b96d759921a3f04"
+    }
+   ],
+   "match": [
+    "(\\ba mí me\\b|\\ble \\w+|\\bles \\w+)"
+   ],
+   "mistake": {
+    "wrong": "A mí gusta mucho esta canción.",
+    "right": "A mí me gusta mucho esta canción.",
+    "why": {
+     "en": "a mí only stresses the person; me is still required.",
+     "de": "a mí betont nur die Person; me bleibt Pflicht.",
+     "zh": "a mí 只起强调作用，me 仍不能省。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES019",
+    "label": "me gusta",
+    "text": {
+     "en": "me gusta is enough; add a mí only to stress or contrast. The reverse (a mí without me) fails.",
+     "de": "me gusta reicht; a mí betont nur. a mí ohne me geht nicht.",
+     "zh": "单说 me gusta 就够；a mí 用于强调，但不能没有 me。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES026",
+   "label": "le vi / lo vi",
+   "gist": {
+    "en": "Spain often uses le for one man as direct object; lo is correct everywhere.",
+    "de": "In Spanien steht für einen Mann oft le statt lo; lo ist überall richtig.",
+    "zh": "西班牙常用 le 指单个男性直接宾语；lo 处处正确。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo / la"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "person or thing",
+       "de": "Person oder Sache",
+       "zh": "人或物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "one man (Spain)",
+       "de": "ein Mann (Spanien)",
+       "zh": "单个男性（西班牙）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Safe choice: lo for him, la for her, le for “to him / to her”.",
+     "de": "Sicher ist: lo für ihn, la für sie, le für „ihm / ihr“.",
+     "zh": "稳妥做法：lo 指他，la 指她，le 指“给他/她”。"
+    },
+    {
+     "en": "Accepted in Spain: a Javier le vi.",
+     "de": "In Spanien akzeptiert: a Javier le vi.",
+     "zh": "西班牙认可：a Javier le vi。"
+    },
+    {
+     "en": "Not accepted: la for “to her” (la dije) or lo for “to him”.",
+     "de": "Nicht akzeptiert: la für „ihr“ (la dije) oder lo für „ihm“.",
+     "zh": "不认可：用 la 表示“对她”（la dije），或用 lo 表示“对他”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES026#1",
+     "tl": "A Javier le vi ayer en la cafetería.",
+     "tr": {
+      "en": "I saw Javier yesterday in the café.",
+      "de": "Ich habe Javier gestern in der Cafeteria gesehen.",
+      "zh": "我昨天在咖啡厅看到哈维尔了。"
+     },
+     "clip": "419719fe6ee3fda04dc655f055e6e4e5"
+    },
+    {
+     "ctx": "es.gram.ES026#2",
+     "tl": "Al señor Pérez lo llamamos esta mañana, pero no contestó.",
+     "tr": {
+      "en": "We called Mr Pérez this morning, but he didn't answer.",
+      "de": "Wir haben Herrn Pérez heute Morgen angerufen, aber er ging nicht ran.",
+      "zh": "我们今天上午给佩雷斯先生打过电话，但他没接。"
+     },
+     "clip": "c204b8c01746c7cad9da01888ae63c07"
+    },
+    {
+     "ctx": "es.gram.ES026#3",
+     "tl": "¿Y a Lucía? Sí, la vi en la fiesta.",
+     "tr": {
+      "en": "And Lucía? Yes, I saw her at the party.",
+      "de": "Und Lucía? Ja, ich habe sie auf der Party gesehen.",
+      "zh": "那露西亚呢？对，我在派对上见到她了。"
+     },
+     "clip": "7cf911fce74704078f920cd4f1bfa9db"
+    }
+   ],
+   "match": [
+    "\\b(le|lo|la) \\w+"
+   ],
+   "mistake": {
+    "wrong": "A mi prima la regalé un libro.",
+    "right": "A mi prima le regalé un libro.",
+    "why": {
+     "en": "She receives the book: that is le, whatever the gender. la here is laísmo.",
+     "de": "Sie bekommt das Buch: das ist le, egal welches Geschlecht. la wäre Laísmo.",
+     "zh": "她是收书的人，用 le，不分性别。用 la 是“laísmo”错误。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES224",
+    "label": "le (usted)",
+    "text": {
+     "en": "Here le stands for a man talked about; there is also a polite le for “you”, men and women.",
+     "de": "Hier steht le für einen Mann, über den man spricht; sonst gibt es das höfliche le für „Sie“.",
+     "zh": "这里的 le 指所谈论的男性；另有对“您”的敬称 le，男女皆可。"
+    }
+   },
+   "note": {
+    "en": "Latin America mostly says lo vi. In Spain le vi is common; for several men, les vi is less accepted.",
+    "de": "In Lateinamerika meist lo vi. In Spanien ist le vi üblich; les vi für mehrere Männer gilt weniger.",
+    "zh": "拉美多说 lo vi。西班牙常说 le vi；指多人的 les vi 认可度较低。"
+   }
+  },
+  {
+   "unit": "es.gram.ES027",
+   "label": "se habla, se venden",
+   "gist": {
+    "en": "se + verb says what is done without saying who does it.",
+    "de": "se + Verb sagt, was getan wird, ohne zu sagen, von wem.",
+    "zh": "se + 动词：只说做什么，不说谁做。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "one thing",
+       "de": "eine Sache",
+       "zh": "单数事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "plural verb",
+       "de": "Verb im Plural",
+       "zh": "复数动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "several things",
+       "de": "mehrere Sachen",
+       "zh": "复数事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "English “one, people, they”: se come muy bien.",
+     "de": "Deutsch „man“: se come muy bien.",
+     "zh": "相当于“人们”：se come muy bien。"
+    },
+    {
+     "en": "With a plural thing the verb is plural: se aceptan pagos.",
+     "de": "Bei Mehrzahl steht das Verb im Plural: se aceptan pagos.",
+     "zh": "事物为复数时动词用复数：se aceptan pagos。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES027#1",
+     "tl": "En esta oficina se trabaja mejor por la mañana.",
+     "tr": {
+      "en": "In this office people work better in the morning.",
+      "de": "In diesem Büro arbeitet man morgens besser.",
+      "zh": "在这个办公室，上午工作效率更高。"
+     },
+     "clip": "182b6667fd6d3a22714659fdb15d3af8"
+    },
+    {
+     "ctx": "es.gram.ES027#2",
+     "tl": "Se aceptan pagos con tarjeta y por transferencia.",
+     "tr": {
+      "en": "Card payments and bank transfers are accepted.",
+      "de": "Kartenzahlungen und Überweisungen werden akzeptiert.",
+      "zh": "接受刷卡和转账付款。"
+     },
+     "clip": "e3df5eb2c1ec4e342006c7a6c0b94486"
+    },
+    {
+     "ctx": "es.gram.ES027#5",
+     "tl": "Se venden más coches eléctricos que hace un año.",
+     "tr": {
+      "en": "More electric cars are being sold than a year ago.",
+      "de": "Es werden mehr Elektroautos verkauft als vor einem Jahr.",
+      "zh": "电动汽车的销量比一年前多。"
+     },
+     "clip": "5fc1d4166ab09fb7415450465aad6202"
+    }
+   ],
+   "match": [
+    "\\bse \\w+"
+   ],
+   "mistake": {
+    "wrong": "En esta tienda se vende relojes.",
+    "right": "En esta tienda se venden relojes.",
+    "why": {
+     "en": "relojes is plural and is what gets sold, so the verb is plural.",
+     "de": "relojes ist Plural und wird verkauft, also steht das Verb im Plural.",
+     "zh": "relojes 是复数且是被卖之物，动词要用复数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES028",
+    "label": "se me cayó",
+    "text": {
+     "en": "This se hides who acts; in se me cayó a second pronoun shows who it happened to.",
+     "de": "Dieses se lässt den Täter offen; in se me cayó zeigt me, wem es passiert ist.",
+     "zh": "此 se 不提施事者；se me cayó 多了代词指出事发在谁身上。"
+    }
+   },
+   "note": {
+    "en": "Signs often show se vende pisos; careful writing prefers se venden pisos.",
+    "de": "Auf Schildern steht oft se vende pisos; sorgfältig schreibt man se venden pisos.",
+    "zh": "招牌上常见 se vende pisos；规范书面语用 se venden pisos。"
+   }
+  },
+  {
+   "unit": "es.gram.ES028",
+   "label": "se me cayó",
+   "gist": {
+    "en": "For accidents: the thing “does it”, and the pronoun shows who it happened to.",
+    "de": "Für Missgeschicke: Die Sache ist Subjekt, das Pronomen zeigt, wen es trifft.",
+    "zh": "表示意外：事物作主语，代词指出事情发生在谁身上。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "me / te / le / nos / os / les"
+     },
+     {
+      "tl": "cayó / olvidó"
+     },
+     {
+      "slot": {
+       "en": "one thing",
+       "de": "eine Sache",
+       "zh": "单数事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "me / te / le / nos / os / les"
+     },
+     {
+      "tl": "cayeron / rompieron"
+     },
+     {
+      "slot": {
+       "en": "things",
+       "de": "Sachen",
+       "zh": "复数事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It sounds unplanned: se me cayó, not “I threw it”.",
+     "de": "Es klingt ungewollt: se me cayó, „mir ist es runtergefallen“.",
+     "zh": "语气是无意的：se me cayó“从我手里掉了”。"
+    },
+    {
+     "en": "The verb follows the thing: se nos rompieron dos cajas.",
+     "de": "Das Verb richtet sich nach der Sache: se nos rompieron dos cajas.",
+     "zh": "动词随事物变数：se nos rompieron dos cajas。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES028#1",
+     "tl": "Perdona, se me olvidó enviarte el archivo.",
+     "tr": {
+      "en": "Sorry, I forgot to send you the file.",
+      "de": "Entschuldige, ich habe vergessen, dir die Datei zu schicken.",
+      "zh": "抱歉，我忘了给你发文件。"
+     },
+     "clip": "e1dcf14a1fef3468ec1dae8e897ec882"
+    },
+    {
+     "ctx": "es.gram.ES028#2",
+     "tl": "Durante la descarga se nos rompieron dos cajas.",
+     "tr": {
+      "en": "During unloading two of our boxes got broken.",
+      "de": "Beim Abladen sind uns zwei Kisten kaputtgegangen.",
+      "zh": "卸货时我们打破了两个箱子。"
+     },
+     "clip": "728c08e8c0b5b2f8a8c897f15712270a"
+    },
+    {
+     "ctx": "es.gram.ES028#4",
+     "tl": "A la abuela se le quemó el arroz por hablar por teléfono.",
+     "tr": {
+      "en": "Grandma burnt the rice because she was talking on the phone.",
+      "de": "Oma ist der Reis angebrannt, weil sie telefoniert hat.",
+      "zh": "奶奶因为打电话把米饭烧糊了。"
+     },
+     "clip": "caa4300aa3548df1021a1e74daa591a1"
+    }
+   ],
+   "match": [
+    "\\bse (me|te|le|nos|os|les) \\w+"
+   ],
+   "mistake": {
+    "wrong": "Lo siento, se me olvidé tu cumpleaños.",
+    "right": "Lo siento, se me olvidó tu cumpleaños.",
+    "why": {
+     "en": "The birthday is the subject, so the verb is olvidó; me shows who forgot.",
+     "de": "Subjekt ist der Geburtstag, also olvidó; me zeigt, wer vergaß.",
+     "zh": "主语是生日，动词用 olvidó；me 表示是谁忘了。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES027",
+    "label": "se habla",
+    "text": {
+     "en": "se habla names nobody; se me olvidó names the person touched with me, te, le.",
+     "de": "se habla nennt niemanden; se me olvidó nennt die betroffene Person mit me, te, le.",
+     "zh": "se habla 不涉及具体人；se me olvidó 用 me、te、le 指出当事人。"
+    }
+   },
+   "hook": {
+    "en": "The thing did it to me.",
+    "de": "Die Sache ist mir passiert.",
+    "zh": "是东西“自己”出的事。"
+   }
+  },
+  {
+   "unit": "es.gram.ES029",
+   "label": "me comí, me voy",
+   "gist": {
+    "en": "An added me, te, se can stress “all of it” or change the meaning of a verb.",
+    "de": "Ein zusätzliches me, te, se betont „ganz“ oder ändert die Bedeutung.",
+    "zh": "多加的 me、te、se 可强调“全部”，或改变动词意思。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / se"
+     },
+     {
+      "tl": "comí / bebí"
+     },
+     {
+      "slot": {
+       "en": "a definite amount",
+       "de": "eine bestimmte Menge",
+       "zh": "确定的量"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ir → irse"
+     },
+     {
+      "tl": "dormir → dormirse"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "comerse, beberse: finishing a definite amount: me comí toda la tarta.",
+     "de": "comerse, beberse: eine bestimmte Menge ganz: me comí toda la tarta.",
+     "zh": "comerse、beberse：把确定的量吃完喝光：me comí toda la tarta。"
+    },
+    {
+     "en": "ir = go somewhere; irse = leave: me voy.",
+     "de": "ir = hingehen; irse = weggehen: me voy.",
+     "zh": "ir 是去；irse 是离开：me voy。"
+    },
+    {
+     "en": "dormir = sleep; dormirse = fall asleep.",
+     "de": "dormir = schlafen; dormirse = einschlafen.",
+     "zh": "dormir 是睡觉；dormirse 是睡着。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES029#1",
+     "tl": "Me comí toda la tarta yo solo. ¡Estaba buenísima!",
+     "tr": {
+      "en": "I ate the whole cake on my own. It was delicious!",
+      "de": "Ich habe den ganzen Kuchen allein gegessen. Er war superlecker!",
+      "zh": "我一个人把整个蛋糕吃了，太好吃了！"
+     },
+     "clip": "7f1eb88c2b3aa19e65a64c7d6a4298c2"
+    },
+    {
+     "ctx": "es.gram.ES029#2",
+     "tl": "Bueno, me voy; mañana nos vemos.",
+     "tr": {
+      "en": "Right, I'm off; see you tomorrow.",
+      "de": "Gut, ich gehe; wir sehen uns morgen.",
+      "zh": "好了，我走了，明天见。"
+     },
+     "clip": "78bc6d0bad71309db253db2164009408"
+    },
+    {
+     "ctx": "es.gram.ES029#3",
+     "tl": "El niño se durmió en el coche antes de llegar.",
+     "tr": {
+      "en": "The little boy fell asleep in the car before we arrived.",
+      "de": "Der Kleine schlief im Auto ein, bevor wir ankamen.",
+      "zh": "还没到，孩子就在车里睡着了。"
+     },
+     "clip": "7aaaa7d5dda40c27f546d09f665d0872"
+    }
+   ],
+   "match": [
+    "\\b(me|te|se|nos) \\w+"
+   ],
+   "mistake": {
+    "wrong": "La película era tan larga que dormí a la mitad.",
+    "right": "La película era tan larga que me dormí a la mitad.",
+    "why": {
+     "en": "Falling asleep is dormirse; dormir is being asleep.",
+     "de": "Einschlafen ist dormirse; dormir ist schlafen.",
+     "zh": "“睡着”是 dormirse；dormir 是睡觉的状态。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES022",
+    "label": "me levanto",
+    "text": {
+     "en": "levantarse always acts on oneself; here the pronoun adds nuance to a verb that works without it.",
+     "de": "levantarse richtet sich auf sich selbst; hier färbt das Pronomen ein Verb, das auch ohne geht.",
+     "zh": "levantarse 是对自己的动作；这里代词给本可单用的动词添加细微含义。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES030",
+   "label": "nada, nadie, ningún",
+   "gist": {
+    "en": "Negative words after the verb need no in front; before the verb they do not.",
+    "de": "Stehen Verneinungen hinter dem Verb, braucht es no; davor nicht.",
+    "zh": "否定词在动词后时前面要加 no；在动词前则不加。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "nada / nadie / ningún"
+     }
+    ],
+    [
+     {
+      "tl": "nadie / nada"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Positive: algo, alguien, algún. Negative: nada, nadie, ningún.",
+     "de": "Positiv: algo, alguien, algún. Negativ: nada, nadie, ningún.",
+     "zh": "肯定：algo、alguien、algún；否定：nada、nadie、ningún。"
+    },
+    {
+     "en": "Before a masculine noun: algún, ningún; before a feminine: alguna, ninguna.",
+     "de": "Vor männlichem Nomen: algún, ningún; vor weiblichem: alguna, ninguna.",
+     "zh": "阳性名词前用 algún、ningún；阴性前用 alguna、ninguna。"
+    },
+    {
+     "en": "ningún is normally singular: no tengo ningún plan.",
+     "de": "ningún steht normalerweise im Singular: no tengo ningún plan.",
+     "zh": "ningún 通常用单数：no tengo ningún plan。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES030#1",
+     "tl": "El domingo no viene nadie a comer, así que cocinamos algo sencillo.",
+     "tr": {
+      "en": "On Sunday nobody is coming for lunch, so we'll cook something simple.",
+      "de": "Am Sonntag kommt niemand zum Essen, also kochen wir etwas Einfaches.",
+      "zh": "星期天没有人来吃饭，所以我们做点简单的。"
+     },
+     "clip": "78374c75e3665396ceea64ab8a10295f"
+    },
+    {
+     "ctx": "es.gram.ES030#2",
+     "tl": "¿Haces algo esta noche? Yo no tengo ningún plan.",
+     "tr": {
+      "en": "Are you doing anything tonight? I don't have any plans.",
+      "de": "Machst du heute Abend etwas? Ich habe nichts vor.",
+      "zh": "你今晚有什么安排吗？我没有任何计划。"
+     },
+     "clip": "f82d6eff2b6745c0c533bd9d0ef8ffca"
+    },
+    {
+     "ctx": "es.gram.ES030#4",
+     "tl": "Después de un mes, el móvil no tiene ningún problema y nadie en casa se queja.",
+     "tr": {
+      "en": "After a month, the phone has no problems at all and nobody at home complains.",
+      "de": "Nach einem Monat hat das Handy kein einziges Problem, und niemand zu Hause beschwert sich.",
+      "zh": "用了一个月，手机没有任何问题，家里也没人抱怨。"
+     },
+     "clip": "c92fb1ddd944eb8b4d3ebbf9bb154942"
+    }
+   ],
+   "match": [
+    "\\b(nadie|nada|algo|ningún|ninguna)\\b"
+   ],
+   "mistake": {
+    "wrong": "En la nevera hay nada.",
+    "right": "En la nevera no hay nada.",
+    "why": {
+     "en": "nada after the verb needs no before it: two negatives, one meaning.",
+     "de": "nada hinter dem Verb braucht no davor: doppelt verneint, einfach gemeint.",
+     "zh": "nada 在动词后时前面要加 no：双重否定仍表否定。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES404",
+    "label": "a mí tampoco",
+    "text": {
+     "en": "The same split in short replies: también agrees with a positive, tampoco with a negative.",
+     "de": "Auch in Kurzantworten: también nach Bejahtem, tampoco nach Verneintem.",
+     "zh": "简短回应也分肯定否定：肯定用 también，否定用 tampoco。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES031",
+   "label": "que, donde, quien",
+   "gist": {
+    "en": "They link two statements about one thing or person; Spanish never drops them.",
+    "de": "Sie verbinden zwei Sätze über dasselbe; im Spanischen nie weglassen.",
+    "zh": "它们把讲同一人或物的两句连起来，西语中不能省略。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     },
+     {
+      "tl": "donde"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "con quien"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "que: people and things, the everyday choice.",
+     "de": "que: Personen und Sachen, der Normalfall.",
+     "zh": "que：人和物都可，最常用。"
+    },
+    {
+     "en": "donde: a place where something happens.",
+     "de": "donde: ein Ort, an dem etwas geschieht.",
+     "zh": "donde：事情发生的地点。"
+    },
+    {
+     "en": "After a preposition, a person can be quien: con quien trabajo.",
+     "de": "Nach Präposition geht für Personen quien: con quien trabajo.",
+     "zh": "介词后指人可用 quien：con quien trabajo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES031#1",
+     "tl": "¡Hola! El parque donde quedamos el sábado está detrás de la estación.",
+     "tr": {
+      "en": "Hi! The park where we're meeting on Saturday is behind the station.",
+      "de": "Hallo! Der Park, in dem wir uns am Samstag treffen, liegt hinter dem Bahnhof.",
+      "zh": "嗨！我们星期六碰头的公园在车站后面。"
+     },
+     "clip": "c5a7a463e85f9ad314d358d33bbe6426"
+    },
+    {
+     "ctx": "es.gram.ES031#2",
+     "tl": "La proveedora con quien trabajamos desde hace años escribió un correo muy amable.",
+     "tr": {
+      "en": "The supplier we have been working with for years wrote a very kind email.",
+      "de": "Die Lieferantin, mit der wir seit Jahren zusammenarbeiten, schrieb eine sehr freundliche E-Mail.",
+      "zh": "和我们合作多年的那位女供应商写了一封非常客气的邮件。"
+     },
+     "clip": "d220e69115140171d15ce81f99116325"
+    },
+    {
+     "ctx": "es.gram.ES031#4",
+     "tl": "¿Te acuerdas del chico que vino ayer? Es el nuevo de contabilidad.",
+     "tr": {
+      "en": "Do you remember the guy who came yesterday? He's the new one in accounting.",
+      "de": "Erinnerst du dich an den Typen, der gestern da war? Er ist der Neue in der Buchhaltung.",
+      "zh": "你还记得昨天来的那个小伙子吗？他是会计部新来的。"
+     },
+     "clip": "ecd3e603de8319a70b51530bea05cfe6"
+    }
+   ],
+   "match": [
+    "\\b(que|donde|quien)\\b"
+   ],
+   "mistake": {
+    "wrong": "El bocadillo comí estaba muy rico.",
+    "right": "El bocadillo que comí estaba muy rico.",
+    "why": {
+     "en": "English can drop “that”; Spanish needs que.",
+     "de": "Spanisch braucht immer ein Relativwort: que.",
+     "zh": "西语的关系词 que 不能省略。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES032",
+    "label": "el que, cuyo",
+    "text": {
+     "en": "After prepositions for things, and for “whose”, you need the longer forms.",
+     "de": "Nach Präpositionen bei Sachen und für „dessen“ braucht es die längeren Formen.",
+     "zh": "介词后指物及表示“……的”时要用较长的形式。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES032",
+   "label": "con la que, cuyo",
+   "gist": {
+    "en": "After a preposition use article + que; for “whose”, use cuyo.",
+    "de": "Nach Präpositionen Artikel + que; für „dessen/deren“ cuyo.",
+    "zh": "介词后用冠词 + que；表示所属用 cuyo。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "preposition",
+       "de": "Präposition",
+       "zh": "介词"
+      }
+     },
+     {
+      "tl": "el / la / los / las"
+     },
+     {
+      "tl": "que"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "owner",
+       "de": "Besitzer",
+       "zh": "所有者"
+      }
+     },
+     {
+      "tl": "cuyo / cuya"
+     },
+     {
+      "slot": {
+       "en": "thing owned",
+       "de": "Besitz",
+       "zh": "所属物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lo que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The article matches the noun referred to: la empresa con la que.",
+     "de": "Der Artikel passt zum Bezugswort: la empresa con la que.",
+     "zh": "冠词与所指名词一致：la empresa con la que。"
+    },
+    {
+     "en": "cuyo matches what is owned: cuya sede, cuyos hijos.",
+     "de": "cuyo richtet sich nach dem Besitz: cuya sede, cuyos hijos.",
+     "zh": "cuyo 与所属物一致：cuya sede、cuyos hijos。"
+    },
+    {
+     "en": "lo que = “what”: lo que más me gusta.",
+     "de": "lo que = „(das,) was“: lo que más me gusta.",
+     "zh": "lo que 表示“……的东西/事”：lo que más me gusta。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES032#1",
+     "tl": "Es el cliente con el que hablé ayer por teléfono.",
+     "tr": {
+      "en": "He's the client I spoke to on the phone yesterday.",
+      "de": "Das ist der Kunde, mit dem ich gestern telefoniert habe.",
+      "zh": "他就是我昨天通电话的那位客户。"
+     },
+     "clip": "11de5cd38ac297e09ce3c8866bb2d1b0"
+    },
+    {
+     "tl": "Es la vecina cuyo hijo estudia en Berlín.",
+     "tr": {
+      "en": "She is the neighbour whose son is studying in Berlin.",
+      "de": "Das ist die Nachbarin, deren Sohn in Berlin studiert.",
+      "zh": "她就是儿子在柏林读书的那位邻居。"
+     }
+    },
+    {
+     "ctx": "es.gram.ES032#4",
+     "tl": "Esa es la casa en la que nació mi madre.",
+     "tr": {
+      "en": "That's the house where my mother was born.",
+      "de": "Das ist das Haus, in dem meine Mutter geboren wurde.",
+      "zh": "那就是我妈妈出生的房子。"
+     },
+     "clip": "45ca76198bae8b3672d316e63326182b"
+    }
+   ],
+   "match": [
+    "\\b(con el que|cuyo|cuya|en la que)\\b"
+   ],
+   "mistake": {
+    "wrong": "La autora cuyo novela leí es de Chile.",
+    "right": "La autora cuya novela leí es de Chile.",
+    "why": {
+     "en": "novela is feminine, so cuya, even if the owner were a man.",
+     "de": "novela ist weiblich, also cuya; der Besitzer zählt nicht.",
+     "zh": "novela 是阴性，故用 cuya；与所有者无关。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES219",
+    "label": "cuyo",
+    "text": {
+     "en": "Here the basic relatives after prepositions; cuyo and its set phrases have their own point.",
+     "de": "Hier die Grundformen; cuyo mit festen Wendungen wird gesondert vertieft.",
+     "zh": "这里是基本形式；cuyo 及其固定搭配另有专项。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ESP03",
+   "label": "se leyó el libro entero",
+   "gist": {
+    "en": "In speech se, me, le can add “all of it” or show who is affected.",
+    "de": "In der Umgangssprache zeigen se, me, le „ganz“ oder innere Beteiligung.",
+    "zh": "口语中 se、me、le 可表示“彻底完成”或当事人受牵动。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "definite amount",
+       "de": "bestimmte Menge",
+       "zh": "确定数量"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no me"
+     },
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With a definite object it says “the whole thing”: me leí una revista entera.",
+     "de": "Mit bestimmtem Objekt heißt es „das Ganze“: me leí una revista entera.",
+     "zh": "宾语确定时表示“整个”：me leí una revista entera。"
+    },
+    {
+     "en": "It needs that amount: se comió la caja, but just comió galletas.",
+     "de": "Die Menge muss bestimmt sein: se comió la caja, aber nur comió galletas.",
+     "zh": "必须有确定的量：se comió la caja，但只说 comió galletas。"
+    },
+    {
+     "en": "No me le grites: me shows that the speaker takes it personally.",
+     "de": "No me le grites: me zeigt, dass es den Sprecher berührt.",
+     "zh": "No me le grites：me 表示说话人很在意。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP03#1",
+     "tl": "Mientras esperaba la cita, me leí una revista entera.",
+     "tr": {
+      "en": "While I was waiting for my appointment, I read a whole magazine.",
+      "de": "Während ich auf meinen Termin wartete, las ich eine ganze Zeitschrift durch.",
+      "zh": "等待就诊时，我把一本杂志从头看到了尾。"
+     },
+     "clip": "b1f9fd791a620dc4a1a059efce91eed4"
+    },
+    {
+     "ctx": "es.gram.ESP03#2",
+     "tl": "Mis hijos se comieron la caja de galletas en un día.",
+     "tr": {
+      "en": "My kids ate the whole box of biscuits in one day.",
+      "de": "Meine Kinder haben die ganze Kekspackung an einem Tag aufgegessen.",
+      "zh": "我的孩子们一天就把一盒饼干吃光了。"
+     },
+     "clip": "0064241760a7f61fbf00210f8f325e93"
+    },
+    {
+     "ctx": "es.gram.ESP03#3",
+     "tl": "El conductor se recorrió toda la ruta en una sola mañana.",
+     "tr": {
+      "en": "The driver covered the whole route in a single morning.",
+      "de": "Der Fahrer legte die ganze Strecke an einem einzigen Vormittag zurück.",
+      "zh": "司机一个上午就跑完了整条路线。"
+     },
+     "clip": "a8ed1bad025f4dbc3ed2355e83352ca1"
+    }
+   ],
+   "match": [
+    "\\b(me|se) (leí|comieron|recorrió)"
+   ],
+   "mistake": {
+    "wrong": "Ayer me leí novelas.",
+    "right": "Ayer me leí dos novelas.",
+    "why": {
+     "en": "The completing me needs a counted or definite object, not a bare plural.",
+     "de": "Dieses me braucht ein gezähltes oder bestimmtes Objekt, keinen bloßen Plural.",
+     "zh": "这个 me 需要有数量或确指的宾语，不能是光杆复数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES029",
+    "label": "me comí, me voy",
+    "text": {
+     "en": "me comí and me voy are the everyday cases; here the colour is stronger, also the “concerned” me.",
+     "de": "Dort die üblichen Fälle; hier stärkere Färbung, auch das „Anteil nehmende“ me.",
+     "zh": "前者是常见用法；这里语气色彩更强，还有表关切的 me。"
+    }
+   },
+   "note": {
+    "en": "The me in no me le grites is colloquial; keep it out of formal writing.",
+    "de": "Das me in no me le grites ist umgangssprachlich; nicht in förmlichen Texten.",
+    "zh": "no me le grites 中的 me 属口语，不用于正式书面语。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP13",
+   "label": "se les vio",
+   "gist": {
+    "en": "Impersonal se with people: a + person, pronoun le/les, verb always singular.",
+    "de": "Unpersönliches se mit Personen: a + Person, le/les, Verb immer im Singular.",
+    "zh": "对人的无人称 se：a + 人，代词 le/les，动词恒为单数。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "person(s)",
+       "de": "Person(en)",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "le / les"
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Nobody is named as doer: se les vio = people saw them.",
+     "de": "Kein Täter genannt: se les vio = man sah sie.",
+     "zh": "不指明施事：se les vio＝有人看见他们。"
+    },
+    {
+     "en": "The verb stays singular although les is plural.",
+     "de": "Das Verb bleibt im Singular, auch bei les.",
+     "zh": "即使是 les，动词仍用单数。"
+    },
+    {
+     "en": "Without a, se vieron would mean they saw each other or themselves.",
+     "de": "se vieron ohne a hieße: sie sahen sich (gegenseitig).",
+     "zh": "若说 se vieron，意思会变成他们互相看见。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP13#1",
+     "tl": "A los viajeros se les pide que no dejen maletas en el pasillo.",
+     "tr": {
+      "en": "Passengers are asked not to leave suitcases in the aisle.",
+      "de": "Die Reisenden werden gebeten, keine Koffer im Gang stehen zu lassen.",
+      "zh": "请乘客不要把行李箱放在过道上。"
+     },
+     "clip": "61069ca5917d187eedd8167af57a48a7"
+    },
+    {
+     "ctx": "es.gram.ESP13#2",
+     "tl": "Al cliente se le trató muy mal en la tienda, y por eso escribe.",
+     "tr": {
+      "en": "The customer was treated very badly in the shop, and that's why he is writing.",
+      "de": "Der Kunde wurde im Laden sehr schlecht behandelt, und deshalb schreibt er.",
+      "zh": "这位顾客在店里受到了很差的对待，所以才写信投诉。"
+     },
+     "clip": "84917266acd39c25b70acc9d1612369d"
+    },
+    {
+     "ctx": "es.gram.ESP13#4",
+     "tl": "A los técnicos del proveedor se les vio trabajar hasta tarde para terminar el pedido.",
+     "tr": {
+      "en": "The supplier's technicians were seen working late to finish the order.",
+      "de": "Man sah die Techniker des Lieferanten bis spät arbeiten, um den Auftrag fertigzustellen.",
+      "zh": "有人看到供应商的技术人员工作到很晚以完成订单。"
+     },
+     "clip": "875fb59e231c7b53411a6af6353bae68"
+    }
+   ],
+   "match": [
+    "\\bse (le|les) \\w+"
+   ],
+   "mistake": {
+    "wrong": "A los ganadores se les recibieron en la plaza.",
+    "right": "A los ganadores se les recibió en la plaza.",
+    "why": {
+     "en": "With a + people and se les, the verb is singular.",
+     "de": "Bei a + Personen und se les steht das Verb im Singular.",
+     "zh": "a + 人且用 se les 时，动词用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES027",
+    "label": "se venden",
+    "text": {
+     "en": "With things the verb agrees (se venden pisos); with a + people it stays singular.",
+     "de": "Bei Sachen stimmt das Verb überein (se venden pisos); bei a + Personen bleibt es Singular.",
+     "zh": "事物时动词一致（se venden pisos）；a + 人时恒为单数。"
+    }
+   },
+   "note": {
+    "en": "In parts of Latin America se lo / se la considera is also used.",
+    "de": "In Teilen Lateinamerikas sagt man auch se lo / se la considera.",
+    "zh": "拉美部分地区也说 se lo / se la considera。"
+   }
+  },
+  {
+   "unit": "es.gram.ES401",
+   "label": "ustedes",
+   "gist": {
+    "en": "In Latin America ustedes is the only plural “you”; all else is third person.",
+    "de": "In Lateinamerika ist ustedes das einzige „ihr/Sie“; alles steht in der 3. Person.",
+    "zh": "拉美复数“你们”只用 ustedes，相关形式全用第三人称。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ustedes"
+     },
+     {
+      "slot": {
+       "en": "verb like ellos",
+       "de": "Verb wie bei ellos",
+       "zh": "同 ellos 的动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ustedes"
+     },
+     {
+      "tl": "los / las / les / se / su"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Friends, children, strangers: all are ustedes.",
+     "de": "Freunde, Kinder, Fremde: alle sind ustedes.",
+     "zh": "朋友、孩子、陌生人都用 ustedes。"
+    },
+    {
+     "en": "“I’ll pick you up”: los recojo; to children too.",
+     "de": "„Ich hole euch ab“: los recojo, auch zu Kindern.",
+     "zh": "“我去接你们”：los recojo，对孩子也一样。"
+    },
+    {
+     "en": "Commands: pasen, oigan, miren.",
+     "de": "Aufforderungen: pasen, oigan, miren.",
+     "zh": "命令式：pasen、oigan、miren。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES401#1",
+     "tl": "Una clienta escribió a la tienda: «Muchachos, ¿ustedes saben cuándo llega mi pedido?».",
+     "tr": {
+      "en": "A customer wrote to the shop: 'Guys, do you know when my order is arriving?'",
+      "de": "Eine Kundin schrieb an das Geschäft: „Leute, wisst ihr, wann meine Bestellung ankommt?“",
+      "zh": "一位女顾客给商店写信说：“伙计们，你们知道我的订单什么时候到吗？”"
+     },
+     "clip": "b70064402dcfde0530d677b51c06a944"
+    },
+    {
+     "ctx": "es.gram.ES401#4",
+     "tl": "Oigan, ¿ya revisaron las piezas de la línea dos?",
+     "tr": {
+      "en": "Hey, have you already checked the parts from line two?",
+      "de": "Hört mal, habt ihr die Teile von Linie zwei schon geprüft?",
+      "zh": "喂，你们已经检查过二号线的零件了吗？"
+     },
+     "clip": "5b8f384ef5033e0b0dadd468d23f6090"
+    },
+    {
+     "ctx": "es.gram.ES401#7",
+     "tl": "Muchachos, si ustedes quieren, los recojo en la estación del metro a las seis.",
+     "tr": {
+      "en": "Guys, if you want, I'll pick you up at the metro station at six.",
+      "de": "Leute, wenn ihr wollt, hole ich euch um sechs an der U-Bahn-Station ab.",
+      "zh": "伙计们，如果你们愿意，我六点去地铁站接你们。"
+     },
+     "clip": "eeda3de2b91a989200e2755df0cec5b0"
+    }
+   ],
+   "match": [
+    "\\b(ustedes|oigan|revisaron)\\b"
+   ],
+   "mistake": {
+    "wrong": "Muchachos, ¿ustedes tenéis tiempo?",
+    "right": "Muchachos, ¿ustedes tienen tiempo?",
+    "why": {
+     "en": "ustedes takes the same verb form as ellos; tenéis goes with vosotros.",
+     "de": "ustedes nimmt die Form wie ellos; tenéis gehört zu vosotros.",
+     "zh": "ustedes 的动词同 ellos；tenéis 是 vosotros 的形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES017",
+    "label": "vosotros",
+    "text": {
+     "en": "Spain keeps vosotros for friends and ustedes for politeness; both systems are correct.",
+     "de": "Spanien trennt vosotros (vertraut) und ustedes (höflich); beide Systeme sind richtig.",
+     "zh": "西班牙区分 vosotros（亲近）与 ustedes（礼貌）；两套都正确。"
+    }
+   },
+   "note": {
+    "en": "Some speakers in western Andalusia say ustedes tenéis; it is not the standard form.",
+    "de": "In Westandalusien hört man ustedes tenéis; Standard ist das nicht.",
+    "zh": "安达卢西亚西部有人说 ustedes tenéis，但这不是标准用法。"
+   }
+  },
+  {
+   "unit": "es.gram.ES404",
+   "label": "me encanta, a mí también",
+   "gist": {
+    "en": "Verbs that work like gustar, and how to agree or disagree.",
+    "de": "Verben wie gustar und wie man zustimmt oder widerspricht.",
+    "zh": "类似 gustar 的动词，以及如何表示赞同与否。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me / te / le…"
+     },
+     {
+      "tl": "encanta / molesta / parece"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "a mí también / a mí tampoco"
+     }
+    ],
+    [
+     {
+      "tl": "pues a mí no / sí"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Likewise encantar, interesar, molestar, importar, parecer, quedar bien.",
+     "de": "Ebenso encantar, interesar, molestar, importar, parecer, quedar bien.",
+     "zh": "同类：encantar、interesar、molestar、importar、parecer、quedar bien。"
+    },
+    {
+     "en": "Agree with a yes: a mí también. With a no: a mí tampoco.",
+     "de": "Zustimmen: a mí también; bei Verneinung a mí tampoco.",
+     "zh": "赞同肯定句：a mí también；赞同否定句：a mí tampoco。"
+    },
+    {
+     "en": "Disagree: pues a mí no / pues a mí sí.",
+     "de": "Widersprechen: pues a mí no / pues a mí sí.",
+     "zh": "不赞同：pues a mí no / pues a mí sí。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES404#3",
+     "tl": "A mi padre le preocupan mucho los precios; a mí también.",
+     "tr": {
+      "en": "My father is very worried about prices; so am I.",
+      "de": "Mein Vater macht sich große Sorgen wegen der Preise; ich auch.",
+      "zh": "我爸爸很担心物价，我也是。"
+     },
+     "clip": "58160f5522c5119f57ef7a6a8cd330ff"
+    },
+    {
+     "ctx": "es.gram.ES404#4",
+     "tl": "A muchas familias les encantan los planes de fin de semana en el campo, según una encuesta.",
+     "tr": {
+      "en": "According to a survey, many families love weekend trips to the countryside.",
+      "de": "Laut einer Umfrage lieben viele Familien Wochenendausflüge aufs Land.",
+      "zh": "一项调查显示，很多家庭非常喜欢周末去乡下玩。"
+     },
+     "clip": "2895844ef4ea01738e006942229d9ad5"
+    },
+    {
+     "ctx": "es.gram.ES404#5",
+     "tl": "—No me gusta nada el fútbol. —A mí tampoco; prefiero el baloncesto.",
+     "tr": {
+      "en": "—I don't like football at all. —Neither do I; I prefer basketball.",
+      "de": "—Ich mag Fußball überhaupt nicht. —Ich auch nicht; ich mag lieber Basketball.",
+      "zh": "——我一点也不喜欢足球。——我也不喜欢，我更喜欢篮球。"
+     },
+     "clip": "d86effdeee52cdc1ff728c1b6cb85f93"
+    }
+   ],
+   "match": [
+    "(\\ba mí (también|tampoco)\\b|\\bles encantan\\b)"
+   ],
+   "mistake": {
+    "wrong": "—Me encanta el jazz. —Yo también.",
+    "right": "—Me encanta el jazz. —A mí también.",
+    "why": {
+     "en": "The person is a mí here, so the answer keeps a mí, not yo.",
+     "de": "Die Person ist hier a mí; die Antwort behält a mí, nicht yo.",
+     "zh": "这里感受者是 a mí，回应也要说 a mí，不说 yo。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES019",
+    "label": "me gusta",
+    "text": {
+     "en": "Same pattern as gustar; new here are more verbs and the short replies.",
+     "de": "Gleiches Muster wie gustar; neu sind mehr Verben und die Kurzantworten.",
+     "zh": "句型同 gustar；新增更多动词和简短回应。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES219",
+   "label": "cuyo, cuya, cuyos, cuyas",
+   "gist": {
+    "en": "“Whose”: it agrees with what follows, not with the owner.",
+    "de": "„Dessen/deren“: richtet sich nach dem folgenden Nomen, nicht nach dem Besitzer.",
+    "zh": "“……的”：与后面的名词一致，不看所有者。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "owner",
+       "de": "Besitzer",
+       "zh": "所有者"
+      }
+     },
+     {
+      "tl": "cuyo / cuya"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en cuyo caso / por cuya razón"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cuyo, cuya, cuyos, cuyas match the next noun: una autora cuyos libros…",
+     "de": "cuyo/cuya/cuyos/cuyas passen zum nächsten Nomen: una autora cuyos libros…",
+     "zh": "与紧随的名词一致：una autora cuyos libros…"
+    },
+    {
+     "en": "No article after it: cuyo dueño, not cuyo el dueño.",
+     "de": "Danach kein Artikel: cuyo dueño, nicht cuyo el dueño.",
+     "zh": "后面不加冠词：cuyo dueño，不说 cuyo el dueño。"
+    },
+    {
+     "en": "Set phrase: en cuyo caso = in which case.",
+     "de": "Feste Wendung: en cuyo caso = in diesem Fall.",
+     "zh": "固定搭配：en cuyo caso“在此情况下”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES219#1",
+     "tl": "Es el compañero cuya hija juega en el equipo de baloncesto.",
+     "tr": {
+      "en": "He's the colleague whose daughter plays in the basketball team.",
+      "de": "Das ist der Kollege, dessen Tochter in der Basketballmannschaft spielt.",
+      "zh": "他就是那位女儿在篮球队打球的同事。"
+     },
+     "clip": "c983d2810279ce1efd832f3c5ad67e67"
+    },
+    {
+     "ctx": "es.gram.ES219#3",
+     "tl": "Entré en una librería cuyo dueño conocía a todos los clientes por su nombre.",
+     "tr": {
+      "en": "I went into a bookshop whose owner knew all the customers by name.",
+      "de": "Ich betrat eine Buchhandlung, deren Besitzer alle Kunden mit Namen kannte.",
+      "zh": "我走进一家书店，店主能叫出每位顾客的名字。"
+     },
+     "clip": "17528ae601996d9c657b46bab6967651"
+    },
+    {
+     "ctx": "es.gram.ES219#5",
+     "tl": "Puede que corten el agua el martes, en cuyo caso les avisaremos con antelación.",
+     "tr": {
+      "en": "The water may be cut off on Tuesday, in which case we will let you know in advance.",
+      "de": "Möglicherweise wird am Dienstag das Wasser abgestellt; in diesem Fall informieren wir Sie vorher.",
+      "zh": "周二可能会停水，如果停的话，我们会提前通知大家。"
+     },
+     "clip": "80dd4f670023e75612da7552a494e4ba"
+    }
+   ],
+   "match": [
+    "\\bcuy[oa]s?\\b"
+   ],
+   "mistake": {
+    "wrong": "Tengo un vecino que su perro ladra toda la noche.",
+    "right": "Tengo un vecino cuyo perro ladra toda la noche.",
+    "why": {
+     "en": "“Whose” is cuyo. que su is heard in speech but avoided in writing.",
+     "de": "„Dessen“ heißt cuyo. que su hört man, schreibt es aber nicht.",
+     "zh": "“……的”用 cuyo。que su 口语中有，书面应避免。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES032",
+    "label": "con la que",
+    "text": {
+     "en": "el que points back to the thing itself; cuyo to something it owns.",
+     "de": "el que meint die Sache selbst; cuyo etwas, das ihr gehört.",
+     "zh": "el que 指先行词本身；cuyo 指其所有之物。"
+    }
+   },
+   "note": {
+    "en": "cuyo is more common in writing; speech often rephrases: un vecino con un perro que ladra.",
+    "de": "cuyo ist eher schriftlich; mündlich formuliert man oft um.",
+    "zh": "cuyo 多见于书面语；口语常换种说法。"
+   }
+  },
+  {
+   "unit": "es.gram.ES220",
+   "label": "el cual, la cual",
+   "gist": {
+    "en": "A more formal “which/who”, handy after prepositions and after a comma.",
+    "de": "Ein förmlicheres „welcher“, nach Präpositionen und nach Komma.",
+    "zh": "较正式的关系代词，常用于介词后或逗号后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "preposition",
+       "de": "Präposition",
+       "zh": "介词"
+      }
+     },
+     {
+      "tl": "el cual / la cual"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "preposition",
+       "de": "Präposition",
+       "zh": "介词"
+      }
+     },
+     {
+      "tl": "los cuales / las cuales"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It matches its noun: las vías, por las cuales.",
+     "de": "Es passt zum Bezugswort: las vías, por las cuales.",
+     "zh": "与先行词性数一致：las vías, por las cuales。"
+    },
+    {
+     "en": "Preferred after long prepositions: delante del cual, según las cuales.",
+     "de": "Bevorzugt nach längeren Präpositionen: delante del cual, según las cuales.",
+     "zh": "长介词后常用它：delante del cual、según las cuales。"
+    },
+    {
+     "en": "razón por la cual = which is why.",
+     "de": "razón por la cual = weshalb.",
+     "zh": "razón por la cual 即“因此”。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES220#1",
+     "tl": "Nos alojamos en un hotel antiguo, desde el cual se veía todo el puerto.",
+     "tr": {
+      "en": "We stayed in an old hotel, from which you could see the whole harbour.",
+      "de": "Wir wohnten in einem alten Hotel, von dem aus man den ganzen Hafen sehen konnte.",
+      "zh": "我们住在一家老酒店，从那里可以看到整个港口。"
+     },
+     "clip": "068dab1cc216bcc217dbe2ca909d9a92"
+    },
+    {
+     "ctx": "es.gram.ES220#4",
+     "tl": "Mañana volvemos al castillo delante del cual nos hicimos la foto del club el año pasado.",
+     "tr": {
+      "en": "Tomorrow we're going back to the castle in front of which we took the club photo last year.",
+      "de": "Morgen fahren wir wieder zu der Burg, vor der wir letztes Jahr das Clubfoto gemacht haben.",
+      "zh": "明天我们要再去那座城堡，去年我们在它前面拍了俱乐部合影。"
+     },
+     "clip": "05c3f1abb63ed15a9704695a623716f7"
+    },
+    {
+     "ctx": "es.gram.ES220#5",
+     "tl": "Adjuntamos las nuevas condiciones, según las cuales el pago se efectuará a treinta días.",
+     "tr": {
+      "en": "We attach the new terms, according to which payment will be made within thirty days.",
+      "de": "Anbei die neuen Bedingungen, nach denen die Zahlung innerhalb von dreißig Tagen erfolgt.",
+      "zh": "随函附上新的条款，根据这些条款，付款将在三十天内完成。"
+     },
+     "clip": "fa3ed5ffda2379365fb3afc4efa276e2"
+    }
+   ],
+   "match": [
+    "\\b(el|la|los|las) cual(es)?\\b|del cual"
+   ],
+   "mistake": {
+    "wrong": "Visitamos las ruinas, delante de los cuales había un mercado.",
+    "right": "Visitamos las ruinas, delante de las cuales había un mercado.",
+    "why": {
+     "en": "ruinas is feminine plural, so las cuales.",
+     "de": "ruinas ist weiblich Plural, also las cuales.",
+     "zh": "ruinas 是阴性复数，用 las cuales。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES032",
+    "label": "el que",
+    "text": {
+     "en": "Often interchangeable with el que; el cual sounds more formal and cannot start a free relative.",
+     "de": "Oft austauschbar mit el que; el cual ist förmlicher und braucht immer ein Bezugswort.",
+     "zh": "多可与 el que 互换；el cual 更正式，且必须有先行词。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES221",
+   "label": "lo cual, lo que",
+   "gist": {
+    "en": "After a comma they mean “which”, pointing to the whole previous statement.",
+    "de": "Nach Komma: „was“, bezogen auf den ganzen vorigen Satz.",
+    "zh": "逗号后表示“这一点”，指代前面整句话。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "前面整句"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "tl": "lo cual / lo que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both work after a comma; lo cual is a bit more formal.",
+     "de": "Nach Komma geht beides; lo cual ist etwas förmlicher.",
+     "zh": "逗号后两者皆可；lo cual 稍正式。"
+    },
+    {
+     "en": "At the start of a sentence with no antecedent, only lo que: Lo que me preocupa…",
+     "de": "Am Satzanfang ohne Bezug nur lo que: Lo que me preocupa…",
+     "zh": "句首无先行内容时只用 lo que：Lo que me preocupa…"
+    },
+    {
+     "en": "The verb is singular.",
+     "de": "Das Verb steht im Singular.",
+     "zh": "动词用单数。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES221#1",
+     "tl": "El cliente ha pedido el doble de cajas, lo cual nos obliga a cambiar el plan.",
+     "tr": {
+      "en": "The client has ordered twice as many boxes, which forces us to change the plan.",
+      "de": "Der Kunde hat doppelt so viele Kisten bestellt, was uns zwingt, den Plan zu ändern.",
+      "zh": "客户订的箱子翻了一倍，这迫使我们改变计划。"
+     },
+     "clip": "42eb59f66a7d983e258233a51f47f65f"
+    },
+    {
+     "ctx": "es.gram.ES221#2",
+     "tl": "La línea tres estará parada el lunes, lo que retrasará las entregas una semana.",
+     "tr": {
+      "en": "Line three will be stopped on Monday, which will delay deliveries by a week.",
+      "de": "Linie drei steht am Montag still, was die Lieferungen um eine Woche verzögern wird.",
+      "zh": "三号线周一将停工，这会使交货推迟一周。"
+     },
+     "clip": "cd7d182273b72a2777898832b4ea1425"
+    },
+    {
+     "ctx": "es.gram.ES221#5",
+     "tl": "Me dijeron que no podían venir a la cena, lo cual, sinceramente, me dolió un poco.",
+     "tr": {
+      "en": "They told me they couldn't come to the dinner, which, honestly, hurt me a little.",
+      "de": "Sie sagten mir, dass sie nicht zum Abendessen kommen könnten, was mich ehrlich gesagt etwas gekränkt hat.",
+      "zh": "他们说不能来吃晚饭，说实话，这让我有点难过。"
+     },
+     "clip": "aa654bfc196562eec7b8ded9515133dd"
+    }
+   ],
+   "match": [
+    "\\blo (cual|que)\\b"
+   ],
+   "mistake": {
+    "wrong": "Llegamos muy tarde, el cual molestó al guía.",
+    "right": "Llegamos muy tarde, lo cual molestó al guía.",
+    "why": {
+     "en": "What annoyed the guide is the whole event, not a noun: use neuter lo cual.",
+     "de": "Den Führer ärgerte der ganze Vorgang, kein Nomen: neutrales lo cual.",
+     "zh": "惹恼导游的是整件事，不是某个名词，要用中性 lo cual。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES220",
+    "label": "el cual",
+    "text": {
+     "en": "el cual points to one noun; lo cual to a whole idea.",
+     "de": "el cual bezieht sich auf ein Nomen; lo cual auf einen ganzen Gedanken.",
+     "zh": "el cual 指某个名词；lo cual 指整件事。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES222",
+   "label": "hay quien, quien + subj.",
+   "gist": {
+    "en": "quien with no noun before it: “whoever”, “someone who”, “nobody who”.",
+    "de": "quien ohne Bezugswort: „wer“, „manche“, „niemand, der“.",
+    "zh": "quien 前无名词：“凡是……的人”“有人”“没人能”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quien"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "hay quien"
+     },
+     {
+      "slot": {
+       "en": "indicative, singular",
+       "de": "Indikativ, Singular",
+       "zh": "陈述式单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no hay quien"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "hay quien piensa = some people think.",
+     "de": "hay quien piensa = manche denken.",
+     "zh": "hay quien piensa＝有人认为。"
+    },
+    {
+     "en": "no hay quien lo entienda = nobody can understand it.",
+     "de": "no hay quien lo entienda = das versteht keiner.",
+     "zh": "no hay quien lo entienda＝谁也看不懂。"
+    },
+    {
+     "en": "For any person still unknown: quien quiera venir, que avise.",
+     "de": "Für noch unbekannte Personen: quien quiera venir, que avise.",
+     "zh": "指尚不确定的人：quien quiera venir, que avise。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES222#2",
+     "tl": "Con este sistema nuevo no hay quien haga un pedido sin llamar a soporte.",
+     "tr": {
+      "en": "With this new system nobody can place an order without calling support.",
+      "de": "Mit diesem neuen System schafft es niemand, eine Bestellung aufzugeben, ohne den Support anzurufen.",
+      "zh": "用这个新系统，谁都没法不打客服电话就下单。"
+     },
+     "clip": "1c362a33f9c873b90a50c7ecd737d399"
+    },
+    {
+     "ctx": "es.gram.ES222#4",
+     "tl": "Hay quien piensa que los precios bajarán el año que viene.",
+     "tr": {
+      "en": "Some people think prices will come down next year.",
+      "de": "Manche glauben, dass die Preise nächstes Jahr sinken werden.",
+      "zh": "有人认为明年物价会下降。"
+     },
+     "clip": "40a858ff904684062419db43676d48eb"
+    },
+    {
+     "ctx": "es.gram.ES222#5",
+     "tl": "Quien quiera venir a la paella del domingo, que me avise antes del viernes.",
+     "tr": {
+      "en": "Whoever wants to come to the paella on Sunday, let me know before Friday.",
+      "de": "Wer am Sonntag zur Paella kommen will, soll mir bis Freitag Bescheid geben.",
+      "zh": "谁想来周日的海鲜饭聚会，周五前告诉我。"
+     },
+     "clip": "a27f5e1def22059742023be488d56976"
+    }
+   ],
+   "match": [
+    "\\b(quien)\\b"
+   ],
+   "mistake": {
+    "wrong": "Con este ruido no hay quien puede dormir.",
+    "right": "Con este ruido no hay quien pueda dormir.",
+    "why": {
+     "en": "After no hay quien the person does not exist, so the verb is subjunctive.",
+     "de": "Nach no hay quien gibt es die Person nicht, daher Subjuntivo.",
+     "zh": "no hay quien 表示无此人，动词用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES031",
+    "label": "con quien",
+    "text": {
+     "en": "In con quien it follows a noun; here quien stands alone and carries its own meaning.",
+     "de": "Sonst folgt quien auf Nomen und Präposition; hier steht es selbstständig.",
+     "zh": "前者 quien 依附于名词和介词；这里独立使用。"
+    }
+   },
+   "note": {
+    "en": "Both quien and quienes are used; el que says the same in everyday talk.",
+    "de": "quien und quienes sind möglich; alltäglich auch el que.",
+    "zh": "可用 quien 或 quienes；日常也说 el que。"
+   }
+  },
+  {
+   "unit": "es.gram.ES223",
+   "label": "se me olvidó decírselo",
+   "gist": {
+    "en": "In long verb groups each pronoun cluster stays together, in one of two places.",
+    "de": "In Verbketten bleiben die Pronomen zusammen, an einem von zwei Plätzen.",
+    "zh": "动词短语中代词组合不拆开，只放两处之一。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no te lo"
+     },
+     {
+      "tl": "voy a repetir"
+     }
+    ],
+    [
+     {
+      "tl": "no voy a"
+     },
+     {
+      "tl": "repetírtelo"
+     }
+    ],
+    [
+     {
+      "tl": "se me olvidó"
+     },
+     {
+      "tl": "decírselo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both are right: te lo voy a repetir / voy a repetírtelo.",
+     "de": "Beides richtig: te lo voy a repetir / voy a repetírtelo.",
+     "zh": "两种都对：te lo voy a repetir / voy a repetírtelo。"
+    },
+    {
+     "en": "Infinitive + two pronouns takes an accent: enviárnoslas, dejármelo.",
+     "de": "Infinitiv + zwei Pronomen bekommt Akzent: enviárnoslas, dejármelo.",
+     "zh": "原形加两个代词要加重音符号：enviárnoslas、dejármelo。"
+    },
+    {
+     "en": "Pronouns of different verbs can sit apart: se me olvidó decírselo.",
+     "de": "Gehören sie zu verschiedenen Verben, stehen sie getrennt: se me olvidó decírselo.",
+     "zh": "分属不同动词的代词可分开：se me olvidó decírselo。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES223#1",
+     "tl": "Se me olvidó comprar el billete y tuve que pagarlo en el tren.",
+     "tr": {
+      "en": "I forgot to buy the ticket and had to pay for it on the train.",
+      "de": "Ich habe vergessen, die Fahrkarte zu kaufen, und musste sie im Zug bezahlen.",
+      "zh": "我忘了买票，只好在火车上补票。"
+     },
+     "clip": "d059d002b2cf163c85e73f05ab940dbd"
+    },
+    {
+     "ctx": "es.gram.ES223#2",
+     "tl": "Es la tercera vez que escribo y no voy a repetíroslo más: quiero mi dinero.",
+     "tr": {
+      "en": "This is the third time I've written and I'm not going to repeat it to you again: I want my money.",
+      "de": "Ich schreibe jetzt zum dritten Mal und werde es euch nicht noch einmal sagen: Ich will mein Geld.",
+      "zh": "这是我第三次写信了，我不会再跟你们重复：我要退钱。"
+     },
+     "clip": "b8b1b9851ff28dd948fc4d7a98004dde"
+    },
+    {
+     "ctx": "es.gram.ES223#4",
+     "tl": "Las piezas ya están listas y el proveedor puede enviárnoslas el lunes.",
+     "tr": {
+      "en": "The parts are ready and the supplier can send them to us on Monday.",
+      "de": "Die Teile sind fertig und der Lieferant kann sie uns am Montag schicken.",
+      "zh": "零件已经准备好了，供应商周一就能寄给我们。"
+     },
+     "clip": "efc52f11fa9eef32fc7b3cad15705f35"
+    }
+   ],
+   "match": [
+    "(se me|[áéí]r[a-z]*(lo|las|los)\\b)"
+   ],
+   "mistake": {
+    "wrong": "Te voy a mandarlo mañana.",
+    "right": "Voy a mandártelo mañana.",
+    "why": {
+     "en": "te and lo belong to mandar and stay together: te lo voy a mandar also works.",
+     "de": "te und lo gehören zu mandar und bleiben zusammen: auch te lo voy a mandar.",
+     "zh": "te 和 lo 同属 mandar，不可拆开；te lo voy a mandar 也对。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES024",
+    "label": "quiero verlo",
+    "text": {
+     "en": "quiero verlo moves one pronoun; here clusters and accidental se meet in one sentence.",
+     "de": "Dort wandert ein Pronomen; hier treffen Gruppen und se zusammen.",
+     "zh": "前者只移动一个代词；这里代词组合与意外 se 同现。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES224",
+   "label": "¿Le acompaño?",
+   "gist": {
+    "en": "With usted many speakers use le for “you” as direct object, man or woman.",
+    "de": "Bei usted sagen viele le für das direkte „Sie“, für Mann und Frau.",
+    "zh": "对 usted 作直接宾语时，许多人用 le，男女皆可。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "verb, for usted",
+       "de": "Verb, bei usted",
+       "zh": "对 usted 的动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical in service and letters: le saluda atentamente.",
+     "de": "Typisch im Service und in Briefen: le saluda atentamente.",
+     "zh": "常见于服务用语和信函：le saluda atentamente。"
+    },
+    {
+     "en": "lo / la are also correct: la acompaño, señora.",
+     "de": "lo / la sind ebenfalls richtig: la acompaño, señora.",
+     "zh": "用 lo/la 同样正确：la acompaño, señora。"
+    },
+    {
+     "en": "Only for people you call usted, never for things.",
+     "de": "Nur für Personen, die man siezt, nie für Sachen.",
+     "zh": "只用于以 usted 相称的人，不能指物。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES224#1",
+     "tl": "Al llegar al hotel, el recepcionista me dijo: «Señor, le acompaño a su habitación».",
+     "tr": {
+      "en": "When I arrived at the hotel, the receptionist said to me: 'Sir, I'll show you to your room.'",
+      "de": "Als ich im Hotel ankam, sagte der Rezeptionist: „Ich begleite Sie zu Ihrem Zimmer, mein Herr.“",
+      "zh": "我到酒店时，前台对我说：“先生，我陪您去房间。”"
+     },
+     "clip": "356c77f06b8fcd8e06e31e54e2a17f1e"
+    },
+    {
+     "ctx": "es.gram.ES224#2",
+     "tl": "Estimado viajero, le esperamos a bordo de nuestros trenes de alta velocidad.",
+     "tr": {
+      "en": "Dear passenger, we look forward to welcoming you on board our high-speed trains.",
+      "de": "Lieber Fahrgast, wir erwarten Sie an Bord unserer Hochgeschwindigkeitszüge.",
+      "zh": "尊敬的旅客，我们期待您乘坐我们的高速列车。"
+     },
+     "clip": "e6c18d7b14dbd1459030f2878fb22408"
+    },
+    {
+     "ctx": "es.gram.ES224#3",
+     "tl": "Disculpe las molestias, señora; ahora mismo le atiende mi compañero de reclamaciones.",
+     "tr": {
+      "en": "Sorry for the trouble, madam; my colleague from complaints will see to you right away.",
+      "de": "Entschuldigen Sie die Unannehmlichkeiten; mein Kollege von der Reklamation kümmert sich gleich um Sie.",
+      "zh": "女士，给您添麻烦了，负责投诉的同事马上为您处理。"
+     },
+     "clip": "6ac251e2df69c3e9b7ccf600ae72aad2"
+    }
+   ],
+   "match": [
+    "\\b(le (acompaño|esperamos|atiende)|lo he dejado)"
+   ],
+   "mistake": {
+    "wrong": "Su paraguas, señor: le he dejado en recepción.",
+    "right": "Su paraguas, señor: lo he dejado en recepción.",
+    "why": {
+     "en": "An umbrella is a thing: lo, even when you are talking politely.",
+     "de": "Ein Schirm ist eine Sache: lo, auch in höflicher Rede.",
+     "zh": "雨伞是物：即使对人客气，也用 lo。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES026",
+    "label": "le vi",
+    "text": {
+     "en": "In le vi it is a man spoken about; here it is the person addressed as usted.",
+     "de": "Dort le für einen Mann, über den man spricht; hier für die gesiezte Person.",
+     "zh": "前者 le 指谈论的男性；这里指以 usted 相称的对方。"
+    }
+   },
+   "note": {
+    "en": "Common in Spain; in many areas of Latin America lo / la is more usual, though le is heard too.",
+    "de": "In Spanien häufig; in vielen Gegenden Lateinamerikas eher lo / la, le kommt auch vor.",
+    "zh": "西班牙常见；拉美许多地区更常用 lo/la，也能听到 le。"
+   }
+  },
+  {
+   "unit": "es.gram.ES225",
+   "label": "lo estoy, lo es",
+   "gist": {
+    "en": "Neuter lo stands for an adjective or a whole idea; it never changes.",
+    "de": "Neutrales lo vertritt ein Adjektiv oder eine Aussage; es ändert sich nie.",
+    "zh": "中性 lo 代替形容词或整件事，形式永不变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "lo"
+     },
+     {
+      "tl": "es / está / parece"
+     }
+    ],
+    [
+     {
+      "tl": "lo"
+     },
+     {
+      "tl": "sé / creo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With ser, estar, parecer: ¿Estás lista? —Sí, lo estoy.",
+     "de": "Bei ser, estar, parecer: ¿Estás lista? —Sí, lo estoy.",
+     "zh": "与 ser、estar、parecer 连用：¿Estás lista? —Sí, lo estoy。"
+    },
+    {
+     "en": "No la or las, even if the speaker or noun is feminine or plural.",
+     "de": "Nie la oder las, auch bei Frauen oder Mehrzahl.",
+     "zh": "即使主语是阴性或复数，也不用 la、las。"
+    },
+    {
+     "en": "ya lo sé: lo = the whole fact.",
+     "de": "ya lo sé: lo = die ganze Tatsache.",
+     "zh": "ya lo sé 中的 lo 指整件事。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES225#2",
+     "tl": "—¿Estás nerviosa por la cita del médico? —Un poco, sí, lo estoy.",
+     "tr": {
+      "en": "—Are you nervous about the doctor's appointment? —A little, yes, I am.",
+      "de": "—Bist du wegen des Arzttermins nervös? —Ein bisschen, ja, das bin ich.",
+      "zh": "——你对看医生紧张吗？——有一点，是的，我挺紧张的。"
+     },
+     "clip": "44d17a5b4c66fd43f1e6b0a1dcbf1327"
+    },
+    {
+     "ctx": "es.gram.ES225#3",
+     "tl": "El producto parece resistente, pero les aseguro que no lo es.",
+     "tr": {
+      "en": "The product looks sturdy, but I assure you it isn't.",
+      "de": "Das Produkt sieht robust aus, aber ich versichere Ihnen, dass es das nicht ist.",
+      "zh": "这个产品看起来很结实，但我向各位保证，它并不结实。"
+     },
+     "clip": "0be17322c850fe6fa4899af170851507"
+    },
+    {
+     "ctx": "es.gram.ES225#4",
+     "tl": "—El camión llega a las seis. —Ya lo sé, me ha avisado el conductor.",
+     "tr": {
+      "en": "—The lorry arrives at six. —I know, the driver let me know.",
+      "de": "—Der Lkw kommt um sechs. —Ich weiß, der Fahrer hat mir Bescheid gesagt.",
+      "zh": "——卡车六点到。——我知道，司机已经告诉我了。"
+     },
+     "clip": "0edc76316853dc719924ee786cbbb0cb"
+    }
+   ],
+   "match": [
+    "\\blo (estoy|estamos|es\\b|sé)"
+   ],
+   "mistake": {
+    "wrong": "—¿Están ustedes ocupadas? —Sí, las estamos.",
+    "right": "—¿Están ustedes ocupadas? —Sí, lo estamos.",
+    "why": {
+     "en": "The pronoun replaces the adjective, not the people: always lo.",
+     "de": "Das Pronomen ersetzt das Adjektiv, nicht die Personen: immer lo.",
+     "zh": "代词代替的是形容词而非人，一律用 lo。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES020",
+    "label": "lo, la (objeto)",
+    "text": {
+     "en": "As a direct object lo/la agrees with a noun; neuter lo stands for a description or idea.",
+     "de": "Als Objekt passt lo/la zum Nomen; neutrales lo steht für Eigenschaft oder Gedanke.",
+     "zh": "作直接宾语时 lo/la 随名词变化；中性 lo 指性质或事情。"
+    }
+   }
+  },
+  {
+   "unit": "es.gram.ES226",
+   "label": "se necesitan",
+   "gist": {
+    "en": "In notices the verb agrees with the thing; an infinitive keeps it singular.",
+    "de": "In Aushängen richtet sich das Verb nach der Sache; beim Infinitiv Singular.",
+    "zh": "告示和报道中动词随事物变数；主语为原形时用单数。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "plural verb",
+       "de": "Verb im Plural",
+       "zh": "复数动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "things",
+       "de": "Sachen",
+       "zh": "复数事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "prohíbe / permite"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     },
+     {
+      "tl": "a"
+     },
+     {
+      "slot": {
+       "en": "people",
+       "de": "Personen",
+       "zh": "人"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plural thing, plural verb: se adjuntan las facturas.",
+     "de": "Sache im Plural, Verb im Plural: se adjuntan las facturas.",
+     "zh": "事物复数则动词复数：se adjuntan las facturas。"
+    },
+    {
+     "en": "se prohíbe fumar: an infinitive counts as singular.",
+     "de": "se prohíbe fumar: ein Infinitiv zählt als Singular.",
+     "zh": "se prohíbe fumar：原形按单数处理。"
+    },
+    {
+     "en": "With a + people the verb stays singular: se ayuda a los vecinos.",
+     "de": "Bei a + Personen bleibt Singular: se ayuda a los vecinos.",
+     "zh": "带 a + 人时动词用单数：se ayuda a los vecinos。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES226#1",
+     "tl": "Con estas nevadas se necesitan más quitanieves en las carreteras del norte.",
+     "tr": {
+      "en": "With these snowfalls, more snowploughs are needed on the roads in the north.",
+      "de": "Bei diesen Schneefällen braucht man mehr Schneepflüge auf den Straßen im Norden.",
+      "zh": "下了这么多雪，北部的公路需要更多扫雪车。"
+     },
+     "clip": "a5a0a8d53d2962ce354ba9d2b6dac7f2"
+    },
+    {
+     "ctx": "es.gram.ES226#3",
+     "tl": "Se adjuntan las facturas correspondientes a los pedidos del mes pasado.",
+     "tr": {
+      "en": "Please find attached the invoices for last month's orders.",
+      "de": "Anbei erhalten Sie die Rechnungen zu den Bestellungen des letzten Monats.",
+      "zh": "随函附上上个月订单的发票。"
+     },
+     "clip": "7039dc2348d37ea2281e3b5ad16e9ade"
+    },
+    {
+     "ctx": "es.gram.ES226#4",
+     "tl": "En la fábrica se prohíbe usar el móvil cerca de las máquinas.",
+     "tr": {
+      "en": "In the factory, using your mobile phone near the machines is prohibited.",
+      "de": "In der Fabrik ist es verboten, das Handy in der Nähe der Maschinen zu benutzen.",
+      "zh": "工厂里禁止在机器附近使用手机。"
+     },
+     "clip": "a3d4c02c6bc47efcc3e2ae6ebdf90b46"
+    }
+   ],
+   "match": [
+    "\\bse \\w+"
+   ],
+   "mistake": {
+    "wrong": "En el aeropuerto se prohíben fumar.",
+    "right": "En el aeropuerto se prohíbe fumar.",
+    "why": {
+     "en": "The subject is the action fumar, which is singular.",
+     "de": "Subjekt ist die Handlung fumar, also Singular.",
+     "zh": "主语是“吸烟”这一动作，动词用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES027",
+    "label": "se habla",
+    "text": {
+     "en": "Same base rule as se habla; here formal notices, infinitives and a + people together.",
+     "de": "Grundregel wie bei se habla; hier Aushänge, Infinitive und a + Personen.",
+     "zh": "基本规则同 se habla；这里加上告示、原形和 a + 人。"
+    }
+   },
+   "note": {
+    "en": "se alquila pisos appears on signs; careful writing uses the plural.",
+    "de": "Auf Schildern steht auch se alquila pisos; sorgfältig: Plural.",
+    "zh": "招牌上偶见 se alquila pisos；规范写法用复数。"
+   }
+  },
+  {
+   "unit": "es.gram.ES227",
+   "label": "acordarse de, negarse a",
+   "gist": {
+    "en": "With se some verbs mean something else and bring their own preposition.",
+    "de": "Mit se bedeuten manche Verben anderes und verlangen eine Präposition.",
+    "zh": "加 se 后有些动词意思改变，并固定搭配介词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "acordarse de"
+     },
+     {
+      "slot": {
+       "en": "thing / infinitive",
+       "de": "Sache / Infinitiv",
+       "zh": "事物或原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "negarse a"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "parecerse a"
+     },
+     {
+      "tl": "quedarse con"
+     },
+     {
+      "tl": "ocurrírsele"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "acordar = agree; acordarse de = remember.",
+     "de": "acordar = vereinbaren; acordarse de = sich erinnern.",
+     "zh": "acordar 是约定；acordarse de 是记得。"
+    },
+    {
+     "en": "negar = deny; negarse a = refuse.",
+     "de": "negar = leugnen; negarse a = sich weigern.",
+     "zh": "negar 是否认；negarse a 是拒绝做。"
+    },
+    {
+     "en": "parecer = seem; parecerse a = look like; quedarse con = keep, take.",
+     "de": "parecer = scheinen; parecerse a = ähneln; quedarse con = behalten.",
+     "zh": "parecer 是似乎；parecerse a 是像；quedarse con 是留下。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES227#1",
+     "tl": "Perdona, no me acordé de avisar al almacén del cambio de horario.",
+     "tr": {
+      "en": "Sorry, I didn't remember to tell the warehouse about the change of schedule.",
+      "de": "Entschuldige, ich habe nicht daran gedacht, dem Lager die Zeitänderung mitzuteilen.",
+      "zh": "抱歉，我忘了通知仓库时间变动的事。"
+     },
+     "clip": "d99700f79809686bc4b6e65201cadc2f"
+    },
+    {
+     "ctx": "es.gram.ES227#2",
+     "tl": "El catador se negó a probar el té antes de que se enfriara un poco.",
+     "tr": {
+      "en": "The taster refused to try the tea before it had cooled down a little.",
+      "de": "Der Verkoster weigerte sich, den Tee zu probieren, bevor er etwas abgekühlt war.",
+      "zh": "品茶师坚持要等茶稍微凉一点才肯品尝。"
+     },
+     "clip": "17d6ca0087a12d9bdcc3499b14d6f5e6"
+    },
+    {
+     "ctx": "es.gram.ES227#4",
+     "tl": "Quédate con el billete, que a veces el revisor pasa dos veces.",
+     "tr": {
+      "en": "Keep your ticket, because sometimes the inspector comes round twice.",
+      "de": "Behalt die Fahrkarte, manchmal kommt der Schaffner zweimal vorbei.",
+      "zh": "车票留着别扔，有时候查票员会来两次。"
+     },
+     "clip": "6d7de8a217ea67d1433f31195ead1fb7"
+    }
+   ],
+   "match": [
+    "(me acordé|se negó|quédate)"
+   ],
+   "mistake": {
+    "wrong": "No me acordé el nombre del hotel.",
+    "right": "No me acordé del nombre del hotel.",
+    "why": {
+     "en": "acordarse takes de before what you remember.",
+     "de": "acordarse verlangt de vor dem, woran man sich erinnert.",
+     "zh": "acordarse 后须用 de 引出所记之事。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES029",
+    "label": "irse, dormirse",
+    "text": {
+     "en": "irse and dormirse are about leaving and falling asleep; here a preposition often comes too.",
+     "de": "Bei irse, dormirse reicht das Pronomen; hier kommt oft eine Präposition dazu.",
+     "zh": "irse、dormirse 只加代词；这里往往还要搭配介词。"
+    }
+   },
+   "note": {
+    "en": "In speech some drop de (me acordé una cosa); the standard keeps it.",
+    "de": "Mündlich fällt de manchmal weg (me acordé una cosa); Standard ist mit de.",
+    "zh": "口语中有人省去 de（me acordé una cosa）；标准说法要带 de。"
+   }
+  },
+  {
+   "unit": "es.gram.ES310",
+   "label": "a raíz de lo cual, en cuyo",
+   "gist": {
+    "en": "Formal links after long prepositions: el cual, lo cual or cuyo.",
+    "de": "Förmliche Anschlüsse nach langen Präpositionen: el cual, lo cual, cuyo.",
+    "zh": "正式文体中长介词后接 el cual、lo cual 或 cuyo。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "a raíz de / tras"
+     },
+     {
+      "tl": "lo cual"
+     }
+    ],
+    [
+     {
+      "tl": "gracias a"
+     },
+     {
+      "tl": "la cual / los cuales"
+     }
+    ],
+    [
+     {
+      "tl": "en / a"
+     },
+     {
+      "tl": "cuyo / cuya"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lo cual for a whole event: a raíz de lo cual se paró la línea.",
+     "de": "lo cual für ein Ereignis: a raíz de lo cual se paró la línea.",
+     "zh": "指整件事用 lo cual：a raíz de lo cual se paró la línea。"
+    },
+    {
+     "en": "la cual / los cuales for a noun: una guardería, gracias a la cual…",
+     "de": "la cual / los cuales für ein Nomen: una guardería, gracias a la cual…",
+     "zh": "指名词用 la cual / los cuales：una guardería, gracias a la cual…"
+    },
+    {
+     "en": "cuyo can follow a preposition: en cuyo interior.",
+     "de": "cuyo kann nach Präposition stehen: en cuyo interior.",
+     "zh": "cuyo 可放在介词后：en cuyo interior。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES310#1",
+     "tl": "Se detectó un fallo en el lote doce, a raíz de lo cual se paró la línea durante dos horas.",
+     "tr": {
+      "en": "A fault was found in batch twelve, as a result of which the line was stopped for two hours.",
+      "de": "In Charge zwölf wurde ein Fehler festgestellt, woraufhin die Linie zwei Stunden lang stillstand.",
+      "zh": "十二号批次发现了故障，生产线因此停了两个小时。"
+     },
+     "clip": "69e942f37e4d41c79c71a124556d79a5"
+    },
+    {
+     "ctx": "es.gram.ES310#2",
+     "tl": "La empresa ha abierto una guardería, gracias a la cual muchos empleados pueden trabajar a jornada completa.",
+     "tr": {
+      "en": "The company has opened a nursery, thanks to which many employees can work full time.",
+      "de": "Das Unternehmen hat eine Kita eröffnet, dank der viele Beschäftigte Vollzeit arbeiten können.",
+      "zh": "公司开设了一家托儿所，多亏了它，许多员工可以全职工作。"
+     },
+     "clip": "4b612d70eb43cb3188243c72f3550b8c"
+    },
+    {
+     "ctx": "es.gram.ES310#4",
+     "tl": "Le recomendamos este armario, en cuyo interior caben hasta tres maletas.",
+     "tr": {
+      "en": "We recommend this wardrobe, which can hold up to three suitcases inside.",
+      "de": "Wir empfehlen Ihnen diesen Schrank, in dessen Innerem bis zu drei Koffer Platz haben.",
+      "zh": "我们向您推荐这款衣柜，里面最多能放三个行李箱。"
+     },
+     "clip": "dc11c4e707c4b4fc84aae081a8e5eb07"
+    }
+   ],
+   "match": [
+    "\\b(lo cual|la cual|las cuales|cuyo)\\b"
+   ],
+   "mistake": {
+    "wrong": "Aprobaron dos ayudas, gracias a los cuales pudimos estudiar.",
+    "right": "Aprobaron dos ayudas, gracias a las cuales pudimos estudiar.",
+    "why": {
+     "en": "ayudas is feminine plural, so the relative is las cuales.",
+     "de": "ayudas ist weiblich Plural, also las cuales.",
+     "zh": "ayudas 是阴性复数，关系词用 las cuales。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES220",
+    "label": "el cual",
+    "text": {
+     "en": "el cual is the base form; here long formal prepositions and neuter lo cual.",
+     "de": "Dort die Grundlagen; hier lange Präpositionen und neutrales lo cual.",
+     "zh": "前者是基础用法；这里是复合介词与中性 lo cual。"
+    }
+   },
+   "note": {
+    "en": "Very written style; in conversation people split it into two sentences.",
+    "de": "Sehr schriftlich; im Gespräch macht man zwei Sätze daraus.",
+    "zh": "书面色彩很浓；口语中常拆成两句。"
+   }
+  },
+  {
+   "unit": "es.gram.ES334",
+   "label": "se los dije (América)",
+   "gist": {
+    "en": "Much of Latin America adds -s to lo/la after se to show that “them” were told.",
+    "de": "In weiten Teilen Lateinamerikas zeigt -s an lo/la nach se: es geht um mehrere Personen.",
+    "zh": "拉美多地在 se 后的 lo/la 加 -s，表示对象是多人。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "los / las"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se los dije can mean “I told it to them”: one secret, several people.",
+     "de": "se los dije kann heißen „ich habe es ihnen gesagt“: eine Sache, mehrere Personen.",
+     "zh": "se los dije 可表示“我告诉他们了”：一件事，多个人。"
+    },
+    {
+     "en": "Read the context before you count the things.",
+     "de": "Erst der Kontext zeigt, ob Sache oder Personen mehrere sind.",
+     "zh": "先看上下文，才知复数指事物还是人。"
+    },
+    {
+     "en": "In Spain say and write se lo dije.",
+     "de": "In Spanien sagt und schreibt man se lo dije.",
+     "zh": "西班牙说和写 se lo dije。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "—¿Les explicaste la ruta a los nuevos? —Sí, ya se las expliqué.",
+     "tr": {
+      "en": "“Did you explain the route to the new people?” “Yes, I did.”",
+      "de": "„Hast du den Neuen die Route erklärt?“ – „Ja, schon.“",
+      "zh": "“你给新人讲路线了吗？”“讲过了。”"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "Mis papás todavía no saben la noticia; esta noche se las cuento.",
+     "tr": {
+      "en": "My parents don’t know the news yet; I’ll tell them tonight.",
+      "de": "Meine Eltern wissen die Neuigkeit noch nicht; heute Abend erzähle ich sie ihnen.",
+      "zh": "爸妈还不知道这消息，今晚我就告诉他们。"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "Ustedes querían el precio, ¿no? Ahorita se los mando.",
+     "tr": {
+      "en": "You wanted the price, right? I’ll send it to you in a moment.",
+      "de": "Ihr wolltet den Preis, oder? Ich schicke ihn euch gleich.",
+      "zh": "你们要价格，对吧？我马上发给你们。"
+     },
+     "variety": "es-419"
+    }
+   ],
+   "match": [
+    "\\bse (los|las) \\w+"
+   ],
+   "mistake": {
+    "wrong": "A mis padres ya se les lo dije.",
+    "right": "A mis padres ya se los dije.",
+    "why": {
+     "en": "les before lo turns into se; the plural may then move to lo, never stays on les.",
+     "de": "les wird vor lo zu se; der Plural kann dann an lo wandern, les bleibt nie stehen.",
+     "zh": "les 在 lo 前变成 se；复数标记可移到 lo 上，les 不保留。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES023",
+    "label": "se lo dije",
+    "text": {
+     "en": "The standard se lo does not show number; se los marks that the listeners are several.",
+     "de": "se lo zeigt keine Zahl; se los markiert mehrere Empfänger.",
+     "zh": "标准的 se lo 不显示人数；se los 标明对方是多人。"
+    }
+   },
+   "note": {
+    "en": "Widespread in speech in Latin America; formal writing and grammars recommend se lo.",
+    "de": "In Lateinamerika mündlich weit verbreitet; förmlich wird se lo empfohlen.",
+    "zh": "拉美口语普遍；正式书面语和语法书建议用 se lo。"
+   }
+  }
+ ]
+}

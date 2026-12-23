@@ -1,0 +1,2771 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.PR",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Pronouns",
+  "de": "Pronomen",
+  "zh": "代词"
+ },
+ "purpose": {
+  "en": "Pronouns save you repeating nouns. The work is choosing the right one and putting it in the right place.",
+  "de": "Pronomen sparen Wiederholungen. Es kommt auf die richtige Form und die richtige Stelle an.",
+  "zh": "代词让你不必重复名词，关键是选对形式、放对位置。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Pronoun",
+    "de": "Pronomen",
+    "zh": "代词"
+   },
+   {
+    "en": "Stands for",
+    "de": "Ersetzt",
+    "zh": "代替"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "le · la · les"
+    },
+    {
+     "en": "direct object",
+     "de": "direktes Objekt",
+     "zh": "直接宾语"
+    },
+    {
+     "tl": "je le vois"
+    }
+   ],
+   [
+    {
+     "tl": "lui · leur"
+    },
+    {
+     "en": "à + person",
+     "de": "à + Person",
+     "zh": "à + 人"
+    },
+    {
+     "tl": "je lui parle"
+    }
+   ],
+   [
+    {
+     "tl": "y"
+    },
+    {
+     "en": "place, à + thing",
+     "de": "Ort, à + Sache",
+     "zh": "地点、à + 物"
+    },
+    {
+     "tl": "j'y vais"
+    }
+   ],
+   [
+    {
+     "tl": "en"
+    },
+    {
+     "en": "quantity, de + …",
+     "de": "Menge, de + …",
+     "zh": "数量、de + …"
+    },
+    {
+     "tl": "j'en veux"
+    }
+   ],
+   [
+    {
+     "tl": "moi · toi · eux"
+    },
+    {
+     "en": "after preposition",
+     "de": "nach Präposition",
+     "zh": "介词后"
+    },
+    {
+     "tl": "avec eux"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF028",
+   "label": "moi · toi · lui · eux",
+   "gist": {
+    "en": "Pronouns that can stand alone or after a preposition.",
+    "de": "Pronomen, die allein oder nach Präposition stehen.",
+    "zh": "可单独使用或放在介词后的代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "moi · toi · lui · elle"
+     }
+    ],
+    [
+     {
+      "tl": "nous · vous · eux · elles"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "preposition",
+       "de": "Präposition",
+       "zh": "介词"
+      }
+     },
+     {
+      "tl": "moi"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After a preposition: pour toi, chez moi, avec elle",
+     "de": "Nach Präpositionen: pour toi, chez moi, avec elle",
+     "zh": "介词后：pour toi、chez moi、avec elle"
+    },
+    {
+     "en": "After c'est: c'est moi",
+     "de": "Nach c'est: c'est moi",
+     "zh": "c'est 后：c'est moi"
+    },
+    {
+     "en": "Alone as an answer: Qui veut un café ? — Moi.",
+     "de": "Allein als Antwort: Qui veut un café ? — Moi.",
+     "zh": "单独回答：Qui veut un café ? — Moi."
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF028#1",
+     "tl": "Le chef du restaurant dit : « Ce plat, c'est moi qui l'ai inventé. »",
+     "tr": {
+      "en": "The restaurant's chef says: \"This dish, I'm the one who invented it.\"",
+      "de": "Der Küchenchef sagt: „Dieses Gericht habe ich selbst erfunden.“",
+      "zh": "餐厅主厨说：“这道菜是我发明的。”"
+     },
+     "clip": "db6c155562fe51411e11b1826ce92449"
+    },
+    {
+     "ctx": "fr.gram.FF028#2",
+     "tl": "Ce cadeau est pour toi, j'espère qu'il te plaît.",
+     "tr": {
+      "en": "This present is for you, I hope you like it.",
+      "de": "Dieses Geschenk ist für dich, ich hoffe, es gefällt dir.",
+      "zh": "这份礼物是给你的，希望你喜欢。"
+     },
+     "clip": "e090396856c2e5cb1ab923d47d208145"
+    },
+    {
+     "ctx": "fr.gram.FF028#5",
+     "tl": "Le client voulait parler avec elle, pas avec son collègue.",
+     "tr": {
+      "en": "The customer wanted to talk with her, not with her colleague.",
+      "de": "Der Kunde wollte mit ihr sprechen, nicht mit ihrem Kollegen.",
+      "zh": "客户想和她谈，而不是和她的同事。"
+     },
+     "clip": "0f660e7daaf8c782517951bcfeea01fe"
+    }
+   ],
+   "match": [
+    "(moi|toi|elle)"
+   ],
+   "mistake": {
+    "wrong": "C'est je.",
+    "right": "C'est moi.",
+    "why": {
+     "en": "After c'est you need the stressed form, not je.",
+     "de": "Nach c'est steht die betonte Form, nicht je.",
+     "zh": "c'est 后用重读形式，不用 je。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR09",
+    "label": "moi, je…",
+    "text": {
+     "en": "Later: stressed pronouns for emphasis and contrast.",
+     "de": "Später: betonte Pronomen für Nachdruck.",
+     "zh": "进一步：用重读代词表示强调。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF029",
+   "label": "je me lève",
+   "gist": {
+    "en": "Reflexive verbs carry a pronoun that matches the subject.",
+    "de": "Reflexive Verben haben ein Pronomen passend zum Subjekt.",
+    "zh": "代动词带一个与主语一致的代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je me"
+     },
+     {
+      "tl": "tu te"
+     },
+     {
+      "tl": "il se"
+     }
+    ],
+    [
+     {
+      "tl": "nous nous"
+     },
+     {
+      "tl": "vous vous"
+     },
+     {
+      "tl": "ils se"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Daily routine: se lever, se laver, se coucher",
+     "de": "Tagesablauf: se lever, se laver, se coucher",
+     "zh": "日常起居：se lever、se laver、se coucher"
+    },
+    {
+     "en": "Many others: s'appeler, s'arrêter, se sentir",
+     "de": "Viele weitere: s'appeler, s'arrêter, se sentir",
+     "zh": "还有：s'appeler、s'arrêter、se sentir"
+    },
+    {
+     "en": "me, te, se become m', t', s' before a vowel",
+     "de": "me, te, se werden vor Vokal zu m', t', s'",
+     "zh": "元音前 me、te、se 变为 m'、t'、s'"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF029#2",
+     "tl": "Pendant la dégustation, je me sens calme et détendu.",
+     "tr": {
+      "en": "During the tasting, I feel calm and relaxed.",
+      "de": "Während der Verkostung fühle ich mich ruhig und entspannt.",
+      "zh": "品茶时，我感到平静又放松。"
+     },
+     "clip": "eb6b2c5d4fb0e7dc5245056999a152fb"
+    },
+    {
+     "ctx": "fr.gram.FF029#3",
+     "tl": "Les voyageurs d'affaires se lèvent tôt pour prendre le premier avion.",
+     "tr": {
+      "en": "Business travellers get up early to catch the first plane.",
+      "de": "Geschäftsreisende stehen früh auf, um den ersten Flug zu nehmen.",
+      "zh": "商务旅客早早起床赶第一班飞机。"
+     },
+     "clip": "4596ac43d92ddd83d145b3ddbdde2c41"
+    },
+    {
+     "ctx": "fr.gram.FF029#4",
+     "tl": "Le train s'arrête cinq minutes en gare de Dijon.",
+     "tr": {
+      "en": "The train stops for five minutes at Dijon station.",
+      "de": "Der Zug hält fünf Minuten im Bahnhof Dijon.",
+      "zh": "火车在第戎站停车五分钟。"
+     },
+     "clip": "a1ac89f9b72424daee7e33e910638167"
+    }
+   ],
+   "match": [
+    "(je me|se |s['’])"
+   ],
+   "mistake": {
+    "wrong": "Je lève à sept heures.",
+    "right": "Je me lève à sept heures.",
+    "why": {
+     "en": "Getting yourself up needs me; lever alone lifts something.",
+     "de": "Selbst aufstehen braucht me; lever allein hebt etwas.",
+     "zh": "自己起床要加 me；单用 lever 是举起别的东西。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR14",
+    "label": "ils se parlent",
+    "text": {
+     "en": "Plural se can also mean “each other”.",
+     "de": "Im Plural kann se auch „einander“ heißen.",
+     "zh": "复数的 se 也可表示“互相”。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF030",
+   "label": "le · la · les",
+   "gist": {
+    "en": "Replace the thing or person the verb acts on directly.",
+    "de": "Ersetzt, worauf das Verb direkt wirkt (Akkusativ).",
+    "zh": "代替动词的直接宾语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "l'"
+     },
+     {
+      "slot": {
+       "en": "before a vowel",
+       "de": "vor Vokal",
+       "zh": "元音前"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The pronoun goes before the verb",
+     "de": "Das Pronomen steht vor dem Verb",
+     "zh": "代词放在动词前"
+    },
+    {
+     "en": "le = him/it, la = her/it, les = them",
+     "de": "le = ihn/es, la = sie/es, les = sie (Pl.)",
+     "zh": "le = 他/它，la = 她/它，les = 他们"
+    },
+    {
+     "en": "Gender follows the noun: la commande → la",
+     "de": "Das Genus richtet sich nach dem Nomen: la commande → la",
+     "zh": "性随名词：la commande → la"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF030#2",
+     "tl": "Le train de huit heures est en retard, on l'attend sur le quai.",
+     "tr": {
+      "en": "The eight o'clock train is late, we're waiting for it on the platform.",
+      "de": "Der Acht-Uhr-Zug hat Verspätung, wir warten auf dem Bahnsteig auf ihn.",
+      "zh": "八点的火车晚点了，我们在站台上等它。"
+     },
+     "clip": "ef4428a3e924f4ed6c6c09a368836b36"
+    },
+    {
+     "ctx": "fr.gram.FF030#3",
+     "tl": "Madame, votre commande est prête, nous la livrons demain matin.",
+     "tr": {
+      "en": "Madam, your order is ready, we will deliver it tomorrow morning.",
+      "de": "Ihre Bestellung ist fertig, wir liefern sie morgen früh.",
+      "zh": "女士，您的订单已备好，我们明天早上送货。"
+     },
+     "clip": "db4c18b2cc027d24b66cdc2db55bbe2d"
+    },
+    {
+     "ctx": "fr.gram.FF030#4",
+     "tl": "Tes photos du club sont super, je les regarde tous les soirs!",
+     "tr": {
+      "en": "Your club photos are great, I look at them every evening!",
+      "de": "Deine Vereinsfotos sind super, ich schaue sie mir jeden Abend an!",
+      "zh": "你拍的俱乐部照片太棒了，我每天晚上都看！"
+     },
+     "clip": "ee04617531f85f197a5d18a246298cff"
+    }
+   ],
+   "match": [
+    "(l['’]|(nous|je) (le|la|les) )"
+   ],
+   "mistake": {
+    "wrong": "Je vois le.",
+    "right": "Je le vois.",
+    "why": {
+     "en": "The object pronoun stands before the verb.",
+     "de": "Das Objektpronomen steht vor dem Verb.",
+     "zh": "宾语代词放在动词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF031",
+    "label": "lui · leur",
+    "text": {
+     "en": "If the verb takes à + person, use lui or leur.",
+     "de": "Verlangt das Verb à + Person, nimm lui oder leur.",
+     "zh": "动词接 à + 人时用 lui、leur。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF031",
+   "label": "lui · leur",
+   "gist": {
+    "en": "Replace à + person: to him, to her, to them.",
+    "de": "Ersetzt à + Person: ihm, ihr, ihnen.",
+    "zh": "代替 à + 人：对他、对她、对他们。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "lui / leur"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "lui for one person, male or female",
+     "de": "lui für eine Person, männlich oder weiblich",
+     "zh": "lui 指一个人，不分男女"
+    },
+    {
+     "en": "leur for several people",
+     "de": "leur für mehrere Personen",
+     "zh": "leur 指多个人"
+    },
+    {
+     "en": "Typical verbs: parler, dire, donner, téléphoner à",
+     "de": "Typisch: parler, dire, donner, téléphoner à",
+     "zh": "常见动词：parler、dire、donner、téléphoner à"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF031#1",
+     "tl": "Ma voisine est malade, alors je lui apporte du pain chaque matin.",
+     "tr": {
+      "en": "My neighbour is ill, so I bring her bread every morning.",
+      "de": "Meine Nachbarin ist krank, also bringe ich ihr jeden Morgen Brot.",
+      "zh": "我的邻居生病了，所以我每天早上给她送面包。"
+     },
+     "clip": "034a10203c704dfc0e61bbdbd5971536"
+    },
+    {
+     "ctx": "fr.gram.FF031#2",
+     "tl": "Le client attend notre réponse, nous lui téléphonons cet après-midi.",
+     "tr": {
+      "en": "The customer is waiting for our answer, we will phone him this afternoon.",
+      "de": "Der Kunde wartet auf unsere Antwort, wir rufen ihn heute Nachmittag an.",
+      "zh": "客户在等我们的答复，我们今天下午给他打电话。"
+     },
+     "clip": "682cbf61df6eeca8d5b88d1f1c0207ce"
+    },
+    {
+     "ctx": "fr.gram.FF031#3",
+     "tl": "Les ouvriers ont des questions, je leur explique le nouveau planning demain.",
+     "tr": {
+      "en": "The workers have questions, I'll explain the new schedule to them tomorrow.",
+      "de": "Die Arbeiter haben Fragen, ich erkläre ihnen morgen den neuen Plan.",
+      "zh": "工人们有疑问，我明天给他们讲解新的排班。"
+     },
+     "clip": "480998d2d46ee42b377e9350cd71c9f1"
+    }
+   ],
+   "match": [
+    "(lui|leur) "
+   ],
+   "mistake": {
+    "wrong": "Je parle à il.",
+    "right": "Je lui parle.",
+    "why": {
+     "en": "à + person becomes lui, placed before the verb.",
+     "de": "à + Person wird zu lui und steht vor dem Verb.",
+     "zh": "à + 人用 lui 代替，放在动词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF030",
+    "label": "le · la · les",
+    "text": {
+     "en": "le, la, les replace an object without à.",
+     "de": "le, la, les ersetzen ein Objekt ohne à.",
+     "zh": "le、la、les 代替不带 à 的宾语。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF032",
+   "label": "y · en",
+   "gist": {
+    "en": "y replaces a place; en replaces a quantity.",
+    "de": "y ersetzt einen Ort, en eine Menge.",
+    "zh": "y 代替地点，en 代替数量。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "y"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "y = there: On y va.",
+     "de": "y = dort, dorthin: On y va.",
+     "zh": "y = 那里：On y va."
+    },
+    {
+     "en": "en = some, of it: J'en veux.",
+     "de": "en = davon, welche: J'en veux.",
+     "zh": "en = 一些、其中：J'en veux."
+    },
+    {
+     "en": "The number stays after the verb: j'en ai deux",
+     "de": "Die Zahl bleibt nach dem Verb: j'en ai deux",
+     "zh": "数字仍在动词后：j'en ai deux"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF032#2",
+     "tl": "Des pommes? Oui, j'en voudrais un kilo, s'il vous plaît.",
+     "tr": {
+      "en": "Apples? Yes, I'd like a kilo of them, please.",
+      "de": "Äpfel? Ja, ich hätte gern ein Kilo davon, bitte.",
+      "zh": "苹果吗？是的，请给我来一公斤。"
+     },
+     "clip": "ae5e2c7ba9c99e8a08f35e26822ac0b3"
+    },
+    {
+     "ctx": "fr.gram.FF032#3",
+     "tl": "La plage? On y va demain s'il fait beau!",
+     "tr": {
+      "en": "The beach? We're going there tomorrow if the weather is nice!",
+      "de": "Der Strand? Wir fahren morgen hin, wenn das Wetter schön ist!",
+      "zh": "海滩？如果天气好，我们明天就去！"
+     },
+     "clip": "a18832d64476a8ee8c3e184d55c20e77"
+    },
+    {
+     "ctx": "fr.gram.FF032#5",
+     "tl": "Le client voulait des palettes et il en a commandé trente.",
+     "tr": {
+      "en": "The customer wanted pallets and he ordered thirty of them.",
+      "de": "Der Kunde wollte Paletten und hat dreißig davon bestellt.",
+      "zh": "客户想要托盘，他订了三十个。"
+     },
+     "clip": "4356bbd5187b4679e8fd3776102c6022"
+    }
+   ],
+   "match": [
+    "(y |j['’]en| en )"
+   ],
+   "mistake": {
+    "wrong": "La plage ? On va demain.",
+    "right": "La plage ? On y va demain.",
+    "why": {
+     "en": "aller needs a place; y stands for it.",
+     "de": "aller braucht ein Ziel; y steht dafür.",
+     "zh": "aller 必须有去处，用 y 代替。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF030",
+    "label": "le · la · les",
+    "text": {
+     "en": "le takes a specific thing; en takes an amount of it.",
+     "de": "le meint das Bestimmte, en eine Menge davon.",
+     "zh": "le 指特定事物，en 指其中的数量。"
+    }
+   },
+   "note": {
+    "en": "No y before the future or conditional of aller: j'irai.",
+    "de": "Vor Futur und Konditional von aller entfällt y: j'irai.",
+    "zh": "aller 的将来时、条件式前不用 y：j'irai。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF033",
+   "label": "donne-le-moi",
+   "gist": {
+    "en": "In a positive command, pronouns follow the verb.",
+    "de": "Im bejahten Imperativ folgen Pronomen dem Verb.",
+    "zh": "肯定命令式中，代词放在动词后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "-le"
+     },
+     {
+      "tl": "-moi"
+     }
+    ],
+    [
+     {
+      "tl": "vas-y"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Join with hyphens: Envoie-le-moi !",
+     "de": "Mit Bindestrichen: Envoie-le-moi !",
+     "zh": "用连字符连接：Envoie-le-moi !"
+    },
+    {
+     "en": "me and te become moi and toi at the end",
+     "de": "me und te werden am Ende zu moi und toi",
+     "zh": "句末的 me、te 变为 moi、toi"
+    },
+    {
+     "en": "-er verbs get back their s before y: vas-y",
+     "de": "Vor y kommt das s zurück: vas-y",
+     "zh": "y 前要补 s：vas-y"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF033#1",
+     "tl": "Le planning est prêt? Envoie-le-moi avant midi, s'il te plaît.",
+     "tr": {
+      "en": "Is the schedule ready? Send it to me before noon, please.",
+      "de": "Ist der Plan fertig? Schick ihn mir bitte vor Mittag.",
+      "zh": "排班表好了吗？请在中午前发给我。"
+     },
+     "clip": "4b69d3d0e81f07cf15a23dc2ac108d5c"
+    },
+    {
+     "ctx": "fr.gram.FF033#3",
+     "tl": "Tu as les photos de dimanche? Montre-les-moi!",
+     "tr": {
+      "en": "Do you have Sunday's photos? Show them to me!",
+      "de": "Hast du die Fotos vom Sonntag? Zeig sie mir!",
+      "zh": "你有周日的照片吗？给我看看！"
+     },
+     "clip": "0a1d46f86f34d7d3dfa8c22e89269c8b"
+    },
+    {
+     "ctx": "fr.gram.FF033#4",
+     "tl": "Le restaurant est super, vas-y avec ta sœur ce week-end!",
+     "tr": {
+      "en": "The restaurant is great, go there with your sister this weekend!",
+      "de": "Das Restaurant ist super, geh dieses Wochenende mit deiner Schwester hin!",
+      "zh": "那家餐馆很棒，这个周末和你妹妹去吧！"
+     },
+     "clip": "9c63a4cbad4354aa2c7ecc0875d4eb74"
+    }
+   ],
+   "match": [
+    "-(le|les|moi|y)"
+   ],
+   "mistake": {
+    "wrong": "Me donne le livre !",
+    "right": "Donne-moi le livre !",
+    "why": {
+     "en": "In a positive command the pronoun comes after, as moi.",
+     "de": "Im bejahten Befehl folgt das Pronomen, als moi.",
+     "zh": "肯定命令里代词在后，并变为 moi。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR07",
+    "label": "ne me le donne pas",
+    "text": {
+     "en": "In a negative command they go back before the verb.",
+     "de": "Im verneinten Befehl stehen sie wieder davor.",
+     "zh": "否定命令中代词回到动词前。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF034",
+   "label": "je ne l'ai pas vu",
+   "gist": {
+    "en": "The pronoun stands before the helper verb, inside ne … pas.",
+    "de": "Das Pronomen steht vor dem Hilfsverb, innerhalb ne … pas.",
+    "zh": "代词放在助动词前，位于 ne … pas 之内。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "tl": "avoir"
+     },
+     {
+      "tl": "pas"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Order: ne – pronoun – avoir – pas – participle",
+     "de": "Reihenfolge: ne – Pronomen – avoir – pas – Partizip",
+     "zh": "顺序：ne、代词、avoir、pas、分词"
+    },
+    {
+     "en": "In speech ne is often left out: je l'ai pas vu",
+     "de": "Gesprochen fällt ne oft weg: je l'ai pas vu",
+     "zh": "口语常省略 ne：je l'ai pas vu"
+    },
+    {
+     "en": "With les or la the participle agrees: je les ai vues",
+     "de": "Mit les oder la wird angeglichen: je les ai vues",
+     "zh": "用 les、la 时分词配合：je les ai vues"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF034#1",
+     "tl": "Ce thé fumé? Non, je ne l'ai pas encore goûté.",
+     "tr": {
+      "en": "This smoked tea? No, I haven't tasted it yet.",
+      "de": "Dieser Rauchtee? Nein, ich habe ihn noch nicht probiert.",
+      "zh": "这款烟熏茶？没有，我还没尝过。"
+     },
+     "clip": "203046c023c85c8afc960af429b7879a"
+    },
+    {
+     "ctx": "fr.gram.FF034#2",
+     "tl": "Votre billet d'avion? Nous ne l'avons pas encore reçu.",
+     "tr": {
+      "en": "Your plane ticket? We haven't received it yet.",
+      "de": "Ihr Flugticket? Wir haben es noch nicht erhalten.",
+      "zh": "您的机票？我们还没收到。"
+     },
+     "clip": "7b85f750b9c9a11661dc55e4fa7ac5ef"
+    },
+    {
+     "ctx": "fr.gram.FF034#3",
+     "tl": "Les horaires du train? Je ne les ai pas trouvés sur le site.",
+     "tr": {
+      "en": "The train times? I didn't find them on the website.",
+      "de": "Die Zugzeiten? Ich habe sie auf der Website nicht gefunden.",
+      "zh": "火车时刻表？我在网站上没找到。"
+     },
+     "clip": "0130d99bdadba4e5920f4292a18044f0"
+    }
+   ],
+   "match": [
+    "(ne |je )(l['’]|les )"
+   ],
+   "mistake": {
+    "wrong": "J'ai le vu.",
+    "right": "Je l'ai vu.",
+    "why": {
+     "en": "The pronoun goes before avoir, not before the participle.",
+     "de": "Das Pronomen steht vor avoir, nicht vor dem Partizip.",
+     "zh": "代词放在 avoir 前，不在分词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR11",
+    "label": "je dois le faire",
+    "text": {
+     "en": "With an infinitive the pronoun goes before that infinitive.",
+     "de": "Beim Infinitiv steht es direkt davor.",
+     "zh": "有原形时，代词放在原形前。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR01",
+   "label": "le ou lui ?",
+   "gist": {
+    "en": "The French verb decides: direct object or à + person.",
+    "de": "Das französische Verb entscheidet: direkt oder à.",
+    "zh": "由法语动词决定：直接宾语还是 à + 人。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "voir qn → le / la"
+     }
+    ],
+    [
+     {
+      "tl": "parler à qn → lui"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "appeler, aider, attendre, remercier: le, la, les",
+     "de": "Mit le, la, les: appeler, aider, attendre, remercier",
+     "zh": "appeler、aider、attendre、remercier 用 le、la、les"
+    },
+    {
+     "en": "téléphoner, répondre, demander à qn: lui, leur",
+     "de": "Mit lui, leur: téléphoner, répondre, demander à qn",
+     "zh": "téléphoner、répondre、demander à 用 lui、leur"
+    },
+    {
+     "en": "Learn each verb with its à: répondre à",
+     "de": "Lerne jedes Verb mit à: répondre à",
+     "zh": "背动词时连 à 一起记：répondre à"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR01#2",
+     "tl": "Les échantillons sont arrivés ? Oui, je les ai déjà montrés au contrôle qualité.",
+     "tr": {
+      "en": "Have the samples arrived? Yes, I've already shown them to quality control.",
+      "de": "Sind die Muster angekommen? Ja, ich habe sie der Qualitätskontrolle schon gezeigt.",
+      "zh": "样品到了吗？到了，我已经拿给质检部门看过了。"
+     },
+     "clip": "210eb810aae7562c0e7a514044c36693"
+    },
+    {
+     "ctx": "fr.gram.PR01#3",
+     "tl": "Tu as vu Paul ce matin ? Je lui ai parlé de la réunion, il était content.",
+     "tr": {
+      "en": "Did you see Paul this morning? I talked to him about the meeting, he was happy.",
+      "de": "Hast du Paul heute Morgen gesehen? Ich habe mit ihm über die Besprechung geredet, er war zufrieden.",
+      "zh": "你今天早上见到保罗了吗？我跟他说了会议的事，他很高兴。"
+     },
+     "clip": "3095e9a6520734e5213e38c568fdf8e3"
+    },
+    {
+     "ctx": "fr.gram.PR01#4",
+     "tl": "Le serveur nous apporta la carte, et mon collègue lui demanda un thé vert.",
+     "tr": {
+      "en": "The waiter brought us the menu, and my colleague asked him for a green tea.",
+      "de": "Der Kellner brachte uns die Karte, und mein Kollege bat ihn um einen grünen Tee.",
+      "zh": "服务员给我们拿来菜单，我的同事向他要了一杯绿茶。"
+     },
+     "clip": "3f2c20e2ec877111c72229d2208a2548"
+    }
+   ],
+   "match": [
+    "(les|lui) "
+   ],
+   "mistake": {
+    "wrong": "Je le téléphone.",
+    "right": "Je lui téléphone.",
+    "why": {
+     "en": "French says téléphoner à quelqu'un, so lui.",
+     "de": "Es heißt téléphoner à quelqu'un, also lui.",
+     "zh": "法语说 téléphoner à quelqu'un，所以用 lui。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR05",
+    "label": "je le lui donne",
+    "text": {
+     "en": "Both can appear together, in a fixed order.",
+     "de": "Beide können zusammen stehen, in fester Folge.",
+     "zh": "两者可同时出现，顺序固定。"
+    }
+   },
+   "hook": {
+    "en": "Ask: is there an à before the person?",
+    "de": "Frage: Steht vor der Person ein à?",
+    "zh": "看人前面有没有 à。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR02",
+   "label": "je vais le voir",
+   "gist": {
+    "en": "A pronoun goes before the verb it belongs to: the infinitive.",
+    "de": "Das Pronomen steht vor seinem Verb, dem Infinitiv.",
+    "zh": "代词放在所属的动词（原形）前。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After aller, vouloir, pouvoir, devoir",
+     "de": "Nach aller, vouloir, pouvoir, devoir",
+     "zh": "在 aller、vouloir、pouvoir、devoir 之后"
+    },
+    {
+     "en": "Also after prepositions: avant de la payer",
+     "de": "Auch nach Präpositionen: avant de la payer",
+     "zh": "介词后也一样：avant de la payer"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR02#2",
+     "tl": "Chers membres, je tiens à vous remercier pour votre présence à notre assemblée.",
+     "tr": {
+      "en": "Dear members, I would like to thank you for attending our meeting.",
+      "de": "Liebe Mitglieder, ich möchte Ihnen für Ihre Teilnahme an unserer Versammlung danken.",
+      "zh": "亲爱的会员们，我要感谢大家出席我们的大会。"
+     },
+     "clip": "a5c4fa8e16907de4cf63b10d51408de8"
+    },
+    {
+     "ctx": "fr.gram.PR02#3",
+     "tl": "Le fournisseur a envoyé la facture ? Oui, je dois la vérifier avant de la payer.",
+     "tr": {
+      "en": "Has the supplier sent the invoice? Yes, I have to check it before paying it.",
+      "de": "Hat der Lieferant die Rechnung geschickt? Ja, ich muss sie prüfen, bevor ich sie bezahle.",
+      "zh": "供应商把发票发过来了吗？发了，我得先核对再付款。"
+     },
+     "clip": "bb7098fd5f53d2ba1147673dd1e05e5e"
+    },
+    {
+     "ctx": "fr.gram.PR02#4",
+     "tl": "Salut, j'ai trouvé un défaut sur le lot 12, tu peux le regarder demain ?",
+     "tr": {
+      "en": "Hi, I found a defect in batch 12, can you look at it tomorrow?",
+      "de": "Hallo, ich habe einen Fehler bei Charge 12 gefunden, kannst du ihn dir morgen ansehen?",
+      "zh": "你好，我在第12批货里发现了一个缺陷，你明天能看一下吗？"
+     },
+     "clip": "cdb9be721d37fe54972d85f1ea74513d"
+    }
+   ],
+   "match": [
+    "(vous|la|le) (remercier|vérifier|regarder|voir)"
+   ],
+   "mistake": {
+    "wrong": "Je veux voir le.",
+    "right": "Je veux le voir.",
+    "why": {
+     "en": "The pronoun stands before the infinitive, not after.",
+     "de": "Das Pronomen steht vor dem Infinitiv, nicht danach.",
+     "zh": "代词放在原形前面，不在后面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR08",
+    "label": "je le fais lire",
+    "text": {
+     "en": "With faire, laisser, voir it goes before the first verb.",
+     "de": "Bei faire, laisser, voir vor das erste Verb.",
+     "zh": "faire、laisser、voir 时放在第一个动词前。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR03",
+   "label": "y · à + chose",
+   "gist": {
+    "en": "y replaces à + thing or idea, and also places.",
+    "de": "y ersetzt à + Sache oder Idee und auch Orte.",
+    "zh": "y 代替 à + 事物，也代替地点。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "y"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Places: à, dans, sur, chez … → y",
+     "de": "Orte: à, dans, sur, chez … → y",
+     "zh": "地点（à、dans、sur、chez…）→ y"
+    },
+    {
+     "en": "penser à qc, ajouter à qc → y",
+     "de": "Auch penser à qc, ajouter à qc → y",
+     "zh": "penser à、ajouter à + 事物 → y"
+    },
+    {
+     "en": "Not for people: je pense à lui",
+     "de": "Nicht für Personen: je pense à lui",
+     "zh": "不代替人：je pense à lui"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR03#1",
+     "tl": "Concernant votre commande de lundi, nous y avons ajouté les dix cartons demandés.",
+     "tr": {
+      "en": "Regarding your Monday order, we have added the ten requested boxes to it.",
+      "de": "Bezüglich Ihrer Bestellung vom Montag haben wir die zehn gewünschten Kartons hinzugefügt.",
+      "zh": "关于您周一的订单，我们已在其中加上了您要求的十箱货。"
+     },
+     "clip": "e20ac2999c00ea5fff1848739e14e105"
+    },
+    {
+     "ctx": "fr.gram.PR03#2",
+     "tl": "La réunion de planification a lieu jeudi à l'usine ; j'y serai à partir de neuf heures.",
+     "tr": {
+      "en": "The planning meeting is on Thursday at the factory; I'll be there from nine o'clock.",
+      "de": "Die Planungsbesprechung findet am Donnerstag im Werk statt; ich bin ab neun Uhr dort.",
+      "zh": "计划会议周四在工厂举行，我九点起会在那里。"
+     },
+     "clip": "092ccae706b91e207982b67103ddc89c"
+    },
+    {
+     "ctx": "fr.gram.PR03#3",
+     "tl": "Marc a lu un article sur la hausse des loyers, et depuis, il y pense tout le temps.",
+     "tr": {
+      "en": "Marc read an article about rising rents, and since then he's been thinking about it all the time.",
+      "de": "Marc hat einen Artikel über steigende Mieten gelesen, und seitdem denkt er ständig daran.",
+      "zh": "马克读了一篇关于房租上涨的文章，从那以后他一直在想这件事。"
+     },
+     "clip": "4d923203c810f9ab0f6efc894461386a"
+    }
+   ],
+   "match": [
+    "( y |j['’]y )"
+   ],
+   "mistake": {
+    "wrong": "Je vais y souvent.",
+    "right": "J'y vais souvent.",
+    "why": {
+     "en": "y stands before the conjugated verb aller.",
+     "de": "y steht vor dem gebeugten Verb aller.",
+     "zh": "y 放在变位动词 aller 前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR10",
+    "label": "y / à lui",
+    "text": {
+     "en": "For people use à + moi, lui, eux.",
+     "de": "Für Personen à + moi, lui, eux.",
+     "zh": "指人时用 à + moi、lui、eux。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR04",
+   "label": "en + quantité",
+   "gist": {
+    "en": "en replaces de + thing, often with a number after the verb.",
+    "de": "en ersetzt de + Sache, oft mit Zahl nach dem Verb.",
+    "zh": "en 代替 de + 事物，动词后常带数量。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "quantity",
+       "de": "Menge",
+       "zh": "数量"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Keep the number: j'en ai trois",
+     "de": "Die Zahl bleibt stehen: j'en ai trois",
+     "zh": "数量保留：j'en ai trois"
+    },
+    {
+     "en": "Also for verbs with de: parler de qc → en parler",
+     "de": "Auch bei Verben mit de: parler de qc → en parler",
+     "zh": "带 de 的动词：parler de qc → en parler"
+    },
+    {
+     "en": "il y a: il y en a deux",
+     "de": "Bei il y a: il y en a deux",
+     "zh": "il y a 句型：il y en a deux"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR04#1",
+     "tl": "Tu veux des cerises ? J'en ai acheté deux kilos, c'est enfin la saison !",
+     "tr": {
+      "en": "Do you want some cherries? I bought two kilos, it's finally the season!",
+      "de": "Willst du Kirschen? Ich habe zwei Kilo gekauft, endlich ist Saison!",
+      "zh": "你要樱桃吗？我买了两公斤，终于到季节了！"
+     },
+     "clip": "71efd495cd7ba8b9bccbc55bfbd12871"
+    },
+    {
+     "ctx": "fr.gram.PR04#2",
+     "tl": "Y a-t-il des places de parking dans le quartier ? Il y en a quelques-unes derrière la mairie.",
+     "tr": {
+      "en": "Are there any parking spaces in the neighbourhood? There are a few behind the town hall.",
+      "de": "Gibt es im Viertel Parkplätze? Hinter dem Rathaus gibt es ein paar.",
+      "zh": "这个街区有停车位吗？市政厅后面有几个。"
+     },
+     "clip": "ec015e51534d1602247f1aea6e37d6c9"
+    },
+    {
+     "ctx": "fr.gram.PR04#3",
+     "tl": "Vous nous avez demandé deux cents cartons ; nous en avons cent cinquante en stock, le reste suivra.",
+     "tr": {
+      "en": "You asked us for two hundred boxes; we have one hundred and fifty in stock, the rest will follow.",
+      "de": "Sie haben zweihundert Kartons bei uns angefragt; wir haben hundertfünfzig auf Lager, der Rest folgt.",
+      "zh": "您向我们订了两百箱，我们有一百五十箱现货，其余的随后发出。"
+     },
+     "clip": "adf161b00c332153503f903443ad350d"
+    }
+   ],
+   "match": [
+    "(j['’]en| en )"
+   ],
+   "mistake": {
+    "wrong": "Nous avons cinquante.",
+    "right": "Nous en avons cinquante.",
+    "why": {
+     "en": "A number standing for a thing needs en before the verb.",
+     "de": "Steht die Zahl für eine Sache, braucht es en.",
+     "zh": "数字代指事物时，动词前要加 en。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF030",
+    "label": "le · la · les",
+    "text": {
+     "en": "le takes the whole specific thing; en an amount.",
+     "de": "le meint genau dieses, en eine Menge.",
+     "zh": "le 指那一个，en 指一定数量。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR05",
+   "label": "me le · le lui",
+   "gist": {
+    "en": "Two pronouns before the verb come in a fixed order.",
+    "de": "Zwei Pronomen vor dem Verb haben eine feste Folge.",
+    "zh": "两个代词在动词前按固定顺序排列。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "me te se nous vous"
+     },
+     {
+      "tl": "le la les"
+     }
+    ],
+    [
+     {
+      "tl": "le la les"
+     },
+     {
+      "tl": "lui leur"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "then",
+       "de": "dann",
+       "zh": "然后"
+      }
+     },
+     {
+      "tl": "y"
+     },
+     {
+      "tl": "en"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "me, te, nous, vous come before le, la, les",
+     "de": "me, te, nous, vous vor le, la, les",
+     "zh": "me、te、nous、vous 在 le、la、les 前"
+    },
+    {
+     "en": "But le, la, les come before lui, leur",
+     "de": "Aber le, la, les vor lui, leur",
+     "zh": "但 le、la、les 在 lui、leur 前"
+    },
+    {
+     "en": "In the past they stand before the helper: je te l'ai offert",
+     "de": "In der Vergangenheit vor dem Hilfsverb: je te l'ai offert",
+     "zh": "过去时中放在助动词前：je te l'ai offert"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR05#2",
+     "tl": "Ce pull te plaît ? Je te l'offre pour ton anniversaire !",
+     "tr": {
+      "en": "Do you like this jumper? I'm giving it to you for your birthday!",
+      "de": "Gefällt dir der Pulli? Ich schenke ihn dir zum Geburtstag!",
+      "zh": "你喜欢这件毛衣吗？我送给你当生日礼物！"
+     },
+     "clip": "f5a2b5ddf14799639ca8562a5ce48e7c"
+    },
+    {
+     "ctx": "fr.gram.PR05#4",
+     "tl": "Mon voisin avait besoin d'une échelle, alors je la lui ai prêtée samedi.",
+     "tr": {
+      "en": "My neighbour needed a ladder, so I lent it to him on Saturday.",
+      "de": "Mein Nachbar brauchte eine Leiter, also habe ich sie ihm am Samstag geliehen.",
+      "zh": "我的邻居需要一把梯子，所以我周六借给了他。"
+     },
+     "clip": "f68b8375ab4ef0e66bc60a6cd1dd6b49"
+    },
+    {
+     "ctx": "fr.gram.PR05#5",
+     "tl": "Le client voulait le bon de commande tout de suite, donc Julie le lui a envoyé par mail.",
+     "tr": {
+      "en": "The customer wanted the order form right away, so Julie emailed it to him.",
+      "de": "Der Kunde wollte den Bestellschein sofort, also hat Julie ihn ihm per Mail geschickt.",
+      "zh": "客户想马上拿到订货单，于是朱莉通过邮件发给了他。"
+     },
+     "clip": "0cd699baa45bc6dc49d7aae812b00d51"
+    }
+   ],
+   "match": [
+    "(te l['’]|la lui|le lui|me le)"
+   ],
+   "mistake": {
+    "wrong": "Il le me donne.",
+    "right": "Il me le donne.",
+    "why": {
+     "en": "me comes before le.",
+     "de": "me steht vor le.",
+     "zh": "me 要放在 le 前面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR06",
+    "label": "donne-le-moi",
+    "text": {
+     "en": "In positive commands the order changes: le before moi.",
+     "de": "Im bejahten Befehl: le vor moi.",
+     "zh": "肯定命令式中顺序为 le 在 moi 前。"
+    }
+   },
+   "hook": {
+    "en": "1st and 2nd person first, then le, then lui.",
+    "de": "Erst 1./2. Person, dann le, dann lui.",
+    "zh": "先第一、二人称，再 le，最后 lui。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR06",
+   "label": "donne-le-moi · goûtes-en",
+   "gist": {
+    "en": "Order after a positive command: le, la, les first, en last.",
+    "de": "Folge im bejahten Befehl: le, la, les zuerst, en zuletzt.",
+    "zh": "肯定命令式的顺序：le、la、les 在前，en 在最后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "-le -la -les"
+     },
+     {
+      "tl": "-moi -lui -nous"
+     }
+    ],
+    [
+     {
+      "tl": "m'en"
+     },
+     {
+      "tl": "t'en"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "le, la, les come first: rends-les-nous",
+     "de": "le, la, les zuerst: rends-les-nous",
+     "zh": "le、la、les 在前：rends-les-nous"
+    },
+    {
+     "en": "moi + en becomes m'en: donne-m'en",
+     "de": "moi + en wird m'en: donne-m'en",
+     "zh": "moi + en 变为 m'en：donne-m'en"
+    },
+    {
+     "en": "-er verbs and aller add s before en, y: goûtes-en, vas-y",
+     "de": "-er-Verben und aller mit s vor en, y: goûtes-en, vas-y",
+     "zh": "-er 动词和 aller 在 en、y 前补 s：goûtes-en、vas-y"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR06#1",
+     "tl": "Tu as le numéro du cabinet médical ? Envoie-le-moi, je vais prendre rendez-vous.",
+     "tr": {
+      "en": "Do you have the number of the medical practice? Send it to me, I'll make an appointment.",
+      "de": "Hast du die Nummer der Arztpraxis? Schick sie mir, ich mache einen Termin.",
+      "zh": "你有诊所的电话吗？发给我，我去预约。"
+     },
+     "clip": "b2de5a15df0e7eb51955cadb9f69d76e"
+    },
+    {
+     "ctx": "fr.gram.PR06#4",
+     "tl": "Tu ne connais pas ce thé vert ? Goûtes-en une tasse, tu vas l'adorer !",
+     "tr": {
+      "en": "You don't know this green tea? Try a cup of it, you're going to love it!",
+      "de": "Du kennst diesen grünen Tee nicht? Probier eine Tasse davon, du wirst ihn lieben!",
+      "zh": "你没喝过这种绿茶？尝一杯吧，你一定会爱上它！"
+     },
+     "clip": "6d1fb65038330d62a9718ad5ecd94831"
+    },
+    {
+     "ctx": "fr.gram.PR06#8",
+     "tl": "Le formulaire est sur notre site : remplissez-le et renvoyez-le-nous avant vendredi.",
+     "tr": {
+      "en": "The form is on our website: fill it in and send it back to us before Friday.",
+      "de": "Das Formular steht auf unserer Website: Füllen Sie es aus und schicken Sie es uns bis Freitag zurück.",
+      "zh": "表格在我们的网站上：请填写后在周五前发回给我们。"
+     },
+     "clip": "78486d1569e5f443b5e549a2a9a35217"
+    }
+   ],
+   "match": [
+    "(-le|-en\\b|-m['’]en)"
+   ],
+   "mistake": {
+    "wrong": "Donne-moi-en.",
+    "right": "Donne-m'en.",
+    "why": {
+     "en": "Before en, moi shortens to m'.",
+     "de": "Vor en wird moi zu m'.",
+     "zh": "en 前 moi 缩成 m'。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR07",
+    "label": "ne m'en donne pas",
+    "text": {
+     "en": "Add ne and everything moves back before the verb.",
+     "de": "Mit ne wandert alles wieder vor das Verb.",
+     "zh": "加上 ne 后代词都移回动词前。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR07",
+   "label": "ne me le dis pas",
+   "gist": {
+    "en": "In a negative command, pronouns stand before the verb.",
+    "de": "Im verneinten Befehl stehen Pronomen vor dem Verb.",
+    "zh": "否定命令式中，代词放在动词前。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne"
+     },
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "pas"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Normal order again: ne me le donne pas",
+     "de": "Wieder normale Folge: ne me le donne pas",
+     "zh": "恢复常规顺序：ne me le donne pas"
+    },
+    {
+     "en": "me and te, never moi and toi",
+     "de": "me und te, nie moi und toi",
+     "zh": "用 me、te，不用 moi、toi"
+    },
+    {
+     "en": "Reflexive too: ne vous inquiétez pas",
+     "de": "Auch reflexiv: ne vous inquiétez pas",
+     "zh": "代动词同样：ne vous inquiétez pas"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR07#1",
+     "tl": "Ton billet ? Ne le jette pas, les contrôleurs passent souvent sur cette ligne.",
+     "tr": {
+      "en": "Your ticket? Don't throw it away, inspectors often come round on this line.",
+      "de": "Dein Ticket? Wirf es nicht weg, auf dieser Strecke wird oft kontrolliert.",
+      "zh": "你的车票？别扔，这条线上经常查票。"
+     },
+     "clip": "97ab4d1e7c68798001a5d738bc7091b9"
+    },
+    {
+     "ctx": "fr.gram.PR07#3",
+     "tl": "Avant la course, le président du club dit aux nouveaux membres : ne vous inquiétez pas, tout ira bien.",
+     "tr": {
+      "en": "Before the race, the club president told the new members: don't worry, everything will be fine.",
+      "de": "Vor dem Rennen sagte der Vereinsvorsitzende zu den neuen Mitgliedern: Machen Sie sich keine Sorgen, alles wird gut.",
+      "zh": "比赛前，俱乐部主席对新会员说：别担心，一切都会顺利的。"
+     },
+     "clip": "6bedcbdcfbc1c9b63240a402c520a196"
+    },
+    {
+     "ctx": "fr.gram.PR07#4",
+     "tl": "Conseil aux PME : si un fournisseur envoie une facture suspecte, ne la payez pas avant vérification.",
+     "tr": {
+      "en": "Advice for SMEs: if a supplier sends a suspicious invoice, don't pay it before checking.",
+      "de": "Tipp für KMU: Wenn ein Lieferant eine verdächtige Rechnung schickt, bezahlen Sie sie nicht vor der Prüfung.",
+      "zh": "给中小企业的建议：如果供应商寄来可疑的发票，核实之前不要付款。"
+     },
+     "clip": "fe033698054ce644acc16612a7b1749d"
+    }
+   ],
+   "match": [
+    "ne (le|la|vous|me)"
+   ],
+   "mistake": {
+    "wrong": "Ne dis-le-moi pas.",
+    "right": "Ne me le dis pas.",
+    "why": {
+     "en": "With ne … pas the pronouns go before the verb.",
+     "de": "Mit ne … pas stehen die Pronomen vor dem Verb.",
+     "zh": "有 ne … pas 时代词放在动词前。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR06",
+    "label": "dis-le-moi",
+    "text": {
+     "en": "Without ne, they follow with hyphens.",
+     "de": "Ohne ne folgen sie mit Bindestrich.",
+     "zh": "没有 ne 时，代词用连字符放在后面。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR09",
+   "label": "moi, je… · c'est lui qui",
+   "gist": {
+    "en": "Stressed pronouns add emphasis, contrast or a pair.",
+    "de": "Betonte Pronomen: Nachdruck, Kontrast, Aufzählung.",
+    "zh": "重读代词用于强调、对比和并列。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "moi, je…"
+     }
+    ],
+    [
+     {
+      "tl": "c'est"
+     },
+     {
+      "tl": "lui"
+     },
+     {
+      "tl": "qui…"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "name",
+       "de": "Name",
+       "zh": "名字"
+      }
+     },
+     {
+      "tl": "et moi"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Contrast: Toi, tu choisis les fruits.",
+     "de": "Kontrast: Toi, tu choisis les fruits.",
+     "zh": "对比：Toi, tu choisis les fruits."
+    },
+    {
+     "en": "Focus: c'est elle qui a trouvé",
+     "de": "Hervorhebung: c'est elle qui a trouvé",
+     "zh": "突出：c'est elle qui a trouvé"
+    },
+    {
+     "en": "In pairs: Paul et moi, on part",
+     "de": "In Paaren: Paul et moi, on part",
+     "zh": "并列主语：Paul et moi, on part"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR09#1",
+     "tl": "Pendant la réunion qualité, c'est elle qui a trouvé l'erreur, pas moi.",
+     "tr": {
+      "en": "During the quality meeting, she was the one who found the mistake, not me.",
+      "de": "In der Qualitätsbesprechung hat sie den Fehler gefunden, nicht ich.",
+      "zh": "质量会议上，发现错误的是她，不是我。"
+     },
+     "clip": "f40c66082adcebba8257dd35c66b31ef"
+    },
+    {
+     "ctx": "fr.gram.PR09#2",
+     "tl": "Le directeur, lui, souhaite que les équipes reviennent au bureau trois jours par semaine.",
+     "tr": {
+      "en": "The director, for his part, wants the teams to come back to the office three days a week.",
+      "de": "Der Direktor seinerseits möchte, dass die Teams drei Tage pro Woche ins Büro zurückkommen.",
+      "zh": "而总监本人则希望团队每周回办公室上班三天。"
+     },
+     "clip": "e00f056af4cea7d8a2b60d923b26de43"
+    },
+    {
+     "ctx": "fr.gram.PR09#3",
+     "tl": "Pour moi, ce sera le poisson, et pour lui, la salade.",
+     "tr": {
+      "en": "For me, the fish, and for him, the salad.",
+      "de": "Für mich bitte den Fisch und für ihn den Salat.",
+      "zh": "我要鱼，他要沙拉。"
+     },
+     "clip": "7f7fd9c12e7cfea891367469745a8a39"
+    }
+   ],
+   "match": [
+    "(moi|lui)"
+   ],
+   "mistake": {
+    "wrong": "Paul et je partons.",
+    "right": "Paul et moi, nous partons.",
+    "why": {
+     "en": "Joined with another subject, je becomes moi.",
+     "de": "In einer Aufzählung wird je zu moi.",
+     "zh": "与别人并列时，je 改用 moi。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF028",
+    "label": "pour moi",
+    "text": {
+     "en": "The same forms follow prepositions.",
+     "de": "Dieselben Formen stehen nach Präpositionen.",
+     "zh": "介词后也用这套形式。"
+    }
+   },
+   "note": {
+    "en": "After c'est … qui the verb agrees with the pronoun: c'est moi qui ai réservé.",
+    "de": "Nach c'est … qui passt sich das Verb an: c'est moi qui ai réservé.",
+    "zh": "c'est … qui 后动词随代词变位：c'est moi qui ai réservé。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR14",
+   "label": "ils se parlent",
+   "gist": {
+    "en": "With a plural subject, se can mean “each other”.",
+    "de": "Im Plural kann se „einander“ heißen.",
+    "zh": "复数主语时，se 可表示“互相”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     },
+     {
+      "tl": "se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical: se parler, s'écrire, se connaître",
+     "de": "Typisch: se parler, s'écrire, se connaître",
+     "zh": "常见：se parler、s'écrire、se connaître"
+    },
+    {
+     "en": "on se … means “we … each other” in speech",
+     "de": "on se … heißt gesprochen „wir … uns“",
+     "zh": "口语中 on se… 表示“我们互相…”"
+    },
+    {
+     "en": "To be clear add l'un l'autre",
+     "de": "Eindeutig mit l'un l'autre",
+     "zh": "要明确可加 l'un l'autre"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR14#2",
+     "tl": "Les deux pays se parlent de nouveau après des mois de tension.",
+     "tr": {
+      "en": "The two countries are talking to each other again after months of tension.",
+      "de": "Die beiden Länder sprechen nach Monaten der Spannung wieder miteinander.",
+      "zh": "经过数月紧张关系后，两国重新开始对话。"
+     },
+     "clip": "021c5dd9a93736f6f92e6db128208c2f"
+    },
+    {
+     "ctx": "fr.gram.PR14#3",
+     "tl": "Mes parents s'écrivent encore des lettres après quarante ans de mariage.",
+     "tr": {
+      "en": "My parents still write letters to each other after forty years of marriage.",
+      "de": "Meine Eltern schreiben sich nach vierzig Jahren Ehe immer noch Briefe.",
+      "zh": "我父母结婚四十年了，还在互相写信。"
+     },
+     "clip": "3c92ec0a543bae5821e28b502634197a"
+    },
+    {
+     "ctx": "fr.gram.PR14#4",
+     "tl": "Avec Clara, on se téléphone tous les dimanches soir.",
+     "tr": {
+      "en": "Clara and I phone each other every Sunday evening.",
+      "de": "Clara und ich telefonieren jeden Sonntagabend miteinander.",
+      "zh": "我和克拉拉每周日晚上都通电话。"
+     },
+     "clip": "d28f7a3fa632710c57d65f03a807a7c6"
+    }
+   ],
+   "match": [
+    "(se |s['’]|nous nous)"
+   ],
+   "mistake": {
+    "wrong": "Nous connaissons depuis l'école.",
+    "right": "Nous nous connaissons depuis l'école.",
+    "why": {
+     "en": "“Each other” needs the second nous.",
+     "de": "„Uns/einander“ braucht das zweite nous.",
+     "zh": "表示“互相”要加第二个 nous。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF029",
+    "label": "je me lève",
+    "text": {
+     "en": "Same form, but there the action is on oneself.",
+     "de": "Gleiche Form, aber dort an sich selbst.",
+     "zh": "形式相同，但那里动作指向自己。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR10",
+   "label": "à lui / y · de lui / en",
+   "gist": {
+    "en": "After à or de, people and things take different pronouns.",
+    "de": "Nach à oder de: Personen anders als Sachen.",
+    "zh": "à、de 后，指人和指物用不同代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "penser à"
+     },
+     {
+      "tl": "lui / elle"
+     }
+    ],
+    [
+     {
+      "tl": "y"
+     },
+     {
+      "tl": "penser"
+     }
+    ],
+    [
+     {
+      "tl": "parler de"
+     },
+     {
+      "tl": "lui / elle"
+     }
+    ],
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "tl": "parler"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Things: j'y pense, j'en parle",
+     "de": "Sachen: j'y pense, j'en parle",
+     "zh": "指物：j'y pense、j'en parle"
+    },
+    {
+     "en": "People: je pense à elle, je parle d'eux",
+     "de": "Personen: je pense à elle, je parle d'eux",
+     "zh": "指人：je pense à elle、je parle d'eux"
+    },
+    {
+     "en": "Also: se méfier de lui, tenir à elle",
+     "de": "Ebenso: se méfier de lui, tenir à elle",
+     "zh": "同类：se méfier de lui、tenir à elle"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR10#1",
+     "tl": "Ce manteau ? J'y pense depuis une semaine.",
+     "tr": {
+      "en": "That coat? I've been thinking about it for a week.",
+      "de": "Dieser Mantel? Ich denke seit einer Woche daran.",
+      "zh": "那件大衣？我已经想了一个星期了。"
+     },
+     "clip": "3d008948d135105721cacbafb70f2d98"
+    },
+    {
+     "ctx": "fr.gram.PR10#2",
+     "tl": "Mes parents à la montagne ? Je pense souvent à eux quand il neige.",
+     "tr": {
+      "en": "My parents in the mountains? I often think of them when it snows.",
+      "de": "Meine Eltern in den Bergen? Ich denke oft an sie, wenn es schneit.",
+      "zh": "我在山里的父母？下雪时我常常想起他们。"
+     },
+     "clip": "50424c83614a31d168d88fad9890841f"
+    },
+    {
+     "ctx": "fr.gram.PR10#3",
+     "tl": "La nouvelle maire ? Les habitants parlent beaucoup d'elle.",
+     "tr": {
+      "en": "The new mayor? The residents talk about her a lot.",
+      "de": "Die neue Bürgermeisterin? Die Einwohner sprechen viel über sie.",
+      "zh": "新市长？居民们经常谈论她。"
+     },
+     "clip": "3d82c1f32c5ac241b72e9e94bec2a9e5"
+    }
+   ],
+   "match": [
+    "(j['’]y |à eux|d['’]elle)"
+   ],
+   "mistake": {
+    "wrong": "Mes parents ? J'y pense souvent.",
+    "right": "Mes parents ? Je pense souvent à eux.",
+    "why": {
+     "en": "penser à a person takes à + eux, not y.",
+     "de": "Bei Personen steht à eux, nicht y.",
+     "zh": "指人时用 à eux，不用 y。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR01",
+    "label": "lui parler",
+    "text": {
+     "en": "parler à is different: there lui goes before the verb.",
+     "de": "parler à ist anders: da steht lui vor dem Verb.",
+     "zh": "parler à 不同：用 lui 放在动词前。"
+    }
+   },
+   "note": {
+    "en": "In speech, en and even y for people can be heard; in writing keep à lui, de lui.",
+    "de": "Gesprochen hört man en, sogar y, auch für Personen; schriftlich besser à lui, de lui.",
+    "zh": "口语里偶尔用 en、y 指人；书面语仍用 à lui、de lui。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR11",
+   "label": "je n'ai pas pu le faire",
+   "gist": {
+    "en": "With modals, even in the past, the pronoun stays by the infinitive.",
+    "de": "Bei Modalverben bleibt das Pronomen beim Infinitiv.",
+    "zh": "有情态动词时（含过去时），代词仍挨着原形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "modal",
+       "de": "Modalverb",
+       "zh": "情态动词"
+      }
+     },
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je n'ai pas pu"
+     },
+     {
+      "tl": "le"
+     },
+     {
+      "tl": "faire"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Negation surrounds the first verb: je ne peux pas le faire",
+     "de": "Verneinung um das erste Verb: je ne peux pas le faire",
+     "zh": "否定词围住第一个动词：je ne peux pas le faire"
+    },
+    {
+     "en": "In compound tenses: j'ai voulu le voir",
+     "de": "In zusammengesetzten Zeiten: j'ai voulu le voir",
+     "zh": "复合时态：j'ai voulu le voir"
+    },
+    {
+     "en": "Also with aller: nous allons l'étudier",
+     "de": "Auch mit aller: nous allons l'étudier",
+     "zh": "aller 后同样：nous allons l'étudier"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR11#1",
+     "tl": "J'ai oublié mon passeport, je dois le chercher à l'hôtel.",
+     "tr": {
+      "en": "I forgot my passport, I have to go and get it at the hotel.",
+      "de": "Ich habe meinen Pass vergessen, ich muss ihn im Hotel holen.",
+      "zh": "我忘带护照了，得回酒店去拿。"
+     },
+     "clip": "728eb7bd2a39a4fb460f58660f1cb192"
+    },
+    {
+     "ctx": "fr.gram.PR11#4",
+     "tl": "Le nouveau morceau ? On n'a pas pu le répéter hier.",
+     "tr": {
+      "en": "The new piece? We couldn't rehearse it yesterday.",
+      "de": "Das neue Stück? Wir konnten es gestern nicht proben.",
+      "zh": "新曲子？我们昨天没能排练。"
+     },
+     "clip": "3e3ad22208862e2aca19e27a1a29966a"
+    },
+    {
+     "ctx": "fr.gram.PR11#5",
+     "tl": "Nous avons bien reçu votre devis et nous allons l'étudier rapidement.",
+     "tr": {
+      "en": "We have received your quote and will study it promptly.",
+      "de": "Wir haben Ihr Angebot erhalten und werden es zügig prüfen.",
+      "zh": "我们已收到您的报价，会尽快研究。"
+     },
+     "clip": "1bf9094d7fa1a0344b312af5dac35e77"
+    }
+   ],
+   "match": [
+    "(le|l['’])"
+   ],
+   "mistake": {
+    "wrong": "On n'a pas le pu répéter.",
+    "right": "On n'a pas pu le répéter.",
+    "why": {
+     "en": "le belongs to répéter, so it stands right before it.",
+     "de": "le gehört zu répéter und steht direkt davor.",
+     "zh": "le 属于 répéter，应紧放在它前面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF034",
+    "label": "je ne l'ai pas vu",
+    "text": {
+     "en": "Without an infinitive, the pronoun goes before avoir.",
+     "de": "Ohne Infinitiv steht es vor avoir.",
+     "zh": "没有原形时，代词放在 avoir 前。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR12",
+   "label": "je le sais",
+   "gist": {
+    "en": "le can stand for a whole idea or an adjective.",
+    "de": "le kann für einen ganzen Gedanken oder ein Adjektiv stehen.",
+    "zh": "le 可代替整句意思或形容词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "An idea: Il part. — Je le sais.",
+     "de": "Ein Sachverhalt: Il part. — Je le sais.",
+     "zh": "代替一件事：Il part. — Je le sais."
+    },
+    {
+     "en": "An adjective: Tu es prête ? — Je le suis.",
+     "de": "Ein Adjektiv: Tu es prête ? — Je le suis.",
+     "zh": "代替形容词：Tu es prête ? — Je le suis."
+    },
+    {
+     "en": "This le never changes for gender or number",
+     "de": "Dieses le bleibt immer gleich",
+     "zh": "这个 le 不随性、数变化"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR12#1",
+     "tl": "Il va neiger demain, la météo l'a annoncé ce matin.",
+     "tr": {
+      "en": "It's going to snow tomorrow; the forecast said so this morning.",
+      "de": "Morgen wird es schneien, der Wetterbericht hat es heute Morgen angekündigt.",
+      "zh": "明天会下雪，今天早上天气预报说了。"
+     },
+     "clip": "0208f2a7244f4ff7e70513d4f55aefaa"
+    },
+    {
+     "ctx": "fr.gram.PR12#2",
+     "tl": "Le quartier va beaucoup changer, tout le monde le sait.",
+     "tr": {
+      "en": "The neighbourhood is going to change a lot, everyone knows it.",
+      "de": "Das Viertel wird sich stark verändern, das weiß jeder.",
+      "zh": "这个街区会有很大变化，大家都知道。"
+     },
+     "clip": "051867d25f842ce4ff3983fe1b18d3be"
+    },
+    {
+     "ctx": "fr.gram.PR12#3",
+     "tl": "Tu peux livrer vendredi ? Je te le demande parce que c'est urgent.",
+     "tr": {
+      "en": "Can you deliver on Friday? I'm asking because it's urgent.",
+      "de": "Kannst du am Freitag liefern? Ich frage, weil es dringend ist.",
+      "zh": "你周五能送货吗？我问是因为很急。"
+     },
+     "clip": "79632af00a071cbf9b57440297161d64"
+    }
+   ],
+   "match": [
+    "(l['’]| le )"
+   ],
+   "mistake": {
+    "wrong": "Tu es prête ? — Je la suis.",
+    "right": "Tu es prête ? — Je le suis.",
+    "why": {
+     "en": "le stands for the quality “ready”, not for a woman.",
+     "de": "le steht für „bereit“, nicht für eine Frau.",
+     "zh": "le 代替“准备好”这一状态，与性别无关。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF030",
+    "label": "le = le colis",
+    "text": {
+     "en": "There le means a noun and can be la or les.",
+     "de": "Dort meint le ein Nomen und wird zu la/les.",
+     "zh": "那里 le 代替名词，可变 la、les。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR08",
+   "label": "je le fais relire",
+   "gist": {
+    "en": "With faire, laisser, voir, entendre, the pronoun goes before them.",
+    "de": "Bei faire, laisser, voir, entendre steht das Pronomen davor.",
+    "zh": "代词放在 faire、laisser、voir、entendre 之前。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "pronoun",
+       "de": "Pronomen",
+       "zh": "代词"
+      }
+     },
+     {
+      "tl": "faire / laisser / voir"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "faire + verb: have something done",
+     "de": "faire + Infinitiv: etwas machen lassen",
+     "zh": "faire + 原形：让人做某事"
+    },
+    {
+     "en": "Perception: je l'entends chanter",
+     "de": "Wahrnehmung: je l'entends chanter",
+     "zh": "感官动词：je l'entends chanter"
+    },
+    {
+     "en": "Positive command: fais-le relire",
+     "de": "Bejahter Befehl: fais-le relire",
+     "zh": "肯定命令式：fais-le relire"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR08#1",
+     "tl": "Ton rapport ? Je le fais relire par une collègue.",
+     "tr": {
+      "en": "Your report? I'm having a colleague proofread it.",
+      "de": "Dein Bericht? Ich lasse ihn von einer Kollegin gegenlesen.",
+      "zh": "你的报告？我请一位同事帮忙审阅。"
+     },
+     "clip": "27ddadb820d4f550c4c842133f0c4231"
+    },
+    {
+     "ctx": "fr.gram.PR08#3",
+     "tl": "La vendeuse la laissa essayer toutes les robes du magasin.",
+     "tr": {
+      "en": "The saleswoman let her try on all the dresses in the shop.",
+      "de": "Die Verkäuferin ließ sie alle Kleider im Laden anprobieren.",
+      "zh": "女店员让她试穿了店里所有的裙子。"
+     },
+     "clip": "1145fa5466b3051fe9e4f7b0f96f84fe"
+    },
+    {
+     "ctx": "fr.gram.PR08#4",
+     "tl": "La pluie, on l'entend tomber depuis ce matin.",
+     "tr": {
+      "en": "We've been hearing the rain fall since this morning.",
+      "de": "Den Regen hört man seit heute Morgen fallen.",
+      "zh": "从早上起就一直听到下雨声。"
+     },
+     "clip": "5596ecff11c6c0a7e3fabfb0fba7b2be"
+    }
+   ],
+   "match": [
+    "(le |la |l['’])"
+   ],
+   "mistake": {
+    "wrong": "Je fais le relire.",
+    "right": "Je le fais relire.",
+    "why": {
+     "en": "The pronoun goes before faire, not between the verbs.",
+     "de": "Das Pronomen steht vor faire, nicht dazwischen.",
+     "zh": "代词放在 faire 前，不放两个动词中间。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR02",
+    "label": "je vais le voir",
+    "text": {
+     "en": "After aller or vouloir it stays before the infinitive.",
+     "de": "Nach aller oder vouloir bleibt es beim Infinitiv.",
+     "zh": "aller、vouloir 后代词紧挨原形。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR15",
+   "label": "celui · celle · ceux",
+   "gist": {
+    "en": "“The one(s)”: point to something without repeating the noun.",
+    "de": "„Der/die (da)“: zeigen, ohne das Nomen zu wiederholen.",
+    "zh": "指代“那个”，不必重复名词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "celui"
+     },
+     {
+      "tl": "celle"
+     }
+    ],
+    [
+     {
+      "tl": "ceux"
+     },
+     {
+      "tl": "celles"
+     }
+    ],
+    [
+     {
+      "tl": "celui"
+     },
+     {
+      "tl": "-ci / -là"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Never alone: add -ci, -là, qui, que or de",
+     "de": "Nie allein: mit -ci, -là, qui, que oder de",
+     "zh": "不能单用，后接 -ci、-là、qui、que 或 de"
+    },
+    {
+     "en": "Gender and number follow the noun",
+     "de": "Genus und Zahl richten sich nach dem Nomen",
+     "zh": "性数跟所指名词一致"
+    },
+    {
+     "en": "Owner: celui de ta sœur = your sister's",
+     "de": "Besitz: celui de ta sœur = das deiner Schwester",
+     "zh": "所属：celui de ta sœur = 你姐姐的那个"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR15#1",
+     "tl": "De tous les films de la soirée, c'est celui que j'ai préféré.",
+     "tr": {
+      "en": "Of all the films that evening, that's the one I liked best.",
+      "de": "Von allen Filmen des Abends ist das der, der mir am besten gefallen hat.",
+      "zh": "那晚所有电影中，这部是我最喜欢的。"
+     },
+     "clip": "0d11c1f9c64db2ffc3b96f50fa27ab9d"
+    },
+    {
+     "ctx": "fr.gram.PR15#3",
+     "tl": "Cette version est meilleure que celle de l'an dernier.",
+     "tr": {
+      "en": "This version is better than last year's.",
+      "de": "Diese Version ist besser als die vom letzten Jahr.",
+      "zh": "这个版本比去年的好。"
+     },
+     "clip": "a708bc2c087daea471671afe75e619b4"
+    },
+    {
+     "ctx": "fr.gram.PR15#5",
+     "tl": "Parmi ces thés, celui-ci est le plus léger.",
+     "tr": {
+      "en": "Of these teas, this one is the lightest.",
+      "de": "Von diesen Tees ist dieser hier der leichteste.",
+      "zh": "这几种茶中，这款最清淡。"
+     },
+     "clip": "f0a0ed3872a80f9b52af33403fb0e71c"
+    }
+   ],
+   "match": [
+    "(celui|celle)"
+   ],
+   "mistake": {
+    "wrong": "Celui est bon.",
+    "right": "Celui-ci est bon.",
+    "why": {
+     "en": "celui cannot stand alone; add -ci or a clause.",
+     "de": "celui steht nie allein; ergänze -ci oder einen Zusatz.",
+     "zh": "celui 不能单用，要加 -ci 或修饰语。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR17",
+    "label": "ce dernier",
+    "text": {
+     "en": "ce dernier points back to the last one named.",
+     "de": "ce dernier meint den zuletzt Genannten.",
+     "zh": "ce dernier 指最后提到的那个。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR17",
+   "label": "ce dernier · celui-ci",
+   "gist": {
+    "en": "Point back to a person or thing just named, without doubt.",
+    "de": "Eindeutig auf eben Genanntes zurückverweisen.",
+    "zh": "清楚地回指刚提到的人或物。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce dernier"
+     },
+     {
+      "tl": "cette dernière"
+     }
+    ],
+    [
+     {
+      "tl": "le premier"
+     },
+     {
+      "tl": "le second"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After two names, ce dernier means the second",
+     "de": "Nach zwei Namen meint ce dernier den zweiten",
+     "zh": "提到两个时，ce dernier 指后者"
+    },
+    {
+     "en": "celui-ci works the same way in writing",
+     "de": "celui-ci geht schriftlich genauso",
+     "zh": "书面语中 celui-ci 用法相同"
+    },
+    {
+     "en": "Use it where il could mean either one",
+     "de": "Nutze es, wenn il zweideutig wäre",
+     "zh": "当 il 指代不明时使用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR17#1",
+     "tl": "Mon frère a invité notre cousin; ce dernier arrivera samedi soir.",
+     "tr": {
+      "en": "My brother invited our cousin; the latter will arrive on Saturday evening.",
+      "de": "Mein Bruder hat unseren Cousin eingeladen; dieser kommt am Samstagabend an.",
+      "zh": "我哥哥邀请了我们的表弟；表弟周六晚上到。"
+     },
+     "clip": "5b8df9f53272db66957f5263af942b3b"
+    },
+    {
+     "ctx": "fr.gram.PR17#3",
+     "tl": "J'ai appelé le docteur et sa remplaçante, mais cette dernière était en congé.",
+     "tr": {
+      "en": "I called the doctor and the locum, but the latter was on leave.",
+      "de": "Ich habe den Arzt und die Vertreterin angerufen, aber Letztere war im Urlaub.",
+      "zh": "我给医生和他的代班医生都打了电话，但代班医生在休假。"
+     },
+     "clip": "ca82b916d3d0e4c18e771c1ba6c8d1ba"
+    },
+    {
+     "ctx": "fr.gram.PR17#4",
+     "tl": "L'acheteur contacta le service client; celui-ci lui proposa un remboursement.",
+     "tr": {
+      "en": "The buyer contacted customer service; it offered him a refund.",
+      "de": "Der Käufer kontaktierte den Kundenservice; dieser bot ihm eine Erstattung an.",
+      "zh": "买家联系了客服；客服向他提出退款。"
+     },
+     "clip": "db18791cc8e929d1fcbf5bce78ef7f64"
+    }
+   ],
+   "match": [
+    "(ce dernier|cette dernière|celui-ci)"
+   ],
+   "mistake": {
+    "wrong": "J'ai parlé à Marc et à Julie ; ce dernier était contente.",
+    "right": "J'ai parlé à Marc et à Julie ; cette dernière était contente.",
+    "why": {
+     "en": "The last one named is Julie, so the feminine: cette dernière.",
+     "de": "Zuletzt genannt ist Julie, also feminin: cette dernière.",
+     "zh": "最后提到的是 Julie，要用阴性 cette dernière。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR15",
+    "label": "celui de…",
+    "text": {
+     "en": "celui with de or qui identifies; -ci points back.",
+     "de": "celui mit de oder qui bestimmt; -ci verweist zurück.",
+     "zh": "celui 接 de、qui 用于限定；-ci 用于回指。"
+    }
+   },
+   "note": {
+    "en": "These are mostly written or careful speech; in chat people just repeat the name.",
+    "de": "Eher Schriftsprache; im Gespräch wiederholt man oft den Namen.",
+    "zh": "多用于书面或正式表达；聊天时常直接重复名字。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR16",
+   "label": "le mien · la tienne",
+   "gist": {
+    "en": "“Mine, yours…”: agree with the thing owned.",
+    "de": "„Meiner, deine …“: Angleichung an den Besitz.",
+    "zh": "“我的、你的”等随所有物变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le mien"
+     },
+     {
+      "tl": "la mienne"
+     }
+    ],
+    [
+     {
+      "tl": "le tien"
+     },
+     {
+      "tl": "le sien"
+     }
+    ],
+    [
+     {
+      "tl": "le nôtre"
+     },
+     {
+      "tl": "le vôtre"
+     },
+     {
+      "tl": "le leur"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The article belongs to it: le mien",
+     "de": "Der Artikel gehört dazu: le mien",
+     "zh": "冠词是组成部分：le mien"
+    },
+    {
+     "en": "nôtre, vôtre take ô; notre, votre do not",
+     "de": "nôtre, vôtre mit ô; notre, votre ohne",
+     "zh": "nôtre、vôtre 带 ô；notre、votre 不带"
+    },
+    {
+     "en": "Also: Il est à toi ?",
+     "de": "Auch: Il est à toi ?",
+     "zh": "也可说：Il est à toi ?"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR16#1",
+     "tl": "Ce sac n'est pas le mien, il a dû être échangé à la caisse.",
+     "tr": {
+      "en": "This bag is not mine; it must have been swapped at the checkout.",
+      "de": "Diese Tasche ist nicht meine, sie muss an der Kasse vertauscht worden sein.",
+      "zh": "这个包不是我的，一定是在收银台被调换了。"
+     },
+     "clip": "c13ae8f177f448c630360d8c8e22b180"
+    },
+    {
+     "ctx": "fr.gram.PR16#2",
+     "tl": "Mon parapluie s'est cassé, alors ma sœur m'a prêté le sien.",
+     "tr": {
+      "en": "My umbrella broke, so my sister lent me hers.",
+      "de": "Mein Regenschirm ist kaputtgegangen, also hat mir meine Schwester ihren geliehen.",
+      "zh": "我的伞坏了，所以我姐姐把她的借给了我。"
+     },
+     "clip": "1651a507f585df6917c505bd03d2099e"
+    },
+    {
+     "ctx": "fr.gram.PR16#4",
+     "tl": "Votre offre est intéressante, mais la nôtre reste plus compétitive.",
+     "tr": {
+      "en": "Your offer is interesting, but ours remains more competitive.",
+      "de": "Ihr Angebot ist interessant, aber unseres bleibt wettbewerbsfähiger.",
+      "zh": "您的报价很有吸引力，但我们的仍然更有竞争力。"
+     },
+     "clip": "a21848c30299f05c9717087d331fe125"
+    }
+   ],
+   "match": [
+    "(mien|sien|nôtre|mienne)"
+   ],
+   "mistake": {
+    "wrong": "C'est ta clé ou le mien ?",
+    "right": "C'est ta clé ou la mienne ?",
+    "why": {
+     "en": "clé is feminine, so mine is la mienne.",
+     "de": "clé ist feminin, also la mienne.",
+     "zh": "clé 是阴性，所以说 la mienne。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR15",
+    "label": "celui de…",
+    "text": {
+     "en": "celui de Paul names the owner; le sien refers to him.",
+     "de": "celui de Paul nennt den Besitzer; le sien verweist.",
+     "zh": "celui de Paul 点明主人，le sien 用代词指代。"
+    }
+   },
+   "hook": {
+    "en": "le sien can be his or hers: it follows the object.",
+    "de": "le sien = seiner oder ihrer: Es zählt die Sache.",
+    "zh": "le sien 既是他的也是她的，性随物品。"
+   }
+  },
+  {
+   "unit": "fr.gram.PR13",
+   "label": "chacun · personne · rien",
+   "gist": {
+    "en": "Pronouns for people and things not named exactly.",
+    "de": "Pronomen für nicht genau benannte Personen und Dinge.",
+    "zh": "指代不确定的人或事物的代词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "chacun"
+     },
+     {
+      "slot": {
+       "en": "singular verb",
+       "de": "Verb im Singular",
+       "zh": "单数动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "personne"
+     },
+     {
+      "tl": "ne / n'"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quelqu'un · plusieurs"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "chacun = each one: verb in the singular",
+     "de": "chacun = jeder einzelne: Verb im Singular",
+     "zh": "chacun = 每一个，动词用单数"
+    },
+    {
+     "en": "personne, rien = nobody, nothing: with ne, no pas",
+     "de": "personne, rien = niemand, nichts: mit ne, ohne pas",
+     "zh": "personne、rien 配 ne，不加 pas"
+    },
+    {
+     "en": "n'importe qui = just anyone",
+     "de": "n'importe qui = irgendwer, jeder",
+     "zh": "n'importe qui = 随便谁"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR13#1",
+     "tl": "Chacun des transporteurs doit confirmer son créneau avant midi.",
+     "tr": {
+      "en": "Each of the carriers must confirm its time slot before noon.",
+      "de": "Jeder der Spediteure muss sein Zeitfenster vor Mittag bestätigen.",
+      "zh": "每家承运商都必须在中午前确认各自的时段。"
+     },
+     "clip": "ae1ec7b7d3e1e6943d4cef744440a2ec"
+    },
+    {
+     "ctx": "fr.gram.PR13#2",
+     "tl": "Personne n'a aimé le thé fumé, il était beaucoup trop fort.",
+     "tr": {
+      "en": "Nobody liked the smoked tea, it was far too strong.",
+      "de": "Niemand mochte den Rauchtee, er war viel zu stark.",
+      "zh": "没有人喜欢那款烟熏茶，味道太重了。"
+     },
+     "clip": "57a04c934b255c78d85b79cee404f4d0"
+    },
+    {
+     "ctx": "fr.gram.PR13#4",
+     "tl": "Si quelqu'un a perdu un sac noir, il peut le récupérer à l'accueil de la gare.",
+     "tr": {
+      "en": "If someone has lost a black bag, they can collect it at the station reception.",
+      "de": "Wenn jemand eine schwarze Tasche verloren hat, kann er sie am Bahnhofsempfang abholen.",
+      "zh": "如有人遗失黑色包，请到车站服务台领取。"
+     },
+     "clip": "1feae6fe23591fba1610ba1b1c5515a7"
+    }
+   ],
+   "match": [
+    "(chacun|personne|quelqu['’]un)"
+   ],
+   "mistake": {
+    "wrong": "Chacun des clients ont reçu un bon.",
+    "right": "Chacun des clients a reçu un bon.",
+    "why": {
+     "en": "The subject is chacun, one at a time: singular.",
+     "de": "Subjekt ist chacun, also Singular.",
+     "zh": "主语是 chacun，动词用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PR04",
+    "label": "il en reste plusieurs",
+    "text": {
+     "en": "With plusieurs as object, add en: j'en ai plusieurs.",
+     "de": "plusieurs als Objekt braucht en: j'en ai plusieurs.",
+     "zh": "plusieurs 作宾语时加 en：j'en ai plusieurs。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PR18",
+   "label": "Ce livre, je l'ai lu.",
+   "gist": {
+    "en": "In speech, name the topic first, then repeat it by pronoun.",
+    "de": "Gesprochen: erst das Thema, dann das Pronomen.",
+    "zh": "口语常先说话题，再用代词复指。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "topic",
+       "de": "Thema",
+       "zh": "话题"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "sentence with pronoun",
+       "de": "Satz mit Pronomen",
+       "zh": "带代词的句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Object first: Ces chaussures, je les ai achetées",
+     "de": "Objekt vorn: Ces chaussures, je les ai achetées",
+     "zh": "宾语提前：Ces chaussures, je les ai achetées"
+    },
+    {
+     "en": "Subject doubled: Mon frère, il habite à Lille",
+     "de": "Subjekt doppelt: Mon frère, il habite à Lille",
+     "zh": "主语复指：Mon frère, il habite à Lille"
+    },
+    {
+     "en": "Or at the end: Il est bon, ce thé.",
+     "de": "Oder am Ende: Il est bon, ce thé.",
+     "zh": "也可放句末：Il est bon, ce thé."
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PR18#1",
+     "tl": "Ces chaussures, je les ai achetées en solde.",
+     "tr": {
+      "en": "These shoes, I bought them in the sale.",
+      "de": "Diese Schuhe habe ich im Schlussverkauf gekauft.",
+      "zh": "这双鞋，我是打折时买的。"
+     },
+     "clip": "c4005310f8d919dcc7631789e7e6887e"
+    },
+    {
+     "ctx": "fr.gram.PR18#2",
+     "tl": "La pluie, on l'attendait depuis des semaines.",
+     "tr": {
+      "en": "The rain, we'd been waiting for it for weeks.",
+      "de": "Auf den Regen haben wir seit Wochen gewartet.",
+      "zh": "这场雨，我们盼了好几个星期了。"
+     },
+     "clip": "93421ede40a0945fe85620775b68c335"
+    },
+    {
+     "ctx": "fr.gram.PR18#4",
+     "tl": "Votre commande, nous l'avons expédiée ce matin.",
+     "tr": {
+      "en": "Your order, we shipped it this morning.",
+      "de": "Ihre Bestellung haben wir heute Morgen verschickt.",
+      "zh": "您的订单，我们今天上午已经发出了。"
+     },
+     "clip": "d741589152adfa672ca8e001f7d9054b"
+    }
+   ],
+   "match": [
+    ", (je|on|nous) "
+   ],
+   "mistake": {
+    "wrong": "Les enfants, j'ai vus.",
+    "right": "Les enfants, je les ai vus.",
+    "why": {
+     "en": "A moved object must come back as a pronoun.",
+     "de": "Ein vorgezogenes Objekt braucht ein Pronomen.",
+     "zh": "提前的宾语必须用代词复指。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "je les ai vus",
+    "text": {
+     "en": "The resumed les also makes the participle agree.",
+     "de": "Das les verlangt auch die Angleichung.",
+     "zh": "复指的 les 也使分词配合。"
+    }
+   },
+   "note": {
+    "en": "Very common in speech; neutral writing usually keeps the plain order.",
+    "de": "Gesprochen sehr häufig; neutrale Schrift behält die normale Stellung.",
+    "zh": "口语中极常见；中性书面语一般用常规语序。"
+   }
+  }
+ ]
+}

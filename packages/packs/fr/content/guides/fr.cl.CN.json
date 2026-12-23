@@ -1,0 +1,2994 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.CN",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Linking words",
+  "de": "Verbindungswörter",
+  "zh": "连接词"
+ },
+ "purpose": {
+  "en": "Connect sentences: reason, result, goal, contrast, condition and summing up.",
+  "de": "Sätze verknüpfen: Grund, Folge, Ziel, Gegensatz, Bedingung und Fazit.",
+  "zh": "连接句子：原因、结果、目的、转折、条件和总结。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Link",
+    "de": "Beziehung",
+    "zh": "关系"
+   },
+   {
+    "en": "+ sentence",
+    "de": "+ Satz",
+    "zh": "接句子"
+   },
+   {
+    "en": "+ noun / infinitive",
+    "de": "+ Nomen / Infinitiv",
+    "zh": "接名词或原形"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "cause",
+     "de": "Grund",
+     "zh": "原因"
+    },
+    {
+     "tl": "parce que · comme"
+    },
+    {
+     "tl": "à cause de · grâce à"
+    }
+   ],
+   [
+    {
+     "en": "purpose",
+     "de": "Ziel",
+     "zh": "目的"
+    },
+    {
+     "tl": "pour que + subj."
+    },
+    {
+     "tl": "pour · afin de"
+    }
+   ],
+   [
+    {
+     "en": "concession",
+     "de": "Einräumung",
+     "zh": "让步"
+    },
+    {
+     "tl": "bien que + subj."
+    },
+    {
+     "tl": "malgré"
+    }
+   ],
+   [
+    {
+     "en": "condition",
+     "de": "Bedingung",
+     "zh": "条件"
+    },
+    {
+     "tl": "à moins que + subj."
+    },
+    {
+     "tl": "à moins de"
+    }
+   ],
+   [
+    {
+     "en": "contrast",
+     "de": "Gegensatz",
+     "zh": "对比"
+    },
+    {
+     "tl": "tandis que"
+    },
+    {
+     "tl": "contrairement à"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF044",
+   "label": "mais · et · ou",
+   "gist": {
+    "en": "Join words and sentences: but, and, or.",
+    "de": "Wörter und Sätze verbinden: aber, und, oder.",
+    "zh": "连接词语和句子：但是、和、或者。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "et"
+     },
+     {
+      "tl": "B"
+     }
+    ],
+    [
+     {
+      "tl": "A"
+     },
+     {
+      "tl": "ou"
+     },
+     {
+      "tl": "B"
+     }
+    ],
+    [
+     {
+      "tl": "ne … pas A"
+     },
+     {
+      "tl": "mais"
+     },
+     {
+      "tl": "B"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "mais covers both “but” and “but rather”",
+     "de": "mais heißt „aber“ und auch „sondern“",
+     "zh": "mais 既是“但是”，也是“而是”"
+    },
+    {
+     "en": "ou offers a choice: le train ou l'avion",
+     "de": "ou stellt zur Wahl: le train ou l'avion",
+     "zh": "ou 表示选择：le train ou l'avion"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF044#1",
+     "tl": "Le camion est parti ce matin, mais il arrive seulement demain.",
+     "tr": {
+      "en": "The truck left this morning, but it will only arrive tomorrow.",
+      "de": "Der Lkw ist heute Morgen abgefahren, kommt aber erst morgen an.",
+      "zh": "卡车今天早上出发了，但明天才到。"
+     },
+     "clip": "be6a4a821dbecdc711428a6cf4f6cc8d"
+    },
+    {
+     "ctx": "fr.gram.FF044#3",
+     "tl": "Je prends le train ou l'avion pour Bordeaux ? Je ne sais pas encore.",
+     "tr": {
+      "en": "Shall I take the train or the plane to Bordeaux? I don't know yet.",
+      "de": "Nehme ich den Zug oder das Flugzeug nach Bordeaux? Ich weiß es noch nicht.",
+      "zh": "我去波尔多是坐火车还是坐飞机？我还没决定。"
+     },
+     "clip": "76d76f96834d891b710e8d702535ce44"
+    },
+    {
+     "ctx": "fr.gram.FF044#4",
+     "tl": "Mesdames et messieurs, ce train ne va pas à Nice, mais à Marseille.",
+     "tr": {
+      "en": "Ladies and gentlemen, this train is not going to Nice but to Marseille.",
+      "de": "Meine Damen und Herren, dieser Zug fährt nicht nach Nizza, sondern nach Marseille.",
+      "zh": "女士们先生们，本次列车不去尼斯，而是开往马赛。"
+     },
+     "clip": "acec169d3ef2e946263945c966750300"
+    }
+   ],
+   "match": [
+    "\\b(mais|et|ou)\\b"
+   ],
+   "mistake": {
+    "wrong": "Ce train ne va pas à Nice, sinon à Marseille.",
+    "right": "Ce train ne va pas à Nice, mais à Marseille.",
+    "why": {
+     "en": "After a “not”, the correction comes with mais.",
+     "de": "Nach einer Verneinung leitet mais das „sondern“ ein.",
+     "zh": "否定之后的“而是”用 mais。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF046",
+    "label": "donc, alors",
+    "text": {
+     "en": "mais sets something against it; donc draws a result.",
+     "de": "mais setzt etwas dagegen, donc zieht eine Folgerung.",
+     "zh": "mais 表转折，donc 表结果。"
+    }
+   },
+   "note": {
+    "en": "ou without an accent is “or”; où with an accent is “where”.",
+    "de": "ou ohne Akzent heißt „oder“, où mit Akzent „wo“.",
+    "zh": "ou 不带符号是“或者”，où 带符号是“哪里”。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF045",
+   "label": "pourquoi ? – parce que",
+   "gist": {
+    "en": "Ask for a reason and give it.",
+    "de": "Nach dem Grund fragen und ihn nennen.",
+    "zh": "询问原因并回答。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pourquoi"
+     },
+     {
+      "slot": {
+       "en": "question",
+       "de": "Frage",
+       "zh": "问句"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "pourquoi est-ce que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "tl": "parce que"
+     },
+     {
+      "slot": {
+       "en": "subject + verb",
+       "de": "Subjekt + Verb",
+       "zh": "主语 + 动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Word order after parce que is normal: the verb does not move",
+     "de": "Nach parce que bleibt die Wortstellung wie im Hauptsatz",
+     "zh": "parce que 后语序不变，和主句一样"
+    },
+    {
+     "en": "Before a vowel: parce qu'il, parce qu'elle",
+     "de": "Vor Vokal: parce qu'il, parce qu'elle",
+     "zh": "元音前缩合：parce qu'il、parce qu'elle"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF045#2",
+     "tl": "La livraison est en retard parce que la route est fermée.",
+     "tr": {
+      "en": "The delivery is late because the road is closed.",
+      "de": "Die Lieferung verspätet sich, weil die Straße gesperrt ist.",
+      "zh": "送货晚了，因为道路封闭了。"
+     },
+     "clip": "36daff1587cedae782d6e7302abbd4a8"
+    },
+    {
+     "ctx": "fr.gram.FF045#3",
+     "tl": "Pourquoi tu ajoutes du lait ? Ce thé est déjà doux.",
+     "tr": {
+      "en": "Why are you adding milk? This tea is already mild.",
+      "de": "Warum gibst du Milch dazu? Dieser Tee ist schon mild.",
+      "zh": "你为什么加牛奶？这茶已经很柔和了。"
+     },
+     "clip": "679b11e005bacd296f40a1b3974ad594"
+    },
+    {
+     "ctx": "fr.gram.FF045#7",
+     "tl": "Pourquoi est-ce que le magasin est fermé aujourd'hui?",
+     "tr": {
+      "en": "Why is the shop closed today?",
+      "de": "Warum ist der Laden heute geschlossen?",
+      "zh": "这家店今天为什么关门？"
+     },
+     "clip": "10e39ac3413d242676ad9d998fe2aa44"
+    }
+   ],
+   "match": [
+    "(parce qu|[Pp]ourquoi)"
+   ],
+   "mistake": {
+    "wrong": "Il reste à la maison parce qu'il malade est.",
+    "right": "Il reste à la maison parce qu'il est malade.",
+    "why": {
+     "en": "The verb stays right after the subject.",
+     "de": "Das Verb steht direkt nach dem Subjekt.",
+     "zh": "动词紧跟在主语后面。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN01",
+    "label": "car, puisque, comme",
+    "text": {
+     "en": "Other “because” words differ in style and position.",
+     "de": "Andere Begründungswörter unterscheiden sich in Stil und Stellung.",
+     "zh": "其他表原因的词在语体和位置上不同。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF046",
+   "label": "alors · donc · puis · ensuite",
+   "gist": {
+    "en": "Say what follows: as a result, or next in time.",
+    "de": "Sagen, was folgt: als Ergebnis oder zeitlich danach.",
+    "zh": "说明接下来的事：是结果，还是先后顺序。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "donc / alors"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "step 1",
+       "de": "Schritt 1",
+       "zh": "第一步"
+      }
+     },
+     {
+      "tl": "puis / ensuite"
+     },
+     {
+      "slot": {
+       "en": "step 2",
+       "de": "Schritt 2",
+       "zh": "第二步"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Result: donc, alors = so",
+     "de": "Folge: donc, alors = also",
+     "zh": "结果：donc、alors 是“所以”"
+    },
+    {
+     "en": "Order in time: puis, ensuite = then",
+     "de": "Reihenfolge: puis, ensuite = dann",
+     "zh": "时间顺序：puis、ensuite 是“然后”"
+    },
+    {
+     "en": "alors is the more spoken one",
+     "de": "alors klingt gesprochener",
+     "zh": "alors 更口语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF046#1",
+     "tl": "Le docteur est absent jeudi, alors je prends rendez-vous vendredi.",
+     "tr": {
+      "en": "The doctor is away on Thursday, so I'm booking for Friday.",
+      "de": "Der Arzt ist am Donnerstag nicht da, also nehme ich einen Termin am Freitag.",
+      "zh": "医生星期四不在，所以我预约了星期五。"
+     },
+     "clip": "7af31a6e490d429a11156efbef0e58d6"
+    },
+    {
+     "ctx": "fr.gram.FF046#2",
+     "tl": "La batterie tient deux jours, donc je suis contente.",
+     "tr": {
+      "en": "The battery lasts two days, so I'm happy.",
+      "de": "Der Akku hält zwei Tage, also bin ich zufrieden.",
+      "zh": "电池能用两天，所以我很满意。"
+     },
+     "clip": "bae7f89a5b1dde555415ca9b38a0bf93"
+    },
+    {
+     "ctx": "fr.gram.FF046#3",
+     "tl": "Le camion charge les palettes, puis il part vers Lyon.",
+     "tr": {
+      "en": "The truck loads the pallets, then it leaves for Lyon.",
+      "de": "Der Lkw lädt die Paletten, dann fährt er Richtung Lyon.",
+      "zh": "卡车装好托盘，然后开往里昂。"
+     },
+     "clip": "5b56769a3473a5a4040769f2692929b9"
+    }
+   ],
+   "match": [
+    "\\b(alors|donc|puis|ensuite)\\b"
+   ],
+   "mistake": {
+    "wrong": "D'abord on chauffe l'eau, donc on ajoute le thé.",
+    "right": "D'abord on chauffe l'eau, puis on ajoute le thé.",
+    "why": {
+     "en": "This is the next step, not a result: puis.",
+     "de": "Das ist der nächste Schritt, keine Folge: puis.",
+     "zh": "这是下一步而不是结果，用 puis。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF047",
+    "label": "d'abord … enfin",
+    "text": {
+     "en": "Those words lay out a whole sequence, start to end.",
+     "de": "Diese Wörter gliedern eine ganze Abfolge vom Anfang bis Ende.",
+     "zh": "那一组词把整个过程从头到尾排出来。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF047",
+   "label": "d'abord · ensuite · avant de",
+   "gist": {
+    "en": "Put events in order.",
+    "de": "Ereignisse in eine Reihenfolge bringen.",
+    "zh": "按先后顺序叙述事情。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "d'abord"
+     },
+     {
+      "tl": "ensuite / puis"
+     },
+     {
+      "tl": "enfin"
+     }
+    ],
+    [
+     {
+      "tl": "avant de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "après"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "d'abord = first, enfin = finally",
+     "de": "d'abord = zuerst, enfin = schließlich",
+     "zh": "d'abord 是“首先”，enfin 是“最后”"
+    },
+    {
+     "en": "Before doing something: avant de partir",
+     "de": "Bevor man etwas tut: avant de partir",
+     "zh": "做某事之前：avant de partir"
+    },
+    {
+     "en": "After something: après trois semaines",
+     "de": "Nach etwas: après trois semaines",
+     "zh": "某事之后：après trois semaines"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF047#3",
+     "tl": "On mange au restaurant, puis on va au cinéma et enfin on rentre à pied.",
+     "tr": {
+      "en": "We eat at the restaurant, then we go to the cinema and finally we walk home.",
+      "de": "Wir essen im Restaurant, dann gehen wir ins Kino und schließlich laufen wir nach Hause.",
+      "zh": "我们先在餐厅吃饭，再去看电影，最后走路回家。"
+     },
+     "clip": "ac98bb780e80ec9e2ab370882fbfca11"
+    },
+    {
+     "ctx": "fr.gram.FF047#4",
+     "tl": "Appelle le cabinet avant de partir, il ferme tôt.",
+     "tr": {
+      "en": "Call the surgery before you leave, it closes early.",
+      "de": "Ruf die Praxis an, bevor du losgehst, sie schließt früh.",
+      "zh": "出门前先给诊所打个电话，那里关门早。"
+     },
+     "clip": "406e806b24c1888f6b8eb2951ab65d36"
+    },
+    {
+     "ctx": "fr.gram.FF047#5",
+     "tl": "Après trois semaines d'utilisation, je suis très satisfait de cet aspirateur.",
+     "tr": {
+      "en": "After three weeks of use, I am very satisfied with this vacuum cleaner.",
+      "de": "Nach drei Wochen Nutzung bin ich mit diesem Staubsauger sehr zufrieden.",
+      "zh": "使用三周后，我对这台吸尘器非常满意。"
+     },
+     "clip": "2632d8cd895edb4c8ed97de2b16e486c"
+    }
+   ],
+   "match": [
+    "([Dd]'abord|ensuite|puis|enfin|avant de|[Aa]près)"
+   ],
+   "mistake": {
+    "wrong": "Appelle le cabinet avant partir.",
+    "right": "Appelle le cabinet avant de partir.",
+    "why": {
+     "en": "Before an infinitive, avant needs de.",
+     "de": "Vor einem Infinitiv braucht avant ein de.",
+     "zh": "动词原形前 avant 要带 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF046",
+    "label": "donc",
+    "text": {
+     "en": "donc is not “then” in time; it gives a result.",
+     "de": "donc meint kein zeitliches „dann“, sondern eine Folge.",
+     "zh": "donc 不是时间上的“然后”，而是“所以”。"
+    }
+   },
+   "note": {
+    "en": "“After doing” takes a past infinitive: après avoir mangé.",
+    "de": "„Nachdem man etwas getan hat“: après avoir mangé.",
+    "zh": "“做完之后”用不定式过去时：après avoir mangé。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF048",
+   "label": "pour + infinitif",
+   "gist": {
+    "en": "Say what you do something for.",
+    "de": "Sagen, wozu man etwas tut.",
+    "zh": "说明做某事的目的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行为"
+      }
+     },
+     {
+      "tl": "pour"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pour = in order to",
+     "de": "pour = um … zu",
+     "zh": "pour 是“为了”"
+    },
+    {
+     "en": "Usually the same person acts in both parts",
+     "de": "Meist handelt in beiden Teilen dieselbe Person",
+     "zh": "前后两部分通常是同一个人做"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF048#1",
+     "tl": "Nous chauffons la théière pour garder le thé chaud plus longtemps.",
+     "tr": {
+      "en": "We warm the teapot to keep the tea hot for longer.",
+      "de": "Wir wärmen die Teekanne vor, um den Tee länger warm zu halten.",
+      "zh": "我们先温壶，让茶保温更久。"
+     },
+     "clip": "7c708f0481bc987564817445dff38689"
+    },
+    {
+     "ctx": "fr.gram.FF048#2",
+     "tl": "J'ai pris le train de nuit pour économiser une nuit d'hôtel.",
+     "tr": {
+      "en": "I took the night train to save a night in a hotel.",
+      "de": "Ich habe den Nachtzug genommen, um eine Hotelnacht zu sparen.",
+      "zh": "我坐了夜车，省下一晚的酒店钱。"
+     },
+     "clip": "8bdfd2c9ef3198605d629a21733db4ab"
+    },
+    {
+     "ctx": "fr.gram.FF048#4",
+     "tl": "Elle téléphone au service client pour demander un remboursement.",
+     "tr": {
+      "en": "She phones customer service to ask for a refund.",
+      "de": "Sie ruft den Kundendienst an, um eine Rückerstattung zu verlangen.",
+      "zh": "她打电话给客服要求退款。"
+     },
+     "clip": "147d62efbac3b8d141a087ce53ed2ab1"
+    }
+   ],
+   "match": [
+    "\\bpour\\b"
+   ],
+   "mistake": {
+    "wrong": "Je téléphone pour de demander un remboursement.",
+    "right": "Je téléphone pour demander un remboursement.",
+    "why": {
+     "en": "The infinitive follows pour directly.",
+     "de": "Nach pour folgt direkt der Infinitiv.",
+     "zh": "pour 后直接接动词原形。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN04",
+    "label": "pour que + subjonctif",
+    "text": {
+     "en": "If someone else is to act, use pour que + subjunctive.",
+     "de": "Soll jemand anderes handeln, braucht es pour que + Subjonctif.",
+     "zh": "如果是另一个人做，要用 pour que + 虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF049",
+   "label": "quand · pendant que · si",
+   "gist": {
+    "en": "Set the frame: when, while or if, in the present.",
+    "de": "Den Rahmen setzen: wenn, während oder falls, im Präsens.",
+    "zh": "用现在时交代“当、在……时、如果”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "quand / pendant que"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "quand: when, every time it happens",
+     "de": "quand: wenn, jedes Mal",
+     "zh": "quand：每当……"
+    },
+    {
+     "en": "pendant que: two things at the same time",
+     "de": "pendant que: zwei Dinge gleichzeitig",
+     "zh": "pendant que：两件事同时进行"
+    },
+    {
+     "en": "si: only if that is the case",
+     "de": "si: nur falls das zutrifft",
+     "zh": "si：如果是这样的话"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF049#2",
+     "tl": "Pendant que l'eau chauffe, la vendeuse nous présente trois thés verts.",
+     "tr": {
+      "en": "While the water heats up, the saleswoman shows us three green teas.",
+      "de": "Während das Wasser heiß wird, stellt uns die Verkäuferin drei grüne Tees vor.",
+      "zh": "水烧着的时候，店员给我们介绍了三种绿茶。"
+     },
+     "clip": "1becb3e99306b0692853d7641411e862"
+    },
+    {
+     "ctx": "fr.gram.FF049#4",
+     "tl": "Si votre train a du retard, vous pouvez demander un remboursement.",
+     "tr": {
+      "en": "If your train is late, you can ask for a refund.",
+      "de": "Wenn Ihr Zug Verspätung hat, können Sie eine Erstattung verlangen.",
+      "zh": "如果您的列车晚点，您可以申请退款。"
+     },
+     "clip": "0060554e51a1ce77ef6ca017e1a418ef"
+    },
+    {
+     "ctx": "fr.gram.FF049#5",
+     "tl": "Quand je commande en ligne, mon colis arrive toujours en retard!",
+     "tr": {
+      "en": "Whenever I order online, my parcel always arrives late!",
+      "de": "Immer wenn ich online bestelle, kommt mein Paket zu spät!",
+      "zh": "每次我网上下单，包裹总是迟到！"
+     },
+     "clip": "22bf7881a964a421b7c79ad0f4d06220"
+    }
+   ],
+   "match": [
+    "([Qq]uand|[Pp]endant qu|\\b[Ss]i )"
+   ],
+   "mistake": {
+    "wrong": "Pendant l'eau chauffe, je prépare les tasses.",
+    "right": "Pendant que l'eau chauffe, je prépare les tasses.",
+    "why": {
+     "en": "Before a sentence use pendant que; pendant alone takes a noun.",
+     "de": "Vor einem Satz steht pendant que; pendant allein nur vor Nomen.",
+     "zh": "后接句子要用 pendant que；单独的 pendant 接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FU03",
+    "label": "quand + futur",
+    "text": {
+     "en": "For one event still to come, French says quand tu arriveras.",
+     "de": "Für ein einzelnes künftiges Ereignis heißt es quand tu arriveras.",
+     "zh": "说将来某一次的事，要用 quand tu arriveras。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN01",
+   "label": "comme · puisque · car",
+   "gist": {
+    "en": "Give a reason in the right place and style.",
+    "de": "Gründe an der passenden Stelle und im passenden Ton nennen.",
+    "zh": "按位置和语体选择表原因的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Comme"
+     },
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "puisque"
+     },
+     {
+      "slot": {
+       "en": "known reason",
+       "de": "bekannter Grund",
+       "zh": "已知原因"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "陈述"
+      }
+     },
+     {
+      "tl": ", car"
+     },
+     {
+      "slot": {
+       "en": "explanation",
+       "de": "Erklärung",
+       "zh": "解释"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "comme opens the sentence",
+     "de": "comme steht am Satzanfang",
+     "zh": "comme 放在句首"
+    },
+    {
+     "en": "puisque: the listener already knows the reason",
+     "de": "puisque: Den Grund kennt das Gegenüber schon",
+     "zh": "puisque：对方已经知道的理由"
+    },
+    {
+     "en": "car explains after a comma and sounds written",
+     "de": "car begründet nach Komma und klingt schriftlich",
+     "zh": "car 跟在逗号后，偏书面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN01#1",
+     "tl": "Comme il faisait très beau, nous avons mangé dehors.",
+     "tr": {
+      "en": "As the weather was lovely, we ate outside.",
+      "de": "Da das Wetter sehr schön war, haben wir draußen gegessen.",
+      "zh": "因为天气很好，我们在外面吃了饭。"
+     },
+     "clip": "26f05467fb2102cb0b02fbfc90c17596"
+    },
+    {
+     "ctx": "fr.gram.CN01#2",
+     "tl": "Puisque tu habites à côté, tu peux arroser mes plantes ce week-end ?",
+     "tr": {
+      "en": "Since you live next door, can you water my plants this weekend?",
+      "de": "Da du ja nebenan wohnst, kannst du dieses Wochenende meine Pflanzen gießen?",
+      "zh": "既然你就住在隔壁，这个周末能帮我浇花吗？"
+     },
+     "clip": "6e2cf51a411d9794d7475f3c78b57263"
+    },
+    {
+     "ctx": "fr.gram.CN01#3",
+     "tl": "Nous devons reporter la livraison, car notre transporteur est en grève cette semaine.",
+     "tr": {
+      "en": "We have to postpone the delivery, as our carrier is on strike this week.",
+      "de": "Wir müssen die Lieferung verschieben, denn unser Spediteur streikt diese Woche.",
+      "zh": "我们不得不推迟交货，因为我们的承运商本周罢工。"
+     },
+     "clip": "9f5034a05e70128e2b7062be0a0067a6"
+    }
+   ],
+   "match": [
+    "([Cc]omme |[Pp]uisque|\\bcar\\b)"
+   ],
+   "mistake": {
+    "wrong": "Car il faisait beau, nous avons mangé dehors.",
+    "right": "Comme il faisait beau, nous avons mangé dehors.",
+    "why": {
+     "en": "car cannot open the sentence; a reason given first starts with comme.",
+     "de": "car kann den Satz nicht eröffnen; ein vorangestellter Grund beginnt mit comme.",
+     "zh": "car 不能放在句首；原因在前时用 comme 开头。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF045",
+    "label": "parce que",
+    "text": {
+     "en": "parce que is the all-round answer to pourquoi.",
+     "de": "parce que ist die normale Antwort auf pourquoi.",
+     "zh": "回答 pourquoi 一般用 parce que。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN02",
+   "label": "grâce à · à cause de",
+   "gist": {
+    "en": "Name a cause with a noun, and show how you judge it.",
+    "de": "Eine Ursache als Nomen nennen und dabei bewerten.",
+    "zh": "用名词说原因，同时表明好坏。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "grâce à"
+     },
+     {
+      "slot": {
+       "en": "good cause",
+       "de": "guter Grund",
+       "zh": "好的原因"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à cause de"
+     },
+     {
+      "slot": {
+       "en": "bad cause",
+       "de": "schlechter Grund",
+       "zh": "坏的原因"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en raison de"
+     },
+     {
+      "slot": {
+       "en": "neutral, formal",
+       "de": "neutral, förmlich",
+       "zh": "中性、正式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sous prétexte que"
+     },
+     {
+      "slot": {
+       "en": "claimed reason",
+       "de": "vorgeschobener Grund",
+       "zh": "借口"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "grâce à: you are glad about the result",
+     "de": "grâce à: Man ist über das Ergebnis froh",
+     "zh": "grâce à：结果让人高兴"
+    },
+    {
+     "en": "à cause de: the result is a nuisance",
+     "de": "à cause de: Das Ergebnis ist ärgerlich",
+     "zh": "à cause de：结果令人不快"
+    },
+    {
+     "en": "en raison de: announcements and notices",
+     "de": "en raison de: Durchsagen und Aushänge",
+     "zh": "en raison de：广播和通知"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN02#1",
+     "tl": "Grâce à cette eau très douce, le thé garde tout son parfum.",
+     "tr": {
+      "en": "Thanks to this very soft water, the tea keeps all its aroma.",
+      "de": "Dank dieses sehr weichen Wassers behält der Tee sein ganzes Aroma.",
+      "zh": "多亏了这种很软的水，茶保留了全部香气。"
+     },
+     "clip": "28108f44be0d2091f0262930e8b1f04f"
+    },
+    {
+     "ctx": "fr.gram.CN02#2",
+     "tl": "J'ai raté mon avion à cause d'un embouteillage énorme.",
+     "tr": {
+      "en": "I missed my plane because of a huge traffic jam.",
+      "de": "Ich habe wegen eines riesigen Staus meinen Flug verpasst.",
+      "zh": "因为严重堵车，我误了飞机。"
+     },
+     "clip": "2172e0be6cd2f59c9c8ea3a48dbc7358"
+    },
+    {
+     "ctx": "fr.gram.CN02#3",
+     "tl": "En raison des travaux, le train de huit heures est supprimé.",
+     "tr": {
+      "en": "Due to the works, the eight o'clock train is cancelled.",
+      "de": "Aufgrund der Bauarbeiten fällt der Zug um acht Uhr aus.",
+      "zh": "由于施工，八点的列车停运。"
+     },
+     "clip": "155e27cf07042443ec7f101ed03adbf8"
+    }
+   ],
+   "match": [
+    "([Gg]râce à|à cause d|[Ee]n raison d)"
+   ],
+   "mistake": {
+    "wrong": "J'ai raté mon avion grâce à un embouteillage.",
+    "right": "J'ai raté mon avion à cause d'un embouteillage.",
+    "why": {
+     "en": "Missing a flight is bad news; grâce à would sound glad.",
+     "de": "Ein verpasster Flug ist ärgerlich; grâce à klänge erfreut.",
+     "zh": "误机是坏事，用 grâce à 听起来像庆幸。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN01",
+    "label": "parce que + sentence",
+    "text": {
+     "en": "Those take a whole sentence; these mostly take a noun.",
+     "de": "Jene stehen vor einem Satz, diese meist vor einem Nomen.",
+     "zh": "那些后接句子，这里的多接名词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN03",
+   "label": "si bien que · c'est pourquoi",
+   "gist": {
+    "en": "Show what something led to.",
+    "de": "Zeigen, wozu etwas geführt hat.",
+    "zh": "说明某事导致的结果。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": ", si bien que"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Grund",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": ". C'est pourquoi"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tellement / si"
+     },
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A real result takes the indicative",
+     "de": "Eine eingetretene Folge steht im Indikativ",
+     "zh": "实际发生的结果用直陈式"
+    },
+    {
+     "en": "par conséquent: formal, good in complaints",
+     "de": "par conséquent: förmlich, gut in Reklamationen",
+     "zh": "par conséquent：正式，适合投诉信"
+    },
+    {
+     "en": "tellement petite que = so small that",
+     "de": "tellement petite que = so klein, dass",
+     "zh": "tellement petite que：小得以至于……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN03#1",
+     "tl": "Le vol a été annulé, si bien que nous avons dormi à l'hôtel de l'aéroport.",
+     "tr": {
+      "en": "The flight was cancelled, so we slept at the airport hotel.",
+      "de": "Der Flug wurde gestrichen, sodass wir im Flughafenhotel übernachtet haben.",
+      "zh": "航班被取消了，结果我们在机场酒店过了夜。"
+     },
+     "clip": "35755ebffbfea88345e19c3c82940046"
+    },
+    {
+     "ctx": "fr.gram.CN03#2",
+     "tl": "Il y a un problème sur la voie, c'est pourquoi le train aura du retard.",
+     "tr": {
+      "en": "There's a problem on the track, that's why the train will be late.",
+      "de": "Es gibt ein Problem auf dem Gleis, deshalb wird der Zug Verspätung haben.",
+      "zh": "轨道上出了问题，所以火车会晚点。"
+     },
+     "clip": "e987c0b2ee120daeff60087e3bd946c0"
+    },
+    {
+     "ctx": "fr.gram.CN03#4",
+     "tl": "La salle était tellement petite qu'on a dû annuler l'atelier.",
+     "tr": {
+      "en": "The room was so small that we had to cancel the workshop.",
+      "de": "Der Raum war so klein, dass wir den Workshop absagen mussten.",
+      "zh": "房间太小了，我们只好取消了工作坊。"
+     },
+     "clip": "48e52465c594bba029df67425e8cc185"
+    }
+   ],
+   "match": [
+    "(si bien que|c'est pourquoi|tellement)"
+   ],
+   "mistake": {
+    "wrong": "Le vol a été annulé, si bien que nous ayons dormi à l'hôtel.",
+    "right": "Le vol a été annulé, si bien que nous avons dormi à l'hôtel.",
+    "why": {
+     "en": "The result really happened: indicative.",
+     "de": "Die Folge ist wirklich eingetreten: Indikativ.",
+     "zh": "结果确实发生了，用直陈式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN04",
+    "label": "pour que + subjonctif",
+    "text": {
+     "en": "There the result is only aimed at, so it takes the subjunctive.",
+     "de": "Dort ist die Folge nur beabsichtigt, daher Subjonctif.",
+     "zh": "那里结果只是意图，所以用虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN04",
+   "label": "pour que · de façon à ce que",
+   "gist": {
+    "en": "An intended or ruled-out effect takes the subjunctive.",
+    "de": "Eine beabsichtigte oder ausgeschlossene Folge: Subjonctif.",
+    "zh": "意图中的或不可能的结果用虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pour que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de manière que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de façon à ce que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "trop / assez …"
+     },
+     {
+      "tl": "pour que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Aim: parle plus fort, de façon à ce que…",
+     "de": "Ziel: parle plus fort, de façon à ce que …",
+     "zh": "目的：parle plus fort, de façon à ce que…"
+    },
+    {
+     "en": "Too … for: trop loin pour que j'y aille",
+     "de": "Zu … als dass: trop loin pour que j'y aille",
+     "zh": "太……以至于不能：trop loin pour que j'y aille"
+    },
+    {
+     "en": "The second part usually has its own subject",
+     "de": "Der zweite Teil hat meist ein eigenes Subjekt",
+     "zh": "后半句通常有自己的主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN04#1",
+     "tl": "Les prix sont trop élevés pour que les jeunes puissent acheter un logement.",
+     "tr": {
+      "en": "Prices are too high for young people to be able to buy a home.",
+      "de": "Die Preise sind zu hoch, als dass junge Leute eine Wohnung kaufen könnten.",
+      "zh": "房价太高，年轻人根本买不起房。"
+     },
+     "clip": "c668fab9e77d631d92a31082f67ce888"
+    },
+    {
+     "ctx": "fr.gram.CN04#2",
+     "tl": "Nous avons rangé le salon de manière que les enfants aient de la place pour jouer.",
+     "tr": {
+      "en": "We tidied the living room so that the children have room to play.",
+      "de": "Wir haben das Wohnzimmer aufgeräumt, damit die Kinder Platz zum Spielen haben.",
+      "zh": "我们收拾了客厅，好让孩子们有地方玩。"
+     },
+     "clip": "37f5e296c2ab86b575de5f1fa0842923"
+    },
+    {
+     "ctx": "fr.gram.CN04#3",
+     "tl": "Parle plus fort, de façon à ce que tout le monde t'entende.",
+     "tr": {
+      "en": "Speak louder, so that everyone can hear you.",
+      "de": "Sprich lauter, damit dich alle hören.",
+      "zh": "说大声点，好让大家都能听见你。"
+     },
+     "clip": "e981fe4933ee9f7665ff4b43da57c495"
+    }
+   ],
+   "match": [
+    "(pour qu|de manière qu|de façon à ce qu)"
+   ],
+   "mistake": {
+    "wrong": "Parle plus fort pour que tout le monde t'entend.",
+    "right": "Parle plus fort pour que tout le monde t'entende.",
+    "why": {
+     "en": "pour que always takes the subjunctive.",
+     "de": "pour que verlangt immer den Subjonctif.",
+     "zh": "pour que 后一定用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN03",
+    "label": "si bien que",
+    "text": {
+     "en": "si bien que reports what did happen, in the indicative.",
+     "de": "si bien que berichtet, was wirklich geschah: Indikativ.",
+     "zh": "si bien que 说实际发生的结果，用直陈式。"
+    }
+   },
+   "note": {
+    "en": "de façon que and de manière que with the indicative mean a real result.",
+    "de": "de façon que und de manière que mit Indikativ meinen eine wirkliche Folge.",
+    "zh": "de façon que、de manière que 接直陈式时表示实际结果。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN05",
+   "label": "en revanche · tandis que",
+   "gist": {
+    "en": "Set two facts against each other.",
+    "de": "Zwei Tatsachen einander gegenüberstellen.",
+    "zh": "把两个事实对照起来。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; en revanche"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; par contre"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": ", tandis que / alors que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": ", et pourtant"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en revanche, par contre: on the other hand",
+     "de": "en revanche, par contre: dagegen",
+     "zh": "en revanche、par contre：相反、不过"
+    },
+    {
+     "en": "tandis que, alors que: whereas, inside one sentence",
+     "de": "tandis que, alors que: während, im selben Satz",
+     "zh": "tandis que、alors que：而（在同一句内）"
+    },
+    {
+     "en": "pourtant: against what you would expect",
+     "de": "pourtant: trotzdem, entgegen der Erwartung",
+     "zh": "pourtant：然而，出乎预料"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN05#1",
+     "tl": "Hier il faisait super beau, par contre aujourd'hui il pleut.",
+     "tr": {
+      "en": "Yesterday the weather was great; today, on the other hand, it's raining.",
+      "de": "Gestern war super Wetter, dafür regnet es heute.",
+      "zh": "昨天天气特别好，可是今天却下雨了。"
+     },
+     "clip": "9e8581c965795162a2e89324fc54f4bf"
+    },
+    {
+     "ctx": "fr.gram.CN05#2",
+     "tl": "Le quartier est calme le jour, en revanche il devient bruyant le soir.",
+     "tr": {
+      "en": "The neighbourhood is quiet during the day; in contrast, it becomes noisy in the evening.",
+      "de": "Das Viertel ist tagsüber ruhig, abends dagegen wird es laut.",
+      "zh": "这个街区白天很安静，相反晚上就变得很吵。"
+     },
+     "clip": "4b643dfdf2ffc7f402dd8bd9e035d588"
+    },
+    {
+     "ctx": "fr.gram.CN05#4",
+     "tl": "L'équipe du matin a fini en avance, tandis que celle du soir a eu des pannes.",
+     "tr": {
+      "en": "The morning shift finished early, whereas the evening shift had breakdowns.",
+      "de": "Die Frühschicht war früher fertig, während die Spätschicht Pannen hatte.",
+      "zh": "早班提前完成了，而晚班却出了故障。"
+     },
+     "clip": "c16424835f87054cc23245676f200dc2"
+    }
+   ],
+   "match": [
+    "(par contre|en revanche|tandis que|alors qu|pourtant)"
+   ],
+   "mistake": {
+    "wrong": "Mon frère se lève tôt, en revanche que moi, je dors.",
+    "right": "Mon frère se lève tôt, alors que moi, je dors.",
+    "why": {
+     "en": "en revanche takes no que; to link use alors que.",
+     "de": "en revanche steht ohne que; zum Verbinden alors que.",
+     "zh": "en revanche 后不加 que，连接两句用 alors que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN06",
+    "label": "bien que",
+    "text": {
+     "en": "bien que admits an obstacle; here two facts just differ.",
+     "de": "bien que räumt ein Hindernis ein; hier sind es nur Gegensätze.",
+     "zh": "bien que 是让步；这里只是两者对比。"
+    }
+   },
+   "note": {
+    "en": "par contre is common everywhere; in formal writing many prefer en revanche.",
+    "de": "par contre ist sehr üblich; in förmlichen Texten bevorzugen viele en revanche.",
+    "zh": "par contre 很常用；正式书面语中很多人更喜欢 en revanche。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN06",
+   "label": "bien que · malgré · certes",
+   "gist": {
+    "en": "Admit an obstacle and say what holds anyway.",
+    "de": "Ein Hindernis einräumen und sagen, was trotzdem gilt.",
+    "zh": "承认有不利因素，但结论不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "bien que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "malgré / en dépit de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "certes"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": ", mais"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "même si"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "bien que + sentence: subjunctive",
+     "de": "bien que + Satz: Subjonctif",
+     "zh": "bien que 接句子用虚拟式"
+    },
+    {
+     "en": "malgré, en dépit de + noun only",
+     "de": "malgré, en dépit de: nur vor Nomen",
+     "zh": "malgré、en dépit de 只接名词"
+    },
+    {
+     "en": "certes …, mais …: yes, it is true, but …",
+     "de": "certes …, mais …: zwar …, aber …",
+     "zh": "certes…, mais…：固然……，但是……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN06#1",
+     "tl": "Bien que le cabinet soit loin, je préfère ce médecin.",
+     "tr": {
+      "en": "Although the practice is far away, I prefer this doctor.",
+      "de": "Obwohl die Praxis weit weg ist, bevorzuge ich diesen Arzt.",
+      "zh": "虽然诊所很远，我还是更喜欢这位医生。"
+     },
+     "clip": "f57f015fb81f8fc57c290d16fbacefb4"
+    },
+    {
+     "ctx": "fr.gram.CN06#2",
+     "tl": "Malgré le prix, ce sac vaut vraiment le coup.",
+     "tr": {
+      "en": "Despite the price, this bag is really worth it.",
+      "de": "Trotz des Preises lohnt sich diese Tasche wirklich.",
+      "zh": "尽管价格不低，这个包真的很值。"
+     },
+     "clip": "06b13722f07a92447c3ac595ec777b53"
+    },
+    {
+     "ctx": "fr.gram.CN06#3",
+     "tl": "En dépit de la grève, toutes les livraisons ont été effectuées à temps.",
+     "tr": {
+      "en": "Despite the strike, all deliveries were made on time.",
+      "de": "Trotz des Streiks wurden alle Lieferungen pünktlich ausgeführt.",
+      "zh": "尽管有罢工，所有货物都按时送达了。"
+     },
+     "clip": "85e8b06c6a4f101d842986c5b2c9af15"
+    }
+   ],
+   "match": [
+    "([Bb]ien qu|[Mm]algré|[Ee]n dépit d)"
+   ],
+   "mistake": {
+    "wrong": "Malgré qu'il pleut, on sort.",
+    "right": "Bien qu'il pleuve, on sort.",
+    "why": {
+     "en": "Before a sentence use bien que with the subjunctive.",
+     "de": "Vor einem Satz steht bien que mit Subjonctif.",
+     "zh": "后接句子时用 bien que 加虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN05",
+    "label": "en revanche",
+    "text": {
+     "en": "en revanche contrasts two facts; neither is an obstacle.",
+     "de": "en revanche stellt Fakten gegenüber, ohne Hindernis.",
+     "zh": "en revanche 只是对比两件事，并无让步。"
+    }
+   },
+   "note": {
+    "en": "malgré que + subjunctive is heard and used by some writers, but is often criticised.",
+    "de": "malgré que + Subjonctif kommt vor, wird aber oft kritisiert.",
+    "zh": "malgré que 加虚拟式有人用，但常受批评。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN07",
+   "label": "afin de · pour que · de peur que",
+   "gist": {
+    "en": "State a goal, or something you want to avoid.",
+    "de": "Ein Ziel nennen oder etwas, das man verhindern will.",
+    "zh": "说明目的，或想避免的事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "afin de / dans le but de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "afin que / pour que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de peur que"
+     },
+     {
+      "slot": {
+       "en": "ne + subjunctive",
+       "de": "ne + Subjonctif",
+       "zh": "ne + 虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Same person: afin de + infinitive",
+     "de": "Dieselbe Person: afin de + Infinitiv",
+     "zh": "同一主语：afin de + 原形"
+    },
+    {
+     "en": "Another subject: afin que + subjunctive",
+     "de": "Anderes Subjekt: afin que + Subjonctif",
+     "zh": "主语不同：afin que + 虚拟式"
+    },
+    {
+     "en": "de peur que: for fear that",
+     "de": "de peur que: aus Angst, dass",
+     "zh": "de peur que：生怕"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN07#1",
+     "tl": "Je vous appelle afin de confirmer les quantités de votre dernière commande.",
+     "tr": {
+      "en": "I'm calling you in order to confirm the quantities of your last order.",
+      "de": "Ich rufe Sie an, um die Mengen Ihrer letzten Bestellung zu bestätigen.",
+      "zh": "我打电话给您是为了确认您上一笔订单的数量。"
+     },
+     "clip": "c81c97d4b81ebc2e71957515d3a182ad"
+    },
+    {
+     "ctx": "fr.gram.CN07#2",
+     "tl": "Nous avancerons la production d'une semaine afin que le client soit livré avant les fêtes.",
+     "tr": {
+      "en": "We will bring production forward by a week so that the customer is delivered before the holidays.",
+      "de": "Wir ziehen die Produktion um eine Woche vor, damit der Kunde vor den Feiertagen beliefert wird.",
+      "zh": "我们会把生产提前一周，以便在节日前给客户交货。"
+     },
+     "clip": "bee0963c2520fc04f463184c3abe53b7"
+    },
+    {
+     "ctx": "fr.gram.CN07#4",
+     "tl": "De nombreuses familles partent dès le vendredi de peur que les routes ne soient bloquées.",
+     "tr": {
+      "en": "Many families leave as early as Friday for fear that the roads will be jammed.",
+      "de": "Viele Familien fahren schon am Freitag los, aus Angst, dass die Straßen verstopft sind.",
+      "zh": "许多家庭周五就出发，生怕道路会堵塞。"
+     },
+     "clip": "f82cc7c1428e7025a69f1c0c98424c63"
+    }
+   ],
+   "match": [
+    "([Aa]fin d|[Aa]fin qu|de peur qu|[Pp]our qu)"
+   ],
+   "mistake": {
+    "wrong": "Nous avançons la date afin que le client est livré à temps.",
+    "right": "Nous avançons la date afin que le client soit livré à temps.",
+    "why": {
+     "en": "afin que takes the subjunctive: soit.",
+     "de": "afin que verlangt den Subjonctif: soit.",
+     "zh": "afin que 后用虚拟式 soit。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF048",
+    "label": "pour + infinitif",
+    "text": {
+     "en": "pour is the everyday word; afin de sounds more formal.",
+     "de": "pour ist alltäglich, afin de klingt förmlicher.",
+     "zh": "pour 是日常说法，afin de 更正式。"
+    }
+   },
+   "note": {
+    "en": "The ne after de peur que is not a negation; it belongs to careful style.",
+    "de": "Das ne nach de peur que verneint nicht; es gehört zum gehobenen Stil.",
+    "zh": "de peur que 后的 ne 不表否定，属于书面讲究用法。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN08",
+   "label": "de plus · en outre · d'ailleurs",
+   "gist": {
+    "en": "Add an argument or a second point.",
+    "de": "Ein weiteres Argument oder einen Punkt anfügen.",
+    "zh": "追加论点或另一件事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; de plus / en outre,"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; par ailleurs,"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": ", d'ailleurs"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "non seulement"
+     },
+     {
+      "tl": "…"
+     },
+     {
+      "tl": "mais aussi"
+     },
+     {
+      "tl": "…"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "de plus, en outre: more of the same kind",
+     "de": "de plus, en outre: noch etwas in dieselbe Richtung",
+     "zh": "de plus、en outre：再加一条同类理由"
+    },
+    {
+     "en": "par ailleurs: another, separate matter",
+     "de": "par ailleurs: außerdem, ein anderer Punkt",
+     "zh": "par ailleurs：另外一件事"
+    },
+    {
+     "en": "d'ailleurs: a remark that backs up what you said",
+     "de": "d'ailleurs: eine Bemerkung, die das Gesagte stützt",
+     "zh": "d'ailleurs：补一句来佐证前话"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN08#2",
+     "tl": "Le train de huit heures est supprimé; de plus, des retards sont annoncés sur toute la ligne.",
+     "tr": {
+      "en": "The eight o'clock train is cancelled; in addition, delays are announced on the whole line.",
+      "de": "Der Zug um acht Uhr fällt aus; außerdem werden auf der ganzen Strecke Verspätungen angekündigt.",
+      "zh": "八点的火车取消了；另外，整条线路都预告会晚点。"
+     },
+     "clip": "9a0223fc82af5acf934e2cca8ef95607"
+    },
+    {
+     "ctx": "fr.gram.CN08#4",
+     "tl": "Je ne viens pas au club samedi, d'ailleurs je ne suis même pas sûr d'être en ville.",
+     "tr": {
+      "en": "I'm not coming to the club on Saturday; actually, I'm not even sure I'll be in town.",
+      "de": "Ich komme am Samstag nicht in den Verein, übrigens bin ich nicht einmal sicher, ob ich in der Stadt bin.",
+      "zh": "我周六不去俱乐部了，再说我都不确定那天在不在城里。"
+     },
+     "clip": "404f83bfc2dddd223a16ad55303ba144"
+    },
+    {
+     "ctx": "fr.gram.CN08#5",
+     "tl": "Merci pour le devis: non seulement le prix est correct, mais aussi le délai nous arrange.",
+     "tr": {
+      "en": "Thanks for the quote: not only is the price fair, but the lead time also suits us.",
+      "de": "Danke für das Angebot: Nicht nur der Preis ist fair, sondern auch die Lieferzeit passt uns.",
+      "zh": "谢谢报价：不仅价格合理，交货期也适合我们。"
+     },
+     "clip": "b4be64be5817d1fad956cca9b1fe05ca"
+    }
+   ],
+   "match": [
+    "(de plus|en outre|par ailleurs|d'ailleurs|[Nn]on seulement)"
+   ],
+   "mistake": {
+    "wrong": "Non seulement le prix est correct, aussi le délai nous arrange.",
+    "right": "Non seulement le prix est correct, mais le délai nous arrange aussi.",
+    "why": {
+     "en": "The second half of non seulement needs mais.",
+     "de": "Die zweite Hälfte nach non seulement braucht mais.",
+     "zh": "non seulement 的后半句要有 mais。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN05",
+    "label": "en revanche",
+    "text": {
+     "en": "These add on the same side; en revanche turns the other way.",
+     "de": "Diese ergänzen; en revanche wendet ins Gegenteil.",
+     "zh": "这些是递进，en revanche 是转折。"
+    }
+   },
+   "note": {
+    "en": "In conversation people mostly say en plus.",
+    "de": "Im Gespräch sagt man meist en plus.",
+    "zh": "口语里多说 en plus。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN09",
+   "label": "à condition que · à moins que",
+   "gist": {
+    "en": "Set conditions and exceptions beyond si.",
+    "de": "Bedingungen und Ausnahmen jenseits von si nennen.",
+    "zh": "用 si 以外的方式提条件和例外。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à condition que / pourvu que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à moins que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sauf si"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dans la mesure où"
+     },
+     {
+      "slot": {
+       "en": "indicative",
+       "de": "Indikativ",
+       "zh": "直陈式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "à condition que: only if this is met",
+     "de": "à condition que: unter der Bedingung, dass",
+     "zh": "à condition que：条件是"
+    },
+    {
+     "en": "à moins que, sauf si: unless",
+     "de": "à moins que, sauf si: es sei denn",
+     "zh": "à moins que、sauf si：除非"
+    },
+    {
+     "en": "dans la mesure où: as far as, since",
+     "de": "dans la mesure où: insofern als",
+     "zh": "dans la mesure où：在……的范围内、鉴于"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN09#1",
+     "tl": "On fera le pique-nique demain, à moins qu'il pleuve, bien sûr.",
+     "tr": {
+      "en": "We'll have the picnic tomorrow, unless it rains, of course.",
+      "de": "Wir machen morgen das Picknick, es sei denn, es regnet natürlich.",
+      "zh": "我们明天去野餐，当然，除非下雨。"
+     },
+     "clip": "ebba5a42ca871c14431012bf7d34f34c"
+    },
+    {
+     "ctx": "fr.gram.CN09#2",
+     "tl": "Les habitants peuvent utiliser la cour commune à condition que le calme soit respecté après vingt-deux heures.",
+     "tr": {
+      "en": "Residents may use the shared courtyard on condition that quiet is respected after ten p.m.",
+      "de": "Die Bewohner dürfen den gemeinsamen Hof nutzen, unter der Bedingung, dass nach zweiundzwanzig Uhr Ruhe herrscht.",
+      "zh": "居民可以使用公共院子，条件是晚上十点以后保持安静。"
+     },
+     "clip": "63d6b118ebf1a366730e69cd5ade9692"
+    },
+    {
+     "ctx": "fr.gram.CN09#4",
+     "tl": "Le chef d'équipe a dit qu'on finirait vendredi, sauf si la machine tombe encore en panne.",
+     "tr": {
+      "en": "The team leader said we would finish on Friday, unless the machine breaks down again.",
+      "de": "Der Teamleiter sagte, wir würden am Freitag fertig, außer wenn die Maschine wieder ausfällt.",
+      "zh": "班组长说我们周五能完成，除非机器又出故障。"
+     },
+     "clip": "c17118143d3f1ad069fc368379d9bfd8"
+    }
+   ],
+   "match": [
+    "(à moins qu|à condition qu|sauf si)"
+   ],
+   "mistake": {
+    "wrong": "On maintient le prix à condition que vous confirmez vite.",
+    "right": "On maintient le prix à condition que vous confirmiez vite.",
+    "why": {
+     "en": "à condition que takes the subjunctive.",
+     "de": "à condition que verlangt den Subjonctif.",
+     "zh": "à condition que 后用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD07",
+    "label": "au cas où",
+    "text": {
+     "en": "au cas où prepares for a chance event and takes the conditional.",
+     "de": "au cas où sorgt vor und verlangt das Konditional.",
+     "zh": "au cas où 是以防万一，后接条件式。"
+    }
+   },
+   "note": {
+    "en": "Careful writers often add ne after à moins que (à moins qu'il ne pleuve); it does not negate.",
+    "de": "Gehoben oft à moins qu'il ne pleuve; dieses ne verneint nicht.",
+    "zh": "书面语常说 à moins qu'il ne pleuve，这个 ne 不表否定。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN10",
+   "label": "contrairement à · de même que",
+   "gist": {
+    "en": "Show how things differ or match.",
+    "de": "Zeigen, worin sich etwas unterscheidet oder gleicht.",
+    "zh": "说明不同或相同之处。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "contrairement à"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de même que"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "autant de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; à l'inverse,"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "contrairement à: unlike",
+     "de": "contrairement à: anders als",
+     "zh": "contrairement à：与……不同"
+    },
+    {
+     "en": "de même que: just like",
+     "de": "de même que: ebenso wie",
+     "zh": "de même que：正如"
+    },
+    {
+     "en": "à l'inverse: the opposite is true there",
+     "de": "à l'inverse: umgekehrt",
+     "zh": "à l'inverse：反之"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN10#1",
+     "tl": "Contrairement à la semaine dernière, les livraisons de lundi sont arrivées à l'heure.",
+     "tr": {
+      "en": "Unlike last week, Monday's deliveries arrived on time.",
+      "de": "Anders als letzte Woche kamen die Lieferungen am Montag pünktlich an.",
+      "zh": "与上周不同，周一的货物都准时到了。"
+     },
+     "clip": "1c8f878ba7e75e9ea6771f9e9d2ede07"
+    },
+    {
+     "ctx": "fr.gram.CN10#4",
+     "tl": "Le trafic est perturbé vers le nord; à l'inverse, il est normal vers le sud.",
+     "tr": {
+      "en": "Traffic is disrupted towards the north; conversely, it is normal towards the south.",
+      "de": "Der Verkehr Richtung Norden ist gestört; umgekehrt läuft er Richtung Süden normal.",
+      "zh": "开往北方的交通受到干扰；相反，开往南方的交通正常。"
+     },
+     "clip": "4d401410edc570cdae579bbdd2ebda47"
+    },
+    {
+     "ctx": "fr.gram.CN10#5",
+     "tl": "De même que la première commande, celle-ci est arrivée avec deux jours de retard.",
+     "tr": {
+      "en": "Just like the first order, this one arrived two days late.",
+      "de": "Genau wie die erste Bestellung kam auch diese mit zwei Tagen Verspätung an.",
+      "zh": "和第一笔订单一样，这一笔也晚到了两天。"
+     },
+     "clip": "89374d9562721fd75906939da42ce9a0"
+    }
+   ],
+   "match": [
+    "([Cc]ontrairement |à l'inverse|[Dd]e même que)"
+   ],
+   "mistake": {
+    "wrong": "Contrairement de lundi, les livraisons sont à l'heure.",
+    "right": "Contrairement à lundi, les livraisons sont à l'heure.",
+    "why": {
+     "en": "contrairement is followed by à.",
+     "de": "Nach contrairement steht à.",
+     "zh": "contrairement 后用 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN05",
+    "label": "tandis que",
+    "text": {
+     "en": "tandis que joins two sentences; contrairement à takes a noun.",
+     "de": "tandis que verbindet Sätze; contrairement à steht vor Nomen.",
+     "zh": "tandis que 连接两个句子，contrairement à 接名词。"
+    }
+   },
+   "note": {
+    "en": "comparé à simply measures one against another; it does not mean “unlike”.",
+    "de": "comparé à vergleicht nur; es heißt nicht „im Gegensatz zu“.",
+    "zh": "comparé à 只是“与……相比”，不等于“与……相反”。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN11",
+   "label": "d'abord · enfin · pour conclure",
+   "gist": {
+    "en": "Guide your listener or reader through the steps.",
+    "de": "Zuhörer oder Leser durch die Schritte führen.",
+    "zh": "带听众或读者一步步看下去。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "d'abord"
+     },
+     {
+      "tl": "ensuite / puis"
+     },
+     {
+      "tl": "enfin"
+     }
+    ],
+    [
+     {
+      "tl": "par ailleurs"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "extra point",
+       "de": "weiterer Punkt",
+       "zh": "另一点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pour conclure"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "last word",
+       "de": "Schlusswort",
+       "zh": "结语"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Instructions: d'abord, puis, enfin",
+     "de": "Anleitungen: d'abord, puis, enfin",
+     "zh": "说明步骤：d'abord、puis、enfin"
+    },
+    {
+     "en": "New side point in a report: par ailleurs",
+     "de": "Neuer Nebenpunkt im Bericht: par ailleurs",
+     "zh": "报告里另起一点：par ailleurs"
+    },
+    {
+     "en": "Close a talk or review: pour conclure",
+     "de": "Vortrag oder Bewertung beenden: pour conclure",
+     "zh": "结束发言或评价：pour conclure"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN11#2",
+     "tl": "Pour prendre rendez-vous, choisissez d'abord le médecin, puis le jour, et enfin l'heure.",
+     "tr": {
+      "en": "To book an appointment, first choose the doctor, then the day, and finally the time.",
+      "de": "Um einen Termin zu buchen, wählen Sie zuerst den Arzt, dann den Tag und schließlich die Uhrzeit.",
+      "zh": "预约时，先选择医生，再选日期，最后选时间。"
+     },
+     "clip": "3ca835b5871ea646ea504ad1bc2e4e93"
+    },
+    {
+     "ctx": "fr.gram.CN11#3",
+     "tl": "Pour conclure, je recommande cet appareil sans hésiter à tous les clients.",
+     "tr": {
+      "en": "To conclude, I recommend this device to all customers without hesitation.",
+      "de": "Abschließend empfehle ich dieses Gerät allen Kunden ohne Zögern.",
+      "zh": "总之，我毫不犹豫地向所有顾客推荐这台设备。"
+     },
+     "clip": "2be4c778a3abd299146d5fea1afbcd22"
+    },
+    {
+     "ctx": "fr.gram.CN11#4",
+     "tl": "Par ailleurs, le transporteur signale un retard sur les palettes de jeudi.",
+     "tr": {
+      "en": "In addition, the carrier reports a delay on Thursday's pallets.",
+      "de": "Außerdem meldet der Spediteur eine Verspätung bei den Paletten vom Donnerstag.",
+      "zh": "此外，承运商报告周四的托盘会延误。"
+     },
+     "clip": "814ba5bf93a96af00912811ab7ad4631"
+    }
+   ],
+   "match": [
+    "(d'abord|ensuite|puis|enfin|[Pp]our conclure|[Pp]ar ailleurs)"
+   ],
+   "mistake": {
+    "wrong": "D'abord on réserve les billets, d'abord on cherche un logement.",
+    "right": "D'abord on réserve les billets, ensuite on cherche un logement.",
+    "why": {
+     "en": "d'abord marks only the first step.",
+     "de": "d'abord steht nur für den ersten Schritt.",
+     "zh": "d'abord 只用于第一步。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF047",
+    "label": "events in time",
+    "text": {
+     "en": "The same words tell what happened; here they also order a text.",
+     "de": "Dieselben Wörter erzählen Abläufe; hier gliedern sie auch Texte.",
+     "zh": "同样的词可叙事，这里还用来组织篇章。"
+    }
+   },
+   "note": {
+    "en": "premièrement, deuxièmement sound formal in everyday talk.",
+    "de": "premièrement, deuxièmement wirken im Alltagsgespräch förmlich.",
+    "zh": "日常说话用 premièrement、deuxièmement 显得很正式。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN12",
+   "label": "notamment · autrement dit",
+   "gist": {
+    "en": "Give an example, pick one out, or say it another way.",
+    "de": "Ein Beispiel geben, etwas hervorheben oder anders sagen.",
+    "zh": "举例、点出重点或换个说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "notamment"
+     },
+     {
+      "slot": {
+       "en": "important case",
+       "de": "wichtiger Fall",
+       "zh": "重点例子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "par exemple"
+     },
+     {
+      "slot": {
+       "en": "one example",
+       "de": "ein Beispiel",
+       "zh": "一个例子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "autrement dit / c'est-à-dire"
+     },
+     {
+      "slot": {
+       "en": "new wording",
+       "de": "andere Worte",
+       "zh": "换种说法"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "notamment: in particular, especially",
+     "de": "notamment: vor allem, insbesondere",
+     "zh": "notamment：尤其是"
+    },
+    {
+     "en": "par exemple: one case among others",
+     "de": "par exemple: ein Fall unter mehreren",
+     "zh": "par exemple：比如"
+    },
+    {
+     "en": "c'est-à-dire que + sentence: meaning that",
+     "de": "c'est-à-dire que + Satz: das heißt, dass",
+     "zh": "c'est-à-dire que + 句子：也就是说"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN12#2",
+     "tl": "Plusieurs critères posent problème, notamment la traçabilité des lots.",
+     "tr": {
+      "en": "Several criteria are a problem, in particular the traceability of the batches.",
+      "de": "Mehrere Kriterien sind problematisch, insbesondere die Rückverfolgbarkeit der Chargen.",
+      "zh": "有几项标准存在问题，特别是批次的可追溯性。"
+     },
+     "clip": "7fe327be6d8b323568a1119d4b6b5d3a"
+    },
+    {
+     "ctx": "fr.gram.CN12#4",
+     "tl": "On a pris des plats légers, par exemple une salade et une soupe de légumes.",
+     "tr": {
+      "en": "We had light dishes, for example a salad and a vegetable soup.",
+      "de": "Wir haben leichte Gerichte genommen, zum Beispiel einen Salat und eine Gemüsesuppe.",
+      "zh": "我们点了些清淡的菜，比如一份沙拉和一份蔬菜汤。"
+     },
+     "clip": "2bc5e5ad89c02ee44511554bce3df585"
+    },
+    {
+     "ctx": "fr.gram.CN12#1",
+     "tl": "Il faut renégocier le tarif, autrement dit demander une remise au fournisseur.",
+     "tr": {
+      "en": "We need to renegotiate the price, in other words ask the supplier for a discount.",
+      "de": "Wir müssen den Preis neu verhandeln, anders gesagt den Lieferanten um einen Rabatt bitten.",
+      "zh": "我们得重新谈价格，换句话说，就是向供应商要折扣。"
+     },
+     "clip": "2f5e6e01cf5f18feadcca3db98ded99f"
+    }
+   ],
+   "match": [
+    "(notamment|par exemple|autrement dit|c'est-à-dire)"
+   ],
+   "mistake": {
+    "wrong": "Je travaille chez moi jeudi, c'est à dire demain.",
+    "right": "Je travaille chez moi jeudi, c'est-à-dire demain.",
+    "why": {
+     "en": "c'est-à-dire is written with two hyphens.",
+     "de": "c'est-à-dire schreibt man mit zwei Bindestrichen.",
+     "zh": "c'est-à-dire 中间要有两个连字符。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN08",
+    "label": "de plus",
+    "text": {
+     "en": "These explain what was said; de plus adds something new.",
+     "de": "Diese erläutern das Gesagte; de plus fügt Neues hinzu.",
+     "zh": "这些是解释前文，de plus 是增加新内容。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN13",
+   "label": "désormais · auparavant",
+   "gist": {
+    "en": "Mark before, up to now, from now on and therefore.",
+    "de": "Früher, bisher, ab jetzt und somit markieren.",
+    "zh": "标明此前、至今、今后和由此。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "auparavant"
+     },
+     {
+      "slot": {
+       "en": "before that",
+       "de": "davor",
+       "zh": "此前"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "jusqu'à présent"
+     },
+     {
+      "slot": {
+       "en": "up to now",
+       "de": "bis jetzt",
+       "zh": "至今"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "désormais"
+     },
+     {
+      "slot": {
+       "en": "from now on",
+       "de": "von nun an",
+       "zh": "从今以后"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dès lors"
+     },
+     {
+      "slot": {
+       "en": "so, from then",
+       "de": "somit, seitdem",
+       "zh": "因此、从此"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "auparavant: often with the imparfait",
+     "de": "auparavant: oft mit dem imparfait",
+     "zh": "auparavant：常与未完成过去时连用"
+    },
+    {
+     "en": "jusqu'à présent: often with the passé composé",
+     "de": "jusqu'à présent: oft mit dem passé composé",
+     "zh": "jusqu'à présent：常与复合过去时连用"
+    },
+    {
+     "en": "désormais: a change that lasts",
+     "de": "désormais: eine dauerhafte Änderung",
+     "zh": "désormais：持续的改变"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN13#2",
+     "tl": "Auparavant, la famille se réunissait chaque dimanche chez la grand-mère, à la campagne.",
+     "tr": {
+      "en": "Previously, the family used to gather every Sunday at grandmother's house in the country.",
+      "de": "Früher kam die Familie jeden Sonntag bei der Großmutter auf dem Land zusammen.",
+      "zh": "以前，全家人每个星期天都在乡下的奶奶家团聚。"
+     },
+     "clip": "8e4618b1679f0e0dabbfd2dbb18d9ab1"
+    },
+    {
+     "ctx": "fr.gram.CN13#3",
+     "tl": "Jusqu'à présent, aucun de nos amis n'a répondu à l'invitation pour samedi.",
+     "tr": {
+      "en": "So far, none of our friends has replied to the invitation for Saturday.",
+      "de": "Bisher hat keiner unserer Freunde auf die Einladung für Samstag geantwortet.",
+      "zh": "到目前为止，我们的朋友还没有一个回复周六的邀请。"
+     },
+     "clip": "0bffdf231ad4a0612169151488cb20a1"
+    },
+    {
+     "ctx": "fr.gram.CN13#4",
+     "tl": "Le cabinet a changé de logiciel, désormais on prend rendez-vous uniquement en ligne.",
+     "tr": {
+      "en": "The practice has changed its software; from now on you book appointments online only.",
+      "de": "Die Praxis hat die Software gewechselt; ab jetzt bucht man Termine nur noch online.",
+      "zh": "诊所换了系统，从现在起只能在网上预约。"
+     },
+     "clip": "48626e9aef9c32ff2b6641e043d944d2"
+    }
+   ],
+   "match": [
+    "([Dd]ésormais|[Aa]uparavant|[Jj]usqu'à présent|dès lors)"
+   ],
+   "mistake": {
+    "wrong": "Jusqu'à présent, personne ne répondra.",
+    "right": "Jusqu'à présent, personne n'a répondu.",
+    "why": {
+     "en": "It covers the time up to now, so no future.",
+     "de": "Es meint die Zeit bis jetzt, also kein Futur.",
+     "zh": "它指到现在为止，不能用将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF022",
+    "label": "dans deux jours",
+    "text": {
+     "en": "Those words date one event; désormais opens a new period.",
+     "de": "Jene datieren ein Ereignis; désormais beginnt eine neue Phase.",
+     "zh": "那些词指某个时间点，désormais 开启一个新阶段。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN14",
+   "label": "à mon sens · de toute évidence",
+   "gist": {
+    "en": "Show whose view it is and how sure you are.",
+    "de": "Zeigen, wessen Ansicht es ist und wie sicher man ist.",
+    "zh": "表明是谁的看法、把握有多大。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à mon sens / à mon avis"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "selon moi"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de toute évidence"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "force est de constater que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Own opinion: à mon sens, selon moi",
+     "de": "Eigene Meinung: à mon sens, selon moi",
+     "zh": "个人观点：à mon sens、selon moi"
+    },
+    {
+     "en": "Sure: de toute évidence",
+     "de": "Sicher: de toute évidence",
+     "zh": "很肯定：de toute évidence"
+    },
+    {
+     "en": "force est de constater que: there is no denying it (formal)",
+     "de": "force est de constater que: man muss feststellen (gehoben)",
+     "zh": "force est de constater que：不得不承认（正式）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN14#2",
+     "tl": "À mon sens, le club devrait organiser plus de sorties le week-end.",
+     "tr": {
+      "en": "In my view, the club should organise more outings at the weekend.",
+      "de": "Meines Erachtens sollte der Verein am Wochenende mehr Ausflüge organisieren.",
+      "zh": "在我看来，俱乐部应该在周末多组织些出游活动。"
+     },
+     "clip": "4d433347045796a1ba36071920d238da"
+    },
+    {
+     "ctx": "fr.gram.CN14#3",
+     "tl": "Selon moi, ton fournisseur peut encore baisser son prix d'au moins cinq pour cent.",
+     "tr": {
+      "en": "In my opinion, your supplier can still lower his price by at least five percent.",
+      "de": "Meiner Meinung nach kann dein Lieferant seinen Preis noch um mindestens fünf Prozent senken.",
+      "zh": "我觉得你的供应商还能再降至少百分之五的价格。"
+     },
+     "clip": "e5c6f73cd939386d75334d6ccd4971e2"
+    },
+    {
+     "ctx": "fr.gram.CN14#4",
+     "tl": "Force est de constater que les défauts se répètent sur chaque lot depuis mars.",
+     "tr": {
+      "en": "One has to admit that the defects have recurred in every batch since March.",
+      "de": "Man muss feststellen, dass sich die Mängel seit März bei jeder Charge wiederholen.",
+      "zh": "不得不承认，自三月以来每批货都反复出现缺陷。"
+     },
+     "clip": "feb9ab6a8a0f1d4f7df1736e1b5d9c5d"
+    }
+   ],
+   "match": [
+    "([Àà] mon |[Ss]elon moi|évidence|[Ff]orce est)"
+   ],
+   "mistake": {
+    "wrong": "D'après mon avis, le club devrait sortir plus.",
+    "right": "À mon avis, le club devrait sortir plus.",
+    "why": {
+     "en": "The fixed phrase is à mon avis.",
+     "de": "Die feste Wendung heißt à mon avis.",
+     "zh": "固定说法是 à mon avis。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.DR08",
+    "label": "selon X, d'après",
+    "text": {
+     "en": "With another name (selon le client) it reports their view, not yours.",
+     "de": "Mit anderem Namen (selon le client) gibst du fremde Ansichten wieder.",
+     "zh": "换成别人（selon le client）就是转述他人的看法。"
+    }
+   },
+   "note": {
+    "en": "il semble que usually takes the subjunctive, il me semble que the indicative.",
+    "de": "il semble que steht meist mit Subjonctif, il me semble que mit Indikativ.",
+    "zh": "il semble que 多接虚拟式，il me semble que 接直陈式。"
+   }
+  },
+  {
+   "unit": "fr.gram.CN15",
+   "label": "certes … néanmoins",
+   "gist": {
+    "en": "First grant a point, then answer it.",
+    "de": "Erst etwas zugeben, dann dagegenhalten.",
+    "zh": "先承认一点，再予以反驳。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "certes"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; néanmoins / toutefois"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "certes"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "; il n'en reste pas moins que"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "certes = granted, it is true",
+     "de": "certes = zwar, gewiss",
+     "zh": "certes：固然"
+    },
+    {
+     "en": "Answer with mais, néanmoins or toutefois",
+     "de": "Antwort mit mais, néanmoins oder toutefois",
+     "zh": "用 mais、néanmoins 或 toutefois 接转折"
+    },
+    {
+     "en": "il n'en reste pas moins que: the fact remains",
+     "de": "il n'en reste pas moins que: dennoch bleibt es dabei",
+     "zh": "il n'en reste pas moins que：但事实依然是"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN15#1",
+     "tl": "Certes, il fait froid, mais le soleil rend la balade agréable.",
+     "tr": {
+      "en": "Admittedly it's cold, but the sun makes the walk pleasant.",
+      "de": "Zugegeben, es ist kalt, aber die Sonne macht den Spaziergang angenehm.",
+      "zh": "没错，天是冷，但有太阳，散步还是很舒服。"
+     },
+     "clip": "7b584354b29c5a6272e2d08f4010b0d9"
+    },
+    {
+     "ctx": "fr.gram.CN15#3",
+     "tl": "Votre prix est élevé; néanmoins, nous acceptons la commande pour ce trimestre.",
+     "tr": {
+      "en": "Your price is high; nevertheless, we accept the order for this quarter.",
+      "de": "Ihr Preis ist hoch; dennoch nehmen wir die Bestellung für dieses Quartal an.",
+      "zh": "您的价格偏高；尽管如此，我们仍接受本季度的订单。"
+     },
+     "clip": "75b96a4516017a97fedbc79336bb05b9"
+    },
+    {
+     "ctx": "fr.gram.CN15#5",
+     "tl": "Certes, l'inflation ralentit; il n'en reste pas moins que les prix restent élevés.",
+     "tr": {
+      "en": "Admittedly, inflation is slowing; the fact remains that prices are still high.",
+      "de": "Zwar verlangsamt sich die Inflation; es bleibt jedoch dabei, dass die Preise hoch sind.",
+      "zh": "诚然，通胀在放缓；但物价依然居高不下。"
+     },
+     "clip": "337d50fe00a2fae03316aaabbdb4f49c"
+    }
+   ],
+   "match": [
+    "([Cc]ertes|néanmoins|toutefois|reste pas moins)"
+   ],
+   "mistake": {
+    "wrong": "Certes, l'inflation ralentit; il n'en reste moins que tout est cher.",
+    "right": "Certes, l'inflation ralentit; il n'en reste pas moins que tout est cher.",
+    "why": {
+     "en": "The set phrase includes pas.",
+     "de": "Zur festen Wendung gehört pas.",
+     "zh": "这个固定说法里有 pas。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN06",
+    "label": "certes …, mais",
+    "text": {
+     "en": "The simple pair certes … mais is the start; here you vary the answer.",
+     "de": "certes … mais ist die Grundform; hier variiert man die Antwort.",
+     "zh": "certes…mais 是基本式，这里换用更多回应词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CN16",
+   "label": "en définitive · en somme",
+   "gist": {
+    "en": "Sum up and give your verdict.",
+    "de": "Zusammenfassen und ein Urteil ziehen.",
+    "zh": "总结并下结论。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en somme"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "summary",
+       "de": "Zusammenfassung",
+       "zh": "概括"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en définitive"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "final verdict",
+       "de": "Endurteil",
+       "zh": "最终结论"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tout bien considéré"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "decision",
+       "de": "Entscheidung",
+       "zh": "决定"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "au final"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "outcome",
+       "de": "Ergebnis",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en somme: in short, all together",
+     "de": "en somme: kurz gesagt",
+     "zh": "en somme：总之"
+    },
+    {
+     "en": "en définitive: when all is said and done",
+     "de": "en définitive: letzten Endes",
+     "zh": "en définitive：归根结底"
+    },
+    {
+     "en": "tout bien considéré: having weighed it up",
+     "de": "tout bien considéré: alles abgewogen",
+     "zh": "tout bien considéré：权衡之后"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CN16#2",
+     "tl": "En définitive, ce produit tient ses promesses malgré un prix élevé.",
+     "tr": {
+      "en": "All things considered, this product lives up to its promises despite a high price.",
+      "de": "Letztlich hält dieses Produkt trotz des hohen Preises, was es verspricht.",
+      "zh": "总的来说，这款产品虽然价格高，但名副其实。"
+     },
+     "clip": "25cf0b7d803d61a45994f62e4eca9b78"
+    },
+    {
+     "ctx": "fr.gram.CN16#3",
+     "tl": "En somme, toutes les livraisons de la semaine sont arrivées à l'heure.",
+     "tr": {
+      "en": "In short, all of the week's deliveries arrived on time.",
+      "de": "Kurz gesagt, alle Lieferungen der Woche sind pünktlich angekommen.",
+      "zh": "总之，这周的所有货物都准时到达了。"
+     },
+     "clip": "b12458771f3b8f105baeb01b87e822a2"
+    },
+    {
+     "ctx": "fr.gram.CN16#4",
+     "tl": "Tout bien considéré, le thé vert de ce petit producteur était le meilleur.",
+     "tr": {
+      "en": "All things considered, this small producer's green tea was the best.",
+      "de": "Alles in allem war der grüne Tee dieses kleinen Erzeugers der beste.",
+      "zh": "综合来看，这家小茶农的绿茶是最好的。"
+     },
+     "clip": "891b8857ba40df74876eb29cf7cde243"
+    }
+   ],
+   "match": [
+    "([Ee]n définitive|[Ee]n somme|[Tt]out bien considéré|[Aa]u final)"
+   ],
+   "mistake": {
+    "wrong": "En définitif, ce produit tient ses promesses.",
+    "right": "En définitive, ce produit tient ses promesses.",
+    "why": {
+     "en": "The phrase ends in -ive: en définitive.",
+     "de": "Die Wendung endet auf -ive: en définitive.",
+     "zh": "固定写法以 -ive 结尾：en définitive。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF047",
+    "label": "enfin",
+    "text": {
+     "en": "enfin closes a list of steps; these close an argument.",
+     "de": "enfin schließt eine Aufzählung; diese schließen eine Argumentation.",
+     "zh": "enfin 结束列举，这些结束论证。"
+    }
+   },
+   "note": {
+    "en": "au final is very common but often criticised; finalement often means “in the end, after all”.",
+    "de": "au final ist häufig, wird aber oft kritisiert; finalement heißt oft „am Ende doch“.",
+    "zh": "au final 常用但常受批评；finalement 多指“最后还是”。"
+   }
+  }
+ ]
+}

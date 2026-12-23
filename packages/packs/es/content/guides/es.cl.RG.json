@@ -1,0 +1,1359 @@
+{
+ "schema": "guide@1",
+ "cluster": "es.cl.RG",
+ "lang": "es",
+ "status": "ai-draft",
+ "title": {
+  "en": "Register and variation",
+  "de": "Stilebene und Varianten",
+  "zh": "语体与地区差异"
+ },
+ "purpose": {
+  "en": "How to sound right with different people and places: tú or usted, casual or formal, Spain and Latin America.",
+  "de": "Bei verschiedenen Menschen und Orten den Ton treffen: tú oder usted, locker oder förmlich, Spanien und Lateinamerika.",
+  "zh": "面对不同的人和地区说得得体：tú 还是 usted，随意还是正式，西班牙与拉美。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Talking to",
+    "de": "Anrede an",
+    "zh": "对象"
+   },
+   {
+    "en": "Spain",
+    "de": "Spanien",
+    "zh": "西班牙"
+   },
+   {
+    "en": "Latin America",
+    "de": "Lateinamerika",
+    "zh": "拉丁美洲"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "a friend",
+     "de": "eine Person, vertraut",
+     "zh": "一位熟人"
+    },
+    {
+     "tl": "tú"
+    },
+    {
+     "tl": "tú / vos"
+    }
+   ],
+   [
+    {
+     "en": "one, politely",
+     "de": "eine Person, höflich",
+     "zh": "一位（礼貌）"
+    },
+    {
+     "tl": "usted"
+    },
+    {
+     "tl": "usted"
+    }
+   ],
+   [
+    {
+     "en": "several friends",
+     "de": "mehrere, vertraut",
+     "zh": "几位熟人"
+    },
+    {
+     "tl": "vosotros"
+    },
+    {
+     "tl": "ustedes"
+    }
+   ],
+   [
+    {
+     "en": "several, politely",
+     "de": "mehrere, höflich",
+     "zh": "几位（礼貌）"
+    },
+    {
+     "tl": "ustedes"
+    },
+    {
+     "tl": "ustedes"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "es.gram.ES133",
+   "label": "tú · usted · vosotros",
+   "gist": {
+    "en": "Choose how to say “you”: close or polite, one person or several.",
+    "de": "Das passende „du/Sie“ wählen: vertraut oder höflich, eine oder mehrere Personen.",
+    "zh": "选择“你/您”：亲近还是礼貌，一人还是多人。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tú"
+     },
+     {
+      "slot": {
+       "en": "2nd person singular",
+       "de": "2. Person Singular",
+       "zh": "第二人称单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "usted"
+     },
+     {
+      "slot": {
+       "en": "3rd person singular",
+       "de": "3. Person Singular",
+       "zh": "第三人称单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vosotros"
+     },
+     {
+      "slot": {
+       "en": "2nd person plural",
+       "de": "2. Person Plural",
+       "zh": "第二人称复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ustedes"
+     },
+     {
+      "slot": {
+       "en": "3rd person plural",
+       "de": "3. Person Plural",
+       "zh": "第三人称复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In Spain tú is normal with colleagues and people of your age",
+     "de": "In Spanien ist tú unter Kollegen und Gleichaltrigen normal",
+     "zh": "在西班牙，同事和同龄人之间一般用 tú"
+    },
+    {
+     "en": "usted for strangers who are older, formal letters and service",
+     "de": "usted bei älteren Fremden, in förmlichen Briefen und im Service",
+     "zh": "对年长的陌生人、正式书信和服务场合用 usted"
+    },
+    {
+     "en": "Puedes tutearme = you can call me tú",
+     "de": "Puedes tutearme = du kannst mich duzen",
+     "zh": "Puedes tutearme = 可以对我用 tú"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES133#1",
+     "tl": "Buenos días, ¿usted es el señor Navarro, de compras?",
+     "tr": {
+      "en": "Good morning, are you Mr Navarro, from purchasing?",
+      "de": "Guten Tag, sind Sie Herr Navarro vom Einkauf?",
+      "zh": "早上好，您是采购部的纳瓦罗先生吗？"
+     },
+     "clip": "bdd29c359d704d6f809e0ab80a9d3d43"
+    },
+    {
+     "ctx": "es.gram.ES133#2",
+     "tl": "¿Y vosotros qué hacéis este verano?",
+     "tr": {
+      "en": "And what are you lot doing this summer?",
+      "de": "Und was macht ihr diesen Sommer?",
+      "zh": "那你们今年夏天干什么？"
+     },
+     "clip": "4df18c4ff183c2e5e8dd76cb0275a5da"
+    },
+    {
+     "ctx": "es.gram.ES133#3",
+     "tl": "Me llamo Carmen y puedes tutearme, aquí todos nos hablamos de tú.",
+     "tr": {
+      "en": "My name is Carmen and you can call me tú; everyone here uses tú.",
+      "de": "Ich heiße Carmen und du kannst mich duzen, hier duzen sich alle.",
+      "zh": "我叫卡门，你可以用“你”称呼我，这里大家都这样。"
+     },
+     "clip": "a9162d9bf0f987c16d7ae15bd60ef9cf"
+    }
+   ],
+   "match": [
+    "(usted|vosotros|tú|tutearme|puede)"
+   ],
+   "mistake": {
+    "wrong": "Usted puedes pasar, por favor.",
+    "right": "Usted puede pasar, por favor.",
+    "why": {
+     "en": "usted means “you” but takes the third person: puede.",
+     "de": "usted heißt „Sie“, steht aber mit der 3. Person: puede.",
+     "zh": "usted 虽指“您”，动词要用第三人称：puede。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES137",
+    "label": "LatAm: ustedes, vos",
+    "text": {
+     "en": "That point shows how address works in Latin America.",
+     "de": "Dort siehst du, wie die Anrede in Lateinamerika funktioniert.",
+     "zh": "那一条讲拉美的称呼方式。"
+    }
+   },
+   "note": {
+    "en": "In Latin America ustedes is the only plural, also with friends; how often usted is used varies a lot by country.",
+    "de": "In Lateinamerika ist ustedes der einzige Plural, auch unter Freunden; wie oft man usted sagt, ist je nach Land sehr verschieden.",
+    "zh": "拉美复数只用 ustedes，朋友间也一样；usted 的使用频率各国差别很大。"
+   }
+  },
+  {
+   "unit": "es.gram.ES134",
+   "label": "vale · mola · guay",
+   "gist": {
+    "en": "Everyday informal words you hear all the time in Spain.",
+    "de": "Lockere Alltagswörter, die man in Spanien ständig hört.",
+    "zh": "西班牙随处可听到的口语词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡qué guay!"
+     }
+    ],
+    [
+     {
+      "tl": "vale"
+     }
+    ],
+    [
+     {
+      "tl": "mola / molan"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "una pasta"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "vale = OK; guay = great; tío, tía = mate",
+     "de": "vale = okay; guay = super; tío, tía = Alter, Mensch",
+     "zh": "vale 好的；guay 很棒；tío、tía 哥们儿、姐们儿"
+    },
+    {
+     "en": "molar works like gustar: me mola, me molan",
+     "de": "molar funktioniert wie gustar: me mola, me molan",
+     "zh": "molar 用法同 gustar：me mola、me molan"
+    },
+    {
+     "en": "flipar = be amazed; la pasta = money",
+     "de": "flipar = staunen, ausflippen; la pasta = Kohle",
+     "zh": "flipar 惊呆；la pasta 钱"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES134#1",
+     "tl": "¡Qué guay! ¿Os vais a Ibiza en verano?",
+     "tr": {
+      "en": "How cool! You're going to Ibiza in the summer?",
+      "de": "Wie cool! Ihr fahrt im Sommer nach Ibiza?",
+      "zh": "太酷了！你们夏天去伊维萨？"
+     },
+     "clip": "a531cd2b168d272680a2217de4dc3ad3"
+    },
+    {
+     "ctx": "es.gram.ES134#2",
+     "tl": "Vale, tío, nos vemos mañana en la oficina.",
+     "tr": {
+      "en": "OK, mate, see you tomorrow at the office.",
+      "de": "Okay, Alter, wir sehen uns morgen im Büro.",
+      "zh": "好的，哥们，明天办公室见。"
+     },
+     "clip": "bba2f4dc1fae05aa95ef28b1a8b1a0ef"
+    },
+    {
+     "ctx": "es.gram.ES134#3",
+     "tl": "Este grupo mola mucho; ¿vienes al concierto?",
+     "tr": {
+      "en": "This band is really cool; are you coming to the concert?",
+      "de": "Diese Band ist echt cool; kommst du mit zum Konzert?",
+      "zh": "这个乐队很棒，你来看演唱会吗？"
+     },
+     "clip": "6a372926ee9f7bd0cca51872c6170bf2"
+    }
+   ],
+   "match": [
+    "(guay|vale|mola|molan)"
+   ],
+   "mistake": {
+    "wrong": "Me mola estas zapatillas.",
+    "right": "Me molan estas zapatillas.",
+    "why": {
+     "en": "The thing liked is the subject: plural things, molan.",
+     "de": "Das Gefallende ist das Subjekt: im Plural molan.",
+     "zh": "喜欢的事物是主语，复数要用 molan。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES135",
+    "label": "pues · o sea",
+    "text": {
+     "en": "Those organise talk in any country; these words carry a Spanish, informal flavour.",
+     "de": "Jene gliedern das Gespräch; diese Wörter klingen locker und spanisch.",
+     "zh": "那些用于组织话语；这些词带有西班牙口语色彩。"
+    }
+   },
+   "note": {
+    "en": "Keep these for friends. Other countries have their own words, e.g. chévere or padre for guay.",
+    "de": "Nur unter Freunden. Andere Länder haben eigene Wörter, z. B. chévere oder padre für guay.",
+    "zh": "只用于熟人之间。其他国家另有说法，如用 chévere、padre 表示 guay。"
+   }
+  },
+  {
+   "unit": "es.gram.ES135",
+   "label": "pues · bueno · o sea",
+   "gist": {
+    "en": "Little words that start, steer and explain in conversation.",
+    "de": "Kleine Wörter, die im Gespräch eröffnen, lenken und erklären.",
+    "zh": "口语中开场、引导和解释的小词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pues / bueno / a ver"
+     },
+     {
+      "tl": ", …"
+     }
+    ],
+    [
+     {
+      "tl": "es que"
+     },
+     {
+      "slot": {
+       "en": "excuse or reason",
+       "de": "Ausrede, Grund",
+       "zh": "理由、借口"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "statement",
+       "de": "Aussage",
+       "zh": "话语"
+      }
+     },
+     {
+      "tl": ", o sea,"
+     },
+     {
+      "slot": {
+       "en": "what that means",
+       "de": "also",
+       "zh": "意思是"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "a ver = let’s see; pues, bueno = well",
+     "de": "a ver = mal sehen; pues, bueno = also, na ja",
+     "zh": "a ver 我看看；pues、bueno 嗯、那么"
+    },
+    {
+     "en": "es que softens a “no”: No puedo, es que trabajo.",
+     "de": "es que mildert ein Nein: No puedo, es que trabajo.",
+     "zh": "es que 让拒绝更委婉：No puedo, es que trabajo."
+    },
+    {
+     "en": "o sea = I mean, so; total = in short, anyway",
+     "de": "o sea = das heißt, also; total = jedenfalls",
+     "zh": "o sea 也就是说；total 总之"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES135#1",
+     "tl": "Pues, a ver, el informe lo termino mañana.",
+     "tr": {
+      "en": "Well, let's see, I'll finish the report tomorrow.",
+      "de": "Also, mal sehen, den Bericht mache ich morgen fertig.",
+      "zh": "嗯，我看看，报告我明天写完。"
+     },
+     "clip": "137843f1acedb0d841bbfb548909bf33"
+    },
+    {
+     "ctx": "es.gram.ES135#2",
+     "tl": "No puedo ir, es que tengo que trabajar.",
+     "tr": {
+      "en": "I can't go, it's just that I have to work.",
+      "de": "Ich kann nicht, ich muss nämlich arbeiten.",
+      "zh": "我去不了，因为我得上班。"
+     },
+     "clip": "18f342135be537a65836f29cc46d54e8"
+    },
+    {
+     "ctx": "es.gram.ES135#4",
+     "tl": "No viene nadie, o sea, que comemos solos.",
+     "tr": {
+      "en": "Nobody's coming, so we're eating on our own.",
+      "de": "Es kommt keiner, also essen wir allein.",
+      "zh": "没人来，也就是说我们自己吃。"
+     },
+     "clip": "4f48b4c42043e7e0454ca8dfaad8b545"
+    }
+   ],
+   "match": [
+    "(pues|a ver|es que|bueno|o sea)"
+   ],
+   "mistake": {
+    "wrong": "Haber, ¿qué pedimos?",
+    "right": "A ver, ¿qué pedimos?",
+    "why": {
+     "en": "“Let’s see” is a ver, two words. haber is the verb and only sounds the same.",
+     "de": "„Mal sehen“ ist a ver, zwei Wörter. haber ist das Verb und klingt nur gleich.",
+     "zh": "“我看看”写作 a ver，两个词；haber 是动词，只是发音相同。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES119",
+    "label": "en primer lugar",
+    "text": {
+     "en": "Formal markers for writing; these belong to talk and chat.",
+     "de": "Förmliche Signalwörter für Texte; diese gehören ins Gespräch.",
+     "zh": "那些是书面连接语；这些用于口头和聊天。"
+    }
+   },
+   "note": {
+    "en": "Fine in chats; in a formal text leave them out.",
+    "de": "Im Chat in Ordnung; in förmlichen Texten weglassen.",
+    "zh": "聊天可以用，正式文本里要去掉。"
+   }
+  },
+  {
+   "unit": "es.gram.ES136",
+   "label": "Estimado señor: · le ruego",
+   "gist": {
+    "en": "Fixed phrases for formal letters and e-mails.",
+    "de": "Feste Wendungen für förmliche Briefe und E-Mails.",
+    "zh": "正式书信和邮件的固定用语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "Estimado señor / Estimada señora"
+     },
+     {
+      "slot": {
+       "en": "name",
+       "de": "Name",
+       "zh": "姓名"
+      }
+     },
+     {
+      "tl": ":"
+     }
+    ],
+    [
+     {
+      "tl": "le agradecería que"
+     },
+     {
+      "slot": {
+       "en": "past subjunctive",
+       "de": "Subjuntivo der Vergangenheit",
+       "zh": "过去虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quedo a su disposición"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The greeting ends with a colon, not a comma",
+     "de": "Nach der Anrede steht ein Doppelpunkt, kein Komma",
+     "zh": "称呼后用冒号，不用逗号"
+    },
+    {
+     "en": "Le agradecería que me enviara … = I would be grateful if you sent",
+     "de": "Le agradecería que me enviara … = Ich wäre dankbar, wenn Sie mir … schickten",
+     "zh": "Le agradecería que me enviara … 如蒙寄来，不胜感激"
+    },
+    {
+     "en": "Keep usted all the way: le, su, envíe",
+     "de": "Durchgehend siezen: le, su, envíe",
+     "zh": "全文保持 usted：le、su、envíe"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES136#1",
+     "tl": "Estimado señor: le enviamos el plan de producción para el próximo mes.",
+     "tr": {
+      "en": "Dear Sir, we are sending you the production plan for next month.",
+      "de": "Sehr geehrter Herr, anbei erhalten Sie den Produktionsplan für den nächsten Monat.",
+      "zh": "尊敬的先生：现将下月生产计划发送给您。"
+     },
+     "clip": "9231ae44ccda2822b54463cf223311da"
+    },
+    {
+     "ctx": "es.gram.ES136#2",
+     "tl": "Le agradecería que me enviara el informe económico antes del jueves.",
+     "tr": {
+      "en": "I would be grateful if you could send me the economic report before Thursday.",
+      "de": "Ich wäre Ihnen dankbar, wenn Sie mir den Wirtschaftsbericht vor Donnerstag schicken könnten.",
+      "zh": "如果您能在周四之前把经济报告发给我，我将不胜感激。"
+     },
+     "clip": "cd0542cb09391c252d5e64ecdf2fb32d"
+    },
+    {
+     "ctx": "es.gram.ES136#3",
+     "tl": "Para cualquier duda sobre la reserva de la casa rural, quedo a su disposición.",
+     "tr": {
+      "en": "For any questions about the country-house booking, I remain at your disposal.",
+      "de": "Bei Fragen zur Buchung des Ferienhauses stehe ich Ihnen gern zur Verfügung.",
+      "zh": "关于乡村民宿的预订如有任何疑问，我随时为您效劳。"
+     },
+     "clip": "bf64c62d44a57e8b61625be63b10eb8a"
+    }
+   ],
+   "match": [
+    "(estimad[oa]|le |su )"
+   ],
+   "mistake": {
+    "wrong": "Quedo a su disposición para lo que necesites.",
+    "right": "Quedo a su disposición para lo que necesite.",
+    "why": {
+     "en": "su is usted, so the verb must match: necesite, not necesites.",
+     "de": "su gehört zu usted, also necesite statt necesites.",
+     "zh": "su 对应 usted，动词要配合：用 necesite 而不是 necesites。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES329",
+    "label": "habría que matizar",
+    "text": {
+     "en": "These frame a letter; those soften disagreement.",
+     "de": "Diese rahmen einen Brief; jene mildern Widerspruch.",
+     "zh": "这些是书信套语；那些用来委婉提出异议。"
+    }
+   },
+   "note": {
+    "en": "Atentamente or Un saludo cordial close the letter. Querido is for people you know well.",
+    "de": "Zum Schluss Atentamente oder Un saludo cordial. Querido nur bei Vertrauten.",
+    "zh": "结尾用 Atentamente 或 Un saludo cordial；Querido 只用于熟人。"
+   }
+  },
+  {
+   "unit": "es.gram.ES137",
+   "label": "ustedes · vos · carro",
+   "gist": {
+    "en": "Recognise common Latin American forms when you hear them.",
+    "de": "Häufige lateinamerikanische Formen beim Hören erkennen.",
+    "zh": "听懂常见的拉美说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ustedes"
+     },
+     {
+      "slot": {
+       "en": "3rd person plural",
+       "de": "3. Person Plural",
+       "zh": "第三人称复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vos querés"
+     }
+    ],
+    [
+     {
+      "tl": "carro · jugo · celular"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ustedes is used with friends too; vosotros is hardly used",
+     "de": "ustedes auch unter Freunden; vosotros kaum",
+     "zh": "朋友间也用 ustedes，基本不用 vosotros"
+    },
+    {
+     "en": "vos = tú in Argentina, Uruguay and several other areas",
+     "de": "vos = tú in Argentinien, Uruguay und weiteren Regionen",
+     "zh": "vos 相当于 tú，用于阿根廷、乌拉圭等地区"
+    },
+    {
+     "en": "carro = coche, jugo = zumo, celular = móvil",
+     "de": "carro heißt coche, jugo heißt zumo, celular heißt móvil",
+     "zh": "carro 即 coche，jugo 即 zumo，celular 即 móvil"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES137#1",
+     "tl": "Mi compañera mexicana dice «ustedes» también a sus amigos, nunca «vosotros».",
+     "tr": {
+      "en": "My Mexican colleague says \"ustedes\" to her friends too, never \"vosotros\".",
+      "de": "Meine mexikanische Kollegin sagt auch zu Freunden „ustedes“, nie „vosotros“.",
+      "zh": "我的墨西哥同事对朋友也说“ustedes”，从不说“vosotros”。"
+     },
+     "clip": "44004b74f9dc1942c78f3092c436710a"
+    },
+    {
+     "ctx": "es.gram.ES137#2",
+     "tl": "Nuestro cliente de Bogotá escribe «carro» donde aquí decimos «coche».",
+     "tr": {
+      "en": "Our client in Bogotá writes \"carro\" where we say \"coche\" here.",
+      "de": "Unser Kunde in Bogotá schreibt „carro“, wo wir hier „coche“ sagen.",
+      "zh": "我们波哥大的客户写“carro”，而这里我们说“coche”。"
+     },
+     "clip": "be0d0e5fc9df265197dd0587a8b24548"
+    },
+    {
+     "ctx": "es.gram.ES137#3",
+     "tl": "En Buenos Aires me preguntaron: «¿Vos querés un café?»",
+     "tr": {
+      "en": "In Buenos Aires they asked me: \"Do you want a coffee?\" (with vos).",
+      "de": "In Buenos Aires fragte man mich: „Willst du einen Kaffee?“ (mit vos).",
+      "zh": "在布宜诺斯艾利斯，有人问我：“你要咖啡吗？”（用vos）"
+     },
+     "clip": "5322453285942dd97ac7cef200160af5"
+    }
+   ],
+   "match": [
+    "(ustedes|vos|carro|jugo|celular)"
+   ],
+   "mistake": {
+    "wrong": "¿Vos quiere un café?",
+    "right": "¿Vos querés un café?",
+    "why": {
+     "en": "vos has its own verb form, not the one of usted: querés.",
+     "de": "vos hat eine eigene Verbform, nicht die von usted: querés.",
+     "zh": "vos 有自己的动词形式，不用 usted 的形式：querés。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES243",
+    "label": "voseo",
+    "text": {
+     "en": "There the vos forms are taken apart in detail.",
+     "de": "Dort werden die vos-Formen genau erklärt.",
+     "zh": "那一条详细讲解 vos 的变位。"
+    }
+   },
+   "note": {
+    "en": "Words differ by country: carro is coche in Spain and also auto further south.",
+    "de": "Wörter wechseln je nach Land: statt carro heißt es in Spanien coche, im Süden auch auto.",
+    "zh": "用词各国不同：carro 在西班牙叫 coche，南美南部也说 auto。"
+   }
+  },
+  {
+   "unit": "es.gram.ES138",
+   "label": "pa’ · to · na · -ao",
+   "gist": {
+    "en": "Understand the shortened forms of fast, relaxed speech.",
+    "de": "Verkürzte Formen schneller, lockerer Rede verstehen.",
+    "zh": "听懂语速快、随意时的缩略形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "para → pa’"
+     }
+    ],
+    [
+     {
+      "tl": "todo → to"
+     }
+    ],
+    [
+     {
+      "tl": "nada → na"
+     }
+    ],
+    [
+     {
+      "tl": "-ado → -ao"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "cansado → cansao, quedado → quedao: the d fades away",
+     "de": "cansado → cansao, quedado → quedao: Das d verschwindet",
+     "zh": "cansado 读成 cansao，quedado 读成 quedao：d 弱化消失"
+    },
+    {
+     "en": "pa’, to, na drop a whole syllable",
+     "de": "pa’, to, na verlieren eine ganze Silbe",
+     "zh": "pa’、to、na 少了一个音节"
+    },
+    {
+     "en": "Recognise them; in writing use the full form",
+     "de": "Erkennen reicht; schriftlich die volle Form",
+     "zh": "能听懂即可，书写用完整形式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES138#1",
+     "tl": "Oye, ¿lo necesitas pa' mañana o puede esperar al lunes?",
+     "tr": {
+      "en": "Hey, do you need it for tomorrow or can it wait until Monday?",
+      "de": "Du, brauchst du es für morgen oder kann es bis Montag warten?",
+      "zh": "喂，你明天就要，还是可以等到周一？"
+     },
+     "clip": "ac428e672af7f64d132f1e7b1f7b113f"
+    },
+    {
+     "ctx": "es.gram.ES138#2",
+     "tl": "Hoy no hay na que hacer en la línea tres, está parada.",
+     "tr": {
+      "en": "There's nothing to do on line three today; it's stopped.",
+      "de": "Heute gibt es an Linie drei nichts zu tun, sie steht still.",
+      "zh": "今天三号线没啥活，停着呢。"
+     },
+     "clip": "44df3d22b122594b058a52c8d25ef060"
+    },
+    {
+     "ctx": "es.gram.ES138#4",
+     "tl": "Después de la excursión, el abuelo llegó cansao y se durmió en el sofá.",
+     "tr": {
+      "en": "After the outing, Grandpa came home tired and fell asleep on the sofa.",
+      "de": "Nach dem Ausflug kam Opa müde nach Hause und schlief auf dem Sofa ein.",
+      "zh": "郊游回来后，爷爷累坏了，在沙发上睡着了。"
+     },
+     "clip": "05e07c76dd9871c22f31bea7f81a88ba"
+    }
+   ],
+   "match": [
+    "(pa['’]|na|to|cansao|quedao|es que)(?![a-záéíóúñ])"
+   ],
+   "mistake": {
+    "wrong": "Esque no tengo tiempo.",
+    "right": "Es que no tengo tiempo.",
+    "why": {
+     "en": "It sounds like one word but is written as two: es que.",
+     "de": "Es klingt wie ein Wort, wird aber getrennt geschrieben: es que.",
+     "zh": "听起来像一个词，书写要分开：es que。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES134",
+    "label": "vale · mola",
+    "text": {
+     "en": "Those are informal words; here ordinary words are just pronounced shorter.",
+     "de": "Jenes sind lockere Wörter; hier werden normale Wörter nur kürzer gesprochen.",
+     "zh": "那些是俚语词；这里是普通词的简略发音。"
+    }
+   },
+   "note": {
+    "en": "Heard in much of the Spanish-speaking world, not only Spain; -ao is very common, pa’ and na are clearly casual.",
+    "de": "Nicht nur in Spanien zu hören; -ao ist sehr verbreitet, pa’ und na klingen deutlich salopp.",
+    "zh": "不只西班牙，许多西语地区都有；-ao 很常见，pa’、na 明显随意。"
+   }
+  },
+  {
+   "unit": "es.gram.ES139",
+   "label": "más vale … · pan comido",
+   "gist": {
+    "en": "Set phrases and proverbs whose meaning is more than the words.",
+    "de": "Feste Wendungen und Sprichwörter, die mehr meinen als ihre Wörter.",
+    "zh": "含义超出字面的惯用语和谚语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "¡manos a la obra!"
+     }
+    ],
+    [
+     {
+      "tl": "ser pan comido"
+     }
+    ],
+    [
+     {
+      "tl": "más vale … que …"
+     }
+    ],
+    [
+     {
+      "tl": "quien madruga, Dios le ayuda"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "manos a la obra = let’s get to work",
+     "de": "manos a la obra = ran an die Arbeit",
+     "zh": "manos a la obra 动手干吧"
+    },
+    {
+     "en": "pan comido = a piece of cake",
+     "de": "pan comido = ein Kinderspiel",
+     "zh": "pan comido 小菜一碟"
+    },
+    {
+     "en": "más vale prevenir que curar = better safe than sorry",
+     "de": "más vale prevenir que curar = Vorsicht ist besser als Nachsicht",
+     "zh": "más vale prevenir que curar 防患胜于补救"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES139#1",
+     "tl": "Venga, manos a la obra, que el plazo termina el viernes.",
+     "tr": {
+      "en": "Come on, let's get down to work, the deadline ends on Friday.",
+      "de": "Los, an die Arbeit, die Frist endet am Freitag.",
+      "zh": "来吧，动手干活，截止日期是周五。"
+     },
+     "clip": "63070e51f263275d16a8b93e58c80fc1"
+    },
+    {
+     "ctx": "es.gram.ES139#2",
+     "tl": "Llegó con retraso, pero más vale tarde que nunca.",
+     "tr": {
+      "en": "It arrived late, but better late than never.",
+      "de": "Es kam verspätet, aber besser spät als nie.",
+      "zh": "虽然迟到了，但迟到总比不到好。"
+     },
+     "clip": "79742fb648bfe2a83d8fdc7b88c5bd5c"
+    },
+    {
+     "ctx": "es.gram.ES139#3",
+     "tl": "Ese examen fue pan comido; lo terminé en media hora.",
+     "tr": {
+      "en": "That exam was a piece of cake; I finished it in half an hour.",
+      "de": "Die Prüfung war ein Kinderspiel; ich war in einer halben Stunde fertig.",
+      "zh": "那场考试小菜一碟，我半小时就答完了。"
+     },
+     "clip": "24a2993c6600516bb6fc7c9f12da7898"
+    }
+   ],
+   "match": [
+    "(manos a la obra|más vale|pan comido|madruga|laureles)"
+   ],
+   "mistake": {
+    "wrong": "El examen fue un pan comido.",
+    "right": "El examen fue pan comido.",
+    "why": {
+     "en": "The idiom is fixed: pan comido, without un.",
+     "de": "Die Wendung ist fest: pan comido, ohne un.",
+     "zh": "这是固定说法：pan comido，不加 un。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES135",
+    "label": "pues · o sea",
+    "text": {
+     "en": "Markers only steer a conversation; idioms carry a picture and a meaning.",
+     "de": "Gesprächswörter lenken nur; Redewendungen tragen ein Bild und einen Sinn.",
+     "zh": "话语标记只起引导作用；惯用语带有形象和含义。"
+    }
+   },
+   "note": {
+    "en": "dormirse en los laureles = to rest on your laurels. Some idioms are local, so ask before copying one.",
+    "de": "dormirse en los laureles = sich auf seinen Lorbeeren ausruhen. Manche Wendungen sind regional.",
+    "zh": "dormirse en los laureles 躺在功劳簿上。有些惯用语有地域性。"
+   }
+  },
+  {
+   "unit": "es.gram.ES243",
+   "label": "vos sos · tenés · vení",
+   "gist": {
+    "en": "Recognise vos, the “tú” of the River Plate and much of Central America.",
+    "de": "vos erkennen, das „du“ am Río de la Plata und in großen Teilen Mittelamerikas.",
+    "zh": "认出 vos：拉普拉塔河地区和中美洲大部分地方的“你”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "vos hablás / comés / vivís"
+     }
+    ],
+    [
+     {
+      "tl": "vos sos"
+     }
+    ],
+    [
+     {
+      "tl": "hablá · comé · vení · decime"
+     }
+    ],
+    [
+     {
+      "tl": "te · tu"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Present: stress on the end: tenés, podés, querés",
+     "de": "Präsens: Betonung auf der Endung: tenés, podés, querés",
+     "zh": "现在时重音在词尾：tenés、podés、querés"
+    },
+    {
+     "en": "Command: drop the -r of the infinitive: vení, decime",
+     "de": "Befehl: das -r des Infinitivs entfällt: vení, decime",
+     "zh": "命令式去掉原形的 -r：vení、decime"
+    },
+    {
+     "en": "The pronoun stays te and the possessive tu: vos te acordás",
+     "de": "Pronomen bleibt te, Possessiv tu: vos te acordás",
+     "zh": "代词仍用 te，物主词仍用 tu：vos te acordás"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "¿Vos sabés a qué hora abre el museo?",
+     "tr": {
+      "en": "Do you know what time the museum opens?",
+      "de": "Weißt du, wann das Museum öffnet?",
+      "zh": "你知道博物馆几点开门吗？"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "Decime dónde estás y paso a buscarte.",
+     "tr": {
+      "en": "Tell me where you are and I’ll come and get you.",
+      "de": "Sag mir, wo du bist, und ich hole dich ab.",
+      "zh": "告诉我你在哪儿，我去接你。"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "Si querés, vení a cenar; sos de la casa.",
+     "tr": {
+      "en": "If you like, come for dinner; you’re family.",
+      "de": "Wenn du magst, komm zum Essen; du gehörst ja dazu.",
+      "zh": "愿意的话来吃晚饭吧，你又不是外人。"
+     },
+     "variety": "es-419"
+    }
+   ],
+   "match": [
+    "(vos|sos|querés|decime|vení|te )"
+   ],
+   "mistake": {
+    "wrong": "Vos digo la verdad.",
+    "right": "Te digo la verdad.",
+    "why": {
+     "en": "vos is not the object pronoun: “to you” stays te.",
+     "de": "vos ist nicht das Objektpronomen: „dir“ bleibt te.",
+     "zh": "vos 不能作宾语代词，“告诉你”仍用 te。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES137",
+    "label": "LatAm: ustedes, vos",
+    "text": {
+     "en": "That point is a first meeting; here are the forms.",
+     "de": "Dort die erste Begegnung; hier die Formen.",
+     "zh": "那一条是初步认识；这里讲具体形式。"
+    }
+   },
+   "note": {
+    "en": "Normal in Argentina, Uruguay and Paraguay, widespread in Central America and parts of Colombia and others. In answers tú forms are accepted.",
+    "de": "Üblich in Argentinien, Uruguay, Paraguay, verbreitet in Mittelamerika und Teilen u. a. Kolumbiens. In Antworten gelten auch tú-Formen.",
+    "zh": "阿根廷、乌拉圭、巴拉圭通用，中美洲及哥伦比亚部分地区也常见。作答时用 tú 形式同样算对。"
+   }
+  },
+  {
+   "unit": "es.gram.ES329",
+   "label": "yo no diría tanto",
+   "gist": {
+    "en": "Disagreeing politely in meetings, debates and essays.",
+    "de": "Höflich widersprechen in Besprechungen, Debatten und Aufsätzen.",
+    "zh": "在会议、辩论和论文中委婉地提出异议。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "yo no diría tanto"
+     }
+    ],
+    [
+     {
+      "tl": "habría que matizar"
+     },
+     {
+      "slot": {
+       "en": "claim",
+       "de": "Aussage",
+       "zh": "观点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "no sé hasta qué punto"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "me temo que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The conditional keeps distance: diría, habría, cabría",
+     "de": "Der Konditional schafft Abstand: diría, habría, cabría",
+     "zh": "条件式拉开距离：diría、habría、cabría"
+    },
+    {
+     "en": "matizar = to qualify, to add nuance",
+     "de": "matizar = differenzieren, einschränken",
+     "zh": "matizar 斟酌、作些限定"
+    },
+    {
+     "en": "me temo que breaks bad news gently",
+     "de": "me temo que überbringt Unangenehmes schonend",
+     "zh": "me temo que 委婉地传达坏消息"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ES329#1",
+     "tl": "Habría que matizar esa previsión: la demanda de verano siempre es irregular.",
+     "tr": {
+      "en": "That forecast needs qualifying: summer demand is always irregular.",
+      "de": "Diese Prognose müsste man relativieren: Die Nachfrage im Sommer ist immer unregelmäßig.",
+      "zh": "这个预测需要再斟酌一下：夏季需求总是不稳定。"
+     },
+     "clip": "84583703afc3fcb71925a9eb9e951a9e"
+    },
+    {
+     "ctx": "es.gram.ES329#2",
+     "tl": "No sé hasta qué punto esas cifras reflejan la situación real de las familias.",
+     "tr": {
+      "en": "I'm not sure to what extent those figures reflect the real situation of households.",
+      "de": "Ich weiß nicht, inwieweit diese Zahlen die tatsächliche Lage der Familien widerspiegeln.",
+      "zh": "我不确定这些数字在多大程度上反映了家庭的真实状况。"
+     },
+     "clip": "43e2c5f36d4ab76192e9ea1ef4cd5ad4"
+    },
+    {
+     "ctx": "es.gram.ES329#4",
+     "tl": "Cabría preguntarse si de verdad queremos alquilar una casa tan grande para cuatro días.",
+     "tr": {
+      "en": "One might ask whether we really want to rent such a big house for four days.",
+      "de": "Man könnte sich fragen, ob wir wirklich ein so großes Haus für vier Tage mieten wollen.",
+      "zh": "或许该问一问，我们真的要为四天租这么大的房子吗？"
+     },
+     "clip": "d6933b7053646f68cecbd866f9b212a9"
+    }
+   ],
+   "match": [
+    "(diría|habría|hasta qué punto|cabría|me temo)"
+   ],
+   "mistake": {
+    "wrong": "Habrían que matizar esas cifras.",
+    "right": "Habría que matizar esas cifras.",
+    "why": {
+     "en": "haber que is impersonal and stays singular.",
+     "de": "haber que ist unpersönlich und bleibt Singular.",
+     "zh": "haber que 是无人称结构，永远用单数。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ESP07",
+    "label": "register switching",
+    "text": {
+     "en": "That is changing the whole tone; this is one tool for formal disagreement.",
+     "de": "Dort wechselt der ganze Ton; hier ein Werkzeug für förmlichen Widerspruch.",
+     "zh": "那是整体切换语体；这是正式场合表异议的工具。"
+    }
+   },
+   "note": {
+    "en": "One softener is usually enough; many in a row sound evasive.",
+    "de": "Meist genügt eine Abschwächung; viele wirken ausweichend.",
+    "zh": "一般一个缓和语就够，连用显得闪烁其词。"
+   }
+  },
+  {
+   "unit": "es.gram.ES333",
+   "label": "vengás · querís · estái",
+   "gist": {
+    "en": "Recognise further vos forms: negative commands and Chilean speech.",
+    "de": "Weitere vos-Formen erkennen: verneinte Befehle und chilenisches Spanisch.",
+    "zh": "认出更多 vos 形式：否定命令和智利口语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "no vengás / no vengas"
+     }
+    ],
+    [
+     {
+      "tl": "¿querís? · ¿tenís?"
+     }
+    ],
+    [
+     {
+      "tl": "¿cómo estái?"
+     }
+    ],
+    [
+     {
+      "tl": "no te preocupís"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "River Plate: no vengas is usual, no vengás is also heard",
+     "de": "Río de la Plata: meist no vengas, auch no vengás",
+     "zh": "拉普拉塔河地区：多说 no vengas，也有 no vengás"
+    },
+    {
+     "en": "Chile: tú estái (-ar), tú querís (-er, -ir); -ar flips in no te preocupís",
+     "de": "Chile: tú estái (-ar), querís (-er, -ir); verneint: no te preocupís",
+     "zh": "智利：-ar 动词 estái，-er/-ir 动词 querís；-ar 否定命令则用 preocupís"
+    },
+    {
+     "en": "querís = quieres, estái = estás, no te preocupís = no te preocupes",
+     "de": "querís steht für quieres, estái für estás, preocupís für preocupes",
+     "zh": "querís 即 quieres，estái 即 estás，no te preocupís 即 no te preocupes"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "No vengás tarde, que cenamos a las nueve.",
+     "tr": {
+      "en": "Don’t come late, we’re eating at nine.",
+      "de": "Komm nicht spät, wir essen um neun.",
+      "zh": "别来晚了，我们九点吃饭。"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "¿Querís venir a la playa el domingo?",
+     "tr": {
+      "en": "Do you want to come to the beach on Sunday?",
+      "de": "Willst du am Sonntag mit an den Strand?",
+      "zh": "星期天想一起去海边吗？"
+     },
+     "variety": "es-419"
+    },
+    {
+     "tl": "No te preocupís, yo te paso a buscar.",
+     "tr": {
+      "en": "Don’t worry, I’ll come and pick you up.",
+      "de": "Keine Sorge, ich hole dich ab.",
+      "zh": "别担心，我去接你。"
+     },
+     "variety": "es-419"
+    }
+   ],
+   "match": [
+    "(vengás|querís|preocupís|está)"
+   ],
+   "mistake": {
+    "wrong": "Señora directora, ¿cómo estái?",
+    "right": "Señora directora, ¿cómo está?",
+    "why": {
+     "en": "Chilean estái is very informal; a director you call usted gets está.",
+     "de": "Chilenisches estái ist sehr salopp; zur Direktorin, die man siezt, sagt man está.",
+     "zh": "智利的 estái 很随意；对要称 usted 的主任应说 está。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES243",
+    "label": "vos querés",
+    "text": {
+     "en": "That is the River Plate present and imperative; this adds other regional forms.",
+     "de": "Dort Präsens und Imperativ vom Río de la Plata; hier weitere regionale Formen.",
+     "zh": "那是拉普拉塔河地区的现在时和命令式；这里补充其他地区形式。"
+    }
+   },
+   "note": {
+    "en": "Understanding is enough: Chilean verbal voseo is colloquial and socially marked.",
+    "de": "Verstehen genügt: Der chilenische Verb-Voseo ist umgangssprachlich und sozial markiert.",
+    "zh": "听懂即可：智利的动词 voseo 是口语，带社会色彩。"
+   }
+  },
+  {
+   "unit": "es.gram.ESP07",
+   "label": "formal ↔ coloquial",
+   "gist": {
+    "en": "Say the same thing in the tone the listener and setting call for.",
+    "de": "Dasselbe im Ton sagen, den Gegenüber und Anlass verlangen.",
+    "zh": "根据对象和场合，用合适的语气说同一件事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le ruego que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjuntivo",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "¿me podría"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "tú command",
+       "de": "Befehl (tú)",
+       "zh": "tú 命令式"
+      }
+     },
+     {
+      "tl": ", porfa"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Change the whole set together: pronoun, verb, words, greeting",
+     "de": "Alles zusammen wechseln: Pronomen, Verb, Wortwahl, Gruß",
+     "zh": "代词、动词、用词和问候要整套切换"
+    },
+    {
+     "en": "«¿Qué desean?» to guests becomes «¿Qué os pongo?» to children",
+     "de": "Aus «¿Qué desean?» wird zu Kindern «¿Qué os pongo?»",
+     "zh": "对客人说 «¿Qué desean?»，对孩子说 «¿Qué os pongo?»"
+    },
+    {
+     "en": "For a mixed, international audience choose plain, neutral words",
+     "de": "Für gemischtes, internationales Publikum neutrale Wörter wählen",
+     "zh": "面向混合的国际听众时选中性词汇"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "es.gram.ESP07#2",
+     "tl": "Con el director usamos usted: «¿Le apetece un café?».",
+     "tr": {
+      "en": "With the director we use the formal 'you': 'Would you like a coffee?'",
+      "de": "Den Direktor siezen wir: „Möchten Sie einen Kaffee?“",
+      "zh": "对主管我们用敬称：“您想喝杯咖啡吗？”"
+     },
+     "clip": "59d31b6a3c2749ce68773d793cb5e488"
+    },
+    {
+     "ctx": "es.gram.ESP07#4",
+     "tl": "Mi madre le dijo a la dependienta «perdone, ¿me podría ayudar?», y a mí «échame una mano».",
+     "tr": {
+      "en": "My mother said to the shop assistant 'excuse me, could you help me?', and to me 'give me a hand'.",
+      "de": "Meine Mutter sagte zur Verkäuferin „Entschuldigung, könnten Sie mir helfen?“ und zu mir „Hilf mir mal“.",
+      "zh": "我妈妈对店员说“打扰一下，您能帮我一下吗？”，对我却说“搭把手”。"
+     },
+     "clip": "81b9b0cd5c896c61c3f5528c2e059183"
+    },
+    {
+     "ctx": "es.gram.ESP07#5",
+     "tl": "En el correo a la clienta escribí «le ruego que disculpe el retraso por la nieve».",
+     "tr": {
+      "en": "In the email to the client I wrote 'please excuse the delay caused by the snow'.",
+      "de": "In der E-Mail an die Kundin schrieb ich: „Ich bitte Sie, die Verspätung wegen des Schnees zu entschuldigen.“",
+      "zh": "在给客户的邮件里，我写道：“因下雪造成延误，敬请谅解。”"
+     },
+     "clip": "f1e2e8eae8d15f05afb6d40b81937498"
+    }
+   ],
+   "match": [
+    "(usted|le |echa|apetece|podría)"
+   ],
+   "mistake": {
+    "wrong": "Le ruego que me disculpes.",
+    "right": "Le ruego que me disculpe.",
+    "why": {
+     "en": "le is formal usted; the verb must stay formal too.",
+     "de": "le ist förmliches usted; dann muss auch das Verb förmlich sein.",
+     "zh": "le 对应敬称 usted，后面的动词也要用敬称形式。"
+    }
+   },
+   "contrast": {
+    "unit": "es.gram.ES136",
+    "label": "formal letter formulas",
+    "text": {
+     "en": "Those are the written formulas; here you move between formal and casual.",
+     "de": "Dort die schriftlichen Formeln; hier wechselst du zwischen förmlich und locker.",
+     "zh": "那是书面套语；这里是在正式与随意之间切换。"
+    }
+   },
+   "note": {
+    "en": "What counts as formal differs: Spain says tú more readily than many Latin American countries.",
+    "de": "Was förmlich ist, variiert: In Spanien duzt man schneller als in vielen Ländern Lateinamerikas.",
+    "zh": "何为正式因地而异：西班牙比许多拉美国家更常用 tú。"
+   }
+  }
+ ]
+}

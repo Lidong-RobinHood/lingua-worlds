@@ -2,11 +2,12 @@
 // no timer, "I don't know" allowed. Pass (≥ 80 % correct and sure) → the items go on a two-week probation;
 // fail → "Not yet — these are the ones to look at" with the list. Challenge answers never count for mastery.
 import { useEffect, useRef, useState } from 'react';
-import { introOf, uuidv7 } from '@lw/core';
+import { introOf, uuidv7, helpLangs } from '@lw/core';
 import type { ChallengeAnswer, ChallengeTask, ContentUnitRow } from '@lw/core';
 import { Screen } from '../../ui/components/Screen';
 import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
+import { safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
 import { usePack, useServices } from '../../state/services';
 import { RecallCard } from '../session/RecallCard';
@@ -19,7 +20,7 @@ type State =
   | { kind: 'done'; passed: boolean; seeded: number; missed: string[] };
 
 /** `scope` from the route: "<from>-<to>" on the pack's 0–100 scale. */
-export function Challenge({ lang, scope }: { lang: string; scope: string }) {
+export function Challenge({ lang, scope, cameFrom }: { lang: string; scope: string; /** the page that started the test: "End session" and the last button return there (default: Progress) */ cameFrom?: string }) {
   const s = useServices();
   const { t } = useI18n();
   const nav = useNav();
@@ -37,7 +38,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
 
   useEffect(() => {
     if (!profile || !entry) return;
-    void s.placement.startChallenge({ profileId: profile.id, lang, manifest: entry.pack.manifest, scope: { band }, supportLangs: profile.supportLangs }).then((r) => {
+    void s.placement.startChallenge({ profileId: profile.id, lang, manifest: entry.pack.manifest, scope: { band }, supportLangs: helpLangs(profile) }).then((r) => {
       shownAt.current = s.clock.now().getTime();
       setState(r.status === 'ready' ? { kind: 'ask', scopeKey: r.scopeKey, items: r.items, i: 0 } : r.status === 'later' ? { kind: 'later', availableAt: r.availableAt } : { kind: 'empty' });
     });
@@ -46,7 +47,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
   if (!profile || !entry || !pl) return null;
   const pack = entry.pack;
   const name = pack.manifest.displayName.native ?? lang;
-  const close = { label: t('session.close'), onClick: () => nav.go('/progress') };
+  const close = { label: t('session.close'), onClick: () => nav.go(safeFrom(cameFrom, '/progress')) };
 
   async function answer(response: string | null, confidence?: 'sure' | 'unsure') {
     if (state.kind !== 'ask' || !profile) return;
@@ -62,7 +63,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
       const out = await s.placement.finishChallenge({ profileId: profile.id, lang, scope: { band }, scopeKey: state.scopeKey, answers: answers.current });
       const repo = await s.repos.lang(lang);
       const rows = (await Promise.all(out.missed.map((id) => repo.getUnit(id)))).filter((r): r is ContentUnitRow => !!r);
-      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, profile.supportLangs).headline])));
+      setNames(Object.fromEntries(rows.map((r) => [r.id, introOf(r, helpLangs(profile), s.packs.find((p) => p.pack.manifest.lang === lang)?.pack.manifest.grammarFormLang).headline])));
       setState({ kind: 'done', passed: out.passed, seeded: out.seeds.length, missed: out.missed });
     } finally {
       setBusy(false);
@@ -107,7 +108,7 @@ export function Challenge({ lang, scope }: { lang: string; scope: string }) {
           )}
           <p className="muted small">{t('challenge.note')}</p>
         </div>
-        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => nav.go('/progress')}>
+        <button type="button" className="btn btn-primary btn-wide bottom" onClick={() => nav.go(safeFrom(cameFrom, '/progress'))}>
           {t('common.done')}
         </button>
       </Screen>

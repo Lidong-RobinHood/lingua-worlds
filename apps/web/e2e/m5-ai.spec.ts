@@ -61,7 +61,7 @@ test('Settings → AI: passphrase, key, consent, test connection, network log, l
   await expect(rows.first()).toContainText('https://api.mistral.ai');
   await expect(page.getByTestId('netlog')).not.toContainText(KEY);
   await axe(page);
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
 
   // export carries no key and no secrets table
   const download = page.waitForEvent('download');

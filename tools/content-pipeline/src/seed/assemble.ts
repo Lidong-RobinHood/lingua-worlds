@@ -10,7 +10,8 @@ import { PIPELINE, generatedDir, packDir } from '../lib/paths.ts';
 import { coverageAt, q13, q14, q20, q21, q22, q3, type Finding } from '../qc/checks.ts';
 import { floorOutputSchema, s1OutputSchema, storyOutputSchema, type S1Context, type StoryOutput } from '../qc/schemas.ts';
 import { SEED_SLICES } from './slices.ts';
-import { VOICES, clipHash, type AudioManifestRow } from '../audio/voices.ts';
+import { applyGlossFixes, type GlossFix } from '../fixes/glossFixes.ts';
+import { clipHash, lineVarieties, voiceFor, type AudioManifestRow } from '../audio/voices.ts';
 
 const pack = process.argv[2] ?? '';
 const def = SEED_SLICES[pack];
@@ -61,7 +62,8 @@ for (const id of ids) {
   }
   findings.push(...q22(id, got.ctx), ...q20(id, got.ctx, def.supportLanguages), ...q13(id, got.ctx), ...q3({ id, ...(gi ? { grammar: gi } : { lexeme: l.get(id)! }) }, got.ctx));
 }
-for (const extra of byUnit.keys()) if (!ids.includes(extra)) findings.push({ check: 'Q1', severity: 'blocker', unitId: extra, message: 'unit not in the slice' });
+// a word dropped from the lexicon after its batch was written (lexicon review, ADR-0079) is skipped, not built
+for (const extra of byUnit.keys()) if (!ids.includes(extra)) findings.push({ check: 'Q1', severity: 'warn', unitId: extra, message: 'unit not in the slice: skipped' });
 findings.push(...q14(ids.flatMap((id) => (byUnit.get(id)?.ctx ?? []).map((c) => ({ unitId: id, text: c.text })))));
 
 // ---- floor starter set
@@ -118,8 +120,9 @@ if (blockers.length) {
 // ---- audio (rendered by `pnpm audio:render <pack>`; content-addressed, so reruns keep matching clips)
 const audioManifestFile = resolve(packDir(pack), 'content/audio/manifest.json');
 const audioManifest: Record<string, AudioManifestRow> = existsSync(audioManifestFile) ? JSON.parse(readFileSync(audioManifestFile, 'utf8')) : {};
-const voice = VOICES[pack];
-const audioOf = (text: string) => {
+const lineVariety = lineVarieties(pack);
+const audioOf = (text: string, variety?: string) => {
+  const voice = voiceFor(pack, variety);
   if (!voice) return {};
   const h = clipHash(voice, text);
   const row = audioManifest[h];
@@ -139,7 +142,7 @@ const units = ids.map((id, order) => {
     ...(gi?.clusterId ? { clusterId: gi.clusterId } : {}),
     ...(le ? { lemmaKey: `${le.lemma}|${le.reading ?? ''}|${le.pos}` } : {}),
     ...(rec.register?.value ? { register: rec.register.value } : {}),
-    json: { record: rec, tier: 'tracked', sliceId: slice.sliceId, order },
+    json: { record: rec, tier: le && !le.active ? 'receptive' : 'tracked', sliceId: slice.sliceId, order },
   };
 });
 const stripId = ({ id: _id, ...c }: NumberedCtx): S1Context => c;
@@ -152,13 +155,18 @@ const contexts = ids.flatMap((id) =>
     situation: c.situation,
     medium: c.medium,
     heldOut: c.heldOut,
-    ...audioOf(c.text),
+    ...audioOf(c.text, lineVariety.get(c.id)),
     gloss: c.gloss,
     review: 'unreviewed',
     json: { targetSpan: c.targetSpan, provenance: prov('contexts@1', { id, c: stripId(c) }) },
   })),
 );
 const seedOut = resolve(packDir(pack), 'content/seed');
+// reviewed translation fixes (generated/<pack>/gloss-fixes.json) survive every rebuild; pnpm content:gloss-fix covers the other content files
+const glossFixFile = resolve(dir, 'gloss-fixes.json');
+const glossFixes = existsSync(glossFixFile) ? (JSON.parse(readFileSync(glossFixFile, 'utf8')) as GlossFix[]) : [];
+const fixed = <T>(x: T): T => (applyGlossFixes(x, glossFixes), x);
+fixed(contexts);
 writeFileSync(resolve(seedOut, 'units.json'), JSON.stringify(units) + '\n');
 writeFileSync(resolve(seedOut, 'contexts.json'), JSON.stringify(contexts, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + '\n');
 
@@ -167,9 +175,13 @@ for (const e of lexicon.entries) lemmaD.set(e.lemma, e.difficulty);
 const floorOut = resolve(packDir(pack), 'content/floor');
 mkdirSync(floorOut, { recursive: true });
 const label = <T extends { text: string }>(x: T) => ({ ...x, ...audioOf(x.text), review: 'unreviewed', provenance: prov('floor@1', x) });
-writeFileSync(resolve(floorOut, 'scenes.json'), JSON.stringify(floor!.scenes.map((s) => label({ ...s, illustration: 'placeholder' })), null, 1) + '\n');
-writeFileSync(resolve(floorOut, 'natural.json'), JSON.stringify(floor!.natural.map((n) => label({ ...n, speed: 1.0, coverageAt: coverageAt(n.lemmas, (x) => lemmaD.get(x)) })), null, 1) + '\n');
-writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(floor!.culture.map((c) => label(c)), null, 1) + '\n');
+writeFileSync(resolve(floorOut, 'scenes.json'), JSON.stringify(fixed(floor!.scenes.map((s) => label({ ...s, illustration: 'placeholder' }))), null, 1) + '\n');
+writeFileSync(resolve(floorOut, 'natural.json'), JSON.stringify(fixed(floor!.natural.map((n) => label({ ...n, speed: 1.0, coverageAt: coverageAt(n.lemmas, (x) => lemmaD.get(x)) }))), null, 1) + '\n');
+// learner check S2-3: the culture notes in every app language (AI-drafted de/zh beside the English note)
+const noteFile = resolve(dir, 'culture-notes.json');
+const noteGl = existsSync(noteFile) ? (JSON.parse(readFileSync(noteFile, 'utf8')) as Record<string, Record<string, string>>) : {};
+const withNotes = <T extends { id: string; note?: string }>(c: T) => (c.note && noteGl[c.id] ? { ...c, noteGloss: { en: c.note, ...noteGl[c.id] } } : c);
+writeFileSync(resolve(floorOut, 'culture.json'), JSON.stringify(fixed(floor!.culture.map((c) => label(withNotes(c)))), null, 1) + '\n');
 
 // story seasons: every TL line that is heard (episode, reading, cultural beat, hook) carries its clip once rendered
 if (stories.length) {
@@ -179,7 +191,7 @@ if (stories.length) {
   for (const { file, season } of stories) {
     const { promptVersion: _pv, ...rest } = season;
     const out = { ...rest, chapters: season.chapters.map((ch) => ({ ...ch, culturalBeat: t(ch.culturalBeat), episode: ch.episode.map(t), reading: ch.reading.map(t), hook: t(ch.hook) })), review: 'unreviewed', provenance: prov('story@1', season) };
-    writeFileSync(resolve(storyOut, file), JSON.stringify(out, null, 1) + '\n');
+    writeFileSync(resolve(storyOut, file), JSON.stringify(fixed(out), null, 1) + '\n');
   }
 }
 console.log(`${pack}: wrote content/seed, content/floor${stories.length ? ' and content/story' : ''}`);

@@ -1,0 +1,1995 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.PV",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Prepositions",
+  "de": "Präpositionen",
+  "zh": "介词"
+ },
+ "purpose": {
+  "en": "Prepositions rarely translate one to one. Learn them with the place, the time or the verb they belong to.",
+  "de": "Präpositionen lassen sich selten eins zu eins übersetzen. Lerne sie mit Ort, Zeit oder Verb zusammen.",
+  "zh": "介词很少能逐一对译，要连同地点、时间或动词一起记。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Time word",
+    "de": "Zeitwort",
+    "zh": "时间词"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "含义"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "dans"
+    },
+    {
+     "en": "from now",
+     "de": "ab jetzt in",
+     "zh": "之后"
+    },
+    {
+     "tl": "dans deux jours"
+    }
+   ],
+   [
+    {
+     "tl": "il y a"
+    },
+    {
+     "en": "ago",
+     "de": "vor",
+     "zh": "以前"
+    },
+    {
+     "tl": "il y a deux jours"
+    }
+   ],
+   [
+    {
+     "tl": "depuis"
+    },
+    {
+     "en": "since, still so",
+     "de": "seit (noch)",
+     "zh": "至今"
+    },
+    {
+     "tl": "depuis lundi"
+    }
+   ],
+   [
+    {
+     "tl": "pendant"
+    },
+    {
+     "en": "for, during",
+     "de": "lang, während",
+     "zh": "期间"
+    },
+    {
+     "tl": "pendant un mois"
+    }
+   ],
+   [
+    {
+     "tl": "en"
+    },
+    {
+     "en": "time needed",
+     "de": "Dauer bis fertig",
+     "zh": "用时"
+    },
+    {
+     "tl": "en une heure"
+    }
+   ],
+   [
+    {
+     "tl": "d’ici"
+    },
+    {
+     "en": "by, before",
+     "de": "bis",
+     "zh": "在……之前"
+    },
+    {
+     "tl": "d’ici vendredi"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF076",
+   "label": "à · de · dans · chez",
+   "gist": {
+    "en": "Small words that place things and link people.",
+    "de": "Kleine Wörter, die Ort und Bezug angeben.",
+    "zh": "表示位置和关系的小词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dans / sur / sous"
+     },
+     {
+      "slot": {
+       "en": "place",
+       "de": "Ort",
+       "zh": "地点"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "chez"
+     },
+     {
+      "slot": {
+       "en": "a person",
+       "de": "Person",
+       "zh": "某人"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avec / pour / par"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "chez: at someone’s home or business",
+     "de": "chez: bei jemandem zu Hause oder im Betrieb",
+     "zh": "chez：在某人家里或店里"
+    },
+    {
+     "en": "dans: inside; sur: on top; sous: under",
+     "de": "dans: in; sur: auf; sous: unter",
+     "zh": "dans 里面；sur 上面；sous 下面"
+    },
+    {
+     "en": "pour: for; par: by, by way of",
+     "de": "pour: für; par: durch, mit",
+     "zh": "pour 为了；par 通过、由"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF076#3",
+     "tl": "Les membres du club se retrouvent chez la présidente chaque jeudi soir.",
+     "tr": {
+      "en": "The club members meet at the president's home every Thursday evening.",
+      "de": "Die Clubmitglieder treffen sich jeden Donnerstagabend bei der Präsidentin.",
+      "zh": "俱乐部成员每周四晚上在会长家聚会。"
+     },
+     "clip": "bd94618445a33ad35bc439aff5cc482c"
+    },
+    {
+     "ctx": "fr.gram.FF076#4",
+     "tl": "Le fournisseur livre les produits par camion toutes les semaines.",
+     "tr": {
+      "en": "The supplier delivers the products by truck every week.",
+      "de": "Der Lieferant liefert die Produkte jede Woche per Lkw.",
+      "zh": "供应商每周用卡车送货。"
+     },
+     "clip": "2e1b8a1e94d795e732e1830ae5aa7f0f"
+    },
+    {
+     "ctx": "fr.gram.FF076#5",
+     "tl": "Les échantillons sont sur la table de la salle de réunion.",
+     "tr": {
+      "en": "The samples are on the table in the meeting room.",
+      "de": "Die Muster liegen auf dem Tisch im Besprechungsraum.",
+      "zh": "样品在会议室的桌子上。"
+     },
+     "clip": "c12062a70356bc834b745535089e0339"
+    }
+   ],
+   "match": [
+    "(^|\\s)(à|de|en|dans|sur|sous|chez|avec|pour|par)\\s"
+   ],
+   "mistake": {
+    "wrong": "Ce soir, je dîne à ma sœur.",
+    "right": "Ce soir, je dîne chez ma sœur.",
+    "why": {
+     "en": "At a person’s place is chez, not à.",
+     "de": "„Bei jemandem“ heißt chez, nicht à.",
+     "zh": "在某人家用 chez，不用 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF079",
+    "label": "près de · en face de",
+    "text": {
+     "en": "These give the basic relation; près de and the like say where nearby.",
+     "de": "Diese nennen die Grundbeziehung; près de usw. die genaue Lage daneben.",
+     "zh": "这些表示基本关系；près de 等说明具体在附近哪里。"
+    }
+   },
+   "hook": {
+    "en": "A person or their shop: chez.",
+    "de": "Person oder ihr Laden: chez.",
+    "zh": "人或人开的店：chez。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF077",
+   "label": "à Lyon · en France · au Japon",
+   "gist": {
+    "en": "“In” and “to” depend on whether it is a city or which country.",
+    "de": "„In“ und „nach“ hängen davon ab, ob Stadt oder welches Land.",
+    "zh": "“在/去”用哪个介词，取决于是城市还是哪类国家。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "city",
+       "de": "Stadt",
+       "zh": "城市"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "feminine country",
+       "de": "weibl. Land",
+       "zh": "阴性国家"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "au / aux"
+     },
+     {
+      "slot": {
+       "en": "masc. / plural country",
+       "de": "männl./Plural-Land",
+       "zh": "阳性/复数国家"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The same word for “in” and “to”",
+     "de": "Dasselbe Wort für „in“ und „nach“",
+     "zh": "“在”和“去”用同一个词"
+    },
+    {
+     "en": "Most countries ending in -e are feminine",
+     "de": "Länder auf -e sind meist weiblich",
+     "zh": "以 -e 结尾的国家多为阴性"
+    },
+    {
+     "en": "So: au Japon, au Portugal, aux États-Unis",
+     "de": "Also: au Japon, au Portugal, aux États-Unis",
+     "zh": "所以说：au Japon、au Portugal、aux États-Unis"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF077#2",
+     "tl": "Le fournisseur habite à Lyon mais ses usines sont en Italie.",
+     "tr": {
+      "en": "The supplier lives in Lyon, but his factories are in Italy.",
+      "de": "Der Lieferant wohnt in Lyon, aber seine Fabriken sind in Italien.",
+      "zh": "这位供应商住在里昂，但他的工厂在意大利。"
+     },
+     "clip": "d1eee3cc934528171ab778b1bfb7e3df"
+    },
+    {
+     "ctx": "fr.gram.FF077#3",
+     "tl": "Les nouveaux contrôles qualité commencent au Portugal cette année.",
+     "tr": {
+      "en": "The new quality checks begin in Portugal this year.",
+      "de": "Die neuen Qualitätskontrollen beginnen dieses Jahr in Portugal.",
+      "zh": "新的质量检查今年在葡萄牙开始。"
+     },
+     "clip": "0917d39f128c4e54328e805cd6df0f41"
+    },
+    {
+     "ctx": "fr.gram.FF077#4",
+     "tl": "Mon collègue part aux États-Unis la semaine prochaine.",
+     "tr": {
+      "en": "My colleague is leaving for the United States next week.",
+      "de": "Mein Kollege fliegt nächste Woche in die USA.",
+      "zh": "我的同事下周去美国。"
+     },
+     "clip": "252fa410dcd540afe4deab6d2cdbc9ac"
+    }
+   ],
+   "match": [
+    "(à|en|au|aux)\\s(Lyon|Italie|Portugal|États-Unis|Japon)"
+   ],
+   "mistake": {
+    "wrong": "J'habite en Japon.",
+    "right": "J'habite au Japon.",
+    "why": {
+     "en": "Japon is masculine, so “in Japan” is au Japon.",
+     "de": "Japon ist männlich, also au Japon.",
+     "zh": "Japon 是阳性，所以说 au Japon。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV01",
+    "label": "en / au / d’ / du",
+    "text": {
+     "en": "This is the basic pattern; exceptions and “from” are in the B1 point.",
+     "de": "Hier das Grundmuster; Ausnahmen und „aus“ stehen beim B1-Punkt.",
+     "zh": "这里是基本规则；例外和“从……来”见 B1 要点。"
+    }
+   },
+   "note": {
+    "en": "Exceptions: le Mexique is masculine (au Mexique); before a vowel use en: en Iran.",
+    "de": "Ausnahmen: le Mexique ist männlich (au Mexique); vor Vokal en: en Iran.",
+    "zh": "例外：le Mexique 是阳性（au Mexique）；元音开头用 en：en Iran。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF078",
+   "label": "en train · à pied",
+   "gist": {
+    "en": "How you get somewhere.",
+    "de": "Womit man unterwegs ist.",
+    "zh": "用什么方式出行。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "tl": "train / bus / voiture / avion"
+     }
+    ],
+    [
+     {
+      "tl": "à"
+     },
+     {
+      "tl": "pied / vélo"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Inside a vehicle: en",
+     "de": "Im Fahrzeug: en",
+     "zh": "乘在里面的交通工具：en"
+    },
+    {
+     "en": "On foot or astride: à pied, à vélo, à cheval",
+     "de": "Zu Fuß oder rittlings: à pied, à vélo, à cheval",
+     "zh": "步行或跨坐：à pied、à vélo、à cheval"
+    },
+    {
+     "en": "No article: en métro",
+     "de": "Ohne Artikel: en métro",
+     "zh": "不加冠词：en métro"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF078#1",
+     "tl": "Ce client est venu deux fois en voiture pour rien : le produit n'était pas là.",
+     "tr": {
+      "en": "This customer came by car twice for nothing: the product wasn't there.",
+      "de": "Dieser Kunde ist zweimal umsonst mit dem Auto gekommen: Das Produkt war nicht da.",
+      "zh": "这位顾客开车白跑了两趟：产品没有到货。"
+     },
+     "clip": "e670a058d9a1b5bc73de4687c5a25b5e"
+    },
+    {
+     "ctx": "fr.gram.FF078#2",
+     "tl": "Le samedi, nous allons au club à vélo.",
+     "tr": {
+      "en": "On Saturdays we cycle to the club.",
+      "de": "Samstags fahren wir mit dem Fahrrad zum Club.",
+      "zh": "每个星期六，我们骑自行车去俱乐部。"
+     },
+     "clip": "c2a993e137b2993a2134cac90c49a1d2"
+    },
+    {
+     "ctx": "fr.gram.FF078#3",
+     "tl": "Je viens à l'entrepôt en métro demain, pas en voiture.",
+     "tr": {
+      "en": "I'm coming to the warehouse by underground tomorrow, not by car.",
+      "de": "Ich komme morgen mit der U-Bahn ins Lager, nicht mit dem Auto.",
+      "zh": "我明天坐地铁去仓库，不开车。"
+     },
+     "clip": "b7c19080b8c19e8ce8aa491058fa749f"
+    }
+   ],
+   "match": [
+    "(en|à) (train|pied|vélo|voiture|métro|bus|avion)"
+   ],
+   "mistake": {
+    "wrong": "Je vais à Berlin par voiture.",
+    "right": "Je vais à Berlin en voiture.",
+    "why": {
+     "en": "For the way you travel French uses en voiture.",
+     "de": "Für die Art zu reisen sagt man en voiture.",
+     "zh": "说出行方式用 en voiture。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF076",
+    "label": "par",
+    "text": {
+     "en": "par fits sending and carriers (par avion, par camion), not “I go by car”.",
+     "de": "par passt zum Versenden (par avion, par camion), nicht zu „ich fahre mit“.",
+     "zh": "par 用于运送（par avion、par camion），不用于“我坐车去”。"
+    }
+   },
+   "note": {
+    "en": "en vélo is very common in speech; à vélo is the recommended form.",
+    "de": "en vélo hört man oft; empfohlen ist à vélo.",
+    "zh": "口语常说 en vélo；规范说法是 à vélo。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF079",
+   "label": "près de · en face de",
+   "gist": {
+    "en": "Words for where something is nearby.",
+    "de": "Wörter für die genaue Lage.",
+    "zh": "说明具体位置的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "près de / à côté de / en face de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à côté du"
+     },
+     {
+      "tl": "parc"
+     }
+    ],
+    [
+     {
+      "tl": "à droite · à gauche"
+     }
+    ],
+    [
+     {
+      "tl": "jusqu’à"
+     },
+     {
+      "slot": {
+       "en": "point",
+       "de": "Ziel",
+       "zh": "终点"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Keep the de: à côté de la banque",
+     "de": "Das de bleibt: à côté de la banque",
+     "zh": "de 不能省：à côté de la banque"
+    },
+    {
+     "en": "Contractions: de + le = du, de + les = des",
+     "de": "Zusammenziehung: de + le = du, de + les = des",
+     "zh": "缩合：de + le = du，de + les = des"
+    },
+    {
+     "en": "jusqu’à: as far as, until",
+     "de": "jusqu’à: bis",
+     "zh": "jusqu’à：直到"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF079#1",
+     "tl": "Il y a un nouveau restaurant près de la gare, c'est sympa !",
+     "tr": {
+      "en": "There's a new restaurant near the station, it's nice!",
+      "de": "Es gibt ein neues Restaurant in der Nähe des Bahnhofs, echt nett!",
+      "zh": "火车站附近新开了一家餐厅，挺不错的！"
+     },
+     "clip": "f5683073c0d17c80ca00abe99effaf74"
+    },
+    {
+     "ctx": "fr.gram.FF079#4",
+     "tl": "La pharmacie est à côté de la boulangerie, tu ne peux pas la rater.",
+     "tr": {
+      "en": "The pharmacy is next to the bakery, you can't miss it.",
+      "de": "Die Apotheke ist neben der Bäckerei, du kannst sie nicht verfehlen.",
+      "zh": "药店就在面包店旁边，你不会错过的。"
+     },
+     "clip": "c626522cfb45414fb0d069763104f70c"
+    },
+    {
+     "ctx": "fr.gram.FF079#5",
+     "tl": "Le fournisseur a son bureau en face de notre usine.",
+     "tr": {
+      "en": "The supplier has his office opposite our factory.",
+      "de": "Der Lieferant hat sein Büro gegenüber unserer Fabrik.",
+      "zh": "供应商的办公室就在我们工厂对面。"
+     },
+     "clip": "e7891c8e66047dd5cd62c76c77adae59"
+    }
+   ],
+   "match": [
+    "(près de|à côté de|en face de|jusqu['’]à|à droite|à gauche)"
+   ],
+   "mistake": {
+    "wrong": "La banque est à côté la gare.",
+    "right": "La banque est à côté de la gare.",
+    "why": {
+     "en": "à côté is followed by de before a noun.",
+     "de": "Vor einem Nomen braucht à côté ein de.",
+     "zh": "à côté 后接名词要加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF076",
+    "label": "dans · sur",
+    "text": {
+     "en": "dans and sur take the noun directly; these need de.",
+     "de": "dans und sur stehen direkt vor dem Nomen; diese brauchen de.",
+     "zh": "dans、sur 直接接名词；这些要加 de。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF080",
+   "label": "dans · depuis · pendant",
+   "gist": {
+    "en": "When something happens and how long it lasts.",
+    "de": "Wann etwas passiert und wie lange es dauert.",
+    "zh": "事情何时发生、持续多久。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à neuf heures"
+     }
+    ],
+    [
+     {
+      "tl": "dans / il y a"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时长"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "depuis / pendant"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时长"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en été · en mai"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dans: in … from now; il y a: … ago",
+     "de": "dans: in … (ab jetzt); il y a: vor …",
+     "zh": "dans：多久以后；il y a：多久以前"
+    },
+    {
+     "en": "depuis + present: started and still going",
+     "de": "depuis + Präsens: seit, noch andauernd",
+     "zh": "depuis + 现在时：从那时一直到现在"
+    },
+    {
+     "en": "pendant: for the length of",
+     "de": "pendant: während, … lang",
+     "zh": "pendant：在……期间、持续……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF080#5",
+     "tl": "Mesdames et messieurs, nous avons travaillé ensemble pendant cinq jours très riches.",
+     "tr": {
+      "en": "Ladies and gentlemen, we have worked together for five very rich days.",
+      "de": "Meine Damen und Herren, wir haben fünf sehr ergiebige Tage lang zusammengearbeitet.",
+      "zh": "女士们先生们，我们一起度过了收获满满的五天工作。"
+     },
+     "clip": "b808c6f805c20f13285700f508722691"
+    },
+    {
+     "ctx": "fr.gram.FF080#7",
+     "tl": "J'habite dans cette ville depuis trois ans.",
+     "tr": {
+      "en": "I've been living in this town for three years.",
+      "de": "Ich wohne seit drei Jahren in dieser Stadt.",
+      "zh": "我在这座城市住了三年了。"
+     },
+     "clip": "f4c1417268b183d18f3d2166718c7c9d"
+    },
+    {
+     "ctx": "fr.gram.FF080#8",
+     "tl": "Nous partons en vacances dans deux semaines.",
+     "tr": {
+      "en": "We're going on holiday in two weeks.",
+      "de": "Wir fahren in zwei Wochen in Urlaub.",
+      "zh": "我们两周后去度假。"
+     },
+     "clip": "8a14759f8548792b9203ca48cdca3536"
+    }
+   ],
+   "match": [
+    "(à|en|dans|pendant|depuis|il y a)\\s"
+   ],
+   "mistake": {
+    "wrong": "Je reviens à dix minutes.",
+    "right": "Je reviens dans dix minutes.",
+    "why": {
+     "en": "“In ten minutes” from now is dans. à gives a clock time.",
+     "de": "„In zehn Minuten“ heißt dans. à nennt eine Uhrzeit.",
+     "zh": "“十分钟后”用 dans；à 用于钟点。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV04",
+    "label": "en · d’ici",
+    "text": {
+     "en": "This is the basic set; the B2 point adds en for time needed and d’ici.",
+     "de": "Die Grundwörter; der B2-Punkt ergänzt en (Dauer bis fertig) und d’ici.",
+     "zh": "这是基本词；B2 要点补充表示耗时的 en 和 d’ici。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF081",
+   "label": "penser à · parler de",
+   "gist": {
+    "en": "Some verbs always bring their own preposition.",
+    "de": "Manche Verben bringen ihre Präposition mit.",
+    "zh": "有些动词固定搭配某个介词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "penser à"
+     }
+    ],
+    [
+     {
+      "tl": "parler de"
+     }
+    ],
+    [
+     {
+      "tl": "jouer à"
+     },
+     {
+      "slot": {
+       "en": "game, sport",
+       "de": "Spiel, Sport",
+       "zh": "游戏、运动"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "jouer de"
+     },
+     {
+      "slot": {
+       "en": "instrument",
+       "de": "Instrument",
+       "zh": "乐器"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "jouer au tennis, but jouer du piano",
+     "de": "jouer au tennis, aber jouer du piano",
+     "zh": "jouer au tennis，但 jouer du piano"
+    },
+    {
+     "en": "Contractions: à + le = au; de + le = du",
+     "de": "Zusammenziehung: à + le = au; de + le = du",
+     "zh": "缩合：à + le = au；de + le = du"
+    },
+    {
+     "en": "With people: je pense à lui",
+     "de": "Bei Personen: je pense à lui",
+     "zh": "指人时：je pense à lui"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF081#1",
+     "tl": "Pendant la réunion, Marc pensait à ses vacances.",
+     "tr": {
+      "en": "During the meeting, Marc was thinking about his holiday.",
+      "de": "Während der Besprechung dachte Marc an seinen Urlaub.",
+      "zh": "开会的时候，马克在想他的假期。"
+     },
+     "clip": "052c69f273a3b9897ce4d536fcd6f7ff"
+    },
+    {
+     "ctx": "fr.gram.FF081#2",
+     "tl": "Le directeur a parlé du nouveau bureau pendant la pause.",
+     "tr": {
+      "en": "The director talked about the new office during the break.",
+      "de": "Der Direktor hat in der Pause über das neue Büro gesprochen.",
+      "zh": "主管在休息时谈到了新办公室。"
+     },
+     "clip": "168174640f18f864a8bbbd3f4a36a926"
+    },
+    {
+     "ctx": "fr.gram.FF081#3",
+     "tl": "Le serveur joue du piano le vendredi soir dans ce restaurant.",
+     "tr": {
+      "en": "The waiter plays the piano on Friday evenings in this restaurant.",
+      "de": "Der Kellner spielt freitagabends in diesem Restaurant Klavier.",
+      "zh": "这家餐馆的服务员每周五晚上弹钢琴。"
+     },
+     "clip": "f057f7db0a0a915435c7438b28801bfa"
+    }
+   ],
+   "match": [
+    "(pens\\p{L}+ à|parl\\p{L}+ (de|du|des)|jou\\p{L}+ (au|aux|du|de|à))"
+   ],
+   "mistake": {
+    "wrong": "Je pense sur toi.",
+    "right": "Je pense à toi.",
+    "why": {
+     "en": "penser takes à for the person or thing on your mind.",
+     "de": "„An jemanden denken“ ist penser à.",
+     "zh": "“想着某人”说 penser à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV02",
+    "label": "penser de",
+    "text": {
+     "en": "penser à is having in mind; penser de asks for an opinion.",
+     "de": "penser à heißt „denken an“; penser de fragt nach der Meinung.",
+     "zh": "penser à 是想着；penser de 是问看法。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PV01",
+   "label": "en / au / aux · de / du / des",
+   "gist": {
+    "en": "Going to and coming from countries, with the gender traps.",
+    "de": "Nach und aus Ländern, mit den Genusfallen.",
+    "zh": "去某国和从某国来，以及性别陷阱。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "to / in",
+       "de": "nach / in",
+       "zh": "去/在"
+      }
+     },
+     {
+      "tl": "en · au · aux · à"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "from",
+       "de": "aus",
+       "zh": "从"
+      }
+     },
+     {
+      "tl": "de / d’ · du · des"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Feminine: en Espagne, d’Espagne",
+     "de": "Weiblich: en Espagne, d’Espagne",
+     "zh": "阴性：en Espagne、d’Espagne"
+    },
+    {
+     "en": "Masculine: au Maroc, du Maroc; plural: aux, des",
+     "de": "Männlich: au Maroc, du Maroc; Plural: aux, des",
+     "zh": "阳性：au Maroc、du Maroc；复数：aux、des"
+    },
+    {
+     "en": "Cities: à Lyon, de Lyon",
+     "de": "Städte: à Lyon, de Lyon",
+     "zh": "城市：à Lyon、de Lyon"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV01#1",
+     "tl": "Le chiffre d'affaires de notre filiale au Mexique a augmenté, alors que la croissance ralentit en Allemagne.",
+     "tr": {
+      "en": "Turnover at our subsidiary in Mexico has risen, while growth is slowing in Germany.",
+      "de": "Der Umsatz unserer Tochtergesellschaft in Mexiko ist gestiegen, während sich das Wachstum in Deutschland verlangsamt.",
+      "zh": "我们墨西哥子公司的营业额增长了，而德国的增长却在放缓。"
+     },
+     "clip": "10b86b146e478f54515dcba59c1ebaac"
+    },
+    {
+     "ctx": "fr.gram.PV01#3",
+     "tl": "Tu as vu ? Léa part travailler aux États-Unis en septembre !",
+     "tr": {
+      "en": "Did you see? Léa is going to work in the United States in September!",
+      "de": "Hast du gesehen? Léa geht im September zum Arbeiten in die USA!",
+      "zh": "你看到了吗？莉亚九月要去美国工作了！"
+     },
+     "clip": "e920b9e7828f390e8930e2074289d2b6"
+    },
+    {
+     "ctx": "fr.gram.PV01#4",
+     "tl": "Je voudrais un rendez-vous avant le 10, car je pars au Maroc pour trois semaines.",
+     "tr": {
+      "en": "I would like an appointment before the 10th, because I'm going to Morocco for three weeks.",
+      "de": "Ich hätte gern einen Termin vor dem 10., denn ich fahre für drei Wochen nach Marokko.",
+      "zh": "我想在10号之前预约，因为我要去摩洛哥三个星期。"
+     },
+     "clip": "84c19167d5d6270515c08ee848338e77"
+    }
+   ],
+   "match": [
+    "(au Mexique|aux États-Unis|au Maroc|du Maroc)"
+   ],
+   "mistake": {
+    "wrong": "Je reviens de le Maroc.",
+    "right": "Je reviens du Maroc.",
+    "why": {
+     "en": "de + le always joins to du.",
+     "de": "de + le wird immer zu du.",
+     "zh": "de + le 必须缩合成 du。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF077",
+    "label": "à / en / au",
+    "text": {
+     "en": "The basic point covers where; here add the exceptions and where from.",
+     "de": "Der Grundpunkt behandelt „wo“; hier kommen Ausnahmen und „woher“ dazu.",
+     "zh": "基础要点讲“在哪”；这里补充例外和“从哪”。"
+    }
+   },
+   "note": {
+    "en": "Masculine despite -e: le Mexique, le Cambodge. Many islands differ: à Cuba, à Malte.",
+    "de": "Männlich trotz -e: le Mexique, le Cambodge. Viele Inseln anders: à Cuba, à Malte.",
+    "zh": "虽以 -e 结尾却是阳性：le Mexique、le Cambodge。许多岛国不同：à Cuba、à Malte。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV02",
+   "label": "penser à / de · parler à / de",
+   "gist": {
+    "en": "The preposition changes what the verb means.",
+    "de": "Die Präposition ändert die Bedeutung.",
+    "zh": "介词不同，意思不同。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "penser à"
+     },
+     {
+      "slot": {
+       "en": "on your mind",
+       "de": "im Kopf",
+       "zh": "惦记着"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "penser de"
+     },
+     {
+      "slot": {
+       "en": "opinion",
+       "de": "Meinung",
+       "zh": "看法"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "parler à"
+     },
+     {
+      "slot": {
+       "en": "a person",
+       "de": "Person",
+       "zh": "某人"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "parler de"
+     },
+     {
+      "slot": {
+       "en": "a topic",
+       "de": "Thema",
+       "zh": "话题"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Opinion: Que penses-tu de… ?",
+     "de": "Meinung: Que penses-tu de … ?",
+     "zh": "问看法：Que penses-tu de… ?"
+    },
+    {
+     "en": "penser à + infinitive: remember to",
+     "de": "penser à + Infinitiv: daran denken, etwas zu tun",
+     "zh": "penser à + 原形：记得去做"
+    },
+    {
+     "en": "Both together: parler de qch à qn",
+     "de": "Beides: parler de qch à qn",
+     "zh": "合用：parler de qch à qn"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV02#1",
+     "tl": "À la réunion de quartier, les voisins ont parlé au maire du bruit dans la rue.",
+     "tr": {
+      "en": "At the neighbourhood meeting, the residents talked to the mayor about the noise in the street.",
+      "de": "Bei der Anwohnerversammlung haben die Nachbarn mit dem Bürgermeister über den Lärm auf der Straße gesprochen.",
+      "zh": "在街区会议上，邻居们跟市长谈了街上的噪音问题。"
+     },
+     "clip": "177e3ac980a6f36d119dbdeed2d69434"
+    },
+    {
+     "ctx": "fr.gram.PV02#2",
+     "tl": "Qu'est-ce que tu penses de leur nouveau tarif ? Moi, je le trouve trop cher.",
+     "tr": {
+      "en": "What do you think of their new price? I find it too expensive.",
+      "de": "Was hältst du von ihrem neuen Preis? Ich finde ihn zu teuer.",
+      "zh": "你觉得他们的新价格怎么样？我觉得太贵了。"
+     },
+     "clip": "9df103cf65d0c3c98b6dc498368b53b1"
+    },
+    {
+     "ctx": "fr.gram.PV02#5",
+     "tl": "Pense à apporter le gâteau samedi, et parle à mamie de notre voyage !",
+     "tr": {
+      "en": "Remember to bring the cake on Saturday, and tell grandma about our trip!",
+      "de": "Denk daran, am Samstag den Kuchen mitzubringen, und erzähl Oma von unserer Reise!",
+      "zh": "周六记得带蛋糕，还要跟奶奶说说我们的旅行！"
+     },
+     "clip": "a08e8759f5a5435b97777a0274eaae9e"
+    }
+   ],
+   "match": [
+    "(pens\\p{L}+ (à|de)\\s|parl\\p{L}+ (à|au|aux|de)\\s)"
+   ],
+   "mistake": {
+    "wrong": "Qu'est-ce que tu penses à mon idée ?",
+    "right": "Qu'est-ce que tu penses de mon idée ?",
+    "why": {
+     "en": "Asking for an opinion takes de.",
+     "de": "Nach der Meinung fragt man mit de.",
+     "zh": "征求看法用 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF081",
+    "label": "penser à",
+    "text": {
+     "en": "The A2 point gives the fixed pairs; here two prepositions change the meaning.",
+     "de": "Dort feste Paare; hier ändern zwei Präpositionen den Sinn.",
+     "zh": "前面是固定搭配；这里是两个介词改变意思。"
+    }
+   },
+   "note": {
+    "en": "Pronouns: je lui parle (to him), but je pense à lui (about him).",
+    "de": "Pronomen: je lui parle (mit ihm), aber je pense à lui (an ihn).",
+    "zh": "代词：je lui parle（跟他说），但 je pense à lui（想他）。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV03",
+   "label": "aider à · finir de",
+   "gist": {
+    "en": "Before an infinitive, each verb chooses à or de.",
+    "de": "Vor dem Infinitiv verlangt jedes Verb à oder de.",
+    "zh": "动词后接原形时，各自固定用 à 或 de。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aider · apprendre · hésiter"
+     },
+     {
+      "tl": "à"
+     }
+    ],
+    [
+     {
+      "tl": "finir · arrêter · essayer · oublier"
+     },
+     {
+      "tl": "de"
+     }
+    ],
+    [
+     {
+      "tl": "conseiller · demander"
+     },
+     {
+      "tl": "à qn"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With à: aider à, apprendre à, hésiter à, réussir à",
+     "de": "Mit à: aider à, apprendre à, hésiter à, réussir à",
+     "zh": "用 à：aider à、apprendre à、hésiter à、réussir à"
+    },
+    {
+     "en": "With de: finir de, arrêter de, cesser de, décider de",
+     "de": "Mit de: finir de, arrêter de, cesser de, décider de",
+     "zh": "用 de：finir de、arrêter de、cesser de、décider de"
+    },
+    {
+     "en": "Learn verb and preposition as one word",
+     "de": "Verb und Präposition als eine Einheit lernen",
+     "zh": "把动词和介词当一个词记"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV03#1",
+     "tl": "Ce robot m'aide à cuisiner plus vite le soir.",
+     "tr": {
+      "en": "This food processor helps me cook faster in the evening.",
+      "de": "Diese Küchenmaschine hilft mir, abends schneller zu kochen.",
+      "zh": "这台料理机帮我晚上做饭更快。"
+     },
+     "clip": "eba5402f05f887302f4bbb692d2122e0"
+    },
+    {
+     "ctx": "fr.gram.PV03#2",
+     "tl": "Le transporteur a fini de charger le camion.",
+     "tr": {
+      "en": "The carrier has finished loading the truck.",
+      "de": "Der Spediteur ist mit dem Beladen des Lkw fertig.",
+      "zh": "承运商已经装完卡车了。"
+     },
+     "clip": "43f8e2b01ef8c5f8790719318e127192"
+    },
+    {
+     "ctx": "fr.gram.PV03#3",
+     "tl": "Je vous conseille de laisser infuser ce thé trois minutes.",
+     "tr": {
+      "en": "I advise you to let this tea steep for three minutes.",
+      "de": "Ich rate Ihnen, diesen Tee drei Minuten ziehen zu lassen.",
+      "zh": "我建议您把这茶泡三分钟。"
+     },
+     "clip": "5c7ff5fdefa9cdb9ab1c64606cd358ab"
+    }
+   ],
+   "match": [
+    "(aide à|fini de|conseille de|hésite à)"
+   ],
+   "mistake": {
+    "wrong": "J'hésite de réserver.",
+    "right": "J'hésite à réserver.",
+    "why": {
+     "en": "hésiter takes à before an infinitive.",
+     "de": "hésiter verlangt vor dem Infinitiv à.",
+     "zh": "hésiter 后接原形用 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF081",
+    "label": "verbe + nom",
+    "text": {
+     "en": "There the preposition leads to a noun; here to an infinitive, sometimes with another word.",
+     "de": "Dort folgt ein Nomen; hier ein Infinitiv, manchmal mit anderer Präposition.",
+     "zh": "那里接名词；这里接原形，介词有时不同。"
+    }
+   },
+   "note": {
+    "en": "No clear logic: commencer and continuer accept à or de; se décider takes à, décider de.",
+    "de": "Keine feste Logik: commencer und continuer mit à oder de; décider de, aber se décider à.",
+    "zh": "没有简单规律：commencer、continuer 可用 à 或 de；décider de，但 se décider à。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV04",
+   "label": "dans · en · d’ici",
+   "gist": {
+    "en": "Exact words for a point in time or a length of time.",
+    "de": "Genaue Wörter für Zeitpunkt und Dauer.",
+    "zh": "准确表达时间点和时长。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "dans"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时长"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "time span",
+       "de": "Zeitspanne",
+       "zh": "时长"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "d’ici"
+     },
+     {
+      "slot": {
+       "en": "moment",
+       "de": "Zeitpunkt",
+       "zh": "时间点"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "dans: after that time from now",
+     "de": "dans: nach Ablauf, ab jetzt",
+     "zh": "dans：从现在起多久以后"
+    },
+    {
+     "en": "en: the time it takes",
+     "de": "en: so lange braucht man",
+     "zh": "en：花费的时间"
+    },
+    {
+     "en": "d’ici: between now and then, by then",
+     "de": "d’ici: bis dahin, von jetzt an",
+     "zh": "d’ici：从现在到那时之内"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV04#1",
+     "tl": "Notre collègue part à la retraite dans trois mois.",
+     "tr": {
+      "en": "Our colleague is retiring in three months.",
+      "de": "Unser Kollege geht in drei Monaten in Rente.",
+      "zh": "我们的同事三个月后退休。"
+     },
+     "clip": "6f4b803e8f11b38db77bfabafac2605f"
+    },
+    {
+     "ctx": "fr.gram.PV04#3",
+     "tl": "J'ai fait toutes mes courses en une heure.",
+     "tr": {
+      "en": "I did all my shopping in an hour.",
+      "de": "Ich habe alle meine Einkäufe in einer Stunde erledigt.",
+      "zh": "我一个小时就买完了所有东西。"
+     },
+     "clip": "f402e042e14eb7a6798a153ac87aac0d"
+    },
+    {
+     "ctx": "fr.gram.PV04#5",
+     "tl": "D'ici la fin de l'année, la boulangerie aura rouvert.",
+     "tr": {
+      "en": "By the end of the year, the bakery will have reopened.",
+      "de": "Bis Ende des Jahres wird die Bäckerei wieder geöffnet haben.",
+      "zh": "到年底，面包店就会重新开张。"
+     },
+     "clip": "aeda2b643b77bfd16a68b3122bbd252c"
+    }
+   ],
+   "match": [
+    "(dans|en|pendant|depuis|il y a|d['’]ici)\\s"
+   ],
+   "mistake": {
+    "wrong": "J'ai écrit ce rapport dans deux jours.",
+    "right": "J'ai écrit ce rapport en deux jours.",
+    "why": {
+     "en": "The report took two days: en. dans would point to the future.",
+     "de": "Der Bericht brauchte zwei Tage: en. dans wiese in die Zukunft.",
+     "zh": "写报告花了两天，用 en；dans 指向将来。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF080",
+    "label": "depuis · pendant",
+    "text": {
+     "en": "FF080 covers the everyday set; here the focus is after, within and by.",
+     "de": "Der A2-Punkt nennt die Alltagswörter; hier geht es um „in“, „innerhalb“ und „bis“.",
+     "zh": "前者是日常时间词；这里区分“之后”“用时”和“之前”。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PV05",
+   "label": "écouter · téléphoner à",
+   "gist": {
+    "en": "The object is not linked as in English or German.",
+    "de": "Das Objekt hängt anders an als im Deutschen oder Englischen.",
+    "zh": "这些动词接宾语的方式和英语、德语不同。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "écouter · attendre · chercher"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "téléphoner · plaire"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No preposition: j’attends le bus",
+     "de": "Ohne Präposition: j’attends le bus",
+     "zh": "不加介词：j’attends le bus"
+    },
+    {
+     "en": "With à: je téléphone à Marie, je lui téléphone",
+     "de": "Mit à: je téléphone à Marie, je lui téléphone",
+     "zh": "要加 à：je téléphone à Marie、je lui téléphone"
+    },
+    {
+     "en": "plaire à: the thing liked is the subject",
+     "de": "plaire à: Das Gefallende ist Subjekt",
+     "zh": "plaire à：讨人喜欢的事物是主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV05#1",
+     "tl": "Je téléphonerai au cabinet demain matin pour confirmer.",
+     "tr": {
+      "en": "I will phone the practice tomorrow morning to confirm.",
+      "de": "Ich rufe morgen früh in der Praxis an, um zu bestätigen.",
+      "zh": "我明天早上给诊所打电话确认。"
+     },
+     "clip": "28b4f9615547d5dcacf77214eabb67f7"
+    },
+    {
+     "ctx": "fr.gram.PV05#3",
+     "tl": "On a attendu le camion toute la matinée.",
+     "tr": {
+      "en": "We waited for the truck all morning.",
+      "de": "Wir haben den ganzen Vormittag auf den Lkw gewartet.",
+      "zh": "我们等卡车等了一整个上午。"
+     },
+     "clip": "27fb5882300223300788785940d83300"
+    },
+    {
+     "ctx": "fr.gram.PV05#5",
+     "tl": "Pendant le vol, j'ai écouté la radio et lu un roman.",
+     "tr": {
+      "en": "During the flight, I listened to the radio and read a novel.",
+      "de": "Während des Flugs habe ich Radio gehört und einen Roman gelesen.",
+      "zh": "飞行途中，我听了广播，还看了一本小说。"
+     },
+     "clip": "5f3ecd38dec816f649322a98d2c97e24"
+    }
+   ],
+   "match": [
+    "(téléphon\\p{L}+ à|téléphon\\p{L}+ au|attend\\p{L}*|écout\\p{L}+)"
+   ],
+   "mistake": {
+    "wrong": "J'attends pour le bus.",
+    "right": "J'attends le bus.",
+    "why": {
+     "en": "attendre already means “wait for”.",
+     "de": "attendre heißt schon „warten auf“.",
+     "zh": "attendre 本身就是“等（某人/某物）”。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF081",
+    "label": "penser à",
+    "text": {
+     "en": "Do not copy the preposition from your own language; learn each French verb.",
+     "de": "Präposition nicht aus dem Deutschen übertragen, sondern je Verb lernen.",
+     "zh": "不要照搬母语的介词，要按法语动词逐个记。"
+    }
+   },
+   "note": {
+    "en": "chercher à + infinitive means “to try to”.",
+    "de": "chercher à + Infinitiv heißt „versuchen zu“.",
+    "zh": "chercher à + 原形表示“试图”。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV06",
+   "label": "en ce qui concerne · quant à",
+   "gist": {
+    "en": "Phrases that announce what you are talking about.",
+    "de": "Wendungen, die das Thema ankündigen.",
+    "zh": "用来引出话题的短语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en ce qui concerne"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quant à / à propos de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "au sujet de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en ce qui concerne: “as for”, rather formal",
+     "de": "en ce qui concerne: „was … betrifft“, eher förmlich",
+     "zh": "en ce qui concerne：“至于”，偏正式"
+    },
+    {
+     "en": "quant à: switching to the next person or thing",
+     "de": "quant à: Wechsel zum nächsten Punkt",
+     "zh": "quant à：转到下一个人或事"
+    },
+    {
+     "en": "à l’égard de: towards, an attitude to someone",
+     "de": "à l’égard de: gegenüber (Haltung)",
+     "zh": "à l’égard de：对（某人的态度）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV06#1",
+     "tl": "En ce qui concerne les défauts, le fournisseur a promis une solution.",
+     "tr": {
+      "en": "As regards the defects, the supplier has promised a solution.",
+      "de": "Was die Mängel betrifft, hat der Lieferant eine Lösung versprochen.",
+      "zh": "关于缺陷问题，供应商承诺会解决。"
+     },
+     "clip": "c7481bd4de70698a72f4fe9b0b91f701"
+    },
+    {
+     "ctx": "fr.gram.PV06#3",
+     "tl": "Quant au dessert, je vous recommande la tarte maison.",
+     "tr": {
+      "en": "As for dessert, I recommend the homemade tart.",
+      "de": "Was den Nachtisch angeht, empfehle ich Ihnen den hausgemachten Kuchen.",
+      "zh": "至于甜点，我推荐自制的挞。"
+     },
+     "clip": "6e21d4e45bc9fa3d76f9b7a7b7961fb5"
+    },
+    {
+     "ctx": "fr.gram.PV06#4",
+     "tl": "J'ai une question au sujet de la garantie de ce produit.",
+     "tr": {
+      "en": "I have a question about the warranty for this product.",
+      "de": "Ich habe eine Frage zur Garantie dieses Produkts.",
+      "zh": "我有一个关于这个产品保修的问题。"
+     },
+     "clip": "13c4f5a18c541992e7628f64f074f857"
+    }
+   ],
+   "match": [
+    "(en ce qui concerne|quant (à|au|aux)|au sujet d)"
+   ],
+   "mistake": {
+    "wrong": "Quant le prix, nous pouvons discuter.",
+    "right": "Quant au prix, nous pouvons discuter.",
+    "why": {
+     "en": "quant is followed by à: à + le = au. quand means “when”.",
+     "de": "Nach quant folgt à (à + le = au). quand heißt „wann“.",
+     "zh": "quant 后接 à（à + le = au）；quand 是“什么时候”。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV08",
+    "label": "auprès de · sur",
+    "text": {
+     "en": "These name the topic; auprès de names who you turn to.",
+     "de": "Diese nennen das Thema; auprès de, an wen man sich wendet.",
+     "zh": "这些引出话题；auprès de 指向谁提出。"
+    }
+   },
+   "note": {
+    "en": "en ce qui concerne takes a noun directly, without à.",
+    "de": "Nach en ce qui concerne steht das Nomen direkt, ohne à.",
+    "zh": "en ce qui concerne 后直接接名词，不加 à。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV07",
+   "label": "grâce à · faute de",
+   "gist": {
+    "en": "Linking a cause, a lack or repeated effort to a result.",
+    "de": "Ursache, Mangel oder Wiederholung mit dem Ergebnis verbinden.",
+    "zh": "把原因、缺乏或反复努力和结果连起来。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "grâce à"
+     },
+     {
+      "slot": {
+       "en": "good cause",
+       "de": "gute Ursache",
+       "zh": "好的原因"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "faute de"
+     },
+     {
+      "slot": {
+       "en": "what is missing",
+       "de": "was fehlt",
+       "zh": "缺少之物"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à force de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "grâce à: thanks to, a welcome result",
+     "de": "grâce à: dank, erwünschtes Ergebnis",
+     "zh": "grâce à：多亏，结果是好的"
+    },
+    {
+     "en": "faute de + noun, usually without an article",
+     "de": "faute de + Nomen, meist ohne Artikel",
+     "zh": "faute de + 名词，一般不加冠词"
+    },
+    {
+     "en": "à force de: by doing it again and again",
+     "de": "à force de: durch ständiges Wiederholen",
+     "zh": "à force de：靠不断重复"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV07#1",
+     "tl": "Faute de personnel, certains trains régionaux sont supprimés aujourd'hui.",
+     "tr": {
+      "en": "Due to a lack of staff, some regional trains are cancelled today.",
+      "de": "Wegen Personalmangels fallen heute einige Regionalzüge aus.",
+      "zh": "由于人手不足，今天部分地区列车停运。"
+     },
+     "clip": "7b2a1e61cbff5d74f4fa1cf861ef0725"
+    },
+    {
+     "ctx": "fr.gram.PV07#2",
+     "tl": "Grâce à votre intervention, j'ai enfin reçu mon remboursement.",
+     "tr": {
+      "en": "Thanks to your help, I finally received my refund.",
+      "de": "Dank Ihres Eingreifens habe ich endlich meine Erstattung erhalten.",
+      "zh": "多亏了您的介入，我终于收到了退款。"
+     },
+     "clip": "afef97798e34045e9b570be85460c9bb"
+    },
+    {
+     "ctx": "fr.gram.PV07#3",
+     "tl": "À force de répéter, on a fini par jouer le morceau sans erreur.",
+     "tr": {
+      "en": "By dint of rehearsing, we ended up playing the piece without a mistake.",
+      "de": "Durch ständiges Üben haben wir das Stück schließlich fehlerfrei gespielt.",
+      "zh": "经过反复排练，我们终于把这首曲子弹得一个错都没有。"
+     },
+     "clip": "a028bc9f815cdcc794de52142d48fb58"
+    }
+   ],
+   "match": [
+    "(grâce (à|au|aux)|faute d|à force d)"
+   ],
+   "mistake": {
+    "wrong": "Grâce de votre aide, j'ai réussi.",
+    "right": "Grâce à votre aide, j'ai réussi.",
+    "why": {
+     "en": "The phrase is grâce à: grâce takes à, not de.",
+     "de": "Die Wendung heißt grâce à, mit à und nicht mit de.",
+     "zh": "固定搭配是 grâce à，不用 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN02",
+    "label": "à cause de",
+    "text": {
+     "en": "grâce à welcomes the cause; à cause de is neutral or blames it.",
+     "de": "grâce à begrüßt die Ursache; à cause de ist neutral oder beklagt sie.",
+     "zh": "grâce à 表示感激；à cause de 中性或带责怪。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PV08",
+   "label": "auprès de · au-delà de · sous",
+   "gist": {
+    "en": "Place words used for institutions, limits and control.",
+    "de": "Ortswörter für Stellen, Grenzen und Zuständigkeit.",
+    "zh": "原本表示位置、用于机构、界限和归属的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "auprès de"
+     },
+     {
+      "slot": {
+       "en": "institution, person",
+       "de": "Stelle, Person",
+       "zh": "机构、人"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "au-delà de"
+     },
+     {
+      "slot": {
+       "en": "limit",
+       "de": "Grenze",
+       "zh": "界限"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sous / sur"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "auprès de: with, to an office or person",
+     "de": "auprès de: bei (einer Stelle oder Person)",
+     "zh": "auprès de：向（机构或人）"
+    },
+    {
+     "en": "au-delà de: beyond, more than",
+     "de": "au-delà de: über … hinaus",
+     "zh": "au-delà de：超过"
+    },
+    {
+     "en": "sur dix: out of ten; sous la direction de: led by",
+     "de": "sur dix: von zehn; sous la direction de: unter Leitung",
+     "zh": "sur dix：十个当中；sous la direction de：在……领导下"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV08#1",
+     "tl": "J'ai déposé une réclamation auprès du service client, sans réponse depuis un mois.",
+     "tr": {
+      "en": "I filed a complaint with customer service and have had no reply for a month.",
+      "de": "Ich habe beim Kundendienst eine Reklamation eingereicht, seit einem Monat ohne Antwort.",
+      "zh": "我向客服提交了投诉，一个月了都没回音。"
+     },
+     "clip": "f43032e775261b599c31427f7edbbb82"
+    },
+    {
+     "ctx": "fr.gram.PV08#2",
+     "tl": "Au-delà de ce poids, le transporteur facture des frais supplémentaires.",
+     "tr": {
+      "en": "Beyond this weight, the carrier charges extra fees.",
+      "de": "Über dieses Gewicht hinaus berechnet der Spediteur Zusatzkosten.",
+      "zh": "超过这个重量，承运商会收取额外费用。"
+     },
+     "clip": "eddc564b29ab66b751d922fe3730b7bc"
+    },
+    {
+     "ctx": "fr.gram.PV08#4",
+     "tl": "Le voyage a été organisé sous la responsabilité du service des achats.",
+     "tr": {
+      "en": "The trip was organised under the responsibility of the purchasing department.",
+      "de": "Die Reise wurde unter der Verantwortung der Einkaufsabteilung organisiert.",
+      "zh": "这次出差由采购部负责组织。"
+     },
+     "clip": "d28ef775df32a0f021c92bb6a9a65222"
+    }
+   ],
+   "match": [
+    "(auprès d|au-delà d|sous la|sur dix)"
+   ],
+   "mistake": {
+    "wrong": "J'ai déposé une réclamation auprès le service client.",
+    "right": "J'ai déposé une réclamation auprès du service client.",
+    "why": {
+     "en": "auprès always needs de before the noun: de + le = du.",
+     "de": "auprès braucht vor dem Nomen immer de: de + le = du.",
+     "zh": "auprès 后接名词一定要加 de：de + le = du。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF079",
+    "label": "près de",
+    "text": {
+     "en": "près de measures distance; auprès de names whom you address.",
+     "de": "près de misst Abstand; auprès de nennt die Anlaufstelle.",
+     "zh": "près de 讲距离；auprès de 讲对象。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PV09",
+   "label": "il s’agit de · changer de",
+   "gist": {
+    "en": "These verbs link their noun with de.",
+    "de": "Diese Verben schließen ihr Nomen mit de an.",
+    "zh": "这些动词用 de 引出名词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "manquer de · changer de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "se servir de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il s’agit de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "changer de train: take another train",
+     "de": "changer de train: umsteigen",
+     "zh": "changer de train：换乘另一趟车"
+    },
+    {
+     "en": "manquer de temps: not have enough time",
+     "de": "manquer de temps: zu wenig Zeit haben",
+     "zh": "manquer de temps：时间不够"
+    },
+    {
+     "en": "s’agir only with il: Dans ce film, il s’agit de…",
+     "de": "s’agir nur mit il: Dans ce film, il s’agit de …",
+     "zh": "s’agir 只用 il 作主语：Dans ce film, il s’agit de…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV09#1",
+     "tl": "Cette lampe manque de puissance pour éclairer tout un bureau.",
+     "tr": {
+      "en": "This lamp lacks the power to light a whole office.",
+      "de": "Dieser Lampe fehlt es an Leistung, um ein ganzes Büro zu beleuchten.",
+      "zh": "这盏灯亮度不够，照不亮整个办公室。"
+     },
+     "clip": "3a15361d038f2899b00ed7d1ad79bd76"
+    },
+    {
+     "ctx": "fr.gram.PV09#2",
+     "tl": "On doit changer de camion, le premier est tombé en panne.",
+     "tr": {
+      "en": "We have to switch lorries, the first one broke down.",
+      "de": "Wir müssen den Lkw wechseln, der erste ist liegen geblieben.",
+      "zh": "我们得换辆卡车，第一辆坏了。"
+     },
+     "clip": "1d0bd0f1575ba16541a98e250cead471"
+    },
+    {
+     "ctx": "fr.gram.PV09#4",
+     "tl": "Il s'agit d'un voyage de trois jours chez notre partenaire.",
+     "tr": {
+      "en": "It is a three-day trip to our partner.",
+      "de": "Es handelt sich um eine dreitägige Reise zu unserem Partner.",
+      "zh": "这是一次去合作伙伴那里的三天出差。"
+     },
+     "clip": "50a37235b58d04e7359698a2c8915802"
+    }
+   ],
+   "match": [
+    "(manqu\\p{L}+ d|chang\\p{L}+ de|serv\\p{L}+ d|agit d)"
+   ],
+   "mistake": {
+    "wrong": "Ce livre s'agit d'une famille.",
+    "right": "Dans ce livre, il s'agit d'une famille.",
+    "why": {
+     "en": "s’agir always has the impersonal il; put the book in front with dans.",
+     "de": "s’agir hat immer das unpersönliche il; das Buch kommt mit dans davor.",
+     "zh": "s’agir 只能用无人称的 il；书用 dans 引出。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PV05",
+    "label": "attendre",
+    "text": {
+     "en": "Those verbs drop the preposition; these insist on de.",
+     "de": "Dort fällt die Präposition weg; hier ist de Pflicht.",
+     "zh": "那些动词不加介词；这些必须加 de。"
+    }
+   },
+   "note": {
+    "en": "changer le train would mean replacing the train itself.",
+    "de": "changer le train hieße, den Zug selbst auszutauschen.",
+    "zh": "changer le train 是把火车本身换掉。"
+   }
+  },
+  {
+   "unit": "fr.gram.PV10",
+   "label": "auquel · duquel",
+   "gist": {
+    "en": "“To which” and “of which” merge with à and de into one word.",
+    "de": "„Dem/an das“ und „von dem“ verschmelzen mit à und de.",
+    "zh": "“à/de + lequel”缩合成一个词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à + lequel → auquel"
+     }
+    ],
+    [
+     {
+      "tl": "à + lesquels → auxquels"
+     },
+     {
+      "tl": "auxquelles"
+     }
+    ],
+    [
+     {
+      "tl": "de + lequel → duquel"
+     }
+    ],
+    [
+     {
+      "tl": "de + lesquels → desquels"
+     },
+     {
+      "tl": "desquelles"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No merging with laquelle: à laquelle, de laquelle",
+     "de": "Keine Verschmelzung bei laquelle: à laquelle, de laquelle",
+     "zh": "laquelle 不缩合：à laquelle、de laquelle"
+    },
+    {
+     "en": "duquel after longer phrases: près duquel",
+     "de": "duquel nach Wortgruppen: près duquel",
+     "zh": "duquel 用在介词短语后：près duquel"
+    },
+    {
+     "en": "Agree with the noun referred to",
+     "de": "Richtet sich nach dem Bezugswort",
+     "zh": "和所指名词的性数一致"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PV10#1",
+     "tl": "Le cabinet auquel vous avez écrit n'accepte plus de nouveaux patients.",
+     "tr": {
+      "en": "The practice you wrote to is no longer accepting new patients.",
+      "de": "Die Praxis, an die Sie geschrieben haben, nimmt keine neuen Patienten mehr an.",
+      "zh": "您写信联系的那家诊所已不再接收新病人。"
+     },
+     "clip": "8bb1298126398bf5a6f4296a92ed598e"
+    },
+    {
+     "ctx": "fr.gram.PV10#2",
+     "tl": "Les accessoires auxquels je tenais le plus manquaient dans le carton.",
+     "tr": {
+      "en": "The accessories I cared about most were missing from the box.",
+      "de": "Das Zubehör, auf das ich am meisten Wert legte, fehlte im Karton.",
+      "zh": "我最看重的那些配件箱子里都没有。"
+     },
+     "clip": "b6484e4feb895eba3667079cc755ec95"
+    },
+    {
+     "ctx": "fr.gram.PV10#3",
+     "tl": "Le quai près duquel on attend est encore bloqué par un camion.",
+     "tr": {
+      "en": "The loading bay we're waiting near is still blocked by a lorry.",
+      "de": "Die Rampe, bei der wir warten, ist immer noch von einem Lkw blockiert.",
+      "zh": "我们在旁边等候的那个装卸台还被一辆卡车堵着。"
+     },
+     "clip": "6a56ada85cb9f7a0be3eacebdac88015"
+    }
+   ],
+   "match": [
+    "(auquel|auxquels|auxquelles|duquel|desquels|desquelles)"
+   ],
+   "mistake": {
+    "wrong": "Les clients à lesquels j'ai écrit ont répondu.",
+    "right": "Les clients auxquels j'ai écrit ont répondu.",
+    "why": {
+     "en": "à + lesquels must become auxquels.",
+     "de": "à + lesquels wird zu auxquels.",
+     "zh": "à + lesquels 必须缩合为 auxquels。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.RL02",
+    "label": "dont",
+    "text": {
+     "en": "For a simple “of whom/which” use dont; duquel follows groups like près de.",
+     "de": "Für bloßes „dessen/von dem“ steht dont; duquel nach Gruppen wie près de.",
+     "zh": "单纯的“de + 关系词”用 dont；près de 等后用 duquel。"
+    }
+   },
+   "note": {
+    "en": "For people à qui is also common: les clients à qui j’ai écrit.",
+    "de": "Bei Personen auch à qui: les clients à qui j’ai écrit.",
+    "zh": "指人时也常用 à qui：les clients à qui j’ai écrit。"
+   }
+  }
+ ]
+}

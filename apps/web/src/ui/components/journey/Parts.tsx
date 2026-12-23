@@ -3,46 +3,62 @@
 // ticket labels and headers only (CSS); target-language text keeps its normal case and carries `lang`.
 import { useId, type ReactNode } from 'react';
 import type { GuidePortrait as PortraitParts } from '@lw/core';
+import { Icon, type IconName } from '../Icon';
+import { Poster } from './Scene';
 
 export interface TicketStop {
-  /** Name in the reader's language (header style). */
+  /** Name in the reader's language (shown small under the target-language name when it differs). */
   label: string;
-  /** The same name in the target language. */
+  /** The same name in the target language (shown big: learners see the language first, owner 11 Dec 2026). */
   tl: string;
 }
 
-export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from: TicketStop; to: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean }[]; stub: ReactNode }) {
+/** Today's ticket: route and facts above the perforation, the stub below it (the chips for time and place/sound).
+ * `from`/`to` are left out for a pack without places. */
+export function Ticket({ title, tlLang, from, to, labels, facts, stub }: { title: string; tlLang: string; from?: TicketStop; to?: TicketStop; labels: { from: string; to: string }; facts: { label: string; value: ReactNode; wide?: boolean; icon?: IconName }[]; stub?: ReactNode }) {
+  // owner decision 11 Dec 2026 (declutter): pictures instead of field labels — a train for the route, an icon per fact;
+  // the labels stay for screen readers
   const stop = (label: string, s: TicketStop) => (
     <div className="j-stop">
-      <small>{label}</small>
-      <b>{s.label}</b>
-      {s.tl !== s.label && (
-        <span className="j-tl" lang={tlLang}>
-          {s.tl}
-        </span>
-      )}
+      <small className="sr-only">{label}</small>
+      <b lang={tlLang}>{s.tl}</b>
+      {s.label !== s.tl && <small className="j-quiet">{s.label}</small>}
     </div>
   );
   return (
     <section className="j-ticket" aria-label={title} data-testid="ticket">
       <div className="j-ticket-main">
-        <div className="j-ticket-route">
-          {stop(labels.from, from)}
-          <span className="j-arrow" aria-hidden="true">
-            →
-          </span>
-          {stop(labels.to, to)}
-        </div>
-        <dl className="j-ticket-facts">
+        {from && to && (
+          <div className="j-ticket-route">
+            <span className="j-route-ico" aria-hidden="true">
+              <Icon name="train" size={20} />
+            </span>
+            {stop(labels.from, from)}
+            <span className="j-arrow" aria-hidden="true">
+              →
+            </span>
+            {stop(labels.to, to)}
+          </div>
+        )}
+        <dl className="j-ticket-facts j-facts-icons">
           {facts.map((f) => (
             <div key={f.label} className={f.wide ? 'wide' : undefined}>
-              <dt>{f.label}</dt>
+              <dt>
+                {f.icon ? (
+                  <>
+                    <Icon name={f.icon} size={18} />
+                    <span className="sr-only">{f.label}</span>
+                  </>
+                ) : (
+                  f.label
+                )}
+              </dt>
               <dd>{f.value}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div className="j-ticket-stub">{stub}</div>
+      {stub && <div className="j-ticket-stub">{stub}</div>}
     </section>
   );
 }
@@ -96,8 +112,17 @@ const HAIR_BACK: Record<PortraitParts['hair'], string> = {
   wavy: 'M18 27a14 14 0 0 1 28 0v13q2 3-1 5t-3-2-3 1V30H24v15q-1-3-3-1t-3 2-1-5z',
 };
 
-/** The guide's portrait in a round frame, built from the pack's portrait parts (no photo, no real person). */
-export function GuidePortrait({ parts, size = 56 }: { parts: PortraitParts; size?: number }) {
+/** The guide's portrait in a round frame: the painted head (ADR-0106) over the one drawn from the pack's portrait parts, which stays when the picture cannot load (no photo, no real person). */
+export function GuidePortrait({ parts, size = 56, picture }: { parts: PortraitParts; size?: number; /** address of the painted head */ picture?: string | undefined }) {
+  if (!picture) return <DrawnPortrait parts={parts} size={size} />;
+  return (
+    <span className="j-head" style={{ width: size, height: size }} aria-hidden="true">
+      <DrawnPortrait parts={parts} size={size} />
+      <Poster key={picture} src={picture} testId="guide-picture" />
+    </span>
+  );
+}
+function DrawnPortrait({ parts, size }: { parts: PortraitParts; size: number }) {
   const id = useId();
   return (
     <svg className="j-portrait" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">

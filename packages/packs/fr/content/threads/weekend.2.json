@@ -1,0 +1,948 @@
+{
+ "version": 1,
+ "topic": "weekend",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "amis-week-end",
+   "level": "A2",
+   "title": [
+    "Voir des amis",
+    "Seeing friends",
+    "Freunde treffen",
+    "见朋友"
+   ],
+   "opener": {
+    "examples": [
+     "je retrouve mes amis le week-end",
+     "samedi on se retrouve entre amis",
+     "je sors avec mes amis",
+     "j'ai vu mes amis hier",
+     "je vais voir des amis ce week-end",
+     "on se voit entre amis le dimanche",
+     "mes amis et moi on se retrouve souvent",
+     "je retrouve des amis samedi",
+     "je passe du temps avec mes amis"
+    ],
+    "react": [
+     [
+      "Ça, c’est le meilleur du week-end !",
+      "That is the best part of the weekend!",
+      "Das ist das Beste am Wochenende!",
+      "这才是周末最棒的事！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "amis",
+      "copains",
+      "copines",
+      "ami",
+      "amie"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu les retrouves où, d’habitude ?",
+       "Where do you usually meet them?",
+       "Wo trefft ihr euch normalerweise?",
+       "你们平时在哪儿见面？"
+      ]
+     ],
+     "again": [
+      [
+       "Où est-ce que tu retrouves tes amis ?",
+       "Where do you meet your friends?",
+       "Wo triffst du deine Freunde?",
+       "你在哪里和朋友见面？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bar",
+       "examples": [
+        "dans un bar",
+        "au café",
+        "dans un café",
+        "au bar",
+        "au pub",
+        "à la terrasse",
+        "dans un restaurant",
+        "dans un petit bar",
+        "au restaurant",
+        "dans un café du quartier",
+        "à la brasserie"
+       ],
+       "react": [
+        [
+         "Comme nous !",
+         "Like us!",
+         "Wie wir!",
+         "跟我们一样！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "chez moi",
+        "chez eux",
+        "chez un ami",
+        "à la maison",
+        "chez l'un de nous",
+        "chez nous",
+        "chez quelqu'un",
+        "chez mon ami",
+        "chez ma copine",
+        "chez mon copain",
+        "l'un chez l'autre"
+       ],
+       "react": [
+        [
+         "C’est plus confortable, et personne ne regarde l’heure.",
+         "It is comfier, and nobody watches the clock.",
+         "Das ist gemütlicher, und niemand schaut auf die Uhr.",
+         "更舒服，也没人看时间。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "out",
+       "examples": [
+        "au parc",
+        "dehors",
+        "dans la rue",
+        "en ville",
+        "au cinéma",
+        "sur la place",
+        "à la plage",
+        "au bord de l'eau",
+        "au centre-ville",
+        "au marché",
+        "sur une place"
+       ],
+       "react": [
+        [
+         "Ah oui, dès qu’il y a du soleil, il faut sortir !",
+         "Ah yes, as soon as the sun is out, you have to go out!",
+         "Ah ja, sobald die Sonne scheint, muss man raus!",
+         "对，一出太阳就该出门！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "Nous, c’est toujours le même petit bar, à la Croix-Rousse.",
+       "For us it is always the same little bar, on the Croix-Rousse.",
+       "Wir gehen immer in dieselbe kleine Bar, auf der Croix-Rousse.",
+       "我们总在十字红山坡的同一家小酒吧。"
+      ]
+     ],
+     "taken": [
+      [
+       "Bon choix ! L’essentiel, c’est d’être ensemble.",
+       "Good choice! The main thing is being together.",
+       "Gute Wahl! Hauptsache, man ist zusammen.",
+       "选得好！能在一起最重要。"
+      ],
+      [
+       "Chez nous, on met une heure à se décider !",
+       "It takes us an hour to decide!",
+       "Wir brauchen eine Stunde, um uns zu entscheiden!",
+       "我们光决定去哪儿就要一小时！"
+      ],
+      [
+       "Je le note, si je passe par là un jour.",
+       "I will remember it, if I am ever around there.",
+       "Merke ich mir, falls ich mal vorbeikomme.",
+       "我记下了，哪天路过就去。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu fais quoi avec eux, en général ?",
+       "And what do you do with them, usually?",
+       "Und was macht ihr normalerweise zusammen?",
+       "你们一般做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Une soirée avec eux, ça ressemble à quoi ?",
+       "What is an evening with them like?",
+       "Wie sieht ein Abend mit ihnen aus?",
+       "和他们在一起的晚上是什么样？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "talk",
+       "examples": [
+        "on discute",
+        "on parle",
+        "on bavarde",
+        "on rigole",
+        "on se raconte nos semaines",
+        "on parle de tout",
+        "on discute de tout et de rien",
+        "on se raconte des histoires",
+        "on boit un verre et on parle",
+        "discuter"
+       ],
+       "react": [
+        [
+         "On refait le monde, quoi !",
+         "You put the world to rights!",
+         "Also löst ihr alle Probleme der Welt!",
+         "就是天南地北地聊！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "game",
+       "examples": [
+        "on joue",
+        "on joue aux cartes",
+        "on joue à des jeux",
+        "des jeux de société",
+        "on joue au foot",
+        "on fait un jeu",
+        "on joue aux échecs",
+        "un jeu vidéo",
+        "on joue à la console",
+        "on fait du sport",
+        "on joue à la pétanque"
+       ],
+       "react": [
+        [
+         "Oh, j’espère que tu gagnes plus souvent que moi !",
+         "Oh, I hope you win more often than me!",
+         "Oh, hoffentlich gewinnst du öfter als ich!",
+         "哦，希望你赢得比我多！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "on mange",
+        "on cuisine ensemble",
+        "on boit un verre",
+        "un repas",
+        "on dîne ensemble",
+        "un apéro",
+        "on prend un apéro",
+        "on boit un café",
+        "on mange ensemble",
+        "on fait un dîner",
+        "on se fait à manger"
+       ],
+       "react": [
+        [
+         "Un bon repas avec des amis, je ne dis jamais non.",
+         "A good meal with friends, I never say no.",
+         "Zu einem guten Essen mit Freunden sage ich nie nein.",
+         "和朋友吃顿好的，我从不拒绝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "move",
+       "examples": [
+        "on danse",
+        "on va danser",
+        "on marche",
+        "on se promène",
+        "on va au cinéma",
+        "on regarde un film",
+        "on écoute de la musique",
+        "on va à un concert",
+        "on voyage"
+       ],
+       "react": [
+        [
+         "Ah, je viens avec toi la prochaine fois !",
+         "Ah, I will come with you next time!",
+         "Ah, nächstes Mal komme ich mit!",
+         "啊，下次我跟你去！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Nous, on joue aux cartes, et je perds presque toujours.",
+       "We play cards, and I almost always lose.",
+       "Wir spielen Karten, und ich verliere fast immer.",
+       "我们打牌，我几乎总是输。"
+      ]
+     ],
+     "taken": [
+      [
+       "On ne voit pas le temps passer, entre amis !",
+       "Time flies among friends!",
+       "Unter Freunden merkt man gar nicht, wie die Zeit vergeht!",
+       "朋友在一起，时间不知不觉就过去了！"
+      ],
+      [
+       "Ils ont de la chance de t’avoir.",
+       "They are lucky to have you.",
+       "Sie haben Glück, dich zu haben.",
+       "有你这样的朋友，他们真幸运。"
+      ],
+      [
+       "Et le lendemain, on a mal aux joues d’avoir trop ri !",
+       "And the next day your cheeks hurt from laughing!",
+       "Und am nächsten Tag tun die Wangen weh vom Lachen!",
+       "第二天笑得脸都酸！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "les-corvees",
+   "level": "A2",
+   "title": [
+    "Les corvées du week-end",
+    "The weekend chores",
+    "Die Hausarbeit am Wochenende",
+    "周末的家务"
+   ],
+   "opener": {
+    "examples": [
+     "le samedi je fais la lessive",
+     "je repasse le dimanche",
+     "ce week-end je fais mes corvées",
+     "j'ai beaucoup de choses à faire à la maison",
+     "je lave ma voiture samedi",
+     "je fais le ménage le samedi",
+     "j'ai du repassage",
+     "il faut que je fasse la lessive"
+    ],
+    "react": [
+     [
+      "Oh, courage ! Moi, j’ai une montagne de linge qui m’attend.",
+      "Oh, good luck! I have a mountain of laundry waiting for me.",
+      "Oh, viel Kraft! Auf mich wartet ein Berg Wäsche.",
+      "哦，加油！我还有一座衣服山等着呢。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Haha, moi non plus !",
+      "Haha, me neither!",
+      "Haha, ich auch nicht!",
+      "哈哈，我也是！"
+     ]
+    ],
+    "keys": [
+     [
+      "lessive",
+      "repassage",
+      "repasse",
+      "corvée",
+      "corvées",
+      "corvee",
+      "corvees",
+      "ménage",
+      "menage",
+      "vaisselle",
+      "poussière"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais ça tout de suite, ou au dernier moment ?",
+       "Do you do it right away, or at the last minute?",
+       "Machst du das sofort oder auf den letzten Drücker?",
+       "你是马上做，还是拖到最后？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu commences par ça, ou tu attends un peu ?",
+       "Do you start with that, or do you wait a bit?",
+       "Fängst du damit an, oder wartest du noch?",
+       "你先做这个，还是等一等？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "first",
+       "examples": [
+        "tout de suite",
+        "oui",
+        "d'abord",
+        "en premier",
+        "le matin",
+        "dès le matin",
+        "je commence par ça",
+        "le plus vite possible",
+        "le samedi matin",
+        "très tôt"
+       ],
+       "react": [
+        [
+         "Là, tu m’épates !",
+         "Now you impress me!",
+         "Da staune ich!",
+         "佩服你！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "last",
+       "examples": [
+        "au dernier moment",
+        "non",
+        "plus tard",
+        "à la fin",
+        "le soir",
+        "le dimanche soir",
+        "j'attends",
+        "quand je n'ai plus de vêtements",
+        "en dernier",
+        "quand j'ai le temps"
+       ],
+       "react": [
+        [
+         "Pareil ! On trouve toujours mieux à faire.",
+         "Same here! There is always something better to do.",
+         "Geht mir auch so! Es gibt immer Besseres zu tun.",
+         "一样！总能找到更想做的事。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, au dernier moment, le dimanche soir, devant une série !",
+       "At the last minute, on Sunday evening, in front of a series!",
+       "Auf den letzten Drücker, am Sonntagabend, vor einer Serie!",
+       "我拖到最后，星期天晚上边看剧边做！"
+      ]
+     ],
+     "taken": [
+      [
+       "Le pire, c’est que ça recommence chaque semaine !",
+       "The worst part is that it starts again every week!",
+       "Das Schlimmste ist, dass es jede Woche von vorne losgeht!",
+       "最惨的是每周都要重来！"
+      ],
+      [
+       "L’important, c’est que ce soit fait un jour !",
+       "The main thing is that it gets done some day!",
+       "Hauptsache, es wird irgendwann gemacht!",
+       "总有一天做完就行！"
+      ],
+      [
+       "Et si on oubliait, tout simplement…",
+       "And what if we simply forgot about it...",
+       "Und wenn wir es einfach vergessen würden …",
+       "要不干脆就忘了它吧……"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et après, tu t’offres une petite récompense ?",
+       "And afterwards, do you give yourself a little reward?",
+       "Und danach gönnst du dir eine kleine Belohnung?",
+       "做完后你会奖励自己一下吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu fais quelque chose de sympa, une fois que c’est fini ?",
+       "Do you do something nice once it is done?",
+       "Machst du etwas Schönes, wenn es fertig ist?",
+       "做完后会做点开心的事吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "un café",
+        "un thé",
+        "du chocolat",
+        "une série",
+        "je regarde un film",
+        "un bon livre",
+        "je mange un gâteau",
+        "oui, une glace",
+        "un bain",
+        "je sors avec des amis",
+        "une bière"
+       ],
+       "react": [
+        [
+         "Voilà quelqu’un qui sait vivre !",
+         "There is somebody who knows how to live!",
+         "Da weiß jemand, wie man lebt!",
+         "你真会享受生活！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rien",
+        "pas vraiment",
+        "non, rien",
+        "non, jamais",
+        "je suis trop fatigué",
+        "je dors",
+        "je n'y pense pas",
+        "non, je continue",
+        "je n'ai pas le temps"
+       ],
+       "react": [
+        [
+         "Oh si, il faut ! Un petit chocolat, au moins.",
+         "Oh, but you must! A little chocolate, at least.",
+         "Oh doch, das muss sein! Wenigstens ein Stück Schokolade.",
+         "哦，一定要的！至少来一小块巧克力。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Bien sûr ! Un thé, deux carrés de chocolat, et le canapé.",
+       "Of course! Tea, two squares of chocolate, and the sofa.",
+       "Na klar! Ein Tee, zwei Stück Schokolade und das Sofa.",
+       "当然！一杯茶、两块巧克力，再加沙发。"
+      ]
+     ],
+     "taken": [
+      [
+       "C’est la meilleure partie, de loin.",
+       "That is the best part by far.",
+       "Das ist mit Abstand der beste Teil.",
+       "这绝对是最棒的部分。"
+      ],
+      [
+       "Et la maison sent bon, en plus !",
+       "And the house smells good too!",
+       "Und es riecht auch noch gut in der Wohnung!",
+       "而且家里还香喷喷的！"
+      ],
+      [
+       "Odette, elle, chante quand elle a fini. Je l’entends d’ici !",
+       "Odette sings when she is done. I can hear her from here!",
+       "Odette singt, wenn sie fertig ist. Ich höre sie bis hierher!",
+       "奥黛特做完就唱歌，我在这儿都听得见！"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sortie-a-la-journee",
+   "level": "A2",
+   "title": [
+    "Une sortie à la journée",
+    "A day trip",
+    "Ein Tagesausflug",
+    "一日游"
+   ],
+   "opener": {
+    "examples": [
+     "on va partir en excursion samedi",
+     "je vais faire une sortie à la campagne",
+     "dimanche on va à la mer",
+     "je vais faire une excursion",
+     "on va partir en balade dimanche",
+     "je pars à la montagne ce week-end",
+     "on va faire une sortie en famille",
+     "je vais passer la journée à la campagne",
+     "demain on part pour la journée"
+    ],
+    "react": [
+     [
+      "Oh, prendre l’air, quelle bonne idée !",
+      "Oh, getting some fresh air, what a good idea!",
+      "Oh, mal raus an die Luft, gute Idee!",
+      "哦，出去透透气，好主意！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "excursion",
+      "sortie",
+      "journée",
+      "journee",
+      "campagne",
+      "montagne",
+      "mer",
+      "lac",
+      "pique-nique"
+     ]
+    ]
+   },
+   "when": "plan",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu y vas comment ?",
+       "How are you getting there?",
+       "Wie kommst du hin?",
+       "你怎么去？"
+      ]
+     ],
+     "again": [
+      [
+       "Ce sera en train ou en voiture ?",
+       "Will it be by train or by car?",
+       "Mit dem Zug oder mit dem Auto?",
+       "坐火车还是开车？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "car",
+       "examples": [
+        "en voiture",
+        "la voiture",
+        "avec la voiture",
+        "en auto",
+        "avec ma voiture",
+        "avec la voiture de mon ami",
+        "en covoiturage",
+        "en camping-car",
+        "en moto"
+       ],
+       "react": [
+        [
+         "Avec de la bonne musique, la route passera vite.",
+         "With good music, the drive will go quickly.",
+         "Mit guter Musik vergeht die Fahrt schnell.",
+         "放点好音乐，一路很快就到了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "train",
+       "examples": [
+        "en train",
+        "le train",
+        "en bus",
+        "en car",
+        "le bus",
+        "en tram",
+        "en transport",
+        "en métro",
+        "avec le train",
+        "en transports en commun"
+       ],
+       "react": [
+        [
+         "Comme moi ! Prends une place près de la fenêtre.",
+         "Like me! Get a window seat.",
+         "Wie ich! Nimm einen Fensterplatz.",
+         "跟我一样！坐靠窗的位子。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "active",
+       "examples": [
+        "à pied",
+        "à vélo",
+        "en vélo",
+        "je marche",
+        "en marchant",
+        "à bicyclette",
+        "en courant",
+        "en roller",
+        "en vélo électrique"
+       ],
+       "react": [
+        [
+         "Waouh, là, je t’admire !",
+         "Wow, I admire you!",
+         "Wow, da bewundere ich dich!",
+         "哇，我佩服你！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "any",
+      "place"
+     ],
+     "back": [
+      [
+       "Moi, je prends le train. Je regarde le paysage et je m’endors !",
+       "I take the train. I look at the scenery and fall asleep!",
+       "Ich nehme den Zug. Ich schaue die Landschaft an und schlafe ein!",
+       "我坐火车。看着风景就睡着了！"
+      ]
+     ],
+     "taken": [
+      [
+       "Bon voyage, alors !",
+       "Have a good trip, then!",
+       "Dann gute Fahrt!",
+       "那祝你一路顺风！"
+      ],
+      [
+       "J’espère qu’il fera beau !",
+       "I hope the weather will be nice!",
+       "Hoffentlich wird das Wetter schön!",
+       "希望天气好！"
+      ],
+      [
+       "Le trajet, c’est déjà un peu les vacances.",
+       "The journey is already a bit of a holiday.",
+       "Schon die Fahrt ist ein bisschen Urlaub.",
+       "路上就已经有点度假的感觉了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu emportes un pique-nique ?",
+       "Are you taking a picnic?",
+       "Nimmst du ein Picknick mit?",
+       "你带野餐吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu prends quelque chose à manger ?",
+       "Are you taking something to eat?",
+       "Nimmst du etwas zu essen mit?",
+       "你带吃的吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, un pique-nique",
+        "un sandwich",
+        "des sandwichs",
+        "des fruits",
+        "oui, bien sûr",
+        "oui, un petit repas",
+        "un pique-nique",
+        "oui, des sandwichs",
+        "oui, de quoi manger",
+        "oui, des fruits"
+       ],
+       "react": [
+        [
+         "Dehors, tout a meilleur goût !",
+         "Everything tastes better outside!",
+         "Draußen schmeckt alles besser!",
+         "在外面吃什么都更香！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "rien",
+        "pas de pique-nique",
+        "non, rien",
+        "j'ai oublié",
+        "non, c'est trop lourd",
+        "pas cette fois",
+        "non, je mange avant"
+       ],
+       "react": [
+        [
+         "Prends au moins une bouteille d’eau et des biscuits !",
+         "At least take a bottle of water and some biscuits!",
+         "Nimm wenigstens eine Flasche Wasser und Kekse mit!",
+         "至少带瓶水和一些饼干！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "resto",
+       "examples": [
+        "on mange sur place",
+        "au restaurant",
+        "on mange au restaurant",
+        "on trouvera quelque chose",
+        "on verra sur place",
+        "non, on mange là-bas",
+        "non, on trouvera quelque chose"
+       ],
+       "react": [
+        [
+         "Bonne idée, tu goûteras une spécialité du coin.",
+         "Good idea, you can try a local speciality.",
+         "Gute Idee, dann probierst du etwas aus der Gegend.",
+         "好主意，可以尝尝当地特色。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, toujours : un sandwich au fromage et des fruits.",
+       "I always do: a cheese sandwich and some fruit.",
+       "Ich immer: ein Käsebrot und Obst.",
+       "我每次都带：奶酪三明治和水果。"
+      ]
+     ],
+     "taken": [
+      [
+       "Et n’oublie pas un pull, même en été !",
+       "And do not forget a jumper, even in summer!",
+       "Und vergiss keinen Pulli, auch im Sommer!",
+       "别忘了带件毛衣，夏天也要！"
+      ],
+      [
+       "Tu me montreras des photos, j’espère !",
+       "You will show me photos, I hope!",
+       "Ich hoffe, du zeigst mir Fotos!",
+       "希望你给我看照片！"
+      ],
+      [
+       "Ah, j’ai envie de partir, moi aussi.",
+       "Ah, now I want to go away too.",
+       "Ah, da will ich auch weg.",
+       "啊，我也想出去了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

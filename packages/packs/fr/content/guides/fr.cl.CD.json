@@ -1,0 +1,1658 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.CD",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Conditional and hypothesis",
+  "de": "Konditional und Bedingung",
+  "zh": "条件式与假设"
+ },
+ "purpose": {
+  "en": "Ask politely, give advice and talk about what would happen or could have happened.",
+  "de": "Höflich bitten, raten und sagen, was wäre oder gewesen wäre.",
+  "zh": "礼貌请求、提建议，谈论会怎样或本来会怎样。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "after si",
+    "de": "nach si",
+    "zh": "si 从句"
+   },
+   {
+    "en": "main clause",
+    "de": "Hauptsatz",
+    "zh": "主句"
+   },
+   {
+    "en": "Case",
+    "de": "Fall",
+    "zh": "情况"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "présent"
+    },
+    {
+     "tl": "futur · présent · impératif"
+    },
+    {
+     "en": "may happen",
+     "de": "möglich",
+     "zh": "可能发生"
+    }
+   ],
+   [
+    {
+     "tl": "imparfait"
+    },
+    {
+     "tl": "conditionnel"
+    },
+    {
+     "en": "imagined",
+     "de": "nur gedacht",
+     "zh": "假想"
+    }
+   ],
+   [
+    {
+     "tl": "plus-que-parfait"
+    },
+    {
+     "tl": "conditionnel passé"
+    },
+    {
+     "en": "too late",
+     "de": "vorbei",
+     "zh": "已无法改变"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF026",
+   "label": "je voudrais · pourriez-vous",
+   "gist": {
+    "en": "Ready-made polite ways to ask for something.",
+    "de": "Fertige höfliche Wendungen, um etwas zu bitten.",
+    "zh": "现成的礼貌请求说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "je voudrais"
+     },
+     {
+      "slot": {
+       "en": "thing or infinitive",
+       "de": "Sache oder Infinitiv",
+       "zh": "事物或动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "j'aimerais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pourriez-vous"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     },
+     {
+      "tl": "?"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "In shops, at reception, at the doctor's: je voudrais…",
+     "de": "Im Laden, am Empfang, beim Arzt: je voudrais …",
+     "zh": "在商店、前台、诊所：je voudrais…"
+    },
+    {
+     "en": "To ask someone to do something: Pourriez-vous…?",
+     "de": "Jemanden um eine Handlung bitten: Pourriez-vous …?",
+     "zh": "请别人做事：Pourriez-vous…？"
+    },
+    {
+     "en": "je veux sounds like a demand; avoid it with strangers",
+     "de": "je veux klingt fordernd; bei Fremden lieber nicht",
+     "zh": "je veux 像在要求，对陌生人少用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF026#1",
+     "tl": "Bonjour, je voudrais un rendez-vous avec le docteur Martin.",
+     "tr": {
+      "en": "Hello, I would like an appointment with Dr Martin.",
+      "de": "Guten Tag, ich hätte gern einen Termin bei Dr. Martin.",
+      "zh": "您好，我想预约马丁医生。"
+     },
+     "clip": "196db0cd3e74f1c960ab4d1117ec09c7"
+    },
+    {
+     "ctx": "fr.gram.FF026#2",
+     "tl": "J'aimerais savoir si ce modèle existe aussi en bleu.",
+     "tr": {
+      "en": "I would like to know if this model also comes in blue.",
+      "de": "Ich würde gern wissen, ob es dieses Modell auch in Blau gibt.",
+      "zh": "我想知道这款有没有蓝色的。"
+     },
+     "clip": "e28076b36bdd479459c34e4fe5c93a90"
+    },
+    {
+     "ctx": "fr.gram.FF026#4",
+     "tl": "Pourriez-vous nous présenter les thés de ce printemps ?",
+     "tr": {
+      "en": "Could you present this spring's teas to us?",
+      "de": "Könnten Sie uns die Tees dieses Frühjahrs vorstellen?",
+      "zh": "您能为我们介绍一下今年春天的茶吗？"
+     },
+     "clip": "1892e5db0a19a856af5b750a3334e294"
+    }
+   ],
+   "match": [
+    "(voudrais|aimerais|[Pp]ourriez)"
+   ],
+   "mistake": {
+    "wrong": "Je voudrais de réserver une table.",
+    "right": "Je voudrais réserver une table.",
+    "why": {
+     "en": "The infinitive follows voudrais directly, without de.",
+     "de": "Der Infinitiv folgt direkt auf voudrais, ohne de.",
+     "zh": "voudrais 后直接接动词原形，不加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD02",
+    "label": "longer requests",
+    "text": {
+     "en": "The same forms can open longer, more formal requests.",
+     "de": "Dieselben Formen leiten auch längere, förmliche Bitten ein.",
+     "zh": "同样的形式还能引出更长、更正式的请求。"
+    }
+   },
+   "hook": {
+    "en": "Add s'il vous plaît and you are set.",
+    "de": "Mit s'il vous plaît passt es immer.",
+    "zh": "再加上 s'il vous plaît 就很得体。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF027",
+   "label": "si + présent",
+   "gist": {
+    "en": "A real “if”: what to do or what happens then.",
+    "de": "Ein echtes „wenn“: was dann zu tun ist oder passiert.",
+    "zh": "现实的“如果”：那时做什么或会发生什么。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "imperative",
+       "de": "Imperativ",
+       "zh": "命令式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "present / near future",
+       "de": "Präsens / nahes Futur",
+       "zh": "现在时或最近将来时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Invitations and advice: Si vous êtes libres, venez",
+     "de": "Einladungen und Rat: Si vous êtes libres, venez",
+     "zh": "邀请和建议：Si vous êtes libres, venez"
+    },
+    {
+     "en": "Even for something later, si takes the present",
+     "de": "Auch für Späteres steht nach si das Präsens",
+     "zh": "即使说将来的事，si 后仍用现在时"
+    },
+    {
+     "en": "si + il or ils gives s'il, s'ils",
+     "de": "si + il oder ils wird zu s'il, s'ils",
+     "zh": "si 遇到 il、ils 变成 s'il、s'ils"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF027#1",
+     "tl": "Si vous êtes libres samedi, venez dîner chez nous.",
+     "tr": {
+      "en": "If you are free on Saturday, come and have dinner at our place.",
+      "de": "Wenn Sie am Samstag Zeit haben, kommen Sie zum Abendessen zu uns.",
+      "zh": "如果你们周六有空，来我们家吃晚饭吧。"
+     },
+     "clip": "06b60f5331b456b54d27ea00dcaa196a"
+    },
+    {
+     "ctx": "fr.gram.FF027#3",
+     "tl": "Si tu cherches un bon casque, prends celui-là!",
+     "tr": {
+      "en": "If you're looking for good headphones, take that one!",
+      "de": "Wenn du gute Kopfhörer suchst, nimm die da!",
+      "zh": "如果你在找好耳机，就买那副吧！"
+     },
+     "clip": "74c02dfbdea267cc241c39c619a50cef"
+    },
+    {
+     "ctx": "fr.gram.FF027#4",
+     "tl": "Si le camion arrive en retard, nous allons prévenir le client.",
+     "tr": {
+      "en": "If the truck arrives late, we are going to inform the customer.",
+      "de": "Wenn der Lkw zu spät kommt, werden wir den Kunden informieren.",
+      "zh": "如果卡车晚到，我们会通知客户。"
+     },
+     "clip": "d641c32e0e12771bf8fd618a55086da6"
+    }
+   ],
+   "match": [
+    "\\b[Ss]i\\b"
+   ],
+   "mistake": {
+    "wrong": "Si tu seras libre samedi, viens dîner.",
+    "right": "Si tu es libre samedi, viens dîner.",
+    "why": {
+     "en": "No future after si meaning “if”.",
+     "de": "Nach si im Sinn von „wenn“ steht kein Futur.",
+     "zh": "表示“如果”的 si 后不用将来时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD03",
+    "label": "si … → futur",
+    "text": {
+     "en": "The result can also be in the futur simple.",
+     "de": "Die Folge kann auch im futur simple stehen.",
+     "zh": "结果句也可以用简单将来时。"
+    }
+   },
+   "note": {
+    "en": "quand means “when” (it will happen); si means “if” (it may happen).",
+    "de": "quand heißt „wenn“ im Sinn von „sobald“ (es passiert), si „falls“ (vielleicht).",
+    "zh": "quand 是“当……时”（会发生）；si 是“如果”（不一定发生）。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD01",
+   "label": "-rais · -rait · -rions",
+   "gist": {
+    "en": "The conditional is the French “would”.",
+    "de": "Das Konditional entspricht dem deutschen „würde“.",
+    "zh": "条件式相当于“会、愿意、想要”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "future stem",
+       "de": "Futurstamm",
+       "zh": "将来时词干"
+      }
+     },
+     {
+      "tl": "-ais -ais -ait"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "future stem",
+       "de": "Futurstamm",
+       "zh": "将来时词干"
+      }
+     },
+     {
+      "tl": "-ions -iez -aient"
+     }
+    ],
+    [
+     {
+      "tl": "pourr- · aur- · ser-"
+     },
+     {
+      "tl": "pourrais · aurais · serais"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Wishes: il achèterait bien une maison",
+     "de": "Wünsche: il achèterait bien une maison",
+     "zh": "愿望：il achèterait bien une maison"
+    },
+    {
+     "en": "Softer suggestions: tu pourrais, il faudrait",
+     "de": "Sanfte Vorschläge: tu pourrais, il faudrait",
+     "zh": "委婉建议：tu pourrais、il faudrait"
+    },
+    {
+     "en": "Information not yet confirmed: ils souhaiteraient",
+     "de": "Unbestätigte Angaben: ils souhaiteraient",
+     "zh": "未经证实的消息：ils souhaiteraient"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD01#2",
+     "tl": "Tu pourrais apporter ta guitare samedi ? Ça ferait plaisir à tout le club.",
+     "tr": {
+      "en": "Could you bring your guitar on Saturday? The whole club would love it.",
+      "de": "Könntest du am Samstag deine Gitarre mitbringen? Das würde den ganzen Verein freuen.",
+      "zh": "你周六能带上吉他吗？全俱乐部的人都会很高兴的。"
+     },
+     "clip": "1cfeb7ee530d23adc707004bf5139f07"
+    },
+    {
+     "ctx": "fr.gram.CD01#3",
+     "tl": "Nous aimerions recevoir votre devis d'ici vendredi afin de pouvoir lancer la commande.",
+     "tr": {
+      "en": "We would like to receive your quote by Friday so that we can place the order.",
+      "de": "Wir würden Ihr Angebot gern bis Freitag erhalten, um die Bestellung auslösen zu können.",
+      "zh": "我们希望在周五前收到您的报价，以便下单。"
+     },
+     "clip": "bd3e0e48d29b72a246d7de748939d7bc"
+    },
+    {
+     "ctx": "fr.gram.CD01#4",
+     "tl": "D'après l'audit, il faudrait revoir les critères de contrôle qualité avant la prochaine production.",
+     "tr": {
+      "en": "According to the audit, the quality control criteria should be reviewed before the next production run.",
+      "de": "Laut dem Audit müsste man die Kriterien der Qualitätskontrolle vor der nächsten Produktion überarbeiten.",
+      "zh": "根据审核结果，下一次生产前应该重新审视质量控制标准。"
+     },
+     "clip": "ccde89eaa9df5bfd81132f3ba3203b09"
+    }
+   ],
+   "match": [
+    "\\w+r(ais|ait|ions|iez|aient)\\b"
+   ],
+   "mistake": {
+    "wrong": "Tu pouvoirais apporter ta guitare ?",
+    "right": "Tu pourrais apporter ta guitare ?",
+    "why": {
+     "en": "pouvoir uses the future stem pourr-.",
+     "de": "pouvoir nimmt den Futurstamm pourr-.",
+     "zh": "pouvoir 要用将来时词干 pourr-。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF023",
+    "label": "futur simple",
+    "text": {
+     "en": "Same stem, other endings: je pourrai (will), je pourrais (could).",
+     "de": "Gleicher Stamm, andere Endung: je pourrai (werde), je pourrais (könnte).",
+     "zh": "词干相同、词尾不同：je pourrai 是“将能”，je pourrais 是“（也许）能”。"
+    }
+   },
+   "hook": {
+    "en": "Future stem + imparfait endings.",
+    "de": "Futurstamm + imparfait-Endungen.",
+    "zh": "将来时词干 + 未完成过去时词尾。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD02",
+   "label": "pourriez-vous · tu pourrais",
+   "gist": {
+    "en": "Ask politely in messages, on the phone and at work.",
+    "de": "Höflich bitten in Nachrichten, am Telefon und bei der Arbeit.",
+    "zh": "在邮件、电话和工作中礼貌地提请求。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pourriez-vous"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "tu pourrais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "je voudrais savoir si"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "serait-il possible de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Formal: Pourriez-vous…? To a friend: tu pourrais…?",
+     "de": "Förmlich: Pourriez-vous …? Unter Freunden: tu pourrais …?",
+     "zh": "正式：Pourriez-vous…？朋友间：tu pourrais…？"
+    },
+    {
+     "en": "For information: je voudrais savoir si…",
+     "de": "Um Auskunft bitten: je voudrais savoir si …",
+     "zh": "打听消息：je voudrais savoir si…"
+    },
+    {
+     "en": "Common in business mail: nous souhaiterions…",
+     "de": "Üblich in Geschäftsmails: nous souhaiterions …",
+     "zh": "商务邮件常用：nous souhaiterions…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD02#1",
+     "tl": "Excusez-moi, pourriez-vous me dire s'il va pleuvoir demain matin?",
+     "tr": {
+      "en": "Excuse me, could you tell me whether it is going to rain tomorrow morning?",
+      "de": "Entschuldigung, könnten Sie mir sagen, ob es morgen früh regnen wird?",
+      "zh": "打扰一下，您能告诉我明天早上会不会下雨吗？"
+     },
+     "clip": "b196b412d2e5ef74aab7407a64d0b3fb"
+    },
+    {
+     "ctx": "fr.gram.CD02#2",
+     "tl": "Bonjour, je voudrais savoir si quelqu'un a trouvé une clé près de la boulangerie.",
+     "tr": {
+      "en": "Hello, I would like to know if anyone has found a key near the bakery.",
+      "de": "Hallo, ich würde gern wissen, ob jemand einen Schlüssel in der Nähe der Bäckerei gefunden hat.",
+      "zh": "大家好，我想问一下有没有人在面包店附近捡到一把钥匙。"
+     },
+     "clip": "c35a6ea5d202597512a225fbe71d3505"
+    },
+    {
+     "ctx": "fr.gram.CD02#3",
+     "tl": "Salut Marc, tu pourrais me renvoyer le bon de commande? J'ai perdu le fichier.",
+     "tr": {
+      "en": "Hi Marc, could you send me the purchase order again? I lost the file.",
+      "de": "Hallo Marc, könntest du mir die Bestellung noch mal schicken? Ich habe die Datei verloren.",
+      "zh": "嗨，马克，你能再把订单发我一次吗？我把文件弄丢了。"
+     },
+     "clip": "3bf8290bf24e8f1e3cf07ee3f31c33d3"
+    }
+   ],
+   "match": [
+    "(pourriez|pourrais|voudrais|[Ss]erait-il possible)"
+   ],
+   "mistake": {
+    "wrong": "Serait-il possible à recevoir la facture ?",
+    "right": "Serait-il possible de recevoir la facture ?",
+    "why": {
+     "en": "serait-il possible is followed by de.",
+     "de": "Nach serait-il possible steht de.",
+     "zh": "serait-il possible 后用 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF026",
+    "label": "je voudrais",
+    "text": {
+     "en": "The short chunks work the same; here they carry a whole request.",
+     "de": "Die kurzen Wendungen leiten hier eine längere Bitte ein.",
+     "zh": "短句型在这里引出完整的请求。"
+    }
+   },
+   "note": {
+    "en": "Pouvez-vous…? in the present is also polite enough face to face, just more direct.",
+    "de": "Pouvez-vous …? im Präsens ist im Gespräch auch höflich, nur direkter.",
+    "zh": "当面说现在时 Pouvez-vous…？也算礼貌，只是更直接。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD03",
+   "label": "si + présent → futur",
+   "gist": {
+    "en": "A condition that may well come true, and its result.",
+    "de": "Eine Bedingung, die gut eintreten kann, und ihre Folge.",
+    "zh": "很可能实现的条件及其结果。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "present",
+       "de": "Präsens",
+       "zh": "现在时"
+      }
+     },
+     {
+      "slot": {
+       "en": "future",
+       "de": "Futur",
+       "zh": "将来时"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Plans and promises: nous l'expédierons",
+     "de": "Pläne und Zusagen: nous l'expédierons",
+     "zh": "计划和承诺：nous l'expédierons"
+    },
+    {
+     "en": "The two halves can swap places; the tenses stay",
+     "de": "Die beiden Teile sind vertauschbar, die Zeiten bleiben",
+     "zh": "前后两部分可互换，时态不变"
+    },
+    {
+     "en": "Predictions: vous adorerez",
+     "de": "Vorhersagen: vous adorerez",
+     "zh": "预测：vous adorerez"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD03#1",
+     "tl": "Si vous passez par Lyon le mois prochain, nous dînerons ensemble avec plaisir.",
+     "tr": {
+      "en": "If you come through Lyon next month, we'll be delighted to have dinner together.",
+      "de": "Wenn Sie nächsten Monat durch Lyon kommen, essen wir gern zusammen zu Abend.",
+      "zh": "如果您下个月路过里昂，我们很乐意一起吃晚饭。"
+     },
+     "clip": "544a9632635b99aa63416b91b07b853b"
+    },
+    {
+     "ctx": "fr.gram.CD03#4",
+     "tl": "Si la marchandise arrive avant midi, nous l'expédierons le jour même.",
+     "tr": {
+      "en": "If the goods arrive before noon, we will ship them the same day.",
+      "de": "Wenn die Ware vor zwölf Uhr eintrifft, versenden wir sie noch am selben Tag.",
+      "zh": "如果货物在中午前到达，我们当天就发货。"
+     },
+     "clip": "e30b5f8ce21f7ca02398760869d0aec6"
+    },
+    {
+     "ctx": "fr.gram.CD03#5",
+     "tl": "Si vous aimez le thé vert, vous adorerez notre dégustation de samedi.",
+     "tr": {
+      "en": "If you like green tea, you'll love our tasting on Saturday.",
+      "de": "Wenn Sie grünen Tee mögen, werden Sie unsere Verkostung am Samstag lieben.",
+      "zh": "如果您喜欢绿茶，一定会爱上我们周六的品茶会。"
+     },
+     "clip": "fff590e1fc32b3248f422994d947cc74"
+    }
+   ],
+   "match": [
+    "\\b[Ss]i\\b"
+   ],
+   "mistake": {
+    "wrong": "Si la marchandise arrivera avant midi, nous l'expédierons.",
+    "right": "Si la marchandise arrive avant midi, nous l'expédierons.",
+    "why": {
+     "en": "The future goes in the result, not after si.",
+     "de": "Das Futur steht in der Folge, nicht nach si.",
+     "zh": "将来时放在结果句，不放在 si 后。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD04",
+    "label": "si + imparfait",
+    "text": {
+     "en": "With imparfait and conditional the case is only imagined.",
+     "de": "Mit imparfait und Konditional ist der Fall nur gedacht.",
+     "zh": "用未完成过去时加条件式，表示只是设想。"
+    }
+   },
+   "note": {
+    "en": "When si means “whether”, a future is fine: je ne sais pas si elle viendra.",
+    "de": "Heißt si „ob“, ist das Futur richtig: je ne sais pas si elle viendra.",
+    "zh": "si 表示“是否”时可以用将来时：je ne sais pas si elle viendra。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD04",
+   "label": "si + imparfait → conditionnel",
+   "gist": {
+    "en": "Imagine something that is not so, or not likely.",
+    "de": "Sich vorstellen, was nicht so ist oder kaum eintritt.",
+    "zh": "设想与现实不符或不大可能的情况。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "imparfait",
+       "de": "imparfait",
+       "zh": "未完成过去时"
+      }
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Dreams and wishes: Si j'avais plus de temps…",
+     "de": "Träume und Wünsche: Si j'avais plus de temps …",
+     "zh": "愿望：Si j'avais plus de temps…"
+    },
+    {
+     "en": "The imparfait here is not about the past",
+     "de": "Das imparfait meint hier nicht die Vergangenheit",
+     "zh": "这里的未完成过去时并不指过去"
+    },
+    {
+     "en": "Also tactful criticism: si le produit marchait bien…",
+     "de": "Auch taktvolle Kritik: si le produit marchait bien …",
+     "zh": "也可委婉批评：si le produit marchait bien…"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD04#1",
+     "tl": "Si le transporteur arrivait avant midi, nous pourrions livrer le client aujourd'hui.",
+     "tr": {
+      "en": "If the carrier arrived before noon, we could deliver to the customer today.",
+      "de": "Wenn der Spediteur vor Mittag käme, könnten wir den Kunden heute beliefern.",
+      "zh": "如果承运商中午之前到，我们今天就能给客户送货。"
+     },
+     "clip": "44adce10e9c7c91d38641d0536f5a070"
+    },
+    {
+     "ctx": "fr.gram.CD04#2",
+     "tl": "Si j'avais plus de temps, je goûterais tous les thés verts de la boutique.",
+     "tr": {
+      "en": "If I had more time, I would taste all the green teas in the shop.",
+      "de": "Wenn ich mehr Zeit hätte, würde ich alle grünen Tees im Laden probieren.",
+      "zh": "要是我有更多时间，我会把店里所有的绿茶都尝一遍。"
+     },
+     "clip": "6fbf42030ea3fe126c8209cbf657bf5d"
+    },
+    {
+     "ctx": "fr.gram.CD04#5",
+     "tl": "Franchement, si le produit marchait bien, je ne demanderais pas de remboursement!",
+     "tr": {
+      "en": "Honestly, if the product worked properly, I wouldn't be asking for a refund!",
+      "de": "Ehrlich gesagt, wenn das Produkt richtig funktionieren würde, würde ich keine Rückerstattung verlangen!",
+      "zh": "说实话，要是这产品好用，我才不会要求退款呢！"
+     },
+     "clip": "337400cfff4517c56d8285f87a34555f"
+    }
+   ],
+   "match": [
+    "\\b[Ss]i\\b"
+   ],
+   "mistake": {
+    "wrong": "Si j'aurais plus de temps, je viendrais.",
+    "right": "Si j'avais plus de temps, je viendrais.",
+    "why": {
+     "en": "After si use the imparfait; the conditional goes in the other half.",
+     "de": "Nach si steht imparfait, das Konditional im anderen Teil.",
+     "zh": "si 后用未完成过去时，条件式放在另一半。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD03",
+    "label": "si + présent",
+    "text": {
+     "en": "si + present: it may really happen.",
+     "de": "si + Präsens: Es kann wirklich passieren.",
+     "zh": "si 加现在时：事情真的可能发生。"
+    }
+   },
+   "hook": {
+    "en": "si never likes the -rais.",
+    "de": "Nach „wenn“-si kein -rais.",
+    "zh": "表示“如果”的 si 后面不跟 -rais。"
+   },
+   "note": {
+    "en": "“si j'aurais” is heard in speech but counts as a mistake.",
+    "de": "„si j'aurais“ hört man, es gilt aber als Fehler.",
+    "zh": "口语里能听到 si j'aurais，但算错误。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD05",
+   "label": "si + plus-que-parfait",
+   "gist": {
+    "en": "Imagine a different past: what would have happened.",
+    "de": "Sich eine andere Vergangenheit vorstellen: was gewesen wäre.",
+    "zh": "设想另一种过去：本来会怎样。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "si"
+     },
+     {
+      "slot": {
+       "en": "pluperfect",
+       "de": "Plusquamperfekt",
+       "zh": "愈过去时"
+      }
+     },
+     {
+      "slot": {
+       "en": "past conditional",
+       "de": "Konditional der Vergangenheit",
+       "zh": "条件式过去时"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "pluperfect",
+       "de": "Plusquamperfekt",
+       "zh": "愈过去时"
+      }
+     },
+     {
+      "tl": "= avais / avait + participe"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "past conditional",
+       "de": "Konditional der Vergangenheit",
+       "zh": "条件式过去时"
+      }
+     },
+     {
+      "tl": "= aurais + participe"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Missed chances: vous auriez reçu les pièces",
+     "de": "Verpasste Chancen: vous auriez reçu les pièces",
+     "zh": "错过的机会：vous auriez reçu les pièces"
+    },
+    {
+     "en": "Looking back at a mistake: si on avait vérifié…",
+     "de": "Rückblick auf einen Fehler: si on avait vérifié …",
+     "zh": "回顾失误：si on avait vérifié…"
+    },
+    {
+     "en": "Verbs with être keep être: elle serait venue",
+     "de": "Verben mit être behalten être: elle serait venue",
+     "zh": "用 être 的动词照用 être：elle serait venue"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD05#1",
+     "tl": "Si la mairie avait écouté les habitants, le vieux parc aurait été sauvé.",
+     "tr": {
+      "en": "If the town hall had listened to the residents, the old park would have been saved.",
+      "de": "Hätte das Rathaus auf die Bewohner gehört, wäre der alte Park gerettet worden.",
+      "zh": "如果市政厅当初听取了居民的意见，老公园就能保住了。"
+     },
+     "clip": "2c857fea397cd714df8be4b60efaf99e"
+    },
+    {
+     "ctx": "fr.gram.CD05#2",
+     "tl": "Si vous aviez commandé lundi, vous auriez reçu les pièces à temps.",
+     "tr": {
+      "en": "If you had ordered on Monday, you would have received the parts in time.",
+      "de": "Wenn Sie am Montag bestellt hätten, hätten Sie die Teile rechtzeitig erhalten.",
+      "zh": "如果您周一就下了单，本来能按时收到零件的。"
+     },
+     "clip": "a5153fcc374a380fd74d5a462413cb36"
+    },
+    {
+     "ctx": "fr.gram.CD05#5",
+     "tl": "Si j'avais su que tu venais, j'aurais préparé un gâteau.",
+     "tr": {
+      "en": "If I had known you were coming, I would have made a cake.",
+      "de": "Hätte ich gewusst, dass du kommst, hätte ich einen Kuchen gebacken.",
+      "zh": "要是我知道你要来，我就做个蛋糕了。"
+     },
+     "clip": "7a2cb08e18678a5cd3ba84ad3fd0781d"
+    }
+   ],
+   "match": [
+    "\\b[Ss]i\\b.*(avait|aviez|avais|avaient)"
+   ],
+   "mistake": {
+    "wrong": "Si vous auriez commandé lundi, vous auriez reçu les pièces.",
+    "right": "Si vous aviez commandé lundi, vous auriez reçu les pièces.",
+    "why": {
+     "en": "The half with si takes the pluperfect.",
+     "de": "Im si-Teil steht das Plusquamperfekt.",
+     "zh": "带 si 的部分用愈过去时。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD04",
+    "label": "present unreality",
+    "text": {
+     "en": "si j'avais (now) — si j'avais eu (back then).",
+     "de": "si j'avais (jetzt) – si j'avais eu (damals).",
+     "zh": "si j'avais 指现在，si j'avais eu 指当时。"
+    }
+   },
+   "note": {
+    "en": "A past condition can have a present result: si j'avais dormi, je serais en forme.",
+    "de": "Eine vergangene Bedingung kann heute nachwirken: si j'avais dormi, je serais en forme.",
+    "zh": "过去的条件也可有现在的结果：si j'avais dormi, je serais en forme。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD06",
+   "label": "j'aurais dû · on aurait pu",
+   "gist": {
+    "en": "Express regret, reproach or a missed chance.",
+    "de": "Bedauern, Vorwurf oder verpasste Gelegenheit ausdrücken.",
+    "zh": "表达后悔、责备或错失的机会。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "j'aurais dû"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "on aurait pu"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il aurait fallu"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Regret about yourself: j'aurais dû",
+     "de": "Bedauern über dich selbst: j'aurais dû",
+     "zh": "自己后悔：j'aurais dû"
+    },
+    {
+     "en": "Reproach to others: vous auriez pu nous prévenir",
+     "de": "Vorwurf an andere: vous auriez pu nous prévenir",
+     "zh": "责备别人：vous auriez pu nous prévenir"
+    },
+    {
+     "en": "dû, pu, fallu are participles; the next verb is infinitive",
+     "de": "dû, pu, fallu sind Partizipien, danach der Infinitiv",
+     "zh": "dû、pu、fallu 是过去分词，后面的动词用原形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD06#2",
+     "tl": "J'aurais dû acheter ce manteau pendant les soldes.",
+     "tr": {
+      "en": "I should have bought that coat during the sales.",
+      "de": "Ich hätte diesen Mantel im Schlussverkauf kaufen sollen.",
+      "zh": "我真该在打折时买那件大衣。"
+     },
+     "clip": "d09c922de7567dc5fd0d196bce3035ad"
+    },
+    {
+     "ctx": "fr.gram.CD06#3",
+     "tl": "On aurait pu partir plus tôt, maintenant il y a de la neige partout.",
+     "tr": {
+      "en": "We could have left earlier; now there's snow everywhere.",
+      "de": "Wir hätten früher losfahren können, jetzt liegt überall Schnee.",
+      "zh": "我们本可以早点出发的，现在到处都是雪。"
+     },
+     "clip": "ec259fa737f828ebd1e501eaf0be21ce"
+    },
+    {
+     "ctx": "fr.gram.CD06#4",
+     "tl": "Vous auriez pu nous prévenir avant de commencer les travaux.",
+     "tr": {
+      "en": "You could have warned us before starting the work.",
+      "de": "Sie hätten uns vor Beginn der Bauarbeiten Bescheid geben können.",
+      "zh": "您本可以在开工前通知我们的。"
+     },
+     "clip": "0515e065ba0e0fcefcc9bbb8b5c57aa8"
+    }
+   ],
+   "match": [
+    "(aurais|aurait|auriez) (dû|pu)"
+   ],
+   "mistake": {
+    "wrong": "Tu devrais m'avoir appelé hier.",
+    "right": "Tu aurais dû m'appeler hier.",
+    "why": {
+     "en": "For “should have”, put devoir in the past: aurais dû.",
+     "de": "Für „hättest sollen“ steht devoir in der Vergangenheit: aurais dû.",
+     "zh": "“本该”要把过去放在 devoir 上：aurais dû。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD01",
+    "label": "tu devrais",
+    "text": {
+     "en": "tu devrais is advice for now; tu aurais dû is too late.",
+     "de": "tu devrais rät für jetzt; bei tu aurais dû ist es zu spät.",
+     "zh": "tu devrais 是现在的建议；tu aurais dû 已经晚了。"
+    }
+   },
+   "note": {
+    "en": "The past conditional also reports unconfirmed news: le restaurant aurait fermé.",
+    "de": "Es meldet auch Unbestätigtes: le restaurant aurait fermé (soll geschlossen haben).",
+    "zh": "条件式过去时还可转述未证实的消息：le restaurant aurait fermé。"
+   }
+  },
+  {
+   "unit": "fr.gram.CD07",
+   "label": "au cas où · à supposer que",
+   "gist": {
+    "en": "Other ways to say “if”, each with its own verb form.",
+    "de": "Andere Wege für „falls“, jeder mit eigener Verbform.",
+    "zh": "其他表示“万一、假如”的说法，各有动词形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "au cas où"
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à supposer que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "en admettant que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "instruction",
+       "de": "Aufforderung",
+       "zh": "要求"
+      }
+     },
+     {
+      "tl": ", sinon"
+     },
+     {
+      "slot": {
+       "en": "what happens",
+       "de": "was dann passiert",
+       "zh": "后果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "au cas où: just in case",
+     "de": "au cas où: für den Fall, dass",
+     "zh": "au cas où：万一"
+    },
+    {
+     "en": "à supposer que, en admettant que: suppose that",
+     "de": "à supposer que, en admettant que: angenommen, dass",
+     "zh": "à supposer que、en admettant que：假设"
+    },
+    {
+     "en": "sinon: otherwise, followed by the consequence",
+     "de": "sinon: sonst, danach folgt die Konsequenz",
+     "zh": "sinon：否则，后接后果"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD07#1",
+     "tl": "Au cas où la livraison aurait du retard, prévenez-nous le plus tôt possible.",
+     "tr": {
+      "en": "In case the delivery is late, let us know as soon as possible.",
+      "de": "Falls sich die Lieferung verspätet, geben Sie uns bitte so früh wie möglich Bescheid.",
+      "zh": "万一送货延误，请尽早通知我们。"
+     },
+     "clip": "dc3df31d50690c8acf4858ae5c7a059c"
+    },
+    {
+     "ctx": "fr.gram.CD07#3",
+     "tl": "À supposer que la réunion soit annulée, nous déjeunerons ensemble.",
+     "tr": {
+      "en": "Assuming the meeting is cancelled, we will have lunch together.",
+      "de": "Angenommen, die Besprechung fällt aus, essen wir zusammen zu Mittag.",
+      "zh": "假如会议取消，我们就一起吃午饭。"
+     },
+     "clip": "3ddc8eadc8b98b83a5177a9607009081"
+    },
+    {
+     "ctx": "fr.gram.CD07#4",
+     "tl": "Ils avaient pris des sandwiches au cas où le restaurant serait fermé.",
+     "tr": {
+      "en": "They had brought sandwiches in case the restaurant was closed.",
+      "de": "Sie hatten Sandwiches mitgenommen, falls das Restaurant geschlossen wäre.",
+      "zh": "他们带了三明治，以防餐厅关门。"
+     },
+     "clip": "eca94c677db8bdfc56c2d56413db4151"
+    }
+   ],
+   "match": [
+    "([Aa]u cas où|supposer que|admettant que)"
+   ],
+   "mistake": {
+    "wrong": "Au cas où la livraison aura du retard, appelez-nous.",
+    "right": "Au cas où la livraison aurait du retard, appelez-nous.",
+    "why": {
+     "en": "au cas où is followed by the conditional.",
+     "de": "Nach au cas où steht das Konditional.",
+     "zh": "au cas où 后用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD03",
+    "label": "si + présent",
+    "text": {
+     "en": "si takes the present; au cas où takes the conditional.",
+     "de": "si verlangt Präsens, au cas où das Konditional.",
+     "zh": "si 后用现在时，au cas où 后用条件式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CD08",
+   "label": "à ta place · sans …",
+   "gist": {
+    "en": "Put the condition into a few words, without si.",
+    "de": "Die Bedingung in wenigen Worten ausdrücken, ohne si.",
+    "zh": "不用 si，几个词就说清条件。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à ta / votre place"
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sans"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Advice: à ta place, je parlerais au voisin",
+     "de": "Rat geben: à ta place, je parlerais au voisin",
+     "zh": "提建议：à ta place, je parlerais au voisin"
+    },
+    {
+     "en": "What something saved you from: sans votre réservation…",
+     "de": "Was durch etwas verhindert wurde: sans votre réservation …",
+     "zh": "多亏了某事：sans votre réservation…"
+    },
+    {
+     "en": "Past result: conditional in the past, nous n'aurions pas eu",
+     "de": "Vergangene Folge: Konditional der Vergangenheit",
+     "zh": "过去的结果用条件式过去时：nous n'aurions pas eu"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD08#1",
+     "tl": "À votre place, je demanderais un jour de congé avant la fin du projet.",
+     "tr": {
+      "en": "If I were you, I would ask for a day off before the end of the project.",
+      "de": "An Ihrer Stelle würde ich vor Projektende einen Tag Urlaub beantragen.",
+      "zh": "如果我是您，我会在项目结束前请一天假。"
+     },
+     "clip": "395a7c1606e5776a4e343ce008c27100"
+    },
+    {
+     "ctx": "fr.gram.CD08#2",
+     "tl": "Sans votre réservation, nous n'aurions pas eu de table ce soir-là.",
+     "tr": {
+      "en": "Without your booking, we wouldn't have had a table that evening.",
+      "de": "Ohne Ihre Reservierung hätten wir an jenem Abend keinen Tisch bekommen.",
+      "zh": "要不是您订了位，那天晚上我们就没有桌子了。"
+     },
+     "clip": "1e4681d850abf14ebe006aab90eba961"
+    },
+    {
+     "ctx": "fr.gram.CD08#5",
+     "tl": "À ta place, je parlerais au voisin avant d'appeler le syndic.",
+     "tr": {
+      "en": "If I were you, I'd talk to the neighbour before calling the property manager.",
+      "de": "An deiner Stelle würde ich mit dem Nachbarn reden, bevor ich die Hausverwaltung anrufe.",
+      "zh": "如果我是你，我会先跟邻居谈谈，再给物业打电话。"
+     },
+     "clip": "6d29f6f8e970c68e46021b4202ef4812"
+    }
+   ],
+   "match": [
+    "([Àà] (ta|votre) place|[Ss]ans )"
+   ],
+   "mistake": {
+    "wrong": "À ta place, je parlerai au voisin.",
+    "right": "À ta place, je parlerais au voisin.",
+    "why": {
+     "en": "You are not in that place, so use the conditional.",
+     "de": "Du bist nicht an der Stelle, also Konditional.",
+     "zh": "实际上并不处在对方位置，要用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD04",
+    "label": "si + imparfait",
+    "text": {
+     "en": "à ta place = si j'étais toi, only shorter.",
+     "de": "à ta place = si j'étais toi, nur kürzer.",
+     "zh": "à ta place 相当于 si j'étais toi，更简短。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CD09",
+   "label": "même si · quand bien même",
+   "gist": {
+    "en": "“Even if”: the result stays the same whatever happens.",
+    "de": "„Selbst wenn“: Am Ergebnis ändert sich nichts.",
+    "zh": "“即使”：无论如何结果都不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "même si"
+     },
+     {
+      "slot": {
+       "en": "imparfait",
+       "de": "imparfait",
+       "zh": "未完成过去时"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "quand bien même"
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "conditional",
+       "de": "Konditional",
+       "zh": "条件式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "même si follows the tense rules of si",
+     "de": "Für die Zeiten gilt bei même si dasselbe wie bei si",
+     "zh": "même si 的时态规则和 si 一样"
+    },
+    {
+     "en": "quand bien même is formal and takes the conditional twice",
+     "de": "quand bien même ist gehoben, mit zweimal Konditional",
+     "zh": "quand bien même 较书面，两边都用条件式"
+    },
+    {
+     "en": "For a real case: même s'il pleut, j'irai",
+     "de": "Für Reales: même s'il pleut, j'irai",
+     "zh": "现实情况：même s'il pleut, j'irai"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD09#1",
+     "tl": "Même si le transporteur arrivait demain, nous ne pourrions pas livrer avant lundi.",
+     "tr": {
+      "en": "Even if the carrier arrived tomorrow, we couldn't deliver before Monday.",
+      "de": "Selbst wenn der Spediteur morgen käme, könnten wir nicht vor Montag liefern.",
+      "zh": "即使承运商明天到，我们也没法在周一之前交货。"
+     },
+     "clip": "dd6f18894c9aff10885f4890fd25c580"
+    },
+    {
+     "ctx": "fr.gram.CD09#2",
+     "tl": "Même si on refaisait tous les tests, le résultat ne changerait pas, crois-moi.",
+     "tr": {
+      "en": "Even if we redid all the tests, the result wouldn't change, believe me.",
+      "de": "Selbst wenn wir alle Tests wiederholen würden, würde sich das Ergebnis nicht ändern, glaub mir.",
+      "zh": "就算我们把所有测试重做一遍，结果也不会变，相信我。"
+     },
+     "clip": "629b886897c91effa763997e04a7f4b4"
+    },
+    {
+     "ctx": "fr.gram.CD09#3",
+     "tl": "Quand bien même la réunion serait annulée, je resterais au bureau jusqu'à dix-huit heures.",
+     "tr": {
+      "en": "Even if the meeting were cancelled, I would stay at the office until six p.m.",
+      "de": "Selbst wenn die Besprechung abgesagt würde, bliebe ich bis achtzehn Uhr im Büro.",
+      "zh": "即便会议取消，我也会在办公室待到下午六点。"
+     },
+     "clip": "28fb66ab959e88530898efd9ae559e18"
+    }
+   ],
+   "match": [
+    "([Mm]ême s|[Qq]uand bien même)"
+   ],
+   "mistake": {
+    "wrong": "Même s'il arriverait demain, ce serait trop tard.",
+    "right": "Même s'il arrivait demain, ce serait trop tard.",
+    "why": {
+     "en": "Like si, même si does not take the conditional.",
+     "de": "Wie nach si steht nach même si kein Konditional.",
+     "zh": "和 si 一样，même si 后不用条件式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN06",
+    "label": "bien que",
+    "text": {
+     "en": "bien que concedes a fact and takes the subjunctive.",
+     "de": "bien que räumt eine Tatsache ein und verlangt den Subjonctif.",
+     "zh": "bien que 承认事实，后接虚拟式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.CD10",
+   "label": "tu devrais · il vaudrait mieux",
+   "gist": {
+    "en": "Give advice and make suggestions gently.",
+    "de": "Behutsam raten und Vorschläge machen.",
+    "zh": "委婉地提建议。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "on pourrait / tu devrais"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il vaudrait mieux"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il vaudrait mieux que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Suggest to a group: on pourrait goûter…",
+     "de": "Einer Runde etwas vorschlagen: on pourrait goûter …",
+     "zh": "向大家提议：on pourrait goûter…"
+    },
+    {
+     "en": "Advise one person: tu devrais réserver",
+     "de": "Einer Person raten: tu devrais réserver",
+     "zh": "给个人建议：tu devrais réserver"
+    },
+    {
+     "en": "il vaudrait mieux: it would be better",
+     "de": "il vaudrait mieux: es wäre besser",
+     "zh": "il vaudrait mieux：最好……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.CD10#1",
+     "tl": "On pourrait goûter le thé blanc après le thé vert.",
+     "tr": {
+      "en": "We could taste the white tea after the green tea.",
+      "de": "Wir könnten den weißen Tee nach dem grünen probieren.",
+      "zh": "我们可以在绿茶之后品尝白茶。"
+     },
+     "clip": "79cc93c8b574cbd3a1768b6d789baf05"
+    },
+    {
+     "ctx": "fr.gram.CD10#2",
+     "tl": "Tu devrais réserver ton hôtel maintenant, les prix montent.",
+     "tr": {
+      "en": "You should book your hotel now, prices are rising.",
+      "de": "Du solltest dein Hotel jetzt buchen, die Preise steigen.",
+      "zh": "你应该现在就订酒店，价格在涨。"
+     },
+     "clip": "aef21d01436cf52b805118d691e8c04c"
+    },
+    {
+     "ctx": "fr.gram.CD10#5",
+     "tl": "Il vaudrait mieux que tu viennes plus tôt pour installer les tables.",
+     "tr": {
+      "en": "It would be better if you came earlier to set up the tables.",
+      "de": "Es wäre besser, wenn du früher kämst, um die Tische aufzustellen.",
+      "zh": "你最好早点来摆桌子。"
+     },
+     "clip": "3f36a3f1a94d99fc0e3e184034e3c389"
+    }
+   ],
+   "match": [
+    "(pourrait|devrais|vaudrait mieux)"
+   ],
+   "mistake": {
+    "wrong": "Il vaudrait mieux que tu viens plus tôt.",
+    "right": "Il vaudrait mieux que tu viennes plus tôt.",
+    "why": {
+     "en": "vaudrait mieux que is followed by the subjunctive.",
+     "de": "Nach vaudrait mieux que steht der Subjonctif.",
+     "zh": "vaudrait mieux que 后用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD06",
+    "label": "tu aurais dû",
+    "text": {
+     "en": "For the past it becomes a reproach: tu aurais dû réserver.",
+     "de": "Rückblickend wird daraus ein Vorwurf: tu aurais dû réserver.",
+     "zh": "说过去的事就成了责备：tu aurais dû réserver。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP04",
+   "label": "pour peu que · si tant est que",
+   "gist": {
+    "en": "Formal conditions that take the subjunctive.",
+    "de": "Gehobene Bedingungen mit Subjonctif.",
+    "zh": "书面的条件表达，后接虚拟式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "pour peu que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "si tant est que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pour autant que"
+     },
+     {
+      "slot": {
+       "en": "subjunctive",
+       "de": "Subjonctif",
+       "zh": "虚拟式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "pour peu que: it only takes this little thing",
+     "de": "pour peu que: Es braucht nur diese Kleinigkeit",
+     "zh": "pour peu que：只要稍微……就……"
+    },
+    {
+     "en": "si tant est que: and I doubt it is so",
+     "de": "si tant est que: falls überhaupt (mit Zweifel)",
+     "zh": "si tant est que：如果真是这样的话（带怀疑）"
+    },
+    {
+     "en": "pour autant que: as far as, insofar as (pour autant que je sache)",
+     "de": "pour autant que: soweit, sofern (pour autant que je sache)",
+     "zh": "pour autant que：就……而言、只要（pour autant que je sache）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP04#3",
+     "tl": "On ira à la plage dimanche, pour peu qu'il fasse beau.",
+     "tr": {
+      "en": "We'll go to the beach on Sunday, as long as the weather's nice.",
+      "de": "Wir fahren am Sonntag an den Strand, sofern das Wetter schön ist.",
+      "zh": "只要天气好，我们周日就去海边。"
+     },
+     "clip": "671e10c9886fc50ee2260a377b22eaa0"
+    },
+    {
+     "ctx": "fr.gram.FRP04#2",
+     "tl": "La reprise sera durable, si tant est que les taux restent bas.",
+     "tr": {
+      "en": "The recovery will last, provided that rates stay low.",
+      "de": "Der Aufschwung wird dauerhaft sein, vorausgesetzt, die Zinsen bleiben niedrig.",
+      "zh": "只要利率保持低位，经济复苏就会持续。"
+     },
+     "clip": "5d683f7a59564c4fe3f560243c3a543a"
+    },
+    {
+     "ctx": "fr.gram.FRP04#5",
+     "tl": "Le médecin pourra la recevoir demain, si tant est qu'elle soit disponible le matin.",
+     "tr": {
+      "en": "The doctor will be able to see her tomorrow, provided she is free in the morning.",
+      "de": "Der Arzt kann sie morgen empfangen, vorausgesetzt, sie hat vormittags Zeit.",
+      "zh": "只要她上午有空，医生明天就能给她看。"
+     },
+     "clip": "d2497d58f8fbc2954b3b2bfb7029c7f1"
+    }
+   ],
+   "match": [
+    "(pour peu qu|si tant est qu|pour autant qu)"
+   ],
+   "mistake": {
+    "wrong": "On ira à la plage, pour peu qu'il fait beau.",
+    "right": "On ira à la plage, pour peu qu'il fasse beau.",
+    "why": {
+     "en": "pour peu que is followed by the subjunctive.",
+     "de": "Nach pour peu que steht der Subjonctif.",
+     "zh": "pour peu que 后用虚拟式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CD07",
+    "label": "au cas où",
+    "text": {
+     "en": "au cas où is everyday French and takes the conditional.",
+     "de": "au cas où ist alltäglich und verlangt das Konditional.",
+     "zh": "au cas où 是日常说法，后接条件式。"
+    }
+   }
+  }
+ ]
+}

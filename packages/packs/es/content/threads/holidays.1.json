@@ -1,0 +1,1168 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mi-cumpleanos",
+   "level": "A1",
+   "title": [
+    "Mi cumpleaños",
+    "My birthday",
+    "Mein Geburtstag",
+    "我的生日"
+   ],
+   "opener": {
+    "examples": [
+     "hoy es mi cumpleaños",
+     "mi cumpleaños es en mayo",
+     "me gusta mi cumpleaños",
+     "mi cumpleaños es en verano",
+     "mañana es mi cumpleaños",
+     "celebro mi cumpleaños con mi familia",
+     "mi cumpleaños es la semana que viene",
+     "celebro mi cumpleaños con amigos",
+     "mi cumple es en invierno",
+     "no me gusta mi cumpleaños",
+     "cumplo años en octubre"
+    ],
+    "react": [
+     [
+      "Un año, mi amiga Clara llegó cuando ya no había tarta.",
+      "One year my friend Clara arrived when there was no cake left.",
+      "Einmal kam meine Freundin Clara, als es keinen Kuchen mehr gab.",
+      "有一年我朋友克拉拉来的时候，蛋糕都吃完了。"
+     ],
+     [
+      "¡Lo escribo en el calendario de la cocina!",
+      "I am writing it on the kitchen calendar!",
+      "Das schreibe ich in den Küchenkalender!",
+      "我要写在厨房的日历上！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "cumpleanos",
+      "cumple",
+      "cumplo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Vale, no canto. Pero la tarta sí la quiero.",
+      "All right, I will not sing. But I do want the cake.",
+      "Gut, ich singe nicht. Aber Kuchen will ich schon.",
+      "好吧，我不唱歌，但蛋糕我还是要的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cómo es un cumpleaños perfecto para ti?",
+       "What is a perfect birthday like for you?",
+       "Wie sieht dein perfekter Geburtstag aus?",
+       "你心目中完美的生日是什么样的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo quieres pasar ese día?",
+       "How do you want to spend that day?",
+       "Wie möchtest du den Tag verbringen?",
+       "那天你想怎么过？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "party",
+       "examples": [
+        "una fiesta",
+        "una fiesta con amigos",
+        "una cena con amigos",
+        "bailar",
+        "salir con mis amigos",
+        "una gran fiesta",
+        "música y amigos",
+        "una fiesta sorpresa",
+        "una pachanga"
+       ],
+       "react": [
+        [
+         "¡Pobres vecinos! Yo llevo las patatas.",
+         "Poor neighbours! I will bring the crisps.",
+         "Arme Nachbarn! Ich bringe die Chips mit.",
+         "可怜的邻居！我带薯片来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "comer con mi familia",
+        "con mi familia",
+        "una comida en casa",
+        "estar con mis hijos",
+        "con mis padres",
+        "una cena en casa",
+        "mis padres vienen",
+        "con mi pareja"
+       ],
+       "react": [
+        [
+         "Y alguien cuenta la historia de cuando eras bebé. ¡Siempre!",
+         "And someone tells the story of when you were a baby. Always!",
+         "Und jemand erzählt von dir als Baby. Immer!",
+         "总有人要讲你小时候的事。每次都这样！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "cake",
+       "examples": [
+        "tarta",
+        "una tarta",
+        "pastel",
+        "una tarta de chocolate",
+        "comer pastel",
+        "una torta",
+        "un pastel grande",
+        "soplar las velas",
+        "las velas"
+       ],
+       "react": [
+        [
+         "¡Guárdame un trozo! El de la esquina, por favor.",
+         "Save me a piece! The corner one, please.",
+         "Heb mir ein Stück auf! Das am Rand, bitte.",
+         "给我留一块！要边上的那块，谢谢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "quiet",
+       "examples": [
+        "tranquilo",
+        "un día tranquilo",
+        "nada",
+        "no hago nada",
+        "un día normal",
+        "no lo celebro",
+        "en casa, sin fiesta",
+        "dormir mucho",
+        "viajar",
+        "un viaje",
+        "ir a la playa"
+       ],
+       "react": [
+        [
+         "Un regalo muy bueno: un día sin ruido.",
+         "A very good present: a day without noise.",
+         "Ein tolles Geschenk: ein Tag ohne Lärm.",
+         "很好的礼物：清清静静的一天。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con tarta y siesta, creo que no hay error.",
+         "With cake and a nap, you cannot go wrong, I think.",
+         "Mit Kuchen und Mittagsschlaf klappt es immer, glaube ich.",
+         "有蛋糕有午睡，我想错不了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "Con todos en el pueblo, y mi padre canta mal.",
+       "With everyone in the village, and my father singing badly.",
+       "Mit allen im Dorf, und mein Vater singt schief.",
+       "大家都在村里，我爸唱歌跑调。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Marta empieza a preparar el suyo tres meses antes.",
+       "Marta starts preparing hers three months before.",
+       "Marta fängt drei Monate vorher an zu planen.",
+       "玛尔塔提前三个月就开始准备自己的。"
+      ],
+      [
+       "Ese día mandas tú, y se acabó.",
+       "On that day you are the boss, full stop.",
+       "An dem Tag bestimmst du, und Schluss.",
+       "那天你说了算，没商量。"
+      ],
+      [
+       "Lo importante: nadie friega los platos ese día. Bueno, tú no.",
+       "The important thing: nobody washes up that day. Well, not you.",
+       "Wichtig: An dem Tag spült keiner ab. Also, du nicht.",
+       "重要的是那天谁也不洗碗。嗯，至少你不洗。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué regalo quieres este año?",
+       "And what present do you want this year?",
+       "Und was wünschst du dir dieses Jahr?",
+       "今年你想要什么礼物？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué te hace ilusión de regalo?",
+       "What present would make you happy?",
+       "Über welches Geschenk würdest du dich freuen?",
+       "收到什么礼物你会开心？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "thing",
+       "examples": [
+        "un libro",
+        "un móvil",
+        "ropa",
+        "un reloj",
+        "una bicicleta",
+        "un perfume",
+        "unos zapatos",
+        "un ordenador",
+        "un celular",
+        "una guitarra",
+        "flores"
+       ],
+       "react": [
+        [
+         "Lo digo bajito en tu familia, a ver si funciona.",
+         "I will whisper it to your family and see if it works.",
+         "Ich flüstere es deiner Familie zu, mal sehen, ob es klappt.",
+         "我悄悄告诉你家人，看灵不灵。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "trip",
+       "examples": [
+        "un viaje",
+        "vacaciones",
+        "ir a España",
+        "ir a México",
+        "un fin de semana fuera",
+        "un viaje a la playa",
+        "entradas para un concierto",
+        "una cena",
+        "un día libre"
+       ],
+       "react": [
+        [
+         "¡Eso no cabe en una caja! Me gusta.",
+         "That does not fit in a box! I like it.",
+         "Das passt in keine Schachtel! Gefällt mir.",
+         "这可装不进盒子！我喜欢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "no quiero nada",
+        "nada especial",
+        "no necesito nada",
+        "tiempo",
+        "paz",
+        "una sorpresa",
+        "un abrazo",
+        "amor",
+        "tiempo con mi familia"
+       ],
+       "react": [
+        [
+         "¡Qué fácil contigo! O qué difícil, según se mire.",
+         "You are so easy! Or so difficult, it depends.",
+         "Du machst es einem leicht! Oder schwer, je nachdem.",
+         "你真好打发！或者说真难办，看怎么想。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues sorpresa. Y calcetines, por si acaso.",
+         "A surprise, then. And socks, just in case.",
+         "Dann eine Überraschung. Und Socken, zur Sicherheit.",
+         "那就来个惊喜吧。再加双袜子，以防万一。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, un ascensor. Lo pido cada año.",
+       "A lift. I ask for one every year.",
+       "Einen Aufzug. Den wünsche ich mir jedes Jahr.",
+       "我想要一部电梯，每年都许这个愿。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Mi padre regala siempre naranjas. En una caja muy bonita.",
+       "My father always gives oranges. In a very nice box.",
+       "Mein Vater schenkt immer Orangen. In einer sehr schönen Kiste.",
+       "我爸总送橙子，装在很漂亮的箱子里。"
+      ],
+      [
+       "Si no llega, lo compras tú y pones «sorpresa».",
+       "If it does not come, buy it yourself and write \"surprise\".",
+       "Wenn es nicht kommt, kauf es selbst und schreib „Überraschung“ drauf.",
+       "要是没收到，就自己买，写上“惊喜”。"
+      ],
+      [
+       "Yo ya busco un papel bonito.",
+       "I am already looking for nice paper.",
+       "Ich suche schon schönes Papier.",
+       "我已经在找漂亮的包装纸了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nochevieja",
+   "level": "A1",
+   "title": [
+    "Nochevieja",
+    "New Year's Eve",
+    "Silvester",
+    "跨年夜"
+   ],
+   "opener": {
+    "examples": [
+     "celebro Nochevieja con amigos",
+     "me gusta Nochevieja",
+     "celebro el Año Nuevo con mi familia",
+     "en Año Nuevo me quedo en casa",
+     "en Nochevieja voy a una fiesta",
+     "el Año Nuevo es importante en mi país",
+     "no celebro Nochevieja",
+     "en Nochevieja como uvas",
+     "me gusta el Año Nuevo",
+     "en Nochevieja ceno con mi familia",
+     "la fiesta de fin de año me encanta"
+    ],
+    "react": [
+     [
+      "Aquí comemos doce uvas en doce segundos. ¡Una locura!",
+      "Here we eat twelve grapes in twelve seconds. It is crazy!",
+      "Hier essen wir zwölf Trauben in zwölf Sekunden. Total verrückt!",
+      "我们这儿十二秒吃十二颗葡萄，太疯狂了！"
+     ],
+     [
+      "Mi abuela llevaba siempre calcetines rojos esa noche.",
+      "My grandmother always wore red socks that night.",
+      "Meine Oma trug an dem Abend immer rote Socken.",
+      "我奶奶那天晚上总穿红袜子。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "nochevieja",
+      "nuevo",
+      "silvestre",
+      "uvas"
+     ],
+     [
+      "ano",
+      "nochevieja",
+      "uvas",
+      "fin"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Las uvas te lo agradecen.",
+      "The grapes thank you.",
+      "Die Trauben danken es dir.",
+      "葡萄会感谢你的。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué comes esa noche?",
+       "What do you eat that night?",
+       "Was isst du an dem Abend?",
+       "那天晚上你吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay un plato especial en la mesa?",
+       "Is there a special dish on the table?",
+       "Gibt es ein besonderes Gericht?",
+       "桌上有什么特别的菜吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "carne",
+        "pescado",
+        "pavo",
+        "pollo",
+        "marisco",
+        "un asado",
+        "una cena grande",
+        "sushi",
+        "cerdo",
+        "bacalao",
+        "mucha comida",
+        "romeritos"
+       ],
+       "react": [
+        [
+         "¡Mesa grande! El pantalón, mejor cómodo.",
+         "A big table! Better wear comfortable trousers.",
+         "Eine große Tafel! Lieber eine bequeme Hose anziehen.",
+         "一大桌子！裤子最好穿宽松点。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "typical",
+       "examples": [
+        "uvas",
+        "doce uvas",
+        "lentejas",
+        "raclette",
+        "fondue",
+        "dumplings",
+        "empanadas",
+        "tamales",
+        "fideos",
+        "pasteles de arroz",
+        "jiaozi",
+        "sopa"
+       ],
+       "react": [
+        [
+         "¡Ah, comida con tradición! Eso trae buen año seguro.",
+         "Ah, food with tradition! That surely brings a good year.",
+         "Ah, Essen mit Tradition! Das bringt sicher ein gutes Jahr.",
+         "啊，有传统的食物！肯定会带来好年头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "simple",
+       "examples": [
+        "pizza",
+        "patatas fritas",
+        "algo rápido",
+        "snacks",
+        "quesos",
+        "lo normal",
+        "una ensalada",
+        "hamburguesas",
+        "papas fritas",
+        "chocolate",
+        "dulces"
+       ],
+       "react": [
+        [
+         "Sin horno y sin platos. El año empieza bien.",
+         "No oven and no dishes. The year starts well.",
+         "Kein Ofen, kein Abwasch. Das Jahr fängt gut an.",
+         "不用烤箱也不用洗碗，新年开了个好头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con tanta gente, uno come lo que pasa cerca.",
+         "With so many people, you eat whatever goes by.",
+         "Bei so vielen Leuten isst man, was vorbeikommt.",
+         "人那么多，什么从面前过就吃什么。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Mi madre hace sopa, y después uvas. Siempre uvas.",
+       "My mother makes soup, and then grapes. Always grapes.",
+       "Meine Mutter macht Suppe, und dann gibt es Trauben. Immer Trauben.",
+       "我妈做汤，然后吃葡萄，总是葡萄。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi padre cuenta las uvas de cada plato. Dos veces.",
+       "My father counts the grapes on every plate. Twice.",
+       "Mein Vater zählt die Trauben auf jedem Teller. Zweimal.",
+       "我爸会数每个盘子里的葡萄，数两遍。"
+      ],
+      [
+       "A medianoche ya nadie recuerda la cena, solo la música.",
+       "At midnight nobody remembers dinner, only the music.",
+       "Um Mitternacht denkt keiner mehr ans Essen, nur an die Musik.",
+       "到了半夜谁也不记得晚饭，只记得音乐。"
+      ],
+      [
+       "Y al día siguiente, más de lo mismo, frío.",
+       "And the next day, more of the same, cold.",
+       "Und am nächsten Tag das Gleiche noch mal, kalt.",
+       "第二天接着吃剩的，凉着吃。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Pides un deseo a medianoche?",
+       "Do you make a wish at midnight?",
+       "Wünschst du dir um Mitternacht etwas?",
+       "半夜十二点你会许愿吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tienes un deseo para el año nuevo?",
+       "Do you have a wish for the new year?",
+       "Hast du einen Wunsch fürs neue Jahr?",
+       "新的一年你有愿望吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, uno",
+        "sí, siempre",
+        "sí, muchos",
+        "pido salud",
+        "sí, un viaje",
+        "sí, pero es secreto",
+        "quiero viajar más",
+        "sí, un trabajo nuevo"
+       ],
+       "react": [
+        [
+         "¡No me lo cuentes todo, que luego no funciona!",
+         "Do not tell me everything, or it will not work!",
+         "Verrat mir nicht alles, sonst klappt es nicht!",
+         "别全告诉我，说了就不灵了！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "no, no creo en eso",
+        "no, estoy dormido",
+        "no, estoy dormida",
+        "no, solo bailo",
+        "no pido nada",
+        "no, bebo y ya",
+        "estoy ocupado con las uvas"
+       ],
+       "react": [
+        [
+         "Pues yo pido uno por ti. Me sobra una uva.",
+         "Then I will make one for you. I have a spare grape.",
+         "Dann wünsche ich dir was. Ich habe eine Traube übrig.",
+         "那我替你许一个，我多出一颗葡萄。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "algunos años",
+        "si me acuerdo",
+        "un poco",
+        "cuando estoy con mi familia",
+        "de niño sí",
+        "de niña sí"
+       ],
+       "react": [
+        [
+         "Los deseos también descansan algunos años.",
+         "Wishes also rest some years.",
+         "Wünsche machen auch mal ein Jahr Pause.",
+         "愿望有些年份也要歇一歇。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con el ruido, nadie piensa bien. Normal.",
+         "With all that noise, nobody thinks well. Natural.",
+         "Bei dem Lärm kann keiner denken. Ganz normal.",
+         "那么吵，谁都想不清楚，正常。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Yo no puedo hablar. Tengo cinco uvas en la boca.",
+       "I cannot speak. I have five grapes in my mouth.",
+       "Ich kann nicht reden. Ich habe fünf Trauben im Mund.",
+       "我说不了话，嘴里塞着五颗葡萄呢。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo prometo hacer yoga. Mi esterilla se ríe.",
+       "I promise to do yoga. My mat laughs.",
+       "Ich verspreche, Yoga zu machen. Meine Matte lacht.",
+       "我发誓要做瑜伽，我的垫子都笑了。"
+      ],
+      [
+       "Pablo toca el clarinete en el balcón. ¡Feliz año a todos!",
+       "Pablo plays the clarinet on the balcony. Happy New Year, everyone!",
+       "Pablo spielt auf dem Balkon Klarinette. Allen ein frohes Neues!",
+       "巴勃罗在阳台上吹单簧管。祝大家新年快乐！"
+      ],
+      [
+       "Y luego besos, llamadas y zapatos en la mano.",
+       "And then kisses, calls and shoes in hand.",
+       "Und dann Küsse, Anrufe und die Schuhe in der Hand.",
+       "然后是亲吻、电话，还有拎在手里的鞋。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preparar-fiesta",
+   "level": "A1",
+   "title": [
+    "Preparar una fiesta",
+    "Getting a party ready",
+    "Eine Feier vorbereiten",
+    "准备聚会"
+   ],
+   "opener": {
+    "examples": [
+     "preparo una fiesta",
+     "mañana tengo invitados",
+     "hoy decoro la casa",
+     "preparo la casa para los invitados",
+     "hoy vienen invitados a mi fiesta",
+     "estoy preparando una fiesta",
+     "vamos a decorar la casa",
+     "organizo una fiesta en casa",
+     "hoy pongo el árbol de Navidad y decoro la casa",
+     "preparo la comida para la fiesta",
+     "me gusta decorar la casa"
+    ],
+    "react": [
+     [
+      "¡Ay, los nervios de antes! A mí me falta siempre una silla.",
+      "Oh, the nerves beforehand! I am always one chair short.",
+      "Ach, die Aufregung vorher! Mir fehlt immer ein Stuhl.",
+      "哎，事前那种紧张！我总是少一把椅子。"
+     ],
+     [
+      "¡Manos a la obra! Yo soplo los globos.",
+      "Let us get to work! I will blow up the balloons.",
+      "An die Arbeit! Ich blase die Ballons auf.",
+      "开工！我来吹气球。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "preparo",
+      "preparar",
+      "preparando",
+      "invitados",
+      "decoro",
+      "decorar",
+      "organizo",
+      "adornos"
+     ],
+     [
+      "fiesta",
+      "casa",
+      "invitados",
+      "navidad",
+      "arbol",
+      "comida"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Pues otro organiza y tú comes! Buen plan.",
+      "Then someone else organises and you eat! Good plan.",
+      "Dann organisiert ein anderer, und du isst! Guter Plan.",
+      "那别人张罗你来吃！好主意。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué haces primero?",
+       "What do you do first?",
+       "Was machst du zuerst?",
+       "你先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Por dónde empiezas hoy?",
+       "Where do you start today?",
+       "Womit fängst du heute an?",
+       "今天你从哪儿开始？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "clean",
+       "examples": [
+        "limpio",
+        "limpiar",
+        "limpio la casa",
+        "ordeno",
+        "limpio el baño",
+        "recojo todo",
+        "ordeno el salón",
+        "paso la aspiradora",
+        "lavo los platos"
+       ],
+       "react": [
+        [
+         "¡Aunque luego todos van a la cocina!",
+         "Although later everyone goes to the kitchen!",
+         "Auch wenn dann alle in der Küche stehen!",
+         "虽然最后大家都挤在厨房！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "food",
+       "examples": [
+        "cocino",
+        "compro comida",
+        "la comida",
+        "hago la compra",
+        "preparo la comida",
+        "hago una tarta",
+        "compro bebidas",
+        "voy al supermercado",
+        "hago la botana",
+        "cocinar"
+       ],
+       "react": [
+        [
+         "¡Lo primero es lo primero! Haz un poco más, por mí.",
+         "First things first! Make a little extra, for me.",
+         "Das Wichtigste zuerst! Mach ein bisschen mehr, für mich.",
+         "先办大事！多做一点，算我的份。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "deco",
+       "examples": [
+        "pongo flores",
+        "las luces",
+        "pongo la mesa",
+        "los globos",
+        "pongo velas",
+        "decoro el salón",
+        "pongo luces",
+        "hago una lista",
+        "pongo música",
+        "elijo la música"
+       ],
+       "react": [
+        [
+         "¡Eso cambia toda la casa! Me lo imagino.",
+         "That changes the whole home! I can picture it.",
+         "Das verändert die ganze Wohnung! Ich sehe es vor mir.",
+         "整个家都变样了！我能想象。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "invite",
+       "examples": [
+        "llamo a mis amigos",
+        "invito a la gente",
+        "escribo a todos",
+        "mando mensajes",
+        "las invitaciones",
+        "llamo a mi familia",
+        "invito a mis amigos",
+        "busco una fecha"
+       ],
+       "react": [
+        [
+         "¡Con Clara, diles una hora antes!",
+         "With people like Clara, tell them an hour earlier!",
+         "Bei Leuten wie Clara: eine Stunde früher angeben!",
+         "对克拉拉这样的人，得把时间说早一小时！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Primero un café, entonces. Las ideas llegan después.",
+         "First a coffee, then. The ideas come later.",
+         "Dann zuerst ein Kaffee. Die Ideen kommen danach.",
+         "那先喝杯咖啡，主意随后就来。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Primero escondo la ropa en el armario.",
+       "First I hide the clothes in the wardrobe.",
+       "Zuerst verstecke ich die Kleider im Schrank.",
+       "我先把衣服藏进柜子里。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Marta hace una lista de sus listas. No es broma.",
+       "Marta makes a list of her lists. I am not joking.",
+       "Marta macht eine Liste ihrer Listen. Kein Witz.",
+       "玛尔塔会给她的清单列个清单，不是开玩笑。"
+      ],
+      [
+       "Mi madre llega con una tortilla «por si acaso».",
+       "My mother comes with an omelette \"just in case\".",
+       "Meine Mutter kommt mit einer Tortilla „für alle Fälle“.",
+       "我妈会带着土豆饼来，说是“以防万一”。"
+      ],
+      [
+       "¡Ánimo, y ponte zapatos cómodos!",
+       "Good luck, and wear comfortable shoes!",
+       "Viel Erfolg, und zieh bequeme Schuhe an!",
+       "加油，穿双舒服的鞋！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y cuánta gente viene?",
+       "And how many people are coming?",
+       "Und wie viele Leute kommen?",
+       "有多少人来？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es una fiesta grande o pequeña?",
+       "Is it a big or a small party?",
+       "Ist es eine große oder kleine Feier?",
+       "是大聚会还是小聚会？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "few",
+       "examples": [
+        "cuatro",
+        "tres",
+        "cinco",
+        "dos amigos",
+        "pocas personas",
+        "seis",
+        "es pequeña",
+        "solo la familia",
+        "pocos",
+        "mis padres",
+        "unos amigos"
+       ],
+       "react": [
+        [
+         "Así habláis todos en la misma mesa.",
+         "Just right for everyone to talk at one table.",
+         "Genau richtig, dann reden alle an einem Tisch.",
+         "正好，大家能围着一张桌子聊天。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "many",
+       "examples": [
+        "muchos",
+        "mucha gente",
+        "veinte",
+        "diez",
+        "treinta",
+        "toda la familia",
+        "quince",
+        "es grande",
+        "todos mis amigos",
+        "doce",
+        "un montón"
+       ],
+       "react": [
+        [
+         "¡Madre mía! ¡Y todos con hambre!",
+         "Goodness me! And all of them hungry!",
+         "Du meine Güte! Und alle haben Hunger!",
+         "我的天！而且个个都饿着！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces haz comida para el doble.",
+         "Then make food for twice as many.",
+         "Dann koch für doppelt so viele.",
+         "那就准备双份的吃的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "amount",
+      "person"
+     ],
+     "back": [
+      [
+       "En mi casa caben seis. Siempre vienen nueve.",
+       "Six people fit in my flat. Nine always come.",
+       "In meine Wohnung passen sechs. Es kommen immer neun.",
+       "我家能坐六个人，每次来九个。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Los que dicen «quizás» son los primeros en llegar.",
+       "The ones who say \"maybe\" are the first to arrive.",
+       "Wer „vielleicht“ sagt, ist als Erster da.",
+       "说“也许来”的总是第一个到。"
+      ],
+      [
+       "Pilar no espera invitación. Huele la comida y sube.",
+       "Pilar does not wait to be invited. She smells the food and comes up.",
+       "Pilar wartet auf keine Einladung. Sie riecht das Essen und kommt hoch.",
+       "皮拉尔不等邀请，闻到香味就上来。"
+      ],
+      [
+       "Al final siempre cabe una persona más.",
+       "In the end one more person always fits.",
+       "Am Ende passt immer noch einer dazu.",
+       "最后总还能再坐下一个人。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

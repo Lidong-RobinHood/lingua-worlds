@@ -13,6 +13,7 @@ import { isBuried } from '../scheduler/SiblingService';
 import { uuidv7 } from '../util/ids';
 import type { NoticeTask } from './FirstEncounter';
 import type { PiecesJoin } from './Pieces';
+import { acceptedOf, uniqueAnswers } from './Accepted';
 
 export interface SeedUnit {
   id: string;
@@ -118,6 +119,8 @@ export interface RecallTask {
   cueLang: string;
   situation: string;
   expected: string[];
+  /** Meaning recall: the support language `expected` is written in (its tolerance rules apply, ADR-0063). */
+  expectedLang?: string;
   /** 'pack' = pack AnswerChecker (TL answer); 'gloss' = generic support-language normaliser. */
   checkWith: 'pack' | 'gloss';
   unreviewed: boolean;
@@ -134,9 +137,12 @@ export function buildRecallTask(u: SeedUnit, facet: FacetCode, ctx: ContentConte
   const span = (ctx.json as { targetSpan?: [number, number] } | null)?.targetSpan ?? [0, ctx.text.length];
   const cueLang = (preferredCueLang && ctx.gloss[preferredCueLang] ? preferredCueLang : undefined) ?? supportLangs.find((l) => ctx.gloss[l]) ?? Object.keys(ctx.gloss)[0] ?? '';
   const base = { unitId: u.id, facet, contextId: ctx.id, text: ctx.text, cue: ctx.gloss[cueLang] ?? '', cueLang, situation: ctx.situation, unreviewed: ctx.review !== 'approved', ...(ctx.audio ? { clipHash: ctx.audio.clipHash } : {}) };
-  if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: [ctx.text.slice(span[0], span[1])], checkWith: 'pack' };
+  // ADR-0063: the pack's accepted extras (gap readings and forms, context meanings) follow the gap text / unit gloss
+  const extra = acceptedOf(ctx);
+  if (facet === 'W') return { ...base, taskType: 'seed-cloze', blank: span, expected: uniqueAnswers([ctx.text.slice(span[0], span[1]), ...(extra.accept ?? [])]), checkWith: 'pack' };
   const glossLang = supportLangs.find((l) => u.glosses?.[l]) ?? cueLang;
-  return { ...base, taskType: 'seed-meaning', highlight: span, expected: glossAlternatives(u.glosses?.[glossLang] ?? ''), checkWith: 'gloss' };
+  const expected = uniqueAnswers([...glossAlternatives(u.glosses?.[glossLang] ?? ''), ...(extra.meaning?.[glossLang] ?? [])]);
+  return { ...base, taskType: 'seed-meaning', highlight: span, expected, ...(glossLang ? { expectedLang: glossLang } : {}), checkWith: 'gloss' };
 }
 
 export interface AnswerInput {
@@ -170,6 +176,8 @@ export function gradeRecall(args: {
   cleanRun?: boolean;
   /** ADR-0047: 'pieces' when the answer was built from word pieces (default typed). */
   taskFormat?: Extract<TaskFormat, 'typedShort' | 'pieces'>;
+  /** ADR-0108: answered in Revise. */
+  origin?: 'revise';
 }): { event: ReviewEvent; card: CardRow } {
   const { task, card, answer, sched, clock, rng } = args;
   const kind = args.kind ?? 'review';
@@ -201,6 +209,7 @@ export function gradeRecall(args: {
     sessionId: args.sessionId,
     deviceId: args.deviceId,
     kind,
+    ...(args.origin ? { origin: args.origin } : {}),
     unitId: card.unitId,
     facet: card.facet,
     taskType: task.taskType,
@@ -242,6 +251,7 @@ export function voidEvent(original: ReviewEvent, clock: Clock, rng: Rng): Review
     ...(original.sessionId ? { sessionId: original.sessionId } : {}),
     deviceId: original.deviceId,
     kind: 'void',
+    ...(original.origin ? { origin: original.origin } : {}),
     unitId: original.unitId,
     facet: original.facet,
     taskType: original.taskType,
@@ -269,6 +279,10 @@ export interface SessionStep {
   cleanRun?: RecallTask[];
   /** ADR-0047: word pieces offered for this step's typed answer (screen only); "Type instead" stays available. */
   pieces?: { options: string[]; join: PiecesJoin };
+  /** ADR-0059: pieces for the guess-first pretest (same help ladder; pretest events stay evidence-only). */
+  pretestPieces?: { options: string[]; join: PiecesJoin };
   /** §9.4 / §26.4 the one re-ask of an item missed earlier in this session ("I don't know" stays available). */
   reask?: true;
+  /** ADR-0108: a level round asks a unit the app has not taught (no card); answered with DrillService.reviseAnswer. */
+  unmet?: true;
 }

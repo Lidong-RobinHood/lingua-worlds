@@ -1,0 +1,2473 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.AR",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Articles and determiners",
+  "de": "Artikel und Begleiter",
+  "zh": "冠词和限定词"
+ },
+ "purpose": {
+  "en": "The small word before the noun says which one, how much and whose.",
+  "de": "Das kleine Wort vor dem Nomen sagt: welches, wie viel und wessen.",
+  "zh": "名词前的小词说明是哪个、多少、谁的。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   },
+   {
+    "en": "Singular",
+    "de": "Singular",
+    "zh": "单数"
+   },
+   {
+    "en": "Plural",
+    "de": "Plural",
+    "zh": "复数"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "known, general",
+     "de": "bekannt, allgemein",
+     "zh": "已知、泛指"
+    },
+    {
+     "tl": "le · la · l'"
+    },
+    {
+     "tl": "les"
+    }
+   ],
+   [
+    {
+     "en": "one, new",
+     "de": "ein(e), neu",
+     "zh": "一个、新的"
+    },
+    {
+     "tl": "un · une"
+    },
+    {
+     "tl": "des"
+    }
+   ],
+   [
+    {
+     "en": "some amount",
+     "de": "etwas davon",
+     "zh": "一些"
+    },
+    {
+     "tl": "du · de la · de l'"
+    },
+    {
+     "tl": "des"
+    }
+   ],
+   [
+    {
+     "en": "this, that",
+     "de": "dieser, jener",
+     "zh": "这、那"
+    },
+    {
+     "tl": "ce · cet · cette"
+    },
+    {
+     "tl": "ces"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF066",
+   "label": "le · la · les / un · une · des",
+   "gist": {
+    "en": "A French noun almost always needs a small word in front of it.",
+    "de": "Vor einem französischen Nomen steht fast immer ein Begleiter.",
+    "zh": "法语名词前几乎总要带一个限定词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "un / une / des"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "l'"
+     },
+     {
+      "slot": {
+       "en": "vowel or mute h",
+       "de": "Vokal oder stummes h",
+       "zh": "元音或哑音 h"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "un, une, des: something new or not specified",
+     "de": "un, une, des: etwas Neues oder Beliebiges",
+     "zh": "un、une、des：新提到或不特定的东西"
+    },
+    {
+     "en": "le, la, les: we both know which one",
+     "de": "le, la, les: beide wissen, welches gemeint ist",
+     "zh": "le、la、les：双方都知道是哪一个"
+    },
+    {
+     "en": "In the plural keep des, where English often has no word",
+     "de": "Auch im Plural steht des, wo Deutsch nichts setzt",
+     "zh": "复数也要用 des，中文里则不用说"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF066#1",
+     "tl": "À l'hôtel, j'ai une chambre au troisième étage avec vue sur la mer.",
+     "tr": {
+      "en": "At the hotel, I have a room on the third floor with a sea view.",
+      "de": "Im Hotel habe ich ein Zimmer im dritten Stock mit Meerblick.",
+      "zh": "在酒店里，我住在四楼一个能看到海的房间。"
+     },
+     "clip": "5caa56ec946828e7cf7402e0e2f429e5"
+    },
+    {
+     "ctx": "fr.gram.FF066#4",
+     "tl": "Pour l'atelier de samedi, apporte des crayons et une gomme.",
+     "tr": {
+      "en": "For Saturday's workshop, bring some pencils and an eraser.",
+      "de": "Bring für den Workshop am Samstag Bleistifte und einen Radiergummi mit.",
+      "zh": "星期六的工作坊，请带几支铅笔和一块橡皮。"
+     },
+     "clip": "9ec5da1e6c430f000f54672bc7115407"
+    },
+    {
+     "ctx": "fr.gram.FF066#5",
+     "tl": "J'ai reçu la facture ce matin, tout est bon.",
+     "tr": {
+      "en": "I got the invoice this morning, everything is fine.",
+      "de": "Ich habe die Rechnung heute Morgen bekommen, alles passt.",
+      "zh": "我今天早上收到了发票，一切都没问题。"
+     },
+     "clip": "476766f7ff81fc9e86e11c2f4dacab2a"
+    }
+   ],
+   "match": [
+    "(\\b(le|la|les|un|une|des)\\b|l')"
+   ],
+   "mistake": {
+    "wrong": "Pour samedi, apporte crayons.",
+    "right": "Pour samedi, apporte des crayons.",
+    "why": {
+     "en": "A plural noun still needs its article: des.",
+     "de": "Auch ein Nomen im Plural braucht den Artikel des.",
+     "zh": "复数名词也要带冠词 des。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF072",
+    "label": "du / de la",
+    "text": {
+     "en": "du and de la are for amounts you do not count.",
+     "de": "du und de la stehen bei Mengen, die man nicht zählt.",
+     "zh": "du 和 de la 用于不可数的量。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF067",
+   "label": "un livre · une table",
+   "gist": {
+    "en": "Every noun is masculine or feminine: learn the article with it.",
+    "de": "Jedes Nomen ist maskulin oder feminin: Lerne den Artikel mit.",
+    "zh": "名词分阴阳性，要连冠词一起记。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "un / le"
+     },
+     {
+      "slot": {
+       "en": "masculine noun",
+       "de": "maskulines Nomen",
+       "zh": "阳性名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "une / la"
+     },
+     {
+      "slot": {
+       "en": "feminine noun",
+       "de": "feminines Nomen",
+       "zh": "阴性名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Learn une table, not just table",
+     "de": "Lerne une table, nicht nur table",
+     "zh": "记 une table，不要只记 table"
+    },
+    {
+     "en": "Often feminine: -tion, -té, -ette; often masculine: -ment, -age",
+     "de": "Oft feminin: -tion, -té, -ette; oft maskulin: -ment, -age",
+     "zh": "-tion、-té、-ette 多为阴性；-ment、-age 多为阳性"
+    },
+    {
+     "en": "Gender also sets adjectives: la grande salle",
+     "de": "Das Genus steuert auch Adjektive: la grande salle",
+     "zh": "性别也决定形容词：la grande salle"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF067#1",
+     "tl": "La réunion commence à dix heures dans la grande salle.",
+     "tr": {
+      "en": "The meeting starts at ten in the big room.",
+      "de": "Die Besprechung beginnt um zehn Uhr im großen Saal.",
+      "zh": "会议十点在大会议室开始。"
+     },
+     "clip": "acb142e0dec7bb25ae5c46acd5aae7f1"
+    },
+    {
+     "ctx": "fr.gram.FF067#2",
+     "tl": "Nous avons réservé une table pour six personnes vendredi soir.",
+     "tr": {
+      "en": "We have booked a table for six people on Friday evening.",
+      "de": "Wir haben für Freitagabend einen Tisch für sechs Personen reserviert.",
+      "zh": "我们预订了星期五晚上的六人桌。"
+     },
+     "clip": "79693beda6cfe6a5078645ae32309597"
+    },
+    {
+     "ctx": "fr.gram.FF067#4",
+     "tl": "La neige arrive cette nuit dans le nord du pays.",
+     "tr": {
+      "en": "Snow is arriving tonight in the north of the country.",
+      "de": "Heute Nacht kommt Schnee in den Norden des Landes.",
+      "zh": "今晚北部地区将迎来降雪。"
+     },
+     "clip": "24805af5f8b1cca03812f785136c0043"
+    }
+   ],
+   "match": [
+    "\\b(la|une|le|un)\\b"
+   ],
+   "mistake": {
+    "wrong": "Nous avons réservé un table.",
+    "right": "Nous avons réservé une table.",
+    "why": {
+     "en": "table is feminine in French.",
+     "de": "table ist im Französischen feminin.",
+     "zh": "table 在法语里是阴性。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF082",
+    "label": "agreement",
+    "text": {
+     "en": "The adjective then copies the noun's gender.",
+     "de": "Das Adjektiv übernimmt dann das Genus des Nomens.",
+     "zh": "形容词再跟着名词的性走。"
+    }
+   },
+   "note": {
+    "en": "The endings are good clues, not laws: la page, la plage and une image are feminine.",
+    "de": "Endungen sind gute Hinweise, keine Gesetze: la page, la plage, une image sind feminin.",
+    "zh": "词尾只是线索：la page、la plage、une image 都是阴性。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF068",
+   "label": "-s · -eaux · -aux",
+   "gist": {
+    "en": "Most nouns add -s; a few endings change.",
+    "de": "Die meisten Nomen bekommen -s, einige Endungen ändern sich.",
+    "zh": "多数名词加 -s，少数词尾有变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "-eau / -au / -eu"
+     },
+     {
+      "tl": "+ x"
+     }
+    ],
+    [
+     {
+      "tl": "-al"
+     },
+     {
+      "tl": "-aux"
+     }
+    ],
+    [
+     {
+      "tl": "-s / -x / -z"
+     },
+     {
+      "slot": {
+       "en": "no change",
+       "de": "unverändert",
+       "zh": "不变"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "other nouns",
+       "de": "alle anderen",
+       "zh": "其他名词"
+      }
+     },
+     {
+      "tl": "+ s"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The -s is silent: you hear the plural in les, des, mes",
+     "de": "Das -s ist stumm: Den Plural hörst du an les, des, mes",
+     "zh": "-s 不发音，复数要从 les、des、mes 听出来"
+    },
+    {
+     "en": "bateau → bateaux, animal → animaux, métal → métaux",
+     "de": "So: bateau → bateaux, animal → animaux, métal → métaux",
+     "zh": "变化示例：bateau → bateaux、animal → animaux、métal → métaux"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF068#2",
+     "tl": "Au club, on construit des petits bateaux en bois.",
+     "tr": {
+      "en": "At the club we build little wooden boats.",
+      "de": "Im Club bauen wir kleine Boote aus Holz.",
+      "zh": "在俱乐部里，我们做小木船。"
+     },
+     "clip": "fc373f981914c82091c29f59d9dade6d"
+    },
+    {
+     "ctx": "fr.gram.FF068#3",
+     "tl": "Pouvez-vous nous envoyer les prix des nouveaux métaux ?",
+     "tr": {
+      "en": "Could you send us the prices of the new metals?",
+      "de": "Können Sie uns die Preise der neuen Metalle schicken?",
+      "zh": "您能把新金属的价格发给我们吗？"
+     },
+     "clip": "34a7ae72289f0c8855ab43cbce6e1705"
+    },
+    {
+     "ctx": "fr.gram.FF068#5",
+     "tl": "Au bureau, nous avons deux animaux : un chat et un poisson.",
+     "tr": {
+      "en": "At the office we have two animals: a cat and a fish.",
+      "de": "Im Büro haben wir zwei Tiere: eine Katze und einen Fisch.",
+      "zh": "我们办公室有两只动物：一只猫和一条鱼。"
+     },
+     "clip": "76cefe141749ecd65a04d471f32be8b3"
+    }
+   ],
+   "match": [
+    "(eaux|aux)\\b"
+   ],
+   "mistake": {
+    "wrong": "Au bureau, il y a des animals.",
+    "right": "Au bureau, il y a des animaux.",
+    "why": {
+     "en": "animal ends in -al, so the plural is -aux.",
+     "de": "animal endet auf -al, der Plural also auf -aux.",
+     "zh": "animal 以 -al 结尾，复数变 -aux。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF069",
+    "label": "aux",
+    "text": {
+     "en": "aux as a separate word means à + les.",
+     "de": "Das Wort aux allein bedeutet à + les.",
+     "zh": "单独的 aux 是 à + les 的缩合。"
+    }
+   },
+   "note": {
+    "en": "A few words go their own way: des festivals, des pneus, des bijoux.",
+    "de": "Einige gehen eigene Wege: des festivals, des pneus, des bijoux.",
+    "zh": "个别词例外：des festivals、des pneus、des bijoux。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF069",
+   "label": "au · aux · du · des",
+   "gist": {
+    "en": "à and de merge with le and les into one word.",
+    "de": "à und de verschmelzen mit le und les zu einem Wort.",
+    "zh": "à 和 de 与 le、les 缩合成一个词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "à + le"
+     },
+     {
+      "tl": "= au"
+     }
+    ],
+    [
+     {
+      "tl": "à + les"
+     },
+     {
+      "tl": "= aux"
+     }
+    ],
+    [
+     {
+      "tl": "de + le"
+     },
+     {
+      "tl": "= du"
+     }
+    ],
+    [
+     {
+      "tl": "de + les"
+     },
+     {
+      "tl": "= des"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "au restaurant, aux championnats, le train du matin",
+     "de": "Zum Beispiel: au restaurant, aux championnats, du matin",
+     "zh": "常见搭配：au restaurant、aux championnats、le train du matin"
+    },
+    {
+     "en": "With la and l' nothing merges: à la gare, de l'hôtel",
+     "de": "Mit la und l' bleibt alles getrennt: à la gare, de l'hôtel",
+     "zh": "遇到 la 和 l' 不缩合：à la gare、de l'hôtel"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF069#3",
+     "tl": "J'ai écrit au service client trois fois !",
+     "tr": {
+      "en": "I've written to customer service three times!",
+      "de": "Ich habe dem Kundendienst schon dreimal geschrieben!",
+      "zh": "我已经给客服写了三次信了！"
+     },
+     "clip": "2da38f682854719ed150252f8fb000d0"
+    },
+    {
+     "ctx": "fr.gram.FF069#4",
+     "tl": "Nous allons aux championnats régionaux en juin.",
+     "tr": {
+      "en": "We are going to the regional championships in June.",
+      "de": "Wir fahren im Juni zu den Regionalmeisterschaften.",
+      "zh": "我们六月去参加地区锦标赛。"
+     },
+     "clip": "fc4817af0b84b94b498202c4f4aec8e4"
+    },
+    {
+     "ctx": "fr.gram.FF069#1",
+     "tl": "Le premier soir, il dîne au restaurant de l'hôtel.",
+     "tr": {
+      "en": "On the first evening, he has dinner at the hotel restaurant.",
+      "de": "Am ersten Abend isst er im Hotelrestaurant.",
+      "zh": "第一天晚上，他在酒店餐厅吃饭。"
+     },
+     "clip": "f094358e0be439353d84c1a61c61de31"
+    }
+   ],
+   "match": [
+    "\\b(au|aux|du|des)\\b"
+   ],
+   "mistake": {
+    "wrong": "Il dîne à le restaurant.",
+    "right": "Il dîne au restaurant.",
+    "why": {
+     "en": "à and le always become au.",
+     "de": "à und le werden immer zu au.",
+     "zh": "à 和 le 必须缩合成 au。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF072",
+    "label": "du = some",
+    "text": {
+     "en": "du can also mean “some”: je bois du café.",
+     "de": "du kann auch eine Teilmenge meinen: je bois du café.",
+     "zh": "du 也可以表示“一些”：je bois du café。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF070",
+   "label": "mon · ma · mes, son · sa · ses",
+   "gist": {
+    "en": "The possessive agrees with the thing owned, not with the owner.",
+    "de": "Das Possessiv richtet sich nach dem Besessenen, nicht nach dem Besitzer.",
+    "zh": "主有词跟所拥有的东西配合，不看主人的性别。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "mon / ton / son"
+     },
+     {
+      "slot": {
+       "en": "masculine noun",
+       "de": "maskulines Nomen",
+       "zh": "阳性名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ma / ta / sa"
+     },
+     {
+      "slot": {
+       "en": "feminine noun",
+       "de": "feminines Nomen",
+       "zh": "阴性名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "mes · nos / vos / leurs"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "notre / votre / leur"
+     },
+     {
+      "slot": {
+       "en": "one thing",
+       "de": "ein Ding",
+       "zh": "单个事物"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "son sac can be his bag or her bag",
+     "de": "son sac kann seine oder ihre Tasche sein",
+     "zh": "son sac 可以是他的包，也可以是她的包"
+    },
+    {
+     "en": "Feminine nouns take mon, ton, son before a vowel or mute h",
+     "de": "Vor Vokal oder stummem h auch feminin: mon, ton, son",
+     "zh": "元音或哑音 h 前的阴性名词也用 mon、ton、son"
+    },
+    {
+     "en": "In the plural: nos, vos, leurs horaires",
+     "de": "Im Plural: nos, vos, leurs horaires",
+     "zh": "复数用：nos、vos、leurs horaires"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF070#1",
+     "tl": "Je vous présente mon épouse, Claire.",
+     "tr": {
+      "en": "Let me introduce my wife, Claire.",
+      "de": "Darf ich Ihnen meine Frau Claire vorstellen?",
+      "zh": "我向您介绍一下我的妻子克莱尔。"
+     },
+     "clip": "931bef170109856dd8390c6ab539c2fb"
+    },
+    {
+     "ctx": "fr.gram.FF070#2",
+     "tl": "Tu as oublié ton écharpe chez moi hier soir.",
+     "tr": {
+      "en": "You forgot your scarf at my place last night.",
+      "de": "Du hast gestern Abend deinen Schal bei mir vergessen.",
+      "zh": "你昨晚把围巾忘在我家了。"
+     },
+     "clip": "2c5a8d1454e12ddcb6602a4c733da5db"
+    },
+    {
+     "ctx": "fr.gram.FF070#4",
+     "tl": "Ma sœur adore ce mixeur ; son moteur est très silencieux.",
+     "tr": {
+      "en": "My sister loves this blender; its motor is very quiet.",
+      "de": "Meine Schwester liebt diesen Mixer; sein Motor ist sehr leise.",
+      "zh": "我姐姐很喜欢这台搅拌机，它的马达很安静。"
+     },
+     "clip": "3afd6e0355b5d38dc890e52430f16888"
+    }
+   ],
+   "match": [
+    "\\b(mon|ton|son|ma|ta|sa|mes|tes|ses|leurs?)\\b"
+   ],
+   "mistake": {
+    "wrong": "Marie cherche sa sac.",
+    "right": "Marie cherche son sac.",
+    "why": {
+     "en": "sac is masculine, so son, even for a woman's bag.",
+     "de": "sac ist maskulin, also son, auch bei einer Frau.",
+     "zh": "sac 是阳性，即使是女士的包也用 son。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF071",
+    "label": "ce · cette",
+    "text": {
+     "en": "ce and cette point at a thing; they say nothing about the owner.",
+     "de": "ce und cette zeigen auf etwas, ohne einen Besitzer zu nennen.",
+     "zh": "ce、cette 只是指示，不说明归谁所有。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF071",
+   "label": "ce · cet · cette · ces",
+   "gist": {
+    "en": "One set of words for both “this” and “that”.",
+    "de": "Ein Wortsatz für „dieser“ und „jener“.",
+    "zh": "同一组词表示“这个”和“那个”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce"
+     },
+     {
+      "slot": {
+       "en": "masc. + consonant",
+       "de": "mask. mit Konsonant",
+       "zh": "辅音开头阳性词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cet"
+     },
+     {
+      "slot": {
+       "en": "masc. + vowel, mute h",
+       "de": "mask. mit Vokal, stummem h",
+       "zh": "元音、哑音 h 开头阳性词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "cette"
+     },
+     {
+      "slot": {
+       "en": "feminine",
+       "de": "feminin",
+       "zh": "阴性"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ces"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For things around you: cet immeuble, cette machine",
+     "de": "Für Dinge in der Nähe: cet immeuble, cette machine",
+     "zh": "指眼前事物：cet immeuble、cette machine"
+    },
+    {
+     "en": "For time: ce mois-ci, cet été",
+     "de": "Für Zeiträume: ce mois-ci, cet été",
+     "zh": "指时间：ce mois-ci、cet été"
+    },
+    {
+     "en": "cet and cette sound the same",
+     "de": "cet und cette klingen gleich",
+     "zh": "cet 和 cette 发音相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF071#1",
+     "tl": "Cet immeuble est le plus vieux de la rue.",
+     "tr": {
+      "en": "This building is the oldest in the street.",
+      "de": "Dieses Gebäude ist das älteste in der Straße.",
+      "zh": "这栋楼是这条街上最老的。"
+     },
+     "clip": "c7af3c63461d5c844053523a1ce41bcd"
+    },
+    {
+     "ctx": "fr.gram.FF071#3",
+     "tl": "Cette machine produit deux cents pièces par heure.",
+     "tr": {
+      "en": "This machine produces two hundred parts an hour.",
+      "de": "Diese Maschine produziert zweihundert Teile pro Stunde.",
+      "zh": "这台机器每小时生产两百个零件。"
+     },
+     "clip": "4318e54d168817c3f606d132618e05eb"
+    },
+    {
+     "ctx": "fr.gram.FF071#2",
+     "tl": "Tu as vu ces prix ? La commande est trop chère !",
+     "tr": {
+      "en": "Have you seen these prices? The order is too expensive!",
+      "de": "Hast du diese Preise gesehen? Die Bestellung ist zu teuer!",
+      "zh": "你看到这些价格了吗？这个订单太贵了！"
+     },
+     "clip": "307e2530f18d0589ea9107abcb8b5aa4"
+    }
+   ],
+   "match": [
+    "\\b(ce|cet|cette|ces)\\b"
+   ],
+   "mistake": {
+    "wrong": "Tu te souviens de ce été ?",
+    "right": "Tu te souviens de cet été ?",
+    "why": {
+     "en": "été is masculine and starts with a vowel: cet.",
+     "de": "été ist maskulin und beginnt mit Vokal: cet.",
+     "zh": "été 是阳性且元音开头，要用 cet。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF070",
+    "label": "mon · son",
+    "text": {
+     "en": "Possessives say whose it is; ce only points.",
+     "de": "Possessive sagen, wem etwas gehört; ce zeigt nur darauf.",
+     "zh": "主有词说明归属，ce 只用来指示。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF072",
+   "label": "du · de la · de l'",
+   "gist": {
+    "en": "“Some” of something you do not count.",
+    "de": "Eine unbestimmte Menge von etwas, das man nicht zählt.",
+    "zh": "不可数事物的“一些”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "du"
+     },
+     {
+      "slot": {
+       "en": "masculine",
+       "de": "maskulin",
+       "zh": "阳性"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de la"
+     },
+     {
+      "slot": {
+       "en": "feminine",
+       "de": "feminin",
+       "zh": "阴性"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "de l'"
+     },
+     {
+      "slot": {
+       "en": "vowel or mute h",
+       "de": "Vokal oder stummes h",
+       "zh": "元音或哑音 h"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Food, drink, material: du café, de l'eau, du carton",
+     "de": "Essen, Getränke, Material: du café, de l'eau, du carton",
+     "zh": "食物、饮料、材料：du café、de l'eau、du carton"
+    },
+    {
+     "en": "English and German often use no word; French needs one",
+     "de": "Deutsch lässt den Artikel oft weg, Französisch nicht",
+     "zh": "中文不说“一些”时，法语仍要带词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF072#1",
+     "tl": "Chaque matin, elle boit du café avec son amie d'enfance.",
+     "tr": {
+      "en": "Every morning, she drinks coffee with her childhood friend.",
+      "de": "Jeden Morgen trinkt sie Kaffee mit ihrer Jugendfreundin.",
+      "zh": "每天早上，她都和儿时的朋友一起喝咖啡。"
+     },
+     "clip": "211aad3b3504fdeb90fcba0a81cb154b"
+    },
+    {
+     "ctx": "fr.gram.FF072#2",
+     "tl": "La salle d'attente propose de l'eau et des magazines.",
+     "tr": {
+      "en": "The waiting room offers water and magazines.",
+      "de": "Im Wartezimmer gibt es Wasser und Zeitschriften.",
+      "zh": "候诊室提供饮用水和杂志。"
+     },
+     "clip": "6ad193d0b243d8a281029d60bdd835e0"
+    },
+    {
+     "ctx": "fr.gram.FF072#3",
+     "tl": "Avec ce robot, je fais de la soupe en dix minutes !",
+     "tr": {
+      "en": "With this food processor, I make soup in ten minutes!",
+      "de": "Mit dieser Küchenmaschine mache ich Suppe in zehn Minuten!",
+      "zh": "用这台料理机，我十分钟就能做好汤！"
+     },
+     "clip": "50ff5d0d376a40d659b9373137d9663f"
+    }
+   ],
+   "match": [
+    "(\\bdu |de la |de l')"
+   ],
+   "mistake": {
+    "wrong": "Chaque matin, elle boit café.",
+    "right": "Chaque matin, elle boit du café.",
+    "why": {
+     "en": "An unspecified amount still needs du.",
+     "de": "Auch eine unbestimmte Menge braucht du.",
+     "zh": "不定量的东西前也要加 du。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF074",
+    "label": "le, la, les",
+    "text": {
+     "en": "j'aime le pain is bread in general; je mange du pain is some bread.",
+     "de": "j'aime le pain meint Brot allgemein, je mange du pain etwas Brot.",
+     "zh": "j'aime le pain 指面包这类东西；je mange du pain 是吃一些面包。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF073",
+   "label": "pas de · beaucoup de",
+   "gist": {
+    "en": "After “not” and amount words, un, du, des shrink to de.",
+    "de": "Nach Verneinung und Mengenwörtern wird un, du, des zu de.",
+    "zh": "否定和数量词后，un、du、des 变成 de。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ne … pas / plus"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "beaucoup / peu / trop / assez"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "un, une, du, de la, des become de after a negation",
+     "de": "un, une, du, de la, des werden nach Verneinung zu de",
+     "zh": "否定后 un、une、du、de la、des 变成 de"
+    },
+    {
+     "en": "After amount words no article: beaucoup de monde",
+     "de": "Nach Mengenwörtern ohne Artikel: beaucoup de monde",
+     "zh": "数量词后不带冠词：beaucoup de monde"
+    },
+    {
+     "en": "Before a vowel d': pas assez d'argent",
+     "de": "Vor Vokal d': pas assez d'argent",
+     "zh": "元音前用 d'：pas assez d'argent"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF073#1",
+     "tl": "Au mariage de Julie, il y avait beaucoup de monde.",
+     "tr": {
+      "en": "There were a lot of people at Julie's wedding.",
+      "de": "Auf Julies Hochzeit waren viele Leute.",
+      "zh": "朱莉的婚礼上来了很多人。"
+     },
+     "clip": "25d97c56db75c01e796c452e116a3071"
+    },
+    {
+     "ctx": "fr.gram.FF073#2",
+     "tl": "Cette semaine, le cabinet n'a plus de rendez-vous libres.",
+     "tr": {
+      "en": "This week, the surgery has no more free appointments.",
+      "de": "Diese Woche hat die Praxis keine freien Termine mehr.",
+      "zh": "这周诊所已经没有空余的预约了。"
+     },
+     "clip": "8ee3525f0983716d438deaf13187155b"
+    },
+    {
+     "ctx": "fr.gram.FF073#8",
+     "tl": "Ajoute un peu de sel, la soupe est fade.",
+     "tr": {
+      "en": "Add a little salt, the soup is bland.",
+      "de": "Gib ein bisschen Salz dazu, die Suppe ist fade.",
+      "zh": "加一点盐，汤太淡了。"
+     },
+     "clip": "1cd51c6226bae202b4a68eacfdbdaddd"
+    }
+   ],
+   "match": [
+    "(\\bde |\\bd')"
+   ],
+   "mistake": {
+    "wrong": "Il a beaucoup des amis.",
+    "right": "Il a beaucoup d'amis.",
+    "why": {
+     "en": "After beaucoup comes bare de, not des.",
+     "de": "Nach beaucoup steht nur de, nicht des.",
+     "zh": "beaucoup 后只用 de，不用 des。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF072",
+    "label": "du / de la",
+    "text": {
+     "en": "In a positive sentence without an amount word, keep du, de la.",
+     "de": "Im bejahten Satz ohne Mengenwort bleiben du, de la.",
+     "zh": "肯定句中没有数量词时，仍用 du、de la。"
+    }
+   },
+   "note": {
+    "en": "le, la, les do not change (je n'aime pas le thé), and after être the article stays: ce n'est pas du thé.",
+    "de": "le, la, les bleiben (je n'aime pas le thé), ebenso nach être: ce n'est pas du thé.",
+    "zh": "le、la、les 不变（je n'aime pas le thé）；être 后也保留：ce n'est pas du thé。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF074",
+   "label": "j'aime les fraises · le samedi",
+   "gist": {
+    "en": "French uses le, la, les to speak of things in general.",
+    "de": "Für Allgemeines steht im Französischen le, la, les.",
+    "zh": "泛指一类事物时，法语用 le、la、les。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aimer / adorer"
+     },
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le"
+     },
+     {
+      "slot": {
+       "en": "weekday",
+       "de": "Wochentag",
+       "zh": "星期几"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "country, language",
+       "de": "Land, Sprache",
+       "zh": "国家、语言"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Likes and general truths: j'adore les fraises",
+     "de": "Vorlieben und Allgemeines: j'adore les fraises",
+     "zh": "表达喜好和一般情况：j'adore les fraises"
+    },
+    {
+     "en": "le samedi = every Saturday; samedi = one Saturday",
+     "de": "le samedi = jeden Samstag; samedi = an einem Samstag",
+     "zh": "le samedi 是每个周六；samedi 指某一个周六"
+    },
+    {
+     "en": "Countries and languages too: le Portugal, l'espagnol",
+     "de": "Auch Länder und Sprachen: le Portugal, l'espagnol",
+     "zh": "国家和语言也一样：le Portugal、l'espagnol"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF074#2",
+     "tl": "Moi, j'adore les fraises, j'en achète chaque semaine.",
+     "tr": {
+      "en": "Me, I love strawberries, I buy some every week.",
+      "de": "Ich liebe Erdbeeren, ich kaufe jede Woche welche.",
+      "zh": "我超爱草莓，每周都买。"
+     },
+     "clip": "e5721b1d515dbcb733da16e4ae3bd173"
+    },
+    {
+     "ctx": "fr.gram.FF074#4",
+     "tl": "Chers voisins, le marché du quartier a lieu le samedi matin.",
+     "tr": {
+      "en": "Dear neighbours, the neighbourhood market takes place on Saturday mornings.",
+      "de": "Liebe Nachbarn, der Markt im Viertel findet samstagvormittags statt.",
+      "zh": "亲爱的邻居们，街区集市每周六上午开放。"
+     },
+     "clip": "4f94a0b160867ef86df77edf0a7505cb"
+    },
+    {
+     "ctx": "fr.gram.FF074#3",
+     "tl": "Bonjour, le Portugal a des hivers doux et ensoleillés.",
+     "tr": {
+      "en": "Hello, Portugal has mild and sunny winters.",
+      "de": "Guten Tag, Portugal hat milde und sonnige Winter.",
+      "zh": "您好，葡萄牙的冬天温和而晴朗。"
+     },
+     "clip": "d27f01d33805f17d4db148677a3c7baf"
+    }
+   ],
+   "match": [
+    "\\b(le|la|les)\\b"
+   ],
+   "mistake": {
+    "wrong": "Moi, j'adore fraises.",
+    "right": "Moi, j'adore les fraises.",
+    "why": {
+     "en": "Speaking of strawberries in general needs les.",
+     "de": "Erdbeeren allgemein brauchen im Französischen les.",
+     "zh": "泛指草莓也要加 les。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF072",
+    "label": "du / des",
+    "text": {
+     "en": "des fraises means some strawberries, not strawberries in general.",
+     "de": "des fraises sind einige Erdbeeren, nicht Erdbeeren allgemein.",
+     "zh": "des fraises 是一些草莓，不是泛指草莓。"
+    }
+   },
+   "note": {
+    "en": "Right after parler the language usually has no article: on a parlé espagnol.",
+    "de": "Direkt nach parler steht die Sprache meist ohne Artikel: on a parlé espagnol.",
+    "zh": "parler 后直接接语言时通常不加冠词：on a parlé espagnol。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF075",
+   "label": "tous les · chaque · plusieurs",
+   "gist": {
+    "en": "Words for all, each, several, a few and enough.",
+    "de": "Wörter für alle, jeder, mehrere, einige und genug.",
+    "zh": "表示全部、每个、好几个、几个和足够的词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "tous les / toutes les"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "chaque"
+     },
+     {
+      "slot": {
+       "en": "singular",
+       "de": "Singular",
+       "zh": "单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "plusieurs / quelques"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "assez de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "chaque looks at one by one, tous les at the whole set",
+     "de": "chaque meint jeden einzeln, tous les alle zusammen",
+     "zh": "chaque 逐个看，tous les 看整体"
+    },
+    {
+     "en": "quelques = a few; plusieurs = several, more than one",
+     "de": "quelques = einige wenige; plusieurs = mehrere",
+     "zh": "quelques 是少数几个，plusieurs 是好几个"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF075#1",
+     "tl": "Bonjour, nous avons plusieurs tailles de ce manteau en magasin.",
+     "tr": {
+      "en": "Hello, we have several sizes of this coat in the shop.",
+      "de": "Guten Tag, wir haben mehrere Größen dieses Mantels im Geschäft.",
+      "zh": "您好，这款大衣店里有好几个尺码。"
+     },
+     "clip": "918d639e22344dccda08c7b72d3b3014"
+    },
+    {
+     "ctx": "fr.gram.FF075#2",
+     "tl": "Il a plu tous les jours pendant nos vacances!",
+     "tr": {
+      "en": "It rained every day during our holiday!",
+      "de": "Es hat während unseres Urlaubs jeden Tag geregnet!",
+      "zh": "我们度假期间每天都在下雨！"
+     },
+     "clip": "f1ec8c2d1f38a58e89b4d17667825c47"
+    },
+    {
+     "ctx": "fr.gram.FF075#3",
+     "tl": "Chaque habitant du quartier recevra une lettre de la mairie.",
+     "tr": {
+      "en": "Each resident of the neighbourhood will receive a letter from the town hall.",
+      "de": "Jeder Bewohner des Viertels erhält einen Brief vom Rathaus.",
+      "zh": "街区的每位居民都会收到市政厅的一封信。"
+     },
+     "clip": "b726cf55b492b3621662f6b61e645487"
+    }
+   ],
+   "match": [
+    "\\b(plusieurs|tous|toutes|chaque|quelques|assez)\\b"
+   ],
+   "mistake": {
+    "wrong": "Il a plu chaque les jours.",
+    "right": "Il a plu tous les jours.",
+    "why": {
+     "en": "chaque never takes les; with les use tous.",
+     "de": "chaque steht nie mit les; mit les nimmt man tous.",
+     "zh": "chaque 不与 les 连用；带 les 要用 tous。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AJ07",
+    "label": "tout = completely",
+    "text": {
+     "en": "tout before an adjective means “completely”, not “all”.",
+     "de": "tout vor einem Adjektiv heißt „ganz“, nicht „alle“.",
+     "zh": "形容词前的 tout 表示“完全”，不是“全部”。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AR01",
+   "label": "un thé · du thé · le thé",
+   "gist": {
+    "en": "Choose the article by what you mean: one, some, or that kind.",
+    "de": "Wähle den Artikel nach der Bedeutung: eins, etwas oder die Sorte.",
+    "zh": "按意思选冠词：一个、一些，还是这类东西。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "un / une / des"
+     },
+     {
+      "slot": {
+       "en": "countable units",
+       "de": "Zählbares",
+       "zh": "可数的个体"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "du / de la / de l'"
+     },
+     {
+      "slot": {
+       "en": "some amount",
+       "de": "eine Menge davon",
+       "zh": "一定的量"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "known or in general",
+       "de": "bekannt oder allgemein",
+       "zh": "已知或泛指"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "des croissants you can count, du café you cannot",
+     "de": "des croissants kann man zählen, du café nicht",
+     "zh": "des croissants 可数，du café 不可数"
+    },
+    {
+     "en": "After “il y a” you usually bring in something new",
+     "de": "Nach il y a kommt meist etwas Neues",
+     "zh": "il y a 后通常引出新事物"
+    },
+    {
+     "en": "After aimer or préférer use le, la, les",
+     "de": "Nach aimer oder préférer steht le, la, les",
+     "zh": "aimer、préférer 后用 le、la、les"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR01#1",
+     "tl": "Je vous propose maintenant de goûter du thé vert, servi à soixante-dix degrés.",
+     "tr": {
+      "en": "I now invite you to taste some green tea, served at seventy degrees.",
+      "de": "Ich lade Sie jetzt ein, grünen Tee zu probieren, serviert bei siebzig Grad.",
+      "zh": "现在请大家品尝一下绿茶，水温七十度。"
+     },
+     "clip": "c656daa282d351e65aac19fa7516b440"
+    },
+    {
+     "ctx": "fr.gram.AR01#2",
+     "tl": "À l'hôtel, il y avait du café, de la confiture et des croissants au petit-déjeuner.",
+     "tr": {
+      "en": "At the hotel, there was coffee, jam and croissants for breakfast.",
+      "de": "Im Hotel gab es zum Frühstück Kaffee, Marmelade und Croissants.",
+      "zh": "酒店的早餐有咖啡、果酱和羊角面包。"
+     },
+     "clip": "7925fe4bd6c0bd9d01c183ae130cb97e"
+    },
+    {
+     "ctx": "fr.gram.AR01#5",
+     "tl": "Ce samedi, le club de jardinage vendra des légumes et de la confiture au marché.",
+     "tr": {
+      "en": "This Saturday, the gardening club will sell vegetables and jam at the market.",
+      "de": "Diesen Samstag verkauft der Gartenverein Gemüse und Marmelade auf dem Markt.",
+      "zh": "本周六，园艺俱乐部将在市场上出售蔬菜和果酱。"
+     },
+     "clip": "db054cbe8dea3c4712ca809730c4e050"
+    }
+   ],
+   "match": [
+    "(\\bdu |de la |\\bdes )"
+   ],
+   "mistake": {
+    "wrong": "Il y avait confiture au petit-déjeuner.",
+    "right": "Il y avait de la confiture au petit-déjeuner.",
+    "why": {
+     "en": "Some jam: the noun needs de la.",
+     "de": "Etwas Marmelade: Das Nomen braucht de la.",
+     "zh": "“一些果酱”要加 de la。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF074",
+    "label": "le in general",
+    "text": {
+     "en": "The same noun takes le when you mean it in general.",
+     "de": "Dasselbe Nomen bekommt le, wenn es allgemein gemeint ist.",
+     "zh": "同一个名词泛指时用 le。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AR02",
+   "label": "moins de · trois kilos de",
+   "gist": {
+    "en": "Amounts, containers and negation are followed by de alone.",
+    "de": "Nach Mengen, Gefäßen und Verneinung steht nur de.",
+    "zh": "数量、容器和否定后只用 de。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "amount word",
+       "de": "Mengenangabe",
+       "zh": "数量表达"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pas / plus"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Measures count as amounts: trois kilos de pommes",
+     "de": "Auch Maße sind Mengen: trois kilos de pommes",
+     "zh": "度量单位也算数量：trois kilos de pommes"
+    },
+    {
+     "en": "moins de, peu de, assez de, encore assez de",
+     "de": "Auch so: moins de, peu de, assez de, encore assez de",
+     "zh": "常见：moins de、peu de、assez de、encore assez de"
+    },
+    {
+     "en": "pas de and plus de before a noun: nous n'avons plus d'emballages",
+     "de": "pas de und plus de vor dem Nomen: nous n'avons plus d'emballages",
+     "zh": "pas de、plus de 接名词：nous n'avons plus d'emballages"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR02#2",
+     "tl": "En raison de la grève, il y aura moins de trains et pas de service de restauration à bord.",
+     "tr": {
+      "en": "Because of the strike, there will be fewer trains and no catering service on board.",
+      "de": "Wegen des Streiks wird es weniger Züge und keinen Bordservice geben.",
+      "zh": "由于罢工，列车班次将减少，车上也不提供餐饮服务。"
+     },
+     "clip": "4a92d049abb82773ea41aa3e0b41cb15"
+    },
+    {
+     "ctx": "fr.gram.AR02#3",
+     "tl": "J'ai commandé trois kilos de pommes, mais il n'y avait pas de facture dans le colis !",
+     "tr": {
+      "en": "I ordered three kilos of apples, but there was no invoice in the parcel!",
+      "de": "Ich habe drei Kilo Äpfel bestellt, aber im Paket war keine Rechnung!",
+      "zh": "我订了三公斤苹果，可包裹里没有发票！"
+     },
+     "clip": "06f7eff50ccf14876037a494a6194dbc"
+    },
+    {
+     "ctx": "fr.gram.AR02#4",
+     "tl": "Nous avons reçu peu de candidatures cette année ; n'hésitez pas à en parler autour de vous.",
+     "tr": {
+      "en": "We have received few applications this year; feel free to tell people around you.",
+      "de": "Wir haben dieses Jahr wenige Bewerbungen erhalten; erzählen Sie gern in Ihrem Umfeld davon.",
+      "zh": "今年我们收到的申请很少，欢迎向身边的人宣传。"
+     },
+     "clip": "47789b3ece0ca512b72f19f8307ff9bf"
+    }
+   ],
+   "match": [
+    "(\\bde |\\bd')"
+   ],
+   "mistake": {
+    "wrong": "Il y aura moins des trains à cause de la grève.",
+    "right": "Il y aura moins de trains à cause de la grève.",
+    "why": {
+     "en": "moins is an amount word: de without an article.",
+     "de": "moins ist ein Mengenwort: de ohne Artikel.",
+     "zh": "moins 是数量词，后面用不带冠词的 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF075",
+    "label": "plusieurs, quelques",
+    "text": {
+     "en": "plusieurs and quelques take no de at all.",
+     "de": "plusieurs und quelques stehen ganz ohne de.",
+     "zh": "plusieurs 和 quelques 后完全不加 de。"
+    }
+   },
+   "note": {
+    "en": "Exceptions that keep the article: bien des gens, la plupart des gens.",
+    "de": "Ausnahmen mit Artikel: bien des gens, la plupart des gens.",
+    "zh": "保留冠词的例外：bien des gens、la plupart des gens。"
+   }
+  },
+  {
+   "unit": "fr.gram.AR03",
+   "label": "la patience · le commerce",
+   "gist": {
+    "en": "Abstract ideas and whole fields take an article too.",
+    "de": "Auch Abstraktes und ganze Bereiche haben einen Artikel.",
+    "zh": "抽象概念和整个领域也要带冠词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le / la / l' / les"
+     },
+     {
+      "slot": {
+       "en": "idea, quality",
+       "de": "Begriff, Eigenschaft",
+       "zh": "概念、品质"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Qualities and values: la qualité, la sécurité",
+     "de": "Eigenschaften und Werte: la qualité, la sécurité",
+     "zh": "品质和价值：la qualité、la sécurité"
+    },
+    {
+     "en": "After aimer, détester, préférer: j'adore le café",
+     "de": "Nach aimer, détester, préférer: j'adore le café",
+     "zh": "aimer、détester、préférer 后：j'adore le café"
+    },
+    {
+     "en": "In lists, repeat the article for each noun",
+     "de": "In Aufzählungen bekommt jedes Nomen seinen Artikel",
+     "zh": "并列时每个名词各带冠词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR03#2",
+     "tl": "Notre établissement privilégie la qualité et la fraîcheur des produits locaux.",
+     "tr": {
+      "en": "Our restaurant puts quality and the freshness of local produce first.",
+      "de": "Unser Haus legt Wert auf Qualität und die Frische regionaler Produkte.",
+      "zh": "本店注重品质和本地食材的新鲜。"
+     },
+     "clip": "d54679cebbd835a60011a3ea4968ac58"
+    },
+    {
+     "ctx": "fr.gram.AR03#5",
+     "tl": "La sécurité et la propreté du quartier sont nos priorités cette année.",
+     "tr": {
+      "en": "Safety and cleanliness in the neighbourhood are our priorities this year.",
+      "de": "Sicherheit und Sauberkeit im Viertel sind dieses Jahr unsere Prioritäten.",
+      "zh": "街区的安全和整洁是我们今年的工作重点。"
+     },
+     "clip": "466cb78da1810987f44ce51c9d8eddaf"
+    },
+    {
+     "ctx": "fr.gram.AR03#8",
+     "tl": "Dans ce métier, la patience est plus importante que la vitesse.",
+     "tr": {
+      "en": "In this job, patience is more important than speed.",
+      "de": "In diesem Beruf ist Geduld wichtiger als Schnelligkeit.",
+      "zh": "在这个行业里，耐心比速度更重要。"
+     },
+     "clip": "7cdb218ebae1ff92fc1aa44ba86940c8"
+    }
+   ],
+   "match": [
+    "\\b(la|le|les)\\b"
+   ],
+   "mistake": {
+    "wrong": "Dans ce métier, patience est importante.",
+    "right": "Dans ce métier, la patience est importante.",
+    "why": {
+     "en": "As a subject, an abstract noun needs la.",
+     "de": "Als Subjekt braucht auch ein abstraktes Nomen la.",
+     "zh": "抽象名词作主语时也要加 la。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AR04",
+    "label": "fixed phrases",
+    "text": {
+     "en": "In set phrases like avoir soif or avec plaisir there is no article.",
+     "de": "In festen Wendungen wie avoir soif oder avec plaisir fehlt der Artikel.",
+     "zh": "固定搭配如 avoir soif、avec plaisir 不加冠词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AR04",
+   "label": "avoir faim · en cuir · à pied",
+   "gist": {
+    "en": "In many set expressions the noun stands alone.",
+    "de": "In vielen festen Wendungen steht das Nomen ohne Artikel.",
+    "zh": "很多固定搭配里名词不带冠词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avoir"
+     },
+     {
+      "tl": "faim / soif / chaud"
+     }
+    ],
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "material",
+       "de": "Material",
+       "zh": "材料"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "à / avec / par"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Feelings: j'ai faim, j'ai soif, j'ai peur",
+     "de": "Befinden: j'ai faim, j'ai soif, j'ai peur",
+     "zh": "身心感受：j'ai faim、j'ai soif、j'ai peur"
+    },
+    {
+     "en": "Material: un sac en cuir",
+     "de": "Der Stoff: un sac en cuir",
+     "zh": "材料：un sac en cuir"
+    },
+    {
+     "en": "How and how often: à pied, avec plaisir, par semaine",
+     "de": "Art und Häufigkeit: à pied, avec plaisir, par semaine",
+     "zh": "方式和频率：à pied、avec plaisir、par semaine"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR04#1",
+     "tl": "Après la randonnée, on avait faim et on a dévoré deux pizzas.",
+     "tr": {
+      "en": "After the hike we were hungry and we devoured two pizzas.",
+      "de": "Nach der Wanderung hatten wir Hunger und haben zwei Pizzen verschlungen.",
+      "zh": "徒步之后我们饿坏了，一口气吃了两个披萨。"
+     },
+     "clip": "080e58dd868ab274970237efeee488ac"
+    },
+    {
+     "ctx": "fr.gram.AR04#2",
+     "tl": "Madame, ce sac est en cuir véritable et fait à la main.",
+     "tr": {
+      "en": "Madam, this bag is made of genuine leather and handmade.",
+      "de": "Diese Tasche ist aus echtem Leder und handgemacht.",
+      "zh": "女士，这个包是真皮的，纯手工制作。"
+     },
+     "clip": "6572f3805350aa982ed5e737445f4613"
+    },
+    {
+     "ctx": "fr.gram.AR04#4",
+     "tl": "Salut, je vais au marché à pied, tu veux venir?",
+     "tr": {
+      "en": "Hi, I'm walking to the market, do you want to come?",
+      "de": "Hallo, ich gehe zu Fuß zum Markt, willst du mitkommen?",
+      "zh": "嗨，我走路去市场，你要一起来吗？"
+     },
+     "clip": "4972cb292fe73c5ed079390b87af6dc3"
+    }
+   ],
+   "match": [
+    "(faim|en cuir|à pied)"
+   ],
+   "mistake": {
+    "wrong": "J'ai la faim.",
+    "right": "J'ai faim.",
+    "why": {
+     "en": "avoir faim is one expression without an article.",
+     "de": "avoir faim ist eine feste Wendung ohne Artikel.",
+     "zh": "avoir faim 是固定搭配，不加冠词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AR03",
+    "label": "la patience",
+    "text": {
+     "en": "As a topic of its own the noun gets the article back: la faim.",
+     "de": "Als eigenes Thema bekommt das Nomen den Artikel: la faim.",
+     "zh": "名词本身作话题时要带冠词：la faim。"
+    }
+   },
+   "note": {
+    "en": "With an extra description the article returns: j'ai une faim de loup.",
+    "de": "Mit einem Zusatz kommt der Artikel zurück: j'ai une faim de loup.",
+    "zh": "有修饰语时冠词会出现：j'ai une faim de loup。"
+   }
+  },
+  {
+   "unit": "fr.gram.AR05",
+   "label": "il est… · c'est un…",
+   "gist": {
+    "en": "Say what someone does or is, with or without an article.",
+    "de": "Beruf und Herkunft nennen, mit oder ohne Artikel.",
+    "zh": "说职业和国籍时，什么时候带冠词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il / elle est"
+     },
+     {
+      "slot": {
+       "en": "job, nationality",
+       "de": "Beruf, Nationalität",
+       "zh": "职业、国籍"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "c'est"
+     },
+     {
+      "tl": "un / une"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After il est, elle est the job works like an adjective",
+     "de": "Nach il est, elle est wirkt der Beruf wie ein Adjektiv",
+     "zh": "il est、elle est 后职业像形容词，不加冠词"
+    },
+    {
+     "en": "With an added description use c'est un(e)",
+     "de": "Mit näherer Beschreibung sagt man c'est un(e)",
+     "zh": "带修饰语时用 c'est un(e)"
+    },
+    {
+     "en": "The same after a noun: Ma cousine est dentiste",
+     "de": "Ebenso nach einem Nomen: Ma cousine est dentiste",
+     "zh": "主语是名词也一样：Ma cousine est dentiste"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR05#1",
+     "tl": "Le monsieur à côté de moi dans le train est boulanger, il se lève très tôt.",
+     "tr": {
+      "en": "The man next to me on the train is a baker, he gets up very early.",
+      "de": "Der Herr neben mir im Zug ist Bäcker, er steht sehr früh auf.",
+      "zh": "火车上坐我旁边的先生是面包师，他起得很早。"
+     },
+     "clip": "0ccd4a4c3a361730ca672e76f7b04191"
+    },
+    {
+     "ctx": "fr.gram.AR05#3",
+     "tl": "Le nouveau membre du club? C'est un photographe très connu dans la région.",
+     "tr": {
+      "en": "The new club member? He's a photographer who is well known in the region.",
+      "de": "Das neue Vereinsmitglied? Das ist ein in der Region sehr bekannter Fotograf.",
+      "zh": "俱乐部的新成员？他是本地区很有名的摄影师。"
+     },
+     "clip": "f1f0e05c6894729a970807c15b2627b8"
+    },
+    {
+     "ctx": "fr.gram.AR05#7",
+     "tl": "Ma cousine est dentiste dans une petite ville près de Nantes.",
+     "tr": {
+      "en": "My cousin is a dentist in a small town near Nantes.",
+      "de": "Meine Cousine ist Zahnärztin in einer kleinen Stadt bei Nantes.",
+      "zh": "我表姐在南特附近的一个小城当牙医。"
+     },
+     "clip": "03bd7f33f157fa97d9cea1ddcc87c483"
+    }
+   ],
+   "match": [
+    "\\best\\b"
+   ],
+   "mistake": {
+    "wrong": "Mon voisin ? C'est boulanger.",
+    "right": "Mon voisin ? Il est boulanger.",
+    "why": {
+     "en": "Without an article the person needs il, not c'est.",
+     "de": "Ohne Artikel heißt es il est, nicht c'est.",
+     "zh": "不带冠词时用 il est，不用 c'est。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF066",
+    "label": "un / une",
+    "text": {
+     "en": "c'est introducing a person needs un or une.",
+     "de": "Stellt c'est eine Person vor, braucht es un oder une.",
+     "zh": "用 c'est 介绍人时要带 un 或 une。"
+    }
+   },
+   "note": {
+    "en": "Nationality adjectives are lower case (il est belge); the noun for a person has a capital (un Belge).",
+    "de": "Das Adjektiv schreibt man klein (il est belge), das Nomen für die Person groß (un Belge).",
+    "zh": "国籍形容词小写（il est belge），指人的名词大写（un Belge）。"
+   }
+  },
+  {
+   "unit": "fr.gram.AR06",
+   "label": "chaque · plusieurs · le même",
+   "gist": {
+    "en": "Words like each, several, some and same go before the noun.",
+    "de": "Wörter wie jeder, mehrere, einige und derselbe stehen vor dem Nomen.",
+    "zh": "“每个、好几个、一些、同一个”放在名词前。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "chaque"
+     },
+     {
+      "slot": {
+       "en": "singular",
+       "de": "Singular",
+       "zh": "单数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "plusieurs / quelques"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le / la même"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "toutes les / tous les"
+     },
+     {
+      "slot": {
+       "en": "plural",
+       "de": "Plural",
+       "zh": "复数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "plusieurs has no article; quelques usually none either",
+     "de": "plusieurs steht ohne Artikel, quelques meist auch",
+     "zh": "plusieurs 前不加冠词，quelques 通常也不加"
+    },
+    {
+     "en": "même after an article means “the same”: la même robe",
+     "de": "même nach dem Artikel heißt „derselbe“: la même robe",
+     "zh": "冠词后的 même 是“同一个”：la même robe"
+    },
+    {
+     "en": "plusieurs never changes form",
+     "de": "plusieurs hat nur eine Form",
+     "zh": "plusieurs 永远不变形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR06#2",
+     "tl": "Nous avons goûté plusieurs thés verts venus de régions différentes.",
+     "tr": {
+      "en": "We tasted several green teas from different regions.",
+      "de": "Wir haben mehrere grüne Tees aus verschiedenen Regionen probiert.",
+      "zh": "我们品尝了来自不同地区的几种绿茶。"
+     },
+     "clip": "bef8a6b1dc6089dc65325c297a655d66"
+    },
+    {
+     "ctx": "fr.gram.AR06#5",
+     "tl": "Nous avons reçu quelques réclamations au sujet de l'emballage.",
+     "tr": {
+      "en": "We have received a few complaints about the packaging.",
+      "de": "Wir haben einige Reklamationen wegen der Verpackung erhalten.",
+      "zh": "我们收到了一些关于包装的投诉。"
+     },
+     "clip": "59d8a6c6d6a293abe2e84ea1830c632d"
+    },
+    {
+     "ctx": "fr.gram.AR06#8",
+     "tl": "Ma voisine et moi avons acheté la même robe sans le savoir!",
+     "tr": {
+      "en": "My neighbour and I bought the same dress without knowing it!",
+      "de": "Meine Nachbarin und ich haben, ohne es zu wissen, dasselbe Kleid gekauft!",
+      "zh": "我和邻居不知不觉买了同一条裙子！"
+     },
+     "clip": "7901e774f9a14aeb7fdaa2a967ea545e"
+    }
+   ],
+   "match": [
+    "\\b(plusieurs|quelques|même)\\b"
+   ],
+   "mistake": {
+    "wrong": "Nous avons goûté des plusieurs thés.",
+    "right": "Nous avons goûté plusieurs thés.",
+    "why": {
+     "en": "plusieurs stands alone, without des.",
+     "de": "plusieurs steht allein, ohne des.",
+     "zh": "plusieurs 单独使用，前面不加 des。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF073",
+    "label": "beaucoup de",
+    "text": {
+     "en": "beaucoup, peu and trop need de; quelques does not.",
+     "de": "beaucoup, peu und trop brauchen de, quelques nicht.",
+     "zh": "beaucoup、peu、trop 要加 de，quelques 不用。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AR07",
+   "label": "la plupart · la moitié",
+   "gist": {
+    "en": "Talk about shares of a group and choose the right verb form.",
+    "de": "Anteile einer Gruppe nennen und das Verb richtig angleichen.",
+    "zh": "表达一部分人或物，并选对动词形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "la plupart des"
+     },
+     {
+      "slot": {
+       "en": "plural noun",
+       "de": "Nomen im Plural",
+       "zh": "复数名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "plural verb",
+       "de": "Verb im Plural",
+       "zh": "复数动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la moitié / un tiers"
+     },
+     {
+      "slot": {
+       "en": "de + noun",
+       "de": "de + Nomen",
+       "zh": "de + 名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数字"
+      }
+     },
+     {
+      "tl": "pour cent de"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "la plupart des + plural: plural verb",
+     "de": "la plupart des + Plural: Verb im Plural",
+     "zh": "la plupart des + 复数名词：动词用复数"
+    },
+    {
+     "en": "After la moitié, la majorité: singular or plural",
+     "de": "Nach la moitié, la majorité: Singular oder Plural",
+     "zh": "la moitié、la majorité 后单复数都可能"
+    },
+    {
+     "en": "la moitié du mois: half of one thing",
+     "de": "la moitié du mois: die Hälfte von einem Ganzen",
+     "zh": "la moitié du mois：一个整体的一半"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR07#1",
+     "tl": "La plupart des collègues mangent à la cantine.",
+     "tr": {
+      "en": "Most colleagues eat in the canteen.",
+      "de": "Die meisten Kollegen essen in der Kantine.",
+      "zh": "大部分同事在食堂吃饭。"
+     },
+     "clip": "64839b5f457f7a96d8b59dc9050f9338"
+    },
+    {
+     "ctx": "fr.gram.AR07#3",
+     "tl": "Un tiers des clients paient désormais avec leur téléphone.",
+     "tr": {
+      "en": "A third of customers now pay with their phone.",
+      "de": "Ein Drittel der Kunden bezahlt inzwischen mit dem Handy.",
+      "zh": "现在三分之一的顾客用手机付款。"
+     },
+     "clip": "4222d53464b4c30973a8e587fb0e04ec"
+    },
+    {
+     "ctx": "fr.gram.AR07#2",
+     "tl": "La moitié des tables est réservée pour samedi soir.",
+     "tr": {
+      "en": "Half of the tables are booked for Saturday evening.",
+      "de": "Die Hälfte der Tische ist für Samstagabend reserviert.",
+      "zh": "周六晚上有一半的桌子已经被预订了。"
+     },
+     "clip": "e1834b0656fa2381a5dafc408c26720b"
+    }
+   ],
+   "match": [
+    "(plupart|moitié|tiers|majorité)"
+   ],
+   "mistake": {
+    "wrong": "La plupart des collègues mange à la cantine.",
+    "right": "La plupart des collègues mangent à la cantine.",
+    "why": {
+     "en": "The verb follows collègues, so it is plural.",
+     "de": "Das Verb richtet sich nach collègues, also Plural.",
+     "zh": "动词跟 collègues 配合，用复数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AR09",
+    "label": "collective nouns",
+    "text": {
+     "en": "Other group words leave you a choice: singular or plural.",
+     "de": "Andere Gruppenwörter lassen die Wahl zwischen Singular und Plural.",
+     "zh": "其他集合词则单复数可选。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.AR08",
+   "label": "j'ai mal à la tête",
+   "gist": {
+    "en": "With body parts French usually says le, la, les, not “my”.",
+    "de": "Bei Körperteilen steht meist le, la, les statt mein, sein.",
+    "zh": "说身体部位时通常用 le、la、les，不用“我的”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "subject",
+       "de": "Subjekt",
+       "zh": "主语"
+      }
+     },
+     {
+      "tl": "me / te / se"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "le / la / les"
+     },
+     {
+      "slot": {
+       "en": "body part",
+       "de": "Körperteil",
+       "zh": "部位"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "avoir mal / froid"
+     },
+     {
+      "tl": "à la / au / aux"
+     },
+     {
+      "slot": {
+       "en": "body part",
+       "de": "Körperteil",
+       "zh": "部位"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The owner is already clear from me, te, se or the subject",
+     "de": "Wem es gehört, zeigt schon me, te, se oder das Subjekt",
+     "zh": "归谁从 me、te、se 或主语已经清楚"
+    },
+    {
+     "en": "Pain and cold: avoir mal à…, avoir froid aux…",
+     "de": "Schmerz und Kälte: avoir mal à …, avoir froid aux …",
+     "zh": "疼痛和冷：avoir mal à…、avoir froid aux…"
+    },
+    {
+     "en": "Own movements too: elle a levé la main",
+     "de": "Auch bei eigenen Bewegungen: elle a levé la main",
+     "zh": "自己的动作也一样：elle a levé la main"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR08#1",
+     "tl": "Elle s'est cassé la jambe pendant ses vacances au ski.",
+     "tr": {
+      "en": "She broke her leg during her skiing holiday.",
+      "de": "Sie hat sich im Skiurlaub das Bein gebrochen.",
+      "zh": "她在滑雪度假时摔断了腿。"
+     },
+     "clip": "6f316dcb6ee31892c579ec28c2a61936"
+    },
+    {
+     "ctx": "fr.gram.AR08#2",
+     "tl": "J'ai mal à la tête depuis trois jours, il me faut un rendez-vous.",
+     "tr": {
+      "en": "I've had a headache for three days, I need an appointment.",
+      "de": "Ich habe seit drei Tagen Kopfschmerzen, ich brauche einen Termin.",
+      "zh": "我头疼了三天，得预约看医生。"
+     },
+     "clip": "94e253809282bb73f1506b0a8d309462"
+    },
+    {
+     "ctx": "fr.gram.AR08#5",
+     "tl": "Elle a levé la main pour poser une question sur le thé.",
+     "tr": {
+      "en": "She raised her hand to ask a question about the tea.",
+      "de": "Sie hob die Hand, um eine Frage zum Tee zu stellen.",
+      "zh": "她举手问了一个关于茶的问题。"
+     },
+     "clip": "f78ed3c9a8aee2610a71ffee18223691"
+    }
+   ],
+   "match": [
+    "(la jambe|la tête|les mains|la main)"
+   ],
+   "mistake": {
+    "wrong": "Je me lave mes mains.",
+    "right": "Je me lave les mains.",
+    "why": {
+     "en": "me already says whose hands they are.",
+     "de": "me sagt schon, wessen Hände es sind.",
+     "zh": "me 已经说明了是谁的手。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF070",
+    "label": "mon · ma · mes",
+    "text": {
+     "en": "Use a possessive when the part has a description: ses longs cheveux.",
+     "de": "Mit Beschreibung steht oft das Possessiv: ses longs cheveux.",
+     "zh": "部位带修饰语时常用主有词：ses longs cheveux。"
+    }
+   },
+   "note": {
+    "en": "In elle s'est cassé la jambe the participle does not agree: the object comes after it.",
+    "de": "In elle s'est cassé la jambe bleibt cassé unverändert: Das Objekt folgt erst.",
+    "zh": "elle s'est cassé la jambe 中分词不配合，因为宾语在后面。"
+   }
+  },
+  {
+   "unit": "fr.gram.AR09",
+   "label": "une partie des colis sont…",
+   "gist": {
+    "en": "After a group word the verb can follow the group or its members.",
+    "de": "Nach einem Gruppenwort folgt das Verb der Gruppe oder den Mitgliedern.",
+    "zh": "集合词后，动词可跟整体或跟其中的成员。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "une partie / une dizaine"
+     },
+     {
+      "slot": {
+       "en": "de + plural",
+       "de": "de + Plural",
+       "zh": "de + 复数"
+      }
+     },
+     {
+      "slot": {
+       "en": "mostly plural",
+       "de": "meist Plural",
+       "zh": "多用复数"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "le groupe"
+     },
+     {
+      "slot": {
+       "en": "de + plural",
+       "de": "de + Plural",
+       "zh": "de + 复数"
+      }
+     },
+     {
+      "slot": {
+       "en": "singular",
+       "de": "Singular",
+       "zh": "单数"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Thinking of the people or things: plural verb",
+     "de": "Denkt man an die Einzelnen: Verb im Plural",
+     "zh": "着眼于个体：动词用复数"
+    },
+    {
+     "en": "Thinking of one unit, often with le or la: singular",
+     "de": "Denkt man an eine Einheit, oft mit le oder la: Singular",
+     "zh": "着眼于整体（常带 le、la）：用单数"
+    },
+    {
+     "en": "After beaucoup de + plural the verb is plural",
+     "de": "Nach beaucoup de + Plural steht das Verb im Plural",
+     "zh": "beaucoup de + 复数名词后动词用复数"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR09#2",
+     "tl": "Une partie des colis sont restés bloqués à la douane ce matin.",
+     "tr": {
+      "en": "Some of the parcels were held up at customs this morning.",
+      "de": "Ein Teil der Pakete blieb heute Morgen beim Zoll hängen.",
+      "zh": "今天早上有一部分包裹被扣在海关。"
+     },
+     "clip": "a1862b546e8c20627f2417f49b9d36c0"
+    },
+    {
+     "ctx": "fr.gram.AR09#3",
+     "tl": "La majorité des participants ont préféré le thé vert au thé noir.",
+     "tr": {
+      "en": "Most of the participants preferred the green tea to the black tea.",
+      "de": "Die Mehrheit der Teilnehmer zog den grünen Tee dem schwarzen vor.",
+      "zh": "大多数参与者更喜欢绿茶而不是红茶。"
+     },
+     "clip": "92eadc1cec7b72d990ed50ab12443dac"
+    },
+    {
+     "ctx": "fr.gram.AR09#8",
+     "tl": "Le groupe de randonneurs est arrivé au refuge avant la nuit.",
+     "tr": {
+      "en": "The group of hikers reached the mountain hut before nightfall.",
+      "de": "Die Wandergruppe ist vor Einbruch der Nacht an der Hütte angekommen.",
+      "zh": "那群徒步者在天黑前到达了山间小屋。"
+     },
+     "clip": "faae9695c30b5815b06287e19ad6889b"
+    }
+   ],
+   "match": [
+    "(partie|majorité|groupe|[Bb]eaucoup)"
+   ],
+   "mistake": {
+    "wrong": "Beaucoup de voisins est venu à la fête.",
+    "right": "Beaucoup de voisins sont venus à la fête.",
+    "why": {
+     "en": "beaucoup de voisins is plural.",
+     "de": "beaucoup de voisins ist ein Plural.",
+     "zh": "beaucoup de voisins 是复数。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.AR07",
+    "label": "la plupart",
+    "text": {
+     "en": "After la plupart des the plural is the rule, not a choice.",
+     "de": "Nach la plupart des ist der Plural die Regel, keine Wahl.",
+     "zh": "la plupart des 后用复数是规则，没有选择。"
+    }
+   },
+   "note": {
+    "en": "With une partie, la majorité and similar words both agreements are accepted.",
+    "de": "Bei une partie, la majorité und Ähnlichem gelten beide Formen als richtig.",
+    "zh": "une partie、la majorité 等词后单复数两种配合都可接受。"
+   }
+  },
+  {
+   "unit": "fr.gram.AR10",
+   "label": "ce …-ci · ce …-là",
+   "gist": {
+    "en": "Add -ci or -là to tell “this” from “that”, also in time.",
+    "de": "Mit -ci oder -là unterscheidest du „dies“ und „das dort“, auch zeitlich.",
+    "zh": "加 -ci 或 -là 区分“这”和“那”，也用于时间。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ce / cet / cette / ces"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "-ci"
+     }
+    ],
+    [
+     {
+      "tl": "ce / cet / cette / ces"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "-là"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-ci: close, here, now: ce thé-ci, ces jours-ci",
+     "de": "-ci: nah, hier, jetzt: ce thé-ci, ces jours-ci",
+     "zh": "-ci：近处、现在：ce thé-ci、ces jours-ci"
+    },
+    {
+     "en": "-là: farther away, or another time than now",
+     "de": "-là: weiter weg oder eine andere Zeit als jetzt",
+     "zh": "-là：较远，或现在以外的时间"
+    },
+    {
+     "en": "In a story: ce jour-là, à ce moment-là",
+     "de": "Beim Erzählen: ce jour-là, à ce moment-là",
+     "zh": "叙事时：ce jour-là、à ce moment-là"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.AR10#1",
+     "tl": "Goûte ce thé-ci, il est bien plus doux que l'autre.",
+     "tr": {
+      "en": "Taste this tea here, it's much smoother than the other one.",
+      "de": "Probier diesen Tee hier, er ist viel milder als der andere.",
+      "zh": "尝尝这款茶，它比另一款柔和多了。"
+     },
+     "clip": "7bca6ecd399634b4f072561e53e25362"
+    },
+    {
+     "ctx": "fr.gram.AR10#2",
+     "tl": "Ce jour-là, la réunion avec le client a duré quatre heures.",
+     "tr": {
+      "en": "That day, the meeting with the client lasted four hours.",
+      "de": "An jenem Tag dauerte das Treffen mit dem Kunden vier Stunden.",
+      "zh": "那天，和客户的会议开了四个小时。"
+     },
+     "clip": "13245503db9527667df13741befdaaa0"
+    },
+    {
+     "ctx": "fr.gram.AR10#3",
+     "tl": "Ces jours-ci, les trains de la ligne sont souvent en retard à cause des travaux.",
+     "tr": {
+      "en": "These days, the trains on the line are often late because of the works.",
+      "de": "Dieser Tage haben die Züge der Linie wegen der Bauarbeiten oft Verspätung.",
+      "zh": "这几天，这条线路的火车因为施工经常晚点。"
+     },
+     "clip": "d045c2e50d3ee4d875df5cd37263590c"
+    }
+   ],
+   "match": [
+    "-(ci|là)"
+   ],
+   "mistake": {
+    "wrong": "Je me souviens : ce jour-ci, il neigeait.",
+    "right": "Je me souviens : ce jour-là, il neigeait.",
+    "why": {
+     "en": "A day in the past that you look back on takes -là.",
+     "de": "Ein vergangener Tag, auf den man zurückblickt, bekommt -là.",
+     "zh": "回忆过去某一天用 -là。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF071",
+    "label": "ce · cette",
+    "text": {
+     "en": "Without -ci or -là, ce just points, near or far.",
+     "de": "Ohne -ci oder -là zeigt ce einfach auf etwas, egal ob nah oder fern.",
+     "zh": "不带 -ci、-là 时，ce 不分远近。"
+    }
+   },
+   "note": {
+    "en": "In everyday speech -là is often used even for things close by.",
+    "de": "Im Alltag sagt man oft -là, auch für Nahes.",
+    "zh": "日常口语里近处的东西也常用 -là。"
+   }
+  }
+ ]
+}

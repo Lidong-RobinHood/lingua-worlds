@@ -6,7 +6,9 @@ import type { LibraryCanDo, LibraryGrammar, LibraryWord, PackLibrary, UnitMaster
 import { useServices, type PackEntry } from '../../state/services';
 import { useNav } from '../../state/router';
 import { LevelBar, ListenButton, StatusBadge } from './parts';
-import { pickGloss, practiceContexts, queryString, useTLib } from './useLibrary';
+import { languageName, useI18n } from '../../state/i18n';
+import { LevelActions } from '../drill/Drill';
+import { clusterTitle, grammarTitle, pickGloss, practiceContexts, queryString, useTLib } from './useLibrary';
 
 const TABS = ['grammar', 'words', 'cando'] as const;
 type Tab = (typeof TABS)[number];
@@ -24,6 +26,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
   const s = useServices();
   const nav = useNav();
   const tLib = useTLib();
+  const { t } = useI18n();
   const pack = entry.pack;
   const lang = pack.manifest.lang;
   const bcp = pack.manifest.bcp47;
@@ -35,7 +38,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
   const [limit, setLimit] = useState(PAGE);
   const [clips, setClips] = useState<Record<string, string>>({});
   const base = `/library/${encodeURIComponent(lang)}`;
-  const current = { tab: tab === 'grammar' ? undefined : tab, level: level === 'all' ? undefined : level, q: q.trim() || undefined, group: group === 'band' ? undefined : group };
+  const current = { tab: tab === 'grammar' ? undefined : tab, level: level === 'all' ? undefined : level, q: q.trim() || undefined, group: group === 'band' ? undefined : group, view: 'list' as const };
   const go = (patch: Partial<typeof current>) => {
     setLimit(PAGE);
     nav.go(`${base}${queryString({ ...current, ...patch })}`, { replace: true });
@@ -55,7 +58,7 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
     if (tab !== 'words') return;
     let live = true;
     const ids = lib.words.filter((w) => statuses.has(w.id)).map((w) => w.id);
-    void Promise.all(ids.map(async (id) => [id, (await practiceContexts(s, lang, id, 6)).find((c) => c.audio && s.clips.has(lang, c.audio.clipHash))?.audio?.clipHash] as const)).then((rows) => {
+    void Promise.all(ids.map(async (id) => [id, (await practiceContexts(s, lang, id, 6, false)).find((c) => c.audio && s.clips.has(lang, c.audio.clipHash))?.audio?.clipHash] as const)).then((rows) => {
       if (live) setClips(Object.fromEntries(rows.filter((r): r is readonly [string, string] => !!r[1])));
     });
     return () => {
@@ -127,6 +130,8 @@ export function LibraryIndex({ entry, lib, statuses, query, order }: IndexProps)
           {(level === 'all' ? lib.levels.filter((l) => (counts[l.label]?.total ?? 0) > 0) : lib.levels.filter((l) => l.label === level)).map((l) => (
             <LevelBar key={l.label} label={l.label} count={counts[l.label]!} kind={tab === 'words' ? 'words' : 'grammar'} {...(level === 'all' ? { onSelect: () => go({ level: l.label }) } : {})} />
           ))}
+          {/* ADR-0064: practise and test the chosen level (rounds over met units, the level quiz, the level test) */}
+          {level === 'all' ? <p className="sr-only">{t('level.pick')}</p> : <LevelActions entry={entry} label={level} levels={lib.levels} from={`/library/${encodeURIComponent(entry.pack.manifest.lang)}?level=${encodeURIComponent(level)}`} />}
         </div>
       )}
 
@@ -171,7 +176,9 @@ function groupBy<T>(items: readonly T[], key: (x: T) => string): [string, T[]][]
 }
 
 function GrammarList({ items, lib, statuses, order, bcp, display, limit, levelOf, onOpen }: { items: LibraryGrammar[]; lib: PackLibrary; statuses: Map<string, UnitMasteryState>; order: string[]; bcp: string; display(x: string): string; limit: number; levelOf(d: number): string | undefined; onOpen(id: string): void }) {
-  const clusterName = new Map(lib.clusters.map((c) => [c.id, c.name]));
+  const tLib = useTLib();
+  const { lang: ui } = useI18n();
+  const cluster = new Map(lib.clusters.map((c) => [c.id, c]));
   const shown = items.slice(0, limit);
   let i = 0;
   return (
@@ -183,12 +190,18 @@ function GrammarList({ items, lib, statuses, order, bcp, display, limit, levelOf
           </h2>
           {groupBy(inLvl, (g) => g.clusterId).map(([cl, list]) => (
             <div key={cl} className="stack">
-              <h3 className="lib-cluster" lang={lib.notesLang}>
-                {clusterName.get(cl) ?? cl}
-              </h3>
+              {(() => {
+                const ct = clusterTitle(cluster.get(cl), lib.notesLang, order, cl);
+                return (
+                  <h3 className="lib-cluster" data-testid="lib-cluster">
+                    {ct.onlyIn && <span className="small muted">{tLib('library.onlyIn', { lang: languageName(ct.onlyIn, ui) })} </span>}
+                    <span lang={ct.lang}>{ct.text}</span>
+                  </h3>
+                );
+              })()}
               <ul className="lib-list">
                 {list.map((g) => (
-                  <GrammarCard key={g.id} g={g} i={i++} status={statusOf(g.id, statuses)} order={order} bcp={bcp} display={display} onOpen={() => onOpen(g.id)} />
+                  <GrammarCard key={g.id} g={g} lib={lib} i={i++} status={statusOf(g.id, statuses)} order={order} bcp={bcp} display={display} onOpen={() => onOpen(g.id)} />
                 ))}
               </ul>
             </div>
@@ -199,26 +212,28 @@ function GrammarList({ items, lib, statuses, order, bcp, display, limit, levelOf
   );
 }
 
-function GrammarCard({ g, i, status, order, bcp, display, onOpen }: { g: LibraryGrammar; i: number; status: ReturnType<typeof statusOf>; order: string[]; bcp: string; display(x: string): string; onOpen(): void }) {
+function GrammarCard({ g, lib, i, status, order, bcp, display, onOpen }: { g: LibraryGrammar; lib: PackLibrary; i: number; status: ReturnType<typeof statusOf>; order: string[]; bcp: string; display(x: string): string; onOpen(): void }) {
   const tLib = useTLib();
+  const { lang: ui } = useI18n();
   const [open, setOpen] = useState(false);
-  const gl = pickGloss(g.gloss, order);
+  const gt = grammarTitle(g, lib, order);
   const tr = pickGloss(g.exampleGloss, order);
   const pid = `lib-prev-${g.id}`;
   return (
     <li className="lib-card" style={{ ['--i' as string]: Math.min(i, 12) }} data-testid="lib-grammar-card" data-id={g.id}>
       <div className="lib-card-row">
         <button type="button" className="lib-card-main" onClick={onOpen}>
-          <span className="lib-form">{g.form}</span>
-          {gl && (
-            <span className="lib-gloss muted" lang={gl.lang}>
-              {gl.text}
+          <span className="lib-form" lang={gt.title.lang}>{gt.title.text}</span>
+          {gt.sub && (
+            <span className="lib-gloss muted" lang={gt.sub.lang}>
+              {gt.sub.text}
             </span>
           )}
+          {gt.onlyIn && <span className="lib-gloss muted small">{tLib('library.onlyInTag', { lang: languageName(gt.onlyIn, ui) })}</span>}
           <StatusBadge status={status} />
         </button>
         {g.example && (
-          <button type="button" className="lib-expand" aria-expanded={open} aria-controls={pid} aria-label={tLib('library.showExample', { name: g.form })} onClick={() => setOpen((o) => !o)}>
+          <button type="button" className="lib-expand" aria-expanded={open} aria-controls={pid} aria-label={tLib('library.showExample', { name: gt.title.text })} onClick={() => setOpen((o) => !o)}>
             <span aria-hidden="true">⌄</span>
           </button>
         )}
@@ -230,8 +245,10 @@ function GrammarCard({ g, i, status, order, bcp, display, onOpen }: { g: Library
               {display(g.example)}
             </p>
             {tr && (
-              <p className="muted small" lang={tr.lang}>
-                {tr.text}
+              <p className="muted small" data-testid="lib-example-gloss">
+                {/* the curriculum's example translations are English only: say so in another app language */}
+                {tr.lang !== ui && <span data-testid="lib-only-in">{tLib('library.onlyIn', { lang: languageName(tr.lang, ui) })} </span>}
+                <span lang={tr.lang}>{tr.text}</span>
               </p>
             )}
           </div>

@@ -1,0 +1,23 @@
+/* ADR-0100: the Me tab — a growing 3D town, one big number with the next badge, and quiet rows. ADR-0107: the card,
+   picture frame, meter and rows are the shared ones of ui/worlds/poster.css. */
+.me-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+/* the frame sets the height; the stage's own minimum would cut off the hint and the button on a small phone */
+.me-stage-wrap .stage, .me-stage { height: 100%; min-height: 0; }
+.me-whole { position: absolute; left: 10px; bottom: 10px; min-height: 44px; padding: 0 var(--s-3); font: 600 var(--t-sm)/1 var(--font-ui); cursor: pointer; }
+.me-whole[aria-pressed='true'] { background: var(--c-cta); color: var(--c-on-cta); }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.st-sr[open] { position: static; width: auto; height: auto; clip-path: none; }
+.me-hero { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.me-num { font: 800 var(--t-hero)/1 var(--font-display); }
+.me-hero-text { flex: 1; min-width: 12ch; margin: 0; color: var(--c-text-muted); font-size: var(--t-sm); display: inline-flex; align-items: center; gap: var(--s-1); }
+.me-rows { display: grid; }
+/* each row is a shared poster-row (its line and height); the summary or button inside fills it */
+.me-rows > .poster-row { display: block; padding: 0; }
+.me-rows summary, .me-rowbtn { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 51px; padding: var(--s-2) 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-bold); cursor: pointer; list-style: none; text-align: left; }
+.me-rows summary::-webkit-details-marker, .me-rows summary::before { display: none; }
+.me-rows summary:focus-visible, .me-rowbtn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.me-rows summary > span:first-child, .me-rowbtn > span:first-child { flex: 1; min-width: 0; }
+.me-rows .st-val { color: var(--c-text-muted); font-weight: 500; font-size: var(--t-sm); text-align: right; overflow-wrap: anywhere; }
+.me-rows summary > svg:last-child, .me-rowbtn > svg:last-child { flex: none; }
+.me-rows details[open] > summary svg { rotate: 90deg; }
+.me-fold { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding: var(--s-2) 0; }

@@ -2,6 +2,7 @@
 // chapter page with the audio episode (played line by line through ClipPlayer), the reading scene, the speaking
 // scene (said aloud and compared with a model; nothing graded) and the curiosity hook. [Skip to scene] is always
 // there. Listening and reading here write no evidence; the chapter mark is the only thing stored (FunService).
+import { helpLangs } from '@lw/core';
 import { useEffect, useRef, useState } from 'react';
 import type { ChapterState, PackStoryChapter, PackStorySeason, StoryLine, StoryText } from '@lw/core';
 import { TapLine } from '../reader/TapWords';
@@ -13,10 +14,11 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { SpeakBox } from '../speech/SpeakBox';
+import { HeadInfo } from '../../ui/components/InfoButton';
 
 export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: string; chapter?: string }) {
   const s = useServices();
-  const { t, lang: uiLang } = useI18n();
+  const { t } = useI18n();
   const nav = useNav();
   const { profile } = useProfile();
   const entry = s.packs.find((p) => p.pack.manifest.lang === lang);
@@ -51,7 +53,7 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
   if (!profile || !entry) return null;
   const pack = entry.pack;
   const bcp = pack.manifest.bcp47;
-  const support = [uiLang, ...profile.supportLangs];
+  const support = helpLangs(profile);
   const gloss = (x: StoryText) => {
     const gl = support.find((l) => x.gloss[l]) ?? Object.keys(x.gloss)[0];
     return gl ? { gl, text: x.gloss[gl]! } : undefined;
@@ -85,9 +87,8 @@ export function Story({ lang, seasonId, chapter }: { lang: string; seasonId?: st
             {tl(season.premise)}
           </p>
           <Gloss x={season.premise} pick={gloss} label={t('floor.meaning')} />
-          <p className="muted small">{t('story.help')}</p>
         </section>
-        <h2>{t('story.chapters')}</h2>
+        <HeadInfo title={t('story.chapters')} className="" info={<p>{t('story.help')}</p>} />
         <ol className="stack" data-testid="story-chapters">
           {season.chapters.map((c) => {
             const state = marks[c.id] ?? 'open';

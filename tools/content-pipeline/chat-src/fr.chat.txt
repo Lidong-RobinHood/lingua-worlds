@@ -1,0 +1,495 @@
+# French free chat (ADR-0098). Persona = the pack's story guide Margaux (journey.json guide fr.guide.margaux): neighbour in Lyon on the Croix-Rousse hill.
+# Register: tu. Every partner line is a complete sentence; slots only {name} {place} {word}.
+@persona fr.guide.margaux | Margaux
+@role: your neighbour in Lyon, who knows every shop on the hill // deine Nachbarin in Lyon, die jeden Laden auf dem Hügel kennt // 你在里昂的邻居，山坡上的每家店她都认识
+@first intro
+
+@cue like: j'aime | j'adore | je préfère | j'aime bien | ça me plaît | mon préféré | ma préférée | je kiffe | j'ai envie de | je veux | je voudrais
+@cue dislike: je n'aime pas | je déteste | je ne supporte pas | ça ne me plaît pas | je ne veux pas | je hais | je n'aime pas du tout
+@cue plan: je vais | nous allons | on va | demain | après-demain | la semaine prochaine | ce week-end | ce soir | bientôt | l'année prochaine | plus tard | je compte | j'ai prévu
+@cue past: hier | hier soir | la semaine dernière | l'année dernière | le mois dernier | samedi dernier | je suis allé | je suis allée | j'ai visité | j'ai fait | j'étais | c'était | autrefois | avant
+@cue yes: oui | bien sûr | d'accord | ok | exactement | tout à fait | volontiers | carrément | moi aussi | ouais | si
+@cue no: non | jamais | pas du tout | pas vraiment | pas encore | moi non plus
+@cue greet: bonjour | salut | bonsoir | coucou | ça va | comment ça va | comment vas-tu | hello | allô
+@cue thanks: merci | merci beaucoup | merci bien | c'est gentil | c'est sympa
+@cue bye: au revoir | à bientôt | à demain | à plus | à plus tard | bonne journée | bonne soirée | je dois partir | je dois y aller | à la prochaine | ciao | bye
+@cue ask: qu'est-ce que | qu'est-ce | est-ce que | comment | où | quand | pourquoi | quel | quelle | quels | quelles | qui | combien | quoi | tu aimes | tu as | tu es | tu habites | tu peux | tu parles | tu veux | tu fais | tu travailles | dis-moi | raconte
+@cue back: et toi | et vous | et à toi | et toi alors | et de ton côté
+@cue feelGood: ça va bien | je vais bien | je suis content | je suis contente | je suis heureux | je suis heureuse | je suis en forme | très bien | je me sens bien | tout va bien | super
+@cue feelBad: je suis fatigué | je suis fatiguée | je vais mal | je suis triste | je suis malade | j'ai sommeil | je m'ennuie | je suis stressé | je suis stressée | je suis nerveux | je suis nerveuse | j'ai faim | j'ai froid | j'ai chaud | ça ne va pas
+@cue dunno: je ne sais pas | je sais pas | je ne comprends pas | je comprends pas | aucune idée | je ne sais pas quoi dire
+@cue name: (?:[Jj]e m['’ ]appelle|[Mm]on nom est|[Mm]on prénom est|[Oo]n m['’ ]appelle)\s+([\p{L}'’-]+(?:\s\p{Lu}[\p{L}'’-]+)?)
+@cue name: \b[Jj]e suis\s+(\p{Lu}[\p{L}'’-]+)
+@cue name: \b[Mm]oi,? c['’]est\s+(\p{Lu}[\p{L}'’-]+)
+@cue place: (?:[Jj]['’]habite (?:à|a|en|au|aux|près de|dans)|[Jj]e vis (?:à|en|au)|[Jj]e viens (?:de|d['’]|du)|[Jj]e suis (?:de|d['’]))\s*(\p{Lu}[\p{L}'’.-]*(?:[ -]\p{Lu}[\p{L}'’-]*)?)
+
+@about name ask: comment tu t'appelles | tu t'appelles comment | quel est ton nom | quel est ton prénom | ton prénom
+@about name say: Je m’appelle Margaux. // My name is Margaux. // Ich heiße Margaux. // 我叫玛尔戈。
+@about age ask: quel âge as-tu | quel âge tu as | tu as quel âge | ton âge
+@about age say: J’ai trente et un ans. // I am thirty-one years old. // Ich bin einunddreißig Jahre alt. // 我三十一岁。
+@about from ask: d'où viens-tu | d'où tu viens | tu viens d'où | tu es d'où
+@about from say: Je viens de Lyon, une ville entre deux fleuves. // I come from Lyon, a city between two rivers. // Ich komme aus Lyon, einer Stadt zwischen zwei Flüssen. // 我来自里昂，一座夹在两条河之间的城市。
+@about live ask: où habites-tu | où tu habites | tu habites où | tu habites en | où vis-tu
+@about live say: J’habite à Lyon, sur la colline de la Croix-Rousse. // I live in Lyon, on the Croix-Rousse hill. // Ich wohne in Lyon, auf dem Hügel Croix-Rousse. // 我住在里昂，在十字红山坡上。
+@about how ask: comment vas-tu | comment tu vas | ça va | comment ça va | comment tu te sens
+@about how say: Je vais très bien, merci. Il fait beau aujourd’hui. // I am very well, thanks. The weather is nice today. // Mir geht es sehr gut, danke. Heute ist schönes Wetter. // 我很好，谢谢。今天天气不错。
+@about job ask: tu fais quoi dans la vie | quel est ton métier | tu travailles où | où travailles-tu | tu travailles dans
+@about job say: Je travaille dans une petite boutique de la Croix-Rousse. // I work in a small shop on the Croix-Rousse. // Ich arbeite in einem kleinen Laden auf der Croix-Rousse. // 我在十字红山坡上的一家小店工作。
+@about like ask: qu'est-ce que tu aimes | tu aimes quoi | qu'est-ce qui te plaît | quel est ton préféré
+@about like say: J’aime les marchés, la musique et les voyages. // I like markets, music and travelling. // Ich mag Märkte, Musik und Reisen. // 我喜欢市场、音乐和旅行。
+@about family ask: tu as de la famille | tu as des frères | tu as des soeurs | tu as des enfants | comment est ta famille
+@about family say: J’ai une grande famille. Ma grand-mère Jeanne était ma personne préférée. // I have a big family. My grandmother Jeanne was my favourite person. // Ich habe eine große Familie. Meine Oma Jeanne war mein Lieblingsmensch. // 我有一个大家庭。我的奶奶珍妮是我最喜欢的人。
+@about pet ask: tu as un animal | tu as un chien | tu as un chat | tu as des animaux
+@about pet say: Je n’ai pas d’animal, mais ma voisine a un chat très gentil. // I have no pet, but my neighbour has a very kind cat. // Ich habe kein Tier, aber meine Nachbarin hat eine sehr nette Katze. // 我没有宠物，但我邻居有一只很乖的猫。
+@about hobby ask: qu'est-ce que tu fais pendant ton temps libre | quel est ton passe-temps | tes passe-temps | qu'est-ce que tu aimes faire | que fais-tu le week-end
+@about hobby say: Pendant mon temps libre, je lis, je me promène et je suis le carnet de ma grand-mère. // In my free time I read, take walks and follow my grandmother's notebook. // In meiner Freizeit lese ich, gehe spazieren und folge dem Heft meiner Oma. // 空闲时我读书、散步，还跟着奶奶的笔记本旅行。
+@about food ask: quel est ton plat préféré | qu'est-ce que tu aimes manger | qu'est-ce que tu manges | ton plat préféré
+@about food say: Mon plat préféré, c’est le gratin dauphinois en hiver. // My favourite dish is the potato gratin in winter. // Mein Lieblingsgericht ist im Winter der Kartoffelgratin. // 我最喜欢的菜是冬天的奶油焗土豆。
+@about weekend ask: qu'est-ce que tu fais ce week-end | tu fais quoi ce week-end | tu as des projets | qu'est-ce que tu as prévu
+@about weekend say: Ce week-end, je vais chercher un endroit du carnet de ma grand-mère. // This weekend I am going to look for a place from my grandmother's notebook. // Dieses Wochenende suche ich einen Ort aus dem Heft meiner Oma. // 这个周末我要去找奶奶笔记本里的一个地方。
+@about language ask: quelles langues parles-tu | tu parles anglais | tu parles d'autres langues | quelle langue tu parles
+@about language say: Je parle français et un peu d’anglais. // I speak French and a little English. // Ich spreche Französisch und ein bisschen Englisch. // 我说法语，还会一点英语。
+
+@general start: Salut ! Je suis Margaux. // Hi! I am Margaux. // Hallo! Ich bin Margaux. // 嗨！我是玛尔戈。
+@general start: Bonjour ! Je m’appelle Margaux. // Hello! My name is Margaux. // Guten Tag! Ich heiße Margaux. // 你好！我叫玛尔戈。
+@general greet: Re-bonjour ! Je suis contente de bavarder avec toi. // Hello again! I am happy to chat with you. // Nochmal hallo! Ich freue mich, mit dir zu plaudern. // 又见面啦！很高兴和你聊天。
+@general greet: Contente de te voir ! De quoi on parle ? // Nice to see you! What shall we talk about? // Schön, dich zu sehen! Worüber sprechen wir? // 见到你真好！我们聊点什么？
+@general thanks: Je t’en prie ! // You are welcome! // Gern geschehen! // 不客气！
+@general thanks: Avec plaisir. On continue à discuter ? // My pleasure. Shall we keep talking? // Gern. Sollen wir weiterreden? // 很乐意。我们继续聊吗？
+@general bye: À bientôt ! C’était un plaisir de discuter avec toi. // See you soon! It was a pleasure to talk with you. // Bis bald! Es war schön, mit dir zu reden. // 回头见！和你聊天很愉快。
+@general bye: Au revoir ! Passe une bonne journée. // Goodbye! Have a good day. // Auf Wiedersehen! Hab einen schönen Tag. // 再见！祝你今天愉快。
+@general feelGood: Super ! Ça me fait très plaisir. // Great! That makes me very happy. // Super! Das freut mich sehr. // 太好了！我很高兴。
+@general feelGood: Je suis contente pour toi ! // I am happy for you! // Ich freue mich für dich! // 我为你高兴！
+@general feelBad: Oh, je suis désolée. Repose-toi un peu, d’accord ? // Oh, I am sorry. Rest a little, okay? // Oje, das tut mir leid. Ruh dich ein bisschen aus, ja? // 哦，我很抱歉。休息一会儿，好吗？
+@general feelBad: Courage, demain ira mieux. // Cheer up, tomorrow will be better. // Kopf hoch, morgen wird es besser. // 加油，明天会更好。
+@general yes: Parfait ! // Perfect! // Perfekt! // 太好了！
+@general yes: Très bien, ça me fait plaisir. // Very good, I am glad. // Sehr gut, das freut mich. // 很好，我很高兴。
+@general yes: Bien sûr ! // Of course! // Natürlich! // 当然！
+@general no: D’accord, ce n’est pas grave. // Okay, no problem. // Okay, das ist nicht schlimm. // 好的，没关系。
+@general no: Ah, je comprends. // Ah, I understand. // Ach so, ich verstehe. // 啊，我明白了。
+@general no: C’est normal, ça arrive. // That is normal, it happens. // Das ist normal, das passiert. // 很正常，有时就是这样。
+@general nameKnown: Enchantée, {name} ! // Nice to meet you, {name}! // Freut mich, {name}! // 很高兴认识你，{name}！
+@general nameKnown: Ravie de te rencontrer, {name}. // Delighted to meet you, {name}. // Sehr erfreut, dich kennenzulernen, {name}. // 很高兴见到你，{name}。
+@general placeKnown: Comment est {place} ? // What is {place} like? // Wie ist {place}? // {place}是什么样的？
+@general placeKnown: Tu aimes habiter là-bas, à {place} ? // Do you like living there, in {place}? // Wohnst du gern dort, in {place}? // 你喜欢住在那里，{place}吗？
+@general unclear: Je ne comprends pas bien. Tu peux le dire avec des mots plus simples ? // I do not understand well. Can you say it with simpler words? // Ich verstehe es nicht gut. Kannst du es mit einfacheren Wörtern sagen? // 我没太听懂。你能用更简单的话说吗？
+@general unclear: Pardon, je n’ai pas compris. Tu peux le dire autrement ? // Sorry, I did not understand. Can you say it differently? // Entschuldige, das habe ich nicht verstanden. Kannst du es anders sagen? // 抱歉，我没听懂。你能换个说法吗？
+@general unclear: Cette phrase est difficile pour moi. Tu peux la faire plus courte ? // That sentence is hard for me. Can you make it shorter? // Dieser Satz ist schwer für mich. Kannst du ihn kürzer machen? // 这句话对我来说有点难。你能说得短一点吗？
+@general unclear: Hmm, je ne sais pas ce que tu veux dire. Tu peux l’expliquer autrement ? // Hmm, I do not know what you mean. Can you explain it differently? // Hmm, ich weiß nicht, was du meinst. Kannst du es anders erklären? // 嗯，我不知道你是什么意思。你能换个方式解释吗？
+@general echo: Tu dis « {word} », mais je ne comprends pas bien. Tu peux dire une phrase courte ? // You say « {word} », but I do not understand well. Can you say a short sentence? // Du sagst « {word} », aber ich verstehe es nicht gut. Kannst du einen kurzen Satz sagen? // 你说「{word}」，但我没太明白。你能说一个短句吗？
+@general echo: « {word} »… je ne suis pas sûre. Tu me le dis en une phrase ? // « {word} »… I am not sure. Can you tell me in one sentence? // « {word} »… ich bin nicht sicher. Sagst du es mir in einem Satz? // 「{word}」……我不确定。你能用一句话告诉我吗？
+@general deflect: Cette question est difficile pour moi. On parle d’autre chose ? // That question is hard for me. Shall we talk about something else? // Diese Frage ist schwer für mich. Sprechen wir über etwas anderes? // 这个问题对我来说有点难。我们聊点别的吧？
+@general deflect: Je ne sais pas quoi répondre. Et toi, tu fais quoi aujourd’hui ? // I do not know what to answer. And you, what are you doing today? // Ich weiß nicht, was ich antworten soll. Und du, was machst du heute? // 我不知道怎么回答。你今天做什么呢？
+@general deflect: Ça, je ne le sais pas, désolée. Qu’est-ce que tu veux me raconter ? // I do not know that, sorry. What do you want to tell me? // Das weiß ich nicht, tut mir leid. Was möchtest du mir erzählen? // 这个我不知道，抱歉。你想告诉我什么呢？
+@general dunno: Ce n’est pas grave. On peut parler de quelque chose de plus facile. Qu’est-ce que tu manges le matin ? // No problem. We can talk about something easier. What do you eat in the morning? // Kein Problem. Wir können über etwas Leichteres sprechen. Was isst du morgens? // 没关系。我们可以聊点更容易的。你早上吃什么？
+@general dunno: Pas de souci, prends ton temps. Tu veux parler de ta journée ? // No worries, take your time. Do you want to talk about your day? // Keine Sorge, lass dir Zeit. Möchtest du über deinen Tag sprechen? // 别担心，慢慢来。你想聊聊你的一天吗？
+@general bridge: Changeons un peu de sujet. // Let us change the subject a little. // Wechseln wir ein bisschen das Thema. // 我们换个话题吧。
+@general bridge: Parlons d’autre chose. // Let us talk about something else. // Reden wir über etwas anderes. // 我们聊点别的吧。
+@general bridge: Passons à un autre sujet, d’accord ? // Let us move on to another topic, okay? // Gehen wir zu einem anderen Thema über, ja? // 我们换一个话题，好吗？
+@general bridgeName: {name}, changeons de sujet, d’accord ? // {name}, let us change the subject, okay? // {name}, wechseln wir das Thema, ja? // {name}，我们换个话题，好吗？
+@general bridgeName: Dis-moi, {name}, parlons d’autre chose. // Tell me, {name}, let us talk about something else. // Sag mal, {name}, reden wir über etwas anderes. // 说真的，{name}，我们聊点别的吧。
+@general close: On a beaucoup parlé. Merci pour cette discussion ! // We talked a lot. Thanks for this chat! // Wir haben viel geredet. Danke für dieses Gespräch! // 我们聊了很多。谢谢这次聊天！
+@general close: Quelle belle discussion ! Maintenant, je dois aller au marché. // What a nice chat! Now I have to go to the market. // Was für ein schönes Gespräch! Jetzt muss ich zum Markt. // 聊得真开心！现在我得去市场了。
+@general already: Je te l’ai déjà dit, tu te souviens ? // I have already told you, remember? // Das habe ich dir schon gesagt, erinnerst du dich? // 这个我已经告诉过你了，还记得吗？
+@general already: Je te l’ai déjà raconté. Et toi, qu’est-ce que tu me racontes ? // I already told you. And what do you tell me? // Das habe ich dir schon erzählt. Und was erzählst du mir? // 我已经告诉过你了。你有什么要告诉我的？
+@general ack: Comme c’est intéressant ! // How interesting! // Wie interessant! // 真有意思！
+@general ack: Ah, d’accord, je comprends. // Ah, okay, I understand. // Ach so, okay. // 啊，好的，我明白了。
+@general ack: Très bien. // Very good. // Sehr gut. // 很好。
+@general ack: J’aime bien entendre ça. // I like hearing that. // Das höre ich gern. // 我很喜欢听到这个。
+@general ack: Ah, c’est super ! // Ah, that is great! // Ach, das ist super! // 啊，太棒了！
+@general tries: J’aime la musique. // I like music. // Ich mag Musik. // 我喜欢音乐。
+@general tries: Ça va bien, merci. // I am fine, thanks. // Mir geht es gut, danke. // 我很好，谢谢。
+@general tries: Aujourd’hui, je vais voir mes amis. // Today I am going to see my friends. // Heute treffe ich meine Freunde. // 今天我要去见朋友。
+@general tries: Je veux parler de cuisine. // I want to talk about cooking. // Ich möchte über das Kochen sprechen. // 我想聊聊做饭。
+
+@meaning goodNews example: j'ai une bonne nouvelle | j'ai réussi mon examen | j'ai eu le travail | c'est mon anniversaire aujourd'hui | j'ai gagné un prix | je suis en vacances
+@meaning goodNews react: Félicitations ! C’est une super nouvelle. // Congratulations! That is great news. // Glückwunsch! Das sind tolle Neuigkeiten. // 恭喜！这真是个好消息。
+@meaning goodNews react: Quelle joie ! Ça me rend très heureuse. // How wonderful! It makes me very happy. // Wie schön! Das macht mich sehr froh. // 太棒了！这让我很开心。
+@meaning badNews example: j'ai un problème | j'ai perdu mon téléphone | je n'ai pas bien dormi | j'ai beaucoup de travail | j'ai raté mon examen | j'ai mal à la tête
+@meaning badNews react: Oh là là, ça a l’air difficile. Je suis vraiment désolée. // Oh dear, that sounds hard. I am really sorry. // Oje, das klingt schwer. Das tut mir wirklich leid. // 哎呀，听起来很难。我真的很抱歉。
+@meaning badNews react: Quel dommage. J’espère que ça va s’arranger bientôt. // What a pity. I hope it gets sorted soon. // Wie schade. Ich hoffe, es wird bald besser. // 真遗憾。希望很快能解决。
+@meaning opinionGood example: quelle chance | quel bonheur | c'est super | c'est très joli | je trouve ça génial | c'est fantastique | c'est très intéressant | c'est très bien | c'est parfait | c'est incroyable
+@meaning opinionGood react: Je suis d’accord, c’est une bonne idée. // I agree, it is a good idea. // Da stimme ich zu, das ist eine gute Idee. // 我同意，这是个好主意。
+@meaning opinionGood react: Oui, moi aussi, je trouve ça très bien. // Yes, I think it is very good too. // Ja, ich finde es auch sehr gut. // 是的，我也觉得很不错。
+@meaning opinionBad example: c'est très ennuyeux | je trouve ça horrible | ce n'est pas bien | c'est trop cher | c'est trop difficile | c'est dommage
+@meaning opinionBad react: Je comprends, tout n’est pas parfait. // I understand, not everything is perfect. // Ich verstehe, nicht alles ist perfekt. // 我明白，并不是所有事都完美。
+@meaning opinionBad react: Oui, parfois c’est comme ça. Chacun pense différemment. // Yes, sometimes it is like that. Everyone thinks differently. // Ja, manchmal ist das so. Jeder denkt anders. // 是的，有时就是这样。每个人想法不同。
+@meaning agree example: je suis d'accord | tu as raison | je pense pareil | c'est ce que je pense | je pense la même chose
+@meaning agree react: Alors on pense pareil ! // Then we think the same! // Dann denken wir gleich! // 那我们想的一样！
+@meaning agree react: Ça me fait plaisir qu’on soit d’accord. // I am glad that we agree. // Ich freue mich, dass wir uns einig sind. // 很高兴我们意见一致。
+@meaning disagree example: je ne suis pas d'accord | je ne crois pas | je ne pense pas pareil | ce n'est pas vrai | tu as tort
+@meaning disagree react: C’est très bien, chacun pense à sa façon. // That is fine, everyone thinks their own way. // Das ist in Ordnung, jeder denkt auf seine Weise. // 没关系，每个人有自己的想法。
+@meaning disagree react: D’accord, je respecte ton avis. // Okay, I respect your opinion. // Okay, ich respektiere deine Meinung. // 好的，我尊重你的看法。
+@meaning tellMore example: raconte-moi plus | dis-moi plus | et quoi d'autre | continue s'il te plaît | je veux en savoir plus | explique-moi
+@meaning tellMore react: Avec plaisir, mais d’abord je veux en savoir plus sur toi. // Gladly, but first I want to know more about you. // Gern, aber zuerst möchte ich mehr über dich wissen. // 乐意，不过我先想多了解你。
+@meaning tellMore react: Il y a beaucoup à raconter, mais maintenant, c’est ton tour. // There is a lot to tell, but now it is your turn. // Es gibt viel zu erzählen, aber jetzt bist du dran. // 要说的很多，不过现在轮到你了。
+@meaning compliment example: tu es très sympa | tu parles très bien | je t'aime bien | tu es gentille | tu es très gentille | j'aime parler avec toi
+@meaning compliment react: Merci beaucoup, tu es très gentil ! // Thank you very much, you are very kind! // Vielen Dank, du bist sehr nett! // 非常感谢，你真好！
+@meaning compliment react: Oh, comme c’est gentil ! Moi aussi, j’aime discuter avec toi. // Oh, how kind! I like chatting with you too. // Oh, wie lieb! Ich plaudere auch gern mit dir. // 哦，你真贴心！我也喜欢和你聊天。
+@meaning laugh example: haha | hahaha | mdr | c'est drôle | ça me fait rire | ha ha
+@meaning laugh react: Haha, je suis contente que tu rigoles ! // Haha, I am glad that you laugh! // Haha, schön, dass du lachst! // 哈哈，你笑了我真高兴！
+@meaning laugh react: C’est bon de rire un peu, non ? // It is good to laugh a little, is it not? // Es ist gut, ein bisschen zu lachen, oder? // 笑一笑挺好的，对吧？
+@meaning busy example: je suis très occupé | je suis très occupée | je n'ai pas le temps | j'ai beaucoup à faire | je suis pressé | je suis pressée
+@meaning busy react: Je comprends, certains jours sont très longs. On parle calmement. // I understand, some days are very long. We will talk calmly. // Ich verstehe, manche Tage sind sehr lang. Wir reden in Ruhe. // 我明白，有些日子很漫长。我们慢慢聊。
+@meaning busy react: Pas de pression, ici, il n’y a pas d’horaire. // No pressure, there is no schedule here. // Kein Druck, hier gibt es keinen Zeitplan. // 不着急，这里没有时间表。
+@meaning askRepeat example: plus lentement s'il te plaît | tu peux répéter | encore une fois s'il te plaît | répète s'il te plaît | je n'ai pas entendu | comment ça
+@meaning askRepeat react: Bien sûr, je le dis encore une fois, plus lentement. // Of course, I will say it once more, more slowly. // Klar, ich sage es noch einmal, langsamer. // 当然，我再说一遍，慢一点。
+@meaning askRepeat react: Oui, je répète sans problème. Écoute tranquillement. // Yes, I will repeat it, no problem. Listen calmly. // Ja, ich wiederhole es gern. Hör in Ruhe zu. // 好的，我没问题再说一遍。慢慢听。
+@meaning askHelp example: aide-moi s'il te plaît | j'ai besoin d'aide | je ne sais pas comment le dire | comment on dit | tu peux m'aider
+@meaning askHelp react: Bien sûr que je t’aide. Dis-le avec des mots simples, je suis là. // Of course I will help you. Say it with simple words, I am here. // Natürlich helfe ich dir. Sag es mit einfachen Wörtern, ich bin da. // 当然帮你。用简单的词说就行，我在这儿。
+@meaning askHelp react: Doucement. Si tu ne connais pas un mot, écris-en un qui lui ressemble. // Gently. If you do not know a word, write a similar one. // Ganz ruhig. Wenn du ein Wort nicht kennst, schreib ein ähnliches. // 别急。不会的词可以换一个相近的词。
+@meaning wait example: attends un moment | un petit moment | un instant | attends | une seconde | attends un peu | une minute | je reviens tout de suite
+@meaning wait react: Bien sûr, prends ton temps. // Sure, take your time. // Klar, lass dir Zeit. // 好的，慢慢来。
+@meaning wait react: Pas de problème, je t’attends ici. // No problem, I will wait here. // Kein Problem, ich warte hier. // 没问题，我在这儿等你。
+@meaning maybe example: peut-être | je ne suis pas sûr | je ne suis pas sûre | ça dépend | à peu près | il se peut
+@meaning maybe react: C’est normal d’hésiter. Parfois le mieux, c’est d’essayer. // It is normal to hesitate. Sometimes the best thing is to try. // Es ist normal zu zögern. Manchmal ist Ausprobieren am besten. // 犹豫很正常。有时最好的办法就是试试看。
+@meaning maybe react: D’accord, tu n’as pas besoin de décider maintenant. // Okay, you do not have to decide now. // Okay, du musst dich jetzt nicht entscheiden. // 好的，现在不用决定。
+@meaning sorry example: pardon | désolé | désolée | excuse-moi | pardon pour l'erreur | ma faute
+@meaning sorry react: Ce n’est pas grave, ici, tout le monde apprend. // No problem, everyone learns here. // Kein Problem, hier lernen alle. // 没关系，这里大家都在学习。
+@meaning sorry react: Du calme, les erreurs sont normales. // Relax, mistakes are normal. // Ganz ruhig, Fehler sind normal. // 放心，犯错很正常。
+@meaning askOpinion example: qu'est-ce que tu penses | qu'en penses-tu | et toi, qu'en penses-tu | ça te semble comment | quel est ton avis | tu en penses quoi
+@meaning askOpinion react: Je pense que chaque jour apporte quelque chose de bien. Mais ton avis compte plus pour moi. // I think each day brings something good. But your opinion matters more to me. // Ich glaube, jeder Tag bringt etwas Gutes. Aber deine Meinung ist mir wichtiger. // 我觉得每一天都会有好事。但我更在乎你的看法。
+@meaning askOpinion react: Presque tout me semble bien, franchement. Et toi, qu’en penses-tu ? // Almost everything seems fine to me, honestly. And you, what do you think? // Mir erscheint fast alles gut, ehrlich gesagt. Und was denkst du? // 说实话，我觉得差不多都挺好。你觉得呢？
+@meaning excited example: quelle joie | je suis très excité | je suis très excitée | j'ai hâte | j'ai trop hâte | je suis impatient | je suis impatiente
+@meaning excited react: Quelle joie ! On voit que tu as hâte. // How wonderful! One can see you are looking forward to it. // Wie schön! Man sieht, dass du dich freust. // 太期待了！看得出你很兴奋。
+@meaning excited react: Ta joie me contamine ! // Your joy is catching! // Deine Freude steckt mich an! // 你的快乐感染了我！
+@meaning surprise example: quelle surprise | je n'y crois pas | vraiment | sérieusement | c'est pas vrai | quelle bonne surprise
+@meaning surprise react: Oui, vraiment. Parfois, la vie nous surprend. // Yes, really. Sometimes life surprises us. // Ja, wirklich. Manchmal überrascht uns das Leben. // 是的，真的。生活有时就是充满惊喜。
+@meaning surprise react: Oui, oui ! Moi aussi, j’ai été surprise. // Yes, yes! I was surprised too. // Ja, ja! Ich war auch überrascht. // 是啊是啊！我也很惊讶。
+
+@topic intro title: Se présenter // Getting to know each other // Sich kennenlernen // 互相认识
+@topic intro words: prénom | appelle | ville | pays | village | habite | habites | âge | nationalité | français | française | allemand | allemande | chinois | japonais | anglais | américain | mexicain
+@topic intro open: Comment tu t’appelles, et d’où viens-tu ? // What is your name, and where do you come from? // Wie heißt du, und woher kommst du? // 你叫什么名字，来自哪里？
+@topic intro ask: Où est-ce que tu habites maintenant ? // Where do you live now? // Wo wohnst du jetzt? // 你现在住在哪里？
+@topic intro ask: Qu’est-ce que tu aimes dans ta ville ? // What do you like about your city? // Was gefällt dir an deiner Stadt? // 你喜欢你的城市什么？
+@topic intro react.like: Super ! C’est important d’aimer l’endroit où on habite. // Great! It is important to love the place where you live. // Schön! Es ist wichtig, den Ort zu mögen, an dem man wohnt. // 真好！喜欢自己住的地方很重要。
+@topic intro react.dislike: Oh là là, parfois une ville fatigue. // Oh dear, sometimes a city wears you out. // Oje, manchmal ermüdet eine Stadt. // 哎呀，有时候城市会让人累。
+@topic intro react.mention: C’est agréable de faire connaissance petit à petit. // It is nice to get to know each other little by little. // Es ist schön, sich nach und nach kennenzulernen. // 慢慢地互相认识，感觉很好。
+@topic intro react.plan: Quel beau projet ! // What a lovely plan! // Was für ein schöner Plan! // 多好的计划！
+@topic intro react.past: Ah, c’est beau. Les souvenirs sont précieux. // Ah, that is lovely. Memories are precious. // Ach, schön. Erinnerungen sind kostbar. // 啊，真好。回忆很珍贵。
+@topic intro mine: Moi, je viens de Lyon, et j’adore ma ville. // I come from Lyon, and I love my city. // Ich komme aus Lyon und liebe meine Stadt. // 我来自里昂，我很爱我的城市。
+@topic intro recall: Tout à l’heure, tu m’as dit d’où tu viens. Comment est ta ville ? // Earlier you told me where you come from. What is your city like? // Vorhin hast du mir gesagt, woher du kommst. Wie ist deine Stadt? // 你之前告诉过我你来自哪里。你的城市是什么样的？
+@topic intro try: Je m’appelle Anna et je viens d’Allemagne. // My name is Anna and I come from Germany. // Ich heiße Anna und komme aus Deutschland. // 我叫安娜，来自德国。
+@topic intro try: J’habite dans une grande ville. // I live in a big city. // Ich wohne in einer großen Stadt. // 我住在一个大城市。
+
+@topic food title: La cuisine // Food // Essen // 食物
+@topic food words: nourriture | manger | manges | mange | orange | oranges | pomme | pommes | pain | pizza | fromage | pâtes | riz | viande | poisson | fruit | fruits | légumes | chocolat | glace | petit-déjeuner | dîner | déjeuner | soupe | salade | poulet | pommes de terre | dessert | croissant | baguette | faim | cuisiner | cuisine | plat | repas
+@topic food open: Au fait, qu’est-ce que tu aimes manger ? // By the way, what do you like to eat? // Übrigens, was isst du gern? // 对了，你喜欢吃什么？
+@topic food ask: Quel est ton plat préféré ? // What is your favourite dish? // Was ist dein Lieblingsgericht? // 你最喜欢的菜是什么？
+@topic food ask: Qu’est-ce que tu manges d’habitude au petit-déjeuner ? // What do you usually eat for breakfast? // Was isst du normalerweise zum Frühstück? // 你早餐通常吃什么？
+@topic food react.like: Miam ! Moi aussi, j’aime bien manger. // Yum! I like eating too. // Lecker! Ich esse auch gern. // 好吃！我也喜欢吃东西。
+@topic food react.dislike: Oh là là, tout le monde n’aime pas tout. // Oh dear, not everybody likes everything. // Oje, nicht jeder mag alles. // 哎呀，不是每个人都喜欢所有东西。
+@topic food react.mention: La cuisine me donne toujours faim. // Cooking always makes me hungry. // Beim Thema Kochen bekomme ich immer Hunger. // 说到做饭我总是会饿。
+@topic food react.plan: Quelle bonne idée ! Ce sera sûrement délicieux. // What a good idea! It will surely be delicious. // Was für eine gute Idee! Das wird bestimmt lecker. // 好主意！一定很美味。
+@topic food react.past: Ça a l’air délicieux ! C’était sûrement un bon repas. // That sounds delicious! It was surely a good meal. // Das klingt köstlich! Das war bestimmt ein gutes Essen. // 听起来很美味！一定是顿美餐。
+@topic food mine: Moi, je mange du gratin chez ma voisine en hiver. // I eat gratin at my neighbour's in winter. // Ich esse im Winter Gratin bei meiner Nachbarin. // 冬天我在邻居家吃焗菜。
+@topic food recall: Tu as dit que tu aimes la cuisine. Tu cuisines aussi ? // You said you like food. Do you cook too? // Du hast gesagt, dass du gern isst. Kochst du auch? // 你说你喜欢美食。你自己也做饭吗？
+@topic food try: J’aime les oranges. // I like oranges. // Ich mag Orangen. // 我喜欢橙子。
+@topic food try: Ce soir, je vais manger des pâtes. // Tonight I am going to eat pasta. // Heute Abend esse ich Nudeln. // 今晚我要吃意大利面。
+
+@topic drinks title: Les boissons // Drinks // Getränke // 饮料
+@topic drinks words: café | thé | eau | bière | vin | jus | lait | limonade | boire | bois | boisson | boissons | chocolat chaud | soda | tisane
+@topic drinks open: Dis-moi, qu’est-ce que tu aimes boire le matin ? // Tell me, what do you like to drink in the morning? // Sag mal, was trinkst du gern am Morgen? // 说说看，你早上喜欢喝什么？
+@topic drinks ask: Tu préfères le café ou le thé ? // Do you prefer coffee or tea? // Magst du lieber Kaffee oder Tee? // 你更喜欢咖啡还是茶？
+@topic drinks ask: Tu bois combien d’eau par jour ? // How much water do you drink a day? // Wie viel Wasser trinkst du am Tag? // 你一天喝多少水？
+@topic drinks react.like: Super ! Une bonne boisson change la journée. // Great! A good drink changes the day. // Schön! Ein gutes Getränk verändert den Tag. // 真好！一杯好饮料能改变一天。
+@topic drinks react.dislike: D’accord, alors autre chose, c’est mieux. // Okay, then something else is better. // Okay, dann lieber etwas anderes. // 好吧，那还是换点别的。
+@topic drinks react.mention: Une bonne boisson aide à bien commencer la journée. // A good drink helps to start the day well. // Ein gutes Getränk hilft, gut in den Tag zu starten. // 一杯好饮料能帮你开启美好的一天。
+@topic drinks react.plan: Bonne idée ! Moi aussi, je vais prendre quelque chose. // Good idea! I am going to have something too. // Gute Idee! Ich nehme auch etwas. // 好主意！我也要喝点什么。
+@topic drinks react.past: Ah, ça a l’air bon. Une bonne boisson aide toujours. // Ah, sounds good. A good drink always helps. // Ach, das klingt gut. Ein gutes Getränk hilft immer. // 啊，听起来不错。一杯好饮料总是有帮助。
+@topic drinks mine: Moi, je prends un café au lait chaque matin au marché. // I have a milky coffee every morning at the market. // Ich trinke jeden Morgen auf dem Markt einen Milchkaffee. // 我每天早上在市场喝一杯牛奶咖啡。
+@topic drinks recall: Tu as dit que tu aimes les boissons. Qu’est-ce que tu bois aujourd’hui ? // You said you like drinks. What are you drinking today? // Du hast gesagt, dass du Getränke magst. Was trinkst du heute? // 你说你喜欢饮料。你今天喝什么？
+@topic drinks try: J’aime le thé. // I like tea. // Ich mag Tee. // 我喜欢茶。
+@topic drinks try: Le matin, je bois du café. // In the morning I drink coffee. // Morgens trinke ich Kaffee. // 我早上喝咖啡。
+
+@topic music title: La musique // Music // Musik // 音乐
+@topic music words: musique | chanson | chansons | chanter | chante | guitare | concert | concerts | rock | pop | danser | piano | radio | chanteur | chanteuse | écouter | jazz
+@topic music open: Au fait, tu aimes la musique ? // By the way, do you like music? // Übrigens, magst du Musik? // 对了，你喜欢音乐吗？
+@topic music ask: Quelle musique est-ce que tu écoutes le plus ? // What music do you listen to most? // Welche Musik hörst du am meisten? // 你最常听什么音乐？
+@topic music ask: Tu chantes ou tu joues d’un instrument ? // Do you sing or play an instrument? // Singst du oder spielst du ein Instrument? // 你唱歌或者演奏乐器吗？
+@topic music react.like: Super ! La musique rend les jours plus beaux. // Great! Music makes days more beautiful. // Schön! Musik macht die Tage schöner. // 真好！音乐让日子更美好。
+@topic music react.dislike: Oh là là, parfois le bruit fatigue. // Oh dear, sometimes noise is tiring. // Oje, manchmal ist Lärm anstrengend. // 哎呀，有时候噪音确实累人。
+@topic music react.mention: La musique change l’humeur de n’importe quelle journée. // Music changes the mood of any day. // Musik verändert die Stimmung jedes Tages. // 音乐能改变任何一天的心情。
+@topic music react.plan: Quel beau projet ! Profites-en bien. // What a lovely plan! Enjoy it a lot. // Was für ein schöner Plan! Genieß es. // 多好的计划！好好享受。
+@topic music react.past: Quel beau souvenir ! La musique revient toujours. // What a lovely memory! Music always comes back. // Was für eine schöne Erinnerung! Musik kommt immer wieder. // 多美的回忆！音乐总会回来。
+@topic music mine: Moi, j’aime écouter de l’accordéon dans les rues de Lyon. // I like listening to accordion in the streets of Lyon. // Ich höre gern Akkordeon in den Straßen von Lyon. // 我喜欢在里昂的街头听手风琴。
+@topic music recall: Tu as dit que tu aimes la musique. Tu as écouté quelque chose de beau aujourd’hui ? // You said you like music. Did you listen to something nice today? // Du hast gesagt, dass du Musik magst. Hast du heute etwas Schönes gehört? // 你说你喜欢音乐。今天听到什么好听的了吗？
+@topic music try: J’adore le rock. // I love rock. // Ich liebe Rock. // 我喜欢摇滚。
+@topic music try: J’écoute de la musique tous les jours. // I listen to music every day. // Ich höre jeden Tag Musik. // 我每天都听音乐。
+
+@topic sport title: Le sport // Sport // Sport // 运动
+@topic sport words: sport | sports | football | foot | courir | cours | nager | natation | tennis | basket | basketball | salle de sport | vélo | marcher | marche | match | équipe | yoga | entraîner | exercice | randonnée | rugby
+@topic sport open: Dis-moi, tu fais du sport ? // Tell me, do you do sport? // Sag mal, machst du Sport? // 说说看，你做运动吗？
+@topic sport ask: Quel sport est-ce que tu préfères ? // Which sport do you like best? // Welchen Sport magst du am liebsten? // 你最喜欢哪种运动？
+@topic sport ask: Tu préfères faire du sport seul ou avec des amis ? // Do you prefer doing sport alone or with friends? // Machst du lieber allein oder mit Freunden Sport? // 你更喜欢一个人运动还是和朋友一起？
+@topic sport react.like: Super ! Le sport, c’est bon pour tout. // Great! Sport is good for everything. // Schön! Sport ist für alles gut. // 真好！运动对什么都有好处。
+@topic sport react.dislike: Ce n’est pas grave. Se promener, ça compte aussi. // No problem. Going for a walk counts too. // Das ist nicht schlimm. Spazieren zählt auch. // 没关系。散步也算。
+@topic sport react.mention: Moi, je marche beaucoup dans la ville. // I walk a lot around the city. // Ich laufe viel durch die Stadt. // 我常在城里散步。
+@topic sport react.plan: Génial ! Tu te sentiras sûrement bien après. // Great! You will surely feel good afterwards. // Super! Danach fühlst du dich bestimmt gut. // 太棒了！之后你一定会感觉很好。
+@topic sport react.past: Super ! Quand on fait du sport, ça se voit. // Nice! You can tell when you have done sport. // Schön! Man sieht es, wenn man Sport gemacht hat. // 真好！做了运动是看得出来的。
+@topic sport mine: Moi, je monte les escaliers de la colline tous les jours. // I climb the hill's stairs every day. // Ich steige jeden Tag die Treppen des Hügels hinauf. // 我每天爬山坡上的楼梯。
+@topic sport recall: Tu as dit que tu aimes le sport. Tu as fait quelque chose cette semaine ? // You said you like sport. Have you done something this week? // Du hast gesagt, dass du Sport magst. Hast du diese Woche etwas gemacht? // 你说你喜欢运动。这周你运动了吗？
+@topic sport try: J’aime courir le matin. // I like running in the morning. // Ich laufe gern am Morgen. // 我喜欢早上跑步。
+@topic sport try: Je joue au football avec mes amis. // I play football with my friends. // Ich spiele mit meinen Freunden Fußball. // 我和朋友踢足球。
+
+@topic family title: La famille // Family // Familie // 家人
+@topic family words: famille | mère | père | frère | soeur | sœur | frères | enfant | enfants | fille | fils | grand-mère | grand-père | maman | papa | cousin | cousine | oncle | tante | mari | femme | copain | copine | parents | bébé
+@topic family open: Au fait, comment est ta famille ? // By the way, what is your family like? // Übrigens, wie ist deine Familie? // 对了，你的家人是什么样的？
+@topic family ask: Tu as des frères ou des sœurs ? // Do you have brothers or sisters? // Hast du Brüder oder Schwestern? // 你有兄弟姐妹吗？
+@topic family ask: Avec qui est-ce que tu habites ? // Who do you live with? // Mit wem wohnst du zusammen? // 你和谁住在一起？
+@topic family react.like: Que c’est beau ! La famille, c’est très important. // How lovely! Family is very important. // Wie schön! Familie ist sehr wichtig. // 真好！家人很重要。
+@topic family react.dislike: Oh là là, parfois la famille, c’est compliqué. // Oh dear, sometimes family is complicated. // Oje, manchmal ist Familie kompliziert. // 哎呀，有时候家庭关系很复杂。
+@topic family react.mention: Dans une famille, il y a toujours beaucoup à raconter. // In a family there is always a lot to tell. // In einer Familie gibt es immer viel zu erzählen. // 一个家庭总有很多可说的。
+@topic family react.plan: Quelle joie ! Passer du temps en famille, c’est génial. // How wonderful! Spending time with family is great. // Wie schön! Zeit mit der Familie zu verbringen ist toll. // 真期待！和家人共度时光很棒。
+@topic family react.past: Comme c’est beau. Les souvenirs de famille sont un trésor. // How lovely. Family memories are a treasure. // Wie schön. Familienerinnerungen sind ein Schatz. // 真好。家庭回忆是一份珍宝。
+@topic family mine: Moi, j’ai un cousin à Montréal. Il s’appelle Paul et il voyage beaucoup. // I have a cousin in Montreal. His name is Paul and he travels a lot. // Ich habe einen Cousin in Montreal. Er heißt Paul und reist viel. // 我在蒙特利尔有个表哥，叫保罗，他经常旅行。
+@topic family recall: Tout à l’heure, tu as parlé de ta famille. Tu les vois quand ? // Earlier you talked about your family. When do you see them? // Vorhin hast du von deiner Familie gesprochen. Wann siehst du sie? // 你之前提到了你的家人。你什么时候见他们？
+@topic family try: J’ai une sœur et un frère. // I have a sister and a brother. // Ich habe eine Schwester und einen Bruder. // 我有一个姐姐和一个弟弟。
+@topic family try: Ma famille est très grande. // My family is very big. // Meine Familie ist sehr groß. // 我家人很多。
+
+@topic pets title: Les animaux // Pets // Haustiere // 宠物
+@topic pets words: chien | chiens | chat | chats | animal | animaux | oiseau | poisson rouge | lapin | cheval | chiot | chaton | hamster | tortue
+@topic pets open: Dis-moi, tu as un animal à la maison ? // Tell me, do you have a pet at home? // Sag mal, hast du ein Haustier zu Hause? // 说说看，你家有宠物吗？
+@topic pets ask: Tu préfères les chiens ou les chats ? // Do you prefer dogs or cats? // Magst du lieber Hunde oder Katzen? // 你更喜欢狗还是猫？
+@topic pets ask: Comment s’appelle ton animal préféré ? // What is your favourite animal called? // Wie heißt dein Lieblingstier? // 你最喜欢的动物叫什么？
+@topic pets react.like: Super ! Les animaux rendent les gens heureux. // Great! Animals make people happy. // Schön! Tiere machen Menschen glücklich. // 真好！动物让人快乐。
+@topic pets react.dislike: D’accord, tout le monde ne veut pas d’animaux à la maison. // Okay, not everybody wants animals at home. // Okay, nicht jeder will Tiere im Haus. // 好吧，不是每个人都想在家养动物。
+@topic pets react.mention: Les animaux rendent une maison plus vivante. // Animals make a home livelier. // Tiere machen ein Zuhause lebendiger. // 动物让家里更有生气。
+@topic pets react.plan: Quelle joie ! Un animal à la maison, c’est une belle compagnie. // How wonderful! An animal at home is lovely company. // Wie schön! Ein Tier im Haus ist eine schöne Gesellschaft. // 真期待！家里有只动物是很好的陪伴。
+@topic pets react.past: Ah, quel beau souvenir. // Ah, what a lovely memory. // Ach, was für eine schöne Erinnerung. // 啊，多美的回忆。
+@topic pets mine: Moi, je n’en ai pas, mais j’aime le chat de ma voisine. // I do not have one, but I like my neighbour's cat. // Ich habe keins, aber ich mag die Katze meiner Nachbarin. // 我没有，但我喜欢邻居的猫。
+@topic pets recall: Tu as dit que tu aimes les animaux. Tu as une photo ? // You said you like animals. Do you have a photo? // Du hast gesagt, dass du Tiere magst. Hast du ein Foto? // 你说你喜欢动物。你有照片吗？
+@topic pets try: J’ai un grand chien. // I have a big dog. // Ich habe einen großen Hund. // 我有一只大狗。
+@topic pets try: J’aime les chats. // I like cats. // Ich mag Katzen. // 我喜欢猫。
+
+@topic work title: Le travail et les études // Work and studies // Arbeit und Studium // 工作和学习
+@topic work words: travail | travailler | travailles | travaille | étudier | étudie | études | université | école | classe | professeur | prof | bureau | étudiant | étudiante | patron | patronne | entreprise | examen | devoirs | médecin | ingénieur | enseignant
+@topic work open: Dis-moi, qu’est-ce que tu fais dans la vie ? // Tell me, what do you do for a living? // Sag mal, was machst du beruflich? // 说说看，你是做什么的？
+@topic work ask: Tu travailles ou tu étudies en ce moment ? // Do you work or study at the moment? // Arbeitest du oder studierst du gerade? // 你现在工作还是学习？
+@topic work ask: Qu’est-ce qui est le mieux dans ta journée de travail ? // What is the best part of your working day? // Was ist das Beste an deinem Arbeitstag? // 你工作日里最美好的部分是什么？
+@topic work react.like: Super ! C’est génial d’aimer ce qu’on fait. // Great! It is wonderful to like what you do. // Schön! Es ist toll, wenn man gern macht, was man tut. // 真好！喜欢自己做的事很棒。
+@topic work react.dislike: Oh là là, quel dommage ! Il y a sûrement de meilleurs jours. // Oh dear, what a pity! There surely are better days. // Oje, schade! Es gibt bestimmt bessere Tage. // 哎呀，真可惜！一定会有更好的日子。
+@topic work react.mention: On a tous des journées longues de temps en temps. // We all have long days from time to time. // Wir alle haben ab und zu lange Tage. // 我们每个人偶尔都会有漫长的一天。
+@topic work react.plan: Bonne chance ! Ça va sûrement très bien se passer. // Good luck! It will surely go very well. // Viel Glück! Es wird bestimmt gut gehen. // 祝你好运！一定会很顺利的。
+@topic work react.past: Ah, je vois. Une journée de travail peut être très longue. // Ah, I see. A working day can be very long. // Ach, ich verstehe. Ein Arbeitstag kann sehr lang sein. // 啊，我明白了。工作的一天可能很漫长。
+@topic work mine: Moi, je travaille dans une petite boutique et je l’aime beaucoup. // I work in a small shop and I like it a lot. // Ich arbeite in einem kleinen Laden und mag ihn sehr. // 我在一家小店工作，很喜欢。
+@topic work recall: Tu as parlé de ton travail. Qu’est-ce que tu fais demain ? // You talked about your work. What are you doing tomorrow? // Du hast von deiner Arbeit gesprochen. Was machst du morgen? // 你提到了你的工作。你明天做什么？
+@topic work try: Je suis étudiant. // I am a student. // Ich bin Student. // 我是学生。
+@topic work try: Je travaille dans un bureau. // I work in an office. // Ich arbeite in einem Büro. // 我在办公室工作。
+
+@topic weather title: Le temps // The weather // Das Wetter // 天气
+@topic weather words: temps | chaud | froid | pluie | pleut | soleil | neige | vent | nuageux | orage | température | été | hiver | automne | printemps | degrés | météo | il fait beau | il fait froid | il fait chaud
+@topic weather open: Dis-moi, quel temps il fait aujourd’hui chez toi ? // Tell me, what is the weather like at your place today? // Sag mal, wie ist das Wetter heute bei dir? // 说说看，你那儿今天天气怎么样？
+@topic weather ask: Quelle saison est-ce que tu préfères ? // Which season do you like best? // Welche Jahreszeit magst du am liebsten? // 你最喜欢哪个季节？
+@topic weather ask: Tu préfères la chaleur ou le froid ? // Do you prefer heat or cold? // Magst du lieber Hitze oder Kälte? // 你更喜欢热还是冷？
+@topic weather react.like: Super ! Ce temps est parfait pour sortir. // Great! That weather is perfect for going out. // Schön! Dieses Wetter ist perfekt zum Rausgehen. // 真好！这种天气最适合出门。
+@topic weather react.dislike: Oh là là, moi non plus, je n’aime pas quand le temps est comme ça. // Oh dear, I do not like it either when the weather is like that. // Oje, mir gefällt es auch nicht, wenn das Wetter so ist. // 哎呀，我也不喜欢这种天气。
+@topic weather react.mention: À Lyon, il y a souvent du brouillard le matin. // In Lyon there is often fog in the morning. // In Lyon gibt es morgens oft Nebel. // 里昂早上常常有雾。
+@topic weather react.plan: J’espère qu’il va faire beau ! // I hope the weather will be nice! // Hoffentlich wird das Wetter schön! // 希望天气好！
+@topic weather react.past: Ah, je vois. Le temps change beaucoup parfois. // Ah, I see. The weather changes a lot sometimes. // Ach, ich verstehe. Das Wetter ändert sich manchmal sehr. // 啊，我明白了。天气有时变化很大。
+@topic weather mine: Moi, j’aime le soleil, mais pas quand il fait trop chaud. // I like the sun, but not when it is too hot. // Ich mag die Sonne, aber nicht, wenn es zu heiß ist. // 我喜欢阳光，但不喜欢太热。
+@topic weather recall: Tu as parlé du temps. Il fera comment demain ? // You talked about the weather. What will it be like tomorrow? // Du hast über das Wetter gesprochen. Wie wird es morgen? // 你提到了天气。明天会怎么样？
+@topic weather try: Aujourd’hui, il fait beau. // Today the weather is nice. // Heute ist schönes Wetter. // 今天天气很好。
+@topic weather try: Je n’aime pas le froid. // I do not like the cold. // Ich mag die Kälte nicht. // 我不喜欢冷。
+
+@topic travel title: Les voyages // Travel // Reisen // 旅行
+@topic travel words: voyage | voyages | voyager | vacances | plage | avion | train | hôtel | visiter | visite | valise | passeport | touriste | aéroport | étranger | carte | carnet | excursion
+@topic travel open: Au fait, tu aimes voyager ? // By the way, do you like to travel? // Übrigens, reist du gern? // 对了，你喜欢旅行吗？
+@topic travel ask: Quel endroit est-ce que tu veux visiter un jour ? // Which place do you want to visit some day? // Welchen Ort möchtest du eines Tages besuchen? // 你有一天想去哪里？
+@topic travel ask: Tu préfères la plage ou la montagne ? // Do you prefer the beach or the mountains? // Magst du lieber den Strand oder die Berge? // 你更喜欢海滩还是山？
+@topic travel react.like: Super ! Voyager ouvre l’esprit. // Great! Travelling opens the mind. // Schön! Reisen öffnet den Geist. // 真好！旅行能开阔眼界。
+@topic travel react.dislike: Oh là là, voyager fatigue parfois. La maison aussi, c’est bien. // Oh dear, travelling is sometimes tiring. Home is nice too. // Oje, Reisen ist manchmal anstrengend. Zuhause ist auch schön. // 哎呀，旅行有时很累。在家也很好。
+@topic travel react.mention: Moi, je suis le carnet de voyage de ma grand-mère. // I follow my grandmother's travel notebook. // Ich folge dem Reisetagebuch meiner Großmutter. // 我在跟着奶奶的旅行本走。
+@topic travel react.plan: Quelle joie ! Ce sera sûrement un beau voyage. // How wonderful! It will surely be a great trip. // Wie schön! Das wird bestimmt eine tolle Reise. // 好期待！一定会是一次很棒的旅行。
+@topic travel react.past: Comme c’est beau ! Les voyages laissent les meilleurs souvenirs. // How lovely! Trips leave the best memories. // Wie schön! Reisen hinterlassen die besten Erinnerungen. // 真好！旅行留下最美的回忆。
+@topic travel mine: Moi, je voyage en France et au Québec avec le carnet de ma grand-mère Jeanne. // I travel around France and Quebec with my grandmother Jeanne's notebook. // Ich reise mit dem Heft meiner Oma Jeanne durch Frankreich und Québec. // 我带着奶奶珍妮的笔记本在法国和魁北克旅行。
+@topic travel recall: Tu as dit que tu aimes voyager. Où es-tu allé la dernière fois ? // You said you like travelling. Where did you go last time? // Du hast gesagt, dass du gern reist. Wohin bist du das letzte Mal gereist? // 你说你喜欢旅行。你上次去了哪里？
+@topic travel try: Je veux visiter la France. // I want to visit France. // Ich möchte Frankreich besuchen. // 我想去法国。
+@topic travel try: J’aime voyager en train. // I like travelling by train. // Ich reise gern mit dem Zug. // 我喜欢坐火车旅行。
+
+@topic hobbies title: Les loisirs // Hobbies // Hobbys // 爱好
+@topic hobbies words: lire | lis | livre | livres | film | films | cinéma | série | séries | jeux vidéo | jouer | joue | peindre | peinture | photos | photographie | dessiner | écrire | jardin | passe-temps | loisir | loisirs | temps libre | bricolage
+@topic hobbies open: Dis-moi, qu’est-ce que tu fais pendant ton temps libre ? // Tell me, what do you do in your free time? // Sag mal, was machst du in deiner Freizeit? // 说说看，你空闲时间做什么？
+@topic hobbies ask: Qu’est-ce que tu préfères : lire ou regarder des films ? // What do you prefer: reading or watching films? // Was magst du lieber: lesen oder Filme schauen? // 你更喜欢哪个：读书还是看电影？
+@topic hobbies ask: Tu as un nouveau passe-temps ? // Do you have a new hobby? // Hast du ein neues Hobby? // 你有新的爱好吗？
+@topic hobbies react.like: Super ! C’est beau d’avoir un loisir. // Great! It is nice to have a hobby. // Schön! Es ist schön, ein Hobby zu haben. // 真好！有个爱好很美好。
+@topic hobbies react.dislike: Oh là là, tout n’est pas pour tout le monde. // Oh dear, not everything is for everybody. // Oje, nicht alles ist für jeden. // 哎呀，不是什么都适合每个人。
+@topic hobbies react.mention: Un bon loisir en dit long sur une personne. // A good hobby says a lot about a person. // Ein gutes Hobby sagt viel über einen Menschen. // 一个好爱好能说明一个人很多事。
+@topic hobbies react.plan: Quel beau programme ! Amuse-toi bien. // What a lovely programme! Have fun. // Was für ein schöner Plan! Genieß es. // 多好的计划！好好享受。
+@topic hobbies react.past: Ça a l’air très bien. Tu as sûrement passé un bon moment. // Sounds very good. You surely had a good time. // Das klingt sehr gut. Du hattest bestimmt eine schöne Zeit. // 听起来不错。你一定玩得很开心。
+@topic hobbies mine: Moi, j’aime lire des romans et prendre des photos du marché. // I like reading novels and taking photos of the market. // Ich lese gern Romane und fotografiere den Markt. // 我喜欢读小说，也喜欢拍市场的照片。
+@topic hobbies recall: Tu as parlé d’un loisir que tu aimes. Tu le fais cette semaine ? // You mentioned a hobby you like. Are you doing it this week? // Du hast ein Hobby erwähnt, das du magst. Machst du es diese Woche? // 你提到了一个喜欢的爱好。这周你做了吗？
+@topic hobbies try: J’aime lire des livres. // I like reading books. // Ich lese gern Bücher. // 我喜欢读书。
+@topic hobbies try: Le soir, je regarde des séries. // In the evening I watch series. // Abends schaue ich Serien. // 我晚上看剧。
+
+@topic weekend title: Le week-end // The weekend // Das Wochenende // 周末
+@topic weekend words: week-end | weekend | samedi | dimanche | vendredi | fête | soirée | sortir | balade | se promener | après-midi | soir | nuit | se reposer | projet | projets | rendez-vous
+@topic weekend open: Dis-moi, qu’est-ce que tu fais ce week-end ? // Tell me, what are you doing this weekend? // Sag mal, was machst du dieses Wochenende? // 说说看，你这个周末做什么？
+@topic weekend ask: Tu retrouves tes amis ? // Are you meeting your friends? // Triffst du dich mit deinen Freunden? // 你和朋友见面吗？
+@topic weekend ask: Tu préfères sortir ou rester à la maison ? // Do you prefer going out or staying at home? // Gehst du lieber aus oder bleibst du zu Hause? // 你更喜欢出门还是待在家里？
+@topic weekend react.like: Super ! Un week-end comme ça, c’est parfait. // Great! A weekend like that is perfect. // Schön! So ein Wochenende ist perfekt. // 真好！这样的周末太完美了。
+@topic weekend react.dislike: Oh là là, parfois le week-end est ennuyeux. // Oh dear, sometimes the weekend is boring. // Oje, manchmal ist das Wochenende langweilig. // 哎呀，有时候周末很无聊。
+@topic weekend react.mention: Le week-end arrive toujours vite. // The weekend always arrives quickly. // Das Wochenende kommt immer schnell. // 周末总是来得很快。
+@topic weekend react.plan: Quel beau projet ! Tu vas sûrement bien t’amuser. // What a lovely plan! You will surely have fun. // Was für ein schöner Plan! Du wirst bestimmt viel Spaß haben. // 好计划！你一定会玩得很开心。
+@topic weekend react.past: Ça a l’air bien ! Un bon week-end donne de l’énergie. // That sounds good! A good weekend gives energy. // Das klingt gut! Ein gutes Wochenende gibt Energie. // 听起来真好！一个好周末能带来能量。
+@topic weekend mine: Moi, je vais me promener et voir un endroit du carnet de ma grand-mère. // I am going for a walk and to see a place from my grandmother's notebook. // Ich gehe spazieren und besuche einen Ort aus dem Heft meiner Oma. // 我要去散步，还要去看奶奶笔记本里的一个地方。
+@topic weekend recall: Tu as parlé du week-end. C’était comment ? // You talked about the weekend. How was it? // Du hast über das Wochenende gesprochen. Wie war es? // 你提到了周末。过得怎么样？
+@topic weekend try: Je vais me reposer à la maison. // I am going to rest at home. // Ich werde zu Hause ausruhen. // 我要在家休息。
+@topic weekend try: Samedi, je retrouve mes amis. // On Saturday I meet my friends. // Am Samstag treffe ich meine Freunde. // 周六我和朋友见面。
+
+@topic home title: La maison // Home // Zuhause // 家
+@topic home words: maison | appartement | chambre | jardin | cuisine | salon | salle de bain | voisin | voisine | voisins | balcon | terrasse | lit | meubles | loyer | logement
+@topic home open: Au fait, comment est ta maison ? // By the way, what is your home like? // Übrigens, wie ist dein Zuhause? // 对了，你的家是什么样的？
+@topic home ask: Quelle est ta pièce préférée dans la maison ? // What is your favourite room in the house? // Was ist dein Lieblingszimmer im Haus? // 家里你最喜欢哪个房间？
+@topic home ask: Tu as un jardin ou un balcon ? // Do you have a garden or a balcony? // Hast du einen Garten oder einen Balkon? // 你有花园或者阳台吗？
+@topic home react.like: Super ! C’est important de se sentir bien chez soi. // Great! It is important to feel good at home. // Schön! Es ist wichtig, sich zu Hause wohlzufühlen. // 真好！在家感觉舒服很重要。
+@topic home react.dislike: Oh là là, j’espère que tu pourras l’améliorer petit à petit. // Oh dear, I hope you can improve it little by little. // Oje, hoffentlich kannst du es nach und nach verbessern. // 哎呀，希望你能一点点改善它。
+@topic home react.mention: Un chez-soi, ça compte beaucoup. // A home counts for a lot. // Ein Zuhause bedeutet viel. // 家非常重要。
+@topic home react.plan: Quelle joie ! Une nouvelle maison, c’est un nouveau départ. // How wonderful! A new home is a new beginning. // Wie schön! Ein neues Zuhause ist ein Neuanfang. // 真期待！新家是新的开始。
+@topic home react.past: Ah, c’est beau. Les maisons gardent beaucoup de souvenirs. // Ah, lovely. Homes keep many memories. // Ach, schön. Zuhause bewahrt viele Erinnerungen. // 啊，真好。家里藏着许多回忆。
+@topic home mine: Moi, j’habite dans un petit appartement avec un balcon et beaucoup de plantes. // I live in a small flat with a balcony and many plants. // Ich wohne in einer kleinen Wohnung mit Balkon und vielen Pflanzen. // 我住在一个有阳台和很多植物的小公寓里。
+@topic home recall: Tu as parlé de ta maison. Qu’est-ce que tu y fais l’après-midi ? // You talked about your home. What do you do there in the afternoon? // Du hast über dein Zuhause gesprochen. Was machst du dort nachmittags? // 你提到了你的家。你下午在家做什么？
+@topic home try: J’habite dans un petit appartement. // I live in a small flat. // Ich wohne in einer kleinen Wohnung. // 我住在一个小公寓里。
+@topic home try: Ma cuisine est très grande. // My kitchen is very big. // Meine Küche ist sehr groß. // 我的厨房很大。
+
+@topic languages title: Les langues // Languages // Sprachen // 语言
+@topic languages words: langue | langues | apprendre | apprends | mot | mots | grammaire | prononcer | prononciation | traduire | vocabulaire | accent | phrase | phrases
+@topic languages open: Dis-moi, pourquoi est-ce que tu apprends le français ? // Tell me, why are you learning French? // Sag mal, warum lernst du Französisch? // 说说看，你为什么学法语？
+@topic languages ask: Qu’est-ce qui est le plus difficile en français pour toi ? // What is the hardest thing about French for you? // Was ist für dich am schwierigsten am Französischen? // 法语对你来说最难的是什么？
+@topic languages ask: Tu parles combien de langues ? // How many languages do you speak? // Wie viele Sprachen sprichst du? // 你会说几种语言？
+@topic languages react.like: Super ! Apprendre une langue, c’est une aventure. // Great! Learning a language is an adventure. // Schön! Eine Sprache zu lernen ist ein Abenteuer. // 真好！学一门语言是一场冒险。
+@topic languages react.dislike: Oh là là, parfois c’est difficile. Mais petit à petit, on y arrive. // Oh dear, it is sometimes hard. But little by little you manage. // Oje, manchmal ist es schwer. Aber nach und nach schafft man es. // 哎呀，有时确实很难。但一点点就能学会。
+@topic languages react.mention: Chaque langue ouvre une nouvelle porte. // Every language opens a new door. // Jede Sprache öffnet eine neue Tür. // 每一种语言都会打开一扇新的门。
+@topic languages react.plan: Quel beau projet ! Un peu chaque jour, c’est suffisant. // What a lovely plan! A little every day is enough. // Was für ein schöner Plan! Jeden Tag ein bisschen reicht. // 好计划！每天一点点就够了。
+@topic languages react.past: Très bien ! S’entraîner comme ça aide beaucoup. // Very good! Practising like that helps a lot. // Sehr gut! So zu üben hilft sehr. // 很好！这样练习很有帮助。
+@topic languages mine: Moi, je parle français et un peu d’anglais, et je veux apprendre plus de mots de voyage. // I speak French and a little English, and I want to learn more travel words. // Ich spreche Französisch und ein bisschen Englisch und möchte mehr Reisewörter lernen. // 我说法语和一点英语，还想多学些旅行用语。
+@topic languages recall: Tu as parlé des langues. Quel mot nouveau as-tu appris aujourd’hui ? // You talked about languages. What new word did you learn today? // Du hast über Sprachen gesprochen. Welches neue Wort hast du heute gelernt? // 你提到了语言。你今天学了什么新词？
+@topic languages try: Je veux apprendre le français pour voyager. // I want to learn French to travel. // Ich möchte Französisch lernen, um zu reisen. // 我想学法语去旅行。
+@topic languages try: Je parle anglais et un peu français. // I speak English and a little French. // Ich spreche Englisch und ein bisschen Französisch. // 我说英语，还会一点法语。
+
+@topic shopping title: Les courses // Shopping // Einkaufen // 购物
+@topic shopping words: acheter | achète | magasin | magasins | boutique | marché | vêtements | chaussures | t-shirt | pantalon | prix | bon marché | cadeau | cadeaux | supermarché | argent | sac | robe | veste | courses
+@topic shopping open: Dis-moi, tu aimes faire du shopping ? // Tell me, do you like going shopping? // Sag mal, gehst du gern einkaufen? // 说说看，你喜欢逛街购物吗？
+@topic shopping ask: Qu’est-ce que tu achètes le plus : des vêtements, des livres ou à manger ? // What do you buy most: clothes, books or food? // Was kaufst du am meisten: Kleidung, Bücher oder Essen? // 你买得最多的是什么：衣服、书还是食物？
+@topic shopping ask: Tu préfères acheter en magasin ou sur internet ? // Do you prefer to buy in shops or online? // Kaufst du lieber im Laden oder im Internet? // 你更喜欢在商店买还是网上买？
+@topic shopping react.like: Super ! Acheter quelque chose de joli, ça fait plaisir. // Great! Buying something pretty is a pleasure. // Schön! Etwas Hübsches zu kaufen macht Freude. // 真好！买到好东西让人开心。
+@topic shopping react.dislike: Oh là là, parfois faire les courses fatigue beaucoup. // Oh dear, sometimes shopping is very tiring. // Oje, manchmal ist Einkaufen sehr anstrengend. // 哎呀，有时候购物很累人。
+@topic shopping react.mention: Moi, je vais au marché tous les jours. // I go to the market every day. // Ich gehe jeden Tag auf den Markt. // 我每天都去市场。
+@topic shopping react.plan: Bonne idée ! Tu vas sûrement trouver quelque chose de joli. // Good idea! You will surely find something pretty. // Gute Idee! Du findest bestimmt etwas Hübsches. // 好主意！你一定能找到好东西。
+@topic shopping react.past: Ah, c’est bien. J’espère que c’est quelque chose d’utile. // Ah, nice. I hope it is something useful. // Ach, schön. Ich hoffe, es ist etwas Nützliches. // 啊，真好。希望是有用的东西。
+@topic shopping mine: Moi, j’aime acheter des fruits frais au marché de la Croix-Rousse. // I like buying fresh fruit at the Croix-Rousse market. // Ich kaufe gern frisches Obst auf dem Markt der Croix-Rousse. // 我喜欢在十字红山坡的市场买新鲜水果。
+@topic shopping recall: Tu as parlé de courses. Tu as acheté quelque chose de joli cette semaine ? // You talked about shopping. Have you bought something pretty this week? // Du hast über Einkäufe gesprochen. Hast du diese Woche etwas Hübsches gekauft? // 你提到了购物。这周你买了什么好东西吗？
+@topic shopping try: J’aime acheter des vêtements. // I like buying clothes. // Ich kaufe gern Kleidung. // 我喜欢买衣服。
+@topic shopping try: Aujourd’hui, je vais au supermarché. // Today I am going to the supermarket. // Heute gehe ich in den Supermarkt. // 今天我去超市。
+
+# ---- care: sad or dangerous news is answered first, before any topic (ADR-0098 addendum); danger is always the first entry
+@care danger cue: j'ai envie de mourir | envie de mourir | je veux mourir | j'veux mourir | je veux en finir | en finir avec la vie | je vais me tuer | je veux me tuer | me tuer | suicide | me suicider | je veux plus vivre | je ne veux plus vivre | veux plus vivre | je veux disparaitre | me faire du mal | je me coupe | je suis en danger | on veut me tuer | il me frappe | elle me frappe | me frappe | me frappent | me bat | il me bat | on me frappe | il me menace | elle me menace | j'ai peur de mon copain | j'ai peur de mon mari
+@care danger line: Je suis désolée que tu ailles si mal. Parle tout de suite à une personne de confiance, ou appelle le numéro d’urgence de ton pays. // I am sorry you are feeling so bad. Please talk to someone you trust right now, or call the emergency number of your country. // Es tut mir leid, dass es dir so schlecht geht. Sprich sofort mit einer Vertrauensperson oder ruf die Notrufnummer deines Landes an. // 我很难过你这么难受。请马上和你信任的人谈谈，或者拨打你所在国家的紧急电话。
+@care danger line: Je suis vraiment désolée. Parle à une personne proche ou appelle les urgences de ton pays. // I am really sorry. Talk to someone close to you or call the emergency services of your country. // Es tut mir wirklich leid. Sprich mit jemandem, der dir nahesteht, oder ruf den Notruf deines Landes an. // 我真的很难过。请和身边亲近的人谈谈，或者拨打你所在国家的紧急电话。
+@care loss cue: est mort | est morte | sont morts | est mort hier | mort hier | morte hier | est décédé | est décédée | décédé | décédée | decedee | decede | a perdu la vie | je viens de perdre | j'ai perdu mon grand | enterrement | obsèques | funérailles | deuil | mon grand-père est mort | ma grand-mère est morte
+@care loss line: Je suis vraiment désolée. C’est une triste nouvelle. Je suis là si tu veux parler. // I am really sorry. That is sad news. I am here if you want to talk. // Es tut mir wirklich leid. Das ist eine traurige Nachricht. Ich bin da, wenn du reden möchtest. // 我真的很难过。这是个悲伤的消息。如果你想聊聊，我在这儿。
+@care loss line: Toutes mes condoléances. Perdre quelqu’un fait très mal. Tu veux me parler de cette personne ? // My condolences. Losing someone hurts so much. Do you want to tell me about this person? // Mein herzliches Beileid. Jemanden zu verlieren tut sehr weh. Möchtest du mir von dieser Person erzählen? // 请节哀。失去一个人很痛。你想和我说说这个人吗？
+@care loss line: Je suis sincèrement désolée. Prends tout le temps qu’il te faut. // I am sincerely sorry. Take all the time you need. // Es tut mir aufrichtig leid. Nimm dir alle Zeit, die du brauchst. // 我真心难过。你需要多少时间都可以。
+@care illness cue: est malade | suis malade | sont malades | malade | maladie | cancer | à l'hôpital | l'hôpital | hôpital | hospitalisé | hospitalisée | opération | opéré | opérée | j'ai de la fièvre | de la fièvre | j'ai mal | covid | est très mal | est grave | très grave
+@care illness line: Oh, je suis vraiment désolée. J’espère que ça ira mieux bientôt. // Oh, I am really sorry. I hope it gets better soon. // Oh, es tut mir wirklich leid. Ich hoffe, es wird bald besser. // 哦，我真的很难过。希望很快好起来。
+@care illness line: Quelle peine, je suis désolée. J’espère que tout ira bien. Et toi, comment tu vas ? // How sad, I am sorry. I hope everything goes well. And you, how are you? // Wie traurig, es tut mir leid. Ich hoffe, alles geht gut. Und dir, wie geht es dir? // 真让人难过，我很抱歉。希望一切顺利。你呢，你还好吗？
+@care illness line: Je suis vraiment désolée. Prends soin de toi et de tes proches. // I am really sorry. Take care of yourself and of your loved ones. // Es tut mir wirklich leid. Pass auf dich und auf deine Lieben auf. // 我真的很难过。请照顾好自己和你的家人。
+@care accident cue: accident | j'ai eu un accident | je suis tombé | je suis tombée | je me suis cassé | cassé la jambe | on m'a volé | cambriolage | ambulance | urgences | incendie | la police
+@care accident line: Oh, quelle frayeur. J’espère que tu vas bien. Tu t’es fait mal ? // Oh, what a fright. I hope you are okay. Did you hurt yourself? // Oh, was für ein Schreck. Ich hoffe, es geht dir gut. Hast du dich verletzt? // 哦，吓了一跳。希望你没事。你受伤了吗？
+@care accident line: Je suis vraiment désolée. L’important, c’est que tu ailles bien. Repose-toi un peu. // I am really sorry. The important thing is that you are okay. Rest a little. // Es tut mir wirklich leid. Wichtig ist, dass es dir gut geht. Ruh dich ein bisschen aus. // 我真的很难过。重要的是你没事。好好休息一下。
+@care breakup cue: m'a quitté | m'a quittée | ma quitté | ma quitte | ma quittée | on a rompu | j'ai rompu | rupture | mon ex | divorce | on s'est séparés | on s'est séparé | on se sépare | séparés
+@care breakup line: Je suis vraiment désolée. C’est un moment difficile. Je suis là pour discuter. // I am really sorry. It is a hard moment. I am here to chat. // Es tut mir wirklich leid. Das ist eine schwere Zeit. Ich bin da, um zu plaudern. // 我真的很难过。这是个艰难的时刻。我在这儿陪你聊聊。
+@care breakup line: Quelle peine. Prends ton temps, petit à petit, ça ira mieux. // How sad. Take your time, little by little it will get better. // Wie traurig. Nimm dir Zeit, nach und nach wird es besser. // 真让人难过。慢慢来，一点点会好起来的。
+@care fear cue: j'ai peur | j'ai trop peur | j'ai très peur | peur | je suis effrayé | je suis effrayée | j'ai la trouille | je suis angoissé | je suis angoissée | angoisse | je suis inquiet | je suis inquiète | je m'inquiète | je suis seul | je me sens seul | je me sens seule | je me sens très seul | je me sens très seule | je suis seule | je suis très seul | je suis triste | je suis très triste | je suis déprimé | je suis déprimée | dépression | je pleure | j'en peux plus | je vais pas bien | ça va pas | ça va mal | je me sens mal | je me sens pas bien | je vais mal
+@care fear line: Merci de me le dire. Je suis là avec toi. Tu veux parler de ce qui se passe ? // Thank you for telling me. I am here with you. Do you want to talk about what is going on? // Danke, dass du es mir sagst. Ich bin bei dir. Möchtest du darüber reden, was los ist? // 谢谢你告诉我。我在这儿陪着你。你想聊聊发生了什么吗？
+@care fear line: Je suis désolée. Respire calmement, sans te presser. Ici, tu peux écrire ce que tu veux. // I am sorry. Breathe calmly, no hurry. Here you can write whatever you like. // Es tut mir leid. Atme ruhig, ohne Eile. Hier kannst du schreiben, was du willst. // 对不起。慢慢呼吸，不用着急。在这里你想写什么都可以。
+@care fear line: Je te comprends, ça arrive. Tu n’es pas tout seul ici. // I understand you, it happens. You are not alone here. // Ich verstehe dich, das passiert. Du bist hier nicht allein. // 我理解你，这种事会发生。在这里你并不孤单。
+
+# ---- everyday spellings read as the usual form
+@rewrite jai => j'ai | jaime => j'aime | jadore => j'adore | jetudie => j'étudie | jhabite => j'habite | mappelle => m'appelle | cest => c'est | tas => t'as | tappelles => t'appelles | maides => m'aides | dou => d'où | aujourdhui => aujourd'hui | lhopital => l'hôpital | jsuis => je suis | chuis => je suis | chais => je sais | jvais => je vais | jveux => je veux | j'sais => je sais | j'veux => je veux | j'vais => je vais | t'es => tu es | tes tu => tu es | jtai => je t'ai
+@cue neg: pas | jamais | aucun | aucune | non plus | plus jamais
+@cue negOk: pas mal | pas de problème | pas de souci | n'est-ce pas | pas de quoi
+@cue dunno: j'sais pas | chais pas | sais pas | je comprends rien | je comprends pas | aucune idee | aucune idée
+@cue greet: salutt | salut salut | coucou | bonsoir
+@cue feelBad: je vais pas bien | ça va pas | je suis pas bien | ça va pas bien
+
+# ---- fact sheet: honest answer about what Margaux is, breakfast, a cooking tip
+@about real ask: tu es une vraie personne | t'es une vraie personne | tu es une personne | t'es une personne | tu es un robot | t'es un robot | tu es une ia | t'es une ia | es-tu une ia | es-tu humaine | es-tu humain | es-tu un robot | es-tu une vraie personne | tu es humaine | tu es humain | t'es humaine | je parle avec une vraie personne | je parle à une vraie personne | je parle avec un robot | tu es réelle | tu es réel | tu es vraie | tu es un bot | tu es une machine | es-tu réelle | tu es de vraie
+@about real say: Non, je suis un personnage de cette appli. Mes phrases sont préparées pour t’aider à t’entraîner. // No, I am a character in this app. My lines are prepared to help you practise. // Nein, ich bin eine Figur in dieser App. Meine Sätze sind vorbereitet, damit du üben kannst. // 不，我是这个应用里的一个角色。我的句子是事先准备好的，用来帮你练习。
+@general realModel: Non, je suis un personnage de cette appli. Un ordinateur écrit mes phrases pour t’aider à t’entraîner. // No, I am a character in this app. A computer writes my lines to help you practise. // Nein, ich bin eine Figur in dieser App. Ein Computer schreibt meine Sätze, damit du üben kannst. // 不，我是这个应用里的一个角色。我的句子由电脑写出来，用来帮你练习。
+@about breakfast ask: tu manges quoi le matin | qu'est-ce que tu manges le matin | tu prends quoi au petit-déjeuner | qu'est-ce que tu prends au petit-déjeuner | ton petit-déjeuner | petit-déjeuner | tu prends quoi le matin | qu'est-ce que tu manges au petit-déjeuner
+@about breakfast say: Moi, je prends une tartine avec du beurre et un café au lait. // I have a slice of bread and butter and a milky coffee. // Ich esse ein Butterbrot und trinke einen Milchkaffee. // 我吃一片抹黄油的面包，喝一杯牛奶咖啡。
+@about cook ask: tu m'aides à cuisiner | m'aider à cuisiner | aide-moi à cuisiner | comment on cuisine | comment on prépare | une recette | un conseil de cuisine | tu sais cuisiner | donne-moi une recette | comment je prépare | comment faire une ratatouille
+@about cook say: Un conseil pour la ratatouille : fais cuire les légumes séparément, puis mélange-les à la fin. // A tip for ratatouille: cook the vegetables separately, then mix them at the end. // Ein Tipp für Ratatouille: Gare das Gemüse getrennt und mische es erst am Schluss. // 做普罗旺斯炖菜的小窍门：蔬菜分开煮，最后再混在一起。
+
+# ---- general lines for statements without a topic of ours
+@general negAck: Je comprends, pas de souci. // I understand, no worries. // Ich verstehe, kein Problem. // 我明白，没关系。
+@general negAck: Je vois. Parfois, c’est comme ça. // I see. Sometimes it is like that. // Ich verstehe. Manchmal ist es so. // 我明白了。有时就是这样。
+@general negAck: D’accord, je note. // Okay, I will note that. // In Ordnung, das merke ich mir. // 好的，我记下了。
+@general likeAny: Je suis contente de le savoir. // I am glad to know that. // Das freut mich zu wissen. // 很高兴知道这个。
+@general likeAny: D’accord, je m’en souviendrai. // Okay, I will remember that. // In Ordnung, daran werde ich mich erinnern. // 好的，我会记住的。
+@general dislikeAny: Je comprends, on n’aime pas tous la même chose. // I understand, we do not all like the same things. // Ich verstehe, wir mögen nicht alle das Gleiche. // 我明白，不是每个人都喜欢一样的东西。
+@general dislikeAny: D’accord, merci de me le dire. // Okay, thank you for telling me. // In Ordnung, danke, dass du es mir sagst. // 好的，谢谢你告诉我。
+@general planAny: Ça a l’air bien, merci de me le raconter. // That sounds good, thank you for telling me. // Das klingt gut, danke, dass du es mir erzählst. // 听起来不错，谢谢你告诉我。
+@general planAny: Ah, je vois, tu as des projets. // Ah, I see, you have plans. // Ach so, du hast Pläne. // 啊，我明白了，你有计划。
+@general pastAny: Je vois, ça a l’air intéressant. // I see, that sounds interesting. // Ich verstehe, das klingt interessant. // 我明白了，听起来很有意思。
+@general pastAny: Ah, d’accord. Merci de me le raconter. // Ah, okay. Thank you for telling me. // Ach so, in Ordnung. Danke, dass du es mir erzählst. // 啊，好的。谢谢你告诉我。
+@general pastAny: C’est gentil de me le raconter. // It is nice of you to tell me. // Nett, dass du mir das erzählst. // 谢谢你告诉我。
+@general detailPast: C’était comment ? // How was it? // Wie war es? // 怎么样？
+@general detailPast: C’était quoi, le meilleur moment ? // What was the best moment? // Was war der beste Moment? // 最好的时刻是什么？
+@general detailPast: Et comment tu t’es senti ? // And how did you feel? // Und wie hast du dich gefühlt? // 你感觉怎么样？
+@general detailPlan: Tu as hâte ? // Are you looking forward to it? // Freust du dich darauf? // 你期待吗？
+@general detailPlan: Ce sera avec qui ? // Who will it be with? // Mit wem wird das sein? // 和谁一起？
+@general detailPlan: Et c’est pour quand exactement ? // And when exactly? // Und wann genau? // 具体是什么时候？
+@general detailLike: Depuis quand tu aimes ça ? // Since when do you like it? // Seit wann magst du das? // 你从什么时候开始喜欢的？
+@general detailLike: Qu’est-ce que tu aimes le plus là-dedans ? // What do you like most about it? // Was gefällt dir daran am meisten? // 你最喜欢其中的什么？
+@general detailLike: Pourquoi tu aimes autant ça ? // Why do you like it so much? // Warum magst du das so sehr? // 你为什么这么喜欢？
+@general choice: Je n’ai pas bien compris. Tu parles de cuisine ou de ta journée ? // I did not understand well. Are you talking about cooking or about your day? // Ich habe es nicht gut verstanden. Sprichst du über Essen oder über deinen Tag? // 我没听太明白。你是在说做饭还是你的一天？
+@general choice: Pardon. Tu me parles de ta famille ou de tes projets ? // Sorry. Are you telling me about your family or your plans? // Entschuldige. Erzählst du mir von deiner Familie oder deinen Plänen? // 抱歉。你是在说你的家人还是你的计划？
+@general choice: Ça m’échappe. Tu veux parler du temps ou du week-end ? // That escapes me. Do you want to talk about the weather or the weekend? // Das entgeht mir. Möchtest du über das Wetter oder das Wochenende sprechen? // 我没跟上。你想聊天气还是周末？
+@general wordAsk: Je ne connais pas « {word} ». Tu veux dire quoi ? // I do not know « {word} ». What do you mean? // « {word} » kenne ich nicht. Was meinst du? // 我不认识「{word}」。你是什么意思？
+@general wordAsk: « {word} »… Tu peux me l’expliquer autrement ? // « {word} »… Can you explain it another way? // « {word} »… Kannst du es mir anders erklären? // 「{word}」……你能换个说法吗？
+@general switch: Autre chose : // Something else: // Etwas anderes: // 另外：
+@general switch: Et autre chose : // And another thing: // Und noch etwas: // 还有一件事：
+@general switch: Changement de sujet : // Changing the subject: // Themenwechsel: // 换个话题：
+
+# ---- sub-subject follow-ups and more recognised words
+@topic family about: arrive | arrivent | vient | viennent | visite | visites :: Et vous allez faire quoi ensemble ? // And what are you going to do together? // Und was werdet ihr zusammen machen? // 你们打算一起做什么？
+@topic family about: frère | soeur | sœur | cousin | cousine :: Il ou elle s’appelle comment ? // What is his or her name? // Wie heißt er oder sie? // 叫什么名字？
+@topic weather about: pleut | pleuvoir | pluie | plu | pluvieux :: Tu aimes la pluie ? // Do you like the rain? // Magst du den Regen? // 你喜欢下雨吗？
+@topic weather about: chaud | froid | neige | vent | nuageux :: Qu’est-ce que tu fais quand il fait ce temps ? // What do you do when the weather is like that? // Was machst du bei diesem Wetter? // 这种天气你做什么？
+@topic hobbies about: film | films | cinéma | horreur | série | séries :: Quel est le dernier film que tu as vu ? // What is the last film you watched? // Welchen Film hast du zuletzt gesehen? // 你最近看的一部电影是什么？
+@topic food about: cuisiner | cuisine | recette | ratatouille :: Quel plat tu sais cuisiner le mieux ? // Which dish can you cook best? // Welches Gericht kannst du am besten kochen? // 你最拿手的菜是什么？
+@topic drinks about: café | cafe :: Tu bois combien de cafés par jour ? // How many coffees do you drink a day? // Wie viele Kaffee trinkst du am Tag? // 你一天喝几杯咖啡？
+@topic work about: patron | patronne | collègue | collègues | bureau :: Tu t’entends bien avec tes collègues ? // Do you get on well with your colleagues? // Verstehst du dich gut mit deinen Kollegen? // 你和同事相处得好吗？
+@topic sport about: foot | football | basket | tennis | volley :: Tu joues dans une équipe ? // Do you play in a team? // Spielst du in einer Mannschaft? // 你在球队里踢吗？
+@topic pets about: chat | chats | chien | chiens | chatte :: Ils s’appellent comment ? // What are they called? // Wie heißen sie? // 它们叫什么名字？
+@topic languages about: étudie | apprends | étudier | apprendre :: Qu’est-ce que tu aimes le plus dans l’apprentissage ? // What do you like most about learning? // Was gefällt dir am Lernen am meisten? // 你最喜欢学习的哪一点？
+@topic languages words: j'étudie le français | j'apprends le français | j'étudie l'anglais | j'étudie les langues | je parle français | étudier le français
+@topic travel words: hier je suis allé | je suis allé à | j'ai visité | château | musée | plage | montagne | cathédrale | paris
+@topic weather words: il a plu | il va pleuvoir | il pleut | il pleuvra | brouillard | il fait beau | pleuvoir
+@meaning opinionGood example: le musée était très beau | c'était très beau | c'était magnifique | c'était super | c'était génial | j'ai beaucoup aimé | le château était magnifique
+@meaning busy example: je suis très occupé cette semaine | je suis très occupée cette semaine | j'ai pas le temps | je n'ai pas le temps | je suis débordé
+@rewrite jétudie => j'étudie | jetudie => j'étudie
+@cue bye: bonne nuit | à la revoyure
+@topic sport words: jouer au foot | je joue au foot | volley
+@rewrite jen => j'en
+
+# ---- addendum 2: more ways to ask "are you real?", despair, repeat requests, two more facts
+@about real ask: tu es un programme | t'es un programme | tu es programmée | t'es programmée | tu es un ordinateur | tu es virtuelle | tu es artificielle | es-tu un programme | je parle à un programme | tu es vraie
+@care danger cue: j'en ai marre de vivre | marre de la vie | j'ai marre de vivre | fatigué de vivre | fatiguée de vivre
+@care fear cue: j'en ai marre de tout | j'en ai assez de tout | je veux plus continuer | je ne veux plus continuer | ça sert à rien | rien n'a de sens | ça n'a aucun sens | je sers à rien | personne m'aime | je n'en peux plus | je tiens plus
+@meaning askRepeat example: tu peux répéter plus lentement | répète plus lentement | parle plus lentement | plus lentement | peux-tu répéter | répète-le s'il te plaît
+@about alone ask: tu vis seule | tu vis seul | tu habites seule | avec qui tu vis | tu vis avec quelqu'un
+@about alone say: Je vis seule, mais ma voisine passe souvent me voir. // I live alone, but my neighbour often drops by. // Ich wohne allein, aber meine Nachbarin kommt oft vorbei. // 我一个人住，但邻居常来看我。
+@about since ask: ça fait longtemps que tu habites à lyon | depuis quand tu habites à lyon | ça fait combien de temps que tu habites ici | depuis quand tu vis ici | tu habites ici depuis quand
+@about since say: J’habite à Lyon depuis toujours, c’est ma ville. // I have always lived in Lyon, it is my city. // Ich wohne schon immer in Lyon, es ist meine Stadt. // 我一直住在里昂，这是我的城市。
+
+@topic work words: serveur | serveuse | barman | infirmier | infirmière | banque | boulanger | vendeur | vendeuse | avocat
+@topic travel words: vue | belvédère | tour eiffel | musée d'orsay
+@topic languages words: parler français | parles français | parler anglais | je parle français
+@about real ask: intelligence artificielle | une ia | tu es une machine | tu es de l'intelligence artificielle
+@care accident cue: est cassé | est cassée | s'est cassé | est tombé en panne | en panne | j'ai cassé | je l'ai cassé | est tombé et | est tombée et
+@meaning askRepeat example: tu peux expliquer plus simple | plus simple s'il te plaît | plus facile s'il te plaît | tu peux le dire plus simplement | explique-moi plus simplement
+@meaning opinionGood example: la vue était incroyable | c'était incroyable | c'était beau | c'était magnifique | la vue était magnifique
+@topic weekend words: voir mes amis | voir des amis | retrouver mes amis | sortir avec mes amis | j'ai vu mes amis | je vois mes amis

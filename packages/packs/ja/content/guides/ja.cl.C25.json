@@ -1,0 +1,1241 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C25",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "て-form: linking, asking, allowing",
+  "de": "て-Form: verbinden, bitten, erlauben",
+  "zh": "て形：连接、请求、许可"
+ },
+ "purpose": {
+  "en": "With the て-form you chain actions and ask, allow or forbid things. Here are the everyday patterns, plus commands and “go to do”.",
+  "de": "Mit der て-Form reihst du Handlungen, bittest, erlaubst oder verbietest. Dazu kommen Befehle und „hingehen, um zu …“.",
+  "zh": "用て形可以连接动作，也可以请求、允许或禁止。另外还有命令形和“去做某事”。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "句型"
+   },
+   {
+    "en": "What you do",
+    "de": "Was du tust",
+    "zh": "作用"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "Vてください"
+    },
+    {
+     "en": "ask someone to do it",
+     "de": "um etwas bitten",
+     "zh": "请对方做"
+    }
+   ],
+   [
+    {
+     "tl": "Vないでください"
+    },
+    {
+     "en": "ask someone not to",
+     "de": "bitten, es zu lassen",
+     "zh": "请对方别做"
+    }
+   ],
+   [
+    {
+     "tl": "Vてもいいですか"
+    },
+    {
+     "en": "ask if you may",
+     "de": "um Erlaubnis fragen",
+     "zh": "征求许可"
+    }
+   ],
+   [
+    {
+     "tl": "Vてはいけません"
+    },
+    {
+     "en": "forbid it",
+     "de": "etwas verbieten",
+     "zh": "禁止"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF033",
+   "label": "Vて・A-くて・Nで",
+   "gist": {
+    "en": "The linking form: and then, like this, because.",
+    "de": "Die Verbindungsform: und dann, so, weil.",
+    "zh": "连接形式：然后、以某种方式、因为。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "う・つ・る → って"
+     }
+    ],
+    [
+     {
+      "tl": "む・ぶ・ぬ → んで"
+     }
+    ],
+    [
+     {
+      "tl": "く → いて"
+     },
+     {
+      "tl": "ぐ → いで"
+     },
+     {
+      "tl": "す → して"
+     }
+    ],
+    [
+     {
+      "tl": "する → して"
+     },
+     {
+      "tl": "くる → きて"
+     },
+     {
+      "tl": "行く → 行って"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Steps in order: 起きて、顔を洗う",
+     "de": "Schritte nacheinander: 起きて、顔を洗う",
+     "zh": "按顺序的动作：起きて、顔を洗う"
+    },
+    {
+     "en": "How you do it: 歩いて帰る",
+     "de": "Art und Weise: 歩いて帰る",
+     "zh": "方式：歩いて帰る"
+    },
+    {
+     "en": "Cause of a feeling or state: 高くて困る",
+     "de": "Grund für Gefühl oder Zustand: 高くて困る",
+     "zh": "感受或状态的原因：高くて困る"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF033#7",
+     "tl": "朝ご飯を食べて、七時に家を出ました。",
+     "tr": {
+      "en": "I ate breakfast and left home at seven.",
+      "de": "Ich habe gefrühstückt und bin um sieben aus dem Haus gegangen.",
+      "zh": "我吃了早饭，七点出了门。"
+     },
+     "clip": "f5aebe3768aa4b2e5e5ca5d97f3999cb"
+    },
+    {
+     "ctx": "ja.gram.GF033#3",
+     "tl": "土曜日は、公園で遊んで、それから買い物に行きました。",
+     "tr": {
+      "en": "On Saturday, we played in the park and then went shopping.",
+      "de": "Am Samstag haben wir im Park gespielt und sind dann einkaufen gegangen.",
+      "zh": "星期六我们在公园玩，然后去买东西了。"
+     },
+     "clip": "bc947077afaf58d57e27345e2fa36af7"
+    },
+    {
+     "ctx": "ja.gram.GF033#2",
+     "tl": "野菜の値段が高くて、多くの家庭が困っています。",
+     "tr": {
+      "en": "Vegetable prices are high, and many households are struggling.",
+      "de": "Die Gemüsepreise sind hoch, und viele Haushalte haben es schwer.",
+      "zh": "蔬菜价格高，很多家庭都很为难。"
+     },
+     "clip": "1d547fbd4b6397b6d5ded6078d83a6e1"
+    }
+   ],
+   "match": [
+    "て|で"
+   ],
+   "mistake": {
+    "wrong": "受付で名前を書いで、待ちました。",
+    "right": "受付で名前を書いて、待ちました。",
+    "why": {
+     "en": "Verbs in く take いて. Only ぐ takes いで: 泳ぐ → 泳いで.",
+     "de": "Verben auf く bekommen いて. Nur ぐ wird zu いで: 泳ぐ → 泳いで.",
+     "zh": "以く结尾的动词变いて，只有ぐ结尾的才变いで：泳ぐ→泳いで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "Vて / Vないで",
+    "text": {
+     "en": "Vて: after or by doing it. Vないで: without doing it.",
+     "de": "Vて: nach oder durch die Handlung. Vないで: ohne sie.",
+     "zh": "Vて：做了之后或借此；Vないで：不做就……"
+    }
+   },
+   "note": {
+    "en": "る-verbs just drop る: 食べる → 食べて. The tense comes from the last verb of the sentence.",
+    "de": "る-Verben verlieren nur das る: 食べる → 食べて. Die Zeit zeigt erst das letzte Verb.",
+    "zh": "る动词去る加て：食べる→食べて。整句的时态由最后一个动词决定。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF034",
+   "label": "Vてください",
+   "gist": {
+    "en": "Please do it: a polite request or instruction.",
+    "de": "Bitte tu das: höfliche Bitte oder Anweisung.",
+    "zh": "请做……：礼貌的请求或指示。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "ください"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Instructions: ここに名前を書いてください",
+     "de": "Anweisungen: ここに名前を書いてください",
+     "zh": "指示：ここに名前を書いてください"
+    },
+    {
+     "en": "Everyday requests: もう一度言ってください",
+     "de": "Alltagsbitten: もう一度言ってください",
+     "zh": "日常请求：もう一度言ってください"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF034#5",
+     "tl": "機械を使う前に、この紙を読んでください。",
+     "tr": {
+      "en": "Please read this sheet before using the machine.",
+      "de": "Bitte lesen Sie dieses Blatt, bevor Sie die Maschine benutzen.",
+      "zh": "使用机器之前，请阅读这张纸。"
+     },
+     "clip": "6df03c18b5376a9baeb34767eae7aed1"
+    },
+    {
+     "ctx": "ja.gram.GF034#4",
+     "tl": "お電話番号を、もう一度言ってください。",
+     "tr": {
+      "en": "Please tell me your phone number once more.",
+      "de": "Bitte sagen Sie Ihre Telefonnummer noch einmal.",
+      "zh": "请再说一遍您的电话号码。"
+     },
+     "clip": "1d731e5f853e82b4dfa46194f04bb449"
+    },
+    {
+     "ctx": "ja.gram.GF034#1",
+     "tl": "商品が届きましたら、中を確認してください。",
+     "tr": {
+      "en": "When the goods arrive, please check the contents.",
+      "de": "Bitte prüfen Sie den Inhalt, wenn die Ware ankommt.",
+      "zh": "商品到了以后，请确认里面的东西。"
+     },
+     "clip": "1e62734568317caa0a0fd1340a3abdf8"
+    }
+   ],
+   "match": [
+    "てください|でください"
+   ],
+   "mistake": {
+    "wrong": "この紙を読むください。",
+    "right": "この紙を読んでください。",
+    "why": {
+     "en": "ください follows the て-form, not the dictionary form.",
+     "de": "Vor ください steht die て-Form, nicht die Grundform.",
+     "zh": "ください前面要用て形，不能用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF041",
+    "label": "Vていただけませんか",
+    "text": {
+     "en": "いただけませんか asks and leaves room to say no; better for bosses and customers.",
+     "de": "いただけませんか fragt und lässt ein Nein zu; besser bei Chefs und Kunden.",
+     "zh": "いただけませんか是询问，对方有拒绝余地；对上司和客户更合适。"
+    }
+   },
+   "note": {
+    "en": "For offers it is fine to anyone: どうぞ座ってください.",
+    "de": "Bei Angeboten passt es zu allen: どうぞ座ってください.",
+    "zh": "用来招呼、相让时对谁都可以：どうぞ座ってください。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF035",
+   "label": "Vてもいい（ですか）",
+   "gist": {
+    "en": "May I? You may.",
+    "de": "Darf ich? Du darfst.",
+    "zh": "可以……吗？可以。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "もいいですか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "もいいです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ask permission: 座ってもいいですか",
+     "de": "Um Erlaubnis fragen: 座ってもいいですか",
+     "zh": "请求许可：座ってもいいですか"
+    },
+    {
+     "en": "Give permission: 帰ってもいいですよ",
+     "de": "Erlauben: 帰ってもいいですよ",
+     "zh": "给予许可：帰ってもいいですよ"
+    },
+    {
+     "en": "Yes: はい、どうぞ. No: すみません、ちょっと…",
+     "de": "Ja: はい、どうぞ. Nein: すみません、ちょっと…",
+     "zh": "同意：はい、どうぞ。婉拒：すみません、ちょっと……"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF035#1",
+     "tl": "明日の配達時間を、午後に変更してもいいですか。",
+     "tr": {
+      "en": "May I change tomorrow's delivery time to the afternoon?",
+      "de": "Darf ich die Lieferzeit morgen auf den Nachmittag verlegen?",
+      "zh": "明天的配送时间可以改到下午吗？"
+     },
+     "clip": "004123dd255a1aa9c68a35f4d9053e18"
+    },
+    {
+     "ctx": "ja.gram.GF035#4",
+     "tl": "次の駅まで、この席に座ってもいいですか。",
+     "tr": {
+      "en": "May I sit in this seat until the next station?",
+      "de": "Darf ich mich bis zur nächsten Station auf diesen Platz setzen?",
+      "zh": "到下一站之前我可以坐这个座位吗？"
+     },
+     "clip": "275794dbbc019abb074019768eccae0c"
+    },
+    {
+     "ctx": "ja.gram.GF035#5",
+     "tl": "壊れた商品の写真を送ってもいいですか。",
+     "tr": {
+      "en": "May I send a photo of the broken item?",
+      "de": "Darf ich ein Foto von dem kaputten Artikel schicken?",
+      "zh": "我可以把坏掉的商品拍照发过去吗？"
+     },
+     "clip": "67a029f49a6f2895a84be9769cbad66a"
+    }
+   ],
+   "match": [
+    "(て|で)もいい"
+   ],
+   "mistake": {
+    "wrong": "ここに座るもいいですか。",
+    "right": "ここに座ってもいいですか。",
+    "why": {
+     "en": "もいい needs the て-form: 座る → 座って.",
+     "de": "Vor もいい steht die て-Form: 座る → 座って.",
+     "zh": "もいい前面要用て形：座る→座って。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF036",
+    "label": "Vてはいけません",
+    "text": {
+     "en": "てもいい allows; てはいけません forbids.",
+     "de": "てもいい erlaubt, てはいけません verbietet.",
+     "zh": "てもいい表示允许，てはいけません表示禁止。"
+    }
+   },
+   "note": {
+    "en": "Casual speech drops も: 帰っていい？",
+    "de": "Locker fällt も weg: 帰っていい？",
+    "zh": "口语常省略も：帰っていい？"
+   }
+  },
+  {
+   "unit": "ja.gram.GF036",
+   "label": "Vてはいけません",
+   "gist": {
+    "en": "You must not: a clear ban.",
+    "de": "Das darf man nicht: ein klares Verbot.",
+    "zh": "不可以：明确的禁止。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "はいけません"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "はいけない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Rules and notices: 花火をしてはいけません",
+     "de": "Regeln und Hinweise: 花火をしてはいけません",
+     "zh": "规定、告示：花火をしてはいけません"
+    },
+    {
+     "en": "Parents and teachers to children",
+     "de": "Eltern und Lehrer zu Kindern",
+     "zh": "家长、老师对孩子"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF036#2",
+     "tl": "この製品は、水で洗ってはいけません。ご注意ください。",
+     "tr": {
+      "en": "This product must not be washed with water. Please be careful.",
+      "de": "Dieses Produkt darf nicht mit Wasser gewaschen werden. Bitte beachten Sie das.",
+      "zh": "本产品不能用水洗，请注意。"
+     },
+     "clip": "8c70467c1a7438ea242e4559ce275c15"
+    },
+    {
+     "ctx": "ja.gram.GF036#7",
+     "tl": "図書館の中で、電話で話してはいけません。",
+     "tr": {
+      "en": "You must not talk on the phone inside the library.",
+      "de": "In der Bibliothek darf man nicht telefonieren.",
+      "zh": "在图书馆里不可以打电话。"
+     },
+     "clip": "a43130588c2b0d309abd0a729be2c845"
+    },
+    {
+     "ctx": "ja.gram.GF036#3",
+     "tl": "倉庫では、重い箱を一人で運んではいけない決まりだ。",
+     "tr": {
+      "en": "In the warehouse, the rule is that you must not carry heavy boxes alone.",
+      "de": "Im Lager gilt die Regel, dass man schwere Kisten nicht allein tragen darf.",
+      "zh": "仓库规定不能一个人搬重箱子。"
+     },
+     "clip": "7c16fdaaf9a631fec40f41f0c2dd694a"
+    }
+   ],
+   "match": [
+    "(て|で)はいけ"
+   ],
+   "mistake": {
+    "wrong": "ここでたばこを吸わてはいけません。",
+    "right": "ここでたばこを吸ってはいけません。",
+    "why": {
+     "en": "てはいけません takes the て-form: 吸う → 吸って.",
+     "de": "Vor はいけません steht die て-Form: 吸う → 吸って.",
+     "zh": "てはいけません接て形：吸う→吸って。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF037",
+    "label": "Vないでください",
+    "text": {
+     "en": "ないでください asks you not to; てはいけません states a rule.",
+     "de": "ないでください ist eine Bitte, てはいけません eine Regel.",
+     "zh": "ないでください是请求，てはいけません是规定。"
+    }
+   },
+   "note": {
+    "en": "Said straight to a boss or guest it sounds harsh. Casual: ちゃいけない, ちゃだめ.",
+    "de": "Direkt zu Chef oder Gast klingt es schroff. Locker: ちゃいけない, ちゃだめ.",
+    "zh": "直接对上司或客人说显得生硬。口语：ちゃいけない、ちゃだめ。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF037",
+   "label": "Vないでください",
+   "gist": {
+    "en": "Please don't.",
+    "de": "Bitte nicht.",
+    "zh": "请不要……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (ない-stem)",
+       "de": "V (ない-Stamm)",
+       "zh": "V（ない形词干）"
+      }
+     },
+     {
+      "tl": "ないでください"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ask someone not to do something",
+     "de": "Jemanden bitten, etwas zu lassen",
+     "zh": "请别人不要做某事"
+    },
+    {
+     "en": "Signs and announcements",
+     "de": "Schilder und Durchsagen",
+     "zh": "标识和广播"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF037#1",
+     "tl": "納品の際は、箱を横に倒さないでください。",
+     "tr": {
+      "en": "When delivering, please do not lay the boxes on their side.",
+      "de": "Bitte legen Sie die Kartons bei der Lieferung nicht auf die Seite.",
+      "zh": "交货时请不要把箱子横着放。"
+     },
+     "clip": "1aead168a38e701e8b344e78a78773b4"
+    },
+    {
+     "ctx": "ja.gram.GF037#2",
+     "tl": "検査の前に、サンプルの袋を開けないでください。",
+     "tr": {
+      "en": "Please don't open the sample bags before the inspection.",
+      "de": "Bitte öffnen Sie die Probenbeutel nicht vor der Prüfung.",
+      "zh": "检查之前请不要打开样品袋。"
+     },
+     "clip": "9ed74404411684f65fa601fad78bc8aa"
+    },
+    {
+     "ctx": "ja.gram.GF037#3",
+     "tl": "明日の飲み会、今回は遅れないでね。",
+     "tr": {
+      "en": "Don't be late for tomorrow's drinks this time, okay?",
+      "de": "Komm diesmal nicht zu spät zum Umtrunk morgen, ja?",
+      "zh": "明天的聚会，这次别迟到哦。"
+     },
+     "clip": "bc5082f7ac3af2d95cf86e966144cefc"
+    }
+   ],
+   "match": [
+    "ないで"
+   ],
+   "mistake": {
+    "wrong": "ここで写真を撮らなくてください。",
+    "right": "ここで写真を撮らないでください。",
+    "why": {
+     "en": "Requests take ないで. なくて gives a reason and cannot go before ください.",
+     "de": "Bitten verlangen ないで. なくて nennt einen Grund und steht nie vor ください.",
+     "zh": "请求要用ないで。なくて表示原因，不能接ください。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF036",
+    "label": "Vてはいけません",
+    "text": {
+     "en": "てはいけません is a rule; ないでください is a request and softer.",
+     "de": "てはいけません ist eine Regel, ないでください eine sanftere Bitte.",
+     "zh": "てはいけません是规定；ないでください是请求，语气较软。"
+    }
+   },
+   "note": {
+    "en": "Among friends: 遅れないでね.",
+    "de": "Unter Freunden: 遅れないでね.",
+    "zh": "朋友之间：遅れないでね。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF038",
+   "label": "A-くて・A-で・Nで",
+   "gist": {
+    "en": "Link descriptions: big and bright, quiet and nice.",
+    "de": "Beschreibungen verbinden: groß und hell.",
+    "zh": "连接多个描述：又……又……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adj without い",
+       "de": "い-Adj ohne い",
+       "zh": "い形容词去い"
+      }
+     },
+     {
+      "tl": "くて"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adj / noun",
+       "de": "な-Adj / Nomen",
+       "zh": "な形容词／名词"
+      }
+     },
+     {
+      "tl": "で"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Two qualities: 広くて明るい",
+     "de": "Zwei Eigenschaften: 広くて明るい",
+     "zh": "两个特点：広くて明るい"
+    },
+    {
+     "en": "A quality as the reason: 近くて便利だ",
+     "de": "Eigenschaft als Grund: 近くて便利だ",
+     "zh": "前项作原因：近くて便利だ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF038#2",
+     "tl": "日曜日の公園は静かで、とても気持ちがよかった。",
+     "tr": {
+      "en": "The park on Sunday was quiet and very pleasant.",
+      "de": "Der Park am Sonntag war ruhig und sehr angenehm.",
+      "zh": "星期天的公园很安静，非常舒服。"
+     },
+     "clip": "24a1260d6f17bf8483664f45836caedb"
+    },
+    {
+     "ctx": "ja.gram.GF038#4",
+     "tl": "あの病院は駅から近くて、予約も簡単です。",
+     "tr": {
+      "en": "That hospital is close to the station, and booking is easy too.",
+      "de": "Das Krankenhaus liegt nahe am Bahnhof, und die Terminbuchung ist auch einfach.",
+      "zh": "那家医院离车站很近，预约也很方便。"
+     },
+     "clip": "3ef089b2f2049284aed92cb102b7d28b"
+    },
+    {
+     "ctx": "ja.gram.GF038#5",
+     "tl": "このかばん、軽くて丈夫だよ。おすすめ！",
+     "tr": {
+      "en": "This bag is light and sturdy. I recommend it!",
+      "de": "Diese Tasche ist leicht und robust. Empfehlenswert!",
+      "zh": "这个包又轻又结实，推荐！"
+     },
+     "clip": "829f3b80855cfb218190ee993a33730d"
+    }
+   ],
+   "match": [
+    "くて|で、"
+   ],
+   "mistake": {
+    "wrong": "この部屋は広いと明るいです。",
+    "right": "この部屋は広くて明るいです。",
+    "why": {
+     "en": "と joins nouns only. Adjectives link with くて or で.",
+     "de": "と verbindet nur Nomen. Adjektive verbindet man mit くて oder で.",
+     "zh": "と只能连接名词，形容词要用くて或で连接。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF033",
+    "label": "Vて",
+    "text": {
+     "en": "Same linking idea: verbs take て, い-adjectives くて, nouns で.",
+     "de": "Gleiche Idee: Verben nehmen て, い-Adjektive くて, Nomen で.",
+     "zh": "同一种连接：动词用て，い形容词用くて，名词用で。"
+    }
+   },
+   "note": {
+    "en": "いい becomes よくて. Join two good or two bad points; for good plus bad use が.",
+    "de": "いい wird zu よくて. Verbinde Gutes mit Gutem; bei Gegensatz nimm が.",
+    "zh": "いい要变成よくて。连接同为褒或同为贬的内容；一褒一贬用が。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF039",
+   "label": "Vないで",
+   "gist": {
+    "en": "Without doing it, or instead of it.",
+    "de": "Ohne es zu tun, oder stattdessen.",
+    "zh": "不做……就；不……而……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (ない-stem)",
+       "de": "V (ない-Stamm)",
+       "zh": "V（ない形词干）"
+      }
+     },
+     {
+      "tl": "ないで"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something is left out: 傘を持たないで",
+     "de": "Etwas wird weggelassen: 傘を持たないで",
+     "zh": "没有做：傘を持たないで出かける"
+    },
+    {
+     "en": "One thing instead of another: 見ないで寝る",
+     "de": "Das eine statt des anderen: 見ないで寝る",
+     "zh": "用后者代替前者：見ないで寝る"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF039#2",
+     "tl": "今日は楽譜を見ないで、最後まで弾いてみましょう。",
+     "tr": {
+      "en": "Today let's try playing to the end without looking at the music.",
+      "de": "Lasst uns heute versuchen, ohne Noten bis zum Ende zu spielen.",
+      "zh": "今天我们试试不看乐谱弹到最后。"
+     },
+     "clip": "a3510f98c719bf86fb1dd23056fe4c72"
+    },
+    {
+     "ctx": "ja.gram.GF039#5",
+     "tl": "その日、彼は朝ご飯を食べないで会社に来た。",
+     "tr": {
+      "en": "That day he came to the office without eating breakfast.",
+      "de": "An dem Tag kam er ohne Frühstück ins Büro.",
+      "zh": "那天他没吃早饭就来公司了。"
+     },
+     "clip": "cbf759eb7b860979d58a703d93e2745e"
+    },
+    {
+     "ctx": "ja.gram.GF039#3",
+     "tl": "あの会社、連絡しないで納期を変えたんだよ。",
+     "tr": {
+      "en": "That company changed the delivery date without telling us.",
+      "de": "Die Firma hat den Liefertermin geändert, ohne uns Bescheid zu sagen.",
+      "zh": "那家公司没联系我们就改了交货期。"
+     },
+     "clip": "a3eeb3befcb29dcdccd32cc976fb1f31"
+    }
+   ],
+   "match": [
+    "ないで"
+   ],
+   "mistake": {
+    "wrong": "傘を持たなくて出かけました。",
+    "right": "傘を持たないで出かけました。",
+    "why": {
+     "en": "“Without doing” is ないで. なくて says why something happened.",
+     "de": "„Ohne zu“ heißt ないで. なくて sagt, warum etwas passiert.",
+     "zh": "“没做就……”用ないで；なくて说明原因。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF040",
+    "label": "Vなくて",
+    "text": {
+     "en": "ないで: how you do the next thing. なくて: why you feel or end up like that.",
+     "de": "ないで: wie du das Nächste tust. なくて: warum es dir so geht.",
+     "zh": "ないで说明做后项时的状态；なくて说明导致后项的原因。"
+    }
+   },
+   "note": {
+    "en": "する becomes しないで, くる becomes こないで. Writing also uses ずに: 持たずに.",
+    "de": "する wird しないで, くる こないで. Schriftlich auch ずに: 持たずに.",
+    "zh": "する变しないで，くる变こないで。书面语也用ずに：持たずに。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF040",
+   "label": "Vなくて",
+   "gist": {
+    "en": "Because something did not happen.",
+    "de": "Weil etwas nicht geschah.",
+    "zh": "因为没有……"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (ない-stem)",
+       "de": "V (ない-Stamm)",
+       "zh": "V（ない形词干）"
+      }
+     },
+     {
+      "tl": "なくて"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reason for a feeling: 連絡がなくて心配した",
+     "de": "Grund für ein Gefühl: 連絡がなくて心配した",
+     "zh": "感受的原因：連絡がなくて心配した"
+    },
+    {
+     "en": "Reason for trouble: 部品が届かなくて止まった",
+     "de": "Grund für ein Problem: 部品が届かなくて止まった",
+     "zh": "麻烦的原因：部品が届かなくて止まった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF040#1",
+     "tl": "近くにスーパーがなくて、買い物が大変でした。",
+     "tr": {
+      "en": "There was no supermarket nearby, so shopping was hard.",
+      "de": "Es gab keinen Supermarkt in der Nähe, deshalb war das Einkaufen mühsam.",
+      "zh": "附近没有超市，买东西很不方便。"
+     },
+     "clip": "a01c408554654a098b00288b70dd1b3c"
+    },
+    {
+     "ctx": "ja.gram.GF040#3",
+     "tl": "部品が届かなくて、生産を一日止めました。",
+     "tr": {
+      "en": "The parts didn't arrive, so we stopped production for a day.",
+      "de": "Die Teile kamen nicht an, deshalb haben wir die Produktion einen Tag gestoppt.",
+      "zh": "零件没到，所以停产了一天。"
+     },
+     "clip": "4b6e0ccba3603f462429d30f953d7e41"
+    },
+    {
+     "ctx": "ja.gram.GF040#5",
+     "tl": "週末は子どもが寝なくて、ちょっと疲れたよ。",
+     "tr": {
+      "en": "The kids wouldn't sleep at the weekend, so I'm a bit tired.",
+      "de": "Die Kinder wollten am Wochenende nicht schlafen, ich bin etwas müde.",
+      "zh": "周末孩子不睡觉，有点累。"
+     },
+     "clip": "e7314f7a522c87d7c4419ee599f31157"
+    }
+   ],
+   "match": [
+    "なくて"
+   ],
+   "mistake": {
+    "wrong": "お金がないで、切符が買えませんでした。",
+    "right": "お金がなくて、切符が買えませんでした。",
+    "why": {
+     "en": "ない “there is none” gives a reason with なくて, not ないで.",
+     "de": "Das ない von „nicht da sein“ begründet mit なくて, nicht mit ないで.",
+     "zh": "表示“没有”的ない说明原因时用なくて，不用ないで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "Vないで",
+    "text": {
+     "en": "ないで describes the manner: 朝ご飯を食べないで来た.",
+     "de": "ないで beschreibt die Art: 朝ご飯を食べないで来た.",
+     "zh": "ないで描述方式：朝ご飯を食べないで来た。"
+    }
+   },
+   "note": {
+    "en": "What follows is a result, not a request. Before 困る you will also hear ないで.",
+    "de": "Danach folgt eine Folge, keine Bitte. Vor 困る hört man auch ないで.",
+    "zh": "后项是结果，不能是请求。在困る前也常听到ないで。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF041",
+   "label": "Vてくれませんか ほか",
+   "gist": {
+    "en": "Three steps of politeness for “could you …?”",
+    "de": "Drei Höflichkeitsstufen für „Könntest du …?“",
+    "zh": "“能帮我……吗”的三个礼貌程度。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "くれませんか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "もらえませんか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "V (て-form)",
+       "de": "V (て-Form)",
+       "zh": "V（て形）"
+      }
+     },
+     {
+      "tl": "いただけませんか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "くれませんか: people close to you",
+     "de": "くれませんか: bei Vertrauten",
+     "zh": "くれませんか：对熟人"
+    },
+    {
+     "en": "もらえませんか: polite, everyday",
+     "de": "もらえませんか: höflich, alltäglich",
+     "zh": "もらえませんか：日常礼貌说法"
+    },
+    {
+     "en": "いただけませんか: bosses, customers",
+     "de": "いただけませんか: Chefs, Kunden",
+     "zh": "いただけませんか：对上司、客户"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF041#7",
+     "tl": "すみません、この荷物を少し持ってもらえませんか。",
+     "tr": {
+      "en": "Excuse me, could you hold this bag for a moment?",
+      "de": "Entschuldigung, könnten Sie dieses Gepäck kurz halten?",
+      "zh": "不好意思，能帮我拿一下这个行李吗？"
+     },
+     "clip": "66cd0d1ab3fe1c02cb2fb73b525bbe8d"
+    },
+    {
+     "ctx": "ja.gram.GF041#2",
+     "tl": "ホテルの予約を確認していただけませんか。",
+     "tr": {
+      "en": "Could you please check the hotel reservation?",
+      "de": "Könnten Sie bitte die Hotelreservierung überprüfen?",
+      "zh": "能麻烦您确认一下酒店预订吗？"
+     },
+     "clip": "56a3d55b24b26540aa6bebcf514059f9"
+    },
+    {
+     "ctx": "ja.gram.GF041#1",
+     "tl": "そのお茶、ちょっと飲ませてくれない？",
+     "tr": {
+      "en": "Could you let me try a bit of that tea?",
+      "de": "Lässt du mich mal kurz von dem Tee probieren?",
+      "zh": "那杯茶让我尝一下好吗？"
+     },
+     "clip": "18c1a9bf1d79b3439cb3f75ed4661d8a"
+    }
+   ],
+   "match": [
+    "(て|で)(くれ|もらえ|いただけ)"
+   ],
+   "mistake": {
+    "wrong": "すみません、少し待っていただきますか。",
+    "right": "すみません、少し待っていただけますか。",
+    "why": {
+     "en": "A request uses the “can I receive” form いただけます, not いただきます.",
+     "de": "Bitten nutzen die Kann-Form いただけます, nicht いただきます.",
+     "zh": "请求要用可能形いただけます，不能用いただきます。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF034",
+    "label": "Vてください",
+    "text": {
+     "en": "てください tells; these three ask and are softer.",
+     "de": "てください fordert auf; diese drei fragen und sind weicher.",
+     "zh": "てください是直接要求；这三种是询问，更委婉。"
+    }
+   },
+   "note": {
+    "en": "くれる: the other person gives. もらう / いただく: you receive. Without ません: a bit less polite.",
+    "de": "くれる: der andere gibt. もらう / いただく: du erhältst. Ohne ません etwas weniger höflich.",
+    "zh": "くれる是对方给，もらう／いただく是自己得到。不带ません时稍欠客气。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF042",
+   "label": "命令形・Vな・Vなさい",
+   "gist": {
+    "en": "Blunt orders, “don't”, and a parent's “do it”.",
+    "de": "Barsche Befehle, Verbote und elterliches „Mach!“.",
+    "zh": "直接命令、禁止，以及长辈的吩咐。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "行け・食べろ・しろ・こい"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary form",
+       "de": "Wörterbuchform",
+       "zh": "辞书形"
+      }
+     },
+     {
+      "tl": "な"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "なさい"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "命令形・な: signs, cheering, quoting, very rough talk",
+     "de": "命令形・な: Schilder, Anfeuern, Zitat, sehr grob",
+     "zh": "命令形、な：标语、加油、转述、很粗的话"
+    },
+    {
+     "en": "なさい: parents and teachers to children",
+     "de": "なさい: Eltern und Lehrer zu Kindern",
+     "zh": "なさい：家长、老师对孩子"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF042#3",
+     "tl": "母に「早く寝なさい」と言われた。",
+     "tr": {
+      "en": "My mother told me, \"Go to bed early.\"",
+      "de": "Meine Mutter sagte mir: „Geh früh schlafen.“",
+      "zh": "妈妈对我说：“快去睡觉。”"
+     },
+     "clip": "94cc9f894ce12034803b3aa21fa35c0d"
+    },
+    {
+     "ctx": "ja.gram.GF042#1",
+     "tl": "工場の壁に「危ない！機械に触るな」と書いてある。",
+     "tr": {
+      "en": "On the factory wall it says, \"Danger! Don't touch the machine.\"",
+      "de": "An der Fabrikwand steht: „Gefahr! Maschine nicht berühren.“",
+      "zh": "工厂墙上写着：“危险！不准碰机器。”"
+     },
+     "clip": "a736e83726bfe59eca0af2d62274adc2"
+    },
+    {
+     "ctx": "ja.gram.GF042#4",
+     "tl": "明日の試合、がんばれ！応援してるよ。",
+     "tr": {
+      "en": "Go for it in tomorrow's match! I'm cheering for you.",
+      "de": "Gib alles im Spiel morgen! Ich drücke dir die Daumen.",
+      "zh": "明天的比赛加油！我支持你。"
+     },
+     "clip": "3b2e819a1d96610ba7f2e9d4c7eb7f7b"
+    }
+   ],
+   "match": [
+    "なさい|な」|がんばれ"
+   ],
+   "mistake": {
+    "wrong": "早く座るなさい。",
+    "right": "早く座りなさい。",
+    "why": {
+     "en": "なさい joins the ます-stem. な (don't) joins the dictionary form.",
+     "de": "なさい hängt am ます-Stamm, das verbietende な an der Grundform.",
+     "zh": "なさい接ます形词干；表示禁止的な接辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF034",
+    "label": "Vてください",
+    "text": {
+     "en": "For a normal request use てください; these forms can sound aggressive.",
+     "de": "Für normale Bitten nimm てください; diese Formen wirken schnell aggressiv.",
+     "zh": "一般请求用てください；这些形式容易显得凶。"
+    }
+   },
+   "note": {
+    "en": "がんばれ is friendly encouragement, though it has the command form.",
+    "de": "がんばれ ist freundliches Anfeuern, obwohl es eine Befehlsform ist.",
+    "zh": "がんばれ虽是命令形，却是友好的鼓励。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF043",
+   "label": "ます-stem／N＋に行く",
+   "gist": {
+    "en": "Go or come in order to do something.",
+    "de": "Gehen oder kommen, um etwas zu tun.",
+    "zh": "去／来做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "ます形词干"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "行く・来る・帰る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "activity noun",
+       "de": "Tätigkeitsnomen",
+       "zh": "动作性名词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "行く・来る・帰る"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Purpose of a trip: 服を買いに行く",
+     "de": "Zweck eines Wegs: 服を買いに行く",
+     "zh": "出行目的：服を買いに行く"
+    },
+    {
+     "en": "With nouns: 旅行に行く, 買い物に行く",
+     "de": "Mit Nomen: 旅行に行く, 買い物に行く",
+     "zh": "接名词：旅行に行く、買い物に行く"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF043#1",
+     "tl": "週末、静岡へお茶を飲みに行きます。",
+     "tr": {
+      "en": "At the weekend, I am going to Shizuoka to drink tea.",
+      "de": "Am Wochenende fahre ich nach Shizuoka, um Tee zu trinken.",
+      "zh": "周末我去静冈喝茶。"
+     },
+     "clip": "431f31ddd3e421e2e9f2476527c92971"
+    },
+    {
+     "ctx": "ja.gram.GF043#2",
+     "tl": "大阪に出張だから、夜は友達に会いに行くよ。",
+     "tr": {
+      "en": "I'm on a business trip to Osaka, so in the evening I'll go and see a friend.",
+      "de": "Ich bin geschäftlich in Osaka, also besuche ich abends einen Freund.",
+      "zh": "我去大阪出差，晚上去见个朋友。"
+     },
+     "clip": "83b9c5f14a7c6d0e9dce8e250dc939ca"
+    },
+    {
+     "ctx": "ja.gram.GF043#4",
+     "tl": "壊れた傘を持って、店へ返しに行きました。",
+     "tr": {
+      "en": "I took the broken umbrella and went to the shop to return it.",
+      "de": "Ich bin mit dem kaputten Schirm in den Laden gegangen, um ihn zurückzugeben.",
+      "zh": "我拿着坏了的伞去店里退货了。"
+     },
+     "clip": "ab3de2f99ffac7e0cd0b2c192b7b56ef"
+    }
+   ],
+   "match": [
+    "に(行|来|帰|会い)"
+   ],
+   "mistake": {
+    "wrong": "本を買うに行きます。",
+    "right": "本を買いに行きます。",
+    "why": {
+     "en": "Before に行く use the ます-stem: 買います → 買い.",
+     "de": "Vor に行く steht der ます-Stamm: 買います → 買い.",
+     "zh": "に行く前面用ます形词干：買います→買い。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF033",
+    "label": "Vて＋行く",
+    "text": {
+     "en": "買いに行く: go in order to buy. 買って行く: buy first, then go.",
+     "de": "買いに行く: hingehen, um zu kaufen. 買って行く: erst kaufen, dann gehen.",
+     "zh": "買いに行く是去买；買って行く是买了再去。"
+    }
+   },
+   "note": {
+    "en": "Only with verbs of movement. For other purposes use ために.",
+    "de": "Nur mit Verben der Bewegung. Sonst nimm ために.",
+    "zh": "只用于移动动词。其他目的用ために。"
+   }
+  }
+ ]
+}

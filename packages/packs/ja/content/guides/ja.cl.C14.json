@@ -1,0 +1,2887 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C14",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Purpose, occasion and change",
+  "de": "Zweck, Anlass und Wandel",
+  "zh": "目的、场合与变化"
+ },
+ "purpose": {
+  "en": "Say why you do something, what happens on which occasion, what came of it and how things change together.",
+  "de": "Sagen, wozu man etwas tut, bei welchem Anlass, was dabei herauskam und wie sich Dinge mitverändern.",
+  "zh": "说明做事的目的、场合、结果，以及事物如何一起变化。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Formal phrase",
+    "de": "Förmliche Wendung",
+    "zh": "正式说法"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "にあたって"
+    },
+    {
+     "en": "preparing a start",
+     "de": "vor einem Neubeginn",
+     "zh": "开端之前的准备"
+    }
+   ],
+   [
+    {
+     "tl": "に際して"
+    },
+    {
+     "en": "at the occasion",
+     "de": "beim Anlass",
+     "zh": "在场合之际"
+    }
+   ],
+   [
+    {
+     "tl": "に先立って"
+    },
+    {
+     "en": "before the event",
+     "de": "vor dem Ereignis",
+     "zh": "活动之前"
+    }
+   ],
+   [
+    {
+     "tl": "をきっかけに・を契機に"
+    },
+    {
+     "en": "what set it off",
+     "de": "was es auslöste",
+     "zh": "起因、转机"
+    }
+   ],
+   [
+    {
+     "tl": "に伴って・とともに"
+    },
+    {
+     "en": "changing along",
+     "de": "Wandel geht mit",
+     "zh": "随之变化"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF175",
+   "label": "～たことがある",
+   "gist": {
+    "en": "Say that you have had an experience at least once.",
+    "de": "Sagen, dass man etwas schon einmal erlebt hat.",
+    "zh": "表示曾经有过某种经历。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ことがあります"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ことがありません"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Asks or tells whether it ever happened",
+     "de": "Fragt oder sagt, ob es je vorgekommen ist",
+     "zh": "询问或说明是否经历过"
+    },
+    {
+     "en": "Often with 一度も (never) or 何回も",
+     "de": "Oft mit 一度も (noch nie) oder 何回も",
+     "zh": "常与一度も（从没）、何回も连用"
+    },
+    {
+     "en": "Not for yesterday or a single recent act",
+     "de": "Nicht für gestern oder eine eben geschehene Sache",
+     "zh": "不用于昨天或刚发生的事"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF175#2",
+     "tl": "この倉庫には、以前一度伺ったことがあります。",
+     "tr": {
+      "en": "I have visited this warehouse once before.",
+      "de": "Ich habe dieses Lager schon einmal besucht.",
+      "zh": "我以前来过一次这个仓库。"
+     },
+     "clip": "e968a556f0b41787c5508328eaaf1e4d"
+    },
+    {
+     "ctx": "ja.gram.GF175#3",
+     "tl": "抹茶はまだ一度も飲んだことがありません。",
+     "tr": {
+      "en": "I have never drunk matcha, not even once.",
+      "de": "Ich habe noch nie Matcha getrunken.",
+      "zh": "我一次都没喝过抹茶。"
+     },
+     "clip": "a1e240b943624ca2df8fe42f66166a8b"
+    },
+    {
+     "ctx": "ja.gram.GF175#7",
+     "tl": "学生のころ、友達と富士山に一度登ったことがあります。",
+     "tr": {
+      "en": "When I was a student, I climbed Mount Fuji once with friends.",
+      "de": "Als Student habe ich einmal mit Freunden den Fuji bestiegen.",
+      "zh": "上学的时候，我和朋友爬过一次富士山。"
+     },
+     "clip": "58350341d4f71c8d028b95fc70ac9881"
+    }
+   ],
+   "match": [
+    "たことが",
+    "だことが"
+   ],
+   "mistake": {
+    "wrong": "一度だけ富士山に登ることがあります。",
+    "right": "一度だけ富士山に登ったことがあります。",
+    "why": {
+     "en": "登ることがある means “I sometimes climb”. Experience needs the た-form.",
+     "de": "登ることがある heißt „ich steige manchmal hinauf“. Erfahrung braucht die た-Form.",
+     "zh": "登ることがある是“有时会登”；表示经历要用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF240",
+    "label": "Vている (experience)",
+    "text": {
+     "en": "ている can report a record with details; たことがある is the usual way to say “ever”.",
+     "de": "ている nennt Belegtes mit Angaben; たことがある ist das übliche „schon einmal“.",
+     "zh": "ている多用于带具体情况的记录；说“曾经”一般用たことがある。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF176",
+   "label": "～ために",
+   "gist": {
+    "en": "“In order to”: a goal you act towards on purpose.",
+    "de": "„Um … zu“: ein Ziel, das man absichtlich verfolgt.",
+    "zh": "“为了”：有意识地追求的目的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ために"
+     },
+     {
+      "slot": {
+       "en": "what you do",
+       "de": "was man tut",
+       "zh": "做什么"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "のために"
+     },
+     {
+      "slot": {
+       "en": "what you do",
+       "de": "was man tut",
+       "zh": "做什么"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The goal is something you can decide to do",
+     "de": "Das Ziel ist etwas, das man selbst tun kann",
+     "zh": "目的是自己能决定去做的事"
+    },
+    {
+     "en": "Both halves have the same doer",
+     "de": "Beide Teile haben dieselbe Person",
+     "zh": "前后主语相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF176#1",
+     "tl": "おいしいお茶を淹れるために、水の温度に気をつけています。",
+     "tr": {
+      "en": "To brew good tea, I pay attention to the water temperature.",
+      "de": "Um guten Tee aufzugießen, achte ich auf die Wassertemperatur.",
+      "zh": "为了泡出好喝的茶，我很注意水温。"
+     },
+     "clip": "d2ba4ae092fd3ef62aa118c57cd140a3"
+    },
+    {
+     "ctx": "ja.gram.GF176#2",
+     "tl": "会議に出るために、明日大阪へ行きます。",
+     "tr": {
+      "en": "I'm going to Osaka tomorrow to attend a meeting.",
+      "de": "Ich fahre morgen nach Osaka, um an einer Besprechung teilzunehmen.",
+      "zh": "为了参加会议，我明天去大阪。"
+     },
+     "clip": "00dc5a2e1ccd8b3245d18833b5ddf843"
+    },
+    {
+     "ctx": "ja.gram.GF176#5",
+     "tl": "新しい楽器を買うために、アルバイトをしています。",
+     "tr": {
+      "en": "I'm working a part-time job to buy a new instrument.",
+      "de": "Ich jobbe, um mir ein neues Instrument zu kaufen.",
+      "zh": "为了买新乐器，我在打工。"
+     },
+     "clip": "2bf63b8d178cb0483acf145064c39b61"
+    }
+   ],
+   "match": [
+    "ために"
+   ],
+   "mistake": {
+    "wrong": "日本で働けるために、勉強しています。",
+    "right": "日本で働くために、勉強しています。",
+    "why": {
+     "en": "働ける describes ability, not an act: use 働くために, or 働けるように.",
+     "de": "働ける ist ein Können, keine Handlung: 働くために oder 働けるように.",
+     "zh": "働ける表示能力而非行为：应说働くために或働けるように。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF177",
+    "label": "～ように",
+    "text": {
+     "en": "ために: a deliberate act as goal. ように: a state you hope results.",
+     "de": "ために: eine gewollte Handlung. ように: ein Zustand, der eintreten soll.",
+     "zh": "ために接有意识的动作；ように接希望实现的状态。"
+    }
+   },
+   "note": {
+    "en": "After a past fact or a noun, のために can also mean “because of” or “for someone”.",
+    "de": "のために kann auch „wegen“ oder „für jemanden“ bedeuten.",
+    "zh": "のために还可表示“因为”或“为了某人”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF177",
+   "label": "～ように",
+   "gist": {
+    "en": "“So that”: aim at a state you cannot simply do.",
+    "de": "„Damit“: auf etwas zielen, das man nicht direkt selbst tun kann.",
+    "zh": "“以便、好让”：以无法直接做到的状态为目标。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "potential / intransitive",
+       "de": "Potential / intransitiv",
+       "zh": "可能形／自动词"
+      }
+     },
+     {
+      "tl": "ように"
+     },
+     {
+      "slot": {
+       "en": "what you do",
+       "de": "was man tut",
+       "zh": "做什么"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ない-form)",
+       "de": "Verb (ない-Form)",
+       "zh": "动词ない形"
+      }
+     },
+     {
+      "tl": "ように"
+     },
+     {
+      "slot": {
+       "en": "what you do",
+       "de": "was man tut",
+       "zh": "做什么"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With can-forms: 読めるように, 使えるように",
+     "de": "Mit Können-Formen: 読めるように, 使えるように",
+     "zh": "接可能形：読めるように、使えるように"
+    },
+    {
+     "en": "With negatives: 忘れないように",
+     "de": "Mit Verneinung: 忘れないように",
+     "zh": "接否定形：忘れないように"
+    },
+    {
+     "en": "With things that just happen: 分かる, 聞こえる",
+     "de": "Mit Vorgängen wie 分かる, 聞こえる",
+     "zh": "接非意志动词：分かる、聞こえる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF177#2",
+     "tl": "風邪をひかないように、手をよく洗いましょう。",
+     "tr": {
+      "en": "Wash your hands well so that you don't catch a cold.",
+      "de": "Waschen Sie sich gründlich die Hände, damit Sie sich nicht erkälten.",
+      "zh": "为了不感冒，要好好洗手。"
+     },
+     "clip": "7805e1f98ba3a7dc58de2f0d1b6a0eba"
+    },
+    {
+     "ctx": "ja.gram.GF177#3",
+     "tl": "子どもでも使えるように、ボタンが大きいんだ。",
+     "tr": {
+      "en": "The buttons are big so that even children can use it.",
+      "de": "Die Knöpfe sind groß, damit auch Kinder es benutzen können.",
+      "zh": "按钮做得很大，好让小孩也能用。"
+     },
+     "clip": "abc4228719fd43e74391861c5da3d998"
+    },
+    {
+     "ctx": "ja.gram.GF177#4",
+     "tl": "荷物が壊れないように、丁寧に包んでください。",
+     "tr": {
+      "en": "Please wrap the package carefully so that it doesn't break.",
+      "de": "Bitte verpacken Sie das Paket sorgfältig, damit nichts kaputtgeht.",
+      "zh": "请仔细包装，以免货物损坏。"
+     },
+     "clip": "19e94f164c2580582ff84af602960594"
+    }
+   ],
+   "match": [
+    "ように"
+   ],
+   "mistake": {
+    "wrong": "漢字が読めるために、毎日練習しています。",
+    "right": "漢字が読めるように、毎日練習しています。",
+    "why": {
+     "en": "Being able to read is a state you work towards: ように.",
+     "de": "Lesen können ist ein Zustand, auf den man hinarbeitet: ように.",
+     "zh": "“能读”是努力想达到的状态，用ように。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF176",
+    "label": "～ために",
+    "text": {
+     "en": "Same doer and a deliberate action as goal: use ために instead.",
+     "de": "Gleiche Person und eine gewollte Handlung als Ziel: dann ために.",
+     "zh": "主语相同、目的是有意识的动作时用ために。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF178",
+   "label": "～ように言う／頼む",
+   "gist": {
+    "en": "Report a request, order or warning: tell someone to do something.",
+    "de": "Eine Bitte, Anweisung oder Mahnung wiedergeben.",
+    "zh": "转述请求、指示或提醒：让某人做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ように"
+     },
+     {
+      "tl": "言う／頼む／注意する"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ない-form)",
+       "de": "Verb (ない-Form)",
+       "zh": "动词ない形"
+      }
+     },
+     {
+      "tl": "ように"
+     },
+     {
+      "tl": "言う／頼む／注意する"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The person asked takes に: 隣の人に頼む",
+     "de": "Die angesprochene Person bekommt に: 隣の人に頼む",
+     "zh": "被要求的人用に：隣の人に頼む"
+    },
+    {
+     "en": "言われる: you were told",
+     "de": "言われる: Man hat es dir gesagt",
+     "zh": "言われる：被人告知要这样做"
+    },
+    {
+     "en": "The verb stays plain, without ください",
+     "de": "Das Verb bleibt einfach, ohne ください",
+     "zh": "动词用普通形，不带ください"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF178#1",
+     "tl": "雪の日は、車で来ないように言われています。",
+     "tr": {
+      "en": "We have been told not to come by car on snowy days.",
+      "de": "Uns wurde gesagt, an Schneetagen nicht mit dem Auto zu kommen.",
+      "zh": "我们被告知下雪天不要开车来。"
+     },
+     "clip": "16a24655e7756c66d5a4684c9206ebc0"
+    },
+    {
+     "ctx": "ja.gram.GF178#2",
+     "tl": "隣の人に、夜は静かにするように頼みました。",
+     "tr": {
+      "en": "I asked my neighbour to keep quiet at night.",
+      "de": "Ich habe meinen Nachbarn gebeten, nachts leise zu sein.",
+      "zh": "我拜托邻居晚上安静一点。"
+     },
+     "clip": "a889c916ea1aa6862c35a23f52e9d865"
+    },
+    {
+     "ctx": "ja.gram.GF178#4",
+     "tl": "工場長は、機械を丁寧に使うように注意しました。",
+     "tr": {
+      "en": "The factory manager warned us to use the machines carefully.",
+      "de": "Der Fabrikleiter mahnte, die Maschinen sorgfältig zu benutzen.",
+      "zh": "厂长提醒大家要小心使用机器。"
+     },
+     "clip": "a9b3ac9e04f3041a5c4eb48178e36cf2"
+    }
+   ],
+   "match": [
+    "ように"
+   ],
+   "mistake": {
+    "wrong": "医者に、お酒を飲まないでくださいように言われました。",
+    "right": "医者に、お酒を飲まないように言われました。",
+    "why": {
+     "en": "In a reported request ください disappears: plain form + ように.",
+     "de": "In der Wiedergabe fällt ください weg: einfache Form + ように.",
+     "zh": "转述请求时去掉ください：普通形＋ように。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF034",
+    "label": "Vてください",
+    "text": {
+     "en": "てください speaks to the person; ように言う reports what was asked.",
+     "de": "てください spricht die Person an; ように言う berichtet die Bitte.",
+     "zh": "てください是直接请求；ように言う是转述。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF179",
+   "label": "～ようとする",
+   "gist": {
+    "en": "Make an effort to do something, or be just about to.",
+    "de": "Versuchen, etwas zu tun, oder gerade im Begriff sein.",
+    "zh": "努力想做某事，或正要做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (よう-form)",
+       "de": "Verb (よう-Form)",
+       "zh": "动词意向形"
+      }
+     },
+     {
+      "tl": "とする"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often the attempt fails or is interrupted",
+     "de": "Oft misslingt der Versuch oder wird unterbrochen",
+     "zh": "常表示没做成或被打断"
+    },
+    {
+     "en": "ようとしたとき / したら: just as I was about to",
+     "de": "ようとしたとき / したら: gerade als ich wollte",
+     "zh": "ようとしたとき／したら：正要……的时候"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF179#1",
+     "tl": "出かけようとしたら、急に雨が降ってきました。",
+     "tr": {
+      "en": "Just as I was about to go out, it suddenly started to rain.",
+      "de": "Gerade als ich losgehen wollte, fing es plötzlich an zu regnen.",
+      "zh": "正要出门的时候，突然下起雨来了。"
+     },
+     "clip": "a3dce464e7e29bd5770657e8e964f56c"
+    },
+    {
+     "ctx": "ja.gram.GF179#4",
+     "tl": "箱を開けようとしても、なかなか開きませんでした。",
+     "tr": {
+      "en": "However hard I tried to open the box, it just wouldn't open.",
+      "de": "So sehr ich auch versuchte, die Schachtel zu öffnen, sie ging einfach nicht auf.",
+      "zh": "我想打开箱子，可怎么也打不开。"
+     },
+     "clip": "034c1e0e6a5cd259b984d838f083d38d"
+    },
+    {
+     "ctx": "ja.gram.GF179#5",
+     "tl": "トラックが出発しようとした時、荷物が一つ足りないと分かった。",
+     "tr": {
+      "en": "Just as the truck was about to leave, they found that one package was missing.",
+      "de": "Gerade als der Lkw abfahren wollte, stellte man fest, dass ein Paket fehlte.",
+      "zh": "卡车正要出发时，发现少了一件货物。"
+     },
+     "clip": "0f6c023449f00960ebe712a27f682291"
+    }
+   ],
+   "match": [
+    "うとし"
+   ],
+   "mistake": {
+    "wrong": "寝るようとしたとき、電話が鳴りました。",
+    "right": "寝ようとしたとき、電話が鳴りました。",
+    "why": {
+     "en": "とする follows the volitional form 寝よう, not the dictionary form plus よう.",
+     "de": "とする folgt auf die Willensform 寝よう, nicht auf Grundform + よう.",
+     "zh": "とする接意向形寝よう，不是辞书形加よう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF232",
+    "label": "～てみる",
+    "text": {
+     "en": "ようとする is the effort before success; てみる means doing it to see how it is.",
+     "de": "ようとする ist das Bemühen; てみる heißt: es tun und schauen, wie es ist.",
+     "zh": "ようとする是尝试的努力；てみる是做做看效果。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF180",
+   "label": "～場合（は）",
+   "gist": {
+    "en": "“In case”: says what to do if a situation arises.",
+    "de": "„Falls“: sagt, was dann gilt, wenn ein Fall eintritt.",
+    "zh": "“……的情况下”：说明出现某情况时怎么办。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "tl": "場合は"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の場合は"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "な場合は"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Typical in rules, notices and instructions",
+     "de": "Typisch in Regeln, Hinweisen und Anleitungen",
+     "zh": "常见于规定、通知和说明"
+    },
+    {
+     "en": "For possible cases, not for one past moment",
+     "de": "Für mögliche Fälle, nicht für einen vergangenen Moment",
+     "zh": "用于可能出现的情况，不指过去的某一次"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF180#1",
+     "tl": "遅れる場合は、事前にご連絡ください。",
+     "tr": {
+      "en": "If you are going to be late, please let us know in advance.",
+      "de": "Falls Sie sich verspäten, geben Sie bitte vorher Bescheid.",
+      "zh": "如果会迟到，请事先联系。"
+     },
+     "clip": "ac7671d53423212576006c445b7f6af6"
+    },
+    {
+     "ctx": "ja.gram.GF180#2",
+     "tl": "アレルギーがある場合は、注文の時にお知らせください。",
+     "tr": {
+      "en": "If you have any allergies, please tell us when you order.",
+      "de": "Wenn Sie Allergien haben, sagen Sie es uns bitte bei der Bestellung.",
+      "zh": "如有过敏，请在点餐时告知。"
+     },
+     "clip": "51ab43a78cbb4861cd67f5845187ce9d"
+    },
+    {
+     "ctx": "ja.gram.GF180#5",
+     "tl": "ゴミの日を忘れた場合は、次の週まで待ってください。",
+     "tr": {
+      "en": "If you forget the rubbish day, please wait until the following week.",
+      "de": "Wenn Sie den Abholtag vergessen, warten Sie bitte bis zur nächsten Woche.",
+      "zh": "如果忘了扔垃圾的日子，请等到下一周。"
+     },
+     "clip": "05254416da10cc1bf9b804629148988f"
+    }
+   ],
+   "match": [
+    "場合"
+   ],
+   "mistake": {
+    "wrong": "雨な場合は、中止します。",
+    "right": "雨の場合は、中止します。",
+    "why": {
+     "en": "雨 is a noun, so it joins 場合 with の, not な.",
+     "de": "雨 ist ein Nomen und wird mit の verbunden, nicht mit な.",
+     "zh": "雨是名词，接場合要用の，不用な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF165",
+    "label": "～とき",
+    "text": {
+     "en": "とき fits any time, past or habit; 場合 singles out a case that may occur.",
+     "de": "とき passt für jede Zeit; 場合 meint einen Fall, der eintreten kann.",
+     "zh": "とき可指任何时候；場合指可能发生的情形。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF181",
+   "label": "～中（ちゅう・じゅう）",
+   "gist": {
+    "en": "中 is read ちゅう for “in progress”, じゅう for “all through” a span or place.",
+    "de": "中 liest man ちゅう für „gerade dabei“, じゅう für „die ganze Zeit / überall“.",
+    "zh": "中读ちゅう表示“正在”，读じゅう表示“整个时间或范围”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "activity",
+       "de": "Tätigkeit",
+       "zh": "活动"
+      }
+     },
+     {
+      "tl": "中（ちゅう）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "time / place",
+       "de": "Zeit / Ort",
+       "zh": "时间／地点"
+      }
+     },
+     {
+      "tl": "中（じゅう）"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ちゅう, something under way: 工事中, 配送中",
+     "de": "ちゅう, etwas läuft gerade: 工事中, 配送中",
+     "zh": "ちゅう（正在进行）：工事中、配送中"
+    },
+    {
+     "en": "じゅう, the whole of it: all day, all over the world: 一日中, 世界中",
+     "de": "じゅう, das Ganze: den ganzen Tag, auf der ganzen Welt: 一日中, 世界中",
+     "zh": "じゅう（整个范围）：一日中、世界中"
+    },
+    {
+     "en": "Some are just ちゅう: 午前中",
+     "de": "Manche heißen einfach ちゅう: 午前中",
+     "zh": "有些固定读ちゅう：午前中"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF181#1",
+     "tl": "昨日は一日中、友達とゲームをしていました。",
+     "tr": {
+      "en": "Yesterday I played video games with my friend all day long.",
+      "de": "Gestern habe ich den ganzen Tag mit einem Freund Videospiele gespielt.",
+      "zh": "昨天我和朋友玩了一整天游戏。"
+     },
+     "clip": "5387a4ebd618d421d0932fa60922f39d"
+    },
+    {
+     "ctx": "ja.gram.GF181#2",
+     "tl": "病院は今、工事中だから、裏の入口を使ってね。",
+     "tr": {
+      "en": "The hospital is under construction right now, so use the back entrance.",
+      "de": "Im Krankenhaus wird gerade gebaut, also nimm den Hintereingang.",
+      "zh": "医院现在正在施工，你走后门吧。"
+     },
+     "clip": "8d51af11b54334f05c70a0920512f4ab"
+    },
+    {
+     "ctx": "ja.gram.GF181#4",
+     "tl": "ご注文の荷物は現在配送中で、明日届く予定です。",
+     "tr": {
+      "en": "Your order is currently out for delivery and should arrive tomorrow.",
+      "de": "Ihre Bestellung ist gerade in Zustellung und kommt voraussichtlich morgen an.",
+      "zh": "您订购的货物目前正在配送，预计明天送达。"
+     },
+     "clip": "d23d019847d33d2392ad931489c37444"
+    }
+   ],
+   "match": [
+    "中"
+   ],
+   "mistake": {
+    "wrong": "一日中（いちにちちゅう）雨でした。",
+    "right": "一日中（いちにちじゅう）雨でした。",
+    "why": {
+     "en": "“All day long” is read じゅう.",
+     "de": "„Den ganzen Tag“ liest man じゅう.",
+     "zh": "表示“一整天”时读じゅう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF167",
+    "label": "～あいだ",
+    "text": {
+     "en": "中 sticks straight onto the noun; あいだ needs の: 旅行のあいだ.",
+     "de": "中 hängt direkt am Nomen; あいだ braucht の: 旅行のあいだ.",
+     "zh": "中直接接名词；あいだ要加の：旅行のあいだ。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF182",
+   "label": "～た結果／～の結果",
+   "gist": {
+    "en": "“As a result of”: what came out of an action or process.",
+    "de": "„Als Ergebnis von“: was bei etwas am Ende herauskam.",
+    "zh": "“……的结果”：行动或过程最后得出了什么。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "結果、"
+     },
+     {
+      "slot": {
+       "en": "outcome",
+       "de": "Ergebnis",
+       "zh": "结果"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の結果、"
+     },
+     {
+      "slot": {
+       "en": "outcome",
+       "de": "Ergebnis",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After checks, talks, efforts",
+     "de": "Nach Prüfungen, Gesprächen, Bemühungen",
+     "zh": "用于调查、商议、努力之后"
+    },
+    {
+     "en": "Sounds like a report, though it also appears in speech",
+     "de": "Klingt nach Bericht, kommt aber auch mündlich vor",
+     "zh": "有报告语气，口语中也能用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF182#1",
+     "tl": "三種類を飲み比べた結果、やっぱりこれが一番おいしかった。",
+     "tr": {
+      "en": "After comparing three kinds, this one was the tastiest after all.",
+      "de": "Nachdem ich drei Sorten verglichen hatte, war diese doch die leckerste.",
+      "zh": "三种对比喝过之后，还是这个最好喝。"
+     },
+     "clip": "d6c4f22465e2903f30db4583468ecb96"
+    },
+    {
+     "ctx": "ja.gram.GF182#2",
+     "tl": "現地で調査した結果、新しい工場の候補地が決まりました。",
+     "tr": {
+      "en": "As a result of an on-site survey, a candidate site for the new factory has been chosen.",
+      "de": "Nach einer Untersuchung vor Ort wurde ein Standort für das neue Werk festgelegt.",
+      "zh": "经过实地调查，新工厂的候选地点已经确定。"
+     },
+     "clip": "7fb6a924df7e2e8a963d0192702a305e"
+    },
+    {
+     "ctx": "ja.gram.GF182#3",
+     "tl": "点検の結果、運転再開は午後三時の予定となりました。",
+     "tr": {
+      "en": "Following the inspection, service is now expected to resume at three in the afternoon.",
+      "de": "Nach der Inspektion soll der Betrieb voraussichtlich um 15 Uhr wieder aufgenommen werden.",
+      "zh": "检修完毕后，预计下午三点恢复运行。"
+     },
+     "clip": "8c79edbdcfdd705bca0cc818bc64ebff"
+    }
+   ],
+   "match": [
+    "結果"
+   ],
+   "mistake": {
+    "wrong": "調査する結果、原因が分かりました。",
+    "right": "調査した結果、原因が分かりました。",
+    "why": {
+     "en": "A result comes after the action is done: た-form before 結果.",
+     "de": "Ein Ergebnis folgt auf Getanes: た-Form vor 結果.",
+     "zh": "结果出现在动作完成之后，所以結果前用た形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF183",
+    "label": "～たところ",
+    "text": {
+     "en": "た結果 is the product of the effort; たところ is what you found on doing it.",
+     "de": "た結果 ist der Ertrag der Mühe; たところ, was sich dabei zeigte.",
+     "zh": "た結果是努力的结果；たところ是做了之后发现的情况。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF183",
+   "label": "～たところ",
+   "gist": {
+    "en": "“When I did it, I found that …”.",
+    "de": "„Als ich es tat, zeigte sich, dass …“.",
+    "zh": "“一……结果发现……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (た-form)",
+       "de": "Verb (た-Form)",
+       "zh": "动词た形"
+      }
+     },
+     {
+      "tl": "ところ、"
+     },
+     {
+      "slot": {
+       "en": "what turned out",
+       "de": "was sich zeigte",
+       "zh": "得知的情况"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After asking, checking or trying",
+     "de": "Nach Fragen, Prüfen oder Ausprobieren",
+     "zh": "用于询问、查证、尝试之后"
+    },
+    {
+     "en": "The second part is in the past and was not up to you",
+     "de": "Hinten steht Vergangenes, das man nicht selbst lenkt",
+     "zh": "后项是过去的、不由自己决定的情况"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF183#3",
+     "tl": "病院に問い合わせたところ、予約は来週になると言われました。",
+     "tr": {
+      "en": "When I enquired at the hospital, I was told the appointment would be next week.",
+      "de": "Als ich im Krankenhaus nachfragte, hieß es, der Termin sei nächste Woche.",
+      "zh": "我向医院咨询后，被告知预约要到下周。"
+     },
+     "clip": "87638169b2febf19ced1567939168706"
+    },
+    {
+     "ctx": "ja.gram.GF183#4",
+     "tl": "試しに使ってみたところ、思ったより音が静かだった。",
+     "tr": {
+      "en": "When I tried it out, it was quieter than I'd expected.",
+      "de": "Als ich es ausprobierte, war es leiser als gedacht.",
+      "zh": "试用了一下，发现声音比想象的安静。"
+     },
+     "clip": "31784c2bc8f9c1cf4a43516cf6809502"
+    },
+    {
+     "ctx": "ja.gram.GF183#5",
+     "tl": "運送会社が調査したところ、荷物は別の倉庫に届いていた。",
+     "tr": {
+      "en": "When the shipping company investigated, it found the package had gone to a different warehouse.",
+      "de": "Die Spedition stellte bei ihrer Prüfung fest, dass das Paket in einem anderen Lager gelandet war.",
+      "zh": "运输公司调查后发现，货物被送到了别的仓库。"
+     },
+     "clip": "eaa77809126f2a58889ee63fbbf84d17"
+    }
+   ],
+   "match": [
+    "たところ",
+    "だところ"
+   ],
+   "mistake": {
+    "wrong": "先生に聞くところ、親切に教えてくれました。",
+    "right": "先生に聞いたところ、親切に教えてくれました。",
+    "why": {
+     "en": "You learn the outcome after asking, so it is 聞いた.",
+     "de": "Man erfährt das Ergebnis nach dem Fragen, daher 聞いた.",
+     "zh": "问过之后才知道结果，所以用聞いた。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF169",
+    "label": "～ところだ",
+    "text": {
+     "en": "たところ、 leads to a finding; たところです just says you have this minute done it.",
+     "de": "たところ、 leitet ein Ergebnis ein; たところです: gerade eben getan.",
+     "zh": "たところ、引出结果；たところです只说刚做完。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF184",
+   "label": "～につれて",
+   "gist": {
+    "en": "As one thing gradually changes, another changes with it.",
+    "de": "Während sich eines allmählich ändert, ändert sich das andere mit.",
+    "zh": "一方逐渐变化，另一方也随之变化。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "につれて"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "change noun",
+       "de": "Veränderungsnomen",
+       "zh": "表变化的名词"
+      }
+     },
+     {
+      "tl": "につれて"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Both sides are slow, continuing changes",
+     "de": "Beide Seiten verändern sich nach und nach",
+     "zh": "两边都是持续的渐变"
+    },
+    {
+     "en": "にしたがって means the same here",
+     "de": "にしたがって bedeutet hier dasselbe",
+     "zh": "这里にしたがって意思相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF184#2",
+     "tl": "取引が長くなるにつれて、調達先との信頼も深まった。",
+     "tr": {
+      "en": "As our business relationship grew longer, our trust with the supplier deepened.",
+      "de": "Je länger die Geschäftsbeziehung dauerte, desto größer wurde das Vertrauen zum Lieferanten.",
+      "zh": "随着合作时间变长，和供应商之间的信任也加深了。"
+     },
+     "clip": "05e1a773668d801993fe3e4909cb9b18"
+    },
+    {
+     "ctx": "ja.gram.GF184#3",
+     "tl": "生産量が増えるにつれて、不良品も増えてきたらしいよ。",
+     "tr": {
+      "en": "Apparently, as output rose, the number of defective products rose too.",
+      "de": "Mit steigender Produktionsmenge haben angeblich auch die Ausschussteile zugenommen.",
+      "zh": "听说随着产量增加，次品也多了起来。"
+     },
+     "clip": "4b84cdb219e851e78323699c1279f7e9"
+    },
+    {
+     "ctx": "ja.gram.GF184#5",
+     "tl": "夜が更けるにつれて、店はどんどん混んできました。",
+     "tr": {
+      "en": "As the night wore on, the restaurant got more and more crowded.",
+      "de": "Je später der Abend wurde, desto voller wurde das Lokal.",
+      "zh": "随着夜色渐深，店里越来越热闹了。"
+     },
+     "clip": "bc9a770b3370292e5a33d15739f7bc73"
+    }
+   ],
+   "match": [
+    "につれて",
+    "にしたがって"
+   ],
+   "mistake": {
+    "wrong": "駅に着くにつれて、雨がやみました。",
+    "right": "駅に近づくにつれて、雨が弱くなりました。",
+    "why": {
+     "en": "Arriving happens at one moment. につれて needs a gradual change on both sides.",
+     "de": "Ankommen ist ein Augenblick. につれて braucht Allmähliches auf beiden Seiten.",
+     "zh": "到达是一瞬间的事；につれて两边都要是渐变。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF185",
+    "label": "～とともに",
+    "text": {
+     "en": "とともに is wider and more formal: it also means “together with”.",
+     "de": "とともに ist breiter und förmlicher: auch „zusammen mit“.",
+     "zh": "とともに用法更广、更正式，还可表示“和……一起”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF185",
+   "label": "～とともに",
+   "gist": {
+    "en": "Formal: together with something, or changing along with it.",
+    "de": "Förmlich: zusammen mit etwas oder gleichlaufend damit.",
+    "zh": "正式说法：连同某物，或随着某变化。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とともに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "とともに"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Together with: 報告書とともに送る",
+     "de": "Zusammen mit: 報告書とともに送る",
+     "zh": "连同：報告書とともに送る"
+    },
+    {
+     "en": "As: 増加とともに, along with a change",
+     "de": "Im Zuge von: 増加とともに",
+     "zh": "随着：増加とともに"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF185#2",
+     "tl": "季節の和菓子とともに、新茶の香りを楽しみました。",
+     "tr": {
+      "en": "We enjoyed the aroma of the new tea together with seasonal Japanese sweets.",
+      "de": "Zusammen mit saisonalen japanischen Süßigkeiten genossen wir das Aroma des neuen Tees.",
+      "zh": "我们一边品尝时令和果子，一边享受新茶的香气。"
+     },
+     "clip": "08b3e609ee1714cfce198502cfb6e129"
+    },
+    {
+     "ctx": "ja.gram.GF185#4",
+     "tl": "ダイヤの改正とともに、一部の列車の停車駅が変わります。",
+     "tr": {
+      "en": "Along with the timetable revision, the stops of some trains will change.",
+      "de": "Mit der Fahrplanänderung ändern sich auch die Haltestellen einiger Züge.",
+      "zh": "随着时刻表的调整，部分列车的停靠站将会改变。"
+     },
+     "clip": "5795e192105466fe03500a8f66bb17c0"
+    },
+    {
+     "ctx": "ja.gram.GF185#5",
+     "tl": "苦情の件数の増加とともに、対応の時間も長くなっています。",
+     "tr": {
+      "en": "As the number of complaints grows, the time spent handling them is getting longer.",
+      "de": "Mit der wachsenden Zahl der Beschwerden wird auch die Bearbeitungszeit länger.",
+      "zh": "随着投诉件数的增加，处理所需的时间也越来越长。"
+     },
+     "clip": "588e3d3f0f1a437bc3a23dd720749551"
+    }
+   ],
+   "match": [
+    "とともに"
+   ],
+   "mistake": {
+    "wrong": "技術の発展のとともに、生活が便利になりました。",
+    "right": "技術の発展とともに、生活が便利になりました。",
+    "why": {
+     "en": "とともに attaches straight to the noun, without の.",
+     "de": "とともに folgt direkt auf das Nomen, ohne の.",
+     "zh": "とともに直接接名词，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF184",
+    "label": "～につれて",
+    "text": {
+     "en": "につれて is only gradual change; とともに also covers one-off changes and company.",
+     "de": "につれて nur für Allmähliches; とともに auch für Einmaliges und Begleitung.",
+     "zh": "につれて只表渐变；とともに也可表一次性变化或一起。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G172",
+   "label": "～にあたって／～にあたり",
+   "gist": {
+    "en": "Formal: in preparing for an important start or event.",
+    "de": "Förmlich: zur Vorbereitung eines wichtigen Anfangs.",
+    "zh": "正式说法：在重要的事开始之际。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "にあたって"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にあたり"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Big occasions: opening, contract, launch, moving abroad",
+     "de": "Große Anlässe: Eröffnung, Vertrag, Start, Auslandsumzug",
+     "zh": "用于开业、签约、发布、外派等大事"
+    },
+    {
+     "en": "Followed by preparations, resolutions or notes",
+     "de": "Danach folgen Vorbereitungen, Vorsätze oder Hinweise",
+     "zh": "后面常是准备、决心或注意事项"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G172#3",
+     "tl": "新工場の稼働にあたり、同社は品質管理の体制を強化すると発表しました。",
+     "tr": {
+      "en": "As its new factory starts operating, the company announced it will strengthen its quality control system.",
+      "de": "Zur Inbetriebnahme des neuen Werks kündigte das Unternehmen an, sein Qualitätsmanagement zu verstärken.",
+      "zh": "值此新工厂投产之际，该公司宣布将加强质量管理体制。"
+     },
+     "clip": "1884fd184cfbcb1dffd51f1c9cd3bddf"
+    },
+    {
+     "ctx": "ja.gram.G172#4",
+     "tl": "海外赴任にあたって、何か準備しておいたほうがいいことはありますか。",
+     "tr": {
+      "en": "Is there anything I should prepare before being posted abroad?",
+      "de": "Gibt es etwas, das ich vor meiner Versetzung ins Ausland vorbereiten sollte?",
+      "zh": "外派海外之前，有什么需要事先准备的吗？"
+     },
+     "clip": "ff7cd2b104e60e7e92de90b5d12fc0af"
+    },
+    {
+     "ctx": "ja.gram.G172#7",
+     "tl": "新製品の発売にあたり、記者会見を開催いたします。",
+     "tr": {
+      "en": "On the occasion of the new product's launch, we will hold a press conference.",
+      "de": "Anlässlich der Markteinführung des neuen Produkts veranstalten wir eine Pressekonferenz.",
+      "zh": "值此新产品上市之际，我们将召开新闻发布会。"
+     },
+     "clip": "e242b0da541907852638c993189006b0"
+    }
+   ],
+   "match": [
+    "にあた"
+   ],
+   "mistake": {
+    "wrong": "新しい店を開いたにあたって、メニューを考えます。",
+    "right": "新しい店を開くにあたって、メニューを考えます。",
+    "why": {
+     "en": "You are still preparing, so the dictionary form comes before にあたって.",
+     "de": "Man bereitet noch vor, daher die Grundform vor にあたって.",
+     "zh": "还在准备阶段，所以にあたって前用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G173",
+    "label": "～に際して",
+    "text": {
+     "en": "にあたって leans to getting ready; に際して to the occasion itself.",
+     "de": "にあたって betont das Vorbereiten; に際して den Anlass selbst.",
+     "zh": "にあたって重在事前准备；に際して重在当时这一场合。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G173",
+   "label": "～に際して／～に際し",
+   "gist": {
+    "en": "Formal “on the occasion of”, common in notices and service talk.",
+    "de": "Förmlich „anlässlich, bei“, häufig in Hinweisen und im Service.",
+    "zh": "正式的“在……之际”，常见于告示和服务用语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に際して"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "に際し"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For events such as reservations, purchases, trips",
+     "de": "Bei Anlässen wie Reservierung, Kauf, Reise",
+     "zh": "用于预约、购买、出行等场合"
+    },
+    {
+     "en": "Before a noun: に際してのご注意",
+     "de": "Vor einem Nomen: に際してのご注意",
+     "zh": "修饰名词：に際してのご注意"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G173#1",
+     "tl": "ご予約に際して、保険証の番号をお知らせください。",
+     "tr": {
+      "en": "When making your appointment, please tell us your health insurance card number.",
+      "de": "Bitte teilen Sie uns bei der Terminbuchung Ihre Versichertennummer mit.",
+      "zh": "预约时请告知您的保险证号码。"
+     },
+     "clip": "5c1dc202d375473e7d0aac04573954b4"
+    },
+    {
+     "ctx": "ja.gram.G173#4",
+     "tl": "新茶の発売に際して、産地では試飲会が開かれた。",
+     "tr": {
+      "en": "On the occasion of the new tea's release, a tasting was held in the growing region.",
+      "de": "Anlässlich der Markteinführung des neuen Tees fand im Anbaugebiet eine Verkostung statt.",
+      "zh": "值新茶上市之际，产地举办了试饮会。"
+     },
+     "clip": "d30d0920a9bb5e1c7f494f664939030c"
+    },
+    {
+     "ctx": "ja.gram.G173#5",
+     "tl": "海外出張に際しては、事前に申請が必要です。",
+     "tr": {
+      "en": "An application is required in advance for business trips abroad.",
+      "de": "Für Auslandsdienstreisen ist ein vorheriger Antrag erforderlich.",
+      "zh": "出国出差时需要事先申请。"
+     },
+     "clip": "898a83a30d1ede1c512aafd8a411a23a"
+    }
+   ],
+   "match": [
+    "に際"
+   ],
+   "mistake": {
+    "wrong": "ご利用のに際して、番号をお知らせください。",
+    "right": "ご利用に際して、番号をお知らせください。",
+    "why": {
+     "en": "に際して follows the noun directly.",
+     "de": "に際して folgt direkt auf das Nomen.",
+     "zh": "に際して直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G172",
+    "label": "～にあたって",
+    "text": {
+     "en": "に際して fits any formal occasion; にあたって a start you prepare for.",
+     "de": "に際して passt zu jedem förmlichen Anlass; にあたって zu einem Neubeginn.",
+     "zh": "に際して适用于各种正式场合；にあたって用于要做准备的开端。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G174",
+   "label": "～をきっかけに",
+   "gist": {
+    "en": "The thing that got something started.",
+    "de": "Der Anlass, durch den etwas in Gang kam.",
+    "zh": "促使某事开始的契机。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "をきっかけに"
+     },
+     {
+      "slot": {
+       "en": "new action",
+       "de": "Neubeginn",
+       "zh": "新的行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb + の／こと",
+       "de": "Verb + の／こと",
+       "zh": "动词＋の／こと"
+      }
+     },
+     {
+      "tl": "をきっかけに"
+     },
+     {
+      "slot": {
+       "en": "new action",
+       "de": "Neubeginn",
+       "zh": "新的行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A trip, a meeting, a complaint sets off a change",
+     "de": "Eine Reise, Begegnung oder Beschwerde löst etwas aus",
+     "zh": "一次旅行、见面或投诉引发改变"
+    },
+    {
+     "en": "Everyday and business; して may be added",
+     "de": "Alltäglich und geschäftlich; して kann folgen",
+     "zh": "日常、商务都用，可加して"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G174#2",
+     "tl": "初めての試飲会をきっかけに、抹茶の奥深さに興味を持ちました。",
+     "tr": {
+      "en": "My first tea tasting got me interested in the depth of matcha.",
+      "de": "Durch meine erste Teeverkostung habe ich mich für die Vielschichtigkeit von Matcha zu interessieren begonnen.",
+      "zh": "以第一次试饮会为契机，我对抹茶的深奥产生了兴趣。"
+     },
+     "clip": "a090c5e8eaed88e7e48fc134fd4a4d3f"
+    },
+    {
+     "ctx": "ja.gram.G174#4",
+     "tl": "ダイヤ改正をきっかけに、朝の電車の混雑が大きく改善されました。",
+     "tr": {
+      "en": "With the timetable revision, crowding on morning trains has greatly improved.",
+      "de": "Mit der Fahrplanänderung hat sich das Gedränge in den Morgenzügen deutlich verbessert.",
+      "zh": "以列车时刻表调整为契机，早上电车的拥挤情况大大改善了。"
+     },
+     "clip": "6037218c2eee902668bd6987a3fabe30"
+    },
+    {
+     "ctx": "ja.gram.G174#5",
+     "tl": "お客様からの苦情をきっかけに、表示の書き方を変更しました。",
+     "tr": {
+      "en": "Prompted by a customer complaint, we changed the wording of the labelling.",
+      "de": "Eine Kundenbeschwerde hat uns dazu gebracht, die Formulierung der Kennzeichnung zu ändern.",
+      "zh": "以顾客的投诉为契机，我们修改了标识的写法。"
+     },
+     "clip": "4f88ba49cd34a6f413cfdf7496a661f3"
+    }
+   ],
+   "match": [
+    "をきっかけ"
+   ],
+   "mistake": {
+    "wrong": "旅行するをきっかけに、写真を始めました。",
+    "right": "旅行をきっかけに、写真を始めました。",
+    "why": {
+     "en": "A verb cannot stand right before を. Use the noun 旅行, or 旅行したのを.",
+     "de": "Vor を kann kein bloßes Verb stehen. Nimm 旅行 oder 旅行したのを.",
+     "zh": "动词不能直接接を，应用名词旅行或旅行したのを。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G175",
+    "label": "～を契機に",
+    "text": {
+     "en": "きっかけ is the everyday word; 契機 sounds formal, like a report.",
+     "de": "きっかけ ist alltäglich; 契機 klingt förmlich wie im Bericht.",
+     "zh": "きっかけ是日常说法；契機较正式，像报告用语。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G175",
+   "label": "～を契機に",
+   "gist": {
+    "en": "Formal: taking an event as the turning point for change.",
+    "de": "Förmlich: ein Ereignis als Wendepunkt für Veränderungen.",
+    "zh": "正式说法：以某事为转机。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を契機に"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を契機として"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "News, company and policy language",
+     "de": "Sprache von Nachrichten, Firmen und Politik",
+     "zh": "用于新闻、公司和政策语言"
+    },
+    {
+     "en": "The event leads to a larger move",
+     "de": "Das Ereignis führt zu einem größeren Schritt",
+     "zh": "以某事件带动较大的举措"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G175#2",
+     "tl": "駅の開業を契機に、この地域には新しい店が増えました。",
+     "tr": {
+      "en": "Since the station opened, new shops have multiplied in this area.",
+      "de": "Mit der Eröffnung des Bahnhofs als Wendepunkt sind in dieser Gegend viele neue Geschäfte entstanden.",
+      "zh": "以车站开通为契机，这个地区新开了很多店。"
+     },
+     "clip": "e9423258d364177a8663526abd35a1c6"
+    },
+    {
+     "ctx": "ja.gram.G175#3",
+     "tl": "今回の欠品を契機に、発注の手順を見直すことにしました。",
+     "tr": {
+      "en": "Taking this shortage as a turning point, we decided to review our ordering procedure.",
+      "de": "Diesen Fehlbestand nehmen wir zum Anlass, unseren Bestellablauf zu überprüfen.",
+      "zh": "以这次缺货为契机，我们决定重新审视订货流程。"
+     },
+     "clip": "039bc9af22a104ed3c4fc65bbbeb9a21"
+    },
+    {
+     "ctx": "ja.gram.G175#5",
+     "tl": "為替の変動を契機に、多くの企業が調達先の見直しを進めています。",
+     "tr": {
+      "en": "Prompted by exchange rate swings, many companies are reviewing their suppliers.",
+      "de": "Ausgelöst durch Wechselkursschwankungen überprüfen viele Unternehmen ihre Bezugsquellen.",
+      "zh": "以汇率波动为契机，许多企业正在重新评估采购来源。"
+     },
+     "clip": "5615ef929e8112d9db63e0ad442649b0"
+    }
+   ],
+   "match": [
+    "を契機"
+   ],
+   "mistake": {
+    "wrong": "就職したを契機に、一人暮らしを始めました。",
+    "right": "就職を契機に、一人暮らしを始めました。",
+    "why": {
+     "en": "を needs a noun before it: 就職, or 就職したの.",
+     "de": "Vor を muss ein Nomen stehen: 就職 oder 就職したの.",
+     "zh": "を前必须是名词：就職或就職したの。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G174",
+    "label": "～をきっかけに",
+    "text": {
+     "en": "In conversation, をきっかけに sounds far more natural.",
+     "de": "Im Gespräch klingt をきっかけに viel natürlicher.",
+     "zh": "日常会话里用をきっかけに自然得多。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G176",
+   "label": "～に先立って／～に先立ち",
+   "gist": {
+    "en": "Formal: something done before an important event, to prepare it.",
+    "de": "Förmlich: etwas vor einem wichtigen Ereignis, als Vorbereitung.",
+    "zh": "正式说法：在重要活动之前先做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に先立って"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "に先立ち"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Openings, launches, meetings, new systems",
+     "de": "Eröffnungen, Markteinführungen, Sitzungen, neue Regeln",
+     "zh": "用于开幕、上市、会议、新制度等"
+    },
+    {
+     "en": "Before a noun: に先立つ or に先立っての",
+     "de": "Vor einem Nomen: に先立つ oder に先立っての",
+     "zh": "修饰名词：に先立つ、に先立っての"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G176#3",
+     "tl": "量産開始に先立ち、設備の最終点検を実施いたします。",
+     "tr": {
+      "en": "Prior to the start of mass production, we will carry out a final inspection of the equipment.",
+      "de": "Vor dem Beginn der Serienproduktion führen wir eine Endkontrolle der Anlagen durch.",
+      "zh": "在开始量产之前，我们将对设备进行最终检查。"
+     },
+     "clip": "9d0ad708cce816c2beac1f2319270bb9"
+    },
+    {
+     "ctx": "ja.gram.G176#4",
+     "tl": "新しい制度の導入に先立って、政府は説明会を開きました。",
+     "tr": {
+      "en": "Ahead of introducing the new system, the government held information sessions.",
+      "de": "Vor der Einführung des neuen Systems hielt die Regierung Informationsveranstaltungen ab.",
+      "zh": "在引入新制度之前，政府举办了说明会。"
+     },
+     "clip": "4774b5fe6b9b98ae1fa12e4d0df2de7f"
+    },
+    {
+     "ctx": "ja.gram.G176#8",
+     "tl": "会議に先立って、資料を事前にお送りいたします。",
+     "tr": {
+      "en": "Prior to the meeting, we will send you the materials in advance.",
+      "de": "Vor der Besprechung schicken wir Ihnen die Unterlagen vorab zu.",
+      "zh": "会议之前，我们会提前把资料发给您。"
+     },
+     "clip": "5f11dcc47242cfb4cd92b529b9b78adf"
+    }
+   ],
+   "match": [
+    "に先立"
+   ],
+   "mistake": {
+    "wrong": "開会のに先立って、市長が挨拶しました。",
+    "right": "開会に先立って、市長が挨拶しました。",
+    "why": {
+     "en": "に先立って joins the noun directly.",
+     "de": "に先立って folgt direkt auf das Nomen.",
+     "zh": "に先立って直接接名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF161",
+    "label": "～前に",
+    "text": {
+     "en": "前に is for anything, even brushing teeth; に先立って only for weighty occasions.",
+     "de": "前に geht für alles, auch Zähneputzen; に先立って nur für gewichtige Anlässe.",
+     "zh": "前に什么事都能用；に先立って只用于重要场合。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G177",
+   "label": "～に伴って／～に伴い",
+   "gist": {
+    "en": "Formal: when one change comes, another comes with it.",
+    "de": "Förmlich: Mit einer Veränderung geht eine andere einher.",
+    "zh": "正式说法：随着一个变化，另一个也发生。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に伴い"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "随之的变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "のに伴って"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "随之的变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Announcements: rule, price, staff changes",
+     "de": "Mitteilungen: Regel-, Preis-, Personalwechsel",
+     "zh": "通知里的规定、价格、人员变动"
+    },
+    {
+     "en": "Works for gradual and one-off changes",
+     "de": "Für allmähliche und einmalige Veränderungen",
+     "zh": "渐变和一次性变化都可以"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G177#1",
+     "tl": "会員の増加に伴い、練習日を週二回に増やします。",
+     "tr": {
+      "en": "As membership grows, we will increase practice to twice a week.",
+      "de": "Mit der wachsenden Mitgliederzahl erhöhen wir das Training auf zweimal pro Woche.",
+      "zh": "随着会员的增加，练习日将增加到每周两次。"
+     },
+     "clip": "4446e4b20905ad2e21e0b789c4fe2304"
+    },
+    {
+     "ctx": "ja.gram.G177#4",
+     "tl": "組織の変更に伴い、来月から担当者が替わります。",
+     "tr": {
+      "en": "Due to the reorganisation, the person in charge will change from next month.",
+      "de": "Im Zuge der Umstrukturierung wechselt ab nächstem Monat der Zuständige.",
+      "zh": "随着组织调整，从下个月起负责人将会更换。"
+     },
+     "clip": "e1e5d7ff80573683d5452758fd948132"
+    },
+    {
+     "ctx": "ja.gram.G177#5",
+     "tl": "店舗の改装に伴って、メニューも一部新しくなりました。",
+     "tr": {
+      "en": "Along with the renovation, part of the menu has been renewed.",
+      "de": "Mit dem Umbau wurde auch die Speisekarte teilweise erneuert.",
+      "zh": "随着店铺装修，菜单也有一部分更新了。"
+     },
+     "clip": "b9b8c856a1cee7153e65fd4be90c6f48"
+    }
+   ],
+   "match": [
+    "に伴"
+   ],
+   "mistake": {
+    "wrong": "人口の増加を伴い、住宅が足りなくなっています。",
+    "right": "人口の増加に伴い、住宅が足りなくなっています。",
+    "why": {
+     "en": "“Along with a change” takes に. を伴う means something brings it in its train.",
+     "de": "„Im Zuge von“ verlangt に. を伴う heißt: etwas bringt es mit sich.",
+     "zh": "“随着”用に；を伴う表示某事物带有它。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G179",
+    "label": "～とともに",
+    "text": {
+     "en": "に伴って presents one change as following from another; とともに just runs them side by side.",
+     "de": "に伴って: eines folgt aus dem anderen; とともに: beides läuft parallel.",
+     "zh": "に伴って侧重由此带来；とともに侧重同时进行。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G178",
+   "label": "～にしたがって",
+   "gist": {
+    "en": "Step by step, as one thing advances, another changes too.",
+    "de": "Schritt für Schritt: Wie das eine fortschreitet, ändert sich das andere.",
+    "zh": "随着一方推进，另一方逐步变化。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "にしたがって"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "につれて"
+     },
+     {
+      "slot": {
+       "en": "change",
+       "de": "Veränderung",
+       "zh": "变化"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For proportional, gradual change",
+     "de": "Für stufenweise, gleichlaufende Veränderung",
+     "zh": "用于成比例的渐变"
+    },
+    {
+     "en": "したがって is a little stiffer than つれて",
+     "de": "したがって ist etwas steifer als つれて",
+     "zh": "したがって比つれて稍书面"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G178#1",
+     "tl": "円安が進むにつれて、輸入品の価格が上がっております。",
+     "tr": {
+      "en": "As the yen weakens, the prices of imported goods are rising.",
+      "de": "Mit dem schwächer werdenden Yen steigen die Preise für Importwaren.",
+      "zh": "随着日元贬值，进口商品的价格不断上涨。"
+     },
+     "clip": "aec161f5c3e848257e8347748165ee14"
+    },
+    {
+     "ctx": "ja.gram.G178#4",
+     "tl": "予約が増えるにしたがって、待ち時間も長くなっております。",
+     "tr": {
+      "en": "As bookings increase, waiting times are also getting longer.",
+      "de": "Mit zunehmenden Terminen werden auch die Wartezeiten länger.",
+      "zh": "随着预约增多，等待时间也越来越长。"
+     },
+     "clip": "35c6e82d40b6fd44444e4d955cd63b58"
+    },
+    {
+     "ctx": "ja.gram.G178#5",
+     "tl": "使い込むにつれて、この革のかばんは味が出てきます。",
+     "tr": {
+      "en": "The more you use this leather bag, the more character it gets.",
+      "de": "Mit der Zeit bekommt diese Ledertasche immer mehr Charakter.",
+      "zh": "这个皮包越用越有味道。"
+     },
+     "clip": "3d0112eb3eb16e5aa69fac6d96a5447d"
+    }
+   ],
+   "match": [
+    "につれて",
+    "にしたがって"
+   ],
+   "mistake": {
+    "wrong": "予約が増えたにしたがって、待ち時間が長くなります。",
+    "right": "予約が増えるにしたがって、待ち時間が長くなります。",
+    "why": {
+     "en": "The change is still unfolding, so the dictionary form is used.",
+     "de": "Die Veränderung läuft noch ab, daher steht die Grundform.",
+     "zh": "变化是逐步展开的，所以用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G179",
+    "label": "～とともに",
+    "text": {
+     "en": "とともに can mark a single change; にしたがって is always by degrees.",
+     "de": "とともに kann eine einmalige Änderung meinen; にしたがって ist stets stufenweise.",
+     "zh": "とともに可指一次性变化；にしたがって一定是逐步的。"
+    }
+   },
+   "note": {
+    "en": "With rules or instructions, にしたがって also means “following”: 指示にしたがって.",
+    "de": "Bei Regeln heißt にしたがって auch „gemäß“: 指示にしたがって.",
+    "zh": "接规定、指示时还表示“按照”：指示にしたがって。"
+   }
+  },
+  {
+   "unit": "ja.gram.G179",
+   "label": "～とともに（三つの意味）",
+   "gist": {
+    "en": "One phrase, three senses: along with a change, together with, and at once.",
+    "de": "Eine Wendung, drei Bedeutungen: mit dem Wandel, gemeinsam, zugleich.",
+    "zh": "一个说法三种意思：随着、和……一起、同时。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "とともに"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "とともに"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Along with a change, such as a recovery: 回復とともに",
+     "de": "Im Zuge eines Wandels, etwa einer Erholung: 回復とともに",
+     "zh": "随着变化（如经济复苏）：回復とともに"
+    },
+    {
+     "en": "Company: 家族とともに",
+     "de": "Gemeinsam: 家族とともに",
+     "zh": "一起：家族とともに"
+    },
+    {
+     "en": "Same moment: 春の訪れとともに",
+     "de": "Zugleich: 春の訪れとともに",
+     "zh": "同时：春の訪れとともに"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G179#3",
+     "tl": "年をとるとともに、友人と会う機会が減りました。",
+     "tr": {
+      "en": "As I've grown older, I've had fewer chances to meet friends.",
+      "de": "Mit zunehmendem Alter sehe ich meine Freunde seltener.",
+      "zh": "随着年龄增长，和朋友见面的机会减少了。"
+     },
+     "clip": "6f664046c8e93a5220ea26b38c8e8ea3"
+    },
+    {
+     "ctx": "ja.gram.G179#7",
+     "tl": "春の訪れとともに、町に観光客が戻ってきました。",
+     "tr": {
+      "en": "With the arrival of spring, tourists have come back to the town.",
+      "de": "Mit dem Beginn des Frühlings sind die Touristen in die Stadt zurückgekehrt.",
+      "zh": "随着春天的到来，游客又回到了镇上。"
+     },
+     "clip": "ebceb853b1e1a5503ea07aa329d031ba"
+    },
+    {
+     "ctx": "ja.gram.G179#8",
+     "tl": "来月から、同僚とともに新しいプロジェクトを担当します。",
+     "tr": {
+      "en": "From next month I will be in charge of a new project together with a colleague.",
+      "de": "Ab nächstem Monat leite ich zusammen mit einem Kollegen ein neues Projekt.",
+      "zh": "从下个月起，我将和同事一起负责新项目。"
+     },
+     "clip": "8dfeb358b7a38e626e3d22da5147e9ae"
+    }
+   ],
+   "match": [
+    "とともに"
+   ],
+   "mistake": {
+    "wrong": "年をとったとともに、友人と会う機会が減りました。",
+    "right": "年をとるとともに、友人と会う機会が減りました。",
+    "why": {
+     "en": "A verb before とともに takes the dictionary form.",
+     "de": "Ein Verb vor とともに steht in der Grundform.",
+     "zh": "とともに前的动词用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G177",
+    "label": "～に伴って",
+    "text": {
+     "en": "に伴って has no “together with a person” sense.",
+     "de": "に伴って hat nicht die Bedeutung „gemeinsam mit jemandem“.",
+     "zh": "に伴って没有“和某人一起”的意思。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G180",
+   "label": "～折に／～折には",
+   "gist": {
+    "en": "Very polite “when”, “on the occasion that”.",
+    "de": "Sehr höfliches „wenn“ oder „bei Gelegenheit“.",
+    "zh": "非常客气的“……之时、……之际”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (plain form)",
+       "de": "Verb (einfache Form)",
+       "zh": "动词普通形"
+      }
+     },
+     {
+      "tl": "折に"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の折には"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Invitations and letters: お越しの折には",
+     "de": "Einladungen und Briefe: お越しの折には",
+     "zh": "邀请和书信：お越しの折には"
+    },
+    {
+     "en": "A welcome or special occasion, not a bad one",
+     "de": "Ein erfreulicher oder besonderer Anlass, kein schlimmer",
+     "zh": "多用于好的或特别的机会"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G180#1",
+     "tl": "紅葉の季節にこちらへお越しの折には、ぜひご連絡ください。",
+     "tr": {
+      "en": "If you come here in the autumn-leaf season, please do get in touch.",
+      "de": "Wenn Sie zur Zeit des Herbstlaubs hierher kommen, melden Sie sich bitte.",
+      "zh": "红叶季节您来这边的时候，请一定联系我。"
+     },
+     "clip": "d54e7eecab08630a0f1ec5639244e618"
+    },
+    {
+     "ctx": "ja.gram.G180#3",
+     "tl": "次回ご発注の折には、ロット番号もお知らせいただけますと幸いです。",
+     "tr": {
+      "en": "When you next place an order, we would be grateful if you could also tell us the lot number.",
+      "de": "Bei Ihrer nächsten Bestellung wären wir dankbar, wenn Sie uns auch die Chargennummer mitteilen könnten.",
+      "zh": "下次订货时，如能告知批号将不胜感激。"
+     },
+     "clip": "95e52f7071d11246e2afbea37f8f9585"
+    },
+    {
+     "ctx": "ja.gram.G180#8",
+     "tl": "先日、出張で大阪を訪れた折に、取引先の工場を見学させていただきました。",
+     "tr": {
+      "en": "When I visited Osaka on business the other day, I was able to tour a client's factory.",
+      "de": "Als ich neulich geschäftlich in Osaka war, durfte ich das Werk eines Geschäftspartners besichtigen.",
+      "zh": "前几天出差去大阪时，参观了客户的工厂。"
+     },
+     "clip": "dbbd0bf68abe5d6ad0009d3800a54a8f"
+    }
+   ],
+   "match": [
+    "折"
+   ],
+   "mistake": {
+    "wrong": "こちらへお越し折には、ぜひご連絡ください。",
+    "right": "こちらへお越しの折には、ぜひご連絡ください。",
+    "why": {
+     "en": "お越し works as a noun here, so it needs の before 折.",
+     "de": "お越し ist hier ein Nomen und braucht の vor 折.",
+     "zh": "这里お越し是名词，接折要加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF165",
+    "label": "～とき",
+    "text": {
+     "en": "とき is neutral; 折 adds courtesy and suits business or letters.",
+     "de": "とき ist neutral; 折 klingt höflich und passt zu Geschäft und Brief.",
+     "zh": "とき是中性说法；折更客气，用于商务和书信。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G181",
+   "label": "～に至って／～に至っては",
+   "gist": {
+    "en": "に至って: only once it got that far. に至っては: as for the extreme case.",
+    "de": "に至って: erst als es so weit war. に至っては: was den Extremfall angeht.",
+    "zh": "に至って：直到这一步才……。に至っては：至于最极端的那个。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "に至って"
+     },
+     {
+      "slot": {
+       "en": "finally …",
+       "de": "erst dann …",
+       "zh": "才终于……"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "に至っては"
+     },
+     {
+      "slot": {
+       "en": "extreme case",
+       "de": "Extremfall",
+       "zh": "极端情况"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "に至って often with ようやく: late reaction",
+     "de": "に至って oft mit ようやく: späte Reaktion",
+     "zh": "に至って常和ようやく连用，表示反应太迟"
+    },
+    {
+     "en": "に至っては picks the worst or strongest example",
+     "de": "に至っては nennt das krasseste Beispiel",
+     "zh": "に至っては举出最严重、最突出的例子"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G181#3",
+     "tl": "出張費は年々増加し、交通費に至っては昨年の二倍になっております。",
+     "tr": {
+      "en": "Travel costs rise every year, and transport costs have even doubled since last year.",
+      "de": "Die Reisekosten steigen jährlich, die Fahrtkosten haben sich sogar verdoppelt.",
+      "zh": "出差费逐年增加，交通费甚至达到了去年的两倍。"
+     },
+     "clip": "608471d24cdf894ede6f07aa78c4eaa0"
+    },
+    {
+     "ctx": "ja.gram.G181#7",
+     "tl": "参加者は年々減り、今年に至ってはわずか五名でございました。",
+     "tr": {
+      "en": "Participants have decreased every year, and this year there were only five.",
+      "de": "Die Teilnehmerzahl sinkt jedes Jahr, und dieses Jahr waren es gar nur fünf.",
+      "zh": "参加者逐年减少，今年更是只有区区五人。"
+     },
+     "clip": "79e3bbe7921b9340f827fd97a53eff55"
+    },
+    {
+     "ctx": "ja.gram.G181#8",
+     "tl": "実際に事故が起きるに至って、ようやく安全対策の見直しが始まりました。",
+     "tr": {
+      "en": "Only when an accident actually happened did the review of safety measures finally begin.",
+      "de": "Erst als tatsächlich ein Unfall passierte, begann man endlich, die Sicherheitsmaßnahmen zu überprüfen.",
+      "zh": "直到真的发生了事故，才终于开始重新审视安全措施。"
+     },
+     "clip": "1be2bedd3cb6d24a4a0976a95d5f7df9"
+    }
+   ],
+   "match": [
+    "に至っ"
+   ],
+   "mistake": {
+    "wrong": "事故が起きたに至って、ようやく対策が始まりました。",
+    "right": "事故が起きるに至って、ようやく対策が始まりました。",
+    "why": {
+     "en": "The verb before に至って stays in the dictionary form.",
+     "de": "Das Verb vor に至って steht in der Grundform.",
+     "zh": "に至って前的动词用辞书形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G060",
+    "label": "～に至るまで",
+    "text": {
+     "en": "に至るまで means “right down to”, listing how far a range goes.",
+     "de": "に至るまで heißt „bis hin zu“ und zeigt, wie weit etwas reicht.",
+     "zh": "に至るまで表示“乃至、直到”，说明范围之广。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G182",
+   "label": "～ともなく／～ともなしに",
+   "gist": {
+    "en": "Doing something without really meaning to or paying attention.",
+    "de": "Etwas ohne Absicht und ohne rechte Aufmerksamkeit tun.",
+    "zh": "并非有意、漫不经心地做着某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ともなく"
+     },
+     {
+      "slot": {
+       "en": "same verb (ている)",
+       "de": "gleiches Verb (ている)",
+       "zh": "同一动词（ている）"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (dictionary)",
+       "de": "Verb (Grundform)",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ともなしに"
+     },
+     {
+      "slot": {
+       "en": "same verb (ている)",
+       "de": "gleiches Verb (ている)",
+       "zh": "同一动词（ている）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With 見る, 聞く, 考える, and the verb repeated",
+     "de": "Mit 見る, 聞く, 考える und Wiederholung des Verbs",
+     "zh": "常用見る、聞く、考える，并重复同一动词"
+    },
+    {
+     "en": "いつからともなく: who knows since when",
+     "de": "いつからともなく: seit irgendwann",
+     "zh": "いつからともなく：不知从何时起"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "聞くともなく、隣の人の話を聞いていました。",
+     "tr": {
+      "en": "I was half listening to the people next to me without meaning to.",
+      "de": "Ohne es zu wollen, hörte ich nebenbei dem Gespräch nebenan zu.",
+      "zh": "我无意中听着旁边人的谈话。"
+     }
+    },
+    {
+     "tl": "窓の外を見るともなく見ていたら、雪が降り始めました。",
+     "tr": {
+      "en": "As I gazed idly out of the window, it began to snow.",
+      "de": "Als ich gedankenverloren aus dem Fenster sah, begann es zu schneien.",
+      "zh": "我漫不经心地望着窗外，雪下了起来。"
+     }
+    },
+    {
+     "tl": "ラジオを聞くともなしに聞いていると、懐かしい曲が流れました。",
+     "tr": {
+      "en": "With the radio on in the background, an old favourite came on.",
+      "de": "Als das Radio nebenbei lief, kam ein vertrautes altes Lied.",
+      "zh": "心不在焉地听着广播，忽然放起了一首怀念的歌。"
+     }
+    }
+   ],
+   "match": [
+    "ともなく",
+    "ともなしに"
+   ],
+   "mistake": {
+    "wrong": "テレビを見るともなく、ラジオを聞いていました。",
+    "right": "テレビを見るともなく見ていました。",
+    "why": {
+     "en": "The pattern repeats one verb: 見るともなく見る.",
+     "de": "Das Muster wiederholt dasselbe Verb: 見るともなく見る.",
+     "zh": "这个句型前后重复同一动词：見るともなく見る。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF166",
+    "label": "Vながら",
+    "text": {
+     "en": "ながら is deliberate doing two things; ともなく is doing one without intent.",
+     "de": "ながら: zwei Dinge bewusst; ともなく: eines ohne Absicht.",
+     "zh": "ながら是有意同时做两件事；ともなく是无意地做。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G183",
+   "label": "～かたがた",
+   "gist": {
+    "en": "Formal: one visit or message also serves a second courtesy.",
+    "de": "Förmlich: Ein Besuch oder Schreiben erfüllt zugleich eine zweite Höflichkeit.",
+    "zh": "郑重说法：借一次拜访或联络兼表另一层礼节。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "polite noun",
+       "de": "Höflichkeitsnomen",
+       "zh": "礼节性名词"
+      }
+     },
+     {
+      "tl": "かたがた"
+     },
+     {
+      "slot": {
+       "en": "visit / greet",
+       "de": "Besuch / Gruß",
+       "zh": "拜访／问候"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With courtesy words for thanks, greetings, reports, get-well visits",
+     "de": "Mit Wörtern für Dank, Gruß, Bericht oder Krankenbesuch",
+     "zh": "常接表示道谢、问候、汇报、探病的词"
+    },
+    {
+     "en": "Business visits and letters",
+     "de": "Geschäftsbesuche und Briefe",
+     "zh": "用于商务拜访和书信"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "お礼かたがた、ご挨拶に伺いました。",
+     "tr": {
+      "en": "I have called to greet you and to thank you at the same time.",
+      "de": "Ich bin gekommen, um mich vorzustellen und zugleich zu danken.",
+      "zh": "我前来拜访问候，同时表示感谢。"
+     }
+    },
+    {
+     "tl": "ご報告かたがた、一度お目にかかりたいと存じます。",
+     "tr": {
+      "en": "I would like to meet you once, also in order to report to you.",
+      "de": "Ich würde Sie gern treffen, auch um Ihnen Bericht zu erstatten.",
+      "zh": "想当面拜会一次，同时向您汇报。"
+     }
+    },
+    {
+     "tl": "近くまで参りましたので、お見舞いかたがたお寄りしました。",
+     "tr": {
+      "en": "As I was nearby, I dropped in to see how you are.",
+      "de": "Da ich in der Nähe war, wollte ich mich nach Ihrem Befinden erkundigen.",
+      "zh": "正好来到附近，顺道过来探望您。"
+     }
+    }
+   ],
+   "match": [
+    "かたがた"
+   ],
+   "mistake": {
+    "wrong": "お礼するかたがた、ご挨拶に伺いました。",
+    "right": "お礼かたがた、ご挨拶に伺いました。",
+    "why": {
+     "en": "かたがた attaches to a noun, not to a verb.",
+     "de": "かたがた folgt auf ein Nomen, nicht auf ein Verb.",
+     "zh": "かたがた接名词，不接动词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G184",
+    "label": "～がてら",
+    "text": {
+     "en": "かたがた is ceremonious, for courtesies; がてら is for casual outings.",
+     "de": "かたがた ist feierlich, für Höflichkeiten; がてら für lockere Gänge.",
+     "zh": "かたがた郑重，用于礼节；がてら用于轻松的外出。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G184",
+   "label": "～がてら",
+   "gist": {
+    "en": "One outing serves two purposes.",
+    "de": "Ein Gang erfüllt zwei Zwecke.",
+    "zh": "一次外出兼做两件事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "outing noun",
+       "de": "Weg-Nomen",
+       "zh": "外出类名词"
+      }
+     },
+     {
+      "tl": "がてら"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb (ます-stem)",
+       "de": "Verb (ます-Stamm)",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "がてら"
+     },
+     {
+      "slot": {
+       "en": "main sentence",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With 散歩, 買い物, 出張, 見学",
+     "de": "Mit 散歩, 買い物, 出張, 見学",
+     "zh": "常接散歩、買い物、出張、見学"
+    },
+    {
+     "en": "Involves going somewhere",
+     "de": "Man ist dabei unterwegs",
+     "zh": "一般要有移动、出行"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G184#4",
+     "tl": "お買い物がてら、駅の新しい展示をぜひご覧ください。",
+     "tr": {
+      "en": "While you are out shopping, please take a look at the new exhibition in the station.",
+      "de": "Schauen Sie sich beim Einkaufen doch die neue Ausstellung im Bahnhof an.",
+      "zh": "购物的时候，请顺便看看车站的新展览。"
+     },
+     "clip": "a79e382a5fbfb1834e9e89e42874bd7c"
+    },
+    {
+     "ctx": "ja.gram.G184#2",
+     "tl": "散歩がてら、近所の茶店で新茶を試飲しました。",
+     "tr": {
+      "en": "While out for a walk, I tried the new tea at a tea shop nearby.",
+      "de": "Bei einem Spaziergang habe ich in einem Teeladen in der Nähe den neuen Tee probiert.",
+      "zh": "散步的时候，顺便在附近的茶店试喝了新茶。"
+     },
+     "clip": "793bc9c8ebf8ce96d93ffb2142817f42"
+    },
+    {
+     "ctx": "ja.gram.G184#3",
+     "tl": "出張がてら、昔の友達に会ってきたよ。",
+     "tr": {
+      "en": "I used my business trip to also catch up with an old friend.",
+      "de": "Bei der Dienstreise habe ich gleich einen alten Freund getroffen.",
+      "zh": "出差的时候顺便见了老朋友。"
+     },
+     "clip": "fa09d93928b262a5598b63fa269700de"
+    }
+   ],
+   "match": [
+    "がてら"
+   ],
+   "mistake": {
+    "wrong": "散歩するがてら、パンを買ってきました。",
+    "right": "散歩がてら、パンを買ってきました。",
+    "why": {
+     "en": "がてら follows the noun 散歩 itself, without する.",
+     "de": "がてら folgt direkt auf das Nomen 散歩, ohne する.",
+     "zh": "がてら直接接名词散歩，不加する。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF173",
+    "label": "～ついでに",
+    "text": {
+     "en": "がてら blends both aims of an outing; ついでに adds a minor extra to a main task.",
+     "de": "がてら verbindet beide Zwecke; ついでに hängt Nebensächliches an.",
+     "zh": "がてら两个目的融为一体；ついでに是主要事情外顺带一件。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GP01",
+   "label": "～を目的として／～を目指して",
+   "gist": {
+    "en": "State the official aim of a measure or event.",
+    "de": "Den offiziellen Zweck einer Maßnahme oder Veranstaltung nennen.",
+    "zh": "说明措施或活动的正式目的。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を目的として"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を目的に"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を目指して"
+     },
+     {
+      "slot": {
+       "en": "action",
+       "de": "Handlung",
+       "zh": "行动"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Announcements, plans and reports",
+     "de": "Ankündigungen, Pläne und Berichte",
+     "zh": "用于公告、计划和报告"
+    },
+    {
+     "en": "Before a noun: を目的とした政策",
+     "de": "Vor einem Nomen: を目的とした政策",
+     "zh": "修饰名词：を目的とした政策"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GP01#1",
+     "tl": "暑さ対策を目的として、駅前に日よけのテントが設置されます。",
+     "tr": {
+      "en": "Sunshade tents will be set up in front of the station to combat the heat.",
+      "de": "Zum Schutz vor der Hitze werden vor dem Bahnhof Sonnenschutzzelte aufgestellt.",
+      "zh": "为了防暑，车站前将搭起遮阳帐篷。"
+     },
+     "clip": "18b16df0f3a6d39f3c14cd82ca56ef5d"
+    },
+    {
+     "ctx": "ja.gram.GP01#3",
+     "tl": "在庫の削減を目的として、今後は発注の単位を変更いたします。",
+     "tr": {
+      "en": "With the aim of reducing inventory, we will change our order units from now on.",
+      "de": "Mit dem Ziel, den Lagerbestand zu senken, ändern wir künftig die Bestelleinheiten.",
+      "zh": "为了削减库存，今后我们将变更订货单位。"
+     },
+     "clip": "fefa175c6b7a9df9b75555b68957ac53"
+    },
+    {
+     "ctx": "ja.gram.GP01#8",
+     "tl": "安全性の向上を目指して、全工場で設備の点検を実施いたします。",
+     "tr": {
+      "en": "With the aim of improving safety, we will carry out equipment inspections at all our factories.",
+      "de": "Mit dem Ziel, die Sicherheit zu verbessern, führen wir in allen Werken eine Anlagenprüfung durch.",
+      "zh": "为提高安全性，我们将在所有工厂实施设备检查。"
+     },
+     "clip": "3cc67a85044b4f010593c0c6910df6eb"
+    }
+   ],
+   "match": [
+    "を目的",
+    "を目指"
+   ],
+   "mistake": {
+    "wrong": "品質を向上するを目的に、研修を行います。",
+    "right": "品質の向上を目的に、研修を行います。",
+    "why": {
+     "en": "を目的に follows a noun. Turn the verb phrase into one: 品質の向上.",
+     "de": "を目的に folgt auf ein Nomen: aus dem Verb wird 品質の向上.",
+     "zh": "を目的に接名词，要把动词短语改成品質の向上。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF176",
+    "label": "～ために",
+    "text": {
+     "en": "ために fits personal goals and takes verbs; these sound official and follow nouns.",
+     "de": "ために passt zu persönlichen Zielen; diese klingen offiziell und folgen Nomen.",
+     "zh": "ために可接动词、用于个人目的；这些接名词、语气正式。"
+    }
+   }
+  }
+ ]
+}

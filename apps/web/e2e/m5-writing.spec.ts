@@ -1,7 +1,7 @@
 // TEST_PLAN E9 (ES pack): writing coach with a mocked LLM provider — consent sheet the first time, ladder steps,
 // errors into the error bank, request-log entry. Plus the offline self-review path with no provider (no request).
 import { expect, test, type Page } from '@playwright/test';
-import { dump, onboard, tab } from './helpers';
+import { dump, onboard, tab, openPracticeMore } from './helpers';
 import { axe, completion, mockProviders, setupKey } from './aiHelpers';
 
 const TEXT = 'El sábado fui a la playa y soy muy cansado. Mi amiga esta contenta.';
@@ -20,6 +20,7 @@ const FEEDBACK = {
 
 async function toWritingTask(page: Page) {
   await tab(page, 'Practice');
+  await openPracticeMore(page);
   await page.getByRole('button', { name: 'Write & talk' }).click();
   await page.getByRole('heading', { name: 'Writing coach' }).waitFor();
   await page.getByRole('button', { name: /Escribe a una amiga/ }).click();
@@ -48,8 +49,8 @@ test('E9: consent sheet first, ladder steps, errors into the error bank, request
   const calls = await mockProviders(page, () => completion(FEEDBACK));
   await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
   await setupKey(page, 'mistral', 'sk-mistral-e9');
-  await page.getByRole('button', { name: /Back/ }).click();
-  await page.getByRole('button', { name: /Back/ }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await toWritingTask(page);
   expect(calls).toEqual([]);
 

@@ -1,0 +1,1856 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C19",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Formal and written style",
+  "de": "Förmlicher Schreibstil",
+  "zh": "书面语与郑重表达"
+ },
+ "purpose": {
+  "en": "Forms you meet in reports, news, speeches and polite business messages. Most are for reading first.",
+  "de": "Formen aus Berichten, Nachrichten, Reden und Geschäftspost. Vor allem zum Verstehen.",
+  "zh": "报告、新闻、演讲和商务信函中的表达，先求看懂。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Old or formal",
+    "de": "Schriftform",
+    "zh": "书面说法"
+   },
+   {
+    "en": "Everyday",
+    "de": "Alltag",
+    "zh": "日常说法"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "である"
+    },
+    {
+     "tl": "だ / です"
+    }
+   ],
+   [
+    {
+     "tl": "ておる"
+    },
+    {
+     "tl": "ている"
+    }
+   ],
+   [
+    {
+     "tl": "ず(に)"
+    },
+    {
+     "tl": "ないで"
+    }
+   ],
+   [
+    {
+     "tl": "なしに"
+    },
+    {
+     "tl": "がなくて"
+    }
+   ],
+   [
+    {
+     "tl": "ことなく"
+    },
+    {
+     "tl": "ないで"
+    }
+   ],
+   [
+    {
+     "tl": "ごとく"
+    },
+    {
+     "tl": "ように"
+    }
+   ],
+   [
+    {
+     "tl": "ずに済む"
+    },
+    {
+     "tl": "なくて済む"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF215",
+   "label": "～である",
+   "gist": {
+    "en": "The written “is” of reports, essays and definitions.",
+    "de": "Das schriftliche „ist“ in Berichten und Aufsätzen.",
+    "zh": "报告、论文、定义中的书面判断语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "である"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ではない"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Replaces だ / です in expository writing.",
+     "de": "Ersetzt だ / です in Sachtexten.",
+     "zh": "在说明、论述文中代替だ / です。"
+    },
+    {
+     "en": "な-adjectives too: 不十分である.",
+     "de": "Auch bei な-Adjektiven: 不十分である.",
+     "zh": "な形容词也用：不十分である。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF215#2",
+     "tl": "今回の生産計画の変更は、やむを得ないものである。",
+     "tr": {
+      "en": "This change to the production plan is unavoidable.",
+      "de": "Diese Änderung des Produktionsplans ist unvermeidlich.",
+      "zh": "此次生产计划的变更是不得已的。"
+     },
+     "clip": "d21f3d7e3904ada758ed3844ad564f33"
+    },
+    {
+     "ctx": "ja.gram.GF215#3",
+     "tl": "物価の上昇は、多くの家庭にとって深刻な問題である。",
+     "tr": {
+      "en": "Rising prices are a serious problem for many households.",
+      "de": "Steigende Preise sind für viele Haushalte ein ernstes Problem.",
+      "zh": "物价上涨对许多家庭来说是一个严重的问题。"
+     },
+     "clip": "d754382d3621206992714f652d8420a9"
+    },
+    {
+     "ctx": "ja.gram.GF215#5",
+     "tl": "友情とは互いを信頼することである、と彼はスピーチで述べた。",
+     "tr": {
+      "en": "In his speech he said that friendship means trusting each other.",
+      "de": "In seiner Rede sagte er, Freundschaft bedeute, einander zu vertrauen.",
+      "zh": "他在演讲中说，友情就是彼此信任。"
+     },
+     "clip": "7856951d986e8c09a8e95352a60ece2b"
+    }
+   ],
+   "match": [
+    "である",
+    "ではな"
+   ],
+   "mistake": {
+    "wrong": "これは重要な問題です。早急な対応が必要である。",
+    "right": "これは重要な問題である。早急な対応が必要である。",
+    "why": {
+     "en": "Keep one style in a text: do not switch between である and polite です/ます.",
+     "de": "Ein Text, ein Stil: nicht zwischen である und です/ます wechseln.",
+     "zh": "一篇文章要统一文体，不要在である和です/ます之间来回切换。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF001",
+    "label": "です",
+    "text": {
+     "en": "です is polite and addresses someone; である is impersonal writing.",
+     "de": "です spricht jemanden höflich an; である ist unpersönliche Schrift.",
+     "zh": "です是对人说的敬体；である是客观的书面体。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF216",
+   "label": "～ており",
+   "gist": {
+    "en": "Formal ている: ongoing action or state.",
+    "de": "Förmliches ている: laufende Handlung oder Zustand.",
+    "zh": "ている的郑重形式：动作进行或状态持续。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "て"
+     },
+     {
+      "tl": "おります"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "て"
+     },
+     {
+      "tl": "おり"
+     },
+     {
+      "tl": "、"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Business: your own side, politely: 保管しております.",
+     "de": "Geschäftlich, über die eigene Seite: 保管しております.",
+     "zh": "商务中谦称己方：保管しております。"
+    },
+    {
+     "en": "ており, links clauses in formal text.",
+     "de": "ており, verbindet Sätze in förmlichen Texten.",
+     "zh": "ており可在书面语中连接分句。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF216#2",
+     "tl": "購入した製品を毎日愛用しております。",
+     "tr": {
+      "en": "I use the product I bought every day and love it.",
+      "de": "Ich benutze das gekaufte Produkt jeden Tag sehr gern.",
+      "zh": "我每天都在使用所购买的产品，非常喜欢。"
+     },
+     "clip": "4fd1593edabd84459efcb5cc5f0d8558"
+    },
+    {
+     "ctx": "ja.gram.GF216#3",
+     "tl": "担当者は「現在、荷物は倉庫で保管しております」と説明した。",
+     "tr": {
+      "en": "The person in charge explained that the parcel is currently being kept in the warehouse.",
+      "de": "Der Zuständige erklärte, dass das Paket derzeit im Lager aufbewahrt wird.",
+      "zh": "负责人解释说：“目前货物正在仓库保管。”"
+     },
+     "clip": "b56af1e229d05a1d9dc3a9094ca7c6eb"
+    },
+    {
+     "ctx": "ja.gram.GF216#4",
+     "tl": "会場では新茶の試飲を行っており、多くの人が訪れています。",
+     "tr": {
+      "en": "A tasting of new tea is being held at the venue, and many people are visiting.",
+      "de": "Am Veranstaltungsort gibt es eine Verkostung von neuem Tee, und viele Besucher kommen.",
+      "zh": "会场正在举行新茶试饮活动，吸引了很多人前来。"
+     },
+     "clip": "03370577fe29b3ccd6d95482b3e25b07"
+    }
+   ],
+   "match": [
+    "ており",
+    "ておりま"
+   ],
+   "mistake": {
+    "wrong": "現在、原因を調べていております。",
+    "right": "現在、原因を調べております。",
+    "why": {
+     "en": "おります already stands for います. Put it straight after the て-form.",
+     "de": "おります steht für います und folgt direkt auf die て-Form.",
+     "zh": "おります本身代替います，直接接在て形后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF248",
+    "label": "てる",
+    "text": {
+     "en": "てる is the casual short ている; ております is its formal opposite.",
+     "de": "てる ist locker verkürzt; ております die förmliche Gegenseite.",
+     "zh": "てる是随意的缩略；ております是郑重说法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF217",
+   "label": "～と考えられる",
+   "gist": {
+    "en": "“It is thought that …”: state a view objectively.",
+    "de": "„Man kann annehmen, dass …“: sachlich einschätzen.",
+    "zh": "“可以认为……”：客观地提出看法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "考えられる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "と"
+     },
+     {
+      "tl": "思われる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Reports and analysis: causes, forecasts.",
+     "de": "Berichte und Analysen: Ursachen, Prognosen.",
+     "zh": "报告、分析中的原因推断、预测。"
+    },
+    {
+     "en": "考えられる sounds reasoned; 思われる softer.",
+     "de": "考えられる klingt begründet; 思われる weicher.",
+     "zh": "考えられる偏论证；思われる较委婉。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF217#1",
+     "tl": "苦味が強いのは、収穫の時期が遅かったためと考えられます。",
+     "tr": {
+      "en": "The strong bitterness is thought to be due to the late harvest.",
+      "de": "Die starke Bitterkeit geht vermutlich auf die späte Ernte zurück.",
+      "zh": "苦味较重，可以认为是因为收获时间较晚。"
+     },
+     "clip": "131ed2b0fbf8bc7a6c0c50ad2bd9021a"
+    },
+    {
+     "ctx": "ja.gram.GF217#2",
+     "tl": "出張の費用は、前回より一割ほど増えると思われます。",
+     "tr": {
+      "en": "The travel costs are expected to be about ten percent higher than last time.",
+      "de": "Die Reisekosten dürften etwa zehn Prozent höher als beim letzten Mal sein.",
+      "zh": "出差费用预计会比上次增加一成左右。"
+     },
+     "clip": "977cb80f4d3f5bb03a58f22bc0f16230"
+    },
+    {
+     "ctx": "ja.gram.GF217#4",
+     "tl": "苦情の原因は、説明の不足にあったと考えられた。",
+     "tr": {
+      "en": "The cause of the complaint was thought to be a lack of explanation.",
+      "de": "Als Ursache der Beschwerde galt eine unzureichende Erklärung.",
+      "zh": "投诉的原因被认为是说明不够充分。"
+     },
+     "clip": "93f95f7bf43fbd31bbaaf8ab42c72826"
+    }
+   ],
+   "match": [
+    "と(考えられ|思われ)"
+   ],
+   "mistake": {
+    "wrong": "この結果は雨の影響だと考えるられる。",
+    "right": "この結果は雨の影響だと考えられる。",
+    "why": {
+     "en": "考える becomes 考えられる: drop る and add られる.",
+     "de": "Aus 考える wird 考えられる: る weg, られる dran.",
+     "zh": "考える变为考えられる：去る加られる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G259",
+    "label": "と言える",
+    "text": {
+     "en": "と考えられる is a cautious inference; と言える says the claim is justified.",
+     "de": "と考えられる ist vorsichtig; と言える: die Aussage ist berechtigt.",
+     "zh": "と考えられる是谨慎推断；と言える表示站得住脚。"
+    }
+   },
+   "note": {
+    "en": "In papers it often replaces と思う.",
+    "de": "In Fachtexten steht es oft statt と思う.",
+    "zh": "论文中常用它代替と思う。"
+   }
+  },
+  {
+   "unit": "ja.gram.G236",
+   "label": "～であろう",
+   "gist": {
+    "en": "Written “probably is”: a measured judgement.",
+    "de": "Schriftliches „dürfte sein“: ein abgewogenes Urteil.",
+    "zh": "书面的“想必是”：审慎的判断。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "である"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain clause",
+       "de": "Satz (neutral)",
+       "zh": "简体句"
+      }
+     },
+     {
+      "tl": "であろう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "である states; であろう predicts or supposes.",
+     "de": "である stellt fest; であろう vermutet.",
+     "zh": "である是断定；であろう是推测。"
+    },
+    {
+     "en": "Essays, editorials, speeches.",
+     "de": "Aufsätze, Kommentare, Reden.",
+     "zh": "论文、社论、演讲。"
+    },
+    {
+     "en": "After verbs and い-adjectives: 続くであろう.",
+     "de": "Nach Verben und い-Adjektiven: 続くであろう.",
+     "zh": "动词、い形容词后也可接：続くであろう。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G236#2",
+     "tl": "この茶畑の抹茶は、香りの豊かさが最大の特徴である。",
+     "tr": {
+      "en": "The greatest feature of this tea garden's matcha is its rich aroma.",
+      "de": "Das größte Merkmal des Matcha aus diesem Teegarten ist sein reiches Aroma.",
+      "zh": "这片茶园的抹茶，最大的特点是香气浓郁。"
+     },
+     "clip": "8550f80f3f1b0a042a39c06959b5767c"
+    },
+    {
+     "ctx": "ja.gram.G236#3",
+     "tl": "円安が続く限り、海外出張の削減は今後も続くであろう。",
+     "tr": {
+      "en": "As long as the weak yen continues, cuts to overseas trips will probably continue.",
+      "de": "Solange der schwache Yen anhält, werden die Kürzungen bei Auslandsreisen wohl weitergehen.",
+      "zh": "只要日元持续贬值，削减海外出差的情况恐怕还会持续下去。"
+     },
+     "clip": "ccaf2dbe85539d38712711c8c5c88142"
+    },
+    {
+     "ctx": "ja.gram.G236#4",
+     "tl": "駅の掲示に「乗客の安全が最優先である」って書いてあったね。",
+     "tr": {
+      "en": "The notice at the station said passenger safety is the top priority.",
+      "de": "Am Aushang im Bahnhof stand, die Sicherheit der Fahrgäste habe oberste Priorität.",
+      "zh": "车站的告示上写着“乘客安全是第一位的”。"
+     },
+     "clip": "36cb45a181ae4f08c1b280f5e5ae122d"
+    }
+   ],
+   "match": [
+    "であ(る|ろう)"
+   ],
+   "mistake": {
+    "wrong": "今後も円安は続くだろうであろう。",
+    "right": "今後も円安は続くであろう。",
+    "why": {
+     "en": "であろう is the written form of だろう. Use one of them.",
+     "de": "であろう ist die Schriftform von だろう. Nur eines davon.",
+     "zh": "であろう是だろう的书面形式，二者只用一个。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF215",
+    "label": "である",
+    "text": {
+     "en": "である is certain; であろう leaves room for doubt.",
+     "de": "である ist sicher; であろう lässt Zweifel offen.",
+     "zh": "である语气肯定；であろう留有余地。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G237",
+   "label": "～ず・ぬ・ざる",
+   "gist": {
+    "en": "Old “not”, alive in writing and set phrases.",
+    "de": "Altes „nicht“, lebendig in Schrift und Wendungen.",
+    "zh": "古语否定，见于书面语和固定说法。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ず"
+     },
+     {
+      "tl": "に"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ぬ"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ず(に) means ないで: 寝ずに (without sleeping).",
+     "de": "ず(に) entspricht ないで: 寝ずに (ohne zu schlafen).",
+     "zh": "ず（に）相当于ないで：寝ずに（不睡觉地）。"
+    },
+    {
+     "en": "ぬ comes before a noun: 思わぬ (unexpected).",
+     "de": "ぬ steht vor Nomen: 思わぬ (unerwartet).",
+     "zh": "ぬ修饰名词：思わぬ（意想不到的）。"
+    },
+    {
+     "en": "する → せず. ざる mostly in set phrases.",
+     "de": "する → せず. ざる meist in festen Wendungen.",
+     "zh": "する变せず；ざる多见于固定表达。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G237#1",
+     "tl": "予約せずに来院された場合は、少しお待ちいただきます。",
+     "tr": {
+      "en": "If you come to the clinic without an appointment, you will have to wait a little.",
+      "de": "Wenn Sie ohne Termin in die Praxis kommen, müssen Sie etwas warten.",
+      "zh": "如果没有预约就来院，需要稍等一会儿。"
+     },
+     "clip": "4660e63289d453d7a3f4bc1d82f5a4cd"
+    },
+    {
+     "ctx": "ja.gram.G237#3",
+     "tl": "荷物は思わぬ遅れのため、到着が翌日になりました。",
+     "tr": {
+      "en": "Because of an unexpected delay, the parcel arrived the following day.",
+      "de": "Wegen einer unerwarteten Verzögerung kam das Paket erst am nächsten Tag an.",
+      "zh": "由于意外的延误，包裹第二天才到。"
+     },
+     "clip": "8ff63ef2cc74278a8dfb3188cecbc248"
+    },
+    {
+     "ctx": "ja.gram.G237#4",
+     "tl": "予期せぬ霜の影響で、今年の新茶は量が少なくなっています。",
+     "tr": {
+      "en": "Because of unexpected frost, there is less new tea this year.",
+      "de": "Wegen unerwarteten Frosts gibt es dieses Jahr weniger neuen Tee.",
+      "zh": "受意外霜冻的影响，今年的新茶产量减少了。"
+     },
+     "clip": "bb44d7c15ad4526c7c284c326f3883a1"
+    }
+   ],
+   "match": [
+    "ず",
+    "ぬ",
+    "ざる"
+   ],
+   "mistake": {
+    "wrong": "予約しずに来てしまった。",
+    "right": "予約せずに来てしまった。",
+    "why": {
+     "en": "する has its own form before ず: せず.",
+     "de": "する hat vor ず eine eigene Form: せず.",
+     "zh": "する接ず时变为せず。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G238",
+    "label": "ずに済む",
+    "text": {
+     "en": "ずに alone means “without doing”; ずに済む says you were spared it.",
+     "de": "ずに heißt „ohne zu“; ずに済む: es blieb einem erspart.",
+     "zh": "ずに是“不……就”；ずに済む是“免于……”。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G238",
+   "label": "～ずに済む",
+   "gist": {
+    "en": "“Get by without …”: something unwanted was avoided.",
+    "de": "„Ohne … auskommen“: Unangenehmes blieb erspart.",
+    "zh": "“不用……就行了”：避免了麻烦事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ずに"
+     },
+     {
+      "tl": "済む"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Often with a reason: おかげで, ので, から.",
+     "de": "Oft mit Grund: おかげで, ので, から.",
+     "zh": "常带原因：おかげで、ので、から。"
+    },
+    {
+     "en": "With する the form is せずに済む.",
+     "de": "Bei する heißt es せずに済む.",
+     "zh": "する的形式是せずに済む。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G238#2",
+     "tl": "先生が隣にいてくれたから、お茶をこぼさずに済んだ。",
+     "tr": {
+      "en": "My teacher was next to me, so I managed not to spill the tea.",
+      "de": "Weil die Lehrerin neben mir saß, habe ich den Tee nicht verschüttet.",
+      "zh": "因为老师在旁边，我才没把茶洒出来。"
+     },
+     "clip": "287aa8c98ae870ef8f1294d39b988636"
+    },
+    {
+     "ctx": "ja.gram.G238#3",
+     "tl": "オンライン会議のおかげで、海外へ出張せずに済みました。",
+     "tr": {
+      "en": "Thanks to the online meeting, I didn't have to travel abroad.",
+      "de": "Dank der Online-Besprechung musste ich nicht ins Ausland reisen.",
+      "zh": "多亏了线上会议，我不用去国外出差了。"
+     },
+     "clip": "897c73d00d7907e1ddad5c09c41786c1"
+    },
+    {
+     "ctx": "ja.gram.G238#4",
+     "tl": "電車がすぐ動いたので、遅刻せずに済みました。",
+     "tr": {
+      "en": "The train started again quickly, so I managed not to be late.",
+      "de": "Der Zug fuhr schnell wieder an, so kam ich nicht zu spät.",
+      "zh": "电车很快恢复运行，我才没有迟到。"
+     },
+     "clip": "4cc43dbc5ce265326ce36f93a8225f45"
+    }
+   ],
+   "match": [
+    "ずに(済|す)"
+   ],
+   "mistake": {
+    "wrong": "オンラインのおかげで、出張しずに済みました。",
+    "right": "オンラインのおかげで、出張せずに済みました。",
+    "why": {
+     "en": "Before ず, する turns into せ: せずに済む.",
+     "de": "Vor ず wird する zu せ: せずに済む.",
+     "zh": "ず前的する变为せ：せずに済む。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G237",
+    "label": "ず",
+    "text": {
+     "en": "ずに済む = relief that it was not needed; plain ずに is only “without”.",
+     "de": "ずに済む = Erleichterung; bloßes ずに nur „ohne“.",
+     "zh": "ずに済む含庆幸；单用ずに只是“不……而”。"
+    }
+   },
+   "note": {
+    "en": "In speech なくて済む is common and means the same.",
+    "de": "Gesprochen oft なくて済む, gleiche Bedeutung.",
+    "zh": "口语常说なくて済む，意思相同。"
+   }
+  },
+  {
+   "unit": "ja.gram.G239",
+   "label": "～ずじまい",
+   "gist": {
+    "en": "“Never got round to …”, usually with regret.",
+    "de": "„Kam nie dazu …“, meist mit Bedauern.",
+    "zh": "“终于没……成”，常带遗憾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ずじまい"
+     },
+     {
+      "tl": "です"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词未然形"
+      }
+     },
+     {
+      "tl": "ずじまい"
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "なる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A chance passed without it happening.",
+     "de": "Die Gelegenheit verstrich ungenutzt.",
+     "zh": "机会过去了，事情没做成。"
+    },
+    {
+     "en": "Often with 結局 or 一度も. する → せずじまい.",
+     "de": "Oft mit 結局 oder 一度も. する → せずじまい.",
+     "zh": "常与結局、一度も连用。する→せずじまい。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G239#1",
+     "tl": "結局、ご案内いただいた商品は買わずじまいでした。",
+     "tr": {
+      "en": "In the end I never bought the product you showed me.",
+      "de": "Letztlich habe ich das empfohlene Produkt dann doch nicht gekauft.",
+      "zh": "结果您介绍的商品我最终还是没买。"
+     },
+     "clip": "10fc536008ff3f223692abc127a7a908"
+    },
+    {
+     "ctx": "ja.gram.G239#2",
+     "tl": "雨続きで、今年の夏は一度も海に行かずじまいでした。",
+     "tr": {
+      "en": "With all the rain, I never once went to the sea this summer.",
+      "de": "Wegen des Dauerregens war ich diesen Sommer kein einziges Mal am Meer.",
+      "zh": "因为一直下雨，今年夏天一次也没去成海边。"
+     },
+     "clip": "303e66d35116d7fd2ae828c4232a5657"
+    },
+    {
+     "ctx": "ja.gram.G239#3",
+     "tl": "隣に引っ越してきた人には、結局会わずじまいだったらしい。",
+     "tr": {
+      "en": "Apparently they never got to meet the person who moved in next door.",
+      "de": "Den neuen Nachbarn haben sie offenbar nie zu Gesicht bekommen.",
+      "zh": "听说最后也没见到搬到隔壁的人。"
+     },
+     "clip": "438ff00a332230add754f9524998c367"
+    }
+   ],
+   "match": [
+    "ずじまい"
+   ],
+   "mistake": {
+    "wrong": "結局、一度も連絡しずじまいだった。",
+    "right": "結局、一度も連絡せずじまいだった。",
+    "why": {
+     "en": "する becomes せ before ずじまい.",
+     "de": "する wird vor ずじまい zu せ.",
+     "zh": "ずじまい前的する变为せ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "ないで",
+    "text": {
+     "en": "ないで is neutral “without”; ずじまい says it never happened in the end.",
+     "de": "ないで ist neutral „ohne“; ずじまい: am Ende nie geschehen.",
+     "zh": "ないで只是“没……就”；ずじまい强调到底没做成。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G240",
+   "label": "～たる",
+   "gist": {
+    "en": "“As a …”: what befits a dignified role.",
+    "de": "„Als …“: was einer würdigen Rolle geziemt.",
+    "zh": "“身为……”：与庄重身份相称的要求。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "たる"
+     },
+     {
+      "tl": "者"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "たる"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Duties of a role: teacher, leader, doctor.",
+     "de": "Pflichten einer Rolle: Lehrer, Leitung, Arzt.",
+     "zh": "某种身份的责任：教师、领导、医生。"
+    },
+    {
+     "en": "Often ends with べきだ or べし.",
+     "de": "Endet oft mit べきだ oder べし.",
+     "zh": "常以べきだ等收尾。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "教師たる者、生徒の手本となるべきだ。",
+     "tr": {
+      "en": "A teacher ought to be a model for the pupils.",
+      "de": "Wer Lehrer ist, sollte den Schülern ein Vorbild sein.",
+      "zh": "身为教师，应当做学生的表率。"
+     }
+    },
+    {
+     "tl": "経営者たる者は、社員の生活にも責任を持たねばならない。",
+     "tr": {
+      "en": "Those who run a company must also answer for their staff's livelihood.",
+      "de": "Wer ein Unternehmen führt, trägt auch Verantwortung für das Auskommen der Belegschaft.",
+      "zh": "身为经营者，对员工的生活也须负责。"
+     }
+    },
+    {
+     "tl": "首相たる人物が、そのような発言をしてはならない。",
+     "tr": {
+      "en": "Someone who is Prime Minister must not say such things.",
+      "de": "Wer Premierminister ist, darf so etwas nicht sagen.",
+      "zh": "身为首相，不该说出那样的话。"
+     }
+    }
+   ],
+   "match": [
+    "たる"
+   ],
+   "mistake": {
+    "wrong": "学生たるの者、勉強を怠ってはならない。",
+    "right": "学生たる者、勉強を怠ってはならない。",
+    "why": {
+     "en": "たる links straight to 者. No の goes between them.",
+     "de": "たる steht direkt vor 者, ohne の.",
+     "zh": "たる直接修饰者，中间不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF215",
+    "label": "である",
+    "text": {
+     "en": "である only states what something is; たる stresses the weight of the role.",
+     "de": "である stellt nur fest; たる betont die Würde der Rolle.",
+     "zh": "である只作判断；たる强调身份的分量。"
+    }
+   },
+   "note": {
+    "en": "Very formal; in everyday speech say 教師なら or 教師として.",
+    "de": "Sehr förmlich; im Alltag 教師なら oder 教師として.",
+    "zh": "非常郑重；日常说教師なら、教師として。"
+   }
+  },
+  {
+   "unit": "ja.gram.G241",
+   "label": "～ごとし・ごとく",
+   "gist": {
+    "en": "Literary “like”: a vivid comparison.",
+    "de": "Gehobenes „wie“: ein bildhafter Vergleich.",
+    "zh": "文语的“如同”，用于比喻。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "ごとく"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "ごとき"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "の"
+     },
+     {
+      "tl": "ごとし"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ごとく before verbs, ごとき before nouns.",
+     "de": "ごとく vor Verben, ごとき vor Nomen.",
+     "zh": "ごとく修饰动词，ごとき修饰名词。"
+    },
+    {
+     "en": "ごとし ends a sentence, mostly in proverbs.",
+     "de": "ごとし steht am Satzende, meist in Sprichwörtern.",
+     "zh": "ごとし用于句末，多见于谚语。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G241#1",
+     "tl": "先生の演奏は、流れる水のごとく美しいものでした。",
+     "tr": {
+      "en": "The teacher's performance was as beautiful as flowing water.",
+      "de": "Das Spiel des Lehrers war schön wie fließendes Wasser.",
+      "zh": "老师的演奏如流水般优美。"
+     },
+     "clip": "af005da617cc99643e784cea6a317bd4"
+    },
+    {
+     "ctx": "ja.gram.G241#2",
+     "tl": "注文は、まるで嵐のごとく次々と届きました。",
+     "tr": {
+      "en": "Orders poured in one after another like a storm.",
+      "de": "Die Bestellungen trafen wie ein Sturm eine nach der anderen ein.",
+      "zh": "订单如暴风雨般接连而来。"
+     },
+     "clip": "a2e0d615a3583420c377f08a75230bfe"
+    },
+    {
+     "ctx": "ja.gram.G241#4",
+     "tl": "新年度の忙しさは、まるで戦場のごときありさまでした。",
+     "tr": {
+      "en": "The rush of the new fiscal year was like a battlefield.",
+      "de": "Der Trubel zu Beginn des neuen Geschäftsjahres glich einem Schlachtfeld.",
+      "zh": "新年度的忙碌简直如同战场一般。"
+     },
+     "clip": "b68605aff5b8306e3cf7c3c8dd60cdc4"
+    }
+   ],
+   "match": [
+    "ごと(し|く|き)"
+   ],
+   "mistake": {
+    "wrong": "注文は嵐のごとき次々と届いた。",
+    "right": "注文は嵐のごとく次々と届いた。",
+    "why": {
+     "en": "Before a verb use ごとく; ごとき is for nouns.",
+     "de": "Vor einem Verb steht ごとく; ごとき steht vor Nomen.",
+     "zh": "修饰动词用ごとく；ごとき修饰名词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G233",
+    "label": "かのごとく",
+    "text": {
+     "en": "Nのごとく: like N. かのごとく: as if a whole statement were true.",
+     "de": "Nのごとく: wie N. かのごとく: als ob eine Aussage stimmte.",
+     "zh": "Nのごとく是“像N”；かのごとく是“仿佛某事属实”。"
+    }
+   },
+   "note": {
+    "en": "わたしごとき is a humble “the likes of me”; said of other people, ごとき sounds scornful.",
+    "de": "わたしごとき: „jemand wie ich“; über andere klingt ごとき abfällig.",
+    "zh": "私ごとき是自谦；对别人用ごとき含轻蔑。"
+   }
+  },
+  {
+   "unit": "ja.gram.G242",
+   "label": "～でなくてなんだろう",
+   "gist": {
+    "en": "A rhetorical “if this is not …, what is?”",
+    "de": "Rhetorisch: „Wenn das nicht … ist, was dann?“",
+    "zh": "反问：“这不是……又是什么？”"
+   },
+   "forms": [
+    [
+     {
+      "tl": "これが"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "でなくて"
+     },
+     {
+      "tl": "なんだろう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Declares strongly that it is …; no answer is expected.",
+     "de": "Behauptet nachdrücklich; keine Antwort erwartet.",
+     "zh": "强烈断定，并不期待回答。"
+    },
+    {
+     "en": "Mostly with big words: 愛, 運命, 勇気.",
+     "de": "Meist mit großen Wörtern: 愛, 運命, 勇気.",
+     "zh": "多与“爱、命运、勇气”等词连用。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "毎晩遅くまで看病を続ける。これが愛でなくてなんだろう。",
+     "tr": {
+      "en": "Nursing someone late into every night: if that is not love, what is?",
+      "de": "Jede Nacht bis spät am Krankenbett: Wenn das nicht Liebe ist, was dann?",
+      "zh": "每晚照料病人到深夜，这不是爱又是什么？"
+     }
+    },
+    {
+     "tl": "三十年ぶりに同じ駅で再会するとは、運命でなくてなんだろう。",
+     "tr": {
+      "en": "Meeting again at the same station after thirty years: what is that if not fate?",
+      "de": "Nach dreißig Jahren am selben Bahnhof: Wenn das kein Schicksal ist, was dann?",
+      "zh": "时隔三十年在同一车站重逢，不是命运又是什么？"
+     }
+    },
+    {
+     "tl": "一人で反対の声を上げた。あれが勇気でなくてなんだろう。",
+     "tr": {
+      "en": "She spoke up against it alone. If that was not courage, what was?",
+      "de": "Sie widersprach ganz allein. Wenn das kein Mut war, was dann?",
+      "zh": "她一个人站出来反对，那不是勇气又是什么？"
+     }
+    }
+   ],
+   "match": [
+    "でなくてなんだろう"
+   ],
+   "mistake": {
+    "wrong": "これが愛でなくてはなんだろう。",
+    "right": "これが愛でなくてなんだろう。",
+    "why": {
+     "en": "The set phrase is でなくてなんだろう, without は.",
+     "de": "Die feste Wendung ist でなくてなんだろう, ohne は.",
+     "zh": "固定说法是でなくてなんだろう，不加は。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G261",
+    "label": "にほかならない",
+    "text": {
+     "en": "にほかならない states “nothing but” calmly; this one appeals to feeling.",
+     "de": "にほかならない stellt nüchtern fest; dies ist emotional.",
+     "zh": "にほかならない是冷静断定；本句型诉诸情感。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G243",
+   "label": "～ならいざしらず",
+   "gist": {
+    "en": "“For X it might pass, but here …”",
+    "de": "„Bei X ginge es ja noch, aber …“",
+    "zh": "“要是X倒还罢了，可是……”"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ならいざしらず"
+     },
+     {
+      "tl": "、"
+     },
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "First an excusable case, then the one that is not.",
+     "de": "Erst der verzeihliche Fall, dann der unverzeihliche.",
+     "zh": "先说情有可原的情况，再说说不过去的实际情况。"
+    },
+    {
+     "en": "What follows shows surprise or criticism.",
+     "de": "Es folgt Erstaunen oder Kritik.",
+     "zh": "后句多表示惊讶或批评。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G243#1",
+     "tl": "新規のお取引ならいざしらず、長年のお付き合いでこの対応は残念です。",
+     "tr": {
+      "en": "If this were a new business relationship it would be one thing, but this response after so many years together is disappointing.",
+      "de": "Bei einer neuen Geschäftsbeziehung wäre das noch etwas anderes, aber nach so vielen Jahren ist diese Reaktion enttäuschend.",
+      "zh": "如果是新的合作倒也罢了，合作多年还这样处理，实在令人遗憾。"
+     },
+     "clip": "985dbec1435b4336017e435e9a469887"
+    },
+    {
+     "ctx": "ja.gram.G243#2",
+     "tl": "試作品ならいざしらず、量産品でこの不良率は問題です。",
+     "tr": {
+      "en": "With a prototype it would be one thing, but this defect rate in mass production is a problem.",
+      "de": "Bei einem Prototyp wäre das noch hinnehmbar, aber diese Fehlerquote in der Serienfertigung ist ein Problem.",
+      "zh": "如果是试制品倒也罢了，量产品出现这样的不良率就是问题了。"
+     },
+     "clip": "bff6ecd180d46c1cea91e529e017152d"
+    },
+    {
+     "ctx": "ja.gram.G243#3",
+     "tl": "新人ならいざしらず、十年目の先輩が道に迷うなんて。",
+     "tr": {
+      "en": "A newcomer, fine, but a senior colleague in his tenth year getting lost?",
+      "de": "Bei einem Neuling könnte man das verstehen, aber dass sich ein Kollege im zehnten Jahr verläuft!",
+      "zh": "新人也就算了，工作十年的前辈居然还会迷路。"
+     },
+     "clip": "a693868cfb92364cc146e5d9fa69fee2"
+    }
+   ],
+   "match": [
+    "ならいざしらず"
+   ],
+   "mistake": {
+    "wrong": "新人ならいざしらず、道に迷うのは仕方がない。",
+    "right": "新人ならいざしらず、十年目の社員が道に迷うとは。",
+    "why": {
+     "en": "The second half must be the case that cannot be excused, not an excuse for the first.",
+     "de": "Danach muss der unentschuldbare Fall kommen, nicht Nachsicht.",
+     "zh": "后半句必须是说不过去的情况，不能是替前者开脱。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G210",
+    "label": "はともかく",
+    "text": {
+     "en": "はともかく just sets X aside; ならいざしらず allows only X an excuse.",
+     "de": "はともかく klammert X aus; ならいざしらず entschuldigt nur X.",
+     "zh": "はともかく只是暂且不论；いざしらず是只有X可原谅。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G244",
+   "label": "～をもってしても",
+   "gist": {
+    "en": "“Even with …, it cannot be done.”",
+    "de": "„Selbst mit … geht es nicht.“",
+    "zh": "“即使用上……也不行”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "tl": "もってしても"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A strong means or person, and still failure.",
+     "de": "Ein starkes Mittel oder Können, trotzdem Scheitern.",
+     "zh": "即便有强大的手段或能力，仍然不成。"
+    },
+    {
+     "en": "The end is usually negative.",
+     "de": "Das Ende ist meist verneint.",
+     "zh": "后句多为否定。"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "最新の技術をもってしても、地震の予知は難しい。",
+     "tr": {
+      "en": "Even with the latest technology, predicting earthquakes is hard.",
+      "de": "Selbst mit neuester Technik ist die Erdbebenvorhersage schwierig.",
+      "zh": "即使运用最新技术，地震预测仍很困难。"
+     }
+    },
+    {
+     "tl": "ベテランの彼をもってしても、この機械は直せなかった。",
+     "tr": {
+      "en": "Even he, a veteran, could not repair this machine.",
+      "de": "Selbst er als alter Hase konnte diese Maschine nicht reparieren.",
+      "zh": "就连他这样的老手，也没能修好这台机器。"
+     }
+    },
+    {
+     "tl": "会社の全力をもってしても、納期には間に合わない。",
+     "tr": {
+      "en": "Even with the whole company's effort we will miss the deadline.",
+      "de": "Auch mit dem vollen Einsatz der Firma ist der Termin nicht zu halten.",
+      "zh": "即使倾全公司之力，也赶不上交货期。"
+     }
+    }
+   ],
+   "match": [
+    "をもってしても"
+   ],
+   "mistake": {
+    "wrong": "最新の技術にもってしても、解決できない。",
+    "right": "最新の技術をもってしても、解決できない。",
+    "why": {
+     "en": "The fixed pattern is をもってしても, “even by using”.",
+     "de": "Die feste Form ist をもってしても, „selbst mit“.",
+     "zh": "固定形式是をもってしても（即使凭借……）。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF083",
+    "label": "にもかかわらず",
+    "text": {
+     "en": "にもかかわらず reports a fact despite X; をもってしても says X's power is not enough.",
+     "de": "にもかかわらず: trotz X; をもってしても: Xs Kraft reicht nicht.",
+     "zh": "にもかかわらず是尽管；をもってしても强调力量仍不足。"
+    }
+   },
+   "note": {
+    "en": "をもってすれば is the opposite: “with X it can be done”.",
+    "de": "をもってすれば ist das Gegenteil: „mit X geht es“.",
+    "zh": "をもってすれば相反：只要用上X就能做到。"
+   }
+  },
+  {
+   "unit": "ja.gram.G245",
+   "label": "～にして",
+   "gist": {
+    "en": "Marks the stage reached: “only at”, “already at”.",
+    "de": "Markiert die erreichte Stufe: „erst mit“, „schon mit“.",
+    "zh": "表示所到的阶段：“到……才”“才……就”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にして"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Age, year or time that is notable for the event.",
+     "de": "Alter, Jahr oder Zeit, die das Ereignis bemerkenswert machen.",
+     "zh": "令该事显得特别的年龄、年头或时间。"
+    },
+    {
+     "en": "Late or early: 四十歳にして初めて; 二年目にして.",
+     "de": "Spät oder früh: 四十歳にして初めて; 二年目にして.",
+     "zh": "或晚或早：四十歳にして初めて、二年目にして。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G245#1",
+     "tl": "創業三十年にして、初めて大規模な自主回収を経験した。",
+     "tr": {
+      "en": "It was only in our thirtieth year in business that we had our first large-scale voluntary recall.",
+      "de": "Erst nach dreißig Jahren seit der Gründung erlebten wir zum ersten Mal einen großen freiwilligen Rückruf.",
+      "zh": "创业三十年之际，第一次经历了大规模的主动召回。"
+     },
+     "clip": "10b5f27b7890e17f32a82a6622b0a94d"
+    },
+    {
+     "ctx": "ja.gram.G245#2",
+     "tl": "入社二年目にして、彼女は部署の責任者に選ばれたそうです。",
+     "tr": {
+      "en": "I hear she was chosen to head the department in only her second year at the company.",
+      "de": "Angeblich wurde sie schon in ihrem zweiten Jahr in der Firma zur Abteilungsleiterin ernannt.",
+      "zh": "听说她入职才第二年，就被选为部门负责人了。"
+     },
+     "clip": "ff52baca629003888aee8afbb0beeb57"
+    },
+    {
+     "ctx": "ja.gram.G245#3",
+     "tl": "この店、開店わずか一年にして行列のできる人気店だよ。",
+     "tr": {
+      "en": "Just one year after opening, this place is already so popular there's a queue.",
+      "de": "Dieses Lokal ist schon ein Jahr nach der Eröffnung so beliebt, dass man Schlange steht.",
+      "zh": "这家店开业才一年，就成了排长队的人气店。"
+     },
+     "clip": "6cabb49bfda2b1989619466a7c036128"
+    }
+   ],
+   "match": [
+    "にして"
+   ],
+   "mistake": {
+    "wrong": "四十歳でして初めて海外へ行った。",
+    "right": "四十歳にして初めて海外へ行った。",
+    "why": {
+     "en": "The “at that very stage” form is にして, not でして.",
+     "de": "Die Form für „erst in diesem Stadium“ ist にして, nicht でして.",
+     "zh": "表示“到了这一阶段”用にして，不是でして。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF006",
+    "label": "で",
+    "text": {
+     "en": "で merely states the time; にして stresses how remarkable it is at that point.",
+     "de": "で nennt nur den Zeitpunkt; にして betont das Bemerkenswerte.",
+     "zh": "で只说时间；にして强调在这阶段的不寻常。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G246",
+   "label": "～にあって",
+   "gist": {
+    "en": "“In such circumstances”: a special situation.",
+    "de": "„In dieser Lage“: eine besondere Situation.",
+    "zh": "“身处……之中”：特殊的处境。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "にあって"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Hard times, a high post, a changing society.",
+     "de": "Schwere Zeiten, hohes Amt, Gesellschaft im Wandel.",
+     "zh": "艰难时期、要职、变化中的社会。"
+    },
+    {
+     "en": "The rest says how someone acts or what happens then.",
+     "de": "Dann folgt, wie man handelt oder was geschieht.",
+     "zh": "后句说明在此处境下的表现或状况。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G246#2",
+     "tl": "厳しい経営環境にあって、あの店は地元の客に支えられています。",
+     "tr": {
+      "en": "In a tough business environment, that restaurant is kept going by local customers.",
+      "de": "In einem schwierigen wirtschaftlichen Umfeld wird das Lokal von Stammgästen aus der Gegend getragen.",
+      "zh": "在严峻的经营环境下，那家店靠当地顾客支撑着。"
+     },
+     "clip": "31785a52489fc28d519112f8c86a6950"
+    },
+    {
+     "ctx": "ja.gram.G246#3",
+     "tl": "物価が上がる中にあって、あの店は値段を変えなかったんだ。",
+     "tr": {
+      "en": "Even with prices going up, that shop didn't change its prices.",
+      "de": "Mitten in den Preissteigerungen hat der Laden seine Preise nicht verändert.",
+      "zh": "在物价上涨的情况下，那家店也没有改变价格。"
+     },
+     "clip": "e8ce511b4adc9d42fea28a14d834d1eb"
+    },
+    {
+     "ctx": "ja.gram.G246#4",
+     "tl": "記録的な猛暑にあって、各地で電力の需要が高まっています。",
+     "tr": {
+      "en": "In the midst of a record heatwave, demand for electricity is rising across the country.",
+      "de": "Inmitten einer Rekordhitze steigt überall der Strombedarf.",
+      "zh": "在创纪录的酷暑中，各地的电力需求都在上升。"
+     },
+     "clip": "b95029cc0aba66fe33375cd3869919b8"
+    }
+   ],
+   "match": [
+    "にあって"
+   ],
+   "mistake": {
+    "wrong": "厳しい状況をあって、彼は冷静だった。",
+    "right": "厳しい状況にあって、彼は冷静だった。",
+    "why": {
+     "en": "The set form is Nにあって, with に: being in that situation.",
+     "de": "Die feste Form hat に: Nにあって, „sich darin befinden“.",
+     "zh": "固定形式是名词 + にあって，表示身处其中，用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G195",
+    "label": "において",
+    "text": {
+     "en": "において marks the field or occasion neutrally; にあって stresses what it is like to be there.",
+     "de": "において nennt neutral den Rahmen; にあって betont die Lage.",
+     "zh": "において客观指范围；にあって突出处境。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G247",
+   "label": "～なしに(は)",
+   "gist": {
+    "en": "“Without …”, after a noun.",
+    "de": "„Ohne …“, nach einem Nomen.",
+    "zh": "“没有……就”，接在名词后。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なしに"
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "ない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "なしに"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "なしには + negative: impossible without it.",
+     "de": "なしには + Verneinung: ohne geht es nicht.",
+     "zh": "なしには + 否定：缺了就不行。"
+    },
+    {
+     "en": "なしに: without doing the usual step.",
+     "de": "なしに: ohne den üblichen Schritt.",
+     "zh": "なしに：省去本应有的环节。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G247#2",
+     "tl": "皆様のご協力なしには、この会は続けられませんでした。",
+     "tr": {
+      "en": "Without your cooperation, this club could not have continued.",
+      "de": "Ohne Ihre Unterstützung hätte dieser Verein nicht weiterbestehen können.",
+      "zh": "没有大家的协助，这个会是无法持续下去的。"
+     },
+     "clip": "2775acb0bdeeb27a86c2c83b2f84e833"
+    },
+    {
+     "ctx": "ja.gram.G247#3",
+     "tl": "予約なしには診察を受けられませんので、ご注意ください。",
+     "tr": {
+      "en": "Please note that you cannot be seen without an appointment.",
+      "de": "Bitte beachten Sie, dass eine Behandlung ohne Termin nicht möglich ist.",
+      "zh": "请注意，没有预约无法就诊。"
+     },
+     "clip": "877b71b629ae64a6381e44cb34a368ea"
+    },
+    {
+     "ctx": "ja.gram.G247#5",
+     "tl": "通関の手続きなしに、貨物を受け取ることはできません。",
+     "tr": {
+      "en": "You cannot receive the cargo without customs clearance.",
+      "de": "Ohne Zollabfertigung kann die Fracht nicht in Empfang genommen werden.",
+      "zh": "不办理通关手续，就无法提取货物。"
+     },
+     "clip": "3cde62fedbee43040f7ac8a18eb75c80"
+    }
+   ],
+   "match": [
+    "なしに"
+   ],
+   "mistake": {
+    "wrong": "予約するなしには入れません。",
+    "right": "予約なしには入れません。",
+    "why": {
+     "en": "なしに follows a noun. A verb needs ことなしに or ないで.",
+     "de": "なしに steht nach Nomen. Verben: ことなしに oder ないで.",
+     "zh": "なしに接名词；接动词要用ことなしに或ないで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "ないで",
+    "text": {
+     "en": "ないで follows verbs and is everyday; なしに follows nouns and is formal.",
+     "de": "ないで nach Verben, alltäglich; なしに nach Nomen, förmlich.",
+     "zh": "ないで接动词，日常；なしに接名词，书面。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G248",
+   "label": "～ことなく",
+   "gist": {
+    "en": "“Without ever …”: formal, often praising.",
+    "de": "„Ohne je …“: gehoben, oft anerkennend.",
+    "zh": "“毫不……地”：书面，常含赞许。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form of verb",
+       "de": "Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことなく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something one might expect does not happen.",
+     "de": "Etwas Erwartbares geschieht nicht.",
+     "zh": "本可能发生的事没有发生。"
+    },
+    {
+     "en": "Speeches, news, reports: 休むことなく.",
+     "de": "Reden, Nachrichten, Berichte: 休むことなく.",
+     "zh": "演讲、新闻、报道：休むことなく。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G248#1",
+     "tl": "その老舗は、創業以来一度も休むことなく営業を続けています。",
+     "tr": {
+      "en": "That long-established shop has stayed open without closing even once since it was founded.",
+      "de": "Das Traditionsgeschäft hat seit seiner Gründung kein einziges Mal geschlossen.",
+      "zh": "那家老店自创业以来从未休息过一天，一直营业至今。"
+     },
+     "clip": "f2e5451b6ba9c4db3942b7ccdd3be763"
+    },
+    {
+     "ctx": "ja.gram.G248#3",
+     "tl": "今年の桜は雨に散ることなく、長く咲いております。",
+     "tr": {
+      "en": "This year the cherry blossoms have not been scattered by rain and are blooming for a long time.",
+      "de": "Die Kirschblüten wurden dieses Jahr nicht vom Regen verweht und blühen lange.",
+      "zh": "今年的樱花没有被雨打落，开得很持久。"
+     },
+     "clip": "01fe16ba019659827066f82d9de7f274"
+    },
+    {
+     "ctx": "ja.gram.G248#8",
+     "tl": "当日は大きな混乱が起きることなく、式典を無事に終えることができました。",
+     "tr": {
+      "en": "On the day, the ceremony ended safely without any major confusion.",
+      "de": "Am Tag selbst konnte die Feier ohne größere Zwischenfälle abgeschlossen werden.",
+      "zh": "当天没有发生大的混乱，典礼顺利结束了。"
+     },
+     "clip": "7a6f492027a3972fc65df42fa12ee8f3"
+    }
+   ],
+   "match": [
+    "ことなく"
+   ],
+   "mistake": {
+    "wrong": "彼は休んだことなく働き続けた。",
+    "right": "彼は休むことなく働き続けた。",
+    "why": {
+     "en": "Always the plain non-past before ことなく, even about the past.",
+     "de": "Vor ことなく immer die Grundform, auch bei Vergangenem.",
+     "zh": "ことなく前一律用辞书形，说过去的事也一样。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF039",
+    "label": "ないで",
+    "text": {
+     "en": "Everyday “without” is ないで; ことなく is its formal, emphatic partner.",
+     "de": "Alltäglich: ないで; ことなく ist förmlich und nachdrücklich.",
+     "zh": "日常用ないで；ことなく更书面、更强调。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G249",
+   "label": "～ところを",
+   "gist": {
+    "en": "Polite opener: “at a time when you are …”",
+    "de": "Höflicher Auftakt: „gerade jetzt, wo …“",
+    "zh": "客套开场白：“在您……的时候”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "お"
+     },
+     {
+      "slot": {
+       "en": "ます-stem",
+       "de": "ます-Stamm",
+       "zh": "动词ます形词干"
+      }
+     },
+     {
+      "tl": "のところを"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "ところを"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before an apology, thanks or request.",
+     "de": "Vor Entschuldigung, Dank oder Bitte.",
+     "zh": "用在道歉、道谢、请求之前。"
+    },
+    {
+     "en": "Set phrases such as お忙しいところを (when you are busy).",
+     "de": "Wendungen wie お忙しいところを (trotz Ihrer Termine).",
+     "zh": "固定说法，如お忙しいところを（百忙之中）。"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G249#1",
+     "tl": "お急ぎのところを、ご迷惑をおかけしております。",
+     "tr": {
+      "en": "We apologise for the inconvenience when you are in a hurry.",
+      "de": "Wir bitten um Entschuldigung für die Unannehmlichkeiten, gerade jetzt, wo Sie es eilig haben.",
+      "zh": "在您赶时间的时候给您添麻烦了，非常抱歉。"
+     },
+     "clip": "3de6bbe29a5321f00d580f1a29ffb43a"
+    },
+    {
+     "ctx": "ja.gram.G249#4",
+     "tl": "ご多忙のところを恐縮ですが、見積もりの再送をお願いします。",
+     "tr": {
+      "en": "I am sorry to trouble you when you are so busy, but please resend the quotation.",
+      "de": "Entschuldigen Sie die Störung trotz Ihrer vielen Arbeit, aber bitte senden Sie das Angebot erneut.",
+      "zh": "百忙之中打扰您很抱歉，请重新发送一下报价单。"
+     },
+     "clip": "4fdc2e1289bcfd3d366d892dc79f3d57"
+    },
+    {
+     "ctx": "ja.gram.G249#7",
+     "tl": "お休みのところを、お電話してしまい申し訳ございません。",
+     "tr": {
+      "en": "I'm sorry to call you while you are off.",
+      "de": "Entschuldigen Sie bitte, dass ich Sie an Ihrem freien Tag anrufe.",
+      "zh": "在您休息的时候打电话打扰，非常抱歉。"
+     },
+     "clip": "a68dc65af1165f704f72cec6a81e938a"
+    }
+   ],
+   "match": [
+    "ところを"
+   ],
+   "mistake": {
+    "wrong": "お忙しいのところを、すみません。",
+    "right": "お忙しいところを、すみません。",
+    "why": {
+     "en": "An い-adjective joins ところ directly; の is for nouns: お休みのところ.",
+     "de": "い-Adjektiv steht direkt vor ところ; の nur bei Nomen: お休みのところ.",
+     "zh": "い形容词直接接ところ；名词才加の：お休みのところ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF083",
+    "label": "にもかかわらず",
+    "text": {
+     "en": "にもかかわらず states “despite”; ところを politely notes the bother you cause.",
+     "de": "にもかかわらず heißt „trotz“; ところを würdigt höflich die Störung.",
+     "zh": "にもかかわらず是“尽管”；ところを是体谅对方的客套。"
+    }
+   },
+   "note": {
+    "en": "Fixed polite formulas; not a general “although”.",
+    "de": "Feste Höflichkeitsformeln, kein allgemeines „obwohl“.",
+    "zh": "属固定客套语，不能泛用作“虽然”。"
+   }
+  }
+ ]
+}

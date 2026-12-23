@@ -1,0 +1,155 @@
+/* ADR-0059 task cards: the instruction line, the help ladder and the pattern line. Behaviour-level rules only; the
+   card frame and the dock belong to the lesson shell styles. */
+.help-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pattern-line { margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); background: var(--c-surface-2, var(--c-surface)); font-size: var(--t-sm); animation: lw-tip-in var(--d-base) ease-out backwards; }
+.meaning-line { margin: 0; animation: lw-tip-in var(--d-base) ease-out backwards; }
+@keyframes lw-tip-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pattern-line, .meaning-line { animation: none; } }
+/* the Enter / Shift+Enter tip only where a physical keyboard is likely (a fine pointer that can hover) and the screen is
+   not phone-sized (ADR-0090, item 16: a phone-sized window never shows it) */
+.keys-tip[data-keys='1'] { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+  .keys-tip[data-keys='1'] { display: block; }
+}
+.unreviewed-note { font-size: var(--t-xs); }
+
+/* ADR-0072: the answers look locked until the audio has played; after the check the right one is outlined */
+.listen-card[data-locked='1'] .choice, .listen-card[data-locked='1'] .input { opacity: 0.5; }
+.listen-card .choice[data-right='1'] { border-color: var(--c-ok); box-shadow: inset 0 0 0 2px var(--c-ok); }
+
+/* ---------- ADR-0082 (owner 17 Dec 2026) design A "Night train, polished": fewer words, the TL sentence in the middle,
+   icons for the tools, one primary button. Tokens only, so every pack palette, day/night and high contrast follow. ---------- */
+/* the kicker: an icon and a short title; ⓘ on the right opens the help sentences */
+.card-head { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.card-head > .badge { flex: none; }
+.card-head > .infobtn { margin-left: auto; }
+.card-head > .step-dots { margin-left: auto; }
+.card-head > .step-dots + .infobtn { margin-left: 0; }
+.card-kicker { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; min-width: 0; color: var(--c-text-muted);
+  font: 800 var(--t-xs)/1.25 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.card-kicker > span { overflow: hidden; text-overflow: ellipsis; }
+.card-kicker .icon { flex: none; color: var(--c-primary); }
+/* the card fills the screen, so the answer dock (pieces, Check) sits at the bottom, under the thumb */
+.lesson-body:has(> .ask-card) { display: flex; flex-direction: column; }
+.lesson-body > .ask-card { flex: 1 0 auto; display: flex; flex-direction: column; }
+.ask-card > .answer-dock { margin-top: auto; }
+.listen-stage { display: grid; justify-items: center; gap: var(--s-2); }
+.listen-card > .task-label, .listen-card .listen-result { text-align: center; }
+.listen-card .listen-result .verdict-line, .listen-card .listen-result .said-kicker { justify-content: center; }
+/* the question: the sentence alone, big and centred; round tools under it */
+.ask-card .prompt-card { padding: var(--s-5) var(--s-2) var(--s-3); border-color: transparent; background: var(--c-bg); box-shadow: none; text-align: center; }
+.ask-card .prompt-card .tl, .tl-hero { font-size: var(--t-xl); font-weight: 600; line-height: 1.45; text-align: center; margin: 0; }
+.ask-card .prompt-card .gap { min-width: 3.2em; }
+.ask-card .pattern-line { text-align: left; }
+.card-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-3); }
+.card-tools .tip { display: contents; }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); min-height: 44px; min-width: 44px; padding: 0 var(--s-3);
+  border: 1.5px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-text);
+  font: inherit; font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer;
+  transition: transform var(--d-fast) var(--ease-spring), border-color var(--d-fast) ease; }
+.tool-round { width: 44px; padding: 0; }
+.tool .icon { flex: none; color: var(--c-primary); }
+.tool[aria-expanded='true'], .tool[aria-pressed='true'] { border-color: var(--c-primary); background: var(--c-primary-soft); }
+.tool:active:not(:disabled) { transform: scale(0.94); }
+.tool:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.tool:disabled { opacity: 0.55; cursor: default; }
+.tools-row { justify-content: center; }
+.tools-row > .tool { flex: 0 1 auto; }
+/* the Check row: one big primary Check, a compact "not sure" beside it */
+.check-row .btn-unsure { order: -1; flex: none; display: inline-flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-3); }
+.check-row .btn-check { flex: 1 1 auto; }
+/* word pieces: rounded chips, centred, on a single answer line */
+.pieces-dock .pieces-line { justify-content: center; background: transparent; border-radius: 0; border-bottom: 2px solid var(--c-line); }
+.pieces-dock .pieces-bank { justify-content: center; }
+.pieces-dock .piece { border-radius: 14px; }
+/* ADR-0092 (axe): a bank that may scroll is focusable — its ring only for the keyboard */
+.pieces-bank:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-md); }
+.dock-foot > * + * { margin-top: var(--s-2); }
+/* ADR-0092 (Fable pass 2, items 8, 9, 14) "Copy the line" with pieces: the line to copy stays pinned under the top bar,
+   the pieces are part of the card (the bank grows, no inner scroll; the page scrolls), and only Check with the
+   Type pill stays docked at the bottom — so on a 320 px phone nothing covers the top bar or the line */
+.echo-card[data-pieces] .pieces-head { position: sticky; top: var(--appbar-h); z-index: calc(var(--z-sticky) + 1);
+  display: flex; flex-direction: column; gap: var(--s-2); margin-inline: calc(-1 * var(--s-4)); padding: var(--s-2) var(--s-4) 0; background: var(--c-bg); }
+.echo-card[data-pieces] .pieces-dock { position: static; margin-inline: 0; padding: 0; background: none; }
+.echo-card[data-pieces] .pieces-bank-grow { max-height: none; overflow: visible; }
+/* the line is built in order: a used piece leaves no gap, so the bank shrinks and the built line never scrolls away */
+.echo-card[data-pieces] .pieces-bank-grow .piece-gap { display: none; }
+.echo-card[data-pieces] .dock-foot { position: sticky; bottom: var(--kb, 0px); z-index: var(--z-sticky); margin-inline: calc(-1 * var(--s-4));
+  padding: var(--s-2) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom, 0px)); background: var(--c-bg); }
+.echo-ask { margin: 0; text-align: center; color: var(--c-text-muted); font-weight: 600; }
+.echo-answer { margin: 0; padding: var(--s-2) var(--s-3); text-align: center; border-bottom: 2px solid var(--c-line); }
+@media (max-width: 380px), (max-height: 700px) {
+  /* small phone: the whole card fits without scrolling (line, built line, bank, Check + Type) */
+  .echo-card[data-pieces] .echo-line { font-size: var(--t-md); line-height: 1.35; padding: 0; }
+  .echo-card[data-pieces] .pieces-line { min-height: 44px; padding-block: var(--s-1); }
+  .echo-card[data-pieces] .piece { min-height: 44px; padding: 0 var(--s-3); font-size: var(--t-md); }
+  .echo-card[data-pieces] .pieces { gap: var(--s-2); }
+  .echo-card[data-pieces] .pieces-head { gap: var(--s-1); padding-top: var(--s-1); }
+  .echo-card[data-pieces] .dock-foot .btn-study { min-height: 48px; }
+}
+/* listening and floor steps: small icons in a row, the current one lit */
+.step-dots { display: flex; align-items: center; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.step-dots li { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--c-line); color: var(--c-text-muted); }
+.step-dots li + li { position: relative; margin-left: var(--s-2); }
+.step-dots li + li::before { content: ''; position: absolute; right: 100%; top: 50%; width: var(--s-2); border-top: 1.5px solid var(--c-line); }
+.step-dots li[data-done='1'] { border-color: var(--c-ok); color: var(--c-ok); }
+.step-dots li[aria-current='step'] { border-color: var(--c-primary); background: var(--c-primary); color: var(--c-on-primary); animation: lw-pop var(--d-slow) var(--ease-spring) both; }
+.info-steps { margin: 0; padding-left: 1.4em; }
+/* the round speakers: one big (a listening card's main control) or two small ones (feedback, new item) */
+.listen-hero { justify-content: center; gap: var(--s-4); margin: var(--s-2) 0; }
+.listen-hero .listen-btn { width: 88px; height: 88px; min-height: 88px; padding: 0; border-radius: 50%; justify-content: center; }
+.listen-hero .listen-btn .icon { width: 36px; height: 36px; }
+.listen-hero .listen-slow, .listen-icons .listen-btn, .listen-icons .listen-slow { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; justify-content: center; flex: none; }
+.listen-icons { gap: var(--s-2); }
+/* notice: a tap icon and the meaning as a chip stand for the instruction */
+.notice-ask { display: flex; align-items: center; justify-content: center; gap: var(--s-2); margin: var(--s-2) 0 0; color: var(--c-text-muted); }
+.notice-chip { padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); background: var(--c-primary-soft); color: var(--c-text); font-size: var(--t-lg); }
+/* one-line verdicts on the cards (listening, notice, echo) */
+.verdict-line { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-weight: var(--fw-black); font-size: var(--t-lg); }
+.verdict-line[data-tone='ok'] { color: var(--c-ok); }
+.verdict-line[data-tone='retry'] { color: var(--c-retry); }
+.said-kicker { display: flex; margin: 0; color: var(--c-text-muted); }
+/* feedback: a right answer = ✓ + praise + the sentence; a miss = the right answer big; the rest folded */
+.fb-head .rw-praise { color: inherit; font-size: inherit; }
+.answer-big { margin: 0; font: 800 var(--t-xl)/1.25 var(--font-text); color: var(--c-text); overflow-wrap: anywhere; }
+.fb-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.fb-sentence > .tl { flex: 1 1 14em; }
+.fb-more > summary, details.meaning > summary { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; padding: 0 var(--s-3);
+  border: 1.5px solid var(--c-line); border-radius: var(--r-pill); color: var(--c-text); font-size: var(--t-sm); font-weight: var(--fw-bold); cursor: pointer; list-style: none; }
+.fb-more > summary::-webkit-details-marker, details.meaning > summary::-webkit-details-marker { display: none; }
+.fb-more > summary::before, details.meaning > summary::before { content: none; }
+.fb-more > summary .icon, details.meaning > summary .icon { color: var(--c-primary); }
+.fb-more[open] > summary, details.meaning[open] > summary { border-color: var(--c-primary); }
+.fb-more > .stack { margin-top: var(--s-2); }
+/* animate only when opened: inside a closed <details> Chromium never advances an animation (it would never finish) */
+.fb-more[open] > .stack { animation: lw-tip-in var(--d-base) ease-out backwards; }
+.intro-card .badge { display: inline-flex; align-items: center; gap: var(--s-1); align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .step-dots li[aria-current='step'], .fb-more > .stack { animation: none; } }
+@media (max-height: 560px) {
+  .ask-card .prompt-card { padding: var(--s-2); }
+  .card-tools { margin-top: var(--s-1); gap: var(--s-2); }
+  .card-head { min-height: 32px; }
+}
+
+/* ADR-0084: "Can't listen now" / "Can't speak now" get their own short row under the card's kicker, so
+   the kicker, the step icons and ⓘ keep their places (a narrow phone shows the icon only; the name stays the phrase) */
+.card-head:has(> .quiet-tool) { flex-wrap: wrap; row-gap: 0; }
+.card-head > .quiet-tool { order: 9; flex: 1 0 100%; display: flex; justify-content: flex-start; }
+.card-tools > .quiet-tool { margin-left: auto; }
+.say-it-head > .tool { margin-left: auto; }
+.quiet-note { margin: 0; }
+@media (max-width: 359px) {
+  .quiet-tool .tool > span { display: none; }
+}
+/* ADR-0090: a "More" with nothing inside (no hook, no note for this item) is not shown */
+.card-more:has(> .stack:empty) { display: none; }
+.card-more > summary { list-style: none; cursor: pointer; }
+/* nothing animates inside a closed More: Chromium keeps a closed <details>' content rendered-but-skipped, so an entry
+   animation there would never finish (it held axe's wait for running animations in e2e) */
+.card-more:not([open]) > .stack, .card-more:not([open]) > .stack * { animation: none !important; }
+/* ADR-0092 (item 15): the lesson's loading line — the little train and one short sentence above the skeleton bars */
+.getting-ready { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-6) 0 var(--s-4); text-align: center; }
+.getting-ready .j-train { height: 40px; animation: lw-ready-roll 1.6s ease-in-out infinite alternate; }
+.getting-ready p { margin: 0; }
+@keyframes lw-ready-roll { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .getting-ready .j-train { animation: none; } }

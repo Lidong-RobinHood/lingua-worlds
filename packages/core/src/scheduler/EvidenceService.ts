@@ -76,6 +76,9 @@ export function evaluate(g: Grade, rt: RtClass, ctx: { sttCheckPassed: boolean }
     case 'self_report':
       if (g.selfReport === 'again') return { rating: 1, weight: 1.0, masteryEligible: false };
       return { rating: 2, weight: EVIDENCE_WEIGHT.self_report, masteryEligible: false };
+    case 'quiz':
+      // ADR-0061: multiple choice that counts a little — no sure/unsure, no RT, never a recall or misconception
+      return g.correct ? { rating: 2, weight: EVIDENCE_WEIGHT.quiz, masteryEligible: false } : { rating: 1, weight: EVIDENCE_WEIGHT.quizMiss, masteryEligible: false };
     case 'manual':
     case 'void':
     case 'why':

@@ -32,7 +32,7 @@ export function foldMastery(events: readonly ReviewEvent[], dayOf: (ts: number) 
   const lastRated = new Map<string, number>();
   const sorted = [...events].sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
   for (const e of sorted) {
-    if (e.voidsEventId || voided.has(e.id)) continue;
+    if (e.voidsEventId || voided.has(e.id) || isRevisePractice(e)) continue;
     const key = `${e.unitId}|${e.facet}`;
     let m = out.get(key);
     if (!m) out.set(key, (m = { recalls: [], usedHeldOutIds: [] }));
@@ -42,6 +42,10 @@ export function foldMastery(events: readonly ReviewEvent[], dayOf: (ts: number) 
   }
   return out;
 }
+
+/** ADR-0108: a Revise answer about a unit the app has not taught that neither moved a card (no rating) nor seeded one
+ * (no snapshot). It is evidence for the learner model, but the unit is not part of the learner's course by it. */
+export const isRevisePractice = (e: ReviewEvent): boolean => e.origin === 'revise' && e.rating === undefined && e.fsrsAfter === undefined;
 
 function revoke(m: FacetMastery, e: ReviewEvent): void {
   m.revokedAt = e.ts;
@@ -55,6 +59,8 @@ function revoke(m: FacetMastery, e: ReviewEvent): void {
 }
 
 function step(m: FacetMastery, e: ReviewEvent, prevRated: number | undefined, dayOf: (ts: number) => string): void {
+  // ADR-0061: a quiz answer moves FSRS a little but never touches mastery (no recall, no transfer, no lapse here)
+  if (e.kind === 'quiz') return;
   if (e.kind === 'audit' && e.correct === false) return revoke(m, e);
   if (e.rating === 1 && m.masteredAt !== undefined) {
     if (m.needsRefreshSince !== undefined) {

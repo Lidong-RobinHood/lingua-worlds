@@ -1,0 +1,1424 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C24",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Basic endings",
+  "de": "Die Grundformen",
+  "zh": "基本活用"
+ },
+ "purpose": {
+  "en": "The endings every sentence needs: polite and plain, past and negative, for verbs, adjectives and nouns.",
+  "de": "Die Endungen, die jeder Satz braucht: höflich und neutral, Vergangenheit und Verneinung.",
+  "zh": "每句话都离不开的词尾：动词、形容词、名词的礼貌体与简体、过去与否定。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Word",
+    "de": "Wortart",
+    "zh": "词类"
+   },
+   {
+    "en": "Polite past",
+    "de": "Höflich vergangen",
+    "zh": "礼貌过去"
+   },
+   {
+    "en": "Polite negative",
+    "de": "Höflich verneint",
+    "zh": "礼貌否定"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "verb",
+     "de": "Verb",
+     "zh": "动词"
+    },
+    {
+     "tl": "ました"
+    },
+    {
+     "tl": "ません"
+    }
+   ],
+   [
+    {
+     "en": "い-adjective",
+     "de": "い-Adjektiv",
+     "zh": "い形容词"
+    },
+    {
+     "tl": "かったです"
+    },
+    {
+     "tl": "くないです"
+    }
+   ],
+   [
+    {
+     "en": "な-adj. / noun",
+     "de": "な-Adj. / Nomen",
+     "zh": "な形容词／名词"
+    },
+    {
+     "tl": "でした"
+    },
+    {
+     "tl": "ではありません"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF021",
+   "label": "〜ます・ました",
+   "gist": {
+    "en": "The four polite verb endings.",
+    "de": "Die vier höflichen Verbendungen.",
+    "zh": "动词的四种礼貌词尾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "ます / ません"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "ました / ませんでした"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ます: now or future; ません: not",
+     "de": "ます: jetzt oder künftig; ません: nicht",
+     "zh": "ます：现在或将来；ません：否定"
+    },
+    {
+     "en": "ました: past; ませんでした: did not",
+     "de": "ました: Vergangenheit; ませんでした: nicht getan",
+     "zh": "ました：过去；ませんでした：过去否定"
+    },
+    {
+     "en": "With colleagues you don't know well and customers",
+     "de": "Gegenüber Kunden und weniger Vertrauten",
+     "zh": "对客户和不太熟的人使用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF021#1",
+     "tl": "出張で大阪へ行きましたが、観光はしませんでした。",
+     "tr": {
+      "en": "I went to Osaka on business, but I did no sightseeing.",
+      "de": "Ich war geschäftlich in Osaka, habe aber keine Besichtigungen gemacht.",
+      "zh": "我出差去了大阪，但没有去观光。"
+     },
+     "clip": "b041f2a54face9624dd2a8fb2be1b900"
+    },
+    {
+     "ctx": "ja.gram.GF021#4",
+     "tl": "昨日のクラブで、新しい曲を習いました。",
+     "tr": {
+      "en": "At the club yesterday, I learned a new song.",
+      "de": "Gestern im Club habe ich ein neues Lied gelernt.",
+      "zh": "昨天在俱乐部学了一首新曲子。"
+     },
+     "clip": "c3586fe223a840a69935a9ff09295d82"
+    },
+    {
+     "ctx": "ja.gram.GF021#2",
+     "tl": "今朝は、電車が全然来ませんでしたよ。",
+     "tr": {
+      "en": "This morning the train didn't come at all.",
+      "de": "Heute Morgen kam überhaupt kein Zug.",
+      "zh": "今天早上电车根本没来。"
+     },
+     "clip": "3168405915e857f442fccf17f4e28e7e"
+    }
+   ],
+   "match": [
+    "ます",
+    "ません",
+    "ました"
+   ],
+   "mistake": {
+    "wrong": "昨日は早く寝ないでした。",
+    "right": "昨日は早く寝ませんでした。",
+    "why": {
+     "en": "The polite past negative is ませんでした.",
+     "de": "Höflich verneinte Vergangenheit: ませんでした.",
+     "zh": "礼貌体的过去否定是ませんでした。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF028",
+    "label": "V辞書形",
+    "text": {
+     "en": "The dictionary form means the same but is casual.",
+     "de": "Die Grundform bedeutet dasselbe, ist aber locker.",
+     "zh": "辞书形意思相同，但较随意。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF022",
+   "label": "い-adjective",
+   "gist": {
+    "en": "い-adjectives go straight before nouns and です.",
+    "de": "い-Adjektive stehen direkt vor Nomen und です.",
+    "zh": "い形容词可直接接名词和です。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "い-adjective",
+       "de": "い-Adjektiv",
+       "zh": "い形容词"
+      }
+     },
+     {
+      "tl": "です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before a noun: nothing in between",
+     "de": "Vor dem Nomen: nichts dazwischen",
+     "zh": "接名词时中间什么也不加"
+    },
+    {
+     "en": "です only adds politeness",
+     "de": "です macht den Satz nur höflich",
+     "zh": "です只是使语气礼貌"
+    },
+    {
+     "en": "Never add だ after an い-adjective",
+     "de": "Nie だ nach einem い-Adjektiv",
+     "zh": "い形容词后不能加だ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF022#1",
+     "tl": "駅前の新しい店のカレーは、とてもおいしいです。",
+     "tr": {
+      "en": "The curry at the new shop in front of the station is very tasty.",
+      "de": "Das Curry im neuen Laden vor dem Bahnhof ist sehr lecker.",
+      "zh": "车站前新店的咖喱非常好吃。"
+     },
+     "clip": "62296088b538dbc404a23cc5ae2c16e7"
+    },
+    {
+     "ctx": "ja.gram.GF022#2",
+     "tl": "このシャツ、すごく安いですよ。",
+     "tr": {
+      "en": "This shirt is really cheap, you know.",
+      "de": "Dieses Hemd ist echt billig.",
+      "zh": "这件衬衫特别便宜哦。"
+     },
+     "clip": "d9f1b26fbc928daa89a0b161e42f3f1c"
+    },
+    {
+     "ctx": "ja.gram.GF022#4",
+     "tl": "家の近くの公園は、とても広いです。",
+     "tr": {
+      "en": "The park near my house is very spacious.",
+      "de": "Der Park in der Nähe meines Hauses ist sehr weitläufig.",
+      "zh": "我家附近的公园非常大。"
+     },
+     "clip": "bad14d3c37d431a45448788bc71dd325"
+    }
+   ],
+   "match": [
+    "おいしい",
+    "安い",
+    "広い"
+   ],
+   "mistake": {
+    "wrong": "これはおいしいな料理です。",
+    "right": "これはおいしい料理です。",
+    "why": {
+     "en": "An い-adjective needs no な before a noun.",
+     "de": "Ein い-Adjektiv braucht vor dem Nomen kein な.",
+     "zh": "い形容词接名词不需要な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF023",
+    "label": "A-な",
+    "text": {
+     "en": "な-adjectives need な before a noun.",
+     "de": "な-Adjektive brauchen vor dem Nomen な.",
+     "zh": "な形容词接名词要加な。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF023",
+   "label": "な-adjective＋な",
+   "gist": {
+    "en": "な-adjectives take な before a noun, です at the end.",
+    "de": "な-Adjektive: な vor dem Nomen, です am Ende.",
+    "zh": "な形容词：名词前加な，句尾接です。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "な"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "です"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "静か, 便利, 親切, きれい, 有名 are な-adjectives",
+     "de": "静か, 便利, 親切, きれい, 有名 sind な-Adjektive",
+     "zh": "静か、便利、親切、きれい、有名都是な形容词"
+    },
+    {
+     "en": "きれい and 有名 end in い but still take な",
+     "de": "きれい und 有名 enden auf い, brauchen aber な",
+     "zh": "きれい、有名虽以い结尾，仍要加な"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF023#1",
+     "tl": "あの歯医者さんは親切な先生ですよ。予約してみて。",
+     "tr": {
+      "en": "That dentist is a kind doctor. Try making an appointment.",
+      "de": "Der Zahnarzt ist sehr freundlich. Mach doch einen Termin.",
+      "zh": "那位牙医是很亲切的医生哦，你预约试试。"
+     },
+     "clip": "28745cfc49916da08596547d71a58cfe"
+    },
+    {
+     "ctx": "ja.gram.GF023#5",
+     "tl": "出張先は、とてもにぎやかな町です。",
+     "tr": {
+      "en": "The city I am visiting on business is very lively.",
+      "de": "Die Stadt meiner Geschäftsreise ist sehr belebt.",
+      "zh": "出差的地方是一个非常热闹的城市。"
+     },
+     "clip": "5919dc4b969b6a75ef45115b8f3f8699"
+    },
+    {
+     "ctx": "ja.gram.GF023#7",
+     "tl": "兄は料理が上手な人です。",
+     "tr": {
+      "en": "My older brother is someone who is good at cooking.",
+      "de": "Mein älterer Bruder ist jemand, der gut kochen kann.",
+      "zh": "我哥哥是个很会做菜的人。"
+     },
+     "clip": "7761b1aa90b08bcb991d98e0bde49e6a"
+    }
+   ],
+   "match": [
+    "な"
+   ],
+   "mistake": {
+    "wrong": "ここは静か町です。",
+    "right": "ここは静かな町です。",
+    "why": {
+     "en": "Before a noun, a な-adjective needs な.",
+     "de": "Vor einem Nomen braucht ein な-Adjektiv な.",
+     "zh": "な形容词修饰名词时要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF022",
+    "label": "A-い",
+    "text": {
+     "en": "い-adjectives attach to the noun without な.",
+     "de": "い-Adjektive stehen ohne な vor dem Nomen.",
+     "zh": "い形容词不加な，直接接名词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF024",
+   "label": "Nじゃありません",
+   "gist": {
+    "en": "Is not: the polite “no” for nouns.",
+    "de": "Ist nicht: die höfliche Verneinung bei Nomen.",
+    "zh": "不是：名词的礼貌否定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "じゃありません"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "ではありません"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "じゃないです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "じゃ: spoken; では: formal and written",
+     "de": "じゃ: gesprochen; では: förmlich und schriftlich",
+     "zh": "じゃ：口语；では：正式、书面"
+    },
+    {
+     "en": "な-adjectives work the same way",
+     "de": "な-Adjektive funktionieren genauso",
+     "zh": "な形容词用法相同"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF024#2",
+     "tl": "申し訳ありません。こちらは、ご注文の品物ではありません。",
+     "tr": {
+      "en": "We apologise. This is not the item you ordered.",
+      "de": "Es tut uns leid. Das ist nicht die bestellte Ware.",
+      "zh": "非常抱歉，这不是您订购的商品。"
+     },
+     "clip": "5130f10fdc7902800134c7cabd2f493d"
+    },
+    {
+     "ctx": "ja.gram.GF024#3",
+     "tl": "明日は休みではありません。工場は動きます。",
+     "tr": {
+      "en": "Tomorrow is not a day off. The factory will run.",
+      "de": "Morgen ist kein freier Tag. Die Fabrik läuft.",
+      "zh": "明天不是休息日，工厂照常运转。"
+     },
+     "clip": "ebeaee0404e1fb29466796e8bf5452b7"
+    },
+    {
+     "ctx": "ja.gram.GF024#7",
+     "tl": "すみません、私は学生ではありません。会社員です。",
+     "tr": {
+      "en": "Sorry, I'm not a student. I'm an office worker.",
+      "de": "Entschuldigung, ich bin kein Student. Ich bin Angestellter.",
+      "zh": "不好意思，我不是学生，是公司职员。"
+     },
+     "clip": "830d0ba8646f8d4932846555ef387e6a"
+    }
+   ],
+   "match": [
+    "(では|じゃ)(ありません|ない)"
+   ],
+   "mistake": {
+    "wrong": "私は学生ないです。",
+    "right": "私は学生じゃないです。",
+    "why": {
+     "en": "After a noun, ない needs じゃ or では.",
+     "de": "Nach einem Nomen braucht ない ein じゃ oder では.",
+     "zh": "名词后的否定要有じゃ或では。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF031",
+    "label": "じゃない",
+    "text": {
+     "en": "To friends, plain じゃない is enough.",
+     "de": "Unter Freunden reicht じゃない.",
+     "zh": "对朋友用じゃない就可以。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF025",
+   "label": "Nでした",
+   "gist": {
+    "en": "Was / was not, for nouns and な-adjectives.",
+    "de": "War / war nicht, bei Nomen und な-Adjektiven.",
+    "zh": "过去是／不是：用于名词和な形容词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "でした"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "ではありませんでした"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "でした: was",
+     "de": "でした: war",
+     "zh": "でした：过去是"
+    },
+    {
+     "en": "The longer negative form means “was not”",
+     "de": "Die längere verneinte Form heißt „war nicht“",
+     "zh": "ではありませんでした：过去不是"
+    },
+    {
+     "en": "Spoken: じゃなかったです",
+     "de": "Gesprochen auch: じゃなかったです",
+     "zh": "口语也说じゃなかったです"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF025#2",
+     "tl": "出張先では、一週間ずっと雨でした。",
+     "tr": {
+      "en": "On my business trip, it rained the whole week.",
+      "de": "Auf der Geschäftsreise hat es die ganze Woche geregnet.",
+      "zh": "出差的地方一整个星期都在下雨。"
+     },
+     "clip": "a2a901330d77c73bfcd770142e0ede53"
+    },
+    {
+     "ctx": "ja.gram.GF025#1",
+     "tl": "本日の試飲会では、こちらの新茶が一番人気でした。",
+     "tr": {
+      "en": "At today's tasting, this new-season tea was the most popular.",
+      "de": "Bei der heutigen Verkostung war dieser neue Tee am beliebtesten.",
+      "zh": "今天的试饮会上，这款新茶最受欢迎。"
+     },
+     "clip": "1443b8e48c5675fdc70210c4596b0071"
+    },
+    {
+     "ctx": "ja.gram.GF025#4",
+     "tl": "届いた品物は、注文した色ではありませんでした。",
+     "tr": {
+      "en": "The goods that arrived were not the colour I ordered.",
+      "de": "Die gelieferte Ware hatte nicht die bestellte Farbe.",
+      "zh": "送来的商品不是我订的颜色。"
+     },
+     "clip": "bcb6ab8595ab7539f7849841311e8bc3"
+    }
+   ],
+   "match": [
+    "でした"
+   ],
+   "mistake": {
+    "wrong": "出張先は、ずっと雨かったです。",
+    "right": "出張先は、ずっと雨でした。",
+    "why": {
+     "en": "雨 is a noun, so its past is でした, not かった.",
+     "de": "雨 ist ein Nomen; die Vergangenheit ist でした, nicht かった.",
+     "zh": "雨是名词，过去式用でした，不用かった。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF026",
+    "label": "A-かったです",
+    "text": {
+     "en": "い-adjectives change their own ending instead.",
+     "de": "い-Adjektive ändern stattdessen ihre Endung.",
+     "zh": "い形容词则是自身词尾变化。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF026",
+   "label": "A-かったです",
+   "gist": {
+    "en": "The past of い-adjectives changes the adjective itself.",
+    "de": "Bei い-Adjektiven wandert die Zeit ins Adjektiv.",
+    "zh": "い形容词的过去式由词尾变化表示。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "adjective without い",
+       "de": "Adjektiv ohne い",
+       "zh": "去い的词干"
+      }
+     },
+     {
+      "tl": "かったです"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "adjective without い",
+       "de": "Adjektiv ohne い",
+       "zh": "去い的词干"
+      }
+     },
+     {
+      "tl": "くなかったです"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "かった: was",
+     "de": "かった: war",
+     "zh": "かった：过去肯定"
+    },
+    {
+     "en": "くなかった: was not",
+     "de": "くなかった: war nicht",
+     "zh": "くなかった：过去否定"
+    },
+    {
+     "en": "です stays the same: it is only politeness",
+     "de": "です bleibt gleich: nur Höflichkeit",
+     "zh": "です不变，只表示礼貌"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF026#1",
+     "tl": "友達と行った旅行は、とても楽しかったです。",
+     "tr": {
+      "en": "The trip I took with my friends was a lot of fun.",
+      "de": "Die Reise mit meinen Freunden hat viel Spaß gemacht.",
+      "zh": "和朋友一起去的旅行非常开心。"
+     },
+     "clip": "04b8043c8a21fadc83ef269f6880a5c7"
+    },
+    {
+     "ctx": "ja.gram.GF026#2",
+     "tl": "昨日の歯医者、全然痛くなかったよ。",
+     "tr": {
+      "en": "The dentist yesterday didn't hurt at all.",
+      "de": "Der Zahnarzt gestern hat überhaupt nicht wehgetan.",
+      "zh": "昨天看牙一点都不疼。"
+     },
+     "clip": "71725864a449fa8869aa52ebac31d958"
+    },
+    {
+     "ctx": "ja.gram.GF026#3",
+     "tl": "使ってみましたが、音はあまりよくなかったです。",
+     "tr": {
+      "en": "I tried it, but the sound was not very good.",
+      "de": "Ich habe es ausprobiert, aber der Klang war nicht besonders gut.",
+      "zh": "我试用了一下，音质不太好。"
+     },
+     "clip": "a401198a01e2e4d5f315ae8a52595cf3"
+    }
+   ],
+   "match": [
+    "かった"
+   ],
+   "mistake": {
+    "wrong": "旅行は楽しいでした。",
+    "right": "旅行は楽しかったです。",
+    "why": {
+     "en": "Put the past on the adjective: 楽しかった, then です.",
+     "de": "Die Vergangenheit kommt ins Adjektiv: 楽しかった, dann です.",
+     "zh": "过去时加在形容词上：楽しかった，再接です。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF025",
+    "label": "Nでした",
+    "text": {
+     "en": "Nouns and な-adjectives use でした.",
+     "de": "Nomen und な-Adjektive nehmen でした.",
+     "zh": "名词和な形容词用でした。"
+    }
+   },
+   "note": {
+    "en": "いい is irregular: よかった, よくなかった.",
+    "de": "いい ist unregelmäßig: よかった, よくなかった.",
+    "zh": "いい不规则：よかった、よくなかった。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF027",
+   "label": "ありません・ない",
+   "gist": {
+    "en": "There is no …: the negative of ある.",
+    "de": "Es gibt kein …: die Verneinung von ある.",
+    "zh": "没有：ある的否定。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "がありません / ない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "はありませんでした / なかった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Polite: ありません; plain: ない",
+     "de": "Höflich: ありません; neutral: ない",
+     "zh": "礼貌：ありません；简体：ない"
+    },
+    {
+     "en": "For the past, say ありませんでした or, in plain style, なかった",
+     "de": "Für die Vergangenheit: ありませんでした, neutral なかった",
+     "zh": "过去：ありませんでした，简体なかった"
+    },
+    {
+     "en": "For things and events; for people use いない",
+     "de": "Für Dinge und Ereignisse; für Personen いない",
+     "zh": "用于事物和活动；人要用いない"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF027#1",
+     "tl": "今週は体育館が使えないので、練習はありません。",
+     "tr": {
+      "en": "The gym can't be used this week, so there is no practice.",
+      "de": "Diese Woche ist die Turnhalle nicht verfügbar, deshalb gibt es kein Training.",
+      "zh": "这周体育馆不能用，所以没有练习。"
+     },
+     "clip": "44a605d19fcbe75b3426ff604aa8d2f5"
+    },
+    {
+     "ctx": "ja.gram.GF027#2",
+     "tl": "メールを全部探したけど、見積もりはなかった。",
+     "tr": {
+      "en": "I searched all the emails, but the quote wasn't there.",
+      "de": "Ich habe alle Mails durchsucht, aber das Angebot war nicht dabei.",
+      "zh": "我把邮件都找了一遍，可是没有报价单。"
+     },
+     "clip": "886d5c3a20a08c2ae9c430f29646cd5e"
+    },
+    {
+     "ctx": "ja.gram.GF027#4",
+     "tl": "すみません、今日は昼ご飯を食べる時間がないんです。",
+     "tr": {
+      "en": "Sorry, I don't have time to eat lunch today.",
+      "de": "Entschuldigung, heute habe ich keine Zeit zum Mittagessen.",
+      "zh": "不好意思，我今天没时间吃午饭。"
+     },
+     "clip": "fb966db423d20ffd4e45bae93f436971"
+    }
+   ],
+   "match": [
+    "ありません",
+    "ない",
+    "なかった"
+   ],
+   "mistake": {
+    "wrong": "今日は時間があらないです。",
+    "right": "今日は時間がないです。",
+    "why": {
+     "en": "The negative of ある is simply ない.",
+     "de": "Die Verneinung von ある ist einfach ない.",
+     "zh": "ある的否定直接是ない。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF029",
+    "label": "Vない",
+    "text": {
+     "en": "Other verbs add ない to their own stem.",
+     "de": "Andere Verben hängen ない an ihren Stamm.",
+     "zh": "其他动词是词干加ない。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF028",
+   "label": "V辞書形",
+   "gist": {
+    "en": "The basic verb form: casual “do” or “will do”.",
+    "de": "Die Grundform: lockeres „tue“ oder „werde tun“.",
+    "zh": "动词原形：随意的“做、要做”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "う-verb: ends in u-sound",
+       "de": "う-Verb: endet auf u",
+       "zh": "五段：以う段结尾"
+      }
+     },
+     {
+      "slot": {
+       "en": "plain non-past",
+       "de": "neutral, nicht vergangen",
+       "zh": "简体非过去"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "る-verb: stem",
+       "de": "る-Verb: Stamm",
+       "zh": "一段：词干"
+      }
+     },
+     {
+      "tl": "る"
+     }
+    ],
+    [
+     {
+      "tl": "する / くる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Talking to friends and family",
+     "de": "Unter Freunden und in der Familie",
+     "zh": "用于朋友、家人之间"
+    },
+    {
+     "en": "Also before つもり, 予定, こと, ので",
+     "de": "Auch vor つもり, 予定, こと, ので",
+     "zh": "也用在つもり、予定、こと、ので前"
+    },
+    {
+     "en": "帰る, 入る, 走る look like る-verbs but are う-verbs",
+     "de": "帰る, 入る, 走る sehen wie る-Verben aus, sind aber う-Verben",
+     "zh": "帰る、入る、走る看似一段，实为五段动词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF028#1",
+     "tl": "このお茶、おいしいね。もう一杯飲む？",
+     "tr": {
+      "en": "This tea is good. Want another cup?",
+      "de": "Der Tee ist gut. Trinkst du noch eine Tasse?",
+      "zh": "这茶真好喝，再喝一杯吗？"
+     },
+     "clip": "c6e572152a1350f19e34c095c1e23255"
+    },
+    {
+     "ctx": "ja.gram.GF028#2",
+     "tl": "明日は朝早く、大阪へ行く予定です。",
+     "tr": {
+      "en": "I am scheduled to go to Osaka early tomorrow morning.",
+      "de": "Ich fahre morgen früh nach Osaka.",
+      "zh": "我计划明天一早去大阪。"
+     },
+     "clip": "9d7ff78c31043a2affe0e06128d665dd"
+    },
+    {
+     "ctx": "ja.gram.GF028#4",
+     "tl": "この店はいつも、注文してから三十分も待つ。",
+     "tr": {
+      "en": "At this restaurant you always wait as long as thirty minutes after ordering.",
+      "de": "In diesem Lokal wartet man nach der Bestellung immer dreißig Minuten.",
+      "zh": "这家店每次点完菜都要等三十分钟。"
+     },
+     "clip": "d150e825cbc8bf2cefd13078b0f3c7a6"
+    }
+   ],
+   "match": [
+    "飲む",
+    "行く",
+    "待つ"
+   ],
+   "mistake": {
+    "wrong": "明日、東京に行くです。",
+    "right": "明日、東京に行く。",
+    "why": {
+     "en": "です does not follow a verb. Say 行く, or politely 行きます.",
+     "de": "Nach einem Verb steht kein です: 行く, höflich 行きます.",
+     "zh": "动词后不加です：说行く，礼貌说行きます。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF021",
+    "label": "ます",
+    "text": {
+     "en": "ます says the same politely.",
+     "de": "ます sagt dasselbe höflich.",
+     "zh": "ます形是同一意思的礼貌说法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF029",
+   "label": "Vない・なかった",
+   "gist": {
+    "en": "Plain “don't” and “didn't”.",
+    "de": "Neutrales „nicht tun“ und „nicht getan“.",
+    "zh": "简体的“不做”和“没做”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "う-verb a-stem",
+       "de": "う-Verb, a-Stamm",
+       "zh": "五段あ段"
+      }
+     },
+     {
+      "tl": "ない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "る-verb stem",
+       "de": "る-Verb-Stamm",
+       "zh": "一段词干"
+      }
+     },
+     {
+      "tl": "ない"
+     }
+    ],
+    [
+     {
+      "tl": "しない / こない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ない without い",
+       "de": "ない ohne い",
+       "zh": "去い的な"
+      }
+     },
+     {
+      "tl": "かった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "う-verbs ending in う take わ: 買わない",
+     "de": "Verben auf う bekommen わ: 買わない",
+     "zh": "以う结尾的动词变わ：買わない"
+    },
+    {
+     "en": "する becomes しない, 来る becomes こない",
+     "de": "する wird しない, 来る wird こない",
+     "zh": "する变しない，来る变こない"
+    },
+    {
+     "en": "Past: ない turns into なかった",
+     "de": "Vergangenheit: ない wird なかった",
+     "zh": "过去：ない变なかった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF029#1",
+     "tl": "今日は雨で、トラックが来なかったそうです。",
+     "tr": {
+      "en": "Apparently the truck didn't come today because of the rain.",
+      "de": "Wegen des Regens ist der Lkw heute angeblich nicht gekommen.",
+      "zh": "听说今天因为下雨，卡车没来。"
+     },
+     "clip": "48436d0b47e0f07cc7793345345d44c2"
+    },
+    {
+     "ctx": "ja.gram.GF029#2",
+     "tl": "そのお茶は苦くて、妹は全然飲まなかった。",
+     "tr": {
+      "en": "The tea was bitter, so my little sister didn't drink any of it.",
+      "de": "Der Tee war bitter, deshalb hat meine Schwester gar nichts davon getrunken.",
+      "zh": "那茶很苦，妹妹一口都没喝。"
+     },
+     "clip": "0521e081fa3622d6564fa8ce081c6a61"
+    },
+    {
+     "ctx": "ja.gram.GF029#4",
+     "tl": "電車が止まって、会社に間に合わなかったんです。",
+     "tr": {
+      "en": "The train stopped, so I didn't make it to work on time.",
+      "de": "Der Zug blieb stehen, deshalb kam ich zu spät zur Arbeit.",
+      "zh": "电车停了，所以我没赶上上班时间。"
+     },
+     "clip": "de9a3870c33249364cbec728b028a0a5"
+    }
+   ],
+   "match": [
+    "ない",
+    "なかった"
+   ],
+   "mistake": {
+    "wrong": "友達は来らなかった。",
+    "right": "友達は来なかった。",
+    "why": {
+     "en": "来る is irregular: こない, こなかった.",
+     "de": "来る ist unregelmäßig: こない, こなかった.",
+     "zh": "来る不规则：こない、こなかった。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF021",
+    "label": "ません",
+    "text": {
+     "en": "ません and ませんでした are the polite forms.",
+     "de": "ません und ませんでした sind die höflichen Formen.",
+     "zh": "礼貌体是ません、ませんでした。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF030",
+   "label": "Vた・かった・だった",
+   "gist": {
+    "en": "The plain past for verbs, adjectives and nouns.",
+    "de": "Die neutrale Vergangenheit für Verb, Adjektiv, Nomen.",
+    "zh": "动词、形容词、名词的简体过去式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "う・つ・る → った"
+     }
+    ],
+    [
+     {
+      "tl": "む・ぶ・ぬ → んだ"
+     }
+    ],
+    [
+     {
+      "tl": "く → いた / ぐ → いだ / す → した"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "る-verb stem",
+       "de": "Stamm (る-Verb)",
+       "zh": "一段动词词干"
+      }
+     },
+     {
+      "tl": "た"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "い-adjectives: かった",
+     "de": "い-Adjektive: かった",
+     "zh": "い形容词：かった"
+    },
+    {
+     "en": "Nouns and な-adjectives: だった",
+     "de": "Nomen und な-Adjektive: だった",
+     "zh": "名词和な形容词：だった"
+    },
+    {
+     "en": "Irregular: した, 来た (きた), 行った",
+     "de": "Unregelmäßig: した, 来た (きた), 行った",
+     "zh": "不规则：した、来た（きた）、行った"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF030#1",
+     "tl": "昔、この町には大きな市場があった。",
+     "tr": {
+      "en": "Long ago, there was a big market in this town.",
+      "de": "Früher gab es in dieser Stadt einen großen Markt.",
+      "zh": "从前，这个镇上有一个很大的市场。"
+     },
+     "clip": "b79b467bfa3ace8cafd7332089f7c3ed"
+    },
+    {
+     "ctx": "ja.gram.GF030#3",
+     "tl": "昨日、機械が二回も止まったよ。",
+     "tr": {
+      "en": "Yesterday the machine stopped twice.",
+      "de": "Gestern ist die Maschine zweimal stehen geblieben.",
+      "zh": "昨天机器停了两次。"
+     },
+     "clip": "5bd54b6ef103116477294b856acd6272"
+    },
+    {
+     "ctx": "ja.gram.GF030#5",
+     "tl": "日曜日は家族で動物園に行った。楽しかった！",
+     "tr": {
+      "en": "On Sunday we went to the zoo as a family. It was fun!",
+      "de": "Am Sonntag waren wir mit der Familie im Zoo. Es war toll!",
+      "zh": "星期天全家去了动物园，很开心！"
+     },
+     "clip": "bb0124eb003b07790cb10ca1a847cdae"
+    }
+   ],
+   "match": [
+    "った"
+   ],
+   "mistake": {
+    "wrong": "日曜日は家族で公園へ行いた。",
+    "right": "日曜日は家族で公園へ行った。",
+    "why": {
+     "en": "行く breaks the く rule: its past is 行った.",
+     "de": "行く weicht von der く-Regel ab: 行った.",
+     "zh": "行く不按く的规则，过去式是行った。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF021",
+    "label": "ました",
+    "text": {
+     "en": "In polite talk use ました, かったです, でした.",
+     "de": "Höflich: ました, かったです, でした.",
+     "zh": "礼貌体用ました、かったです、でした。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF031",
+   "label": "だ・じゃない・だった",
+   "gist": {
+    "en": "Friendly plain style: no です or ます.",
+    "de": "Lockerer Stil unter Vertrauten: ohne です und ます.",
+    "zh": "朋友间的简体：不用です、ます。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "だ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "じゃない"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / な-adjective",
+       "de": "Nomen / な-Adjektiv",
+       "zh": "名词／な形容词"
+      }
+     },
+     {
+      "tl": "だった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "よ and ね soften the end",
+     "de": "よ und ね machen das Ende weicher",
+     "zh": "句尾加よ、ね语气更柔和"
+    },
+    {
+     "en": "A bare だ can sound blunt and is often dropped",
+     "de": "Bloßes だ klingt schroff und fällt oft weg",
+     "zh": "单用だ显得生硬，常常省略"
+    },
+    {
+     "en": "Particles such as は or を often drop in chat",
+     "de": "Partikeln wie は oder を fallen im Gespräch oft weg",
+     "zh": "聊天中は、を等助词常省略"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF031#1",
+     "tl": "昨日のテスト、思ったより簡単だったよ。",
+     "tr": {
+      "en": "Yesterday's test was easier than I thought.",
+      "de": "Der Test gestern war leichter als gedacht.",
+      "zh": "昨天的考试比想象的简单。"
+     },
+     "clip": "8f0af9dabcc2b3e6d8890d5390c11702"
+    },
+    {
+     "ctx": "ja.gram.GF031#3",
+     "tl": "この部屋、写真ほどきれいじゃないね。",
+     "tr": {
+      "en": "This room isn't as nice as in the photos.",
+      "de": "Das Zimmer ist nicht so schön wie auf den Fotos.",
+      "zh": "这个房间没有照片上那么漂亮。"
+     },
+     "clip": "a69b17f5a38920e3a7482c7b9d4e5bae"
+    },
+    {
+     "ctx": "ja.gram.GF031#4",
+     "tl": "倉庫のあの荷物、うちのじゃないよ。",
+     "tr": {
+      "en": "That package in the warehouse isn't ours.",
+      "de": "Das Paket da im Lager gehört nicht uns.",
+      "zh": "仓库里那件货不是我们的。"
+     },
+     "clip": "379891ffc826afe2d8d1bd8b4e35f6cb"
+    }
+   ],
+   "match": [
+    "だった",
+    "じゃない"
+   ],
+   "mistake": {
+    "wrong": "テストは簡単だったですよ。",
+    "right": "テストは簡単だったよ。",
+    "why": {
+     "en": "だった is already plain past; do not add です. Polite: 簡単でした.",
+     "de": "だった ist schon neutral; kein です dahinter. Höflich: 簡単でした.",
+     "zh": "だった已是简体过去式，不再加です；礼貌说簡単でした。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF024",
+    "label": "ではありません",
+    "text": {
+     "en": "With customers or strangers stay in です・ます.",
+     "de": "Bei Kunden oder Fremden bleib bei です・ます.",
+     "zh": "对客户或生人应保持です・ます体。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF032",
+   "label": "A-く・A-に",
+   "gist": {
+    "en": "Turn an adjective into “how” something is done.",
+    "de": "Aus dem Adjektiv wird die Art, wie etwas geschieht.",
+    "zh": "把形容词变成修饰动词的形式。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "い-adjective without い",
+       "de": "い-Adjektiv ohne い",
+       "zh": "い形容词去い"
+      }
+     },
+     {
+      "tl": "く"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "な-adjective",
+       "de": "な-Adjektiv",
+       "zh": "な形容词"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It says how: 早く来る (come early), 大きく書く (write large)",
+     "de": "Es sagt, wie: 早く来る (früh kommen), 大きく書く (groß schreiben)",
+     "zh": "表示方式：早く来る（早点来）、大きく書く（写大）"
+    },
+    {
+     "en": "With なる: change (静かになる, おいしくなる)",
+     "de": "Mit なる: Veränderung (静かになる, おいしくなる)",
+     "zh": "接なる表变化：静かになる、おいしくなる"
+    },
+    {
+     "en": "いい becomes よく",
+     "de": "いい wird zu よく",
+     "zh": "いい变成よく"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF032#2",
+     "tl": "プレゼント用に、きれいにお包みしますね。",
+     "tr": {
+      "en": "I'll wrap it nicely as a present for you.",
+      "de": "Ich packe es Ihnen als Geschenk schön ein.",
+      "zh": "我帮您把礼物包得漂漂亮亮的。"
+     },
+     "clip": "1b0508e7e58b6edd4b6b7a1d2ad3f13f"
+    },
+    {
+     "ctx": "ja.gram.GF032#4",
+     "tl": "隣の公園、最近静かになったね。",
+     "tr": {
+      "en": "The park next door has got quiet recently.",
+      "de": "Der Park nebenan ist in letzter Zeit ruhig geworden.",
+      "zh": "旁边的公园最近变安静了。"
+     },
+     "clip": "76903b40bdc9ff218759f2bff6e8312e"
+    },
+    {
+     "ctx": "ja.gram.GF032#7",
+     "tl": "字が小さいので、もう少し大きく書いてください。",
+     "tr": {
+      "en": "The writing is small, so please write a little bigger.",
+      "de": "Die Schrift ist klein, bitte schreiben Sie etwas größer.",
+      "zh": "字太小了，请再写大一点。"
+     },
+     "clip": "284d4c0cd13a5a4a8622e96f8605085c"
+    }
+   ],
+   "match": [
+    "きれいに",
+    "静かに",
+    "大きく",
+    "早く"
+   ],
+   "mistake": {
+    "wrong": "もっと早いに来てください。",
+    "right": "もっと早く来てください。",
+    "why": {
+     "en": "An い-adjective changes い to く before a verb.",
+     "de": "Ein い-Adjektiv ändert vor dem Verb い zu く.",
+     "zh": "い形容词修饰动词时，い变く。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF022",
+    "label": "A-い＋N",
+    "text": {
+     "en": "Before a noun the い stays: 早い電車.",
+     "de": "Vor einem Nomen bleibt das い: 早い電車.",
+     "zh": "修饰名词时保留い：早い電車。"
+    }
+   }
+  }
+ ]
+}

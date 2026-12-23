@@ -1,0 +1,4402 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C21",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Who does what, and how it stands",
+  "de": "Wer tut was, und wie steht es",
+  "zh": "谁做什么、状态如何"
+ },
+ "purpose": {
+  "en": "Verb forms that show whose side you are on, who acts and who is affected, what state things are in, and how politely you say it.",
+  "de": "Verbformen zeigen, auf wessen Seite du stehst, wer handelt und wen es trifft, in welchem Zustand etwas ist und wie höflich du sprichst.",
+  "zh": "这些动词形式表明站在谁一边、谁做谁受、事物处于什么状态，以及说得多客气。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "形式"
+   },
+   {
+    "en": "What it tells",
+    "de": "Was sie sagt",
+    "zh": "表达什么"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "開けている"
+    },
+    {
+     "en": "the action or a habit",
+     "de": "Handlung oder Gewohnheit",
+     "zh": "动作或习惯"
+    }
+   ],
+   [
+    {
+     "tl": "開いている"
+    },
+    {
+     "en": "a state, no doer in view",
+     "de": "Zustand, ohne Handelnden",
+     "zh": "状态，不提动作者"
+    }
+   ],
+   [
+    {
+     "tl": "開けてある"
+    },
+    {
+     "en": "done on purpose, still so",
+     "de": "absichtlich getan, bleibt so",
+     "zh": "有意做过，状态保留"
+    }
+   ],
+   [
+    {
+     "tl": "開けておく"
+    },
+    {
+     "en": "do it in advance",
+     "de": "vorab erledigen",
+     "zh": "事先做好"
+    }
+   ],
+   [
+    {
+     "tl": "開けてしまう"
+    },
+    {
+     "en": "done for good, often regret",
+     "de": "erledigt, oft mit Bedauern",
+     "zh": "做完了，常带遗憾"
+    }
+   ],
+   [
+    {
+     "tl": "開けてみる"
+    },
+    {
+     "en": "try and see",
+     "de": "ausprobieren",
+     "zh": "试一试"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF226",
+   "label": "Vて + いる",
+   "gist": {
+    "en": "An action that is going on right now.",
+    "de": "Eine Handlung, die gerade läuft.",
+    "zh": "正在进行中的动作。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "います"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "What is happening at this moment: 雨が降っている",
+     "de": "Was gerade passiert: 雨が降っている",
+     "zh": "此刻正在发生的事：雨が降っている"
+    },
+    {
+     "en": "Works with activities that take a while: 食べる, 待つ, 遊ぶ",
+     "de": "Bei Tätigkeiten, die dauern: 食べる, 待つ, 遊ぶ",
+     "zh": "用于持续性的动作：食べる、待つ、遊ぶ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF226#1",
+     "tl": "今、注文の数を確認しています。少々お待ちください。",
+     "tr": {
+      "en": "I am checking the order quantities now. Please wait a moment.",
+      "de": "Ich prüfe gerade die Bestellmengen. Einen Moment bitte.",
+      "zh": "现在正在确认订货数量，请稍等。"
+     },
+     "clip": "b6bfc1f7aaf640ac0c1d5bc051f281f9"
+    },
+    {
+     "ctx": "ja.gram.GF226#2",
+     "tl": "二号機は、今ちゃんと動いているよ。",
+     "tr": {
+      "en": "Machine No. 2 is running properly now.",
+      "de": "Maschine 2 läuft jetzt einwandfrei.",
+      "zh": "二号机现在运转正常哦。"
+     },
+     "clip": "2d75758a73d9f7b59352cc133b7e0de8"
+    },
+    {
+     "ctx": "ja.gram.GF226#5",
+     "tl": "今、駅のホームで電車を待っているよ。",
+     "tr": {
+      "en": "I'm waiting for the train on the station platform now.",
+      "de": "Ich warte gerade am Bahnsteig auf den Zug.",
+      "zh": "我现在正在站台上等电车。"
+     },
+     "clip": "ad8685f5ab766311da1f39dcac8d1290"
+    }
+   ],
+   "match": [
+    "てい(る|ます)",
+    "でい(る|ます)"
+   ],
+   "mistake": {
+    "wrong": "今、本を読みています。",
+    "right": "今、本を読んでいます。",
+    "why": {
+     "en": "いる follows the て-form, and 読む becomes 読んで.",
+     "de": "いる folgt auf die て-Form, und 読む wird zu 読んで.",
+     "zh": "いる接在て形后，読む要变成読んで。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF231",
+    "label": "ている (state)",
+    "text": {
+     "en": "With verbs like 開く or 結婚する, ている shows the state left after a change.",
+     "de": "Bei Verben wie 開く oder 結婚する zeigt ている den Zustand nach einer Veränderung.",
+     "zh": "開く、結婚する这类动词加ている，表示变化后留下的状态。"
+    }
+   },
+   "note": {
+    "en": "A finished action takes た: もう食べた. Do not use ている just to translate Chinese 了.",
+    "de": "Eine abgeschlossene Handlung steht mit た: もう食べた. ている ist kein Ersatz für das chinesische 了.",
+    "zh": "已经做完的事用た：もう食べた。不要把“了”译成ている。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF227",
+   "label": "お / ご + noun",
+   "gist": {
+    "en": "A polite or gentle prefix in front of some nouns.",
+    "de": "Ein höfliches, weiches Präfix vor manchen Nomen.",
+    "zh": "加在部分名词前的礼貌、柔和前缀。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "お"
+     },
+     {
+      "slot": {
+       "en": "native word",
+       "de": "japanisches Wort",
+       "zh": "和语词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ご"
+     },
+     {
+      "slot": {
+       "en": "Chinese-origin word",
+       "de": "sinojapanisches Wort",
+       "zh": "汉语词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "For the other person's things: お名前, ご家族",
+     "de": "Für Dinge der anderen Person: お名前, ご家族",
+     "zh": "指对方的事物：お名前、ご家族"
+    },
+    {
+     "en": "Fixed everyday words: お金, お茶, ご飯",
+     "de": "Feste Alltagswörter: お金, お茶, ご飯",
+     "zh": "日常固定说法：お金、お茶、ご飯"
+    },
+    {
+     "en": "Exceptions to the お / ご rule: お電話, お時間",
+     "de": "Ausnahmen von お / ご: お電話, お時間",
+     "zh": "お／ご规则的例外：お電話、お時間"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF227#2",
+     "tl": "このたびはご迷惑をおかけして、申し訳ございません。",
+     "tr": {
+      "en": "We sincerely apologise for the inconvenience this time.",
+      "de": "Wir entschuldigen uns vielmals für die Unannehmlichkeiten.",
+      "zh": "这次给您添麻烦了，非常抱歉。"
+     },
+     "clip": "730dd0ff97c5a69f6efca0d7d05cf63c"
+    },
+    {
+     "ctx": "ja.gram.GF227#3",
+     "tl": "練習のあと、先生が冷たいお茶をくれました。",
+     "tr": {
+      "en": "After practice, the teacher gave us cold tea.",
+      "de": "Nach dem Training hat uns der Lehrer kalten Tee gegeben.",
+      "zh": "练习结束后，老师给了我们冷茶。"
+     },
+     "clip": "647992a96d449f7b5ab9bdc8fa59101b"
+    },
+    {
+     "ctx": "ja.gram.GF227#7",
+     "tl": "ご家族は何人ですか。",
+     "tr": {
+      "en": "How many people are there in your family?",
+      "de": "Wie viele Personen hat Ihre Familie?",
+      "zh": "您家里有几口人？"
+     },
+     "clip": "0df8479c520c4e0dc77000bd7b5dd3d9"
+    }
+   ],
+   "match": [
+    "お茶",
+    "ご迷惑",
+    "ご家族",
+    "お名前"
+   ],
+   "mistake": {
+    "wrong": "私のお名前は田中です。",
+    "right": "私の名前は田中です。お名前は？",
+    "why": {
+     "en": "Do not honour yourself: お名前 is for the other person's name.",
+     "de": "Sich selbst ehrt man nicht: お名前 ist der Name des Gegenübers.",
+     "zh": "不能抬高自己：お名前只用于对方的名字。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.KG-A",
+    "label": "keigo",
+    "text": {
+     "en": "お / ご is only one small part of polite speech; verbs change too.",
+     "de": "お / ご ist nur ein kleiner Teil der Höflichkeit; auch Verben ändern sich.",
+     "zh": "お／ご只是敬语的一小部分，动词也要变。"
+    }
+   },
+   "note": {
+    "en": "Usually not added to katakana words: コーヒー, not おコーヒー (some shop staff do say it).",
+    "de": "Meist nicht vor Katakana-Wörtern: コーヒー statt おコーヒー (manches Personal sagt es doch).",
+    "zh": "一般不加在片假名词前：说コーヒー而非おコーヒー（个别店员会这么说）。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF228",
+   "label": "あげる・くれる・もらう",
+   "gist": {
+    "en": "Giving and receiving: the verb shows who is on your side.",
+    "de": "Geben und Bekommen: Das Verb zeigt, wer auf deiner Seite steht.",
+    "zh": "授受动词：动词显示谁在“我方”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "giver",
+       "de": "Geber",
+       "zh": "给予者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "receiver",
+       "de": "Empfänger",
+       "zh": "接受者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "あげる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "giver",
+       "de": "Geber",
+       "zh": "给予者"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "私に"
+     },
+     {
+      "tl": "くれる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "receiver",
+       "de": "Empfänger",
+       "zh": "接受者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "giver",
+       "de": "Geber",
+       "zh": "给予者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "もらう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "あげる: from me (or my side) outwards, or between others",
+     "de": "あげる: von mir weg oder zwischen anderen",
+     "zh": "あげる：从我方给出去，或他人之间"
+    },
+    {
+     "en": "くれる: someone gives to me or my family",
+     "de": "くれる: jemand gibt mir oder meiner Familie",
+     "zh": "くれる：别人给我或我家人"
+    },
+    {
+     "en": "もらう: the receiver is the subject",
+     "de": "もらう: Die empfangende Person ist Subjekt",
+     "zh": "もらう：接受者作主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF228#1",
+     "tl": "先輩からお土産のお菓子をもらいました。",
+     "tr": {
+      "en": "I got some souvenir sweets from a senior colleague.",
+      "de": "Ich habe von einem älteren Kollegen Süßigkeiten als Mitbringsel bekommen.",
+      "zh": "我从前辈那里收到了特产点心。"
+     },
+     "clip": "30f10f71f406720e972d47288503a389"
+    },
+    {
+     "ctx": "ja.gram.GF228#2",
+     "tl": "店長がデザートを無料でくれました。",
+     "tr": {
+      "en": "The manager gave us dessert for free.",
+      "de": "Der Restaurantleiter hat uns den Nachtisch umsonst gegeben.",
+      "zh": "店长免费给了我们甜点。"
+     },
+     "clip": "0815250523571d351fb5473d673d4620"
+    },
+    {
+     "ctx": "ja.gram.GF228#3",
+     "tl": "妹の誕生日に、かわいい傘をあげた。",
+     "tr": {
+      "en": "I gave my younger sister a cute umbrella for her birthday.",
+      "de": "Ich habe meiner jüngeren Schwester zum Geburtstag einen süßen Schirm geschenkt.",
+      "zh": "妹妹生日时我送了她一把可爱的伞。"
+     },
+     "clip": "5c47b3a7823bebf3faee1ca0b3da589e"
+    }
+   ],
+   "match": [
+    "あげ",
+    "くれ",
+    "もら"
+   ],
+   "mistake": {
+    "wrong": "友達が私にプレゼントをあげました。",
+    "right": "友達が私にプレゼントをくれました。",
+    "why": {
+     "en": "When something comes to me, the verb is くれる, never あげる.",
+     "de": "Kommt etwas zu mir, heißt es くれる, nie あげる.",
+     "zh": "别人给我东西要用くれる，不能用あげる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF235",
+    "label": "てあげる・てくれる",
+    "text": {
+     "en": "The same three verbs after て are about favours done, not objects.",
+     "de": "Dieselben drei Verben nach て meinen Gefälligkeiten statt Dinge.",
+     "zh": "这三个动词接在て后，表示的是帮忙，而不是给东西。"
+    }
+   },
+   "note": {
+    "en": "From someone of higher rank: くださる / いただく; to them: 差し上げる.",
+    "de": "Von Höhergestellten: くださる / いただく; an sie: 差し上げる.",
+    "zh": "对方地位高：用くださる／いただく；给对方用差し上げる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF229",
+   "label": "〜ことができる / 〜ができる",
+   "gist": {
+    "en": "Saying that someone can do something.",
+    "de": "Sagen, dass jemand etwas kann.",
+    "zh": "表示能做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb dictionary form",
+       "de": "Verb in Grundform",
+       "zh": "动词辞书形"
+      }
+     },
+     {
+      "tl": "ことができる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "できる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A skill someone has: 泳ぐことができる",
+     "de": "Etwas, das jemand kann: 泳ぐことができる",
+     "zh": "某人具备的能力：泳ぐことができる"
+    },
+    {
+     "en": "Possibility in a service or place: ネットで予約できる",
+     "de": "Möglichkeit durch Angebot oder Ort: ネットで予約できる",
+     "zh": "服务或场所提供的可能：ネットで予約できる"
+    },
+    {
+     "en": "Sounds a bit more formal than the potential form 話せる",
+     "de": "Klingt etwas förmlicher als die Potentialform 話せる",
+     "zh": "比可能形話せる稍正式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF229#1",
+     "tl": "彼女は三つの言語を話すことができます。",
+     "tr": {
+      "en": "She can speak three languages.",
+      "de": "Sie kann drei Sprachen sprechen.",
+      "zh": "她会说三种语言。"
+     },
+     "clip": "dacebace9dab8a12074e339f9eb2a8cb"
+    },
+    {
+     "ctx": "ja.gram.GF229#3",
+     "tl": "このアプリでは、簡単に写真を直すことができます。",
+     "tr": {
+      "en": "With this app you can easily edit photos.",
+      "de": "Mit dieser App kann man Fotos einfach bearbeiten.",
+      "zh": "用这个应用可以轻松修图。"
+     },
+     "clip": "129447d6b9f3220ac3775f2d6fa0baf0"
+    },
+    {
+     "ctx": "ja.gram.GF229#5",
+     "tl": "兄は中国語ができるから、試飲会で通訳してくれた。",
+     "tr": {
+      "en": "My older brother can speak Chinese, so he interpreted at the tasting.",
+      "de": "Mein älterer Bruder kann Chinesisch, deshalb hat er bei der Verkostung gedolmetscht.",
+      "zh": "哥哥会中文，所以在品茶会上帮忙翻译了。"
+     },
+     "clip": "5a1eaf8ab028bc05280edebd8882895d"
+    }
+   ],
+   "match": [
+    "ことができ",
+    "ができ"
+   ],
+   "mistake": {
+    "wrong": "彼は泳ぐできます。",
+    "right": "彼は泳ぐことができます。",
+    "why": {
+     "en": "A verb needs こと before ができる.",
+     "de": "Ein Verb braucht こと vor ができる.",
+     "zh": "动词后要加こと才能接できる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF234",
+    "label": "話せる・食べられる",
+    "text": {
+     "en": "The potential form means the same and is shorter and more usual in talk.",
+     "de": "Die Potentialform bedeutet dasselbe, ist kürzer und im Gespräch üblicher.",
+     "zh": "可能形意思相同，更短，口语里更常用。"
+    }
+   },
+   "note": {
+    "en": "To ask for permission, てもいいですか is the usual choice, not できますか.",
+    "de": "Um Erlaubnis bittet man gewöhnlich mit てもいいですか, nicht mit できますか.",
+    "zh": "征求许可时通常用てもいいですか，而不是できますか。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF230",
+   "label": "開く / 開ける",
+   "gist": {
+    "en": "Verb pairs: it happens by itself, or someone does it.",
+    "de": "Verbpaare: Es passiert, oder jemand tut es.",
+    "zh": "自他动词成对：自然发生，还是有人去做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "tl": "開く・消える・つく"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "tl": "開ける・消す・つける"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "が + intransitive: ドアが開いた, the door opened",
+     "de": "が + intransitiv: ドアが開いた, die Tür ging auf",
+     "zh": "が＋自动词：ドアが開いた（门开了）"
+    },
+    {
+     "en": "を + transitive: ドアを開けた, I opened the door",
+     "de": "を + transitiv: ドアを開けた, ich öffnete die Tür",
+     "zh": "を＋他动词：ドアを開けた（我把门打开）"
+    },
+    {
+     "en": "Learn each pair together: つく/つける, 消える/消す",
+     "de": "Lerne die Paare zusammen: つく/つける, 消える/消す",
+     "zh": "成对记忆：つく／つける、消える／消す"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF230#3",
+     "tl": "寒いので、部屋の暖房をつけました。",
+     "tr": {
+      "en": "It was cold, so I turned on the heating in the room.",
+      "de": "Es war kalt, also habe ich die Heizung im Zimmer angemacht.",
+      "zh": "因为冷，我把房间的暖气打开了。"
+     },
+     "clip": "5ab5706acb2c1159cce3b92970459787"
+    },
+    {
+     "ctx": "ja.gram.GF230#5",
+     "tl": "受付の前に立つと、ドアが静かに開きました。",
+     "tr": {
+      "en": "When I stood in front of reception, the door opened quietly.",
+      "de": "Als ich vor der Rezeption stand, öffnete sich leise die Tür.",
+      "zh": "我一站到前台前，门就静静地开了。"
+     },
+     "clip": "92bf72f388993c869ceded5b4086cbf5"
+    },
+    {
+     "ctx": "ja.gram.GF230#7",
+     "tl": "部屋を出るときは、電気を消してください。",
+     "tr": {
+      "en": "Please turn off the light when you leave the room.",
+      "de": "Bitte machen Sie das Licht aus, wenn Sie den Raum verlassen.",
+      "zh": "离开房间的时候请关灯。"
+     },
+     "clip": "d3049f91f1f959ff00800fc7b9727a88"
+    }
+   ],
+   "match": [
+    "を(つけ|消し|開け)",
+    "が(静かに)?開き",
+    "が(急に)?消え"
+   ],
+   "mistake": {
+    "wrong": "急に電気が消して、びっくりした。",
+    "right": "急に電気が消えて、びっくりした。",
+    "why": {
+     "en": "With が and no one acting, use the intransitive 消える.",
+     "de": "Mit が und ohne Handelnden steht das intransitive 消える.",
+     "zh": "用が、没有动作者时要用自动词消える。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF237",
+    "label": "てある",
+    "text": {
+     "en": "窓が開けてある: someone opened it on purpose and it is still so.",
+     "de": "窓が開けてある: Jemand hat es absichtlich geöffnet, und so bleibt es.",
+     "zh": "窓が開けてある：有人特意打开，现在还开着。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF231",
+   "label": "ている (state)",
+   "gist": {
+    "en": "The state that remains after a change.",
+    "de": "Der Zustand, der nach einer Veränderung bleibt.",
+    "zh": "变化之后持续的状态。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "change verb in て-form",
+       "de": "Wechselverb in て-Form",
+       "zh": "变化动词て形"
+      }
+     },
+     {
+      "tl": "いる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "開いている: it is open now",
+     "de": "開いている: es ist jetzt offen",
+     "zh": "開いている：现在开着"
+    },
+    {
+     "en": "結婚している: is married, not “getting married”",
+     "de": "結婚している: ist verheiratet, nicht „heiratet gerade“",
+     "zh": "結婚している：已婚，不是“正在结婚”"
+    },
+    {
+     "en": "Same for 閉まる, 消える, 来る: 来ている = has arrived and is here",
+     "de": "Ebenso 閉まる, 消える, 来る: 来ている = ist da",
+     "zh": "閉まる、消える、来る同理：来ている＝已经到了"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF231#1",
+     "tl": "先方の工場は、今週ずっと閉まっているそうです。",
+     "tr": {
+      "en": "Apparently the supplier's factory is closed all this week.",
+      "de": "Die Fabrik des Lieferanten ist angeblich die ganze Woche geschlossen.",
+      "zh": "据说对方的工厂这周一直关着。"
+     },
+     "clip": "1fd6ce008fecf3320cccbfd968d8916d"
+    },
+    {
+     "ctx": "ja.gram.GF231#2",
+     "tl": "この袋、もう開いてるよ。誰か使った？",
+     "tr": {
+      "en": "This bag is already open. Did someone use it?",
+      "de": "Diese Tüte ist schon offen. Hat sie jemand benutzt?",
+      "zh": "这个袋子已经开了，有人用过吗？"
+     },
+     "clip": "12c566ef8dc2f9eb13acc7d9ec4917fe"
+    },
+    {
+     "ctx": "ja.gram.GF231#3",
+     "tl": "新しい課長は結婚していて、お子さんが二人いらっしゃいます。",
+     "tr": {
+      "en": "The new section chief is married and has two children.",
+      "de": "Der neue Abteilungsleiter ist verheiratet und hat zwei Kinder.",
+      "zh": "新科长已经结婚了，有两个孩子。"
+     },
+     "clip": "d20951825b0bc988becc5dbeb8172220"
+    }
+   ],
+   "match": [
+    "閉まってい",
+    "開いて",
+    "結婚してい"
+   ],
+   "mistake": {
+    "wrong": "姉は三年前から結婚します。",
+    "right": "姉は三年前から結婚しています。",
+    "why": {
+     "en": "A state lasting since then needs ている; 結婚します points to the future.",
+     "de": "Ein Zustand seit damals braucht ている; 結婚します weist in die Zukunft.",
+     "zh": "从过去持续至今的状态要用ている；結婚します指将来。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF226",
+    "label": "ている (ongoing)",
+    "text": {
+     "en": "With activity verbs like 読む, ている means the action is in progress.",
+     "de": "Bei Tätigkeitsverben wie 読む heißt ている: Die Handlung läuft gerade.",
+     "zh": "読む这类动作动词加ている，表示正在进行。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF232",
+   "label": "〜てみる",
+   "gist": {
+    "en": "Do something to see what it is like.",
+    "de": "Etwas tun, um zu sehen, wie es ist.",
+    "zh": "做做看，试一试。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "みる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Try food, clothes, a place: 着てみる, 行ってみる",
+     "de": "Essen, Kleidung, Orte ausprobieren: 着てみる, 行ってみる",
+     "zh": "试吃、试穿、去看看：着てみる、行ってみる"
+    },
+    {
+     "en": "The action is really done; the result is what you want to know",
+     "de": "Die Handlung passiert wirklich; dich interessiert das Ergebnis",
+     "zh": "动作确实做了，想知道的是结果"
+    },
+    {
+     "en": "Written in kana, not 見る",
+     "de": "In Kana geschrieben, nicht 見る",
+     "zh": "用假名写，不写成見る"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF232#1",
+     "tl": "安いスーパーに行ってみたら、本当に安かったよ。",
+     "tr": {
+      "en": "I tried going to the cheap supermarket, and it really was cheap.",
+      "de": "Ich bin mal in den billigen Supermarkt gegangen, und er war wirklich billig.",
+      "zh": "去那家便宜的超市看了看，真的很便宜。"
+     },
+     "clip": "374118955fc6e2876e6c2dcc43d5ad05"
+    },
+    {
+     "ctx": "ja.gram.GF232#2",
+     "tl": "週末、家族で初めてパンを焼いてみました。",
+     "tr": {
+      "en": "At the weekend, our family tried baking bread for the first time.",
+      "de": "Am Wochenende hat unsere Familie zum ersten Mal versucht, Brot zu backen.",
+      "zh": "周末全家第一次试着烤了面包。"
+     },
+     "clip": "401518817e0379e96c667f16d35673fe"
+    },
+    {
+     "ctx": "ja.gram.GF232#7",
+     "tl": "すみません、この服、着てみてもいいですか。",
+     "tr": {
+      "en": "Excuse me, may I try these clothes on?",
+      "de": "Entschuldigung, darf ich dieses Kleidungsstück anprobieren?",
+      "zh": "不好意思，这件衣服可以试穿一下吗？"
+     },
+     "clip": "518d3c75ec0262344558ec48d0548bcb"
+    }
+   ],
+   "match": [
+    "て(み|見)",
+    "で(み|見)"
+   ],
+   "mistake": {
+    "wrong": "早く起きてみましたが、起きられませんでした。",
+    "right": "早く起きようとしましたが、起きられませんでした。明日またやってみます。",
+    "why": {
+     "en": "てみる means you did it. For a failed attempt use ようとする.",
+     "de": "てみる heißt, du hast es getan. Für gescheiterte Versuche: ようとする.",
+     "zh": "てみる表示已经做了；没做成要用ようとする。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G271",
+    "label": "てみせる",
+    "text": {
+     "en": "てみせる is a promise to show others that you can: 勝ってみせる.",
+     "de": "てみせる verspricht, es anderen zu zeigen: 勝ってみせる.",
+     "zh": "てみせる是向别人表决心：勝ってみせる（一定赢给你看）。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF233",
+   "label": "〜てしまう",
+   "gist": {
+    "en": "Completely done, often with “oh no”.",
+    "de": "Ganz erledigt, oft mit „ach nein“.",
+    "zh": "彻底做完，常带“糟了”的遗憾。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "しまう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "しまった"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Regret about a mistake or loss: 間違えてしまった",
+     "de": "Bedauern über Fehler oder Verlust: 間違えてしまった",
+     "zh": "对失误、损失表示遗憾：間違えてしまった"
+    },
+    {
+     "en": "Something is used up or finished: 全部食べてしまった",
+     "de": "Etwas ist aufgebraucht oder fertig: 全部食べてしまった",
+     "zh": "全部用完、做完：全部食べてしまった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF233#1",
+     "tl": "引っ越しの日、隣の家の前に荷物を置いてしまいました。",
+     "tr": {
+      "en": "On moving day, I accidentally left my things in front of the neighbour's house.",
+      "de": "Am Umzugstag habe ich versehentlich meine Sachen vor dem Nachbarhaus abgestellt.",
+      "zh": "搬家那天，我不小心把东西放在了邻居家门前。"
+     },
+     "clip": "fcac45a42c0e7f83d01be80daac618f4"
+    },
+    {
+     "ctx": "ja.gram.GF233#3",
+     "tl": "ごめん、計画の数字を間違えてしまった。",
+     "tr": {
+      "en": "Sorry, I got the numbers in the plan wrong.",
+      "de": "Sorry, ich habe die Zahlen im Plan falsch eingetragen.",
+      "zh": "对不起，我把计划里的数字弄错了。"
+     },
+     "clip": "46311519018cfd8a4bd6903d44048574"
+    },
+    {
+     "ctx": "ja.gram.GF233#5",
+     "tl": "週末に作ったケーキを、子どもたちが全部食べてしまいました。",
+     "tr": {
+      "en": "The kids ate up the whole cake I made at the weekend.",
+      "de": "Die Kinder haben den ganzen Kuchen aufgegessen, den ich am Wochenende gebacken habe.",
+      "zh": "周末做的蛋糕被孩子们全吃光了。"
+     },
+     "clip": "aef07dfc06e997816aebbb6f8c4e7d3f"
+    }
+   ],
+   "match": [
+    "てしま",
+    "でしま"
+   ],
+   "mistake": {
+    "wrong": "財布を忘れるしまいました。",
+    "right": "財布を忘れてしまいました。",
+    "why": {
+     "en": "しまう follows the て-form.",
+     "de": "しまう folgt auf die て-Form.",
+     "zh": "しまう要接在て形后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF250",
+    "label": "ちゃう・じゃう",
+    "text": {
+     "en": "In casual speech てしまう becomes ちゃう and でしまう becomes じゃう.",
+     "de": "Locker wird てしまう zu ちゃう und でしまう zu じゃう.",
+     "zh": "口语中てしまう说成ちゃう，でしまう说成じゃう。"
+    }
+   },
+   "note": {
+    "en": "The feeling comes from context: it can also be a happy “all done”.",
+    "de": "Das Gefühl ergibt sich aus dem Kontext: auch ein frohes „geschafft“ ist möglich.",
+    "zh": "情感取决于语境，也可以是高兴的“全做完了”。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF234",
+   "label": "可能形 (読める)",
+   "gist": {
+    "en": "One verb form for “can”.",
+    "de": "Eine Verbform für „können“.",
+    "zh": "一个动词形式表达“能、会”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "godan verb, e-row",
+       "de": "godan-Verb, e-Stufe",
+       "zh": "五段动词え段"
+      }
+     },
+     {
+      "tl": "る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ichidan stem",
+       "de": "ichidan-Stamm",
+       "zh": "一段动词词干"
+      }
+     },
+     {
+      "tl": "られる"
+     }
+    ],
+    [
+     {
+      "tl": "する→できる"
+     }
+    ],
+    [
+     {
+      "tl": "来る→来られる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ability: 漢字が読める",
+     "de": "Fähigkeit: 漢字が読める",
+     "zh": "能力：漢字が読める"
+    },
+    {
+     "en": "Possibility: この店ではお茶が飲める",
+     "de": "Möglichkeit: この店ではお茶が飲める",
+     "zh": "可能性：この店ではお茶が飲める"
+    },
+    {
+     "en": "The object often takes が instead of を",
+     "de": "Das Objekt steht oft mit が statt を",
+     "zh": "宾语常用が代替を"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF234#1",
+     "tl": "この店では、いろいろなお茶が少しずつ飲めます。",
+     "tr": {
+      "en": "At this shop you can try a little of many kinds of tea.",
+      "de": "In diesem Laden kann man viele Teesorten in kleinen Mengen probieren.",
+      "zh": "这家店可以每种茶都喝一点。"
+     },
+     "clip": "10f4ba46abbc2ba43f0730c9145c186d"
+    },
+    {
+     "ctx": "ja.gram.GF234#2",
+     "tl": "出張先のホテル、朝ご飯が無料で食べられるよ。",
+     "tr": {
+      "en": "At the hotel on the business trip, you can eat breakfast for free.",
+      "de": "Im Hotel auf der Dienstreise kann man kostenlos frühstücken.",
+      "zh": "出差住的酒店可以免费吃早餐。"
+     },
+     "clip": "237b105a898f857111e100731e30d4eb"
+    },
+    {
+     "ctx": "ja.gram.GF234#3",
+     "tl": "この切符をお持ちの方は、特急にも乗れます。",
+     "tr": {
+      "en": "Holders of this ticket can also ride the limited express.",
+      "de": "Mit diesem Ticket können Sie auch den Expresszug nutzen.",
+      "zh": "持有这张车票的乘客也可以乘坐特快列车。"
+     },
+     "clip": "6073291eb0f508884071252af01cd32e"
+    }
+   ],
+   "match": [
+    "飲めます",
+    "食べられ",
+    "乗れます",
+    "読めます"
+   ],
+   "mistake": {
+    "wrong": "私は漢字が読めれます。",
+    "right": "私は漢字が読めます。",
+    "why": {
+     "en": "A godan verb gets one れ only: 読む → 読める.",
+     "de": "Ein godan-Verb bekommt nur ein れ: 読む → 読める.",
+     "zh": "五段动词变可能形只加一次：読む→読める。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF229",
+    "label": "ことができる",
+    "text": {
+     "en": "ことができる means the same and sounds more formal.",
+     "de": "ことができる bedeutet dasselbe und klingt förmlicher.",
+     "zh": "ことができる意思相同，语气更正式。"
+    }
+   },
+   "note": {
+    "en": "In talk many say 食べれる for 食べられる (ら抜き); write 食べられる.",
+    "de": "Gesprochen sagen viele 食べれる statt 食べられる (ら抜き); schreibe 食べられる.",
+    "zh": "口语中很多人把食べられる说成食べれる（ら抜き），书面请写食べられる。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF235",
+   "label": "てあげる・てくれる・てもらう",
+   "gist": {
+    "en": "Say who does a favour for whom.",
+    "de": "Sagen, wer wem einen Gefallen tut.",
+    "zh": "说明谁为谁做事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "helper",
+       "de": "Helfende Person",
+       "zh": "帮忙者"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "くれる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "receiver",
+       "de": "Nutznießer",
+       "zh": "受益者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "helper",
+       "de": "Helfer",
+       "zh": "帮忙者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "てもらう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "helper",
+       "de": "Helfer",
+       "zh": "帮忙者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "receiver",
+       "de": "Nutznießer",
+       "zh": "受益者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "tl": "てあげる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "てくれる: someone kindly does it for me",
+     "de": "てくれる: Jemand tut es netterweise für mich",
+     "zh": "てくれる：别人好心为我做"
+    },
+    {
+     "en": "てもらう: I receive it, often because I asked",
+     "de": "てもらう: Ich bekomme es, oft auf meine Bitte",
+     "zh": "てもらう：我得到帮助，常是我请求的"
+    },
+    {
+     "en": "てあげる: I or someone does it for another",
+     "de": "てあげる: Ich oder jemand tut es für andere",
+     "zh": "てあげる：为别人做"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF235#1",
+     "tl": "店員さんが、プレゼント用にきれいに包んでくれたよ。",
+     "tr": {
+      "en": "The shop assistant wrapped it nicely as a present for me.",
+      "de": "Die Verkäuferin hat es mir schön als Geschenk eingepackt.",
+      "zh": "店员帮我把礼物包装得很漂亮。"
+     },
+     "clip": "85801500e96579c32861707f73d5d774"
+    },
+    {
+     "ctx": "ja.gram.GF235#4",
+     "tl": "先方に、見積もりを早く送ってもらったよ。",
+     "tr": {
+      "en": "I got the client to send the quote quickly.",
+      "de": "Ich habe den Kunden dazu gebracht, das Angebot schnell zu schicken.",
+      "zh": "我让对方很快把报价单发过来了。"
+     },
+     "clip": "fa8d1f36994b06d88efe18637b782034"
+    },
+    {
+     "ctx": "ja.gram.GF235#7",
+     "tl": "道に迷っている人に、駅までの道を教えてあげました。",
+     "tr": {
+      "en": "I showed the way to the station to someone who was lost.",
+      "de": "Ich habe jemandem, der sich verlaufen hatte, den Weg zum Bahnhof gezeigt.",
+      "zh": "我给迷路的人指了去车站的路。"
+     },
+     "clip": "6b855ad63d991785e73385d8cb6b9ea0"
+    }
+   ],
+   "match": [
+    "てくれ",
+    "でくれ",
+    "てもら",
+    "てあげ"
+   ],
+   "mistake": {
+    "wrong": "友達が私の引っ越しを手伝ってあげました。",
+    "right": "友達が私の引っ越しを手伝ってくれました。",
+    "why": {
+     "en": "A favour done to me takes てくれる.",
+     "de": "Ein Gefallen für mich steht mit てくれる.",
+     "zh": "别人为我做的事要用てくれる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF228",
+    "label": "あげる・くれる・もらう",
+    "text": {
+     "en": "Without a て-verb the same three verbs are about things changing hands.",
+     "de": "Ohne て-Verb geht es bei denselben drei Verben um Dinge.",
+     "zh": "不接て时，这三个动词表示东西的授受。"
+    }
+   },
+   "note": {
+    "en": "Saying てあげましょうか to a superior can sound condescending; use お〜しましょうか.",
+    "de": "てあげましょうか zu Vorgesetzten klingt herablassend; nimm お〜しましょうか.",
+    "zh": "对上级说てあげましょうか显得居高临下，应说お〜しましょうか。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF236",
+   "label": "〜ておく",
+   "gist": {
+    "en": "Do something ahead of time, so things are ready.",
+    "de": "Etwas vorher tun, damit alles bereit ist.",
+    "zh": "事先做好，做好准备。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "おく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Preparation for later: 予約しておく",
+     "de": "Vorbereitung für später: 予約しておく",
+     "zh": "为以后做准备：予約しておく"
+    },
+    {
+     "en": "Leave something as it is: 窓を開けておく",
+     "de": "Etwas so lassen: 窓を開けておく",
+     "zh": "保持原状：窓を開けておく"
+    },
+    {
+     "en": "Casual speech: ておく → とく",
+     "de": "Locker gesprochen: ておく → とく",
+     "zh": "口语：ておく→とく"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF236#2",
+     "tl": "明日の荷物は、今日中に用意しておきます。",
+     "tr": {
+      "en": "I will get tomorrow's packages ready today.",
+      "de": "Die Pakete für morgen bereite ich heute schon vor.",
+      "zh": "明天的货我今天就准备好。"
+     },
+     "clip": "87d4aa52686b7dde616ffdfc1af62a7f"
+    },
+    {
+     "ctx": "ja.gram.GF236#3",
+     "tl": "お客さんが来る前に、お湯を沸かしておきます。",
+     "tr": {
+      "en": "I'll boil the water before the guests arrive.",
+      "de": "Ich koche das Wasser schon, bevor die Gäste kommen.",
+      "zh": "客人来之前，我先把水烧好。"
+     },
+     "clip": "ad8253201d44d1eb0a803f826f792725"
+    },
+    {
+     "ctx": "ja.gram.GF236#5",
+     "tl": "電車に乗る前に、切符を買っておいてください。",
+     "tr": {
+      "en": "Please buy your ticket before getting on the train.",
+      "de": "Bitte kaufen Sie Ihre Fahrkarte, bevor Sie in den Zug steigen.",
+      "zh": "上车前请先买好车票。"
+     },
+     "clip": "3173132c55b7d764587b18692be209de"
+    }
+   ],
+   "match": [
+    "てお(き|く|い|こ|け)",
+    "でお(き|く|い|こ|け)"
+   ],
+   "mistake": {
+    "wrong": "暑いので、窓が開いておきます。",
+    "right": "暑いので、窓を開けておきます。",
+    "why": {
+     "en": "ておく needs a deliberate action: を with a transitive verb.",
+     "de": "ておく braucht eine bewusste Handlung: を und ein transitives Verb.",
+     "zh": "ておく表示有意的动作，要用を和他动词。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF237",
+    "label": "てある",
+    "text": {
+     "en": "ておく is the act of preparing; てある is the prepared state you find.",
+     "de": "ておく ist das Vorbereiten; てある ist der Zustand, den man vorfindet.",
+     "zh": "ておく是做准备这个动作；てある是准备好的状态。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF237",
+   "label": "〜てある",
+   "gist": {
+    "en": "Someone did it on purpose, and it is still so.",
+    "de": "Jemand hat es absichtlich getan, und so ist es noch.",
+    "zh": "有人有意做过，状态还在。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "transitive verb て-form",
+       "de": "trans. Verb in て-Form",
+       "zh": "他动词て形"
+      }
+     },
+     {
+      "tl": "ある"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "What you see prepared: 花が飾ってある",
+     "de": "Vorbereitetes, das man sieht: 花が飾ってある",
+     "zh": "眼前布置好的状态：花が飾ってある"
+    },
+    {
+     "en": "Something already taken care of: 予約は取ってある",
+     "de": "Etwas ist schon erledigt: 予約は取ってある",
+     "zh": "事情已经办妥：予約は取ってある"
+    },
+    {
+     "en": "Only with transitive verbs; the doer is not named",
+     "de": "Nur mit transitiven Verben; wer es tat, bleibt offen",
+     "zh": "只用他动词，一般不说是谁做的"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF237#1",
+     "tl": "玄関に、きれいな花が飾ってあります。",
+     "tr": {
+      "en": "Beautiful flowers have been arranged in the entrance.",
+      "de": "Im Eingang sind schöne Blumen aufgestellt.",
+      "zh": "门口摆着漂亮的花。"
+     },
+     "clip": "4e74d230d72cb8f2b60277225011e092"
+    },
+    {
+     "ctx": "ja.gram.GF237#2",
+     "tl": "駅までの地図は、メールに書いてあります。",
+     "tr": {
+      "en": "The map to the station is written in the email.",
+      "de": "Die Karte zum Bahnhof steht in der E-Mail.",
+      "zh": "去车站的地图写在邮件里了。"
+     },
+     "clip": "c90fba3f2bf4056dedffb6cf90972295"
+    },
+    {
+     "ctx": "ja.gram.GF237#3",
+     "tl": "予約はもう取ってあるから、大丈夫だよ。",
+     "tr": {
+      "en": "The appointment is already booked, so don't worry.",
+      "de": "Der Termin ist schon gebucht, keine Sorge.",
+      "zh": "已经预约好了，放心吧。"
+     },
+     "clip": "294af4ce66eafd79e626ff39c19ac89b"
+    }
+   ],
+   "match": [
+    "てあ(り|る)",
+    "であ(り|る)"
+   ],
+   "mistake": {
+    "wrong": "ドアが開いてあります。",
+    "right": "ドアが開けてあります。",
+    "why": {
+     "en": "てある takes the transitive verb 開ける, not 開く.",
+     "de": "てある verlangt das transitive 開ける, nicht 開く.",
+     "zh": "てある要用他动词開ける，不能用開く。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF231",
+    "label": "ている (state)",
+    "text": {
+     "en": "ドアが開いている just describes; ドアが開けてある says someone meant it.",
+     "de": "ドアが開いている beschreibt nur; ドアが開けてある heißt: Jemand wollte das.",
+     "zh": "ドアが開いている只是描述；ドアが開けてある暗示有人特意开的。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF238",
+   "label": "受身形 (Vられる)",
+   "gist": {
+    "en": "Tell it from the side of the one something is done to.",
+    "de": "Aus Sicht der Person erzählen, mit der etwas geschieht.",
+    "zh": "从动作承受者的角度叙述。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "receiver",
+       "de": "Betroffene",
+       "zh": "承受者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "doer",
+       "de": "Handelnde",
+       "zh": "动作者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "V-passive",
+       "de": "Verb im Passiv",
+       "zh": "动词被动形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "godan verb, a-row",
+       "de": "godan-Verb, a-Stufe",
+       "zh": "五段动词あ段"
+      }
+     },
+     {
+      "tl": "れる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ichidan stem",
+       "de": "ichidan-Stamm",
+       "zh": "一段词干"
+      }
+     },
+     {
+      "tl": "られる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The doer takes に: 先生に褒められた",
+     "de": "Wer handelt, steht mit に: 先生に褒められた",
+     "zh": "动作者用に：先生に褒められた"
+    },
+    {
+     "en": "Good news as well as bad: 多くの人に愛されている",
+     "de": "Gutes wie Schlechtes: 多くの人に愛されている",
+     "zh": "好事坏事都可以：多くの人に愛されている"
+    },
+    {
+     "en": "Irregular: する → される, 来る → 来られる",
+     "de": "Unregelmäßig: する → される, 来る → 来られる",
+     "zh": "不规则：する→される，来る→来られる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF238#1",
+     "tl": "医者に、もっと寝るように言われました。",
+     "tr": {
+      "en": "I was told by the doctor to sleep more.",
+      "de": "Der Arzt hat mir gesagt, ich soll mehr schlafen.",
+      "zh": "医生让我多睡觉。"
+     },
+     "clip": "d18abf7b966e92de808072714376fcf8"
+    },
+    {
+     "ctx": "ja.gram.GF238#3",
+     "tl": "倉庫で、課長に名前を呼ばれた。",
+     "tr": {
+      "en": "In the warehouse, my name was called by the section manager.",
+      "de": "Im Lager hat mich der Abteilungsleiter beim Namen gerufen.",
+      "zh": "在仓库里，科长叫了我的名字。"
+     },
+     "clip": "157938906584f2a6b346fba3d61ed5d7"
+    },
+    {
+     "ctx": "ja.gram.GF238#5",
+     "tl": "出張先で、お客さんに褒められました。",
+     "tr": {
+      "en": "I was praised by a client on my business trip.",
+      "de": "Auf der Dienstreise wurde ich von einem Kunden gelobt.",
+      "zh": "出差时我被客户表扬了。"
+     },
+     "clip": "abf46bc291b865bf1db9420fccd2a643"
+    }
+   ],
+   "match": [
+    "(言わ|呼ば|褒めら)れ"
+   ],
+   "mistake": {
+    "wrong": "私は先生が褒められました。",
+    "right": "私は先生に褒められました。",
+    "why": {
+     "en": "The one who does the action takes に in the passive.",
+     "de": "Wer im Passiv handelt, steht mit に.",
+     "zh": "被动句中动作者用に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF246",
+    "label": "迷惑の受身",
+    "text": {
+     "en": "雨に降られた: the passive can also say an event hit you badly.",
+     "de": "雨に降られた: Das Passiv kann auch sagen, dass dich etwas trifft.",
+     "zh": "雨に降られた：被动还能表示某事让你受害。"
+    }
+   },
+   "note": {
+    "en": "Ichidan passive and potential look alike: 食べられる. Context and particles decide.",
+    "de": "Bei ichidan-Verben sehen Passiv und Potential gleich aus: 食べられる. Der Kontext zählt.",
+    "zh": "一段动词的被动与可能同形：食べられる，要看语境和助词。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF239",
+   "label": "〜ていく / 〜てくる",
+   "gist": {
+    "en": "A change or movement seen from “now” or “here”.",
+    "de": "Veränderung oder Bewegung von „jetzt“ oder „hier“ aus gesehen.",
+    "zh": "以“现在／这里”为基点看变化或移动。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "くる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "てくる: change up to now: 寒くなってきた",
+     "de": "てくる: Veränderung bis jetzt: 寒くなってきた",
+     "zh": "てくる：变化持续到现在：寒くなってきた"
+    },
+    {
+     "en": "ていく: change from now on: 増えていくでしょう",
+     "de": "ていく: Veränderung ab jetzt: 増えていくでしょう",
+     "zh": "ていく：今后继续变化：増えていくでしょう"
+    },
+    {
+     "en": "Also direction: 持ってくる (bring), 持っていく (take)",
+     "de": "Auch Richtung: 持ってくる (herbringen), 持っていく (mitnehmen)",
+     "zh": "也表方向：持ってくる（带来）、持っていく（带去）"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF239#1",
+     "tl": "改善を続けて、品質が少しずつよくなってきた。",
+     "tr": {
+      "en": "With continued improvements, the quality has gradually got better.",
+      "de": "Durch ständige Verbesserungen ist die Qualität allmählich besser geworden.",
+      "zh": "持续改进下，质量渐渐变好了。"
+     },
+     "clip": "fa908bc8a90882a435fa817b7194bdfc"
+    },
+    {
+     "ctx": "ja.gram.GF239#3",
+     "tl": "これからも、おいしい料理を作り続けていきたいと思います。",
+     "tr": {
+      "en": "We hope to keep making delicious food from now on.",
+      "de": "Wir möchten auch künftig weiter leckere Gerichte zubereiten.",
+      "zh": "今后我们也想继续做美味的菜。"
+     },
+     "clip": "c40544becbd4d5e3bddfa8f466f0a450"
+    },
+    {
+     "ctx": "ja.gram.GF239#4",
+     "tl": "ネットで買い物をする人は、これからも増えていくでしょう。",
+     "tr": {
+      "en": "The number of people shopping online will probably keep growing.",
+      "de": "Die Zahl der Online-Käufer wird wohl weiter steigen.",
+      "zh": "网购的人今后可能会继续增加。"
+     },
+     "clip": "6aa2f7e07eafe052111b6255257574d5"
+    }
+   ],
+   "match": [
+    "て(き|く|い)",
+    "で(き|く|い)"
+   ],
+   "mistake": {
+    "wrong": "最近、だんだん暑くなっていきましたね。",
+    "right": "最近、だんだん暑くなってきましたね。",
+    "why": {
+     "en": "A change that has reached the present takes てくる.",
+     "de": "Eine Veränderung, die bis heute reicht, steht mit てくる.",
+     "zh": "一直变化到现在要用てくる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF226",
+    "label": "ている",
+    "text": {
+     "en": "ている shows what is going on now; てくる shows how it got here.",
+     "de": "ている zeigt, was jetzt ist; てくる zeigt, wie es dahin kam.",
+     "zh": "ている表示当下状态；てくる表示是怎样变到现在的。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF241",
+   "label": "使役形 (Vさせる)",
+   "gist": {
+    "en": "Make or let someone do something.",
+    "de": "Jemanden etwas tun lassen.",
+    "zh": "让某人做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "boss",
+       "de": "Veranlasser",
+       "zh": "使役者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "doer",
+       "de": "Ausführende",
+       "zh": "动作者"
+      }
+     },
+     {
+      "tl": "に / を"
+     },
+     {
+      "slot": {
+       "en": "V-causative",
+       "de": "Verb im Kausativ",
+       "zh": "动词使役形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "godan verb, a-row",
+       "de": "godan-Verb, a-Stufe",
+       "zh": "五段动词あ段"
+      }
+     },
+     {
+      "tl": "せる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ichidan stem",
+       "de": "ichidan-Stamm",
+       "zh": "一段词干"
+      }
+     },
+     {
+      "tl": "させる"
+     }
+    ],
+    [
+     {
+      "tl": "する→させる・来る→来させる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Force or permission: context tells which",
+     "de": "Zwang oder Erlaubnis: Der Kontext entscheidet",
+     "zh": "强迫还是允许，看语境"
+    },
+    {
+     "en": "Doer takes を if the verb has no object: 新人を行かせる",
+     "de": "Ohne Objekt steht die Person mit を: 新人を行かせる",
+     "zh": "动词无宾语时动作者用を：新人を行かせる"
+    },
+    {
+     "en": "With an object the doer takes に: 学生にお茶を飲ませる",
+     "de": "Mit Objekt steht die Person mit に: 学生にお茶を飲ませる",
+     "zh": "有宾语时动作者用に：学生にお茶を飲ませる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF241#1",
+     "tl": "先生は、学生に新しいお茶を飲ませました。",
+     "tr": {
+      "en": "The teacher had the students drink a new tea.",
+      "de": "Der Lehrer ließ die Schüler einen neuen Tee trinken.",
+      "zh": "老师让学生们喝了新茶。"
+     },
+     "clip": "9a2479ee2f66bdf7e9364ba762de06a7"
+    },
+    {
+     "ctx": "ja.gram.GF241#2",
+     "tl": "課長は、新人を一人で出張に行かせたんだ。",
+     "tr": {
+      "en": "The section manager made the new employee go on the business trip alone.",
+      "de": "Der Abteilungsleiter hat den Neuen allein auf Dienstreise geschickt.",
+      "zh": "科长让新人一个人去出差了。"
+     },
+     "clip": "b2cba9c11364f3c103e65586c03d8908"
+    },
+    {
+     "ctx": "ja.gram.GF241#5",
+     "tl": "コーチは、毎日僕たちを十キロ走らせる。",
+     "tr": {
+      "en": "The coach makes us run ten kilometres every day.",
+      "de": "Der Trainer lässt uns jeden Tag zehn Kilometer laufen.",
+      "zh": "教练每天让我们跑十公里。"
+     },
+     "clip": "a1ef46515793e996685f49ceae153deb"
+    }
+   ],
+   "match": [
+    "(飲ま|行か|走ら|食べさ)せ"
+   ],
+   "mistake": {
+    "wrong": "母は子どもに野菜を食べられました。",
+    "right": "母は子どもに野菜を食べさせました。",
+    "why": {
+     "en": "られる is passive; “make eat” is the causative させる.",
+     "de": "られる ist Passiv; „essen lassen“ ist das Kausativ させる.",
+     "zh": "られる是被动；“让吃”要用使役させる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF238",
+    "label": "受身形",
+    "text": {
+     "en": "Passive: it is done to you. Causative: you get someone else to do it.",
+     "de": "Passiv: Es geschieht dir. Kausativ: Du lässt andere handeln.",
+     "zh": "被动是动作落在自己身上；使役是让别人去做。"
+    }
+   },
+   "note": {
+    "en": "Toward someone above you, avoid the causative; say 〜ていただく.",
+    "de": "Gegenüber Höhergestellten kein Kausativ; sag 〜ていただく.",
+    "zh": "对上级避免用使役，应说〜ていただく。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF242",
+   "label": "〜(さ)せてください",
+   "gist": {
+    "en": "Ask to be allowed to do something yourself.",
+    "de": "Darum bitten, etwas selbst tun zu dürfen.",
+    "zh": "请求让自己做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb causative て-form",
+       "de": "Kausativ in て-Form",
+       "zh": "使役て形"
+      }
+     },
+     {
+      "tl": "ください"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb causative て-form",
+       "de": "Kausativ in て-Form",
+       "zh": "使役て形"
+      }
+     },
+     {
+      "tl": "もらえませんか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Offer yourself: 私にやらせてください",
+     "de": "Sich anbieten: 私にやらせてください",
+     "zh": "主动请缨：私にやらせてください"
+    },
+    {
+     "en": "A softer way to ask: させてもらえませんか",
+     "de": "Weicher gefragt: させてもらえませんか",
+     "zh": "更委婉的问法：させてもらえませんか"
+    },
+    {
+     "en": "Say what you will do, after being allowed: 帰らせてもらう",
+     "de": "Mit Erlaubnis etwas tun: 帰らせてもらう",
+     "zh": "得到许可去做：帰らせてもらう"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF242#1",
+     "tl": "サンプルの品質について、詳しく説明させてください。",
+     "tr": {
+      "en": "Please let me explain the quality of the samples in detail.",
+      "de": "Lassen Sie mich die Qualität der Muster ausführlich erklären.",
+      "zh": "请让我详细说明一下样品的质量。"
+     },
+     "clip": "610c29480e85f251191a64512bbdb771"
+    },
+    {
+     "ctx": "ja.gram.GF242#2",
+     "tl": "その件は、私に担当させてもらえませんか。",
+     "tr": {
+      "en": "Could you let me take charge of that matter?",
+      "de": "Könnten Sie mich diese Sache übernehmen lassen?",
+      "zh": "那件事能让我来负责吗？"
+     },
+     "clip": "7644773db656dea62ee6dfbbaff871cf"
+    },
+    {
+     "ctx": "ja.gram.GF242#3",
+     "tl": "ごめん、今日は少し早く帰らせてもらうね。",
+     "tr": {
+      "en": "Sorry, I'm going to leave a little early today, if that's okay.",
+      "de": "Sorry, ich gehe heute etwas früher, wenn das okay ist.",
+      "zh": "不好意思，今天我先早点走了哈。"
+     },
+     "clip": "69031d920103be27a468ffad7b0ec6e4"
+    }
+   ],
+   "match": [
+    "せて",
+    "させて"
+   ],
+   "mistake": {
+    "wrong": "その仕事、私にやらさせてください。",
+    "right": "その仕事、私にやらせてください。",
+    "why": {
+     "en": "A godan verb like やる takes せて only; there is no extra さ.",
+     "de": "Ein godan-Verb wie やる bekommt nur せて, kein zusätzliches さ.",
+     "zh": "やる这类五段动词只加せて，不能多加さ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G263",
+    "label": "させていただく",
+    "text": {
+     "en": "させていただきます is the humble, more formal relative for business.",
+     "de": "させていただきます ist die demütige, förmlichere Variante fürs Geschäft.",
+     "zh": "させていただきます是更郑重的自谦说法，用于商务。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF243",
+   "label": "〜ていただく / 〜てくださる",
+   "gist": {
+    "en": "Polite ways to say someone does something for you.",
+    "de": "Höflich sagen, dass jemand etwas für dich tut.",
+    "zh": "礼貌地表达别人为自己做事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いただく"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "くださる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "さしあげる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ていただく: I receive it; the helper takes に",
+     "de": "ていただく: Ich empfange; die helfende Person steht mit に",
+     "zh": "ていただく：我受到帮助，帮忙者用に"
+    },
+    {
+     "en": "てくださる: they give it; the helper is the subject",
+     "de": "てくださる: Die andere Person gibt; sie ist Subjekt",
+     "zh": "てくださる：对方给予，帮忙者作主语"
+    },
+    {
+     "en": "てさしあげる: I do it for them; it can sound like a favour",
+     "de": "てさしあげる: Ich tue es für sie; klingt leicht gönnerhaft",
+     "zh": "てさしあげる：我为对方做，易显得施恩于人"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF243#1",
+     "tl": "専門家の先生に、景気の見通しを説明していただきました。",
+     "tr": {
+      "en": "We had an expert kindly explain the economic outlook to us.",
+      "de": "Ein Experte hat uns freundlicherweise die Konjunkturaussichten erklärt.",
+      "zh": "我们请专家为我们讲解了经济前景。"
+     },
+     "clip": "a645773ca12be16ed7913f238f7b1aa3"
+    },
+    {
+     "ctx": "ja.gram.GF243#2",
+     "tl": "週末、隣のおばあさんが野菜を分けてくださった。",
+     "tr": {
+      "en": "At the weekend, the elderly lady next door kindly gave us some vegetables.",
+      "de": "Am Wochenende hat uns die ältere Dame von nebenan freundlicherweise Gemüse abgegeben.",
+      "zh": "周末，隔壁的老奶奶分给了我们一些蔬菜。"
+     },
+     "clip": "48785b11415093933a47ec0fa1d861e8"
+    },
+    {
+     "ctx": "ja.gram.GF243#3",
+     "tl": "友人の結婚式で、恩師がスピーチをしてくださいました。",
+     "tr": {
+      "en": "At my friend's wedding, our former teacher kindly gave a speech.",
+      "de": "Auf der Hochzeit meines Freundes hat unser früherer Lehrer freundlicherweise eine Rede gehalten.",
+      "zh": "在朋友的婚礼上，恩师为我们致了辞。"
+     },
+     "clip": "540c7df292e7a0672b21041f908c3995"
+    }
+   ],
+   "match": [
+    "ていただ",
+    "てくださ"
+   ],
+   "mistake": {
+    "wrong": "先生が推薦状を書いていただきました。",
+    "right": "先生に推薦状を書いていただきました。",
+    "why": {
+     "en": "With いただく the helper takes に: I am the receiver.",
+     "de": "Bei いただく steht die helfende Person mit に: Du empfängst.",
+     "zh": "用いただく时帮忙者用に，接受者是我。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF235",
+    "label": "てもらう・てくれる",
+    "text": {
+     "en": "てもらう and てくれる are the plain pair, for friends and family.",
+     "de": "てもらう und てくれる sind das schlichte Paar für Freunde und Familie.",
+     "zh": "てもらう和てくれる是普通说法，用于亲友。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF240",
+   "label": "ている (habit, experience)",
+   "gist": {
+    "en": "Something that happens again and again, or has happened up to now.",
+    "de": "Etwas, das immer wieder passiert oder bisher passiert ist.",
+    "zh": "反复发生、或到目前为止发生过的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "how often",
+       "de": "wie oft",
+       "zh": "频率"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Habit over a period: 毎週テニスをしている",
+     "de": "Gewohnheit über längere Zeit: 毎週テニスをしている",
+     "zh": "一段时期的习惯：毎週テニスをしている"
+    },
+    {
+     "en": "Count up to now: 今月三回起きている",
+     "de": "Bisherige Anzahl: 今月三回起きている",
+     "zh": "到目前为止的次数：今月三回起きている"
+    },
+    {
+     "en": "How long it has lasted: 十年も取引している",
+     "de": "Dauer bis heute: 十年も取引している",
+     "zh": "持续至今的时长：十年も取引している"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF240#1",
+     "tl": "部長は月に二回、大阪へ出張している。",
+     "tr": {
+      "en": "The department head goes to Osaka on business twice a month.",
+      "de": "Der Abteilungsleiter reist zweimal im Monat geschäftlich nach Osaka.",
+      "zh": "部长每个月去大阪出差两次。"
+     },
+     "clip": "e88317c3ba761506186d4134d6318d1d"
+    },
+    {
+     "ctx": "ja.gram.GF240#3",
+     "tl": "同じトラブルが、今月だけで三回も起きています。",
+     "tr": {
+      "en": "The same problem has already happened three times this month alone.",
+      "de": "Dasselbe Problem ist allein in diesem Monat schon dreimal aufgetreten.",
+      "zh": "同样的问题仅本月就已经发生了三次。"
+     },
+     "clip": "ce152f57a7516f9b5a4576f97afcd06b"
+    },
+    {
+     "ctx": "ja.gram.GF240#4",
+     "tl": "私は毎週土曜日に、このクラブでテニスをしています。",
+     "tr": {
+      "en": "I play tennis at this club every Saturday.",
+      "de": "Ich spiele jeden Samstag in diesem Verein Tennis.",
+      "zh": "我每周六都在这个俱乐部打网球。"
+     },
+     "clip": "505ab69965f1c92113a3049e72dc08cb"
+    }
+   ],
+   "match": [
+    "てい(る|ます)",
+    "てるん"
+   ],
+   "mistake": {
+    "wrong": "この三年間、毎朝走ります。",
+    "right": "この三年間、毎朝走っています。",
+    "why": {
+     "en": "A habit that started in the past and goes on takes ている.",
+     "de": "Eine Gewohnheit, die früher begann und andauert, steht mit ている.",
+     "zh": "从过去持续到现在的习惯要用ている。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF226",
+    "label": "ている (ongoing)",
+    "text": {
+     "en": "今走っている is this moment; 毎朝走っている is a habit.",
+     "de": "今走っている ist dieser Moment; 毎朝走っている ist eine Gewohnheit.",
+     "zh": "今走っている指此刻；毎朝走っている指习惯。"
+    }
+   },
+   "note": {
+    "en": "Plain 走る also states a routine; ている shows it as your current practice.",
+    "de": "Auch 走る nennt eine Routine; ている zeigt sie als derzeitige Praxis.",
+    "zh": "走る也能说日常习惯；ている强调目前一直如此。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF244",
+   "label": "お〜になる / お〜する",
+   "gist": {
+    "en": "Raise the other person’s action, or lower your own.",
+    "de": "Die Handlung des anderen erhöhen oder die eigene senken.",
+    "zh": "抬高对方的动作，或降低自己的动作。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "お"
+     },
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "になる"
+     }
+    ],
+    [
+     {
+      "tl": "お"
+     },
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "する"
+     }
+    ],
+    [
+     {
+      "tl": "ご"
+     },
+     {
+      "slot": {
+       "en": "Chinese-type noun",
+       "de": "sinojap. Nomen",
+       "zh": "汉语词"
+      }
+     },
+     {
+      "tl": "になる / する"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "お〜になる: for a customer’s or superior’s action",
+     "de": "お〜になる: für Handlungen von Kunden oder Vorgesetzten",
+     "zh": "お〜になる：客户、上级的动作"
+    },
+    {
+     "en": "お〜する: your action for that person",
+     "de": "お〜する: deine Handlung für diese Person",
+     "zh": "お〜する：自己为对方做的动作"
+    },
+    {
+     "en": "Some verbs have their own forms instead: 行く → いらっしゃる",
+     "de": "Manche Verben haben eigene Formen: 行く → いらっしゃる",
+     "zh": "部分动词另有专用形：行く→いらっしゃる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF244#3",
+     "tl": "お見積もりは、本日中にお送りする予定です。",
+     "tr": {
+      "en": "We plan to send you the quotation by the end of today.",
+      "de": "Wir werden Ihnen das Angebot voraussichtlich noch heute zusenden.",
+      "zh": "我们预计今天之内把报价单发给您。"
+     },
+     "clip": "7db89df58318c93945fb7cb32317287d"
+    },
+    {
+     "ctx": "ja.gram.GF244#4",
+     "tl": "社長は、来年の生産計画をもうお決めになったらしい。",
+     "tr": {
+      "en": "Apparently the president has already decided next year's production plan.",
+      "de": "Anscheinend hat der Firmenchef den Produktionsplan für nächstes Jahr schon festgelegt.",
+      "zh": "听说社长已经定好了明年的生产计划。"
+     },
+     "clip": "ff61b803263d6872aaa366e7ca0c4350"
+    },
+    {
+     "ctx": "ja.gram.GF244#5",
+     "tl": "会長は記者会見で、今後の経営方針についてお話しになりました。",
+     "tr": {
+      "en": "At the press conference, the chairman spoke about the company's future management policy.",
+      "de": "Auf der Pressekonferenz sprach der Vorsitzende über den künftigen Kurs des Unternehmens.",
+      "zh": "会长在记者会上谈了今后的经营方针。"
+     },
+     "clip": "c3051750353fa6485059cc484e49fea2"
+    }
+   ],
+   "match": [
+    "お[^、。]{1,6}(に(な|は)|する)"
+   ],
+   "mistake": {
+    "wrong": "社長は五時にお帰りしました。",
+    "right": "社長は五時にお帰りになりました。",
+    "why": {
+     "en": "お〜する lowers the doer; for the president use お〜になる.",
+     "de": "お〜する senkt die handelnde Person; für den Chef nimm お〜になる.",
+     "zh": "お〜する是自谦；说社长的动作要用お〜になる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF245",
+    "label": "られる (honorific)",
+    "text": {
+     "en": "帰られる is also respectful, but lighter than お帰りになる.",
+     "de": "帰られる ist auch respektvoll, aber leichter als お帰りになる.",
+     "zh": "帰られる也是尊敬语，但程度比お帰りになる轻。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF245",
+   "label": "〜(ら)れる (honorific)",
+   "gist": {
+    "en": "A light way to honour someone’s action, shaped like the passive.",
+    "de": "Eine leichte Ehrung einer Handlung, in der Form des Passivs.",
+    "zh": "较轻的尊敬说法，形式与被动相同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "は / が"
+     },
+     {
+      "slot": {
+       "en": "V-passive form",
+       "de": "Verb in Passivform",
+       "zh": "动词被动形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Common at work: 部長は帰られた",
+     "de": "Im Büro üblich: 部長は帰られた",
+     "zh": "职场常用：部長は帰られた"
+    },
+    {
+     "en": "Particles stay as in a normal sentence: に for place, を for object",
+     "de": "Partikeln wie im normalen Satz: に für Ort, を für Objekt",
+     "zh": "助词与普通句相同：地点用に，宾语用を"
+    },
+    {
+     "en": "Irregular: する → される, 来る → 来られる",
+     "de": "Unregelmäßig: する → される, 来る → 来られる",
+     "zh": "不规则：する→される，来る→来られる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF245#2",
+     "tl": "先方の部長は、来月こちらに来られる予定です。",
+     "tr": {
+      "en": "Their department head is scheduled to visit us next month.",
+      "de": "Der Abteilungsleiter des Partners wird uns voraussichtlich nächsten Monat besuchen.",
+      "zh": "对方的部长预定下个月来我们这里。"
+     },
+     "clip": "0f1c4a4bc58eb57185e673b8c7d1d0af"
+    },
+    {
+     "ctx": "ja.gram.GF245#3",
+     "tl": "工場長が、新しい検査基準について説明されました。",
+     "tr": {
+      "en": "The plant manager explained the new inspection standards.",
+      "de": "Der Werksleiter hat die neuen Prüfkriterien erläutert.",
+      "zh": "厂长就新的检查标准做了说明。"
+     },
+     "clip": "0a149c3f6de801237b5e3b1e7b30bdb5"
+    },
+    {
+     "ctx": "ja.gram.GF245#4",
+     "tl": "部長なら、会議が終わってすぐ帰られたよ。",
+     "tr": {
+      "en": "The department head? He went home right after the meeting ended.",
+      "de": "Der Abteilungsleiter? Der ist gleich nach der Besprechung nach Hause gegangen.",
+      "zh": "部长啊，会一开完就回去了。"
+     },
+     "clip": "94f6f90c2976a3daad2dcc344f58fe7b"
+    }
+   ],
+   "match": [
+    "(来られ|され|帰られ)"
+   ],
+   "mistake": {
+    "wrong": "私は九時に帰られます。",
+    "right": "私は九時に帰ります。部長は十時に帰られます。",
+    "why": {
+     "en": "Never use honorific forms for your own actions.",
+     "de": "Für eigene Handlungen nie Ehrenformen verwenden.",
+     "zh": "自己的动作绝不用尊敬语。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF244",
+    "label": "お〜になる",
+    "text": {
+     "en": "お〜になる is clearer and more polite; られる can be read as passive.",
+     "de": "お〜になる ist eindeutiger und höflicher; られる kann als Passiv gelesen werden.",
+     "zh": "お〜になる更明确、更客气；られる可能被理解为被动。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF246",
+   "label": "迷惑の受身",
+   "gist": {
+    "en": "Something happens and you suffer from it.",
+    "de": "Etwas passiert, und du hast den Schaden.",
+    "zh": "发生某事，让自己受害。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sufferer",
+       "de": "Betroffene",
+       "zh": "受害者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "cause",
+       "de": "Verursacher",
+       "zh": "原因"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "V-passive",
+       "de": "Verb im Passiv",
+       "zh": "动词被动形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Even intransitive verbs: 雨に降られる, 社員に休まれる",
+     "de": "Auch intransitive Verben: 雨に降られる, 社員に休まれる",
+     "zh": "自动词也行：雨に降られる、社員に休まれる"
+    },
+    {
+     "en": "Always carries annoyance or trouble",
+     "de": "Drückt stets Ärger oder Nachteil aus",
+     "zh": "总带有困扰、不满的语气"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF246#1",
+     "tl": "駅から歩いている途中で、急に雨に降られました。",
+     "tr": {
+      "en": "On my way from the station I got caught in a sudden downpour.",
+      "de": "Auf dem Weg vom Bahnhof hat mich plötzlich der Regen erwischt.",
+      "zh": "从车站走回来的路上，突然被雨淋了。"
+     },
+     "clip": "479544552c5c096f9ae4c6735040f825"
+    },
+    {
+     "ctx": "ja.gram.GF246#2",
+     "tl": "隣の家に夜中まで騒がれて、全然眠れなかったよ。",
+     "tr": {
+      "en": "The neighbours were noisy until the middle of the night, so I couldn't sleep at all.",
+      "de": "Die Nachbarn waren bis mitten in der Nacht laut, ich konnte gar nicht schlafen.",
+      "zh": "隔壁吵到半夜，害得我完全睡不着。"
+     },
+     "clip": "6953273578e27a7ec120786f4fd1bf43"
+    },
+    {
+     "ctx": "ja.gram.GF246#4",
+     "tl": "忙しい時期にベテランの社員に休まれて、計画が遅れました。",
+     "tr": {
+      "en": "A veteran employee took time off during our busy period, and the plan fell behind.",
+      "de": "Ein erfahrener Mitarbeiter fiel in der Hochsaison aus, und der Plan geriet in Verzug.",
+      "zh": "忙的时候老员工请了假，计划因此延误了。"
+     },
+     "clip": "b9849e30c0d4358b7bee4546c50648a3"
+    }
+   ],
+   "match": [
+    "(降ら|騒が|休ま)れ"
+   ],
+   "mistake": {
+    "wrong": "雨が降られて、びしょぬれになった。",
+    "right": "雨に降られて、びしょぬれになった。",
+    "why": {
+     "en": "The thing that causes the trouble takes に; the sufferer is the subject.",
+     "de": "Der Verursacher steht mit に; Subjekt ist die betroffene Person.",
+     "zh": "造成麻烦的一方用に，主语是受害者。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF233",
+    "label": "てしまう",
+    "text": {
+     "en": "雨が降ってしまった: what a pity it rained. 降られた: it rained on me.",
+     "de": "雨が降ってしまった: schade, dass es regnete. 降られた: Es traf mich.",
+     "zh": "雨が降ってしまった：可惜下雨了；降られた：我被雨淋到了。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF247",
+   "label": "〜させられる",
+   "gist": {
+    "en": "You are made to do something, usually unwillingly.",
+    "de": "Man wird zu etwas gezwungen, meist ungern.",
+    "zh": "被迫做某事，多为不情愿。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "doer",
+       "de": "Ausführende",
+       "zh": "动作者"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "who forces",
+       "de": "wer zwingt",
+       "zh": "强迫者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "V-causative-passive",
+       "de": "Kausativpassiv",
+       "zh": "使役被动形"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "ichidan",
+       "de": "ichidan",
+       "zh": "一段"
+      }
+     },
+     {
+      "tl": "させられる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "godan verb, a-row",
+       "de": "godan-Verb, a-Stufe",
+       "zh": "五段动词あ段"
+      }
+     },
+     {
+      "tl": "せられる"
+     }
+    ],
+    [
+     {
+      "tl": "する→させられる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Godan verbs often shorten to される: 習わされる",
+     "de": "godan-Verben oft verkürzt zu される: 習わされる",
+     "zh": "五段动词常缩为される：習わされる"
+    },
+    {
+     "en": "Verbs ending in す do not shorten: 話させられる",
+     "de": "Verben auf す werden nicht verkürzt: 話させられる",
+     "zh": "す结尾的动词不缩略：話させられる"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF247#1",
+     "tl": "調達先の都合で、また書類を提出させられました。",
+     "tr": {
+      "en": "Because of the supplier's circumstances, we were made to submit the documents again.",
+      "de": "Wegen des Lieferanten mussten wir die Unterlagen schon wieder einreichen.",
+      "zh": "因为供应商那边的原因，我们又被要求提交了一次资料。"
+     },
+     "clip": "47256fba5bb6e92e761fe229a13f3de3"
+    },
+    {
+     "ctx": "ja.gram.GF247#3",
+     "tl": "研修では、全員の前で自己紹介をさせられ、緊張いたしました。",
+     "tr": {
+      "en": "In the training, I was made to introduce myself in front of everyone and felt very nervous.",
+      "de": "Im Training musste ich mich vor allen vorstellen und war sehr nervös.",
+      "zh": "培训时，我被要求在所有人面前做自我介绍，非常紧张。"
+     },
+     "clip": "cf371d04147b6df1f8b3ccd66e1e0c2f"
+    },
+    {
+     "ctx": "ja.gram.GF247#4",
+     "tl": "子どものころ、その食堂で嫌いなピーマンを食べさせられた。",
+     "tr": {
+      "en": "As a child, I was made to eat green peppers, which I hated, at that diner.",
+      "de": "Als Kind musste ich in diesem Lokal Paprika essen, die ich nicht mochte.",
+      "zh": "小时候在那家食堂，我被逼着吃了讨厌的青椒。"
+     },
+     "clip": "8f322272105bd4f046f7a2f0567000af"
+    }
+   ],
+   "match": [
+    "させられ",
+    "わされ"
+   ],
+   "mistake": {
+    "wrong": "嫌いなピーマンを食べさされた。",
+    "right": "嫌いなピーマンを食べさせられた。",
+    "why": {
+     "en": "食べる is ichidan, so it cannot shorten: 食べさせられる.",
+     "de": "食べる ist ichidan und wird nicht verkürzt: 食べさせられる.",
+     "zh": "食べる是一段动词，不能缩略：食べさせられる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF241",
+    "label": "使役形",
+    "text": {
+     "en": "させる: you make someone do it. させられる: someone makes you.",
+     "de": "させる: Du lässt andere. させられる: Andere lassen dich.",
+     "zh": "させる是让别人做；させられる是被别人逼着做。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G262",
+   "label": "〜(さ)せられる (at work)",
+   "gist": {
+    "en": "Complain that someone made you do it.",
+    "de": "Sich beklagen, dass man etwas tun musste.",
+    "zh": "抱怨自己被迫做某事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "boss etc.",
+       "de": "Chef usw.",
+       "zh": "上司等"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "task",
+       "de": "Aufgabe",
+       "zh": "任务"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "tl": "させられる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "する-type noun",
+       "de": "Nomen für する",
+       "zh": "する名词"
+      }
+     },
+     {
+      "tl": "をさせられる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With noun + する: 掃除をさせられた",
+     "de": "Bei Nomen mit する: 掃除をさせられた",
+     "zh": "名词＋する的动词：掃除をさせられた"
+    },
+    {
+     "en": "The task keeps を; the one who forced you takes に",
+     "de": "Die Aufgabe behält を; wer zwingt, steht mit に",
+     "zh": "任务用を，强迫者用に"
+    },
+    {
+     "en": "For neutral work orders, say 担当することになった",
+     "de": "Für neutrale Aufträge: 担当することになった",
+     "zh": "中性地说工作安排，可用担当することになった"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G262#1",
+     "tl": "日曜日なのに、朝から部屋の掃除をさせられました。",
+     "tr": {
+      "en": "Even though it was Sunday, I was made to clean my room from the morning.",
+      "de": "Obwohl Sonntag war, musste ich schon morgens mein Zimmer aufräumen.",
+      "zh": "明明是星期天，却从早上就被逼着打扫房间。"
+     },
+     "clip": "5ecdb49a60a29582c441a384443fe883"
+    },
+    {
+     "ctx": "ja.gram.G262#2",
+     "tl": "昨日の飲み会で、みんなの前でスピーチをさせられたよ。",
+     "tr": {
+      "en": "At yesterday's drinks I was made to give a speech in front of everyone.",
+      "de": "Beim Umtrunk gestern musste ich vor allen eine Rede halten.",
+      "zh": "昨天的聚会上，我被迫在大家面前讲话了。"
+     },
+     "clip": "6400368b968c18c22564a3d61144052f"
+    },
+    {
+     "ctx": "ja.gram.G262#4",
+     "tl": "組み立て説明書が分かりにくくて、何度もやり直しをさせられました。",
+     "tr": {
+      "en": "The assembly instructions were hard to follow, so I was forced to redo it again and again.",
+      "de": "Die Montageanleitung war schwer verständlich, sodass ich immer wieder von vorn anfangen musste.",
+      "zh": "组装说明书很难看懂，害得我重做了好几次。"
+     },
+     "clip": "3b1afcf55a461bdb49f2a367dc334c09"
+    }
+   ],
+   "match": [
+    "させられ"
+   ],
+   "mistake": {
+    "wrong": "上司に残業させれた。",
+    "right": "上司に残業させられた。",
+    "why": {
+     "en": "The form is させられる; ら cannot be left out.",
+     "de": "Die Form heißt させられる; ら darf nicht fehlen.",
+     "zh": "形式是させられる，ら不能省略。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G263",
+    "label": "させていただく",
+    "text": {
+     "en": "させられる: you did not want to. させていただく: you are grateful to be allowed.",
+     "de": "させられる: Du wolltest nicht. させていただく: Du darfst, dankbar.",
+     "zh": "させられる是不情愿；させていただく是承蒙允许。"
+    }
+   },
+   "note": {
+    "en": "To a customer or superior this form sounds like a complaint; choose it only if you mean one.",
+    "de": "Gegenüber Kunden oder Vorgesetzten klingt die Form wie eine Klage.",
+    "zh": "对客户或上级用此形听起来像抱怨，除非本意如此。"
+   }
+  },
+  {
+   "unit": "ja.gram.KG-A",
+   "label": "尊敬・謙譲・丁寧",
+   "gist": {
+    "en": "Choose keigo by asking who is inside your group and who is not.",
+    "de": "Keigo danach wählen, wer zur eigenen Gruppe gehört.",
+    "zh": "按“内外关系”选择敬语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "outsider’s action",
+       "de": "Handlung Außenstehender",
+       "zh": "外人的动作"
+      }
+     },
+     {
+      "tl": "→ 尊敬語"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "your side’s action",
+       "de": "eigene Seite",
+       "zh": "我方的动作"
+      }
+     },
+     {
+      "tl": "→ 謙譲語"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "any listener",
+       "de": "jedes Gegenüber",
+       "zh": "任何听者"
+      }
+     },
+     {
+      "tl": "→ です・ます"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "To outsiders, your own boss counts as your side",
+     "de": "Gegenüber Externen zählt der eigene Chef zur eigenen Seite",
+     "zh": "对外时，自己的上司算“我方”"
+    },
+    {
+     "en": "謙譲語 I lowers you toward a person (伺う); II is just modest (参る)",
+     "de": "謙譲語 I senkt dich gegenüber jemandem (伺う); II ist nur bescheiden (参る)",
+     "zh": "谦让语I对特定对象自谦（伺う）；II只是郑重（参る）"
+    },
+    {
+     "en": "美化語 softens words: お茶, お料理",
+     "de": "美化語 verschönert Wörter: お茶, お料理",
+     "zh": "美化语使词语文雅：お茶、お料理"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "部長の田中は、ただいま席を外しております。",
+     "tr": {
+      "en": "Our department head Tanaka is away from his desk at the moment.",
+      "de": "Unser Abteilungsleiter Tanaka ist gerade nicht am Platz.",
+      "zh": "我们部长田中现在不在座位上。"
+     }
+    },
+    {
+     "tl": "お客様は三時ごろいらっしゃいます。",
+     "tr": {
+      "en": "The customer will arrive around three.",
+      "de": "Die Kundin kommt gegen drei Uhr.",
+      "zh": "客户三点左右到。"
+     }
+    },
+    {
+     "tl": "明日の十時に、私が御社へ伺います。",
+     "tr": {
+      "en": "I will call at your company at ten tomorrow.",
+      "de": "Ich komme morgen um zehn zu Ihrer Firma.",
+      "zh": "我明天十点去贵公司拜访。"
+     }
+    }
+   ],
+   "match": [
+    "おります",
+    "いらっしゃ",
+    "伺"
+   ],
+   "mistake": {
+    "wrong": "（社外の人に）田中部長は席を外していらっしゃいます。",
+    "right": "（社外の人に）部長の田中は席を外しております。",
+    "why": {
+     "en": "To outsiders, lower your own boss: plain name, no title after it, おる.",
+     "de": "Nach außen wird der eigene Chef gesenkt: Name ohne Titelanhang, おる.",
+     "zh": "对外要自谦上司：直呼其姓，不加职称后缀，用おる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.KG-B",
+    "label": "特別な動詞",
+    "text": {
+     "en": "This point is who is raised; the next one is which verbs do it.",
+     "de": "Hier geht es darum, wen man erhöht; dort, mit welchen Verben.",
+     "zh": "这一点讲抬高谁；下一点讲用哪些动词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G263",
+   "label": "〜(さ)せていただく",
+   "gist": {
+    "en": "A humble “let me” or “we will”, common in business.",
+    "de": "Ein demütiges „ich darf / wir werden“, im Geschäft üblich.",
+    "zh": "商务中常用的自谦说法：请允许我做。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "causative て-form",
+       "de": "Kausativ in て-Form",
+       "zh": "使役て形"
+      }
+     },
+     {
+      "tl": "いただきます"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Your action that affects the listener: 欠席させていただきます",
+     "de": "Eigene Handlung, die andere betrifft: 欠席させていただきます",
+     "zh": "影响对方的自身行为：欠席させていただきます"
+    },
+    {
+     "en": "Implies permission or a favour received",
+     "de": "Setzt Erlaubnis oder Gefälligkeit voraus",
+     "zh": "隐含得到许可或受惠"
+    },
+    {
+     "en": "Godan verbs take せて: 帰らせて, not 帰らさせて",
+     "de": "godan-Verben mit せて: 帰らせて, nicht 帰らさせて",
+     "zh": "五段动词用せて：帰らせて，非帰らさせて"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G263#1",
+     "tl": "出張の最終日、私は先方の工場を見学させていただきました。",
+     "tr": {
+      "en": "On the last day of the business trip, I was kindly allowed to tour our partner's factory.",
+      "de": "Am letzten Tag der Geschäftsreise durfte ich die Fabrik unseres Geschäftspartners besichtigen.",
+      "zh": "出差的最后一天，我有幸参观了对方的工厂。"
+     },
+     "clip": "eaed6061bb2f44855f64c7503dd8ecbf"
+    },
+    {
+     "ctx": "ja.gram.G263#4",
+     "tl": "次回の集まりは、都合により欠席させていただきます。",
+     "tr": {
+      "en": "Due to prior commitments, I will have to miss the next meeting.",
+      "de": "Aus terminlichen Gründen muss ich beim nächsten Treffen leider fehlen.",
+      "zh": "下次聚会因故我将请假缺席。"
+     },
+     "clip": "41865e51b921edde4d36fda59596b0f9"
+    },
+    {
+     "ctx": "ja.gram.G263#5",
+     "tl": "資料を拝見しまして、来週改めてご連絡させていただきます。",
+     "tr": {
+      "en": "I will look over the documents and get back to you next week.",
+      "de": "Ich sehe mir die Unterlagen an und melde mich nächste Woche erneut bei Ihnen.",
+      "zh": "我看过资料后，下周再与您联系。"
+     },
+     "clip": "2eff8f80ac999fa71c3c9ba49bce2465"
+    }
+   ],
+   "match": [
+    "(さ)?せていただ"
+   ],
+   "mistake": {
+    "wrong": "本日は早めに帰らさせていただきます。",
+    "right": "本日は早めに帰らせていただきます。",
+    "why": {
+     "en": "帰る is godan: add せる only, without an extra さ.",
+     "de": "帰る ist godan: nur せる, ohne zusätzliches さ.",
+     "zh": "帰る是五段动词，只加せる，不加多余的さ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF242",
+    "label": "させてもらう",
+    "text": {
+     "en": "させてもらう is the less humble version, for colleagues you know.",
+     "de": "させてもらう ist weniger demütig, für vertraute Kollegen.",
+     "zh": "させてもらう自谦程度较低，用于熟悉的同事。"
+    }
+   },
+   "note": {
+    "en": "Overuse sounds stiff. Where no permission is needed, いたします is enough.",
+    "de": "Zu häufig klingt es gestelzt. Ohne nötige Erlaubnis reicht いたします.",
+    "zh": "用得太多显得生硬；无需许可时用いたします即可。"
+   }
+  },
+  {
+   "unit": "ja.gram.KG-B",
+   "label": "召し上がる ⇔ いただく",
+   "gist": {
+    "en": "Common verbs have their own honorific and humble forms.",
+    "de": "Häufige Verben haben eigene Ehr- und Demutsformen.",
+    "zh": "常用动词有专门的尊敬语和谦让语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "言う: おっしゃる / 申す"
+     }
+    ],
+    [
+     {
+      "tl": "行く: いらっしゃる / 参る・伺う"
+     }
+    ],
+    [
+     {
+      "tl": "食べる: 召し上がる / いただく"
+     }
+    ],
+    [
+     {
+      "tl": "する: なさる / いたす"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "First form in each row: for the other person",
+     "de": "Die erste Form jeder Zeile: für die andere Person",
+     "zh": "每行前一个：用于对方"
+    },
+    {
+     "en": "Form after the slash: for yourself and your side",
+     "de": "Die Form nach dem Strich: für dich und deine Seite",
+     "zh": "斜线后的：用于自己和我方"
+    },
+    {
+     "en": "Another pair, for seeing: ご覧になる / 拝見する",
+     "de": "Ein weiteres Paar für „sehen“: ご覧になる / 拝見する",
+     "zh": "另一对，表示“看”：ご覧になる／拝見する"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "先生は何を召し上がりますか。",
+     "tr": {
+      "en": "What would you like to eat, professor?",
+      "de": "Was möchten Sie essen, Frau Professor?",
+      "zh": "老师，您想吃什么？"
+     }
+    },
+    {
+     "tl": "私は山本と申します。",
+     "tr": {
+      "en": "My name is Yamamoto.",
+      "de": "Ich heiße Yamamoto.",
+      "zh": "我姓山本。"
+     }
+    },
+    {
+     "tl": "お送りいただいた資料を拝見しました。",
+     "tr": {
+      "en": "I have looked at the materials you sent.",
+      "de": "Ich habe die von Ihnen gesendeten Unterlagen angesehen.",
+      "zh": "您发来的资料我已经拜读了。"
+     }
+    }
+   ],
+   "match": [
+    "召し上が",
+    "申します",
+    "拝見",
+    "いただ"
+   ],
+   "mistake": {
+    "wrong": "先生は何をいただきますか。",
+    "right": "先生は何を召し上がりますか。",
+    "why": {
+     "en": "いただく lowers the eater; for your teacher use 召し上がる.",
+     "de": "いただく senkt die essende Person; für die Lehrerin: 召し上がる.",
+     "zh": "いただく是自谦；说老师吃用召し上がる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF244",
+    "label": "お〜になる",
+    "text": {
+     "en": "Where a special verb exists, it replaces お〜になる.",
+     "de": "Wo es ein eigenes Verb gibt, ersetzt es お〜になる.",
+     "zh": "有专用动词时，代替お〜になる。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G264",
+   "label": "迷惑の受身 (work)",
+   "gist": {
+    "en": "Report what others did that caused you trouble.",
+    "de": "Berichten, was andere taten und dir schadete.",
+    "zh": "说明别人的行为给自己造成的麻烦。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "who",
+       "de": "wer",
+       "zh": "谁"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "V-passive",
+       "de": "Passivform",
+       "zh": "被动形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Keeps the thing with を: 商品を売られた",
+     "de": "Die Sache bleibt mit を: 商品を売られた",
+     "zh": "事物仍用を：商品を売られた"
+    },
+    {
+     "en": "In reports and complaints: 発注を取り消された",
+     "de": "In Berichten und Beschwerden: 発注を取り消された",
+     "zh": "用于报告、投诉：発注を取り消された"
+    },
+    {
+     "en": "Intransitive too: ベテランに辞められた",
+     "de": "Auch intransitiv: ベテランに辞められた",
+     "zh": "自动词也可：ベテランに辞められた"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G264#1",
+     "tl": "予約していた商品をほかの客に売られてしまい、大変困っております。",
+     "tr": {
+      "en": "The item I had reserved was sold to another customer, which has put me in a very difficult position.",
+      "de": "Der Artikel, den ich reserviert hatte, wurde an einen anderen Kunden verkauft, was mich in große Schwierigkeiten bringt.",
+      "zh": "我预订的商品被卖给了别的顾客，让我非常为难。"
+     },
+     "clip": "07850f5c5493dcdfaf651a85891c80b6"
+    },
+    {
+     "ctx": "ja.gram.G264#4",
+     "tl": "先方に急に発注を取り消されまして、在庫を抱える形になりました。",
+     "tr": {
+      "en": "The client suddenly cancelled their order, leaving us stuck with the stock.",
+      "de": "Der Kunde hat seine Bestellung plötzlich storniert, und wir sitzen nun auf dem Lagerbestand.",
+      "zh": "对方突然取消了订单，我们只好背上了库存。"
+     },
+     "clip": "2ab14035c2bb7c111cc76d6602cf2ad2"
+    },
+    {
+     "ctx": "ja.gram.G264#5",
+     "tl": "ベテランの作業員に辞められて、工程が回らなくて困っています。",
+     "tr": {
+      "en": "An experienced worker quit on us, and now we're struggling to keep the process running.",
+      "de": "Ein erfahrener Arbeiter hat gekündigt, und jetzt kommen wir mit dem Prozess nicht hinterher.",
+      "zh": "老员工辞职了，工序运转不过来，我们很头疼。"
+     },
+     "clip": "c3d79885ac176607585064110426b042"
+    }
+   ],
+   "match": [
+    "(売られ|消され|辞められ|吸われ)"
+   ],
+   "mistake": {
+    "wrong": "隣の人にたばこを吸って困った。",
+    "right": "隣の人にたばこを吸われて困った。",
+    "why": {
+     "en": "Smoke from someone else troubles you: use the passive 吸われて.",
+     "de": "Fremder Rauch stört dich: Hier braucht es das Passiv 吸われて.",
+     "zh": "别人抽烟让自己受害，要用被动吸われて。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G267",
+    "label": "てもらう",
+    "text": {
+     "en": "もらう: their action helps you. 迷惑の受身: it harms you.",
+     "de": "もらう: Die Handlung hilft dir. 迷惑の受身: Sie schadet dir.",
+     "zh": "てもらう：对方行为对你有益；受害被动：对你不利。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G267",
+   "label": "〜てもらう / 〜ていただく",
+   "gist": {
+    "en": "Get someone to do something for you.",
+    "de": "Jemanden etwas für sich tun lassen.",
+    "zh": "请别人为自己做事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "helper",
+       "de": "Helfer",
+       "zh": "帮忙者"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "もらう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "いただけますか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The subject receives the help; often it was asked for",
+     "de": "Das Subjekt empfängt die Hilfe; oft erbeten",
+     "zh": "主语受益，常是主动请求的"
+    },
+    {
+     "en": "Polite request: 確認していただけますか",
+     "de": "Höfliche Bitte: 確認していただけますか",
+     "zh": "礼貌请求：確認していただけますか"
+    },
+    {
+     "en": "Thanks in writing: 教えていただき、ありがとうございました",
+     "de": "Schriftlicher Dank: 教えていただき、ありがとうございました",
+     "zh": "书面致谢：教えていただき、ありがとうございました"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G267#2",
+     "tl": "調達先に頼んで、納期を一週間早めてもらった。",
+     "tr": {
+      "en": "I asked the supplier and had them move the delivery date up by a week.",
+      "de": "Ich bat den Lieferanten, den Liefertermin um eine Woche vorzuziehen, und er tat es.",
+      "zh": "我拜托供应商把交货期提前了一周。"
+     },
+     "clip": "1916c7ec083a95e87d4f684d0f9365dd"
+    },
+    {
+     "ctx": "ja.gram.G267#3",
+     "tl": "品質管理の専門家に、工場を見てもらったらしいよ。",
+     "tr": {
+      "en": "Apparently they had a quality control expert look at the factory.",
+      "de": "Angeblich haben sie einen Qualitätsexperten die Fabrik begutachten lassen.",
+      "zh": "听说他们请了品质管理专家来看工厂。"
+     },
+     "clip": "4d866fb9813d441e405fcfdd09a73ec7"
+    },
+    {
+     "ctx": "ja.gram.G267#5",
+     "tl": "店員さんに頼んで、写真を撮ってもらいました。",
+     "tr": {
+      "en": "I asked a staff member to take a photo for us.",
+      "de": "Ich habe einen Kellner gebeten, ein Foto von uns zu machen.",
+      "zh": "我请店员帮忙拍了照片。"
+     },
+     "clip": "ae08dc6533f7d5d350ce27616766fdb5"
+    }
+   ],
+   "match": [
+    "(て|で)(もら|いただ)"
+   ],
+   "mistake": {
+    "wrong": "私は先輩が資料を見てもらった。",
+    "right": "私は先輩に資料を見てもらった。",
+    "why": {
+     "en": "With もらう the helper takes に, not が.",
+     "de": "Bei もらう steht die helfende Person mit に, nicht が.",
+     "zh": "もらう句中帮忙者用に，不用が。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF235",
+    "label": "てくれる",
+    "text": {
+     "en": "てくれる: the helper is the subject. てもらう: the receiver is.",
+     "de": "てくれる: Die helfende Person ist Subjekt. てもらう: die empfangende.",
+     "zh": "てくれる主语是帮忙者；てもらう主语是受益者。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GP02",
+   "label": "視点の統一",
+   "gist": {
+    "en": "Keep the same “I” as subject through a story.",
+    "de": "Beim Erzählen dieselbe Perspektive als Subjekt halten.",
+    "zh": "叙述时保持同一视角（主语不变）。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "（私は）"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "某人"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "V-passive",
+       "de": "Passiv",
+       "zh": "被动形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "（私は）"
+     },
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "某人"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "V-て",
+       "de": "Verb-て",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "もらった"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "某人"
+      }
+     },
+     {
+      "tl": "が"
+     },
+     {
+      "slot": {
+       "en": "V-て",
+       "de": "Verb-て",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "くれた"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Something done to you: passive, 道を聞かれた",
+     "de": "Etwas widerfährt dir: Passiv, 道を聞かれた",
+     "zh": "别人对我做：用被动，道を聞かれた"
+    },
+    {
+     "en": "A favour: てくれた or てもらった",
+     "de": "Ein Gefallen: てくれた oder てもらった",
+     "zh": "受到帮助：てくれた或てもらった"
+    },
+    {
+     "en": "This avoids jumping between 私は and 知らない人は",
+     "de": "So springt man nicht zwischen 私は und anderen",
+     "zh": "避免在“我”和“别人”之间来回换主语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GP02#2",
+     "tl": "店員さんにサイズを測ってもらったから、ぴったりだったよ。",
+     "tr": {
+      "en": "I had the shop assistant measure my size, so it fit perfectly.",
+      "de": "Ich habe mich von der Verkäuferin vermessen lassen, deshalb passte es perfekt.",
+      "zh": "我请店员帮我量了尺寸，所以非常合身。"
+     },
+     "clip": "6633e17a50056769b47d8948ba64f965"
+    },
+    {
+     "ctx": "ja.gram.GP02#3",
+     "tl": "配送担当者は、受取人に到着の遅れを厳しく注意された。",
+     "tr": {
+      "en": "The delivery driver was sharply told off by the recipient for the late arrival.",
+      "de": "Der Zusteller wurde vom Empfänger wegen der Verspätung scharf zurechtgewiesen.",
+      "zh": "配送员因为送达延误被收件人严厉地批评了。"
+     },
+     "clip": "abb2f005fe6d275a7f06a49e8f7df10c"
+    },
+    {
+     "ctx": "ja.gram.GP02#5",
+     "tl": "出張先で、取引先の人が駅まで車で送ってくれたんだ。",
+     "tr": {
+      "en": "On the business trip, someone from the client drove me to the station.",
+      "de": "Auf der Dienstreise hat mich jemand vom Geschäftspartner zum Bahnhof gefahren.",
+      "zh": "出差时，客户那边的人开车把我送到了车站。"
+     },
+     "clip": "d142a234ed11a29b43f12fe869233eea"
+    }
+   ],
+   "match": [
+    "もらった",
+    "され",
+    "かれ",
+    "くれた"
+   ],
+   "mistake": {
+    "wrong": "駅で知らない人が私に道を聞いて、私は地図を見せた。",
+    "right": "駅で知らない人に道を聞かれて、地図を見せた。",
+    "why": {
+     "en": "Understandable but jumpy: the passive keeps you as the subject.",
+     "de": "Verständlich, aber sprunghaft: Mit Passiv bleibst du das Subjekt.",
+     "zh": "意思能懂，但主语来回跳；用被动保持以自己为主语。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF238",
+    "label": "受身形",
+    "text": {
+     "en": "The passive form is the tool; here the aim is a steady viewpoint.",
+     "de": "Das Passiv ist das Werkzeug; das Ziel ist eine stabile Perspektive.",
+     "zh": "被动形是工具，这里的目的是视角一致。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.KG-C",
+   "label": "二重敬語に注意",
+   "gist": {
+    "en": "Build one polite form, not two on top of each other.",
+    "de": "Eine Höflichkeitsform bilden, nicht zwei übereinander.",
+    "zh": "敬语用一次就好，不要叠加。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "おっしゃる"
+     },
+     {
+      "tl": "✕ おっしゃられる"
+     }
+    ],
+    [
+     {
+      "tl": "お帰りになる"
+     },
+     {
+      "tl": "✕ お帰りになられる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A special honorific verb needs no extra られる",
+     "de": "Ein eigenes Ehrverb braucht kein られる",
+     "zh": "专用尊敬动词无需再加られる"
+    },
+    {
+     "en": "Never use humble forms for the customer",
+     "de": "Für Kunden nie Demutsformen",
+     "zh": "客户的动作绝不用谦让语"
+    },
+    {
+     "en": "お〜する is for your action, お〜になる for theirs",
+     "de": "お〜する für dich, お〜になる für die anderen",
+     "zh": "お〜する说自己，お〜になる说对方"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "社長がおっしゃいました。",
+     "tr": {
+      "en": "The president said so.",
+      "de": "Der Präsident hat es gesagt.",
+      "zh": "社长这么说了。"
+     }
+    },
+    {
+     "tl": "お客様はもうお帰りになりました。",
+     "tr": {
+      "en": "The customer has already left.",
+      "de": "Der Kunde ist schon gegangen.",
+      "zh": "客人已经回去了。"
+     }
+    },
+    {
+     "tl": "こちらの書類は、私がお預かりします。",
+     "tr": {
+      "en": "I will take care of these documents.",
+      "de": "Diese Unterlagen nehme ich an mich.",
+      "zh": "这些文件由我保管。"
+     }
+    }
+   ],
+   "match": [
+    "おっしゃい",
+    "お帰りになり",
+    "お預かりし"
+   ],
+   "mistake": {
+    "wrong": "社長がおっしゃられました。",
+    "right": "社長がおっしゃいました。",
+    "why": {
+     "en": "おっしゃる is already honorific; adding られる doubles it.",
+     "de": "おっしゃる ist schon ehrend; られる verdoppelt das.",
+     "zh": "おっしゃる本身已是尊敬语，再加られる就重复了。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G263",
+    "label": "させていただく",
+    "text": {
+     "en": "させていただく is not double, but often used where いたします is enough.",
+     "de": "させていただく ist nicht doppelt, aber oft reicht いたします.",
+     "zh": "させていただく不算二重敬语，但常可用いたします代替。"
+    }
+   },
+   "note": {
+    "en": "Some doubled forms are widely accepted, such as お召し上がりになる.",
+    "de": "Manche Doppelformen sind allgemein akzeptiert, etwa お召し上がりになる.",
+    "zh": "有些二重敬语已被普遍接受，如お召し上がりになる。"
+   }
+  },
+  {
+   "unit": "ja.gram.G269",
+   "label": "〜ようになる / 〜ことになる",
+   "gist": {
+    "en": "A gradual change, or something that has been decided.",
+    "de": "Allmählicher Wandel oder etwas Beschlossenes.",
+    "zh": "逐渐的变化，或已经定下的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "dictionary / potential",
+       "de": "Grund-/Potentialform",
+       "zh": "辞书形／可能形"
+      }
+     },
+     {
+      "tl": "ようになる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "dictionary / ない form",
+       "de": "Grundform / ない-Form",
+       "zh": "辞书形／ない形"
+      }
+     },
+     {
+      "tl": "ことになる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ようになる: you now do or can do what you did not",
+     "de": "ようになる: jetzt tut oder kann man, was vorher nicht ging",
+     "zh": "ようになる：以前不做、不会的，现在做了、会了"
+    },
+    {
+     "en": "ことになる: a decision made by others or circumstances",
+     "de": "ことになる: Entscheidung anderer oder der Umstände",
+     "zh": "ことになる：他人或情况做出的决定"
+    },
+    {
+     "en": "Your own decision is ことにする",
+     "de": "Die eigene Entscheidung ist ことにする",
+     "zh": "自己决定用ことにする"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G269#1",
+     "tl": "このアプリを使ってから、毎日料理するようになりました。",
+     "tr": {
+      "en": "Since I started using this app, I have come to cook every day.",
+      "de": "Seit ich diese App benutze, koche ich jeden Tag.",
+      "zh": "用了这个应用以后，我变得每天都做饭了。"
+     },
+     "clip": "35c124c9d5d14f098a9a23bba912bf58"
+    },
+    {
+     "ctx": "ja.gram.G269#2",
+     "tl": "来月から、土曜日も配送することになったんだ。",
+     "tr": {
+      "en": "It's been decided that from next month we deliver on Saturdays too.",
+      "de": "Es wurde beschlossen, dass wir ab nächstem Monat auch samstags liefern.",
+      "zh": "已经决定从下个月起星期六也要配送了。"
+     },
+     "clip": "f5c6cdce2e828b38e6f62346573c577e"
+    },
+    {
+     "ctx": "ja.gram.G269#4",
+     "tl": "来週から、九州の工場へ出張することになりました。",
+     "tr": {
+      "en": "It's been arranged that I will go on a business trip to the factory in Kyushu from next week.",
+      "de": "Es wurde entschieden, dass ich ab nächster Woche zur Fabrik in Kyushu reise.",
+      "zh": "已经决定从下周起我要去九州的工厂出差。"
+     },
+     "clip": "ec09ef26c2ac91cbbb189d52c8cbc348"
+    }
+   ],
+   "match": [
+    "ようにな",
+    "ことにな"
+   ],
+   "mistake": {
+    "wrong": "話し合いの結果、来週の会議は中止するようになりました。",
+    "right": "話し合いの結果、来週の会議は中止することになりました。",
+    "why": {
+     "en": "A one-off decision is ことになる; ようになる is a gradual change.",
+     "de": "Ein einmaliger Beschluss ist ことになる; ようになる ist allmählicher Wandel.",
+     "zh": "一次性的决定用ことになる；ようになる表示逐渐变化。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G268",
+    "label": "てくる",
+    "text": {
+     "en": "てくる stresses the path up to now; ようになる the new state reached.",
+     "de": "てくる betont den Weg bis jetzt; ようになる den erreichten Zustand.",
+     "zh": "てくる强调到现在的过程；ようになる强调达到的新状态。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G270",
+   "label": "〜てしまう (regret, fault)",
+   "gist": {
+    "en": "Admit a slip or a loss that cannot be undone easily.",
+    "de": "Ein Versehen oder einen Verlust eingestehen.",
+    "zh": "承认难以挽回的失误或损失。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "しまいました"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Owning up to a mistake: 送ってしまった",
+     "de": "Einen Fehler zugeben: 送ってしまった",
+     "zh": "坦白自己的失误：送ってしまった"
+    },
+    {
+     "en": "Unwanted impulse: つい買ってしまった",
+     "de": "Ungewollter Impuls: つい買ってしまった",
+     "zh": "忍不住：つい買ってしまった"
+    },
+    {
+     "en": "In reports it shows you regret it",
+     "de": "In Berichten zeigt es Bedauern",
+     "zh": "在报告中表达歉意、遗憾"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G270#1",
+     "tl": "セールでつい、いらない服まで買ってしまった。",
+     "tr": {
+      "en": "At the sale, I ended up buying clothes I didn't even need.",
+      "de": "Im Ausverkauf habe ich dummerweise auch Kleidung gekauft, die ich nicht brauche.",
+      "zh": "打折时一不小心连不需要的衣服都买了。"
+     },
+     "clip": "346486a8246abee62b53ca389c4fcefc"
+    },
+    {
+     "ctx": "ja.gram.G270#4",
+     "tl": "あっ、発注書を違う会社に送ってしまった！",
+     "tr": {
+      "en": "Oh no, I sent the purchase order to the wrong company!",
+      "de": "Oh nein, ich habe die Bestellung an die falsche Firma geschickt!",
+      "zh": "啊，我把订单发给别的公司了！"
+     },
+     "clip": "c3733d1b4306c5bbbb5f9cef88f20370"
+    },
+    {
+     "ctx": "ja.gram.G270#7",
+     "tl": "電車の中に、傘を忘れてしまいました。",
+     "tr": {
+      "en": "I ended up leaving my umbrella on the train.",
+      "de": "Ich habe meinen Schirm im Zug liegen lassen.",
+      "zh": "我把伞忘在电车上了。"
+     },
+     "clip": "cd6e8a9846db4a8aac58461f87eb9a02"
+    }
+   ],
+   "match": [
+    "てしま",
+    "でしま"
+   ],
+   "mistake": {
+    "wrong": "すみません、大事な書類をなくしておきました。",
+    "right": "すみません、大事な書類をなくしてしまいました。",
+    "why": {
+     "en": "ておく means on purpose and in advance; an accident takes てしまう.",
+     "de": "ておく heißt absichtlich und vorab; ein Versehen braucht てしまう.",
+     "zh": "ておく是有意事先做；失误要用てしまう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G265",
+    "label": "ておく",
+    "text": {
+     "en": "ておく prepares for what comes; てしまう looks back at what is done.",
+     "de": "ておく bereitet Künftiges vor; てしまう blickt auf Geschehenes.",
+     "zh": "ておく为将来做准备；てしまう回看已发生的事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G265",
+   "label": "ておく (work routine)",
+   "gist": {
+    "en": "Say you will take care of it in advance.",
+    "de": "Ankündigen, dass man etwas vorab erledigt.",
+    "zh": "表示事先把事办好。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "お"
+     },
+     {
+      "slot": {
+       "en": "verb stem",
+       "de": "Verbstamm",
+       "zh": "动词连用形"
+      }
+     },
+     {
+      "tl": "しておきます"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "おきます / おいてください"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Offering to handle it: 伝えておきますね",
+     "de": "Anbieten, es zu erledigen: 伝えておきますね",
+     "zh": "主动表示会办：伝えておきますね"
+    },
+    {
+     "en": "Asking someone to have it ready: 〜ておいて",
+     "de": "Darum bitten, es bereitzuhalten: 〜ておいて",
+     "zh": "请对方提前备好：〜ておいて"
+    },
+    {
+     "en": "Humble, to a customer: お送りしておきます",
+     "de": "Demütig gegenüber Kunden: お送りしておきます",
+     "zh": "对客户自谦：お送りしておきます"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G265#2",
+     "tl": "試飲会の前に、お湯を少し冷ましておきました。",
+     "tr": {
+      "en": "Before the tasting, I let the hot water cool a little beforehand.",
+      "de": "Vor der Verkostung habe ich das heiße Wasser schon etwas abkühlen lassen.",
+      "zh": "品茶会之前，我先把热水稍微晾凉了。"
+     },
+     "clip": "a795e5e3627c538b3d34b47395acaa95"
+    },
+    {
+     "ctx": "ja.gram.G265#3",
+     "tl": "出張の前に、駅の近くのホテルを予約しておいたよ。",
+     "tr": {
+      "en": "Before the business trip I booked a hotel near the station in advance.",
+      "de": "Vor der Dienstreise habe ich schon ein Hotel in Bahnhofsnähe gebucht.",
+      "zh": "出差前我已经预订好了车站附近的酒店。"
+     },
+     "clip": "b9c372cb4c0c40c72bd804d92382e2bf"
+    },
+    {
+     "ctx": "ja.gram.G265#5",
+     "tl": "お客様の連絡先を、担当者に伝えておきますね。",
+     "tr": {
+      "en": "I'll pass the customer's contact details on to the person in charge.",
+      "de": "Ich gebe die Kontaktdaten des Kunden schon mal an den Zuständigen weiter.",
+      "zh": "我先把客户的联系方式转告给负责人。"
+     },
+     "clip": "2a048d3b950150e6e70b9b4f65b28809"
+    }
+   ],
+   "match": [
+    "てお(き|く|い)",
+    "でお(き|く|い)"
+   ],
+   "mistake": {
+    "wrong": "明日使うので、電池を充電してありてください。",
+    "right": "明日使うので、電池を充電しておいてください。",
+    "why": {
+     "en": "To ask someone to prepare, use ておいてください; てある has no request form.",
+     "de": "Für die Bitte um Vorbereitung: ておいてください; てある hat keine Bittform.",
+     "zh": "请别人提前准备用ておいてください；てある没有请求形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G266",
+    "label": "てある",
+    "text": {
+     "en": "ておく: the preparing. てある: it is already prepared.",
+     "de": "ておく: das Vorbereiten. てある: Es ist schon vorbereitet.",
+     "zh": "ておく是去准备；てある是已经准备好。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.KG-D",
+   "label": "ビジネスメールの型",
+   "gist": {
+    "en": "A business mail follows fixed slots, each with set phrases.",
+    "de": "Geschäftsmails folgen festen Bausteinen mit festen Wendungen.",
+    "zh": "商务邮件按固定结构，各有套语。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "いつもお世話になっております。"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "cushion",
+       "de": "Puffer",
+       "zh": "缓冲语"
+      }
+     },
+     {
+      "tl": "、"
+     },
+     {
+      "slot": {
+       "en": "request",
+       "de": "Bitte",
+       "zh": "请求"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "よろしくお願いいたします。"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Order: subject, addressee, greeting, your name, point, closing",
+     "de": "Reihenfolge: Betreff, Anrede, Gruß, Name, Anliegen, Schluss",
+     "zh": "顺序：标题、称呼、问候、自报、正事、结尾"
+    },
+    {
+     "en": "Cushion before a request: お忙しいところ恐れ入りますが",
+     "de": "Puffer vor der Bitte: お忙しいところ恐れ入りますが",
+     "zh": "请求前加缓冲语：お忙しいところ恐れ入りますが"
+    },
+    {
+     "en": "Refuse softly: あいにくですが、いたしかねます",
+     "de": "Sanft ablehnen: あいにくですが、いたしかねます",
+     "zh": "委婉拒绝：あいにくですが、いたしかねます"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "いつも大変お世話になっております。",
+     "tr": {
+      "en": "Thank you as always for your continued support.",
+      "de": "Vielen Dank wie immer für die gute Zusammenarbeit.",
+      "zh": "一直承蒙您的关照。"
+     }
+    },
+    {
+     "tl": "お忙しいところ恐れ入りますが、ご確認のほどよろしくお願いいたします。",
+     "tr": {
+      "en": "I am sorry to trouble you when you are busy, but please check this.",
+      "de": "Entschuldigen Sie die Störung, aber bitte prüfen Sie das.",
+      "zh": "百忙之中打扰了，烦请确认。"
+     }
+    },
+    {
+     "tl": "あいにくですが、今回はお引き受けいたしかねます。",
+     "tr": {
+      "en": "Unfortunately we are unable to accept this time.",
+      "de": "Leider können wir diesmal nicht zusagen.",
+      "zh": "很遗憾，这次我们难以接受。"
+     }
+    }
+   ],
+   "match": [
+    "お世話になって",
+    "お願いいたします",
+    "いたしかねます",
+    "恐れ入りますが"
+   ],
+   "mistake": {
+    "wrong": "こんにちは。資料を送ってください。",
+    "right": "いつもお世話になっております。お手数ですが、資料をお送りいただけますでしょうか。よろしくお願いいたします。",
+    "why": {
+     "en": "Correct Japanese, but too blunt for a partner: greet and cushion it.",
+     "de": "Korrektes Japanisch, aber für Partner zu direkt: erst grüßen, dann abfedern.",
+     "zh": "语法没错，但对客户太直白：要先问候并用缓冲语。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.KG-E",
+    "label": "電話・窓口",
+    "text": {
+     "en": "Mail uses written formulas; on the phone you use set spoken ones.",
+     "de": "Die Mail hat Schriftformeln; am Telefon gelten feste Sprechformeln.",
+     "zh": "邮件用书面套语；电话里用口头固定说法。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G266",
+   "label": "してあります (status)",
+   "gist": {
+    "en": "Report that something is done and ready.",
+    "de": "Melden, dass etwas erledigt und bereit ist.",
+    "zh": "报告事情已经办好、就绪。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Sache",
+       "zh": "事物"
+      }
+     },
+     {
+      "tl": "は / が"
+     },
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "あります"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Status reports: 予約はしてあります",
+     "de": "Statusmeldung: 予約はしてあります",
+     "zh": "汇报进度：予約はしてあります"
+    },
+    {
+     "en": "Notices you can read: 掲示板に書いてある",
+     "de": "Aushänge: 掲示板に書いてある",
+     "zh": "可看到的告示：掲示板に書いてある"
+    },
+    {
+     "en": "Reassure a customer: 用意してありますのでご安心ください",
+     "de": "Kunden beruhigen: 用意してありますのでご安心ください",
+     "zh": "让客户放心：用意してありますのでご安心ください"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G266#1",
+     "tl": "台風に備えて、窓にテープが貼ってあります。",
+     "tr": {
+      "en": "Tape has been put on the windows in preparation for the typhoon.",
+      "de": "Zur Vorbereitung auf den Taifun sind die Fenster mit Klebeband abgeklebt.",
+      "zh": "为防台风，窗户上已经贴好了胶带。"
+     },
+     "clip": "5f2064000d661049ac27084704a39ad8"
+    },
+    {
+     "ctx": "ja.gram.G266#2",
+     "tl": "ごみの出し方、掲示板に書いてあるよ。",
+     "tr": {
+      "en": "How to put out the rubbish is written on the notice board.",
+      "de": "Wie man den Müll rausstellt, steht am Schwarzen Brett.",
+      "zh": "垃圾怎么扔，公告栏上写着呢。"
+     },
+     "clip": "cc8f52c6e23a132457eae43562cdf5f6"
+    },
+    {
+     "ctx": "ja.gram.G266#3",
+     "tl": "ご注文の品は、すでに倉庫に用意してありますのでご安心ください。",
+     "tr": {
+      "en": "Your order has already been prepared in the warehouse, so please rest assured.",
+      "de": "Ihre Bestellung liegt bereits im Lager bereit, Sie können also beruhigt sein.",
+      "zh": "您订购的商品已经在仓库准备好了，请放心。"
+     },
+     "clip": "ee2be08da1b6813a83a5f0f5258d254e"
+    }
+   ],
+   "match": [
+    "てあ(り|る)"
+   ],
+   "mistake": {
+    "wrong": "エアコンはもうついてあります。",
+    "right": "エアコンはもうつけてあります。",
+    "why": {
+     "en": "てある needs the transitive つける; つく cannot take it.",
+     "de": "てある braucht das transitive つける; mit つく geht es nicht.",
+     "zh": "てある要用他动词つける，不能用つく。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G265",
+    "label": "ておく",
+    "text": {
+     "en": "Still to do: 予約しておきます. Already done: 予約してあります.",
+     "de": "Noch offen: 予約しておきます. Schon getan: 予約してあります.",
+     "zh": "还没做说予約しておきます，已经做好说予約してあります。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.KG-E",
+   "label": "電話・窓口の敬語",
+   "gist": {
+    "en": "Set phrases for calls and counters.",
+    "de": "Feste Wendungen für Telefon und Schalter.",
+    "zh": "电话与柜台的固定说法。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "お電話ありがとうございます。"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "company",
+       "de": "Firma",
+       "zh": "公司名"
+      }
+     },
+     {
+      "tl": "でございます。"
+     }
+    ],
+    [
+     {
+      "tl": "少々お待ちください。"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Answer with the company name, not もしもし",
+     "de": "Mit dem Firmennamen melden, nicht もしもし",
+     "zh": "用公司名接听，不说もしもし"
+    },
+    {
+     "en": "Take a message: 折り返しお電話いたします",
+     "de": "Nachricht aufnehmen: 折り返しお電話いたします",
+     "zh": "留言回电：折り返しお電話いたします"
+    },
+    {
+     "en": "Complaints: apologise first, 大変申し訳ございません",
+     "de": "Beschwerden: zuerst 大変申し訳ございません",
+     "zh": "处理投诉先道歉：大変申し訳ございません"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "お電話ありがとうございます。株式会社ミドリでございます。",
+     "tr": {
+      "en": "Thank you for calling. This is Midori Corporation.",
+      "de": "Danke für Ihren Anruf. Hier ist die Firma Midori.",
+      "zh": "感谢来电，这里是绿株式会社。"
+     }
+    },
+    {
+     "tl": "担当者が戻り次第、折り返しお電話いたします。",
+     "tr": {
+      "en": "We will call you back as soon as the person in charge returns.",
+      "de": "Wir rufen zurück, sobald die zuständige Person da ist.",
+      "zh": "负责人一回来就给您回电。"
+     }
+    },
+    {
+     "tl": "ご不便をおかけして、大変申し訳ございません。",
+     "tr": {
+      "en": "We are very sorry for the inconvenience.",
+      "de": "Wir entschuldigen uns sehr für die Unannehmlichkeiten.",
+      "zh": "给您添麻烦了，非常抱歉。"
+     }
+    }
+   ],
+   "match": [
+    "でございます",
+    "いたします",
+    "申し訳ございません"
+   ],
+   "mistake": {
+    "wrong": "（仕事の電話で）もしもし、株式会社ミドリです。",
+    "right": "お電話ありがとうございます。株式会社ミドリでございます。",
+    "why": {
+     "en": "At work you do not pick up with もしもし.",
+     "de": "Im Büro meldet man sich nicht mit もしもし.",
+     "zh": "工作电话接听时不说もしもし。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.KG-D",
+    "label": "メールの型",
+    "text": {
+     "en": "Mail opens with お世話になっております; a call may begin with thanks for calling.",
+     "de": "Mails beginnen mit お世話になっております; am Telefon oft mit Dank für den Anruf.",
+     "zh": "邮件以お世話になっております开头；电话常先谢来电。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G268",
+   "label": "〜てくる / 〜ていく (trend)",
+   "gist": {
+    "en": "Describe how a situation or skill has grown, or will.",
+    "de": "Beschreiben, wie sich etwas entwickelt hat oder wird.",
+    "zh": "描述情况、能力的变化趋势。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "change verb て-form",
+       "de": "Wechselverb in て-Form",
+       "zh": "变化动词て形"
+      }
+     },
+     {
+      "tl": "くる"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "change verb て-form",
+       "de": "Wechselverb in て-Form",
+       "zh": "变化动词て形"
+      }
+     },
+     {
+      "tl": "いく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Up to now: 慣れてきました",
+     "de": "Bis heute: 慣れてきました",
+     "zh": "到现在为止：慣れてきました"
+    },
+    {
+     "en": "Looking ahead from now: 増えていく",
+     "de": "Von jetzt an in die Zukunft: 増えていく",
+     "zh": "从现在往后看：増えていく"
+    },
+    {
+     "en": "Something starting to show: 咳が出てきた",
+     "de": "Etwas beginnt: 咳が出てきた",
+     "zh": "开始出现：咳が出てきた"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G268#2",
+     "tl": "使っているうちに、このかばんの良さが分かってきました。",
+     "tr": {
+      "en": "As I've used this bag, I've come to appreciate its qualities.",
+      "de": "Mit der Zeit habe ich die Vorzüge dieser Tasche schätzen gelernt.",
+      "zh": "用着用着，我渐渐体会到了这个包的好处。"
+     },
+     "clip": "96db4828658fc5ad5fb1d710e859d688"
+    },
+    {
+     "ctx": "ja.gram.G268#4",
+     "tl": "抹茶を日常的に飲む人は、今後も増えていくと見られます。",
+     "tr": {
+      "en": "The number of people drinking matcha daily is expected to keep growing.",
+      "de": "Die Zahl der Menschen, die täglich Matcha trinken, dürfte weiter steigen.",
+      "zh": "预计日常饮用抹茶的人今后还会继续增加。"
+     },
+     "clip": "d0e5d6f4df54a1d027fb3359f3395409"
+    },
+    {
+     "ctx": "ja.gram.G268#5",
+     "tl": "出張を重ねるうちに、現地の言葉にも慣れてきました。",
+     "tr": {
+      "en": "With repeated business trips, I have gradually got used to the local language.",
+      "de": "Durch die vielen Dienstreisen habe ich mich allmählich an die Landessprache gewöhnt.",
+      "zh": "经过多次出差，我渐渐习惯了当地的语言。"
+     },
+     "clip": "9d99ebfce1ba308d2c292623c1fc4b1f"
+    }
+   ],
+   "match": [
+    "て(き|く|い)",
+    "で(き|く|い)"
+   ],
+   "mistake": {
+    "wrong": "これからも利用者は増えてきたでしょう。",
+    "right": "これからも利用者は増えていくでしょう。",
+    "why": {
+     "en": "With これから, the change runs from now on: ていく.",
+     "de": "Bei これから läuft die Veränderung ab jetzt: ていく.",
+     "zh": "有これから时表示今后变化，用ていく。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G269",
+    "label": "ようになる",
+    "text": {
+     "en": "ようになる marks a new ability or habit; てくる adds that it grew gradually up to now.",
+     "de": "ようになる markiert das Neue; てくる, dass es allmählich bis jetzt wuchs.",
+     "zh": "ようになる指出现新变化；てくる强调逐渐变到现在。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G271",
+   "label": "〜てみせる",
+   "gist": {
+    "en": "Show others that you can; or vow to do it.",
+    "de": "Anderen zeigen, dass man es kann, oder es schwören.",
+    "zh": "做给别人看，或发誓一定做到。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "みせる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A firm promise: 次は必ず勝ってみせる",
+     "de": "Ein festes Versprechen: 次は必ず勝ってみせる",
+     "zh": "下决心：次は必ず勝ってみせる"
+    },
+    {
+     "en": "Demonstrate for someone: やってみせる",
+     "de": "Vormachen: やってみせる",
+     "zh": "示范给人看：やってみせる"
+    },
+    {
+     "en": "Put on a display of a feeling: 笑ってみせる",
+     "de": "Ein Gefühl vorspielen: 笑ってみせる",
+     "zh": "故意做出某种表情：笑ってみせる"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "次の試験こそ合格してみせます。",
+     "tr": {
+      "en": "Next time I will pass the exam, you'll see.",
+      "de": "Die nächste Prüfung bestehe ich, das werdet ihr sehen.",
+      "zh": "下次考试我一定要通过给你们看。"
+     }
+    },
+    {
+     "tl": "先輩は新人の前で、実際にお茶をたててみせた。",
+     "tr": {
+      "en": "The senior colleague actually whisked tea to show the newcomer how.",
+      "de": "Die erfahrene Kollegin schlug vor dem Neuling tatsächlich Tee auf, um es zu zeigen.",
+      "zh": "前辈当着新人的面实际点茶做示范。"
+     }
+    },
+    {
+     "tl": "彼女は心配をかけないように、笑ってみせた。",
+     "tr": {
+      "en": "She put on a smile so that others would not worry.",
+      "de": "Sie lächelte absichtlich, damit sich niemand sorgt.",
+      "zh": "为了不让人担心，她故意笑给大家看。"
+     }
+    }
+   ],
+   "match": [
+    "てみせ"
+   ],
+   "mistake": {
+    "wrong": "今年こそ優勝してみる。絶対に！",
+    "right": "今年こそ優勝してみせる。絶対に！",
+    "why": {
+     "en": "てみる is only a tentative try, so it clashes with a vow like 絶対に.",
+     "de": "てみる ist nur ein Versuch und passt nicht zu einem Schwur mit 絶対に.",
+     "zh": "てみる只是试一试，和“絶対に”的决心不相称。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF232",
+    "label": "てみる",
+    "text": {
+     "en": "てみる: try and see. てみせる: watch me do it.",
+     "de": "てみる: mal probieren. てみせる: Schau, ich schaffe das.",
+     "zh": "てみる是试一试；てみせる是“看我的”。"
+    }
+   },
+   "note": {
+    "en": "The vow sounds strong; in a meeting, 必ず達成いたします is calmer.",
+    "de": "Als Schwur klingt es kämpferisch; im Meeting ist 必ず達成いたします ruhiger.",
+    "zh": "这种宣言语气很强；会议上说必ず達成いたします更稳妥。"
+   }
+  }
+ ]
+}

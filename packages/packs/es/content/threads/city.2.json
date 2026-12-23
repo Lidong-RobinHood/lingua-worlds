@@ -1,0 +1,1194 @@
+{
+ "version": 1,
+ "topic": "city",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "la-plaza",
+   "level": "A2",
+   "title": [
+    "La plaza",
+    "The square",
+    "Der Platz",
+    "广场"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta la plaza de mi barrio",
+     "hay una plaza cerca de mi casa",
+     "en mi ciudad hay una plaza muy bonita",
+     "me siento en la plaza",
+     "los sábados voy a la plaza",
+     "en la plaza siempre hay gente",
+     "la plaza de mi pueblo es pequeña",
+     "me gusta tomar café en la plaza",
+     "vivo al lado de una plaza",
+     "hay un mercado en la plaza",
+     "los niños juegan en la plaza"
+    ],
+    "react": [
+     [
+      "La nuestra tiene una fuente, seis bancos y cuatro abuelos fijos.",
+      "Ours has a fountain, six benches and four permanent grandfathers.",
+      "Unserer hat einen Brunnen, sechs Bänke und vier Stammgroßväter.",
+      "我们那儿有个喷泉、六张长椅和四位常驻老爷爷。"
+     ],
+     [
+      "Todo lo importante de mi vida ha empezado con «nos vemos en la plaza».",
+      "Everything important in my life has started with \"see you in the square\".",
+      "Alles Wichtige in meinem Leben begann mit „wir sehen uns am Platz“.",
+      "我生命里重要的事都是从“广场见”开始的。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "plaza",
+      "plazas",
+      "zocalo",
+      "placita"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces falta un banco bueno. Con uno, cambia todo.",
+      "Then a good bench is missing. One changes everything.",
+      "Dann fehlt eine gute Bank. Eine einzige ändert alles.",
+      "那就缺张好长椅，有一张就全变了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué hay alrededor?",
+       "What is there around it?",
+       "Was gibt es ringsum?",
+       "周围有什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué se ve si te sientas en medio?",
+       "What do you see if you sit in the middle?",
+       "Was sieht man, wenn man sich in die Mitte setzt?",
+       "坐在中间能看到什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "bares",
+        "cafés",
+        "restaurantes",
+        "una cafetería",
+        "terrazas",
+        "una heladería",
+        "muchos bares",
+        "puestos de comida",
+        "una panadería",
+        "un puesto de churros"
+       ],
+       "react": [
+        [
+         "¡Entonces de allí no te levantas en toda la tarde!",
+         "Then you will not get up from there all afternoon!",
+         "Dann stehst du dort den ganzen Nachmittag nicht auf!",
+         "那你整个下午都别想起身了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "old",
+       "examples": [
+        "una iglesia",
+        "el ayuntamiento",
+        "edificios antiguos",
+        "una iglesia antigua",
+        "una catedral",
+        "una estatua",
+        "un museo",
+        "una torre",
+        "casas antiguas",
+        "casas de colores"
+       ],
+       "react": [
+        [
+         "Bonito. Las piedras viejas saben escuchar.",
+         "Lovely. Old stones are good listeners.",
+         "Schön. Alte Steine können gut zuhören.",
+         "真美，老石头很会倾听。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "green",
+       "examples": [
+        "árboles",
+        "bancos",
+        "una fuente",
+        "flores",
+        "árboles y bancos",
+        "palomas",
+        "un parque infantil",
+        "niños jugando",
+        "mucha sombra",
+        "césped",
+        "un kiosco"
+       ],
+       "react": [
+        [
+         "Con eso ya hay teatro: niños, palomas y alguien sin prisa.",
+         "With that you already have theatre: children, pigeons and someone in no hurry.",
+         "Da hat man schon Theater: Kinder, Tauben und jemand ohne Eile.",
+         "这就有戏可看了：孩子、鸽子，还有一个不着急的人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "shops",
+       "examples": [
+        "tiendas",
+        "un banco",
+        "un supermercado",
+        "oficinas",
+        "una farmacia",
+        "una librería",
+        "el mercado",
+        "puestos de fruta",
+        "una parada de metro",
+        "muchos coches"
+       ],
+       "react": [
+        [
+         "Práctico: uno sale a pasear y vuelve con tres bolsas.",
+         "Practical: you go for a walk and come back with three bags.",
+         "Praktisch: Man geht spazieren und kommt mit drei Tüten zurück.",
+         "方便：出门散个步，拎三个袋子回来。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Eso pide una visita con libreta. Y con helado.",
+         "That calls for a visit with a notebook. And an ice cream.",
+         "Das verlangt nach einem Besuch mit Notizbuch. Und Eis.",
+         "这得带着小本子去看看，再来个冰淇淋。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "Un bar, una farmacia y el balcón de una señora que riega a la gente.",
+       "A bar, a chemist's and the balcony of a lady who waters people.",
+       "Eine Bar, eine Apotheke und der Balkon einer Dame, die Leute gießt.",
+       "一家酒吧、一家药店，还有一位太太的阳台，她浇花总浇到人。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Ya casi oigo las sillas de metal por la mañana.",
+       "I can almost hear the metal chairs in the morning.",
+       "Ich höre fast schon die Metallstühle am Morgen.",
+       "我都快听见早上铁椅子的响声了。"
+      ],
+      [
+       "En la mía Clara queda conmigo a las siete. Llega a las siete y media.",
+       "In mine, Clara meets me at seven. She arrives at half past.",
+       "Bei uns verabredet sich Clara mit mir um sieben. Sie kommt um halb acht.",
+       "在我们那广场，克拉拉约我七点见，七点半才到。"
+      ],
+      [
+       "Un sitio así se merece una silla propia con tu nombre.",
+       "A place like that deserves a chair with your name on it.",
+       "So ein Ort verdient einen eigenen Stuhl mit deinem Namen.",
+       "这样的地方，该有一把写着你名字的椅子。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te sientas allí a ver pasar a la gente?",
+       "And do you sit there and watch people go by?",
+       "Und setzt du dich dort hin und schaust den Leuten zu?",
+       "你会坐在那儿看人来人往吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te quedas un rato o solo cruzas?",
+       "Do you stay for a while or just cross?",
+       "Bleibst du eine Weile oder gehst du nur durch?",
+       "你会待一会儿，还是只是路过？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "me quedo un rato",
+        "me encanta",
+        "sí, los domingos",
+        "sí, con un café",
+        "sí, horas",
+        "siempre me siento",
+        "sí, con mis amigos"
+       ],
+       "react": [
+        [
+         "¡Gratis y mejor que una serie! Cada cinco minutos cambian los actores.",
+         "Free and better than a series! The actors change every five minutes.",
+         "Gratis und besser als eine Serie! Alle fünf Minuten wechseln die Schauspieler.",
+         "免费，还比电视剧好看！每五分钟换一批演员。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, solo cruzo",
+        "no, nunca",
+        "solo paso",
+        "no tengo tiempo",
+        "no, voy con prisa",
+        "no mucho",
+        "no, hay demasiada gente",
+        "paso de largo"
+       ],
+       "react": [
+        [
+         "¡Entonces a ti te miran los abuelos de los bancos! «Mira, otra vez con prisa».",
+         "Then the grandfathers on the benches watch you! \"Look, in a hurry again\".",
+         "Dann schauen die Großväter auf den Bänken dir zu! „Guck, schon wieder in Eile.“",
+         "那长椅上的老爷爷们就在看你！“瞧，又急匆匆的。”"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "cuando hace sol",
+        "en verano sí",
+        "solo en verano",
+        "de vez en cuando",
+        "si tengo tiempo",
+        "los fines de semana",
+        "con buen tiempo"
+       ],
+       "react": [
+        [
+         "Claro, un banco frío en enero no lo quiere nadie.",
+         "Of course, nobody wants a cold bench in January.",
+         "Klar, eine kalte Bank im Januar will keiner.",
+         "当然，一月里冰冷的长椅谁也不想坐。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Prueba diez minutos sin móvil. Pasa de todo.",
+         "Try ten minutes without your phone. Everything happens.",
+         "Probier zehn Minuten ohne Handy. Da passiert alles Mögliche.",
+         "试试十分钟不看手机，什么都会发生。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Cada tarde que puedo. Los abuelos ya me guardan sitio.",
+       "Every evening I can. The grandfathers already save me a seat.",
+       "An jedem Abend, wenn es geht. Die Großväter halten mir schon einen Platz frei.",
+       "只要有空每天傍晚都去，老爷爷们已经给我留座了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo aprendí a leer los labios en un banco. Bueno, casi.",
+       "I learned to lip-read on a bench. Well, almost.",
+       "Ich habe auf einer Bank Lippenlesen gelernt. Na ja, fast.",
+       "我在长椅上学会了读唇语。嗯，差不多吧。"
+      ],
+      [
+       "A las ocho llegan los perros, y entonces empieza lo bueno.",
+       "At eight the dogs arrive, and then the fun starts.",
+       "Um acht kommen die Hunde, und dann geht es richtig los.",
+       "八点狗都来了，好戏才开始。"
+      ],
+      [
+       "Un día me lo enseñas y yo invito al café. Tú eliges la mesa.",
+       "One day you show me and I will pay for the coffee. You choose the table.",
+       "Eines Tages zeigst du es mir, und ich lade dich zum Kaffee ein. Du suchst den Tisch aus.",
+       "哪天你带我去看看，我请咖啡，桌子你来挑。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-la-estacion",
+   "level": "A2",
+   "title": [
+    "En la estación",
+    "At the station",
+    "Am Bahnhof",
+    "在火车站"
+   ],
+   "opener": {
+    "examples": [
+     "estoy en la estación de tren",
+     "espero el tren en la estación",
+     "me gustan las estaciones de tren",
+     "vivo cerca de la estación de tren",
+     "voy mucho a la estación",
+     "la estación de mi ciudad es muy grande",
+     "espero a un amigo en la estación",
+     "llego siempre pronto a la estación",
+     "estoy en el andén esperando el tren",
+     "la terminal de autobuses está cerca de mi casa",
+     "no me gustan las estaciones de tren"
+    ],
+    "react": [
+     [
+      "La de Valencia tiene naranjas en la fachada. ¡Naranjas de cerámica!",
+      "The one in Valencia has oranges on the front. Ceramic oranges!",
+      "Der in Valencia hat Orangen an der Fassade. Orangen aus Keramik!",
+      "瓦伦西亚火车站的正面有橙子，陶瓷做的橙子！"
+     ],
+     [
+      "A mí en las estaciones se me hace siempre un nudo bonito en la barriga.",
+      "At stations I always get a nice knot in my tummy.",
+      "An Bahnhöfen kribbelt es mir immer schön im Bauch.",
+      "一到火车站，我肚子里就有种甜甜的紧张。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "estacion",
+      "estaciones",
+      "anden",
+      "andenes",
+      "terminal"
+     ],
+     [
+      "tren",
+      "trenes",
+      "espero",
+      "autobuses",
+      "vivo",
+      "voy",
+      "estoy",
+      "grande",
+      "cerca",
+      "llego"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Lo entiendo, tanto altavoz y tanta maleta con ruedas.",
+      "I understand, all those loudspeakers and suitcases on wheels.",
+      "Verstehe ich, die vielen Durchsagen und Rollkoffer.",
+      "我懂，那么多广播和带轮子的箱子。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué haces mientras esperas?",
+       "What do you do while you wait?",
+       "Was machst du beim Warten?",
+       "等车时你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo pasas el rato allí?",
+       "How do you pass the time there?",
+       "Wie vertreibst du dir dort die Zeit?",
+       "你在那儿怎么打发时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "read",
+       "examples": [
+        "leo",
+        "leo un libro",
+        "leo el periódico",
+        "un libro",
+        "miro libros",
+        "leo una revista",
+        "leo las noticias",
+        "estudio español"
+       ],
+       "react": [
+        [
+         "¡Mi gente! Mi jefe perdió tres trenes por culpa de un capítulo.",
+         "My kind of person! My boss missed three trains because of a chapter.",
+         "Meine Leute! Mein Chef hat wegen eines Kapitels drei Züge verpasst.",
+         "同道中人！我老板为了一章书误了三趟车。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "miro el móvil",
+        "escucho música",
+        "el móvil",
+        "escribo mensajes",
+        "juego con el móvil",
+        "escucho un pódcast",
+        "llamo a alguien",
+        "reviso el celular",
+        "veo vídeos"
+       ],
+       "react": [
+        [
+         "Con un ojo en la pantalla grande, espero.",
+         "With one eye on the big screen, I hope.",
+         "Hoffentlich mit einem Auge auf der Anzeigetafel.",
+         "但愿你还留只眼睛看大屏幕。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "tomo un café",
+        "compro un bocadillo",
+        "como algo",
+        "un café",
+        "desayuno",
+        "bebo un café",
+        "compro agua",
+        "me tomo algo",
+        "una torta y un café"
+       ],
+       "react": [
+        [
+         "El café de estación es malo y siempre sabe a viaje.",
+         "Station coffee is bad and always tastes of travel.",
+         "Bahnhofskaffee ist schlecht und schmeckt immer nach Reise.",
+         "车站的咖啡难喝，却总有旅行的味道。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "miro a la gente",
+        "observo a la gente",
+        "miro los trenes",
+        "paseo",
+        "camino por el andén",
+        "hablo con la gente",
+        "miro las maletas",
+        "doy vueltas",
+        "nada",
+        "me siento"
+       ],
+       "react": [
+        [
+         "Es que ahí cada persona es el principio de una novela.",
+         "There every person is the start of a novel.",
+         "Da ist jeder Mensch der Anfang eines Romans.",
+         "在那儿，每个人都是一部小说的开头。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Yo te doy un trabajo: contar sombreros.",
+         "I will give you a job: count hats.",
+         "Ich gebe dir eine Aufgabe: Hüte zählen.",
+         "我给你派个活儿：数帽子。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo miro las despedidas. Siempre acabo con un pañuelo.",
+       "I watch the goodbyes. I always end up with a tissue.",
+       "Ich schaue den Abschieden zu. Am Ende brauche ich immer ein Taschentuch.",
+       "我看别人告别，最后总得掏纸巾。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Las palomas de la estación también esperan algo, seguro.",
+       "The station pigeons are surely waiting for something too.",
+       "Die Tauben am Bahnhof warten bestimmt auch auf etwas.",
+       "车站的鸽子肯定也在等什么。"
+      ],
+      [
+       "Marta comprueba el andén cuatro veces. Una es para los demás.",
+       "Marta checks the platform four times. One is for everyone else.",
+       "Marta prüft das Gleis viermal. Einmal für die anderen.",
+       "玛尔塔要确认四次站台，其中一次是替别人看的。"
+      ],
+      [
+       "Y luego cambian de andén y todos corren a la vez.",
+       "And then they change the platform and everyone runs at once.",
+       "Und dann ändert sich das Gleis, und alle rennen gleichzeitig.",
+       "然后临时换站台，所有人一起跑。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Llegas con mucho tiempo o en el último minuto?",
+       "Do you arrive very early or at the last minute?",
+       "Kommst du sehr früh oder in letzter Minute?",
+       "你是早早就到，还是踩着点到？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Eres de llegar pronto o de correr?",
+       "Are you one to be early or one to run?",
+       "Kommst du lieber früh oder rennst du?",
+       "你是提前到的人，还是一路跑的人？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "early",
+       "examples": [
+        "con mucho tiempo",
+        "pronto",
+        "siempre pronto",
+        "media hora antes",
+        "una hora antes",
+        "temprano",
+        "llego antes",
+        "muy pronto",
+        "con tiempo",
+        "con tiempo de sobra"
+       ],
+       "react": [
+        [
+         "Entonces somos los que ya están sentados cuando los demás corren.",
+         "Then we are the ones already seated when the others run.",
+         "Dann sitzen wir schon, wenn die anderen rennen.",
+         "那别人在跑的时候，我们已经坐好了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "late",
+       "examples": [
+        "en el último minuto",
+        "siempre tarde",
+        "corriendo",
+        "tarde",
+        "justo a tiempo",
+        "llego corriendo",
+        "a última hora",
+        "casi siempre corro",
+        "con el tiempo justo"
+       ],
+       "react": [
+        [
+         "¡Con la maleta volando detrás! Clara te da la mano.",
+         "With the suitcase flying behind! Clara shakes your hand.",
+         "Mit fliegendem Koffer hinterher! Clara gibt dir die Hand.",
+         "箱子在身后飞！克拉拉要跟你握手。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "depende",
+        "depende del día",
+        "a veces pronto, a veces tarde",
+        "con diez minutos",
+        "cinco minutos antes",
+        "ni pronto ni tarde",
+        "si es un viaje largo, pronto",
+        "normal"
+       ],
+       "react": [
+        [
+         "Diez minutos y un café: la medida perfecta.",
+         "Ten minutes and a coffee: the perfect measure.",
+         "Zehn Minuten und ein Kaffee: das perfekte Maß.",
+         "十分钟加一杯咖啡，刚刚好。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Eso lo decide el despertador, no tú.",
+         "The alarm clock decides that, not you.",
+         "Das entscheidet der Wecker, nicht du.",
+         "这由闹钟决定，不由你。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Media hora antes. Mi madre me mete prisa desde el pueblo, por teléfono.",
+       "Half an hour early. My mother hurries me from the village, by phone.",
+       "Eine halbe Stunde vorher. Meine Mutter treibt mich vom Dorf aus an, per Telefon.",
+       "提前半小时，我妈从村里打电话催我。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo una vez llegué un día antes. El tren, claro, no estaba.",
+       "Once I arrived a day early. The train, of course, was not there.",
+       "Ich war mal einen Tag zu früh da. Der Zug natürlich nicht.",
+       "有一次我早到了一天，火车当然不在。"
+      ],
+      [
+       "Los relojes de estación corren más que los de casa.",
+       "Station clocks run faster than the ones at home.",
+       "Bahnhofsuhren gehen schneller als die zu Hause.",
+       "车站的钟走得比家里的快。"
+      ],
+      [
+       "Con un bocadillo en el bolso, ninguna espera es larga.",
+       "With a sandwich in your bag, no wait is long.",
+       "Mit einem Brot in der Tasche ist kein Warten lang.",
+       "包里有个三明治，等多久都不长。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tren-tarde",
+   "level": "A2",
+   "title": [
+    "Un tren que llega tarde",
+    "A late train",
+    "Ein verspäteter Zug",
+    "晚点的火车"
+   ],
+   "opener": {
+    "examples": [
+     "mi tren llega tarde",
+     "el tren tiene retraso",
+     "ayer perdí el tren",
+     "mi vuelo tiene retraso",
+     "los trenes siempre llegan tarde",
+     "el metro llega tarde hoy",
+     "hoy he perdido el tren",
+     "mi tren está cancelado",
+     "siempre pierdo el tren",
+     "mi avión llega tarde",
+     "el tren está retrasado"
+    ],
+    "react": [
+     [
+      "Una vez esperé tanto que hice amistad con el señor de los bocadillos.",
+      "Once I waited so long that I made friends with the sandwich man.",
+      "Einmal habe ich so lange gewartet, dass ich mich mit dem Brotverkäufer angefreundet habe.",
+      "有一次我等得太久，跟卖三明治的先生都成了朋友。"
+     ],
+     [
+      "¡Ay, no! Y seguro que justo hoy ibas con el tiempo contado.",
+      "Oh no! And surely you had no time to spare today of all days.",
+      "O nein! Und bestimmt hattest du gerade heute keine Zeit übrig.",
+      "哎呀！偏偏今天你肯定正赶时间。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "tren",
+      "trenes",
+      "metro",
+      "avion",
+      "vuelo"
+     ],
+     [
+      "retraso",
+      "tarde",
+      "perdi",
+      "perdido",
+      "cancelado",
+      "retrasado",
+      "espero",
+      "pierdo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Eso hay que celebrarlo con un café!",
+      "That deserves a celebratory coffee!",
+      "Das muss man mit einem Kaffee feiern!",
+      "这得喝杯咖啡庆祝！"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y cómo te lo tomas tú, con calma o con enfado?",
+       "And how do you take it, calmly or angrily?",
+       "Und wie nimmst du es, ruhig oder verärgert?",
+       "你是淡定接受，还是会生气？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te pones de mal humor cuando pasa eso?",
+       "Do you get in a bad mood when that happens?",
+       "Bekommst du dann schlechte Laune?",
+       "遇到这种事你会心情不好吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "calm",
+       "examples": [
+        "con calma",
+        "tranquilo",
+        "tranquila",
+        "no me enfado",
+        "no pasa nada",
+        "leo mientras espero",
+        "me da igual",
+        "no, estoy acostumbrado",
+        "no, estoy acostumbrada",
+        "con paciencia"
+       ],
+       "react": [
+        [
+         "¡Qué temple! A tu lado hasta el altavoz se relaja.",
+         "Such composure! Next to you even the loudspeaker relaxes.",
+         "So gelassen! Neben dir entspannt sich sogar der Lautsprecher.",
+         "真沉得住气！在你身边连广播都放松了。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "angry",
+       "examples": [
+        "con enfado",
+        "me enfado",
+        "sí, mucho",
+        "me pongo de mal humor",
+        "me pongo nervioso",
+        "me pongo nerviosa",
+        "me enojo",
+        "sí, siempre",
+        "me estresa",
+        "fatal"
+       ],
+       "react": [
+        [
+         "Normal. Y encima el altavoz dice «disculpen las molestias» con esa voz.",
+         "Of course. And then the loudspeaker says \"sorry for any inconvenience\" in that voice.",
+         "Klar. Und dann sagt der Lautsprecher mit dieser Stimme „wir bitten um Verständnis“.",
+         "正常。偏偏广播还用那种腔调说“不便之处敬请谅解”。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "depende",
+        "depende del día",
+        "si tengo prisa, mal",
+        "al principio bien",
+        "primero bien, luego mal",
+        "si hace frío, me enfado",
+        "con música, bien",
+        "a veces",
+        "un poco"
+       ],
+       "react": [
+        [
+         "Los diez primeros minutos son filosofía. Después ya no.",
+         "The first ten minutes are philosophy. After that, not any more.",
+         "Die ersten zehn Minuten sind Philosophie. Danach nicht mehr.",
+         "头十分钟还像哲学家，之后就不是了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mírate en el cristal de la puerta. La cara lo dice.",
+         "Look at yourself in the door glass. Your face says it.",
+         "Schau dich in der Türscheibe an. Dein Gesicht verrät es.",
+         "看看车门玻璃里的自己，脸上写着呢。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Primero suspiro, luego compro patatas y se me pasa.",
+       "First I sigh, then I buy crisps and I am fine.",
+       "Erst seufze ich, dann kaufe ich Chips, und alles ist gut.",
+       "先叹口气，然后买包薯片，就好了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "En esos momentos toda la gente del andén se hace amiga.",
+       "At moments like that everyone on the platform becomes friends.",
+       "In solchen Momenten werden alle am Gleis Freunde.",
+       "这种时候，整个站台的人都成了朋友。"
+      ],
+      [
+       "Julia dice que esperar es leer gratis.",
+       "Julia says waiting is free reading time.",
+       "Julia sagt, Warten ist geschenkte Lesezeit.",
+       "胡莉娅说等待就是白赚的看书时间。"
+      ],
+      [
+       "Eso lo apunto. Ya sé con quién quiero esperar el próximo tren.",
+       "I am noting that down. I know who I want to wait for the next train with.",
+       "Das merke ich mir. Ich weiß jetzt, mit wem ich auf den nächsten Zug warten will.",
+       "我记下了，下趟火车我知道想跟谁一起等。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y a quién avisas primero?",
+       "And who do you tell first?",
+       "Und wem sagst du zuerst Bescheid?",
+       "你会先通知谁？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Hay alguien que te espera?",
+       "Is there someone waiting for you?",
+       "Wartet jemand auf dich?",
+       "有人在等你吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "work",
+       "examples": [
+        "a mi jefe",
+        "al trabajo",
+        "a mis compañeros",
+        "a mi jefa",
+        "a la oficina",
+        "a un cliente",
+        "al profesor",
+        "a mis colegas"
+       ],
+       "react": [
+        [
+         "Y siempre suena a excusa, aunque sea verdad.",
+         "And it always sounds like an excuse, even when it is true.",
+         "Und es klingt immer nach Ausrede, auch wenn es stimmt.",
+         "就算是真的，听着也总像借口。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "a mi familia",
+        "a mi madre",
+        "a mi pareja",
+        "a mis amigos",
+        "a un amigo",
+        "a mi marido",
+        "a mi mujer",
+        "a mi mamá",
+        "a mi novia",
+        "a mi hermano"
+       ],
+       "react": [
+        [
+         "Entonces te guardan la cena caliente. Eso espero.",
+         "Then they will keep your dinner warm. I hope so.",
+         "Dann halten sie dir das Essen warm. Hoffe ich.",
+         "那他们会给你把晚饭热着，希望如此。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "a nadie",
+        "no aviso a nadie",
+        "no, a nadie",
+        "nadie me espera",
+        "no aviso",
+        "viajo solo",
+        "viajo sola",
+        "no hace falta",
+        "nadie, no hay prisa"
+       ],
+       "react": [
+        [
+         "Libertad total. Puedes volver a casa y decir que has viajado.",
+         "Total freedom. You can go home and say you have travelled.",
+         "Totale Freiheit. Du kannst heimgehen und sagen, du warst verreist.",
+         "完全自由，可以直接回家，说自己旅行过了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues cuéntamelo a mí. Yo siempre contesto.",
+         "Then tell me. I always answer.",
+         "Dann sag es mir. Ich antworte immer.",
+         "那就告诉我吧，我总会回的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "person",
+      "yesno"
+     ],
+     "back": [
+      [
+       "A Marta, porque ella ya lo ha visto en su aplicación.",
+       "Marta, because she has already seen it in her app.",
+       "Marta, denn sie hat es schon in ihrer App gesehen.",
+       "告诉玛尔塔，其实她早在应用里看到了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Si es Clara la que espera, tranquilidad: ella tampoco ha llegado.",
+       "If Clara is the one waiting, relax: she is not there yet either.",
+       "Wenn Clara wartet, keine Sorge: Sie ist auch noch nicht da.",
+       "要是等你的是克拉拉，放心，她也还没到。"
+      ],
+      [
+       "Mi madre pregunta si he comido, aunque yo solo diga «llego tarde».",
+       "My mother asks if I have eaten, even when I only say \"I will be late\".",
+       "Meine Mutter fragt, ob ich gegessen habe, auch wenn ich nur sage „ich komme später“.",
+       "我只说一句“晚点到”，我妈就问我吃了没。"
+      ],
+      [
+       "Pues un mensaje corto, y a buscar un banco libre.",
+       "Then a short message, and off to find a free bench.",
+       "Dann eine kurze Nachricht und ab zur nächsten freien Bank.",
+       "发条短消息，然后找张空椅子坐下。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

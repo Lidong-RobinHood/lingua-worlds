@@ -1,0 +1,1131 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mon-metier",
+   "level": "A1",
+   "title": [
+    "Mon métier",
+    "My job",
+    "Mein Beruf",
+    "我的工作"
+   ],
+   "opener": {
+    "examples": [
+     "je suis professeur",
+     "je travaille dans un bureau",
+     "je suis cuisinier",
+     "je travaille dans un restaurant",
+     "j'ai un nouveau travail",
+     "je travaille dans une école",
+     "mon métier est ingénieur",
+     "je travaille dans un magasin",
+     "je suis vendeuse",
+     "je suis étudiant et je travaille",
+     "j'ai un travail"
+    ],
+    "react": [
+     [
+      "Ah, voilà, maintenant je sais ce que tu fais !",
+      "Ah, so now I know what you do!",
+      "Ah, jetzt weiß ich, was du machst!",
+      "啊，现在我知道你是做什么的了！"
+     ]
+    ],
+    "next": "s2",
+    "reactNeg": [
+     [
+      "Ah, je vois. Ça peut changer, tu sais.",
+      "Ah, I see. That can change, you know.",
+      "Ah, verstehe. Das kann sich ändern, weißt du.",
+      "啊，明白。这是会变的。"
+     ]
+    ],
+    "keys": [
+     [
+      "travail",
+      "travaille",
+      "métier",
+      "metier",
+      "boulot",
+      "job",
+      "emploi",
+      "professeur",
+      "vendeur",
+      "vendeuse",
+      "cuisinier",
+      "ingénieur",
+      "ingenieur"
+     ]
+    ]
+   },
+   "first": "s2",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Qu’est-ce que tu aimes le plus là-bas ?",
+       "What do you like most there?",
+       "Was magst du dort am liebsten?",
+       "在那儿你最喜欢什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est quoi, le meilleur moment de ta journée ?",
+       "What is the best moment of your day?",
+       "Was ist der beste Moment deines Tages?",
+       "一天中最棒的是什么时候？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "examples": [
+        "mes collègues",
+        "les collègues",
+        "les gens",
+        "les clients",
+        "les enfants",
+        "parler avec les gens",
+        "l'équipe",
+        "mon chef est sympa",
+        "les élèves",
+        "aider les gens"
+       ],
+       "react": [
+        [
+         "Oui, les gens, ça fait tout !",
+         "Yes, people make all the difference!",
+         "Ja, die Menschen machen alles aus!",
+         "对，人才是关键！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "break",
+       "examples": [
+        "la pause",
+        "la pause café",
+        "le café",
+        "le déjeuner",
+        "la fin de la journée",
+        "rentrer à la maison",
+        "le week-end",
+        "les vacances",
+        "le vendredi"
+       ],
+       "react": [
+        [
+         "Haha, au moins, tu es honnête !",
+         "Haha, at least you are honest!",
+         "Haha, wenigstens bist du ehrlich!",
+         "哈哈，至少你很诚实！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "task",
+       "examples": [
+        "apprendre des choses",
+        "créer",
+        "cuisiner",
+        "je suis libre",
+        "c'est intéressant",
+        "j'apprends beaucoup",
+        "écrire",
+        "le calme",
+        "la liberté",
+        "travailler avec mes mains"
+       ],
+       "react": [
+        [
+         "Ah oui, c’est une vraie chance, ça.",
+         "Ah yes, that is really lucky.",
+         "Ah ja, das ist echtes Glück.",
+         "啊，那真是很幸运。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, j’aime rire avec ma collègue Inès.",
+       "I like laughing with my colleague Inès.",
+       "Ich lache gern mit meiner Kollegin Inès.",
+       "我喜欢和同事伊内丝一起说笑。"
+      ]
+     ],
+     "taken": [
+      [
+       "Je comprends, ça donne envie de se lever !",
+       "I understand, that is a reason to get up!",
+       "Versteh ich, dafür steht man gern auf!",
+       "我懂，这样起床都有动力！"
+      ],
+      [
+       "Oh, tu en parles bien.",
+       "Oh, you talk about it nicely.",
+       "Oh, du erzählst schön davon.",
+       "哦，你说得真好。"
+      ],
+      [
+       "Tu vois, il y a toujours un bon côté.",
+       "You see, there is always a good side.",
+       "Siehst du, es gibt immer eine gute Seite.",
+       "你看，总有好的一面。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et ça te plaît ?",
+       "And do you like it?",
+       "Und gefällt es dir?",
+       "你喜欢吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu aimes ton travail ?",
+       "Do you like your work?",
+       "Magst du deine Arbeit?",
+       "你喜欢你的工作吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, beaucoup",
+        "j'aime bien",
+        "oui, j'adore",
+        "oui, ça me plaît",
+        "j'aime mon travail",
+        "oui, c'est intéressant",
+        "oui, j'aime",
+        "oui, beaucoup, je l'aime",
+        "ça me plaît beaucoup"
+       ],
+       "react": [
+        [
+         "Ah, tant mieux !",
+         "Ah, good!",
+         "Ah, umso besser!",
+         "啊，太好了！"
+        ]
+       ],
+       "next": "s1",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "bof",
+        "non, pas trop",
+        "pas beaucoup",
+        "j'aime pas",
+        "un peu ennuyeux",
+        "pas du tout"
+       ],
+       "react": [
+        [
+         "Oh, mince. Les journées doivent être longues.",
+         "Oh, too bad. The days must feel long.",
+         "Oh, schade. Da sind die Tage sicher lang.",
+         "哦，真糟。日子一定很难熬。"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      },
+      {
+       "id": "so",
+       "examples": [
+        "comme ci comme ça",
+        "ça dépend",
+        "moyen",
+        "cela dépend des jours",
+        "un peu",
+        "parfois",
+        "ça dépend du jour",
+        "pas toujours",
+        "c'est correct",
+        "ça va"
+       ],
+       "react": [
+        [
+         "Oui, il y a des jours avec et des jours sans.",
+         "Yes, there are good days and bad days.",
+         "Ja, es gibt solche und solche Tage.",
+         "是啊，有顺的时候，也有不顺的时候。"
+        ]
+       ],
+       "next": "s1"
+      },
+      {
+       "id": "hard",
+       "examples": [
+        "c'est difficile",
+        "c'est fatigant",
+        "non, c'est fatigant",
+        "non, c'est difficile",
+        "oui, mais c'est fatigant",
+        "c'est dur",
+        "c'est stressant",
+        "oui, mais c'est stressant"
+       ],
+       "react": [
+        [
+         "Oh oui, je te crois.",
+         "Oh yes, I believe you.",
+         "Oh ja, das glaube ich dir.",
+         "嗯，我相信。"
+        ]
+       ],
+       "next": "s1"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Oui ! Je travaille dans une petite boutique, et j’adore ça.",
+       "Yes! I work in a small shop, and I love it.",
+       "Ja! Ich arbeite in einem kleinen Laden und liebe es.",
+       "喜欢！我在一家小店工作，我很爱这份工作。"
+      ]
+     ],
+     "taken": [
+      [
+       "Bon, au moins, on a un salaire !",
+       "Well, at least we get paid!",
+       "Na ja, wenigstens gibt es Gehalt!",
+       "好吧，至少有工资拿！"
+      ],
+      [
+       "Ah, je vois un peu mieux.",
+       "Ah, I see a bit better.",
+       "Ah, jetzt sehe ich es besser.",
+       "啊，我更清楚了。"
+      ],
+      [
+       "Tu me raconteras tout ça un jour !",
+       "You must tell me all about it one day!",
+       "Das musst du mir mal alles erzählen!",
+       "哪天你要好好讲给我听！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et tu voudrais faire quoi, alors ?",
+       "So what would you like to do?",
+       "Und was würdest du dann gern machen?",
+       "那你想做什么呢？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est quoi, le travail de tes rêves ?",
+       "What is your dream job?",
+       "Was ist dein Traumjob?",
+       "你理想的工作是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "job",
+       "examples": [
+        "professeur",
+        "cuisinier",
+        "médecin",
+        "je voudrais être artiste",
+        "travailler avec des animaux",
+        "travailler dehors",
+        "musicien",
+        "avoir mon magasin",
+        "écrire des livres",
+        "voyager"
+       ],
+       "react": [
+        [
+         "Oh, je t’imagine très bien !",
+         "Oh, I can really picture you doing that!",
+         "Oh, das kann ich mir gut vorstellen!",
+         "哦，我完全能想象！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "je ne sais pas",
+        "je cherche",
+        "je ne sais pas encore",
+        "aucune idée",
+        "rien",
+        "autre chose",
+        "n'importe quoi",
+        "changer"
+       ],
+       "react": [
+        [
+         "Pas de stress, moi aussi, j’ai cherché longtemps.",
+         "No stress, I searched for a long time too.",
+         "Kein Stress, ich habe auch lange gesucht.",
+         "别着急，我也找了很久。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "any"
+     ],
+     "back": [
+      [
+       "Moi, petite, je voulais être libraire !",
+       "As a little girl I wanted to be a bookseller!",
+       "Als Kind wollte ich Buchhändlerin werden!",
+       "我小时候想开书店！"
+      ]
+     ],
+     "taken": [
+      [
+       "Alors, je croise les doigts pour toi !",
+       "Then I am keeping my fingers crossed for you!",
+       "Dann drücke ich dir die Daumen!",
+       "那我为你祈祷好运！"
+      ],
+      [
+       "C’est un beau projet, ça.",
+       "That is a lovely plan.",
+       "Das ist ein schöner Plan.",
+       "这是个好打算。"
+      ],
+      [
+       "Pourquoi pas ! Il n’est jamais trop tard.",
+       "Why not! It is never too late.",
+       "Warum nicht! Es ist nie zu spät.",
+       "为什么不呢！永远不晚。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trajet-travail",
+   "level": "A1",
+   "title": [
+    "Aller au travail",
+    "Going to work",
+    "Der Weg zur Arbeit",
+    "去上班的路"
+   ],
+   "opener": {
+    "examples": [
+     "je vais au travail à pied",
+     "je prends le bus pour aller au travail",
+     "je vais au travail en métro",
+     "j'y vais à vélo",
+     "je prends la voiture pour travailler",
+     "je vais au bureau en train",
+     "je marche jusqu'à mon travail",
+     "je prends le tram le matin",
+     "mon trajet est long",
+     "mon trajet est court"
+    ],
+    "react": [
+     [
+      "Ah, le trajet, toute une aventure le matin !",
+      "Ah, the commute, quite an adventure in the morning!",
+      "Ah, der Arbeitsweg, morgens ein echtes Abenteuer!",
+      "啊，早上的通勤真是一场冒险！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "trajet",
+      "bus",
+      "métro",
+      "metro",
+      "tram",
+      "vélo",
+      "velo",
+      "train",
+      "voiture",
+      "pied",
+      "marche"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et c’est long ?",
+       "And does it take long?",
+       "Und dauert das lange?",
+       "要很久吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Ça prend combien de temps ?",
+       "How long does it take?",
+       "Wie lange dauert es?",
+       "要花多长时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "short",
+       "examples": [
+        "dix minutes",
+        "cinq minutes",
+        "un quart d'heure",
+        "vingt minutes",
+        "peu de temps",
+        "pas longtemps",
+        "un petit quart d'heure",
+        "dix minutes environ",
+        "quinze minutes",
+        "très court",
+        "non",
+        "non, pas du tout",
+        "non, c'est court"
+       ],
+       "react": [
+        [
+         "Ah, tu as de la chance !",
+         "Ah, you are lucky!",
+         "Ah, da hast du Glück!",
+         "啊，你运气真好！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "long",
+       "examples": [
+        "une heure",
+        "une heure et demie",
+        "longtemps",
+        "très long",
+        "deux heures",
+        "plus d'une heure",
+        "quarante minutes",
+        "trente-cinq minutes",
+        "trois quarts d'heure",
+        "environ une heure",
+        "oui",
+        "oui, une heure",
+        "oui, assez long",
+        "une demi-heure"
+       ],
+       "react": [
+        [
+         "Ouf, tous les jours, c’est fatigant !",
+         "Phew, every day, that is tiring!",
+         "Puh, jeden Tag, das ist anstrengend!",
+         "呼，每天这样，真累！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      }
+     ],
+     "takes": [
+      "time",
+      "amount",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, dix minutes à pied. Mais le soir, ça monte !",
+       "Ten minutes on foot for me. But it is uphill in the evening!",
+       "Bei mir zehn Minuten zu Fuß. Aber abends geht es bergauf!",
+       "我走十分钟。不过晚上可是上坡！"
+      ]
+     ],
+     "taken": [
+      [
+       "Ça va encore !",
+       "That is not too bad!",
+       "Das geht ja noch!",
+       "还可以嘛！"
+      ],
+      [
+       "D’accord. Et quand il pleut, c’est toujours plus long !",
+       "Okay. And when it rains, it always takes longer!",
+       "Okay. Und bei Regen dauert es immer länger!",
+       "好的。下雨的时候总是更久！"
+      ],
+      [
+       "Je vois. Moi, je suis souvent en retard quand même.",
+       "I see. I am often late anyway.",
+       "Verstehe. Ich komme trotzdem oft zu spät.",
+       "明白。我离得近，还是常迟到。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu fais quoi, en route ?",
+       "What do you do on the way?",
+       "Was machst du unterwegs?",
+       "路上你做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "Tu écoutes quelque chose, pendant le trajet ?",
+       "Do you listen to anything on the way?",
+       "Hörst du unterwegs etwas?",
+       "路上你听点什么吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "de la musique",
+        "oui, de la musique",
+        "un podcast",
+        "la radio",
+        "des chansons",
+        "oui, des podcasts",
+        "j'écoute la radio",
+        "j'écoute de la musique",
+        "oui, un livre audio",
+        "des playlists"
+       ],
+       "react": [
+        [
+         "Ah, le matin, il me faut une chanson aussi !",
+         "Ah, in the morning I need a song too!",
+         "Ah, morgens brauche ich auch ein Lied!",
+         "啊，我早上也得来首歌！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "je lis",
+        "un livre",
+        "je regarde mon téléphone",
+        "je lis les nouvelles",
+        "je lis un peu"
+       ],
+       "react": [
+        [
+         "Bien vu, ça passe plus vite !",
+         "Good idea, time goes faster!",
+         "Gute Idee, so vergeht die Zeit schneller!",
+         "不错，时间过得更快！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "rien",
+        "non",
+        "je n'écoute rien",
+        "rien de spécial",
+        "je pense",
+        "non, rien",
+        "je réfléchis",
+        "je fais rien"
+       ],
+       "react": [
+        [
+         "C’est bien aussi, un peu de silence.",
+         "A bit of silence is nice too.",
+         "Ein bisschen Stille ist auch schön.",
+         "安静一会儿也挺好。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "dream",
+       "examples": [
+        "je regarde par la fenêtre",
+        "je dors",
+        "je regarde dehors",
+        "je regarde les gens",
+        "je rêve",
+        "je dors un peu",
+        "je me réveille",
+        "je regarde le paysage"
+       ],
+       "react": [
+        [
+         "J’adore ce moment, la tête encore dans les nuages.",
+         "I love that moment, head still in the clouds.",
+         "Diesen Moment liebe ich, noch halb im Traum.",
+         "我喜欢那一刻，脑袋还在云里。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "drive",
+       "examples": [
+        "je conduis",
+        "je suis concentré",
+        "je regarde la route",
+        "je fais attention",
+        "je conduis, alors rien",
+        "je pédale"
+       ],
+       "react": [
+        [
+         "Oui, il vaut mieux regarder la route !",
+         "Yes, better keep your eyes on the road!",
+         "Ja, schau lieber auf die Straße!",
+         "对，还是好好看路吧！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je mets de la musique et je regarde les gens.",
+       "I put on music and watch people.",
+       "Ich höre Musik und schaue mir die Leute an.",
+       "我听音乐，看路上的人。"
+      ]
+     ],
+     "taken": [
+      [
+       "Bonne idée pour commencer la journée.",
+       "A good way to start the day.",
+       "Eine gute Idee für den Start in den Tag.",
+       "这样开始一天真不错。"
+      ],
+      [
+       "Ah, moi, je compte les chats sur la route !",
+       "Ah, I count the cats along the way!",
+       "Ah, ich zähle die Katzen am Weg!",
+       "啊，我呢，路上数猫！"
+      ],
+      [
+       "Comme ça, tu arrives de bonne humeur.",
+       "That way you arrive in a good mood.",
+       "So kommst du gut gelaunt an.",
+       "这样到的时候心情就很好。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "journee-de-travail",
+   "level": "A2",
+   "title": [
+    "Une journée de travail",
+    "A working day",
+    "Ein Arbeitstag",
+    "一个工作日"
+   ],
+   "opener": {
+    "examples": [
+     "je commence à huit heures",
+     "ma journée de travail est longue",
+     "je finis tard le soir",
+     "aujourd'hui j'ai beaucoup de travail",
+     "j'ai une longue journée",
+     "j'ai beaucoup de travail cette semaine",
+     "je travaille de neuf heures à six heures",
+     "ma journée commence tôt"
+    ],
+    "react": [
+     [
+      "Oh là là, je te souhaite du courage !",
+      "Goodness, I wish you strength!",
+      "Oh je, da wünsche ich dir viel Kraft!",
+      "哎呀，祝你撑得住！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "journée",
+      "journee",
+      "commence",
+      "finis",
+      "finir",
+      "travail",
+      "heures"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Tu fais quoi en premier, quand tu arrives ?",
+       "What do you do first when you arrive?",
+       "Was machst du als Erstes, wenn du ankommst?",
+       "你到了以后先做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est quoi, ta première petite habitude, là-bas ?",
+       "What is your first little habit there?",
+       "Was ist dort deine erste kleine Gewohnheit?",
+       "你到那儿的第一个小习惯是什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "coffee",
+       "examples": [
+        "un café",
+        "je bois un café",
+        "mon café",
+        "je prends un café",
+        "d'abord un café",
+        "un café avec mes collègues",
+        "mon petit café"
+       ],
+       "react": [
+        [
+         "Ah oui, sans café, on ne parle à personne !",
+         "Ah yes, no coffee, no talking to anybody!",
+         "Ah ja, ohne Kaffee redet man mit niemandem!",
+         "啊对，没喝咖啡别跟我说话！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mails",
+       "examples": [
+        "mes mails",
+        "je lis mes mails",
+        "je regarde mes messages",
+        "mes courriels",
+        "j'ouvre mon ordinateur",
+        "j'allume l'ordinateur",
+        "je regarde mon agenda",
+        "mon planning",
+        "je vérifie mes messages",
+        "je regarde mes emails"
+       ],
+       "react": [
+        [
+         "Ouh, moi, ça me gâcherait la matinée !",
+         "Ooh, that would ruin my morning!",
+         "Uh, mir würde das den Morgen verderben!",
+         "呀，要是我，一上午的心情都毁了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "je dis bonjour",
+        "je salue mes collègues",
+        "je discute avec mes collègues",
+        "je parle avec mes collègues",
+        "je dis bonjour à tout le monde",
+        "je salue tout le monde",
+        "je parle avec les autres",
+        "bonjour à tout le monde"
+       ],
+       "react": [
+        [
+         "C’est la meilleure façon de commencer.",
+         "That is the best way to start.",
+         "So fängt man am besten an.",
+         "这样开始最好了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "tea",
+       "examples": [
+        "un thé",
+        "je bois du thé",
+        "je prends un thé",
+        "du thé",
+        "je fais un thé"
+       ],
+       "react": [
+        [
+         "Ah, encore quelqu’un qui aime le thé, ça me plaît !",
+         "Ah, another person who likes tea, I like that!",
+         "Ah, noch jemand, der Tee mag, das gefällt mir!",
+         "啊，又一个爱喝茶的，我喜欢！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "À la boutique, je prépare un thé, et Inès arrive avec les potins.",
+       "At the shop I make tea, and Inès arrives with the gossip.",
+       "Im Laden mache ich Tee, und Inès kommt mit dem neuesten Klatsch.",
+       "在店里我先泡茶，伊内丝就带着八卦来了。"
+      ]
+     ],
+     "taken": [
+      [
+       "Ah, tu travailles plus vite que moi, alors !",
+       "Ah, then you work faster than I do!",
+       "Ah, dann arbeitest du schneller als ich!",
+       "啊，那你干活比我快！"
+      ],
+      [
+       "D’accord. Moi, il me faut toujours dix minutes pour me réveiller.",
+       "Okay. I always need ten minutes to wake up.",
+       "Okay. Ich brauche immer zehn Minuten, um wach zu werden.",
+       "好的。我总要十分钟才能清醒。"
+      ],
+      [
+       "C’est bien d’avoir ses petites habitudes.",
+       "It is nice to have your little habits.",
+       "Kleine Gewohnheiten sind etwas Schönes.",
+       "有自己的小习惯挺好。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et le soir, tu es dans quel état ?",
+       "And in the evening, what state are you in?",
+       "Und abends, wie geht es dir da?",
+       "那到了晚上，你是什么状态？"
+      ]
+     ],
+     "again": [
+      [
+       "Le soir, tu tombes de sommeil, ou ça va ?",
+       "In the evening, are you falling asleep or fine?",
+       "Fällst du abends vor Müdigkeit um oder geht es?",
+       "晚上你困得不行，还是还行？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "tired",
+       "examples": [
+        "fatigué",
+        "fatiguée",
+        "très fatigué",
+        "crevé",
+        "un peu fatigué",
+        "épuisé",
+        "je suis fatigué",
+        "je suis crevée",
+        "un peu crevée",
+        "je suis fatiguée"
+       ],
+       "react": [
+        [
+         "Je connais ! Le canapé m’appelle dès la porte.",
+         "I know that! The sofa calls me the moment I walk in.",
+         "Kenne ich! Das Sofa ruft schon an der Tür.",
+         "我懂！一进门沙发就在叫我。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "happy",
+       "examples": [
+        "content",
+        "contente",
+        "satisfait",
+        "satisfaite",
+        "heureux",
+        "heureuse",
+        "de bonne humeur",
+        "bien",
+        "très content",
+        "plutôt content",
+        "plutôt contente"
+       ],
+       "react": [
+        [
+         "Ça, c’est le signe d’une bonne journée !",
+         "That is the sign of a good day!",
+         "Das ist das Zeichen für einen guten Tag!",
+         "这说明今天过得不错！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mixed",
+       "examples": [
+        "les deux",
+        "un peu des deux",
+        "ça dépend",
+        "fatigué mais content",
+        "fatiguée mais contente",
+        "ça dépend des jours",
+        "parfois fatigué, parfois content",
+        "mélangé",
+        "tantôt l'un tantôt l'autre"
+       ],
+       "react": [
+        [
+         "Oui, c’est exactement ça, le travail !",
+         "Yes, that is exactly what work is like!",
+         "Ja, genau so ist Arbeit!",
+         "对，工作就是这样！"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling"
+     ],
+     "back": [
+      [
+       "Moi, je rêve de mon canapé, mais je suis contente.",
+       "I dream of my sofa, but I am happy.",
+       "Ich träume von meinem Sofa, aber ich bin zufrieden.",
+       "我一心想着沙发，但很满足。"
+      ]
+     ],
+     "taken": [
+      [
+       "Alors, une bonne soirée tranquille, tu la mérites.",
+       "Then have a nice quiet evening, you deserve it.",
+       "Dann mach dir einen ruhigen Abend, den hast du verdient.",
+       "那就过个安静的晚上，你应得的。"
+      ],
+      [
+       "Moi, j’enlève mes chaussures, et ça va déjà mieux.",
+       "I take off my shoes, and it is already better.",
+       "Ich ziehe die Schuhe aus, und schon geht es besser.",
+       "我一脱鞋就舒服多了。"
+      ],
+      [
+       "Ah, tu as le droit de ne plus rien faire, le soir !",
+       "Ah, you are allowed to do nothing at all in the evening!",
+       "Ah, abends darfst du gar nichts mehr tun!",
+       "啊，晚上你有权什么都不干！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

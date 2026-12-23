@@ -13,9 +13,8 @@ export function useContentLevels(entry: PackEntry | undefined): { from: number; 
     const key = `${entry.pack.manifest.lang}|${entry.contentVersion}`;
     let p = cache.get(key);
     if (!p) {
-      p = entry
-        .loadContent()
-        .then(({ units }) => contentLevels(entry.pack.manifest.levels, (units as { difficulty?: unknown }[]).flatMap((u) => (typeof u.difficulty === 'number' ? [u.difficulty] : []))))
+      p = (entry.loadUnits ? entry.loadUnits() : entry.loadContent().then((c) => c.units))
+        .then((units) => contentLevels(entry.pack.manifest.levels, (units as { difficulty?: unknown }[]).flatMap((u) => (typeof u.difficulty === 'number' ? [u.difficulty] : []))))
         .catch(() => undefined);
       cache.set(key, p);
     }

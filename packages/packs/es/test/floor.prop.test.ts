@@ -2,7 +2,7 @@
 // random budgets, queue shapes (incl. empty and all-production), sound on/off, first or later session of the day.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { NATURAL_MOMENT_MIN, buildScreenPlan, countTokens, planSeconds, seededRng } from '@lw/core';
+import { NATURAL_MOMENT_MIN, buildScreenPlan, contentForOpenPlaces, countTokens, planSeconds, seededRng, themeOfDay } from '@lw/core';
 import type { FloorContent, PackThemes, SessionStep } from '@lw/core';
 import scenes from '../content/floor/scenes.json';
 import natural from '../content/floor/natural.json';
@@ -65,6 +65,21 @@ describe(`immersion floor on the ${manifest.id} floor starter set (TEST_PLAN §4
         expect(floor.culture.map((x) => x.id)).toContain(cul.item.id);
       }),
       { numRuns: 200 },
+    );
+  });
+  it('level + visits (ADR-0062 §5): holding back the scenes and culture of places not open yet never breaks the floor', () => {
+    // the pack's themes spread over trip places, any subset of them open (the filter is the one the runner applies)
+    const placesArb = fc.array(fc.subarray(themes.map((t) => t.id), { minLength: 1 }), { minLength: 1, maxLength: 6 }).map((xs) => xs.map((themeIds, k) => ({ id: `${manifest.lang}.place.p${k}`, themeIds })));
+    fc.assert(
+      fc.property(placesArb.chain((ps) => fc.tuple(fc.constant(ps), fc.subarray(ps.map((p) => p.id)))), fc.constantFrom(2, 5, 15), fc.boolean(), fc.integer({ min: 0, max: 100 }), fc.integer(), fc.integer({ min: 1, max: 28 }), ([places, openIds], minutes, soundOff, readingPosition, seed, day) => {
+        const placed = contentForOpenPlaces({ floor, themes, places, open: new Set(openIds) });
+        expect(placed.floor.scenes.length).toBeGreaterThan(0);
+        expect(placed.floor.culture.length).toBeGreaterThan(0);
+        const theme = themeOfDay(placed.themes, `2026-12-${String(day).padStart(2, '0')}`);
+        const p = buildScreenPlan({ minutes, reviews: [step('r0', 'W', false)], newSteps: [], floor: placed.floor, soundOff, firstOfDay: true, readingPosition, rng: seededRng(seed), ...(theme ? { theme } : {}) });
+        for (const s of ['voiceFirst', 'scene', 'natural', 'culture', 'output'] as const) expect(p.floor.slots[s]).toBeDefined();
+      }),
+      { numRuns: 100 },
     );
   });
 });

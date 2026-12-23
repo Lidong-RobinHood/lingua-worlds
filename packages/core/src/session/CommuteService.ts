@@ -5,6 +5,7 @@
 import type { FacetCode, Profile } from '../model/enums';
 import type { ReviewEvent } from '../model/events';
 import type { CardRow, FloorReport } from '../model/rows';
+import { ContentUnavailable, isContentUnavailable } from '../ports/content';
 import type { Clock, Rng } from '../ports/platform';
 import type { Repos } from '../ports/repositories';
 import { evaluate, type Grade } from '../scheduler/EvidenceService';
@@ -59,13 +60,26 @@ export class CommuteService {
       .sort((a, b) => Number(b.due <= now) - Number(a.due <= now) || a.due - b.due || a.stability - b.stability)
       .slice(0, MAX_POOL);
     const out: DrillSource[] = [];
+    // ADR-0097: the pieces of the pool's units in one batch, quietly; offline the units on the device are used, and only when
+    // none fits is the calm "needs internet" raised
+    await repo.warmUnits(cards.map((c) => c.unitId)).catch(() => undefined);
+    let blocked = false;
     for (const c of cards) {
-      const ctxs = (await repo.contextsForUnit(c.unitId)).filter((x) => x.audio && !isHeldOutFor(x, c.unitId));
+      let all;
+      try {
+        all = await repo.contextsForUnit(c.unitId);
+      } catch (e) {
+        if (!isContentUnavailable(e)) throw e;
+        blocked = true;
+        continue;
+      }
+      const ctxs = all.filter((x) => x.audio && !isHeldOutFor(x, c.unitId));
       if (!ctxs.length) continue;
       const seen = new Map((await repo.listContextsSeen(profileId, c.unitId)).map((s) => [s.contextId, s.lastShownAt]));
       const pick = [...ctxs].sort((a, b) => (seen.get(a.id) ?? 0) - (seen.get(b.id) ?? 0))[0]!;
       out.push({ unitId: c.unitId, facet: c.facet, contextId: pick.id, clip: { hash: pick.audio!.clipHash, durMs: pick.audio!.durMs }, stability: c.stability, reps: c.reps });
     }
+    if (!out.length && blocked) throw new ContentUnavailable('commute');
     return out;
   }
 

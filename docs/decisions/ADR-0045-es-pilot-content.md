@@ -27,3 +27,5 @@ Each item says what was done, why, and what the owner may want instead. All new 
 - Mini placement (ALGORITHMS §6.4a, ADR-0037) simulated on the 320 pilot units lands within 4 points in 88–89 % of runs at θ* ≈ 36–38 (target ≥ 90 %); it passed on the 30-unit fixture. The engine and the test were not changed. Options: accept a wider bound for slices wider than 40 d points, tune the probe (engine change, bumps `ENGINE_PARAMS_VERSION`), or keep the simulation on the fixture subset.
 - Approve or replace the lexeme rule (item 2) until an open frequency list is verified.
 - Native-speaker sample: see `docs/review/M7-es-pilot-sample.md`.
+
+**Addendum 9 Dec 2026 (level fill, all packs).** With every level installed (ja 558, fr 340, es 351 units), the §6.4a minimal probe reaches the 90 % bound on the original M2a seed units (fixtures `m2a-seed-ids.json` per pack) but only 74 % (ja), 78 % (fr, es) at a few θ* over the full slice (bisection from the self-rated seed cannot cross 40+ points in 6 items). Each pack's full-slice test pins today's floor; item 1 (the fix: more items, a coarse first step, or a level question first) stays open for the owner.

@@ -1,0 +1,807 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "tienda-o-internet",
+   "level": "B1",
+   "title": [
+    "En la tienda o por internet",
+    "In the shop or online",
+    "Im Laden oder online",
+    "实体店还是网购"
+   ],
+   "opener": {
+    "examples": [
+     "compro casi todo por internet",
+     "prefiero comprar en tiendas",
+     "compro mucho en internet",
+     "no me gusta comprar por internet",
+     "ayer pedí ropa por internet",
+     "pido casi todo en línea",
+     "compro la ropa online",
+     "siempre recibo paquetes",
+     "prefiero las tiendas a internet",
+     "comprar por internet es más cómodo",
+     "cada vez compro más por internet"
+    ],
+    "react": [
+     [
+      "Aquí el repartidor llama a mi timbre para dejar los paquetes de todo el edificio. Me sé la vida de todos.",
+      "Here the courier rings my bell to leave parcels for the whole building. I know everyone's life.",
+      "Hier klingelt der Paketbote bei mir für das ganze Haus. Ich kenne das Leben von allen.",
+      "这儿快递员总按我的门铃，把全楼的包裹都放我这儿，谁家的事我都知道。"
+     ],
+     [
+      "Yo soy parte interesada: si todos se quedan en casa, a mí nadie me pregunta por los libros.",
+      "I am biased: if everyone stays home, nobody asks me about books.",
+      "Ich bin befangen: Wenn alle zu Hause bleiben, fragt mich keiner nach Büchern.",
+      "我可不中立：要是大家都待在家里，就没人来问我书的事了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "internet",
+      "online",
+      "linea",
+      "paquete",
+      "paquetes",
+      "pedidos",
+      "pido"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "¡Choca esos cinco! Mi jefe te invitaría a un café.",
+      "High five! My boss would treat you to a coffee.",
+      "Schlag ein! Mein Chef würde dir einen Kaffee ausgeben.",
+      "击个掌！我老板会请你喝咖啡。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Hay algo que compres siempre en persona?",
+       "Is there something you always buy in person?",
+       "Gibt es etwas, das du immer persönlich kaufst?",
+       "有什么东西你一定要亲自去买？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué necesitas tocar antes de comprarlo?",
+       "What do you need to touch before buying it?",
+       "Was musst du anfassen, bevor du es kaufst?",
+       "什么东西你要先摸一摸才买？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "food",
+       "examples": [
+        "la comida",
+        "la fruta",
+        "la verdura",
+        "el pan",
+        "el pescado",
+        "la carne",
+        "los tomates",
+        "el queso",
+        "las flores",
+        "la fruta y la verdura"
+       ],
+       "react": [
+        [
+         "Es que la fruta por internet no huele, y así no hay quien se decida.",
+         "Fruit does not smell online, so nobody can decide.",
+         "Obst riecht im Internet eben nicht, da kann sich keiner entscheiden.",
+         "网上的水果闻不到味儿，那可怎么挑啊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "wear",
+       "examples": [
+        "los zapatos",
+        "la ropa",
+        "los pantalones",
+        "las gafas",
+        "ropa y zapatos",
+        "los vaqueros",
+        "un abrigo",
+        "la ropa interior",
+        "los vestidos",
+        "las botas"
+       ],
+       "react": [
+        [
+         "Claro, un zapato por foto le queda bien a todo el mundo.",
+         "Of course, a shoe in a photo fits everyone.",
+         "Klar, auf dem Foto passt ein Schuh jedem.",
+         "当然，照片里的鞋谁穿都合适。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "books",
+       "examples": [
+        "los libros",
+        "los muebles",
+        "el sofá",
+        "un colchón",
+        "los libros, para hojearlos",
+        "los regalos",
+        "un instrumento",
+        "las plantas",
+        "los perfumes",
+        "el maquillaje"
+       ],
+       "react": [
+        [
+         "Así me gusta. Hay cosas que se eligen con las manos y perdiendo la tarde.",
+         "That is how I like it. Some things you choose with your hands and a wasted afternoon.",
+         "So mag ich das. Manches sucht man mit den Händen aus und vertrödelt dabei den Nachmittag.",
+         "我喜欢这样，有些东西就得亲手挑，耗上一下午。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "nada",
+        "no",
+        "nada, todo por internet",
+        "todo lo compro en línea",
+        "no, todo me da igual",
+        "ya nada",
+        "casi nada",
+        "no se me ocurre nada",
+        "ninguna cosa"
+       ],
+       "react": [
+        [
+         "¡Entonces el repartidor ya sabe cuándo es tu cumpleaños!",
+         "Then the courier already knows when your birthday is!",
+         "Dann weiß der Paketbote sicher schon, wann du Geburtstag hast!",
+         "那快递员肯定知道你哪天过生日了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues fíjate en qué tocas al pasar por una tienda. Los dedos hablan.",
+         "Notice what you touch when you walk through a shop. Fingers speak.",
+         "Achte darauf, was du im Laden anfasst. Finger reden.",
+         "留意一下逛店时你会摸什么，手指会说话。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "El tomate. Hay que mirarlo a los ojos.",
+       "Tomatoes. You have to look them in the eye.",
+       "Tomaten. Denen muss man in die Augen schauen.",
+       "番茄，得看着它的眼睛。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Pilar compra por internet y luego baja a preguntarme cómo se abre el paquete.",
+       "Pilar buys online and then comes to ask me how to open the parcel.",
+       "Pilar kauft online und fragt mich dann, wie man das Paket aufmacht.",
+       "皮拉尔网购完，还要来问我包裹怎么拆。"
+      ],
+      [
+       "En una tienda, además, te enteras de quién se casa.",
+       "In a shop you also find out who is getting married.",
+       "Im Laden erfährt man außerdem, wer heiratet.",
+       "在店里还能知道谁要结婚了。"
+      ],
+      [
+       "Tienes tu método, y yo no discuto con los métodos.",
+       "You have your method, and I do not argue with methods.",
+       "Du hast deine Methode, und mit Methoden streite ich nicht.",
+       "你有你的一套，我不跟别人的方法较劲。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Te ha llegado alguna vez algo muy distinto de lo que esperabas?",
+       "Has something very different from what you expected ever arrived?",
+       "Kam schon mal etwas ganz anderes an, als du erwartet hattest?",
+       "你有没有收到过跟预想完全不一样的东西？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Alguna sorpresa rara al abrir un paquete?",
+       "Any strange surprise when opening a parcel?",
+       "Schon mal eine seltsame Überraschung beim Auspacken?",
+       "拆包裹时遇到过奇怪的惊喜吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, una vez",
+        "sí, muchas veces",
+        "sí, un vestido horrible",
+        "era muy pequeño",
+        "sí, el color era diferente",
+        "sí, llegó otra cosa",
+        "sí, una lámpara muy pequeña",
+        "sí, unos zapatos enormes"
+       ],
+       "react": [
+        [
+         "¡Esas fotos las hace un poeta! Y la descripción, su primo.",
+         "Those photos are taken by a poet! And the description by his cousin.",
+         "Diese Fotos macht ein Dichter! Und die Beschreibung sein Cousin.",
+         "那些照片是诗人拍的！文字说明是他表弟写的。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nunca",
+        "nunca",
+        "no, por suerte",
+        "siempre llega bien",
+        "no, miro las opiniones",
+        "todo bien siempre",
+        "no, leo todo antes",
+        "todavía no"
+       ],
+       "react": [
+        [
+         "Porque lees la letra pequeña, seguro. Yo solo miro la foto y sueño.",
+         "Because you read the small print, I bet. I just look at the photo and dream.",
+         "Weil du das Kleingedruckte liest, bestimmt. Ich schaue nur das Foto an und träume.",
+         "肯定是因为你读了小字说明，我光看照片做梦。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "más o menos",
+        "alguna cosa pequeña",
+        "de vez en cuando",
+        "nada grave",
+        "solo una talla",
+        "casi siempre es la talla",
+        "un poco diferente"
+       ],
+       "react": [
+        [
+         "Lo de siempre: el azul de la pantalla y el azul de la vida.",
+         "The usual: screen blue and real-life blue.",
+         "Das Übliche: das Blau am Bildschirm und das Blau im Leben.",
+         "老问题了：屏幕上的蓝和现实里的蓝。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces ya pasará, que a todos nos toca una alfombra enana.",
+         "It will come, we all get a tiny rug some day.",
+         "Kommt noch, jeder bekommt mal einen Zwergenteppich.",
+         "早晚会的，人人都会遇上一块迷你地毯。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Una alfombra del tamaño de un plato. Bigotes está encantado.",
+       "A rug the size of a plate. Bigotes is delighted.",
+       "Ein Teppich, so groß wie ein Teller. Bigotes ist begeistert.",
+       "一块盘子大小的地毯，“胡须”高兴坏了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Una caja enorme, mucho papel, y dentro un tornillo. Eso también es arte.",
+       "A huge box, lots of paper, and one screw inside. That is art too.",
+       "Ein riesiger Karton, viel Papier und darin eine Schraube. Auch das ist Kunst.",
+       "一个大箱子，一堆纸，里面一颗螺丝，这也是艺术。"
+      ],
+      [
+       "Yo guardo las cajas bonitas, por si un día sé para qué.",
+       "I keep the pretty boxes, in case one day I know what for.",
+       "Ich hebe die schönen Kartons auf, falls ich mal weiß, wofür.",
+       "漂亮的盒子我都留着，说不定哪天知道能干吗用。"
+      ],
+      [
+       "Marta escribiría una reseña de dos páginas con fotos.",
+       "Marta would write a two-page review with photos.",
+       "Marta würde eine zweiseitige Bewertung mit Fotos schreiben.",
+       "玛尔塔会写一篇两页的评价，还附照片。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "segunda-mano",
+   "level": "B1",
+   "title": [
+    "De segunda mano",
+    "Second-hand",
+    "Aus zweiter Hand",
+    "二手货"
+   ],
+   "opener": {
+    "examples": [
+     "compro ropa de segunda mano",
+     "me gusta ir al rastro",
+     "los domingos voy al mercadillo",
+     "compré una chaqueta de segunda mano",
+     "me encantan las cosas antiguas del rastro",
+     "voy mucho a los mercados de pulgas",
+     "compro muebles usados",
+     "me gusta la ropa vintage",
+     "encontré una mesa de segunda mano",
+     "no me gusta la ropa usada",
+     "vendo ropa usada"
+    ],
+    "react": [
+     [
+      "Mi lámpara del salón fue de un dentista. A veces, al encenderla, me siento recta.",
+      "My living-room lamp belonged to a dentist. Sometimes when I turn it on, I sit up straight.",
+      "Meine Wohnzimmerlampe gehörte einem Zahnarzt. Manchmal setze ich mich beim Anmachen gerade hin.",
+      "我客厅的灯以前是牙医的。有时一开灯，我就坐得笔直。"
+     ],
+     [
+      "¡Mi deporte favorito! Hay que ir temprano y con bolsillos grandes.",
+      "My favourite sport! You have to go early and with big pockets.",
+      "Mein Lieblingssport! Man muss früh hin und große Taschen haben.",
+      "我最爱的运动！得早点去，口袋还要大。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "segunda",
+      "rastro",
+      "mercadillo",
+      "pulgas",
+      "antiguedades",
+      "vintage",
+      "tianguis",
+      "usada",
+      "usado"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Lo entiendo, hay cosas que quieren empezar la vida contigo.",
+      "I understand, some things want to start their life with you.",
+      "Verstehe ich, manche Dinge wollen ihr Leben mit dir beginnen.",
+      "我懂，有些东西就想从你这儿开始它的一生。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Cuál ha sido tu mejor hallazgo?",
+       "What has been your best find?",
+       "Was war dein bester Fund?",
+       "你淘到过最好的东西是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿De qué compra presumes más?",
+       "Which purchase do you boast about most?",
+       "Mit welchem Kauf gibst du am meisten an?",
+       "你最得意的是买到了什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "clothes",
+       "examples": [
+        "una chaqueta",
+        "un abrigo",
+        "una chaqueta de cuero",
+        "un vestido",
+        "un bolso",
+        "unas botas",
+        "un sombrero",
+        "un vestido de los años setenta",
+        "una chamarra",
+        "una camisa de seda"
+       ],
+       "react": [
+        [
+         "Algo que ya ha bailado en otras fiestas. Eso no lo venden nuevo.",
+         "Something that has already danced at other parties. They do not sell that new.",
+         "Etwas, das schon auf anderen Festen getanzt hat. Das gibt es nicht neu.",
+         "一件在别的舞会上跳过舞的东西，新的可买不到。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "home",
+       "examples": [
+        "una lámpara",
+        "una mesa",
+        "una silla",
+        "un espejo",
+        "una butaca",
+        "un sillón",
+        "una mesa de madera",
+        "unas tazas",
+        "una vajilla",
+        "un reloj de pared"
+       ],
+       "react": [
+        [
+         "Y la primera noche en casa se nota, como cuando duerme un invitado.",
+         "And you notice it the first night at home, like having a guest to stay.",
+         "Und in der ersten Nacht merkt man es, wie bei einem Übernachtungsgast.",
+         "头一晚在家就能感觉到，像来了位过夜的客人。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "media",
+       "examples": [
+        "un libro",
+        "un disco",
+        "discos",
+        "una cámara",
+        "un libro antiguo",
+        "una bicicleta",
+        "una guitarra",
+        "una máquina de escribir",
+        "una postal",
+        "unos cómics",
+        "un cuadro"
+       ],
+       "react": [
+        [
+         "¡Con dedicatoria de un desconocido, ojalá! Esas son las que me roban el corazón.",
+         "With a stranger's dedication, I hope! Those steal my heart.",
+         "Hoffentlich mit der Widmung eines Fremden! Die stehlen mir das Herz.",
+         "但愿上面有陌生人的题词！那种最打动我了。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "ninguno",
+        "nada especial",
+        "todavía nada",
+        "aún no he encontrado nada",
+        "no tengo ninguno",
+        "nada, solo miro",
+        "no compro mucho",
+        "cosas pequeñas",
+        "un poco de todo"
+       ],
+       "react": [
+        [
+         "Entonces te está esperando en una caja, debajo de unos platos feos.",
+         "Then it is waiting for you in a box, under some ugly plates.",
+         "Dann wartet er in einer Kiste auf dich, unter hässlichen Tellern.",
+         "那它正在某个箱子里等你，压在几个丑盘子下面。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Es difícil elegir, porque cada cosa llega con su historia.",
+         "It is hard to choose, they all come with a story.",
+         "Da wählt man schwer, jedes Stück hat seine Geschichte.",
+         "很难选，每一件都有自己的故事。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Una caja de botones. No sé coser, pero suena como la lluvia.",
+       "A box of buttons. I cannot sew, but it sounds like rain.",
+       "Eine Schachtel Knöpfe. Ich kann nicht nähen, aber sie klingt wie Regen.",
+       "一盒纽扣。我不会缝纫，但它响起来像下雨。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Siempre me pregunto quién lo tuvo antes y si lo echa de menos.",
+       "I always wonder who had it before and if they miss it.",
+       "Ich frage mich immer, wem es vorher gehörte und ob er es vermisst.",
+       "我总会想，以前是谁的，那人会不会想念它。"
+      ],
+      [
+       "Cuidado, que empieza así y un día necesitas otro armario.",
+       "Careful, it starts like that and one day you need another wardrobe.",
+       "Vorsicht, so fängt es an, und eines Tages brauchst du noch einen Schrank.",
+       "小心，都是这么开始的，哪天就得再买个柜子。"
+      ],
+      [
+       "Me das envidia de la buena. El domingo madrugo.",
+       "I am jealous in the nicest way. On Sunday I will get up early.",
+       "Ich bin neidisch, aber freundlich. Am Sonntag stehe ich früh auf.",
+       "真让我羡慕，星期天我也要早起。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y tú sabes regatear?",
+       "And do you know how to haggle?",
+       "Und kannst du handeln?",
+       "你会讨价还价吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Discutes un poco con el vendedor o pagas y ya está?",
+       "Do you argue a bit with the seller or just pay?",
+       "Verhandelst du ein bisschen oder zahlst du einfach?",
+       "你会跟摊主磨一磨，还是直接付钱？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "sí, me encanta",
+        "regateo siempre",
+        "sí, un poco",
+        "se me da bien",
+        "sí, es divertido",
+        "claro, es parte del juego",
+        "sí, con una sonrisa"
+       ],
+       "react": [
+        [
+         "Te necesito el domingo. Tú hablas y yo pongo cara de pena.",
+         "I need you on Sunday. You talk and I look sad.",
+         "Dich brauche ich am Sonntag. Du redest, und ich gucke traurig.",
+         "星期天我需要你，你来讲，我负责装可怜。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, me da vergüenza",
+        "no sé regatear",
+        "nunca",
+        "no, pago y ya está",
+        "no me gusta",
+        "no, lo pago sin más",
+        "soy malísimo",
+        "soy malísima",
+        "me da pena"
+       ],
+       "react": [
+        [
+         "Ya somos dos los que pagamos y encima damos las gracias dos veces.",
+         "That makes two of us who pay and even say thank you twice.",
+         "Dann sind wir schon zwei, die zahlen und sich auch noch zweimal bedanken.",
+         "咱俩都是付了钱还说两遍谢谢的人。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "depende del vendedor",
+        "un poco, si me atrevo",
+        "solo en vacaciones",
+        "si es caro, sí",
+        "lo intento",
+        "con cosas grandes sí",
+        "más o menos"
+       ],
+       "react": [
+        [
+         "El truco de mi abuela: irse despacio. Siempre la llamaban a los tres pasos.",
+         "My grandmother's trick: walk away slowly. They always called her back after three steps.",
+         "Omas Trick: langsam weggehen. Nach drei Schritten rief man sie immer zurück.",
+         "我奶奶的窍门是慢慢走开，走三步准有人叫她回去。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Prueba con un «mmm» largo. Hace milagros.",
+         "Try a long \"mmm\". It works wonders.",
+         "Probier es mit einem langen „Mmm“. Das wirkt Wunder.",
+         "试试拖长声“嗯——”，有奇效。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Fatal. Digo «qué bonito» en voz alta y ya he perdido.",
+       "Terribly. I say \"how lovely\" out loud and I have lost already.",
+       "Furchtbar. Ich sage laut „wie schön“ und habe schon verloren.",
+       "糟透了，我一大声说“真好看”就输了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Pablo se pone a contar un chiste, y le rebajan para que termine.",
+       "Pablo starts telling a joke, and they give him a discount so he will stop.",
+       "Pablo erzählt einen Witz, und man gibt ihm Rabatt, damit er aufhört.",
+       "巴勃罗开始讲笑话，人家为了让他打住就给打折。"
+      ],
+      [
+       "El vendedor siempre dice que era de su abuela. ¡Cuántas lámparas tenía esa señora!",
+       "The seller always says it was his grandmother's. How many lamps that lady had!",
+       "Der Verkäufer sagt immer, es war von seiner Oma. So viele Lampen hatte die Frau!",
+       "摊主总说是他奶奶的，那位老太太得有多少盏灯啊！"
+      ],
+      [
+       "Lo mejor viene después, contando en casa cómo fue.",
+       "The best part comes later, telling them at home how it went.",
+       "Das Beste kommt danach, wenn man es zu Hause erzählt.",
+       "最棒的是之后回家讲给大家听。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

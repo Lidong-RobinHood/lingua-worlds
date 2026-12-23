@@ -1,0 +1,1398 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C30",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "Pointing, asking, counting, time",
+  "de": "Zeigen, fragen, zählen, Zeit",
+  "zh": "指示、疑问、数量与时间"
+ },
+ "purpose": {
+  "en": "The everyday basics: this and that, question words, numbers and counters, times and how often.",
+  "de": "Die Grundlagen: dies und das, Fragewörter, Zahlen und Zählwörter, Zeiten und Häufigkeit.",
+  "zh": "日常基础：指示词、疑问词、数字与量词、时间和频率。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Near",
+    "de": "Nähe",
+    "zh": "远近"
+   },
+   {
+    "en": "Thing",
+    "de": "Sache",
+    "zh": "事物"
+   },
+   {
+    "en": "Place",
+    "de": "Ort",
+    "zh": "地点"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "by me",
+     "de": "bei mir",
+     "zh": "靠近我"
+    },
+    {
+     "tl": "これ・この"
+    },
+    {
+     "tl": "ここ"
+    }
+   ],
+   [
+    {
+     "en": "by you / just said",
+     "de": "bei dir / eben gesagt",
+     "zh": "靠近你／刚提到"
+    },
+    {
+     "tl": "それ・その"
+    },
+    {
+     "tl": "そこ"
+    }
+   ],
+   [
+    {
+     "en": "far from both",
+     "de": "weit von beiden",
+     "zh": "离双方远"
+    },
+    {
+     "tl": "あれ・あの"
+    },
+    {
+     "tl": "あそこ"
+    }
+   ],
+   [
+    {
+     "en": "question",
+     "de": "Frage",
+     "zh": "疑问"
+    },
+    {
+     "tl": "どれ・どの"
+    },
+    {
+     "tl": "どこ"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF051",
+   "label": "こ・そ・あ・ど",
+   "gist": {
+    "en": "This, that, that over there, which: by closeness.",
+    "de": "Dies, das, jenes, welches: je nach Nähe.",
+    "zh": "这、那、那边、哪个：按远近区分。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "これ／それ／あれ／どれ"
+     }
+    ],
+    [
+     {
+      "tl": "この／その／あの／どの"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "ここ／そこ／あそこ／どこ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "こ: near me. そ: near you. あ: far from both",
+     "de": "こ: bei mir. そ: bei dir. あ: weit von beiden",
+     "zh": "こ：靠近我；そ：靠近你；あ：离双方都远"
+    },
+    {
+     "en": "そ also points back to what was just said",
+     "de": "そ verweist auch auf eben Gesagtes",
+     "zh": "そ还指刚才提到的内容"
+    },
+    {
+     "en": "この needs a noun; これ stands alone",
+     "de": "この braucht ein Nomen; これ steht allein",
+     "zh": "この后要接名词；これ单独使用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF051#4",
+     "tl": "先輩は工場の奥を指さして、「あそこが新しい機械だよ」と言った。",
+     "tr": {
+      "en": "My senior pointed to the back of the factory and said, \"The new machine is over there.\"",
+      "de": "Mein Kollege zeigte nach hinten in die Fabrik und sagte: „Da hinten ist die neue Maschine.“",
+      "zh": "前辈指着工厂里面说：“那边就是新机器。”"
+     },
+     "clip": "e217830f69e3764b06b3614f8be48dfe"
+    },
+    {
+     "ctx": "ja.gram.GF051#7",
+     "tl": "あなたが持っているその本、おもしろいですか。",
+     "tr": {
+      "en": "That book you are holding, is it interesting?",
+      "de": "Das Buch, das Sie da halten, ist es interessant?",
+      "zh": "你手里拿的那本书有意思吗？"
+     },
+     "clip": "3ba8d4f4de721f932f331722a58b56de"
+    },
+    {
+     "ctx": "ja.gram.GF051#3",
+     "tl": "ご連絡ありがとうございます。その日で大丈夫です。",
+     "tr": {
+      "en": "Thank you for contacting us. That day is fine.",
+      "de": "Danke für Ihre Nachricht. Der Tag passt.",
+      "zh": "谢谢您的联系。那天没问题。"
+     },
+     "clip": "73c9adebe8a5258f22d9fe6836ef8641"
+    }
+   ],
+   "match": [
+    "(こ|そ|あそ?|ど)(れ|の|こ)"
+   ],
+   "mistake": {
+    "wrong": "A「昨日、駅で事故があったよ。」B「あの話、本当？」",
+    "right": "A「昨日、駅で事故があったよ。」B「その話、本当？」",
+    "why": {
+     "en": "News only the other person told you is そ, not あ.",
+     "de": "Was nur der andere erzählt hat, ist そ, nicht あ.",
+     "zh": "只有对方知道、刚说出的事用そ，不用あ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF061",
+    "label": "こんな・そんな",
+    "text": {
+     "en": "この points at one thing; こんな means a thing of this sort.",
+     "de": "この zeigt auf ein Ding; こんな meint „so eines“.",
+     "zh": "この指特定的一个；こんな指“这样的”。"
+    }
+   },
+   "note": {
+    "en": "あの is right for things both of you remember: あの店、おいしかったね.",
+    "de": "あの passt, wenn beide sich erinnern: あの店、おいしかったね.",
+    "zh": "双方都记得的事用あの：あの店、おいしかったね。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF052",
+   "label": "何・誰・いつ・どこ…",
+   "gist": {
+    "en": "Question words stay where the answer would be.",
+    "de": "Fragewörter stehen dort, wo die Antwort stünde.",
+    "zh": "疑问词放在答案应在的位置。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "topic",
+       "de": "Thema",
+       "zh": "主题"
+      }
+     },
+     {
+      "tl": "は"
+     },
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "tl": "ですか"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "question word",
+       "de": "Fragewort",
+       "zh": "疑问词"
+      }
+     },
+     {
+      "slot": {
+       "en": "particle",
+       "de": "Partikel",
+       "zh": "助词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     },
+     {
+      "tl": "か"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "No change of word order; add か at the end",
+     "de": "Keine Umstellung; am Ende steht か",
+     "zh": "语序不变，句末加か"
+    },
+    {
+     "en": "何 what, 誰 who, いくら how much, いくつ how many",
+     "de": "何 was, 誰 wer, いくら wie viel Geld, いくつ wie viele",
+     "zh": "何什么、誰谁、いくら多少钱、いくつ几个"
+    },
+    {
+     "en": "In casual talk rising の replaces か",
+     "de": "Locker: steigendes の statt か",
+     "zh": "口语可用升调の代替か"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF052#1",
+     "tl": "すみません、このセーターはいくらですか。",
+     "tr": {
+      "en": "Excuse me, how much is this sweater?",
+      "de": "Entschuldigung, was kostet dieser Pullover?",
+      "zh": "不好意思，这件毛衣多少钱？"
+     },
+     "clip": "02f06f7d58f89004c4d3cef95332549d"
+    },
+    {
+     "ctx": "ja.gram.GF052#3",
+     "tl": "新しい図書館は、いつから使えますか。",
+     "tr": {
+      "en": "From when can the new library be used?",
+      "de": "Ab wann kann man die neue Bibliothek benutzen?",
+      "zh": "新图书馆从什么时候开始可以用？"
+     },
+     "clip": "d00e81f740ab0fae0727afaa51a93113"
+    },
+    {
+     "ctx": "ja.gram.GF052#4",
+     "tl": "この箱に、りんごはいくつありますか。",
+     "tr": {
+      "en": "How many apples are there in this box?",
+      "de": "Wie viele Äpfel sind in dieser Kiste?",
+      "zh": "这个箱子里有几个苹果？"
+     },
+     "clip": "61bc465e5c1a8955ae9005be94b3f558"
+    }
+   ],
+   "match": [
+    "何|誰|いつ|どこ|どう|なぜ|いくら|いくつ"
+   ],
+   "mistake": {
+    "wrong": "どこは週末へ行きましたか。",
+    "right": "週末はどこへ行きましたか。",
+    "why": {
+     "en": "A question word takes no は, and it stays in the object or place slot.",
+     "de": "Fragewörter nehmen kein は; sie stehen an ihrem Satzgliedplatz.",
+     "zh": "疑问词不接は，放在它原本的成分位置。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF060",
+    "label": "何か・誰か",
+    "text": {
+     "en": "何 asks “what?”; 何か means “something” and can be answered yes or no.",
+     "de": "何 fragt „was?“; 何か heißt „etwas“, Antwort ja oder nein.",
+     "zh": "何问“什么”；何か是“某样东西”，可用是否回答。"
+    }
+   },
+   "note": {
+    "en": "なぜ is more written; どうして and なんで are common in speech.",
+    "de": "なぜ eher schriftlich; mündlich どうして und なんで.",
+    "zh": "なぜ偏书面；口语常用どうして、なんで。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF053",
+   "label": "数字・時刻・日付",
+   "gist": {
+    "en": "Numbers count in 万, and some clock and date readings are special.",
+    "de": "Zahlen zählen in 万; manche Zeit- und Datumslesungen sind eigen.",
+    "zh": "数字按万进位，部分时间、日期读音特殊。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数"
+      }
+     },
+     {
+      "tl": "万"
+     },
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数"
+      }
+     },
+     {
+      "tl": "円"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "month",
+       "de": "Monat",
+       "zh": "月份"
+      }
+     },
+     {
+      "tl": "月"
+     },
+     {
+      "slot": {
+       "en": "day",
+       "de": "Tag",
+       "zh": "日"
+      }
+     },
+     {
+      "tl": "日"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "hour",
+       "de": "Stunde",
+       "zh": "点"
+      }
+     },
+     {
+      "tl": "時"
+     },
+     {
+      "slot": {
+       "en": "minutes",
+       "de": "Minuten",
+       "zh": "分钟"
+      }
+     },
+     {
+      "tl": "分"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "一万 = 10,000; 百万 = one million",
+     "de": "一万 = 10 000; 百万 = eine Million",
+     "zh": "一万是10000；百万即一百万"
+    },
+    {
+     "en": "Clock: 4時 is よじ, 9時 is くじ (7時 しちじ)",
+     "de": "Uhrzeit: 4時 heißt よじ, 9時 くじ (7時 しちじ)",
+     "zh": "钟点：4時读よじ、9時读くじ、7時读しちじ"
+    },
+    {
+     "en": "Days: 1日 ついたち, 10日 とおか, 20日 はつか",
+     "de": "Tage: 1日 ついたち, 10日 とおか, 20日 はつか",
+     "zh": "日期：1日ついたち、10日とおか、20日はつか"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF053#1",
+     "tl": "品質会議は、毎週月曜日の九時に始まります。",
+     "tr": {
+      "en": "The quality meeting starts at nine every Monday.",
+      "de": "Die Qualitätsbesprechung beginnt jeden Montag um neun Uhr.",
+      "zh": "质量会议每周一九点开始。"
+     },
+     "clip": "2dede7cc3d9474063047754e44cba268"
+    },
+    {
+     "ctx": "ja.gram.GF053#2",
+     "tl": "今年の夏休みは、八月十日からです。",
+     "tr": {
+      "en": "This year the summer holiday starts on August 10th.",
+      "de": "Dieses Jahr beginnen die Sommerferien am 10. August.",
+      "zh": "今年的暑假从八月十号开始。"
+     },
+     "clip": "e71edb56f32e767b9a082ed2d4c7d0eb"
+    },
+    {
+     "ctx": "ja.gram.GF053#4",
+     "tl": "こちらのかばんは、一万五千円でございます。",
+     "tr": {
+      "en": "This bag is 15,000 yen.",
+      "de": "Diese Tasche kostet 15.000 Yen.",
+      "zh": "这个包是一万五千日元。"
+     },
+     "clip": "aa69bf09800d18657ea53ddc7578f381"
+    }
+   ],
+   "match": [
+    "[一二三四五六七八九十百千万]+(時|月|日|円)"
+   ],
+   "mistake": {
+    "wrong": "このかばんは十五千円です。",
+    "right": "このかばんは一万五千円です。",
+    "why": {
+     "en": "15,000 is “one man five thousand”: Japanese groups by 万.",
+     "de": "15 000 ist „ein man fünftausend“: gezählt wird in 万.",
+     "zh": "15000说成“一万五千”，以万为单位。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF057",
+    "label": "～時間・～か月",
+    "text": {
+     "en": "九時 is a clock time; 九時間 is nine hours long.",
+     "de": "九時 ist eine Uhrzeit; 九時間 sind neun Stunden Dauer.",
+     "zh": "九時是九点；九時間是九个小时。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF054",
+   "label": "～つ・～個・～人・～本…",
+   "gist": {
+    "en": "Counting needs a counter that fits the thing’s shape.",
+    "de": "Zählen braucht ein Zählwort, das zur Form passt.",
+    "zh": "数东西要用与事物形状相配的量词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数＋量词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "枚 flat, 本 long, 冊 books, 台 machines, 回 times",
+     "de": "枚 flach, 本 länglich, 冊 Bücher, 台 Geräte, 回 Mal",
+     "zh": "枚扁平、本细长、冊书本、台机器、回次数"
+    },
+    {
+     "en": "Sounds change: 一本 いっぽん, 三本 さんぼん",
+     "de": "Lautwechsel: 一本 いっぽん, 三本 さんぼん",
+     "zh": "读音会变：一本いっぽん、三本さんぼん"
+    },
+    {
+     "en": "People are irregular at first: 一人 ひとり, 二人 ふたり",
+     "de": "Personen beginnen unregelmäßig: 一人 ひとり, 二人 ふたり",
+     "zh": "数人开头不规则：一人ひとり、二人ふたり"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF054#1",
+     "tl": "このセットには、お皿が五枚入っています。",
+     "tr": {
+      "en": "This set contains five plates.",
+      "de": "In diesem Set sind fünf Teller.",
+      "zh": "这套里面有五个盘子。"
+     },
+     "clip": "a94af51c43ad8dfd66a61b383b405b9c"
+    },
+    {
+     "ctx": "ja.gram.GF054#2",
+     "tl": "倉庫にトラックが、あと二台来るって。",
+     "tr": {
+      "en": "Apparently two more trucks are coming to the warehouse.",
+      "de": "Angeblich kommen noch zwei Lkw zum Lager.",
+      "zh": "听说还有两辆卡车要来仓库。"
+     },
+     "clip": "965e4b01a718bfa6383369695e2be4e2"
+    },
+    {
+     "ctx": "ja.gram.GF054#4",
+     "tl": "出張には、本を二冊持って行きます。",
+     "tr": {
+      "en": "I am taking two books on the business trip.",
+      "de": "Auf die Geschäftsreise nehme ich zwei Bücher mit.",
+      "zh": "出差我带两本书去。"
+     },
+     "clip": "baf46552c95a6f567c85452726d5cd5b"
+    }
+   ],
+   "match": [
+    "[一二三四五六七八九十]+(つ|個|人|枚|本|冊|台|回|歳)"
+   ],
+   "mistake": {
+    "wrong": "ペンを三つ本ください。",
+    "right": "ペンを三本ください。",
+    "why": {
+     "en": "Use one counter only: 本 for long things, not つ plus 本.",
+     "de": "Nur ein Zählwort: 本 für Längliches, nicht つ und 本.",
+     "zh": "一次只用一个量词：细长物用本，不能つ和本叠用。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF055",
+    "label": "～匹・～杯・～階",
+    "text": {
+     "en": "Same system; these add more counters with their own sound changes.",
+     "de": "Gleiches System; dort weitere Zählwörter mit Lautwechseln.",
+     "zh": "同一体系；另一课有更多带音变的量词。"
+    }
+   },
+   "hook": {
+    "en": "つ works up to ten for many things: 一つ, 二つ, 三つ.",
+    "de": "つ geht bis zehn für vieles: 一つ, 二つ, 三つ.",
+    "zh": "很多东西十以内都可用つ：一つ、二つ、三つ。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF055",
+   "label": "～匹・～杯・～階・～件…",
+   "gist": {
+    "en": "More counters; several change their sound after 1, 3, 6, 8, 10.",
+    "de": "Weitere Zählwörter, oft mit Lautwechsel nach 1, 3, 6, 8, 10.",
+    "zh": "更多量词，1、3、6、8、10后常发生音变。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "を"
+     },
+     {
+      "slot": {
+       "en": "number + counter",
+       "de": "Zahl + Zählwort",
+       "zh": "数＋量词"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数"
+      }
+     },
+     {
+      "tl": "階／番線"
+     },
+     {
+      "slot": {
+       "en": "(floor, platform)",
+       "de": "(Stock, Gleis)",
+       "zh": "（楼层、站台）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "匹 small animals, 羽 birds, 頭 large animals",
+     "de": "匹 kleine Tiere, 羽 Vögel, 頭 große Tiere",
+     "zh": "匹小动物、羽鸟类、頭大型动物"
+    },
+    {
+     "en": "足 pairs of shoes, 軒 houses, 件 cases, orders",
+     "de": "足 Paar Schuhe, 軒 Häuser, 件 Fälle, Aufträge",
+     "zh": "足成双的鞋、軒房屋、件事项与订单"
+    },
+    {
+     "en": "Sounds change: 三匹 さんびき, 六杯 ろっぱい",
+     "de": "Lautwechsel: 三匹 さんびき, 六杯 ろっぱい",
+     "zh": "读音会变：三匹さんびき、六杯ろっぱい"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF055#3",
+     "tl": "二足注文したのに、靴が一足しか届きませんでした。",
+     "tr": {
+      "en": "I ordered two pairs of shoes, but only one pair arrived.",
+      "de": "Ich habe zwei Paar Schuhe bestellt, aber nur ein Paar kam an.",
+      "zh": "我订了两双鞋，却只到了一双。"
+     },
+     "clip": "aa650cf496c17c0d9250a4cf0c441967"
+    },
+    {
+     "ctx": "ja.gram.GF055#7",
+     "tl": "うちでは、猫を二匹飼っています。",
+     "tr": {
+      "en": "We keep two cats at home.",
+      "de": "Wir haben zu Hause zwei Katzen.",
+      "zh": "我家养了两只猫。"
+     },
+     "clip": "28d7bd118b2b81dc7e89e9e4d3e9f9e0"
+    },
+    {
+     "ctx": "ja.gram.GF055#8",
+     "tl": "私の部屋は、このマンションの五階です。",
+     "tr": {
+      "en": "My flat is on the fifth floor of this building.",
+      "de": "Meine Wohnung ist im fünften Stock dieses Hauses.",
+      "zh": "我的房间在这栋公寓的五楼。"
+     },
+     "clip": "c7815ca4794338ba632a290ebf6e43cb"
+    }
+   ],
+   "match": [
+    "[一二三四五六七八九十]+(匹|杯|階|足|軒|頭|羽|件|番)"
+   ],
+   "mistake": {
+    "wrong": "うちでは、猫を二羽飼っています。",
+    "right": "うちでは、猫を二匹飼っています。",
+    "why": {
+     "en": "羽 counts birds (and rabbits); cats take 匹.",
+     "de": "羽 zählt Vögel (und Hasen); Katzen nehmen 匹.",
+     "zh": "羽数鸟（和兔子）；猫用匹。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF054",
+    "label": "～つ・～個・～本",
+    "text": {
+     "en": "階 counts floors; 回 counts how many times.",
+     "de": "階 zählt Stockwerke; 回 zählt, wie oft.",
+     "zh": "階数楼层；回数次数。"
+    }
+   },
+   "note": {
+    "en": "For 階 both さんがい and さんかい are heard.",
+    "de": "Bei 階 hört man さんがい und さんかい.",
+    "zh": "三階读さんがい或さんかい都有人说。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF056",
+   "label": "時刻・曜日・日付＋に",
+   "gist": {
+    "en": "に fixes a point on the calendar or clock.",
+    "de": "に legt einen Punkt in Kalender oder Uhr fest.",
+    "zh": "に标明日历或钟表上的时间点。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "time, date, day",
+       "de": "Zeit, Datum, Tag",
+       "zh": "时刻、日期、星期"
+      }
+     },
+     {
+      "tl": "に"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "今日／明日／毎朝"
+     },
+     {
+      "slot": {
+       "en": "verb (no に)",
+       "de": "Verb (ohne に)",
+       "zh": "动词（不加に）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "With に: 七時, 三日, 水曜日",
+     "de": "Mit に: 七時, 三日, 水曜日",
+     "zh": "加に：七時、三日、水曜日"
+    },
+    {
+     "en": "Without: 今日, 明日, 来週, 毎日",
+     "de": "Ohne: 今日, 明日, 来週, 毎日",
+     "zh": "不加：今日、明日、来週、毎日"
+    },
+    {
+     "en": "Weekdays may drop に in speech: 金曜日届く",
+     "de": "Bei Wochentagen fällt に mündlich oft weg",
+     "zh": "口语中星期后的に常省略"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF056#2",
+     "tl": "次の品質会議は、水曜日の十時に始めます。",
+     "tr": {
+      "en": "We will start the next quality meeting at ten on Wednesday.",
+      "de": "Die nächste Qualitätsbesprechung beginnt am Mittwoch um zehn.",
+      "zh": "下次质量会议星期三十点开始。"
+     },
+     "clip": "5447c2cce46f10d6e9f01bff04230e1c"
+    },
+    {
+     "ctx": "ja.gram.GF056#4",
+     "tl": "土曜日の夜七時に、駅前の店で友達と会った。",
+     "tr": {
+      "en": "I met a friend at a restaurant by the station at seven on Saturday evening.",
+      "de": "Am Samstagabend um sieben habe ich einen Freund in einem Lokal am Bahnhof getroffen.",
+      "zh": "星期六晚上七点，我在车站前的店里和朋友见了面。"
+     },
+     "clip": "b8891c5420c6a69afc8f8430d46234df"
+    },
+    {
+     "ctx": "ja.gram.GF056#7",
+     "tl": "毎朝、六時半に起きます。",
+     "tr": {
+      "en": "Every morning I get up at half past six.",
+      "de": "Jeden Morgen stehe ich um halb sieben auf.",
+      "zh": "我每天早上六点半起床。"
+     },
+     "clip": "36b7f5600979d18902c87f5abd989bd6"
+    }
+   ],
+   "match": [
+    "(時|時半|日|曜日)に"
+   ],
+   "mistake": {
+    "wrong": "毎朝に七時に起きます。",
+    "right": "毎朝七時に起きます。",
+    "why": {
+     "en": "毎朝 means “every morning” on its own; に goes only after the clock time.",
+     "de": "毎朝 steht ohne に; に folgt nur nach der Uhrzeit.",
+     "zh": "毎朝本身不加に，只在钟点后加に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF057",
+    "label": "～時間",
+    "text": {
+     "en": "に marks when something happens, not how long it lasts.",
+     "de": "に sagt, wann etwas geschieht, nicht wie lange.",
+     "zh": "に表示何时发生，不表示持续多久。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF057",
+   "label": "～時間・～か月（期間）",
+   "gist": {
+    "en": "How long: a length of time, used without に.",
+    "de": "Wie lange: eine Dauer, ohne に.",
+    "zh": "持续多久：时间段，不加に。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数"
+      }
+     },
+     {
+      "tl": "時間／日／週間／年"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "number",
+       "de": "Zahl",
+       "zh": "数"
+      }
+     },
+     {
+      "tl": "か月"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "三時 = 3 o’clock; 三時間 = three hours",
+     "de": "三時 = 3 Uhr; 三時間 = drei Stunden",
+     "zh": "三時是三点；三時間是三个小时"
+    },
+    {
+     "en": "三か月後: three months from now",
+     "de": "三か月後: in drei Monaten",
+     "zh": "三か月後：三个月后"
+    },
+    {
+     "en": "も says it is long: 三時間も待った",
+     "de": "も heißt „ganze“: 三時間も待った",
+     "zh": "も表示时间长：三時間も待った"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF057#2",
+     "tl": "このパソコンは、電池が三時間しかもちません。",
+     "tr": {
+      "en": "The battery of this computer lasts only three hours.",
+      "de": "Der Akku dieses Computers hält nur drei Stunden.",
+      "zh": "这台电脑的电池只能用三个小时。"
+     },
+     "clip": "3bc4c290d82f80b9c67c332a8f5cfc7b"
+    },
+    {
+     "ctx": "ja.gram.GF057#3",
+     "tl": "その日は、トラックを三時間も待った。",
+     "tr": {
+      "en": "That day I waited three whole hours for the truck.",
+      "de": "An dem Tag habe ich ganze drei Stunden auf den Lkw gewartet.",
+      "zh": "那天我等卡车等了整整三个小时。"
+     },
+     "clip": "11074fdbcfb16e6c1e80a58d0d2b21a8"
+    },
+    {
+     "ctx": "ja.gram.GF057#5",
+     "tl": "会議は三時から二時間の予定です。",
+     "tr": {
+      "en": "The meeting is planned for two hours from three o'clock.",
+      "de": "Die Besprechung ist ab drei Uhr für zwei Stunden angesetzt.",
+      "zh": "会议预定从三点开始，开两个小时。"
+     },
+     "clip": "346821bb6e7c4ee6dc88a060d354537f"
+    }
+   ],
+   "match": [
+    "時間|か月"
+   ],
+   "mistake": {
+    "wrong": "三時間に勉強しました。",
+    "right": "三時間勉強しました。",
+    "why": {
+     "en": "A duration attaches to the verb directly, without に.",
+     "de": "Eine Dauer steht ohne に direkt beim Verb.",
+     "zh": "时间段直接修饰动词，不加に。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF056",
+    "label": "～時に",
+    "text": {
+     "en": "Point in time takes に (三時に); a length of time does not.",
+     "de": "Zeitpunkt mit に (三時に); Dauer ohne.",
+     "zh": "时间点加に（三時に）；时间段不加。"
+    }
+   },
+   "note": {
+    "en": "に does appear with frequency: 一日に三時間 (three hours a day).",
+    "de": "に steht bei Häufigkeit: 一日に三時間 (drei Stunden pro Tag).",
+    "zh": "表示频率时用に：一日に三時間（每天三小时）。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF058",
+   "label": "いつも・よく・あまり～ない",
+   "gist": {
+    "en": "How often: from always to never.",
+    "de": "Wie oft: von immer bis nie.",
+    "zh": "频率：从总是到从不。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "いつも／よく／ときどき／たまに"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "あまり／ぜんぜん"
+     },
+     {
+      "slot": {
+       "en": "negative verb",
+       "de": "verneintes Verb",
+       "zh": "动词否定形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Order: いつも > よく > ときどき > たまに",
+     "de": "Abstufung: いつも > よく > ときどき > たまに",
+     "zh": "频率：いつも > よく > ときどき > たまに"
+    },
+    {
+     "en": "あまり…ない: not much; ぜんぜん…ない: not at all",
+     "de": "あまり…ない: nicht oft; ぜんぜん…ない: gar nicht",
+     "zh": "あまり…ない：不常；ぜんぜん…ない：完全不"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF058#2",
+     "tl": "私は週末、よく公園で写真を撮ります。",
+     "tr": {
+      "en": "On weekends I often take photos in the park.",
+      "de": "Am Wochenende fotografiere ich oft im Park.",
+      "zh": "我周末经常在公园拍照。"
+     },
+     "clip": "1ea02d7b5251f72bcd4df94edc3b2525"
+    },
+    {
+     "ctx": "ja.gram.GF058#4",
+     "tl": "このミスはたまにあるから、気をつけてね。",
+     "tr": {
+      "en": "This mistake happens once in a while, so be careful.",
+      "de": "Dieser Fehler kommt ab und zu vor, also pass auf.",
+      "zh": "这种错误偶尔会出现，要注意哦。"
+     },
+     "clip": "3a627bc2b069ad30d28fdefbe7502fd6"
+    },
+    {
+     "ctx": "ja.gram.GF058#7",
+     "tl": "お酒は嫌いではありませんが、あまり飲みません。",
+     "tr": {
+      "en": "I do not dislike alcohol, but I do not drink much.",
+      "de": "Ich habe nichts gegen Alkohol, aber ich trinke nicht viel.",
+      "zh": "我不讨厌喝酒，但不太喝。"
+     },
+     "clip": "78f596f67fc32da9161dd23895f0e83c"
+    }
+   ],
+   "match": [
+    "いつも|よく|ときどき|たまに|あまり|ぜんぜん"
+   ],
+   "mistake": {
+    "wrong": "お酒はあまり飲みます。",
+    "right": "お酒はあまり飲みません。",
+    "why": {
+     "en": "As a frequency word あまり needs a negative verb.",
+     "de": "Als Häufigkeitswort verlangt あまり ein verneintes Verb.",
+     "zh": "表示频率的あまり要接否定。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF059",
+    "label": "とても・かなり",
+    "text": {
+     "en": "These say how often; とても and かなり say how strong.",
+     "de": "Diese nennen die Häufigkeit; とても und かなり die Stärke.",
+     "zh": "这些表示频率；とても、かなり表示程度。"
+    }
+   },
+   "note": {
+    "en": "In casual speech ぜんぜん also appears with positives: ぜんぜん大丈夫.",
+    "de": "Locker auch bejaht: ぜんぜん大丈夫.",
+    "zh": "口语中ぜんぜん也用于肯定：ぜんぜん大丈夫。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF059",
+   "label": "とても・ちょっと・かなり…",
+   "gist": {
+    "en": "How much: degree and rough amounts.",
+    "de": "Wie sehr: Grad und ungefähre Menge.",
+    "zh": "程度与大概的量。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "degree word",
+       "de": "Gradwort",
+       "zh": "程度副词"
+      }
+     },
+     {
+      "slot": {
+       "en": "adjective, verb",
+       "de": "Adjektiv, Verb",
+       "zh": "形容词、动词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "だいたい"
+     },
+     {
+      "slot": {
+       "en": "amount",
+       "de": "Menge",
+       "zh": "数量"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "とても very, かなり quite, ずいぶん surprisingly",
+     "de": "とても sehr, かなり ziemlich, ずいぶん erstaunlich",
+     "zh": "とても很、かなり相当、ずいぶん出乎意料地"
+    },
+    {
+     "en": "ちょっと／すこし: a little",
+     "de": "ちょっと／すこし: ein wenig",
+     "zh": "ちょっと／すこし：有点儿"
+    },
+    {
+     "en": "ちょっと… alone can be a polite no",
+     "de": "Ein bloßes ちょっと… kann höflich Nein heißen",
+     "zh": "单说ちょっと……可能是委婉拒绝"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF059#1",
+     "tl": "昨日からちょっと頭が痛いです。",
+     "tr": {
+      "en": "I have had a bit of a headache since yesterday.",
+      "de": "Seit gestern habe ich etwas Kopfschmerzen.",
+      "zh": "从昨天开始有点头疼。"
+     },
+     "clip": "3992846f41b97daa1b7d6a2b853a967c"
+    },
+    {
+     "ctx": "ja.gram.GF059#3",
+     "tl": "倉庫までは、だいたい三十分かかります。",
+     "tr": {
+      "en": "It takes about thirty minutes to the warehouse.",
+      "de": "Bis zum Lager braucht man ungefähr dreißig Minuten.",
+      "zh": "到仓库大约需要三十分钟。"
+     },
+     "clip": "ae3afeb3e4b62638e25d8499c1a49248"
+    },
+    {
+     "ctx": "ja.gram.GF059#5",
+     "tl": "出張先の大阪は、かなり暑かったよ。",
+     "tr": {
+      "en": "Osaka, where I went on business, was quite hot.",
+      "de": "Osaka, wo ich geschäftlich war, war ziemlich heiß.",
+      "zh": "出差去的大阪相当热。"
+     },
+     "clip": "a5e890ef109e1278a08d6e88b8e9c844"
+    }
+   ],
+   "match": [
+    "とても|ちょっと|すこし|かなり|だいたい|ずいぶん"
+   ],
+   "mistake": {
+    "wrong": "今日はとてもの暑い日です。",
+    "right": "今日はとても暑い日です。",
+    "why": {
+     "en": "A degree adverb goes straight before the adjective, without の.",
+     "de": "Ein Gradadverb steht direkt vor dem Adjektiv, ohne の.",
+     "zh": "程度副词直接放在形容词前，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF058",
+    "label": "あまり～ない",
+    "text": {
+     "en": "とても strengthens a positive; あまり…ない tones down with a negative.",
+     "de": "とても verstärkt Bejahtes; あまり…ない schwächt mit Verneinung ab.",
+     "zh": "とても加强肯定；あまり…ない用否定减弱。"
+    }
+   },
+   "note": {
+    "en": "とても with a negative does exist in the sense “cannot possibly”: とても無理.",
+    "de": "とても mit Verneinung gibt es als „unmöglich“: とても無理.",
+    "zh": "とても接否定也有“怎么也……不了”之意：とても無理。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF060",
+   "label": "何か・何も～ない",
+   "gist": {
+    "en": "か makes “some-”; も with a negative makes “no-”.",
+    "de": "か ergibt „irgend-“; も mit Verneinung „kein-/nie-“.",
+    "zh": "加か是“某……”；加も接否定是“什么都不”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "何か／誰か／どこか"
+     },
+     {
+      "slot": {
+       "en": "verb, question",
+       "de": "Verb, Frage",
+       "zh": "动词、疑问句"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "何も／誰も／どこ（に）も"
+     },
+     {
+      "slot": {
+       "en": "negative",
+       "de": "verneint",
+       "zh": "否定形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "何か: something. 何も…ない: nothing",
+     "de": "何か: etwas. 何も…ない: nichts",
+     "zh": "何か：什么东西；何も…ない：什么都没有"
+    },
+    {
+     "en": "The particle goes inside: どこにも, 誰とも",
+     "de": "Die Partikel steht dazwischen: どこにも, 誰とも",
+     "zh": "助词放在中间：どこにも、誰とも"
+    },
+    {
+     "en": "After 何か, を is usually dropped",
+     "de": "Nach 何か entfällt を meist",
+     "zh": "何か后的を通常省略"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF060#1",
+     "tl": "今月は、特に大きな変化は何もありませんでした。",
+     "tr": {
+      "en": "There were no major changes this month.",
+      "de": "Diesen Monat gab es keine größeren Veränderungen.",
+      "zh": "这个月没有什么大的变化。"
+     },
+     "clip": "71ca342d93e383a64d44c237113a7c5e"
+    },
+    {
+     "ctx": "ja.gram.GF060#2",
+     "tl": "日曜日は雨だったので、どこにも行きませんでした。",
+     "tr": {
+      "en": "It rained on Sunday, so we didn't go anywhere.",
+      "de": "Am Sonntag hat es geregnet, deshalb sind wir nirgendwo hingegangen.",
+      "zh": "星期天下雨，所以哪儿也没去。"
+     },
+     "clip": "a3c6720818859ad712a248c1a6e9bfa6"
+    },
+    {
+     "ctx": "ja.gram.GF060#4",
+     "tl": "予約の前に、何か準備するものはありますか。",
+     "tr": {
+      "en": "Is there anything I should prepare before the appointment?",
+      "de": "Gibt es etwas, das ich vor dem Termin vorbereiten sollte?",
+      "zh": "预约前有什么需要准备的吗？"
+     },
+     "clip": "4a59df580076679b89f3410d559126b8"
+    }
+   ],
+   "match": [
+    "(何|誰|どこ)(に)?(か|も)"
+   ],
+   "mistake": {
+    "wrong": "日曜日は雨だったので、どこかにも行きませんでした。",
+    "right": "日曜日は雨だったので、どこにも行きませんでした。",
+    "why": {
+     "en": "For “nowhere” も joins the question word: どこにも, without か.",
+     "de": "„Nirgendwohin“ ist Fragewort + も: どこにも, ohne か.",
+     "zh": "“哪儿都不”是疑问词加も：どこにも，不带か。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF106",
+    "label": "何でも・誰でも",
+    "text": {
+     "en": "何でも means “anything at all”, usually with a positive.",
+     "de": "何でも heißt „alles Mögliche“, meist bejaht.",
+     "zh": "何でも是“无论什么都”，多接肯定。"
+    }
+   },
+   "note": {
+    "en": "A question like 何か見ませんでしたか (“didn’t you see something?”) is fine.",
+    "de": "Als Frage geht 何か見ませんでしたか („Haben Sie nichts bemerkt?“).",
+    "zh": "问句何か見ませんでしたか（没看到什么吗）是正确的。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF061",
+   "label": "こんな・そんな・どんな",
+   "gist": {
+    "en": "“This kind of”: describes the sort of thing.",
+    "de": "„So ein“: beschreibt die Art.",
+    "zh": "“这样的、那样的”：说明种类。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "こんな／そんな／あんな／どんな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "こういう／そういう／どういう"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Goes straight before a noun, without の",
+     "de": "Direkt vor dem Nomen, ohne の",
+     "zh": "直接接名词，不加の"
+    },
+    {
+     "en": "どんな asks for the kind: どんな映画",
+     "de": "どんな fragt nach der Art: どんな映画",
+     "zh": "どんな询问种类：どんな映画"
+    },
+    {
+     "en": "こういう is a bit more neutral than こんな",
+     "de": "こういう klingt sachlicher als こんな",
+     "zh": "こういう比こんな语气中性"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF061#1",
+     "tl": "こういう問題を防ぐため、工場は新しい計画を立てました。",
+     "tr": {
+      "en": "To prevent this kind of problem, the factory drew up a new plan.",
+      "de": "Um solche Probleme zu vermeiden, hat die Fabrik einen neuen Plan aufgestellt.",
+      "zh": "为了防止这类问题，工厂制定了新计划。"
+     },
+     "clip": "24a06c860354bedfbf3b750b303f3205"
+    },
+    {
+     "ctx": "ja.gram.GF061#2",
+     "tl": "そんな話は、ニュースで聞いたことがありません。",
+     "tr": {
+      "en": "I've never heard that kind of story on the news.",
+      "de": "Von so etwas habe ich in den Nachrichten noch nie gehört.",
+      "zh": "我从没在新闻里听过那种事。"
+     },
+     "clip": "d47ebb98dc3d39ceee8cbde3dd06ca8a"
+    },
+    {
+     "ctx": "ja.gram.GF061#3",
+     "tl": "週末にみんなで見るなら、どんな映画がいい？",
+     "tr": {
+      "en": "If we all watch something at the weekend, what kind of film would be good?",
+      "de": "Wenn wir am Wochenende zusammen etwas schauen, was für ein Film wäre gut?",
+      "zh": "周末大家一起看的话，看什么样的电影好？"
+     },
+     "clip": "b8784b955544c265406e9fd482a6d540"
+    }
+   ],
+   "match": [
+    "こんな|そんな|どんな|こういう|そういう"
+   ],
+   "mistake": {
+    "wrong": "どう映画が好きですか。",
+    "right": "どんな映画が好きですか。",
+    "why": {
+     "en": "どう describes actions; before a noun use どんな.",
+     "de": "どう gehört zum Verb; vor Nomen steht どんな.",
+     "zh": "どう修饰动作；名词前用どんな。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF051",
+    "label": "この・その・どの",
+    "text": {
+     "en": "どの picks one from a set; どんな asks what sort.",
+     "de": "どの wählt eines aus; どんな fragt nach der Art.",
+     "zh": "どの从中挑一个；どんな问什么样的。"
+    }
+   },
+   "note": {
+    "en": "そんな can sound dismissive (“that sort of thing?!”).",
+    "de": "そんな kann abwertend klingen („so was?!“).",
+    "zh": "そんな有时带轻视或不以为然的语气。"
+   }
+  }
+ ]
+}

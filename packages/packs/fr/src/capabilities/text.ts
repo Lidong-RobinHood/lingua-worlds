@@ -7,11 +7,22 @@ export function normalise(input: string): NormaliseResult {
     .toLowerCase()
     .replace(/['`´ʼ‘]/g, '’')
     .replace(/[\s\u00A0\u202F]+([;:!?])/g, '$1')
+    // quotes and edge punctuation never decide an answer (learner check 9 Dec 2026)
+    .replace(/[«»“”„"]/g, '')
     .replace(/[\s\u00A0\u202F]+/g, ' ')
     .trim()
-    .replace(/[.!?…]+$/u, '')
+    .replace(/^[\s,;:—–-]+/u, '')
+    .replace(/[\s.!?…,;:—–-]+$/u, '')
     .trim();
-  const folded = strict.normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  // folded: accents, ligatures and the inversion hyphen ("pensez vous" ≈ "pensez-vous": right, mind the spelling)
+  const folded = strict
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
+    .replace(/-/g, ' ')
+    .replace(/ +/g, ' ')
+    .trim();
   return { strict, folded };
 }
 

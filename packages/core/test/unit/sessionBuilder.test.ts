@@ -21,6 +21,19 @@ const input = (over: Partial<ScreenPlanInput>): ScreenPlanInput => ({ minutes: 2
 const kinds = (p: ReturnType<typeof buildScreenPlan>) => p.items.map((i) => i.kind);
 
 describe('buildScreenPlan (§9.3–§9.5)', () => {
+  it('ADR-0076: the food card of a place is the culture touch when it is in the floor, before the theme of the day', () => {
+    const f = floor();
+    const withFood = { ...f, culture: [...f.culture, { id: 'p.food', kind: 'capsule', text: 'Paella.', gloss: { en: 'Paella.' } }] };
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's1', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: withFood, cultureFirst: 'p.food', theme }));
+    const cul = p.items.find((x) => x.kind === 'culture');
+    expect(cul && cul.kind === 'culture' && cul.item.id).toBe('p.food');
+    expect(p.floor.slots.culture).toBe('culture');
+    // an id the floor does not have changes nothing
+    const q = buildScreenPlan(input({ cultureFirst: 'nope' }));
+    const c2 = q.items.find((x) => x.kind === 'culture');
+    expect(c2 && c2.kind === 'culture' && c2.item.id).toBe('c1');
+  });
   it('2-min plan satisfies all 5 slots; first item is TL audio (opener)', () => {
     const p = buildScreenPlan(input({ reviews: ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => step(x, 'W')) }));
     expect(p.items[0]!.kind).toBe('opener');
@@ -66,8 +79,19 @@ describe('buildScreenPlan (§9.3–§9.5)', () => {
     expect(o.kind === 'opener' && o.seconds).toBeLessThanOrEqual(5);
     const first = buildScreenPlan(input({ firstOfDay: true, reviews: [step('a', 'W')] }));
     const f = first.items[0]!;
-    expect(f.kind === 'opener' && f.seconds).toBeGreaterThanOrEqual(10);
     expect(f.kind === 'opener' && f.seconds).toBeLessThanOrEqual(20);
+  });
+  // ADR-0068 (owner 10 Dec 2026): one scene per opener — never a second, unrelated scene to fill the time
+  it('first opener of the day: exactly one scene, the one closest to 10–20 s (longest within 20 s)', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const p = buildScreenPlan(input({ firstOfDay: true, reviews: [step('a', 'W')], rng: seededRng(seed) }));
+      const o = p.items[0]!;
+      expect(o.kind === 'opener' && o.scenes.map((x) => x.id)).toEqual(['s2']);
+      expect(o.kind === 'opener' && o.seconds).toBe(7);
+    }
+    const long = { ...floor(), scenes: [...floor().scenes, { id: 's3', text: 'Three.', gloss: {}, audio: { clipHash: 'a3', durMs: 12000 } }, { id: 's4', text: 'Four.', gloss: {}, audio: { clipHash: 'a4', durMs: 30000 } }] };
+    const p = buildScreenPlan(input({ firstOfDay: true, floor: long, reviews: [step('a', 'W')] }));
+    expect(p.items[0]!.kind === 'opener' && (p.items[0] as { scenes: { id: string }[] }).scenes.map((x) => x.id)).toEqual(['s3']);
   });
   it('natural-speed moment meets the minimum (8 s / 15 s / 45 s) from eligible items (coverageAt ≤ position)', () => {
     for (const [minutes, min] of [[2, 8], [5, 15], [15, 45]] as const) {
@@ -128,5 +152,45 @@ describe('resumed lesson: the opening scene is not replayed (ADR-0048 addendum 2
     const one = { ...floor(), scenes: floor().scenes.slice(0, 1) };
     const p = buildScreenPlan(input({ floor: one, resumed: { sceneIds: ['s1'] } }));
     expect(sceneOf(p)).toEqual(['s1']);
+  });
+});
+
+describe('buildScreenPlan on the beginner on-ramp (ADR-0088 addendum, owner 18 Dec 2026)', () => {
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const long = { id: 's3', text: 'Es por la mañana y el mercado ya está abierto; hay fruta, pan y mucha gente.', gloss: { en: 'x' }, audio: { clipHash: 'a3', durMs: 5000 } };
+  const f = (): FloorContent => {
+    const base = floor();
+    return { ...base, scenes: [long, ...base.scenes.slice().reverse()] };
+  };
+  it('the opener takes the shortest scene when no theme scene leads (any seed)', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      for (const firstOfDay of [true, false]) {
+        const p = buildScreenPlan(input({ floor: f(), firstOfDay, onRamp: { tokens: words, maxTokens: 8 }, rng: seededRng(seed) }));
+        const o = p.items[0]!;
+        expect(o.kind === 'opener' && o.scenes[0]!.id).toBe('s1');
+      }
+    }
+  });
+  it('the theme scene still leads (the visited place), and the echo copies its first clause', () => {
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's3', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, onRamp: { tokens: words, maxTokens: 8 } }));
+    const o = p.items[0]!;
+    expect(o.kind === 'opener' && o.scenes[0]!.id).toBe('s3');
+    const echo = p.items.find((x) => x.kind === 'echo');
+    expect(echo && echo.kind === 'echo' && echo.line).toEqual({ id: 's3', text: 'Es por la mañana y el mercado ya está abierto' });
+    expect(p.floor.slots.output).toBe('echo');
+  });
+  it('a short sentence the lesson already showed is copied before a clause of a long scene', () => {
+    const theme = { id: 't', title: { text: 'T', gloss: {} }, sceneId: 's3', cultureId: 'c1', line: {} } as never;
+    const p = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, reviews: Array.from({ length: 3 }, (_, i) => step(`u${i}`, 'R')), onRamp: { tokens: words, maxTokens: 8 } }));
+    const echo = p.items.find((x) => x.kind === 'echo');
+    expect(echo && echo.kind === 'echo' && echo.line).toEqual({ id: 'u0#1', text: 'Abc def ghi.' });
+    // the shortest one when several are short
+    const long2 = step('u0', 'R');
+    const p2 = buildScreenPlan(input({ floor: f(), firstOfDay: true, theme, reviews: [{ ...long2, task: { ...long2.task, text: 'Uno dos tres cuatro cinco seis.' } }, step('u1', 'R'), step('u2', 'R')], onRamp: { tokens: words, maxTokens: 8 } }));
+    const e2 = p2.items.find((x) => x.kind === 'echo');
+    expect(e2 && e2.kind === 'echo' && e2.line).toEqual({ id: 'u1#1', text: 'Abc def ghi.' });
+    // the echo comes after the item it copies
+    expect(p.items.findIndex((x) => x.kind === 'echo')).toBeGreaterThan(p.items.findIndex((x) => x.kind === 'review' && x.step.task.contextId === 'u0#1'));
   });
 });

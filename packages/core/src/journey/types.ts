@@ -52,10 +52,32 @@ export const SCENE_PART_KINDS: readonly ScenePartKind[] = ['house', 'shop', 'sta
 export const GROUND_TILES = ['g', 'r', 'p', 'w', 't'] as const;
 export type GroundTile = (typeof GROUND_TILES)[number];
 
+/**
+ * A landmark is the one recognisable thing a place is known for, drawn in 3D as a generic shape (ADR-0100): dome hall, amphitheatre,
+ * lighthouse, cathedral, arches, tower, cenote, stepped pyramid, lattice tower, castle, fountain, masts, gateway, wheel, pagoda.
+ * `x`, `y` are the centre on the ground grid, `s` a scale (1 = about 2.6 tiles across); `over` is the index of a part it stands in place
+ * of in 3D (the isometric drawing keeps that part). A place that has none draws as before.
+ */
+export const LANDMARK_SHAPES = [
+  'dome', 'amphitheatre', 'lighthouse', 'cathedral', 'arches', 'tower', 'cenote', 'pyramid', 'fountain', 'gateway',
+  'keepWhite', 'keepBlack', 'keepGreen', 'portTower', 'seaGate', 'glassTower', 'basilica', 'bandstand', 'palace', 'sailboats',
+  'stripeChurch', 'ship', 'beach', 'hotelDome', 'spires', 'arcade',
+] as const;
+export type LandmarkShape = (typeof LANDMARK_SHAPES)[number];
+export interface SceneLandmark {
+  shape: LandmarkShape;
+  x: number;
+  y: number;
+  s?: number;
+  over?: number;
+}
+
 export interface PackScene {
   /** Rows of the ground grid (all the same length), far row first. */
   ground: string[];
   parts: ScenePart[];
+  /** The one or two things the place is known for (optional; see SceneLandmark). */
+  landmarks?: SceneLandmark[];
   /** The distant layer behind the scene in the window view (heights 0–1 across the window, left to right). */
   far: { kind: 'hills' | 'skyline' | 'coast'; profile: number[] };
 }
@@ -79,6 +101,8 @@ export interface PackGuide {
   /** Who she or he is, per support language ("your neighbour in …"). */
   role: Record<string, string>;
   portrait: GuidePortrait;
+  /** ADR-0106: the painted head (`pictures/<lang>/<file>`), shown over the drawn one when it has arrived. */
+  picture?: string;
   /** Invitations in the target language with translations; `placeId` ties a line to one place. */
   greetings: (JourneyText & { id: string; placeId?: string })[];
 }
@@ -86,6 +110,8 @@ export interface PackGuide {
 export interface PackPlace {
   /** `<lang>.place.<slug>`; a stamp is keyed by it, so it is never renamed or removed. */
   id: string;
+  /** ADR-0078: the regional variety spoken here (a manifest `varieties` id); its scene, food stop and chapter use it. */
+  variety?: string;
   city: JourneyText;
   name: JourneyText;
   /** The station on the ticket. */
@@ -93,6 +119,8 @@ export interface PackPlace {
   /** Session themes (ALGORITHMS §9.7) that play here: the place is the session's scene, not a lesson of its own. */
   themeIds: string[];
   scene: PackScene;
+  /** ADR-0106: a painted poster of the place, a file hosted next to the app (`pictures/<lang>/<file>`); without it, or offline, the scene is drawn. */
+  picture?: string;
   review: 'unreviewed' | 'approved';
   /** Real-world facts (names, the line, what is where) drafted from general knowledge. */
   factCheck: 'not-rechecked' | 'checked';
@@ -100,6 +128,12 @@ export interface PackPlace {
    *  target-language tips for visiting the real place, and the day they were checked (sources: the pack's PROVENANCE,
    *  never in the app — no links, no outbound calls). */
   realLife?: PlaceRealLife;
+  /** Owner decision 9 Dec 2026 ("level + visits", ADR-0062 §5): the learner level (0–100, the curriculum difficulty
+   *  scale) at which this stop opens; missing = 0. The first place is always open; its chapter closes by visits. */
+  opensAt?: number;
+  /** Owner decision 9 Dec 2026 (every city a real place): the place lies on the separate line `upcoming.lines[line]`
+   *  (the second journal) instead of the main line. Missing = the main line. */
+  line?: number;
 }
 
 export interface PlaceRealLife {
@@ -109,15 +143,46 @@ export interface PlaceRealLife {
   checked: string;
 }
 
+/** UI_SPEC §6: the reading typeface (an unquoted CSS font list), line height and reading size (rem). */
+export interface JourneyReading {
+  font: string;
+  lineHeight: number;
+  size: string;
+}
+
 export interface PackJourney {
   version: 1;
   /** The country's rail feel: line and service names, where the first ticket starts. Colours are in the palettes. */
   rail: { line: JourneyText; service: JourneyText; origin: { city: JourneyText; station: JourneyText } };
   palettes: { day: JourneyUiPalette; night: JourneyUiPalette };
   scenePalettes: { day: JourneyScenePalette; night: JourneyScenePalette };
+  /** UI_SPEC §6 reading type for target-language text, in day and night (moved from the removed ADR-0048 world themes,
+   *  9 Dec 2026). Without it the base type of the app is used. */
+  reading?: JourneyReading;
   /** One local guide per language (owner decision, 7 Dec 2026). */
   guide: PackGuide;
   places: PackPlace[];
+  /** Optional (owner decision 9 Dec 2026, ADR-0056 P11): cities further along the line, shown on the trip map as
+   *  "Not written yet" — never a place to visit, never counted. Sources live in the pack's PROVENANCE, not here. */
+  upcoming?: PackUpcoming;
+}
+
+/** A city that is announced but not written yet: names only (no scene, no themes, no stamp). */
+export interface UpcomingStop {
+  /** `<lang>.upcoming.<slug>`; when the city becomes a real place it gets a place id and leaves this list. */
+  id: string;
+  city: JourneyText;
+  station?: JourneyText;
+  /** The line or train that reaches it from the stop before. */
+  line?: JourneyText;
+}
+
+export interface PackUpcoming {
+  /** After the pack's main-line places, in order along the same line (may be empty once every city is a place). */
+  stops: UpcomingStop[];
+  /** Separate lines elsewhere (never drawn as connected to the main line): the line's name, then its cities that are
+   *  still coming (an optional start and its stops) after the line's real places (places with `line` = its index). */
+  lines?: { line: JourneyText; origin?: UpcomingStop; stops: UpcomingStop[] }[];
 }
 
 // ---------- the learner's records (lang DB v3) ----------
@@ -164,4 +229,66 @@ export interface JournalVoiceRow {
   data?: ArrayBuffer;
   updatedAt: number;
   deletedAt?: number;
+}
+
+// ---------- the story red thread (ADR-0062, owner decision 9 Dec 2026: "the guide's letter") ----------
+
+/**
+ * Optional pack data `content/journey/plot.json` (LANGUAGE_PACK_SPEC §3.17d): the guide invites the learner to help
+ * find the stops of an old travel journal her grandparent left. Each stop of the trip is a chapter: a real place is a
+ * chapter you read and close by visiting; an upcoming city ("not written yet") is a chapter that is still coming.
+ * A story frame only: it never locks a place, never gates a session and never touches cards, evidence or mastery.
+ */
+export interface PackJourneyPlot {
+  version: 1;
+  /** The story is own content, AI-drafted: shown with an AI-drafted note until a native speaker approved it. */
+  review: 'unreviewed' | 'approved';
+  /** The grandparent's travel journal (the story's title), in the target language with glosses. */
+  title: JourneyText;
+  /** In trip order: the pack's places first (in pack order), then the upcoming cities of the main line. */
+  chapters: PlotChapter[];
+  /** A second journal on a separate line (`upcoming.lines[line]`): its chapters follow that line's start and stops. */
+  threads?: PlotThread[];
+}
+
+export interface PlotThread {
+  /** `<lang>.thread.<slug>` */
+  id: string;
+  title: JourneyText;
+  /** Index into the journey's `upcoming.lines`. */
+  line: number;
+  chapters: PlotChapter[];
+}
+
+export interface PlotChapter {
+  /** `<lang>.chapter.<slug>` */
+  id: string;
+  /** A place id (a written chapter) or an upcoming city id (a chapter that is still coming). */
+  stop: string;
+  /** One line: what the learner does here, in the target language with glosses. */
+  goal: JourneyText;
+  /** The clue found here, pointing at the next stop (for a coming chapter: a short teaser). */
+  clue: JourneyText;
+  /** Written chapters only: finished visits (stamps) at the place that close the chapter. */
+  visits?: number;
+  /** Written chapters only: the guide's short scene (3–5 lines) at the start and at the end of the chapter. */
+  start?: JourneyText[];
+  end?: JourneyText[];
+}
+
+/** ADR-0076 food stop: one local dish per trip place, with short lines by level, four words and a culture card. */
+export interface PlaceFoodText {
+  text: string;
+  /** Reading of the text where the pack's script needs one (e.g. kana). */
+  reading?: string;
+  gloss: Record<string, string>;
+}
+export type FoodBand = 'beginner' | 'intermediate' | 'advanced';
+export interface PlaceFood {
+  placeId: string;
+  dish: PlaceFoodText;
+  kind: 'dish' | 'sweet' | 'street-food';
+  lines: (PlaceFoodText & { band: FoodBand })[];
+  words: PlaceFoodText[];
+  culture: PlaceFoodText & { note: string; noteGloss: Record<string, string> };
 }

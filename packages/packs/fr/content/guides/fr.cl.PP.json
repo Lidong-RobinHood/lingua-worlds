@@ -1,0 +1,951 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.PP",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Participle agreement",
+  "de": "Angleichung des Partizips",
+  "zh": "过去分词的配合"
+ },
+ "purpose": {
+  "en": "When does a past participle take -e or -s? It depends on the helper verb and on where the object stands.",
+  "de": "Wann bekommt das Partizip -e oder -s? Das hängt vom Hilfsverb und von der Stellung des Objekts ab.",
+  "zh": "过去分词什么时候加 -e、-s？要看助动词和宾语的位置。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Case",
+    "de": "Fall",
+    "zh": "情况"
+   },
+   {
+    "en": "Agrees with",
+    "de": "Angleichung an",
+    "zh": "与谁配合"
+   },
+   {
+    "en": "Example",
+    "de": "Beispiel",
+    "zh": "例子"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "être"
+    },
+    {
+     "en": "subject",
+     "de": "Subjekt",
+     "zh": "主语"
+    },
+    {
+     "tl": "elle est partie"
+    }
+   ],
+   [
+    {
+     "tl": "avoir"
+    },
+    {
+     "en": "nothing",
+     "de": "nichts",
+     "zh": "不配合"
+    },
+    {
+     "tl": "elle a chanté"
+    }
+   ],
+   [
+    {
+     "tl": "… que + avoir"
+    },
+    {
+     "en": "object before",
+     "de": "Objekt davor",
+     "zh": "前置宾语"
+    },
+    {
+     "tl": "la robe que j'ai mise"
+    }
+   ],
+   [
+    {
+     "tl": "en + avoir"
+    },
+    {
+     "en": "nothing",
+     "de": "nichts",
+     "zh": "不配合"
+    },
+    {
+     "tl": "j'en ai pris"
+    }
+   ],
+   [
+    {
+     "tl": "fait + inf."
+    },
+    {
+     "en": "nothing",
+     "de": "nichts",
+     "zh": "不配合"
+    },
+    {
+     "tl": "elle a fait venir"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF039",
+   "label": "être + participe",
+   "gist": {
+    "en": "With être, the participle agrees with the subject.",
+    "de": "Mit être richtet sich das Partizip nach dem Subjekt.",
+    "zh": "用 être 时，分词与主语配合。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "il est allé"
+     }
+    ],
+    [
+     {
+      "tl": "elle est allée"
+     }
+    ],
+    [
+     {
+      "tl": "ils sont allés"
+     }
+    ],
+    [
+     {
+      "tl": "elles sont allées"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Verbs of movement and change: aller, venir, partir, naître",
+     "de": "Verben der Bewegung und Veränderung: aller, venir, partir",
+     "zh": "表示移动和变化的动词：aller、venir、partir、naître"
+    },
+    {
+     "en": "Add -e for feminine, -s for plural",
+     "de": "-e für feminin, -s für Plural",
+     "zh": "阴性加 -e，复数加 -s"
+    },
+    {
+     "en": "A mixed group takes the masculine plural",
+     "de": "Gemischte Gruppen: männlicher Plural",
+     "zh": "男女混合用阳性复数"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF039#1",
+     "tl": "Ma fille est allée chez le médecin ce matin.",
+     "tr": {
+      "en": "My daughter went to the doctor this morning.",
+      "de": "Meine Tochter ist heute Morgen zum Arzt gegangen.",
+      "zh": "我女儿今天早上去看医生了。"
+     },
+     "clip": "578b34e3598378e47045a23d31066ba3"
+    },
+    {
+     "ctx": "fr.gram.FF039#2",
+     "tl": "Mes chaussures sont arrivées en deux jours, top!",
+     "tr": {
+      "en": "My shoes arrived in two days, great!",
+      "de": "Meine Schuhe sind in zwei Tagen angekommen, top!",
+      "zh": "我的鞋两天就到了，太棒了！"
+     },
+     "clip": "f83a1eded2580e02e751ea748c4a8dcd"
+    },
+    {
+     "ctx": "fr.gram.FF039#3",
+     "tl": "Les marchandises sont parties de l'entrepôt hier soir.",
+     "tr": {
+      "en": "The goods left the warehouse last night.",
+      "de": "Die Waren haben gestern Abend das Lager verlassen.",
+      "zh": "货物昨晚已从仓库发出。"
+     },
+     "clip": "068df48736f8a21631c90d87db3491b8"
+    }
+   ],
+   "match": [
+    "(suis|es|est|sommes|êtes|sont) (all|arriv|part|ven)"
+   ],
+   "mistake": {
+    "wrong": "Elle est allé à Paris.",
+    "right": "Elle est allée à Paris.",
+    "why": {
+     "en": "elle is feminine, so the participle takes -e.",
+     "de": "elle ist feminin, also bekommt das Partizip ein -e.",
+     "zh": "主语 elle 是阴性，分词加 -e。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF040",
+    "label": "avoir + participe",
+    "text": {
+     "en": "With avoir the subject changes nothing: elle a mangé.",
+     "de": "Mit avoir ändert das Subjekt nichts: elle a mangé.",
+     "zh": "用 avoir 时分词不随主语变：elle a mangé。"
+    }
+   },
+   "note": {
+    "en": "sortir, monter, descendre take avoir before a direct object: elle a monté la valise.",
+    "de": "sortir, monter, descendre nehmen mit direktem Objekt avoir: elle a monté la valise.",
+    "zh": "sortir、monter、descendre 带直接宾语时用 avoir：elle a monté la valise。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF040",
+   "label": "avoir + participe",
+   "gist": {
+    "en": "With avoir, the participle ignores the subject.",
+    "de": "Mit avoir richtet sich das Partizip nicht nach dem Subjekt.",
+    "zh": "用 avoir 时，分词不随主语变化。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avoir"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "elles ont"
+     },
+     {
+      "tl": "goûté"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Most verbs build the passé composé with avoir",
+     "de": "Die meisten Verben bilden das passé composé mit avoir",
+     "zh": "大多数动词的复合过去时用 avoir"
+    },
+    {
+     "en": "Feminine or plural subjects add nothing",
+     "de": "Weibliche oder mehrere Subjekte: keine Endung",
+     "zh": "主语是阴性或复数也不加词尾"
+    },
+    {
+     "en": "An object after the verb adds nothing either",
+     "de": "Auch ein nachfolgendes Objekt ändert nichts",
+     "zh": "后面的宾语也不影响分词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF040#3",
+     "tl": "Les invitées ont goûté trois thés différents ce matin.",
+     "tr": {
+      "en": "The (female) guests tasted three different teas this morning.",
+      "de": "Die Besucherinnen haben heute Morgen drei verschiedene Tees probiert.",
+      "zh": "女宾们今天上午品尝了三种不同的茶。"
+     },
+     "clip": "4369812df67743446ecc01079b7026d6"
+    },
+    {
+     "ctx": "fr.gram.FF040#4",
+     "tl": "Mes collègues ont réservé l'hôtel près de la gare.",
+     "tr": {
+      "en": "My colleagues booked the hotel near the station.",
+      "de": "Meine Kollegen haben das Hotel in Bahnhofsnähe gebucht.",
+      "zh": "我的同事们订了车站附近的酒店。"
+     },
+     "clip": "e0daf5ddf56010ef4f33030856b0f027"
+    },
+    {
+     "ctx": "fr.gram.FF040#5",
+     "tl": "Les filles ont raté le dernier train et ont pris un taxi.",
+     "tr": {
+      "en": "The girls missed the last train and took a taxi.",
+      "de": "Die Mädchen haben den letzten Zug verpasst und ein Taxi genommen.",
+      "zh": "姑娘们错过了末班火车，就打了出租车。"
+     },
+     "clip": "2f48c073c1853ee982c2841e465d4035"
+    }
+   ],
+   "match": [
+    "(ai|as|a|avons|avez|ont) (goûté|acheté|réservé|raté)"
+   ],
+   "mistake": {
+    "wrong": "Elles ont achetées des casques.",
+    "right": "Elles ont acheté des casques.",
+    "why": {
+     "en": "With avoir, a plural subject does not change the participle.",
+     "de": "Bei avoir verändert ein Plural-Subjekt das Partizip nicht.",
+     "zh": "用 avoir 时，复数主语不改变分词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "que j'ai achetée",
+    "text": {
+     "en": "Only a direct object placed before the verb causes agreement.",
+     "de": "Nur ein direktes Objekt vor dem Verb löst Angleichung aus.",
+     "zh": "只有直接宾语在动词前时才配合。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.PP01",
+   "label": "la tarte que j'ai faite",
+   "gist": {
+    "en": "With avoir, agree with a direct object that comes first.",
+    "de": "Mit avoir: Angleichung an ein direktes Objekt davor.",
+    "zh": "用 avoir 时，与前置的直接宾语配合。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "tl": "avoir"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "la"
+     },
+     {
+      "tl": "j'ai"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The object can be que, le, la, les or quelle…",
+     "de": "Das Objekt: que, le, la, les oder quel…",
+     "zh": "这个宾语可以是 que、le、la、les 或 quelle…"
+    },
+    {
+     "en": "Ask: I bought what? If it was said before, agree",
+     "de": "Frage: Was habe ich gekauft? Steht es davor, angleichen",
+     "zh": "问“买了什么？”答案在前面就要配合"
+    },
+    {
+     "en": "You hear it with fait → faite, mis → mise",
+     "de": "Hörbar bei fait → faite, mis → mise",
+     "zh": "fait → faite、mis → mise 时能听出区别"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP01#1",
+     "tl": "Les machines qu'on a commandées en mars arrivent seulement en juin, apparemment.",
+     "tr": {
+      "en": "The machines we ordered in March are only arriving in June, apparently.",
+      "de": "Die Maschinen, die wir im März bestellt haben, kommen anscheinend erst im Juni.",
+      "zh": "我们三月订的机器，好像要到六月才到。"
+     },
+     "clip": "28d4f79cd7862894a7dc9d2018d9f51d"
+    },
+    {
+     "ctx": "fr.gram.PP01#3",
+     "tl": "Tu as goûté la tarte que ma mère a faite ? Elle est délicieuse.",
+     "tr": {
+      "en": "Did you taste the tart my mother made? It's delicious.",
+      "de": "Hast du den Kuchen probiert, den meine Mutter gebacken hat? Er ist köstlich.",
+      "zh": "你尝过我妈妈做的馅饼吗？特别好吃。"
+     },
+     "clip": "d7db23a7f56aa5d7197aa8f2bb345061"
+    },
+    {
+     "ctx": "fr.gram.PP01#7",
+     "tl": "La robe que j'ai achetée samedi est un peu trop grande.",
+     "tr": {
+      "en": "The dress I bought on Saturday is a little too big.",
+      "de": "Das Kleid, das ich am Samstag gekauft habe, ist ein bisschen zu groß.",
+      "zh": "我周六买的那条连衣裙有点太大了。"
+     },
+     "clip": "9238adc9e313b14498f65b3a1c1d1b95"
+    }
+   ],
+   "match": [
+    "(que|qu['’])"
+   ],
+   "mistake": {
+    "wrong": "La robe que j'ai acheté.",
+    "right": "La robe que j'ai achetée.",
+    "why": {
+     "en": "que stands for la robe and comes before, so add -e.",
+     "de": "que vertritt la robe und steht davor, also -e.",
+     "zh": "que 代替前面的 la robe，所以加 -e。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF040",
+    "label": "j'ai acheté une robe",
+    "text": {
+     "en": "If the object follows the verb, nothing changes.",
+     "de": "Folgt das Objekt dem Verb, bleibt alles gleich.",
+     "zh": "宾语在动词后面时，分词不变。"
+    }
+   },
+   "hook": {
+    "en": "Object first, then agreement.",
+    "de": "Objekt zuerst, dann angleichen.",
+    "zh": "宾语在前，分词配合。"
+   },
+   "note": {
+    "en": "In casual speech many people drop this agreement; in writing it is expected.",
+    "de": "Gesprochen lassen viele sie weg; geschrieben wird sie erwartet.",
+    "zh": "口语中很多人省略这一配合，书面语中应当保留。"
+   }
+  },
+  {
+   "unit": "fr.gram.PP02",
+   "label": "elles se sont lavé les mains",
+   "gist": {
+    "en": "With se, usually agree only if se is the direct object.",
+    "de": "Bei se meist angleichen, wenn se direktes Objekt ist.",
+    "zh": "代动词：一般只有 se 是直接宾语时才配合。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "se"
+     },
+     {
+      "tl": "être"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "se = direct object: elles se sont rencontrées",
+     "de": "se = direktes Objekt: elles se sont rencontrées",
+     "zh": "se 是直接宾语：elles se sont rencontrées"
+    },
+    {
+     "en": "se = to each other/oneself: elles se sont parlé",
+     "de": "se = Dativ (parler à): elles se sont parlé",
+     "zh": "se 是间接宾语（parler à）：elles se sont parlé"
+    },
+    {
+     "en": "Object after the verb: elle s'est lavé les mains",
+     "de": "Objekt nach dem Verb: elle s'est lavé les mains",
+     "zh": "宾语在动词后：elle s'est lavé les mains"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP02#2",
+     "tl": "Au club de randonnée, Marie et Julie se sont rencontrées, puis elles se sont téléphoné toute la semaine.",
+     "tr": {
+      "en": "At the hiking club, Marie and Julie met, and then they phoned each other all week.",
+      "de": "Im Wanderverein haben sich Marie und Julie kennengelernt, dann haben sie die ganze Woche miteinander telefoniert.",
+      "zh": "玛丽和朱莉在徒步俱乐部认识，之后一整周都在互相打电话。"
+     },
+     "clip": "599934e90d94f3720c803df5742a7da4"
+    },
+    {
+     "ctx": "fr.gram.PP02#4",
+     "tl": "Les opératrices se sont lavé les mains avant chaque contrôle, comme l'exige la norme d'hygiène.",
+     "tr": {
+      "en": "The operators washed their hands before each check, as the hygiene standard requires.",
+      "de": "Die Bedienerinnen haben sich vor jeder Kontrolle die Hände gewaschen, wie es die Hygienenorm verlangt.",
+      "zh": "女操作员们按照卫生标准的要求，在每次检查前都洗了手。"
+     },
+     "clip": "996eba2fb47005754c650cf6edb142d8"
+    },
+    {
+     "ctx": "fr.gram.PP02#5",
+     "tl": "Ce matin, Claire et Sophie se sont dit bonjour dans l'ascenseur, puis se sont assises ensemble.",
+     "tr": {
+      "en": "This morning, Claire and Sophie said hello to each other in the lift, then sat down together.",
+      "de": "Heute Morgen haben sich Claire und Sophie im Aufzug begrüßt und sich dann zusammen hingesetzt.",
+      "zh": "今天早上，克莱尔和索菲在电梯里互相打了招呼，然后坐在了一起。"
+     },
+     "clip": "c61b2f5af3c8fbe2dc13f860a22bcbc6"
+    }
+   ],
+   "match": [
+    "(se sont|s['’]est)"
+   ],
+   "mistake": {
+    "wrong": "Elles se sont téléphonées.",
+    "right": "Elles se sont téléphoné.",
+    "why": {
+     "en": "You phone à someone, so se is indirect: no agreement.",
+     "de": "Man telefoniert à quelqu'un, se ist indirekt: keine Angleichung.",
+     "zh": "téléphoner à 是间接宾语，不配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "que j'ai faite",
+    "text": {
+     "en": "Same logic: find the direct object before the verb.",
+     "de": "Gleiche Logik: Gibt es ein direktes Objekt davor?",
+     "zh": "思路相同：看动词前有没有直接宾语。"
+    }
+   },
+   "note": {
+    "en": "Verbs that exist only with se agree with the subject: elle s'est souvenue. But: elle s'est rendu compte.",
+    "de": "Nur reflexive Verben richten sich nach dem Subjekt: elle s'est souvenue. Aber: elle s'est rendu compte.",
+    "zh": "只有代动形式的动词与主语配合：elle s'est souvenue；但 elle s'est rendu compte 不变。"
+   }
+  },
+  {
+   "unit": "fr.gram.PP03",
+   "label": "j'en ai goûté",
+   "gist": {
+    "en": "With en before the verb, the participle stays unchanged.",
+    "de": "Mit en vor dem Verb bleibt das Partizip unverändert.",
+    "zh": "动词前是 en 时，分词不变。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "tl": "avoir"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en means “some of it/them”, not a direct object",
+     "de": "en heißt „davon“ und gilt nicht als direktes Objekt",
+     "zh": "en 表示“其中一些”，不算直接宾语"
+    },
+    {
+     "en": "A number after does not matter: j'en ai eu cinq",
+     "de": "Eine Zahl danach ändert nichts: j'en ai eu cinq",
+     "zh": "后面带数字也一样：j'en ai eu cinq"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP03#1",
+     "tl": "Ces thés verts sont excellents ; j'en ai goûté plusieurs ce matin.",
+     "tr": {
+      "en": "These green teas are excellent; I tasted several this morning.",
+      "de": "Diese grünen Tees sind ausgezeichnet; ich habe heute Morgen mehrere probiert.",
+      "zh": "这些绿茶很棒，我今天早上尝了好几种。"
+     },
+     "clip": "975c0d4d51bd0bc6470ed6f86469005a"
+    },
+    {
+     "ctx": "fr.gram.PP03#2",
+     "tl": "Des réunions ? J'en ai eu cinq aujourd'hui.",
+     "tr": {
+      "en": "Meetings? I've had five today.",
+      "de": "Besprechungen? Ich hatte heute fünf.",
+      "zh": "会议？我今天开了五个。"
+     },
+     "clip": "950adef821401a9af35c63c931aa30d6"
+    },
+    {
+     "ctx": "fr.gram.PP03#4",
+     "tl": "Des réclamations, la cliente en avait déjà envoyé trois.",
+     "tr": {
+      "en": "Complaints? The customer had already sent three.",
+      "de": "Reklamationen hatte die Kundin schon drei geschickt.",
+      "zh": "投诉信，这位顾客已经寄了三封了。"
+     },
+     "clip": "c35bf44cff1f46e95cb5100ceacba61d"
+    }
+   ],
+   "match": [
+    "(j['’]en |en (a|avait) )"
+   ],
+   "mistake": {
+    "wrong": "Des pommes ? J'en ai achetées.",
+    "right": "Des pommes ? J'en ai acheté.",
+    "why": {
+     "en": "en does not make the participle agree.",
+     "de": "en löst keine Angleichung aus.",
+     "zh": "en 不引起分词配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "les pommes que j'ai achetées",
+    "text": {
+     "en": "With que or les the participle does agree.",
+     "de": "Bei que oder les wird angeglichen.",
+     "zh": "用 que 或 les 时要配合。"
+    }
+   },
+   "note": {
+    "en": "You may meet agreement with en in some texts; the usual rule is to leave the participle unchanged.",
+    "de": "Manche Texte gleichen mit en an; üblich ist, das Partizip unverändert zu lassen.",
+    "zh": "个别文章里会见到与 en 配合，通行规则是分词不变。"
+   }
+  },
+  {
+   "unit": "fr.gram.PP04",
+   "label": "fait + infinitif",
+   "gist": {
+    "en": "Some participles never agree: fait before an infinitive.",
+    "de": "Manche Partizipien bleiben gleich: fait vor Infinitiv.",
+    "zh": "有些分词从不配合，如原形前的 fait。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "fait"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "il a fallu"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "fait + infinitive: elle s'est fait couper les cheveux",
+     "de": "fait + Infinitiv: elle s'est fait couper les cheveux",
+     "zh": "fait + 原形：elle s'est fait couper les cheveux"
+    },
+    {
+     "en": "Impersonal verbs: les efforts qu'il a fallu",
+     "de": "Unpersönliche Verben: les efforts qu'il a fallu",
+     "zh": "无人称动词：les efforts qu'il a fallu"
+    },
+    {
+     "en": "laissé + infinitive may also stay unchanged",
+     "de": "laissé + Infinitiv darf auch unverändert bleiben",
+     "zh": "laissé + 原形也可以不变"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP04#2",
+     "tl": "La fournisseuse s'est fait rembourser les frais de transport dès le lendemain.",
+     "tr": {
+      "en": "The supplier got her transport costs refunded the very next day.",
+      "de": "Die Lieferantin ließ sich die Transportkosten gleich am nächsten Tag erstatten.",
+      "zh": "那位供应商第二天就拿回了运输费用的退款。"
+     },
+     "clip": "5ded54de6b35b24e6b6d765cf2a216d4"
+    },
+    {
+     "ctx": "fr.gram.PP04#3",
+     "tl": "Les échantillons que nous avons fait analyser sont tous conformes aux normes.",
+     "tr": {
+      "en": "The samples we had analysed all comply with the standards.",
+      "de": "Die Proben, die wir analysieren ließen, entsprechen alle den Normen.",
+      "zh": "我们送检的样品全部符合标准。"
+     },
+     "clip": "ed860b9c9c4c84d38e3b219e19dd039d"
+    },
+    {
+     "ctx": "fr.gram.PP04#4",
+     "tl": "Elle s'est laissé convaincre par son collègue de partir en vacances en juin.",
+     "tr": {
+      "en": "She let herself be persuaded by her colleague to go on holiday in June.",
+      "de": "Sie hat sich von ihrem Kollegen überreden lassen, im Juni in den Urlaub zu fahren.",
+      "zh": "她被同事说服了，决定六月去度假。"
+     },
+     "clip": "285e67e39eb00a8278f4ae4d69c76187"
+    }
+   ],
+   "match": [
+    "(fait|laissé) "
+   ],
+   "mistake": {
+    "wrong": "Les photos que j'ai faites développer.",
+    "right": "Les photos que j'ai fait développer.",
+    "why": {
+     "en": "Before an infinitive, fait never changes.",
+     "de": "Vor einem Infinitiv bleibt fait immer unverändert.",
+     "zh": "fait 后接原形时永远不变。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP06",
+    "label": "vue chanter · entendu charger",
+    "text": {
+     "en": "With voir or entendre it depends on who does the action.",
+     "de": "Bei voir/entendre kommt es darauf an, wer handelt.",
+     "zh": "voir、entendre 后要看动作是谁做的。"
+    }
+   },
+   "note": {
+    "en": "For laissé, the 1990 spelling reform keeps it unchanged; agreement (laissée aller) is also seen.",
+    "de": "laissé bleibt laut Reform von 1990 unverändert; auch die Angleichung kommt vor.",
+    "zh": "按 1990 年拼写改革，laissé 可不变；传统的配合写法也能见到。"
+   }
+  },
+  {
+   "unit": "fr.gram.PP05",
+   "label": "les 20 kilos qu'il a pesé",
+   "gist": {
+    "en": "Measures of price, weight or time cause no agreement.",
+    "de": "Preis-, Gewichts- und Zeitangaben: keine Angleichung.",
+    "zh": "价格、重量、时长等度量不引起配合。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "measure",
+       "de": "Maß",
+       "zh": "度量"
+      }
+     },
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "coûter, peser, valoir, durer, vivre + how much/long",
+     "de": "coûter, peser, valoir, durer, vivre + wie viel/lang",
+     "zh": "coûter、peser、valoir、durer、vivre 表示多少、多久"
+    },
+    {
+     "en": "These answer “how much?”, not “what?”",
+     "de": "Sie antworten auf „wie viel?“, nicht auf „was?“",
+     "zh": "回答的是“多少”，不是“什么”"
+    },
+    {
+     "en": "But with a real object: les colis que j'ai pesés",
+     "de": "Mit echtem Objekt doch: les colis que j'ai pesés",
+     "zh": "真正的直接宾语仍配合：les colis que j'ai pesés"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP05#1",
+     "tl": "Les vingt kilos que la palette a pesé ont surpris tout le monde à l'entrepôt.",
+     "tr": {
+      "en": "The twenty kilos that the pallet weighed surprised everyone at the warehouse.",
+      "de": "Die zwanzig Kilo, die die Palette wog, überraschten alle im Lager.",
+      "zh": "托盘重二十公斤，让仓库里的每个人都很吃惊。"
+     },
+     "clip": "c93b3c42649bd2b2acc6fcccffe365ee"
+    },
+    {
+     "ctx": "fr.gram.PP05#3",
+     "tl": "Les cinquante euros que ce repas nous a coûté valaient vraiment le coup.",
+     "tr": {
+      "en": "The fifty euros this meal cost us were really worth it.",
+      "de": "Die fünfzig Euro, die uns dieses Essen gekostet hat, haben sich wirklich gelohnt.",
+      "zh": "这顿饭花了我们五十欧元，真的很值。"
+     },
+     "clip": "dbc1378184a40da53d3db4b87493ac50"
+    },
+    {
+     "ctx": "fr.gram.PP05#5",
+     "tl": "Les deux semaines qu'a duré la canicule ont été difficiles pour le personnel.",
+     "tr": {
+      "en": "The two weeks the heatwave lasted were hard for the staff.",
+      "de": "Die zwei Wochen, die die Hitzewelle dauerte, waren für das Personal schwierig.",
+      "zh": "热浪持续的那两周对员工来说很难熬。"
+     },
+     "clip": "a7c550fdfbf63995162bc2d8abdbfe54"
+    }
+   ],
+   "match": [
+    "(pesé|coûté|duré)"
+   ],
+   "mistake": {
+    "wrong": "Les dix euros que ça m'a coûtés.",
+    "right": "Les dix euros que ça m'a coûté.",
+    "why": {
+     "en": "dix euros says how much it cost; it is not an object.",
+     "de": "dix euros sagt, wie viel es kostete; es ist kein Objekt.",
+     "zh": "dix euros 表示花了多少钱，不是直接宾语。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP01",
+    "label": "que j'ai pesés",
+    "text": {
+     "en": "I weighed the parcels: object, so agree.",
+     "de": "Ich habe die Pakete gewogen: Objekt, also angleichen.",
+     "zh": "“我称了包裹”：有宾语，要配合。"
+    }
+   },
+   "note": {
+    "en": "Figurative meanings can take a real object: les efforts que ce projet m'a coûtés.",
+    "de": "Übertragen kann es ein echtes Objekt sein: les efforts que ce projet m'a coûtés.",
+    "zh": "引申义时可算直接宾语：les efforts que ce projet m'a coûtés。"
+   }
+  },
+  {
+   "unit": "fr.gram.PP06",
+   "label": "la femme que j'ai vue chanter",
+   "gist": {
+    "en": "Before an infinitive, agree only if the object does the action.",
+    "de": "Vor Infinitiv: angleichen nur, wenn das Objekt selbst handelt.",
+    "zh": "原形前：宾语是动作发出者时才配合。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "que"
+     },
+     {
+      "slot": {
+       "en": "saw / heard",
+       "de": "gesehen / gehört",
+       "zh": "看见/听见"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "动词原形"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The singer was singing: la chanteuse que j'ai entendue chanter",
+     "de": "Die Sängerin singt: que j'ai entendue chanter",
+     "zh": "歌手在唱：que j'ai entendue chanter"
+    },
+    {
+     "en": "The pallets were being loaded: que j'ai entendu charger",
+     "de": "Die Paletten werden geladen: que j'ai entendu charger",
+     "zh": "托盘是被装的：que j'ai entendu charger"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.PP06#1",
+     "tl": "La veste que j'ai vue briller en vitrine coûtait beaucoup trop cher.",
+     "tr": {
+      "en": "The jacket I saw shining in the window was far too expensive.",
+      "de": "Die Jacke, die ich im Schaufenster glänzen sah, war viel zu teuer.",
+      "zh": "我在橱窗里看到的那件闪亮的外套太贵了。"
+     },
+     "clip": "6d80e988dec3e4d1ab825111ff250e31"
+    },
+    {
+     "ctx": "fr.gram.PP06#4",
+     "tl": "Les palettes que j'ai entendu charger ce matin, c'était pour ta commande?",
+     "tr": {
+      "en": "The pallets I heard being loaded this morning, were they for your order?",
+      "de": "Die Paletten, die ich heute Morgen verladen hörte, waren die für deine Bestellung?",
+      "zh": "我今早听到装车的那些托盘，是你的订单吗？"
+     },
+     "clip": "22ed7eac66c2e5bdd4c5dcfaa4c1994b"
+    },
+    {
+     "ctx": "fr.gram.PP06#7",
+     "tl": "La chanteuse que j'ai entendue chanter hier avait une voix magnifique.",
+     "tr": {
+      "en": "The singer I heard singing yesterday had a magnificent voice.",
+      "de": "Die Sängerin, die ich gestern singen gehört habe, hatte eine wunderbare Stimme.",
+      "zh": "我昨天听到唱歌的那位女歌手嗓音非常好。"
+     },
+     "clip": "3d255cc64395b71bd0415d9be4d81fce"
+    }
+   ],
+   "match": [
+    "(vue|entendu|entendue) \\w+(er|ir|re)"
+   ],
+   "mistake": {
+    "wrong": "La chanteuse que j'ai entendu chanter.",
+    "right": "La chanteuse que j'ai entendue chanter.",
+    "why": {
+     "en": "The singer herself sings, so the participle agrees.",
+     "de": "Die Sängerin singt selbst, also wird angeglichen.",
+     "zh": "唱歌的是歌手本人，所以分词要配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.PP04",
+    "label": "fait + infinitif",
+    "text": {
+     "en": "fait is the exception: it never agrees here.",
+     "de": "fait ist die Ausnahme: hier nie angeglichen.",
+     "zh": "fait 是例外，此处从不配合。"
+    }
+   },
+   "hook": {
+    "en": "Who is doing it? If it is the noun, agree.",
+    "de": "Wer handelt? Ist es das Nomen, angleichen.",
+    "zh": "看谁在做动作：是前面的名词就配合。"
+   }
+  }
+ ]
+}

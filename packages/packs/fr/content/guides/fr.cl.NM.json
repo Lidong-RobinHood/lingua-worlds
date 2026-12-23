@@ -1,0 +1,1410 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.NM",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Building words and noun phrases",
+  "de": "Wörter und Nominalgruppen bilden",
+  "zh": "构词与名词短语"
+ },
+ "purpose": {
+  "en": "See how French builds nouns, adverbs and new words, and which small words join them.",
+  "de": "Wie Französisch Nomen, Adverbien und neue Wörter bildet und verbindet.",
+  "zh": "了解法语如何构成名词、副词和新词，以及如何连接。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "From",
+    "de": "Ausgang",
+    "zh": "来源"
+   },
+   {
+    "en": "To",
+    "de": "Ergebnis",
+    "zh": "结果"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "changer"
+    },
+    {
+     "en": "changement (noun)",
+     "de": "changement (Nomen)",
+     "zh": "changement（名词）"
+    }
+   ],
+   [
+    {
+     "tl": "rapide"
+    },
+    {
+     "en": "rapidité (noun)",
+     "de": "rapidité (Nomen)",
+     "zh": "rapidité（名词）"
+    }
+   ],
+   [
+    {
+     "tl": "rapide"
+    },
+    {
+     "en": "rapidement (adverb)",
+     "de": "rapidement (Adverb)",
+     "zh": "rapidement（副词）"
+    }
+   ],
+   [
+    {
+     "tl": "prudent"
+    },
+    {
+     "en": "prudemment (adverb)",
+     "de": "prudemment (Adverb)",
+     "zh": "prudemment（副词）"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF041",
+   "label": "il est italien",
+   "gist": {
+    "en": "Jobs and nationalities, masculine and feminine.",
+    "de": "Berufe und Nationalitäten, männlich und weiblich.",
+    "zh": "职业和国籍的阳性与阴性。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "italien → italienne"
+     }
+    ],
+    [
+     {
+      "tl": "vendeur → vendeuse"
+     }
+    ],
+    [
+     {
+      "tl": "boulanger → boulangère"
+     }
+    ],
+    [
+     {
+      "tl": "il / elle est"
+     },
+     {
+      "slot": {
+       "en": "job, no article",
+       "de": "Beruf ohne Artikel",
+       "zh": "职业，无冠词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Many add -e: allemand → allemande",
+     "de": "Viele bekommen -e: allemand → allemande",
+     "zh": "很多词加 -e：allemand → allemande"
+    },
+    {
+     "en": "No article after il est, elle est",
+     "de": "Kein Artikel nach il est, elle est",
+     "zh": "il est、elle est 后不加冠词"
+    },
+    {
+     "en": "Nationality adjectives are written small",
+     "de": "Nationalitätsadjektive schreibt man klein",
+     "zh": "国籍形容词小写"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF041#1",
+     "tl": "La créatrice de ce sac est italienne et elle travaille à Milan.",
+     "tr": {
+      "en": "The designer of this bag is Italian and she works in Milan.",
+      "de": "Die Designerin dieser Tasche ist Italienerin und arbeitet in Mailand.",
+      "zh": "这款包的设计师是意大利人，她在米兰工作。"
+     },
+     "clip": "f00f19cb9486b45e076b3b67693be3c1"
+    },
+    {
+     "ctx": "fr.gram.FF041#3",
+     "tl": "Notre invitée ce soir est boulangère et elle adore le thé noir.",
+     "tr": {
+      "en": "Our guest tonight is a baker and she loves black tea.",
+      "de": "Unser Gast heute Abend ist Bäckerin und liebt schwarzen Tee.",
+      "zh": "今晚我们的嘉宾是一位面包师，她非常喜欢红茶。"
+     },
+     "clip": "4a6e40778bb169e86d8c0800a5e515a5"
+    },
+    {
+     "ctx": "fr.gram.FF041#5",
+     "tl": "Dans le train, ma voisine est infirmière, elle rentre de l'hôpital.",
+     "tr": {
+      "en": "On the train, the woman next to me is a nurse, she's coming back from the hospital.",
+      "de": "Im Zug ist meine Sitznachbarin Krankenschwester, sie kommt vom Krankenhaus.",
+      "zh": "火车上，坐我旁边的女士是护士，她刚从医院下班回来。"
+     },
+     "clip": "eb311b311631ec800387b5c512fa89df"
+    }
+   ],
+   "match": [
+    "(italienne|boulangère|infirmière)"
+   ],
+   "mistake": {
+    "wrong": "Elle est une infirmière.",
+    "right": "Elle est infirmière.",
+    "why": {
+     "en": "A job after elle est takes no article.",
+     "de": "Nach elle est steht der Beruf ohne Artikel.",
+     "zh": "elle est 后说职业不加冠词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF052",
+    "label": "c'est un(e)",
+    "text": {
+     "en": "With c'est the article returns: c'est une infirmière.",
+     "de": "Mit c'est steht der Artikel: c'est une infirmière.",
+     "zh": "用 c'est 时要加冠词：c'est une infirmière。"
+    }
+   },
+   "note": {
+    "en": "Some feminines differ: acteur → actrice.",
+    "de": "Manche Formen weichen ab: acteur → actrice.",
+    "zh": "有些阴性形式特殊：acteur → actrice。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF042",
+   "label": "lent → lentement",
+   "gist": {
+    "en": "-ment turns an adjective into “how”.",
+    "de": "-ment macht aus einem Adjektiv das „wie“.",
+    "zh": "加 -ment 把形容词变成副词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "feminine adjective",
+       "de": "feminines Adjektiv",
+       "zh": "阴性形容词"
+      }
+     },
+     {
+      "tl": "-ment"
+     }
+    ],
+    [
+     {
+      "tl": "lente → lentement"
+     }
+    ],
+    [
+     {
+      "tl": "calme → calmement"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Start from the feminine: final → finalement",
+     "de": "Von der weiblichen Form ausgehen: final → finalement",
+     "zh": "从阴性形式出发：final → finalement"
+    },
+    {
+     "en": "It describes the verb and never changes",
+     "de": "Es beschreibt das Verb und bleibt unverändert",
+     "zh": "修饰动词，没有性数变化"
+    },
+    {
+     "en": "bien, mal, vite have no -ment",
+     "de": "bien, mal, vite kommen ohne -ment aus",
+     "zh": "bien、mal、vite 不加 -ment"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF042#1",
+     "tl": "Versez l'eau lentement sur les feuilles de thé, s'il vous plaît.",
+     "tr": {
+      "en": "Pour the water slowly over the tea leaves, please.",
+      "de": "Gießen Sie das Wasser bitte langsam über die Teeblätter.",
+      "zh": "请把水慢慢地倒在茶叶上。"
+     },
+     "clip": "5c1478686a24cb6e5478e991c846933c"
+    },
+    {
+     "ctx": "fr.gram.FF042#4",
+     "tl": "Le client a expliqué calmement le problème au service après-vente.",
+     "tr": {
+      "en": "The customer calmly explained the problem to the after-sales service.",
+      "de": "Der Kunde hat dem Kundendienst das Problem ruhig erklärt.",
+      "zh": "客户平静地向售后部门说明了问题。"
+     },
+     "clip": "d3f0c6200f941647ecd90228bbb15f2f"
+    },
+    {
+     "ctx": "fr.gram.FF042#5",
+     "tl": "Le club de randonnée organise régulièrement des sorties en forêt.",
+     "tr": {
+      "en": "The hiking club regularly organises outings in the forest.",
+      "de": "Der Wanderverein organisiert regelmäßig Ausflüge in den Wald.",
+      "zh": "徒步俱乐部定期组织去森林郊游。"
+     },
+     "clip": "0e3399aa580e6c34f25a01c7e71f42c1"
+    }
+   ],
+   "match": [
+    "\\w+ment\\b"
+   ],
+   "mistake": {
+    "wrong": "Il conduit lent.",
+    "right": "Il conduit lentement.",
+    "why": {
+     "en": "To say how he drives, use the adverb.",
+     "de": "Wie er fährt, sagt das Adverb.",
+     "zh": "说怎么开车要用副词。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NM05",
+    "label": "évidemment",
+    "text": {
+     "en": "Adjectives in -ant and -ent form it differently.",
+     "de": "Adjektive auf -ant und -ent bilden es anders.",
+     "zh": "-ant、-ent 结尾的形容词变法不同。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF043",
+   "label": "re- · dé- · in-",
+   "gist": {
+    "en": "A prefix gives a known word a new meaning.",
+    "de": "Eine Vorsilbe gibt einem bekannten Wort neuen Sinn.",
+    "zh": "前缀给熟词带来新意思。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "re-"
+     },
+     {
+      "slot": {
+       "en": "again / back",
+       "de": "wieder / zurück",
+       "zh": "再、回"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dé-"
+     },
+     {
+      "slot": {
+       "en": "reverse",
+       "de": "rückgängig",
+       "zh": "反向"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "in- / im-"
+     },
+     {
+      "slot": {
+       "en": "not",
+       "de": "nicht, un-",
+       "zh": "不"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "revenir: come back; rouvrir: open again",
+     "de": "revenir: zurückkommen; rouvrir: wieder öffnen",
+     "zh": "revenir：回来；rouvrir：重新开放"
+    },
+    {
+     "en": "monter → démonter; débarrasser: clear away",
+     "de": "monter → démonter; débarrasser: abräumen",
+     "zh": "monter → démonter；débarrasser：收拾掉"
+    },
+    {
+     "en": "in- turns an adjective round: inconfortable",
+     "de": "in- kehrt ein Adjektiv um: inconfortable",
+     "zh": "in- 使形容词意思相反：inconfortable"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF043#3",
+     "tl": "Le musée de la ville rouvre samedi après deux ans de travaux.",
+     "tr": {
+      "en": "The town museum reopens on Saturday after two years of work.",
+      "de": "Das Stadtmuseum öffnet am Samstag nach zwei Jahren Bauarbeiten wieder.",
+      "zh": "市博物馆经过两年施工，周六重新开放。"
+     },
+     "clip": "74d8781a2a5abafd84daa6b59baaab16"
+    },
+    {
+     "ctx": "fr.gram.FF043#2",
+     "tl": "À la fin du séjour, nous avons démonté la tente ensemble.",
+     "tr": {
+      "en": "At the end of the stay, we took down the tent together.",
+      "de": "Am Ende des Aufenthalts haben wir das Zelt gemeinsam abgebaut.",
+      "zh": "住宿结束时，我们一起拆了帐篷。"
+     },
+     "clip": "b48272b5c85ac6923e36f291b76555d9"
+    },
+    {
+     "ctx": "fr.gram.FF043#7",
+     "tl": "Cette chaise est vraiment inconfortable, je préfère le canapé.",
+     "tr": {
+      "en": "This chair is really uncomfortable, I prefer the sofa.",
+      "de": "Dieser Stuhl ist wirklich unbequem, ich nehme lieber das Sofa.",
+      "zh": "这把椅子真不舒服，我更喜欢沙发。"
+     },
+     "clip": "bff1c0905a4ed32c84e9a9ad3973423a"
+    }
+   ],
+   "match": [
+    "(rouvre|démont|inconfort|remang)"
+   ],
+   "mistake": {
+    "wrong": "Je dois rémanger quelque chose.",
+    "right": "Je dois remanger quelque chose.",
+    "why": {
+     "en": "Before most consonants “again” is re-, without accent.",
+     "de": "Vor den meisten Konsonanten heißt es re- ohne Akzent.",
+     "zh": "多数辅音前的“再”是 re-，不带重音。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NM04",
+    "label": "sur- sous- mal-",
+    "text": {
+     "en": "NM04 adds more prefixes and their spelling.",
+     "de": "NM04 bringt weitere Vorsilben und ihre Schreibung.",
+     "zh": "NM04 介绍更多前缀及拼写。"
+    }
+   },
+   "note": {
+    "en": "Not every verb takes re-; learn the word as heard.",
+    "de": "Nicht jedes Verb erlaubt re-; Wörter so lernen.",
+    "zh": "不是每个动词都能加 re-，要按实际用法记。"
+   }
+  },
+  {
+   "unit": "fr.gram.NM01",
+   "label": "-tion · -ment · -age",
+   "gist": {
+    "en": "Make a noun out of a verb.",
+    "de": "Aus einem Verb ein Nomen machen.",
+    "zh": "把动词变成名词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "augmenter → l'augmentation"
+     }
+    ],
+    [
+     {
+      "tl": "déménager → le déménagement"
+     }
+    ],
+    [
+     {
+      "tl": "nettoyer → le nettoyage"
+     }
+    ],
+    [
+     {
+      "tl": "livrer → la livraison"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-tion, -aison, -ure, -ance are usually feminine",
+     "de": "-tion, -aison, -ure, -ance sind meist feminin",
+     "zh": "-tion、-aison、-ure、-ance 多为阴性"
+    },
+    {
+     "en": "-ment and -age are usually masculine",
+     "de": "-ment und -age sind meist maskulin",
+     "zh": "-ment、-age 多为阳性"
+    },
+    {
+     "en": "Each verb has its own suffix; learn the pair",
+     "de": "Jedes Verb hat sein Suffix: als Paar lernen",
+     "zh": "每个动词的后缀固定，要成对记"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM01#1",
+     "tl": "Tu as entendu parler du déménagement de l'équipe au troisième étage?",
+     "tr": {
+      "en": "Have you heard about the team's move to the third floor?",
+      "de": "Hast du vom Umzug des Teams in den dritten Stock gehört?",
+      "zh": "你听说团队要搬到四楼的事了吗？"
+     },
+     "clip": "9457e2dbb0e36a2dc7a4705b02f457a0"
+    },
+    {
+     "ctx": "fr.gram.NM01#3",
+     "tl": "La livraison à domicile est gratuite pour toute commande en magasin.",
+     "tr": {
+      "en": "Home delivery is free for any order in the shop.",
+      "de": "Die Lieferung nach Hause ist für jede Bestellung im Geschäft kostenlos.",
+      "zh": "在店内下单一律免费送货上门。"
+     },
+     "clip": "f77142572ef9046dc4bae538b46254b0"
+    },
+    {
+     "ctx": "fr.gram.NM01#4",
+     "tl": "Une nette augmentation des températures est attendue ce week-end.",
+     "tr": {
+      "en": "A clear rise in temperatures is expected this weekend.",
+      "de": "Für dieses Wochenende wird ein deutlicher Temperaturanstieg erwartet.",
+      "zh": "预计本周末气温将明显上升。"
+     },
+     "clip": "20bafa47437042f4d96d3d66b658510c"
+    }
+   ],
+   "match": [
+    "(ment|tion|sion|son|age)\\b"
+   ],
+   "mistake": {
+    "wrong": "La décidation est prise.",
+    "right": "La décision est prise.",
+    "why": {
+     "en": "décider gives la décision; suffixes cannot be chosen freely.",
+     "de": "Zu décider gehört la décision; Suffixe sind nicht frei.",
+     "zh": "décider 的名词是 la décision，后缀不能随意选。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NM02",
+    "label": "-té · -esse",
+    "text": {
+     "en": "NM01 starts from verbs, NM02 from adjectives.",
+     "de": "NM01 geht vom Verb aus, NM02 vom Adjektiv.",
+     "zh": "NM01 源自动词，NM02 源自形容词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NM02",
+   "label": "-té · -esse · -eur",
+   "gist": {
+    "en": "Make a noun for a quality out of an adjective.",
+    "de": "Aus einem Adjektiv die Eigenschaft als Nomen bilden.",
+    "zh": "把形容词变成表示性质的名词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "rapide → la rapidité"
+     }
+    ],
+    [
+     {
+      "tl": "propre → la propreté"
+     }
+    ],
+    [
+     {
+      "tl": "gentil → la gentillesse"
+     }
+    ],
+    [
+     {
+      "tl": "lent → la lenteur"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "These quality nouns are usually feminine",
+     "de": "Diese Eigenschaftsnomen sind meist feminin",
+     "zh": "这类性质名词多为阴性"
+    },
+    {
+     "en": "-ité, -té are very common; -esse, -eur, -ie too",
+     "de": "-ité, -té sehr häufig; auch -esse, -eur, -ie",
+     "zh": "-ité、-té 很常见，也有 -esse、-eur、-ie"
+    },
+    {
+     "en": "They usually take an article: la fiabilité",
+     "de": "Meist mit Artikel: la fiabilité",
+     "zh": "通常带冠词：la fiabilité"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM02#1",
+     "tl": "La propreté du quartier s'est beaucoup améliorée.",
+     "tr": {
+      "en": "The cleanliness of the neighbourhood has improved a lot.",
+      "de": "Die Sauberkeit des Viertels hat sich stark verbessert.",
+      "zh": "这个街区的卫生状况大有改善。"
+     },
+     "clip": "7ddfc1d5fa79c6ca0efb770e2395629c"
+    },
+    {
+     "ctx": "fr.gram.NM02#3",
+     "tl": "La fiabilité des machines reste notre priorité.",
+     "tr": {
+      "en": "The reliability of the machines remains our priority.",
+      "de": "Die Zuverlässigkeit der Maschinen bleibt unsere Priorität.",
+      "zh": "机器的可靠性仍是我们的首要任务。"
+     },
+     "clip": "b2184de2f483b3cfc7a17296df55b5f5"
+    },
+    {
+     "ctx": "fr.gram.NM02#5",
+     "tl": "La gentillesse de tes parents m'a beaucoup touché.",
+     "tr": {
+      "en": "Your parents' kindness really touched me.",
+      "de": "Die Freundlichkeit deiner Eltern hat mich sehr berührt.",
+      "zh": "你父母的好意让我很感动。"
+     },
+     "clip": "9aea415fc3fa2a0802e61a8fddce15b8"
+    }
+   ],
+   "match": [
+    "(té|esse)\\b|té "
+   ],
+   "mistake": {
+    "wrong": "La tristité se voit sur son visage.",
+    "right": "La tristesse se voit sur son visage.",
+    "why": {
+     "en": "triste takes -esse.",
+     "de": "triste bildet das Nomen mit -esse.",
+     "zh": "triste 的名词用 -esse。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NM01",
+    "label": "la livraison",
+    "text": {
+     "en": "Quality: from an adjective; action: from a verb.",
+     "de": "Eigenschaft vom Adjektiv, Vorgang vom Verb.",
+     "zh": "性质来自形容词，动作来自动词。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NM03",
+   "label": "en raison de · lors de",
+   "gist": {
+    "en": "Written French packs a whole clause into a noun.",
+    "de": "Schriftsprache packt einen Nebensatz in ein Nomen.",
+    "zh": "书面语用名词短语代替从句。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en raison de / du fait de"
+     },
+     {
+      "slot": {
+       "en": "noun (cause)",
+       "de": "Nomen (Grund)",
+       "zh": "名词（原因）"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "suite à"
+     },
+     {
+      "slot": {
+       "en": "noun (event)",
+       "de": "Nomen (Anlass)",
+       "zh": "名词（事由）"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "lors de"
+     },
+     {
+      "slot": {
+       "en": "noun (moment)",
+       "de": "Nomen (Zeitpunkt)",
+       "zh": "名词（时刻）"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "en raison de, du fait de = because of",
+     "de": "en raison de, du fait de = wegen",
+     "zh": "en raison de、du fait de = 由于"
+    },
+    {
+     "en": "suite à = following; lors de = at the time of",
+     "de": "suite à = infolge, bezüglich; lors de = bei",
+     "zh": "suite à = 继……之后；lors de = 在……时"
+    },
+    {
+     "en": "de + le, les becomes du, des: en raison du retard",
+     "de": "de + le, les wird zu du, des: en raison du retard",
+     "zh": "de 遇 le、les 缩合为 du、des：en raison du retard"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM03#1",
+     "tl": "En raison d'un incident technique, le train de dix heures est supprimé.",
+     "tr": {
+      "en": "Due to a technical incident, the ten o'clock train is cancelled.",
+      "de": "Wegen einer technischen Störung fällt der Zug um zehn Uhr aus.",
+      "zh": "由于技术故障，十点的列车取消了。"
+     },
+     "clip": "ea2a1380adf79db7221e6e22a0887aed"
+    },
+    {
+     "ctx": "fr.gram.NM03#2",
+     "tl": "Suite à ma commande du mois dernier, je n'ai toujours rien reçu.",
+     "tr": {
+      "en": "Following my order last month, I still haven't received anything.",
+      "de": "Nach meiner Bestellung vom letzten Monat habe ich immer noch nichts erhalten.",
+      "zh": "上个月下单之后，我至今什么都没收到。"
+     },
+     "clip": "22788af8a5ab09880df5b65da81f5546"
+    },
+    {
+     "ctx": "fr.gram.NM03#3",
+     "tl": "Lors de la dernière réunion, les membres ont élu un nouveau président.",
+     "tr": {
+      "en": "At the last meeting, the members elected a new president.",
+      "de": "Bei der letzten Versammlung haben die Mitglieder einen neuen Vorsitzenden gewählt.",
+      "zh": "在上次会议上，会员们选出了新主席。"
+     },
+     "clip": "cabd866100034646f6542f09314b4846"
+    }
+   ],
+   "match": [
+    "(En raison d|Suite à|Lors de|Du fait de)"
+   ],
+   "mistake": {
+    "wrong": "En raison de il pleut, on reste ici.",
+    "right": "En raison de la pluie, on reste ici.",
+    "why": {
+     "en": "These take a noun, not a sentence.",
+     "de": "Danach steht ein Nomen, kein Satz.",
+     "zh": "这些短语后接名词，不接句子。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN01",
+    "label": "parce que",
+    "text": {
+     "en": "parce que takes a sentence and sounds normal in speech.",
+     "de": "parce que nimmt einen Satz und klingt alltäglich.",
+     "zh": "parce que 接句子，口语自然。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NM04",
+   "label": "sur- · sous- · mal- · co-",
+   "gist": {
+    "en": "Prefixes that say too much, too little, badly or together.",
+    "de": "Vorsilben für zu viel, zu wenig, schlecht, gemeinsam.",
+    "zh": "表示过度、不足、不良、共同的前缀。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "sur- / sous-"
+     },
+     {
+      "slot": {
+       "en": "too much / too little",
+       "de": "zu viel / zu wenig",
+       "zh": "过/不足"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "in- → im- / il- / ir-"
+     },
+     {
+      "slot": {
+       "en": "not",
+       "de": "nicht",
+       "zh": "不"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "dé- / re- / mal- / co-"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "surévalué: overrated; sous-estimé: underrated",
+     "de": "surévalué: überbewertet; sous-estimé: unterschätzt",
+     "zh": "surévalué：高估；sous-estimé：低估"
+    },
+    {
+     "en": "in- → im- before p, b, m",
+     "de": "in- → im- vor p, b, m",
+     "zh": "p、b、m 前 in- 变 im-"
+    },
+    {
+     "en": "in- → il- before l, ir- before r",
+     "de": "in- → il- vor l, ir- vor r",
+     "zh": "l 前变 il-，r 前变 ir-"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM04#1",
+     "tl": "Selon les critiques, ce restaurant est largement surévalué pour la qualité de ses plats.",
+     "tr": {
+      "en": "According to critics, this restaurant is greatly overrated for the quality of its dishes.",
+      "de": "Laut Kritikern ist dieses Restaurant für die Qualität seiner Gerichte stark überbewertet.",
+      "zh": "据评论家说，就菜品质量而言，这家餐厅被严重高估了。"
+     },
+     "clip": "6f1c94b7d8052bf6b6133e6dc58a00f4"
+    },
+    {
+     "ctx": "fr.gram.NM04#4",
+     "tl": "Les travaux dans notre rue sont inachevés depuis trois mois, merci d'intervenir.",
+     "tr": {
+      "en": "The roadworks in our street have been unfinished for three months; please take action.",
+      "de": "Die Bauarbeiten in unserer Straße sind seit drei Monaten unvollendet, bitte greifen Sie ein.",
+      "zh": "我们街上的施工三个月了还没完工，请予以处理。"
+     },
+     "clip": "dd98a2533f17f7685d82d82d94239a6a"
+    },
+    {
+     "ctx": "fr.gram.NM04#5",
+     "tl": "Le client a décommandé la moitié des palettes au dernier moment.",
+     "tr": {
+      "en": "The customer cancelled half of the pallets at the last minute.",
+      "de": "Der Kunde hat in letzter Minute die Hälfte der Paletten abbestellt.",
+      "zh": "客户在最后一刻取消了一半的托盘。"
+     },
+     "clip": "a680628597be6765299466d7f1d2833e"
+    }
+   ],
+   "match": [
+    "(surévalu|inachev|décommand|imposs)"
+   ],
+   "mistake": {
+    "wrong": "C'est inpossible à faire.",
+    "right": "C'est impossible à faire.",
+    "why": {
+     "en": "Before p the prefix is written im-.",
+     "de": "Vor p schreibt man im-.",
+     "zh": "p 前写作 im-。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF043",
+    "label": "re- · dé- · in-",
+    "text": {
+     "en": "The same idea with the basic three prefixes.",
+     "de": "Die Grundidee mit den drei häufigsten Vorsilben.",
+     "zh": "基础的三个前缀。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NM05",
+   "label": "-amment · -emment",
+   "gist": {
+    "en": "Adjectives in -ant and -ent make adverbs this way.",
+    "de": "So werden Adjektive auf -ant und -ent zu Adverbien.",
+    "zh": "-ant、-ent 形容词这样变副词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "constant → constamment"
+     }
+    ],
+    [
+     {
+      "tl": "évident → évidemment"
+     }
+    ],
+    [
+     {
+      "tl": "récent → récemment"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Replace -ant by -amment, -ent by -emment",
+     "de": "-ant wird zu -amment, -ent zu -emment",
+     "zh": "-ant 换成 -amment，-ent 换成 -emment"
+    },
+    {
+     "en": "Both endings sound the same: “a-ment”",
+     "de": "Beide Endungen klingen gleich: „a-mã“",
+     "zh": "两种词尾发音相同：a-mã"
+    },
+    {
+     "en": "précis → précisément: from the feminine, with é",
+     "de": "précis → précisément: feminine Form mit é",
+     "zh": "précis → précisément：阴性形式加 é"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM05#1",
+     "tl": "Il pleut constamment depuis le début du mois de novembre.",
+     "tr": {
+      "en": "It has been raining constantly since the beginning of November.",
+      "de": "Seit Anfang November regnet es ständig.",
+      "zh": "从十一月初开始就一直下雨。"
+     },
+     "clip": "313d88a5ed11739b5932c2560d99ac1e"
+    },
+    {
+     "ctx": "fr.gram.NM05#2",
+     "tl": "Évidemment, la boulangerie du coin est fermée le lundi.",
+     "tr": {
+      "en": "Of course, the corner bakery is closed on Mondays.",
+      "de": "Natürlich hat die Bäckerei an der Ecke montags geschlossen.",
+      "zh": "当然，街角的面包店周一不开门。"
+     },
+     "clip": "641236e1432c82c0b96c4acf6167cdd6"
+    },
+    {
+     "ctx": "fr.gram.NM05#4",
+     "tl": "L'équipe a récemment modifié le planning de production pour réduire les délais.",
+     "tr": {
+      "en": "The team recently changed the production schedule to cut lead times.",
+      "de": "Das Team hat vor Kurzem den Produktionsplan geändert, um die Fristen zu verkürzen.",
+      "zh": "团队最近调整了生产计划以缩短交期。"
+     },
+     "clip": "dd446273b9aca248ac25589c002dc629"
+    }
+   ],
+   "match": [
+    "(amment|emment|précisément)"
+   ],
+   "mistake": {
+    "wrong": "Évidentement, c'est fermé.",
+    "right": "Évidemment, c'est fermé.",
+    "why": {
+     "en": "-ent is replaced by -emment, not extended.",
+     "de": "-ent wird durch -emment ersetzt, nicht verlängert.",
+     "zh": "-ent 换成 -emment，不是直接加长。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF042",
+    "label": "-ment",
+    "text": {
+     "en": "Other adjectives: feminine form + -ment.",
+     "de": "Sonst: weibliche Form + -ment.",
+     "zh": "其他形容词：阴性 + -ment。"
+    }
+   },
+   "note": {
+    "en": "lent → lentement is an exception to the -ent rule.",
+    "de": "lent → lentement ist eine Ausnahme zur -ent-Regel.",
+    "zh": "lent → lentement 是 -ent 规则的例外。"
+   }
+  },
+  {
+   "unit": "fr.gram.NM06",
+   "label": "le fait de + inf.",
+   "gist": {
+    "en": "Turning an action into a subject or headline.",
+    "de": "Eine Handlung zum Satzthema oder zur Schlagzeile machen.",
+    "zh": "把动作变成主语或标题。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "le fait de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     },
+     {
+      "slot": {
+       "en": "verb",
+       "de": "Verb",
+       "zh": "动词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     },
+     {
+      "tl": ":"
+     },
+     {
+      "slot": {
+       "en": "noun phrase",
+       "de": "Nominalgruppe",
+       "zh": "名词短语"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "le fait de + infinitive: the fact of doing",
+     "de": "le fait de + Infinitiv: (die Tatsache,) zu …",
+     "zh": "le fait de + 不定式：做……这件事"
+    },
+    {
+     "en": "The verb after it is singular",
+     "de": "Danach steht das Verb im Singular",
+     "zh": "后面的动词用单数"
+    },
+    {
+     "en": "Headlines drop articles and use noun phrases",
+     "de": "Schlagzeilen sparen Artikel, nutzen Nomen",
+     "zh": "标题常省冠词、用名词短语"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM06#1",
+     "tl": "Le fait de devoir rappeler trois fois a énervé beaucoup de clients.",
+     "tr": {
+      "en": "Having to call back three times annoyed many customers.",
+      "de": "Dass man dreimal zurückrufen musste, hat viele Kunden verärgert.",
+      "zh": "不得不回拨三次让很多顾客很恼火。"
+     },
+     "clip": "d83e39165b645bb8142c6deecb098a39"
+    },
+    {
+     "ctx": "fr.gram.NM06#3",
+     "tl": "Le fait de commander plus tôt nous permettrait d'obtenir une remise.",
+     "tr": {
+      "en": "Ordering earlier would let us get a discount.",
+      "de": "Wenn wir früher bestellen, könnten wir einen Rabatt bekommen.",
+      "zh": "提早下单能让我们拿到折扣。"
+     },
+     "clip": "6d3e875d6d3124b3aa04a9cfd71222a3"
+    },
+    {
+     "ctx": "fr.gram.NM06#4",
+     "tl": "Le fait de contrôler chaque lot prend du temps, mais ça évite les retours.",
+     "tr": {
+      "en": "Checking every batch takes time, but it avoids returns.",
+      "de": "Jede Charge zu prüfen kostet Zeit, vermeidet aber Rücksendungen.",
+      "zh": "逐批检查很费时间，但能避免退货。"
+     },
+     "clip": "5a792b9ee8c4857af3e35556ebab0be7"
+    }
+   ],
+   "match": [
+    "[Ll]e fait de"
+   ],
+   "mistake": {
+    "wrong": "Le fait commander tôt aide beaucoup.",
+    "right": "Le fait de commander tôt aide beaucoup.",
+    "why": {
+     "en": "le fait needs de before the verb.",
+     "de": "le fait braucht de vor dem Verb.",
+     "zh": "le fait 和动词之间要加 de。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR01",
+    "label": "en commandant",
+    "text": {
+     "en": "French has no -ing noun; en + -ant only means “while, by”.",
+     "de": "en + -ant heißt „beim, durch“, nicht „das …en“.",
+     "zh": "en + -ant 只表示“一边、通过”，不能当名词。"
+    }
+   },
+   "note": {
+    "en": "A bare infinitive can also be the subject: Partir tôt aide.",
+    "de": "Auch der bloße Infinitiv kann Subjekt sein: Partir tôt aide.",
+    "zh": "不定式本身也可作主语：Partir tôt aide。"
+   }
+  },
+  {
+   "unit": "fr.gram.NM07",
+   "label": "tasse à thé · tasse de thé",
+   "gist": {
+    "en": "French links two nouns with a small word.",
+    "de": "Zwei Nomen werden mit einem kleinen Wort verbunden.",
+    "zh": "两个名词之间用小词连接。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Ding",
+       "zh": "东西"
+      }
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "purpose",
+       "de": "Zweck",
+       "zh": "用途"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "thing",
+       "de": "Ding",
+       "zh": "东西"
+      }
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "content / kind",
+       "de": "Inhalt / Art",
+       "zh": "内容/类别"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "à = made for: une tasse à thé (teacup)",
+     "de": "à = wofür: une tasse à thé (Teetasse)",
+     "zh": "à 表示用途：une tasse à thé（茶杯）"
+    },
+    {
+     "en": "de = what it holds or is about: une tasse de thé",
+     "de": "de = Inhalt oder Art: une tasse de thé",
+     "zh": "de 表示内容或类别：une tasse de thé"
+    },
+    {
+     "en": "The main noun comes first; plural goes there",
+     "de": "Das Hauptnomen steht vorn und trägt den Plural",
+     "zh": "中心名词在前，复数变在它上"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM07#1",
+     "tl": "Passe-moi les tasses à thé, elles sont dans le placard.",
+     "tr": {
+      "en": "Pass me the teacups, they're in the cupboard.",
+      "de": "Gib mir die Teetassen, sie sind im Schrank.",
+      "zh": "把茶杯递给我，在柜子里。"
+     },
+     "clip": "907442678354b634ec77e23c6e02b9f2"
+    },
+    {
+     "ctx": "fr.gram.NM07#2",
+     "tl": "Votre billet de train est disponible dans votre espace client.",
+     "tr": {
+      "en": "Your train ticket is available in your customer area.",
+      "de": "Ihre Zugfahrkarte ist in Ihrem Kundenbereich verfügbar.",
+      "zh": "您的火车票可在客户专区查看。"
+     },
+     "clip": "13f256449daa9e4ea78daae97bde6cba"
+    },
+    {
+     "ctx": "fr.gram.NM07#7",
+     "tl": "J'ai perdu ma brosse à dents à l'hôtel.",
+     "tr": {
+      "en": "I lost my toothbrush at the hotel.",
+      "de": "Ich habe meine Zahnbürste im Hotel verloren.",
+      "zh": "我把牙刷落在酒店了。"
+     },
+     "clip": "7a3d775c477e971adbda35ba77b34a37"
+    }
+   ],
+   "match": [
+    "\\w+ (à|de|d') ?\\w+"
+   ],
+   "mistake": {
+    "wrong": "Il me faut un vin verre.",
+    "right": "Il me faut un verre à vin.",
+    "why": {
+     "en": "Main noun first, then à + purpose.",
+     "de": "Erst das Hauptnomen, dann à + Zweck.",
+     "zh": "先说中心名词，再用 à 表用途。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.MD05",
+    "label": "une dizaine de",
+    "text": {
+     "en": "Amounts also take de: une dizaine de tasses.",
+     "de": "Auch Mengen stehen mit de: une dizaine de tasses.",
+     "zh": "数量表达也接 de：une dizaine de tasses。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.NM08",
+   "label": "susciter · entraîner",
+   "gist": {
+    "en": "Abstract nouns have their own partner verbs.",
+    "de": "Abstrakte Nomen haben feste Verbpartner.",
+    "zh": "抽象名词有固定搭配的动词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "susciter"
+     },
+     {
+      "slot": {
+       "en": "interest, debate",
+       "de": "Interesse, Debatte",
+       "zh": "兴趣、争论"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "entraîner / engendrer"
+     },
+     {
+      "slot": {
+       "en": "costs, delays",
+       "de": "Kosten, Verzug",
+       "zh": "费用、延误"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "prendre"
+     },
+     {
+      "tl": "une décision"
+     }
+    ],
+    [
+     {
+      "tl": "relever de"
+     },
+     {
+      "slot": {
+       "en": "a field, a duty",
+       "de": "Zuständigkeit",
+       "zh": "职责范围"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "susciter: arouse a reaction",
+     "de": "susciter: eine Reaktion hervorrufen",
+     "zh": "susciter：引发反应"
+    },
+    {
+     "en": "entraîner, engendrer: bring about, often something bad",
+     "de": "entraîner, engendrer: nach sich ziehen, oft Negatives",
+     "zh": "entraîner、engendrer：导致，常指坏事"
+    },
+    {
+     "en": "relever de: fall under",
+     "de": "relever de: in jemandes Bereich fallen",
+     "zh": "relever de：属于……范畴"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.NM08#1",
+     "tl": "Ce retard de livraison entraîne des coûts supplémentaires pour nos clients.",
+     "tr": {
+      "en": "This delivery delay results in additional costs for our customers.",
+      "de": "Diese Lieferverzögerung verursacht zusätzliche Kosten für unsere Kunden.",
+      "zh": "这次交货延误给我们的客户带来了额外成本。"
+     },
+     "clip": "0aa9601090988325039bdff620514c44"
+    },
+    {
+     "ctx": "fr.gram.NM08#2",
+     "tl": "Le nouveau thé fumé a suscité beaucoup de curiosité parmi les participants.",
+     "tr": {
+      "en": "The new smoked tea aroused a lot of curiosity among the participants.",
+      "de": "Der neue Rauchtee hat bei den Teilnehmern viel Neugier geweckt.",
+      "zh": "新的烟熏茶引起了参与者的极大好奇。"
+     },
+     "clip": "f16a6476ea0e1a925c664e1cf97283d9"
+    },
+    {
+     "ctx": "fr.gram.NM08#4",
+     "tl": "Cet incident relève de la responsabilité du gestionnaire des voies.",
+     "tr": {
+      "en": "This incident falls under the responsibility of the track operator.",
+      "de": "Dieser Vorfall fällt in die Verantwortung des Schienennetzbetreibers.",
+      "zh": "此次事件属于线路管理方的责任范围。"
+     },
+     "clip": "1bd8c4691c802e5e1d4412f6e5378432"
+    }
+   ],
+   "match": [
+    "(entraîne|suscité|engendré|relève de|prendr)"
+   ],
+   "mistake": {
+    "wrong": "Nous allons faire une décision.",
+    "right": "Nous allons prendre une décision.",
+    "why": {
+     "en": "A decision is “taken” in French.",
+     "de": "Eine Entscheidung „nimmt“ man: prendre.",
+     "zh": "法语里决定是“拿”的：prendre。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN03",
+    "label": "donc · c'est pourquoi",
+    "text": {
+     "en": "entraîner joins a cause and a result in one clause; donc links two.",
+     "de": "entraîner verbindet Ursache und Folge in einem Satz; donc zwei.",
+     "zh": "entraîner 在一个句子里连起因果；donc 连接两个分句。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FRP09",
+   "label": "-age · -eur · -able",
+   "gist": {
+    "en": "Guess new words from a verb you know.",
+    "de": "Neue Wörter vom bekannten Verb her erschließen.",
+    "zh": "从认识的动词猜出新词。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "charger → le chargement"
+     }
+    ],
+    [
+     {
+      "tl": "laver → le lavage"
+     }
+    ],
+    [
+     {
+      "tl": "vendre → le vendeur"
+     }
+    ],
+    [
+     {
+      "tl": "laver → lavable"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "-ment, -age, -tion: the action or its result",
+     "de": "-ment, -age, -tion: Vorgang oder Ergebnis",
+     "zh": "-ment、-age、-tion：动作或结果"
+    },
+    {
+     "en": "-eur: who does it, or a machine",
+     "de": "-eur: wer es tut, oder ein Gerät",
+     "zh": "-eur：做事的人或机器"
+    },
+    {
+     "en": "-able: it can be done",
+     "de": "-able: man kann es tun (-bar)",
+     "zh": "-able：可以被……的"
+    }
+   ],
+   "examples": [
+    {
+     "tl": "Le chargement du camion commence à huit heures.",
+     "tr": {
+      "en": "Loading the lorry starts at eight o'clock.",
+      "de": "Das Beladen des Lkw beginnt um acht Uhr.",
+      "zh": "卡车八点开始装货。"
+     }
+    },
+    {
+     "tl": "Ce pull est lavable en machine.",
+     "tr": {
+      "en": "This jumper is machine-washable.",
+      "de": "Dieser Pullover ist maschinenwaschbar.",
+      "zh": "这件毛衣可以机洗。"
+     }
+    },
+    {
+     "tl": "Le vendeur nous a conseillé un autre modèle.",
+     "tr": {
+      "en": "The sales assistant recommended another model to us.",
+      "de": "Der Verkäufer hat uns ein anderes Modell empfohlen.",
+      "zh": "售货员给我们推荐了另一款。"
+     }
+    }
+   ],
+   "match": [
+    "\\w+(ment|able|eur|age)\\b"
+   ],
+   "mistake": {
+    "wrong": "Le lavement de la voiture coûte dix euros.",
+    "right": "Le lavage de la voiture coûte dix euros.",
+    "why": {
+     "en": "lavement is an enema; washing things is le lavage.",
+     "de": "lavement ist ein Einlauf; das Waschen heißt lavage.",
+     "zh": "lavement 是灌肠；洗东西是 lavage。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.NM01",
+    "label": "le nettoyage",
+    "text": {
+     "en": "NM01 is about using these nouns; here you decode them.",
+     "de": "NM01: selbst bilden; hier: verstehen.",
+     "zh": "NM01 练运用，这里练理解。"
+    }
+   },
+   "note": {
+    "en": "Endings can mislead: un étage is a floor, not an action.",
+    "de": "Endungen täuschen: un étage ist ein Stockwerk.",
+    "zh": "词尾会误导：un étage 是楼层，不是动作。"
+   }
+  }
+ ]
+}

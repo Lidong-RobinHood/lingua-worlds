@@ -1,0 +1,839 @@
+{
+ "version": 1,
+ "topic": "holidays",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "lo-que-celebramos",
+   "level": "B1",
+   "title": [
+    "Lo que celebramos en casa",
+    "What we celebrate at home",
+    "Was wir zu Hause feiern",
+    "我家过的节"
+   ],
+   "opener": {
+    "examples": [
+     "en mi casa celebramos la Navidad",
+     "mi familia celebra el Año Nuevo chino",
+     "en casa celebramos el Ramadán",
+     "celebramos Diwali con toda la familia",
+     "en Navidad nos reunimos todos",
+     "mi familia celebra Janucá",
+     "no celebramos la Navidad",
+     "celebramos el Día de Muertos",
+     "en Pascua se reúne mi familia",
+     "celebramos el Año Nuevo lunar en casa",
+     "mi familia celebra el Eid"
+    ],
+    "react": [
+     [
+      "En mi casa los Reyes entran por el balcón. Mi padre les deja una copita y se la bebe él.",
+      "At my parents' the Three Kings come in by the balcony. My father leaves them a glass and drinks it himself.",
+      "Bei uns kommen die Heiligen Drei Könige über den Balkon. Mein Vater stellt ihnen ein Gläschen hin und trinkt es selbst.",
+      "在我家，东方三王从阳台进来。我爸给他们留一小杯酒，然后自己喝掉。"
+     ],
+     [
+      "Cuéntame tú, que en los libros esas cosas siempre salen demasiado limpias.",
+      "You tell me, because in books these things always look too tidy.",
+      "Erzähl du es mir, in Büchern sieht so etwas immer zu ordentlich aus.",
+      "你来讲给我听吧，书上写的这些总是太整齐了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "celebramos",
+      "celebro",
+      "celebra",
+      "reunimos",
+      "festejamos",
+      "fiesta"
+     ],
+     [
+      "navidad",
+      "ramadan",
+      "januca",
+      "diwali",
+      "chino",
+      "lunar",
+      "pascua",
+      "semana",
+      "muertos",
+      "reyes",
+      "eid",
+      "familia"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tampoco hace falta. Un día cualquiera con buena comida ya es bastante fiesta.",
+      "No need to. Any ordinary day with good food is party enough.",
+      "Muss auch nicht sein. Ein normaler Tag mit gutem Essen ist Fest genug.",
+      "也没必要。随便哪天吃顿好的，就够像过节了。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué se nota en tu casa los días de antes?",
+       "What changes in your home in the days before?",
+       "Was merkt man bei dir zu Hause in den Tagen davor?",
+       "节前几天，你家里会有什么变化？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo os preparáis para ese día?",
+       "How do you all get ready for that day?",
+       "Wie bereitet ihr euch auf den Tag vor?",
+       "你们怎么为那天做准备？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "cook",
+       "examples": [
+        "huele a comida",
+        "cocinamos mucho",
+        "mi madre cocina todo el día",
+        "hacemos galletas",
+        "hacemos dulces",
+        "preparamos la comida",
+        "cocinamos juntos",
+        "hacemos empanadillas",
+        "preparamos tamales",
+        "hacemos pan"
+       ],
+       "react": [
+        [
+         "Ese olor debería venderse en frascos. Yo lo abriría los martes de febrero.",
+         "That smell should be sold in jars. I would open one on Tuesdays in February.",
+         "Diesen Duft sollte man in Gläsern verkaufen. Ich würde ihn an Februardienstagen aufmachen.",
+         "这种香味该装罐出售，我会在二月的星期二打开。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "clean",
+       "examples": [
+        "limpiamos toda la casa",
+        "limpiamos",
+        "decoramos la casa",
+        "ponemos el árbol",
+        "ponemos luces",
+        "colgamos farolillos rojos",
+        "ponemos velas",
+        "ponemos un altar",
+        "ponemos flores",
+        "decoramos juntos"
+       ],
+       "react": [
+        [
+         "Y la casa se pone guapa y un poco rara, como cuando estrenas zapatos.",
+         "And the home looks pretty and a bit strange, like when you wear new shoes.",
+         "Und die Wohnung wird schön und ein bisschen fremd, wie mit neuen Schuhen.",
+         "家里变得漂亮又有点陌生，像刚穿上新鞋一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "llega la familia",
+        "vienen mis tíos",
+        "viajamos a casa de mis padres",
+        "llega gente de lejos",
+        "todos llaman por teléfono",
+        "volvemos al pueblo",
+        "vienen mis primos",
+        "mi casa se llena de gente"
+       ],
+       "react": [
+        [
+         "¡Y empieza el gran misterio de quién duerme en qué sofá!",
+         "And the great mystery begins of who sleeps on which sofa!",
+         "Und das große Rätsel beginnt, wer auf welchem Sofa schläft!",
+         "于是大谜团来了：谁睡哪张沙发！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "calm",
+       "examples": [
+        "nada",
+        "no mucho",
+        "estamos más tranquilos",
+        "ayunamos",
+        "rezamos",
+        "todos están nerviosos",
+        "mucho estrés",
+        "mi madre se pone nerviosa",
+        "compramos regalos",
+        "muchas compras"
+       ],
+       "react": [
+        [
+         "Los días de antes tienen su propio carácter. A veces los recuerdo más que la fiesta.",
+         "The days before have a character of their own. Sometimes I remember them more than the day itself.",
+         "Die Tage davor haben ihren eigenen Charakter. Manchmal erinnere ich mich an sie mehr als ans Fest.",
+         "节前的日子自有味道，有时我记得比正日子还清楚。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Pues entra en la cocina la víspera, que ahí se ve todo.",
+         "Then go into the kitchen the day before, you will see it all there.",
+         "Dann geh am Vortag in die Küche, da sieht man alles.",
+         "那就节前一天去厨房看看，全在那儿了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "En la mía, mi madre esconde los turrones y todos sabemos dónde.",
+       "At mine, my mother hides the nougat and we all know where.",
+       "Bei uns versteckt meine Mutter den Turrón, und alle wissen, wo.",
+       "在我家，我妈会把杏仁糖藏起来，而我们都知道藏在哪儿。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "En la tienda, esas semanas, Julia envuelve hasta su propia mano con papel de regalo.",
+       "In the shop during those weeks, Julia even wraps her own hand in gift paper.",
+       "Im Laden packt Julia in diesen Wochen sogar die eigene Hand in Geschenkpapier ein.",
+       "那几个星期在店里，胡莉娅包礼物包得连自己的手都包进去了。"
+      ],
+      [
+       "Marta reparte las tareas por correo electrónico, con copia a mi padre, que no tiene correo.",
+       "Marta hands out the tasks by email, copying my father, who has no email.",
+       "Marta verteilt die Aufgaben per E-Mail, mit Kopie an meinen Vater, der keine Mailadresse hat.",
+       "玛尔塔用邮件分配任务，还抄送给我爸，而他根本没有邮箱。"
+      ],
+      [
+       "Me lo estoy imaginando, y me falta un plato para mí.",
+       "I am picturing it, and there is a plate for me missing.",
+       "Ich stelle es mir vor, und da fehlt noch ein Teller für mich.",
+       "我正想象着呢，就缺给我的那副碗筷了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué momento no te perderías por nada?",
+       "And which moment would you not miss for anything?",
+       "Und welchen Moment würdest du um nichts verpassen?",
+       "哪个时刻你说什么也不愿错过？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál es el momento más importante para ti?",
+       "What is the most important moment for you?",
+       "Was ist für dich der wichtigste Moment?",
+       "对你来说最重要的是哪一刻？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "table",
+       "examples": [
+        "la cena",
+        "la comida",
+        "cuando nos sentamos a la mesa",
+        "la cena con todos",
+        "comer juntos",
+        "el postre",
+        "la cena de Nochebuena",
+        "cuando cenamos todos",
+        "la sobremesa"
+       ],
+       "react": [
+        [
+         "La mesa larga, las sillas distintas y el niño que quiere sentarse en dos sitios.",
+         "The long table, the odd chairs and the child who wants two seats.",
+         "Der lange Tisch, die ungleichen Stühle und das Kind, das auf zwei Plätzen sitzen will.",
+         "长长的桌子、各式各样的椅子，还有想占两个座位的小孩。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "gifts",
+       "examples": [
+        "los regalos",
+        "abrir los regalos",
+        "cuando los niños abren los regalos",
+        "los sobres rojos",
+        "la cara de los niños",
+        "ver a los niños",
+        "dar los regalos",
+        "la mañana de Navidad"
+       ],
+       "react": [
+        [
+         "Con niños cerca, uno vuelve a creérselo todo durante cinco minutos.",
+         "With children around, you believe it all again for five minutes.",
+         "Mit Kindern in der Nähe glaubt man fünf Minuten lang wieder an alles.",
+         "身边有孩子，就会有五分钟重新相信这一切。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "sing",
+       "examples": [
+        "cuando cantamos",
+        "encender las velas",
+        "la misa",
+        "las oraciones",
+        "cantar juntos",
+        "la música",
+        "las canciones de siempre",
+        "cuando encendemos las luces",
+        "contar historias"
+       ],
+       "react": [
+        [
+         "Uno desafina, otro no se sabe la letra, y aun así pone la piel de gallina.",
+         "One is out of tune, another does not know the words, and still it gives you goosebumps.",
+         "Einer singt schief, einer kennt den Text nicht, und trotzdem bekommt man Gänsehaut.",
+         "有人跑调，有人忘词，可还是让人起鸡皮疙瘩。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "cuando termina todo",
+        "cuando todos se van",
+        "el silencio después",
+        "la siesta",
+        "cuando llega mi hermana",
+        "los abrazos",
+        "ver a mis abuelos",
+        "cuando llego a casa",
+        "el primer abrazo"
+       ],
+       "react": [
+        [
+         "Lo entiendo muy bien. Yo tengo el mío en la puerta, con el abrigo todavía puesto.",
+         "I understand that very well. Mine is at the door, with my coat still on.",
+         "Das verstehe ich sehr gut. Meiner ist an der Tür, noch im Mantel.",
+         "我非常懂。我的那一刻在门口，大衣还没脱。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Fíjate este año en qué momento guardas el móvil. Ese es.",
+         "This year, notice when you put your phone away. That is the one.",
+         "Achte dieses Jahr darauf, wann du das Handy weglegst. Das ist er.",
+         "今年留意一下，你什么时候会放下手机，就是那一刻。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "person"
+     ],
+     "back": [
+      [
+       "Cuando ya nadie tiene hambre y Pablo pide silencio para contar el mismo chiste.",
+       "When nobody is hungry any more and Pablo asks for silence to tell the same joke.",
+       "Wenn keiner mehr Hunger hat und Pablo um Ruhe bittet, um denselben Witz zu erzählen.",
+       "大家都吃饱了，巴勃罗请大家安静，又要讲那个老笑话的时候。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Suena a algo que se echa de menos si un año falta.",
+       "It sounds like something you miss if a year goes by without it.",
+       "Klingt nach etwas, das einem fehlt, wenn es mal ausfällt.",
+       "听着像是哪年少了就会想念的东西。"
+      ],
+      [
+       "Yo guardo de esos días cosas pequeñas: el corcho de una botella, una servilleta escrita.",
+       "I keep small things from those days: a bottle cork, a napkin with writing.",
+       "Ich hebe von diesen Tagen Kleines auf: einen Korken, eine beschriebene Serviette.",
+       "那些日子我会留些小东西：一个瓶塞，一张写了字的餐巾纸。"
+      ],
+      [
+       "Y siempre hay alguien que ese año llora un poco, y otro que lo hace reír.",
+       "And there is always someone who cries a little that year, and another who makes them laugh.",
+       "Und immer weint in dem Jahr jemand ein bisschen, und ein anderer bringt ihn zum Lachen.",
+       "总有人那年会掉几滴泪，也总有人把他逗笑。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disfraces",
+   "level": "B1",
+   "title": [
+    "Disfrazarse",
+    "Dressing up",
+    "Sich verkleiden",
+    "化装打扮"
+   ],
+   "opener": {
+    "examples": [
+     "me gusta disfrazarme",
+     "en carnaval me disfrazo",
+     "el año pasado me disfracé de pirata",
+     "busco un disfraz para una fiesta",
+     "celebro Halloween con mis amigos",
+     "no me gusta disfrazarme",
+     "en Halloween me pongo un disfraz",
+     "me encantan los disfraces",
+     "necesito un disfraz para carnaval",
+     "mis hijos se disfrazan en carnaval",
+     "me disfracé de vampiro en Halloween"
+    ],
+    "react": [
+     [
+      "Yo fui de libro una vez. No podía sentarme, y el título acabó en la sopa.",
+      "I went as a book once. I could not sit down, and the title fell in the soup.",
+      "Ich ging mal als Buch. Ich konnte nicht sitzen, und der Titel fiel in die Suppe.",
+      "我有一次扮成一本书，没法坐下，书名还掉进了汤里。"
+     ],
+     [
+      "Mi jefe se pone un parche y ya es capitán para toda la semana.",
+      "My boss puts on an eye patch and is a captain for the whole week.",
+      "Mein Chef setzt eine Augenklappe auf und ist die ganze Woche Kapitän.",
+      "我老板戴上个眼罩，整个星期都当船长。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "disfraz",
+      "disfraces",
+      "disfrazo",
+      "disfrace",
+      "disfrazarme",
+      "disfrazarse",
+      "halloween",
+      "carnaval"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Entonces vas de fotógrafo, que es el único que sale bien parado.",
+      "Then you go as the photographer, the only one who comes out of it well.",
+      "Dann gehst du als Fotograf, der kommt als Einziger gut weg.",
+      "那你就扮摄影师，只有他能全身而退。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿De qué irías si nadie te reconociera?",
+       "What would you go as if nobody recognised you?",
+       "Als was würdest du gehen, wenn dich keiner erkennt?",
+       "要是没人认得出你，你会扮成什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué personaje te gustaría ser por una noche?",
+       "Which character would you like to be for one night?",
+       "Welche Figur wärst du gern für eine Nacht?",
+       "你想当一晚上的什么人物？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "hero",
+       "examples": [
+        "de superhéroe",
+        "de pirata",
+        "de princesa",
+        "de astronauta",
+        "de vaquero",
+        "de caballero",
+        "de reina",
+        "de rey",
+        "de detective",
+        "de mago"
+       ],
+       "react": [
+        [
+         "Con ese traje hasta pedir una cerveza parece una aventura.",
+         "In that costume even ordering a beer feels like an adventure.",
+         "In dem Kostüm wird sogar ein Bier bestellen zum Abenteuer.",
+         "穿上那身，连点杯啤酒都像冒险。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "scary",
+       "examples": [
+        "de vampiro",
+        "de bruja",
+        "de fantasma",
+        "de zombi",
+        "de monstruo",
+        "de esqueleto",
+        "de catrina",
+        "de diablo",
+        "de momia",
+        "de payaso"
+       ],
+       "react": [
+        [
+         "¡Pues avísame antes, que Bigotes y yo nos asustamos por todo!",
+         "Then warn me first, Bigotes and I jump at everything!",
+         "Dann warn mich vorher, Bigotes und ich erschrecken bei allem!",
+         "那可得提前告诉我，我和“胡须”胆子都小！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "animal",
+       "examples": [
+        "de gato",
+        "de perro",
+        "de oso",
+        "de pollo",
+        "de dinosaurio",
+        "de unicornio",
+        "de león",
+        "de abeja",
+        "de tigre",
+        "de plátano",
+        "de tomate"
+       ],
+       "react": [
+        [
+         "Eso ya es otro nivel de libertad. Y seguro que hace calorcito ahí dentro.",
+         "That is another level of freedom. And it must be nice and warm in there.",
+         "Das ist schon eine andere Stufe der Freiheit. Und drinnen ist es bestimmt schön warm.",
+         "这是另一种境界的自由，而且里面肯定暖和。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "none",
+       "examples": [
+        "de nada",
+        "de mí",
+        "no me disfrazo",
+        "de nadie",
+        "iría sin disfraz",
+        "me quedo en casa",
+        "con ropa normal",
+        "ninguno",
+        "solo con un sombrero"
+       ],
+       "react": [
+        [
+         "Ir sin disfraz a una fiesta de disfraces es, en el fondo, el más valiente.",
+         "Going without a costume to a costume party is really the bravest choice.",
+         "Ohne Kostüm auf eine Kostümparty zu gehen, ist eigentlich das Mutigste.",
+         "不化装就去化装派对，其实最有胆量。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira qué hay en el armario. Con una sábana y un colador se han hecho grandes cosas.",
+         "See what is in the wardrobe. Great things have been done with a sheet and a colander.",
+         "Schau in den Schrank. Mit einem Laken und einem Sieb wurde schon Großes geschafft.",
+         "看看柜子里有什么吧，一条床单加一个漏勺就能干大事。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person",
+      "thing"
+     ],
+     "back": [
+      [
+       "De detective, con un paraguas rojo. El problema es que ya hablo como ella.",
+       "A detective, with a red umbrella. The trouble is that I already talk like her.",
+       "Als Detektivin mit rotem Schirm. Das Problem ist, dass ich schon rede wie sie.",
+       "扮成侦探，拿把红雨伞。问题是我说话已经像她了。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Te veo entrando por la puerta y a todos dejando de hablar.",
+       "I can see you walking in and everyone going quiet.",
+       "Ich sehe dich reinkommen, und alle hören auf zu reden.",
+       "我能想象你一进门，所有人都不说话了。"
+      ],
+      [
+       "Clara llegó una vez tan tarde que ya todos iban sin disfraz menos ella.",
+       "Clara once arrived so late that everyone was out of costume except her.",
+       "Clara kam mal so spät, dass alle schon umgezogen waren, nur sie nicht.",
+       "克拉拉有一次来得太晚，大家都换回便装了，就她还穿着戏服。"
+      ],
+      [
+       "Mi abuela decía que con un buen sombrero ya eres otra persona.",
+       "My grandmother used to say a good hat makes you someone else.",
+       "Meine Oma sagte, mit einem guten Hut ist man schon ein anderer Mensch.",
+       "我奶奶说，戴顶好帽子就变成另一个人了。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te lo harías tú, o lo comprarías hecho?",
+       "And would you make it yourself or buy it ready-made?",
+       "Und würdest du es selbst machen oder fertig kaufen?",
+       "你会自己做，还是买现成的？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Se te da bien coser o prefieres la tienda?",
+       "Are you good at sewing or do you prefer the shop?",
+       "Kannst du nähen oder gehst du lieber in den Laden?",
+       "你会缝纫，还是更喜欢去店里买？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "make",
+       "examples": [
+        "lo hago yo",
+        "me lo haría yo",
+        "hecho a mano",
+        "lo hace mi madre",
+        "coso un poco",
+        "lo haría en casa",
+        "con ropa vieja",
+        "con cartón",
+        "me gusta coser",
+        "lo invento yo"
+       ],
+       "react": [
+        [
+         "Entonces te llamo en febrero, que yo siempre acabo con cola en el pelo.",
+         "Then I will call you in February, because I always end up with glue in my hair.",
+         "Dann rufe ich dich im Februar an, denn bei mir landet der Kleber immer im Haar.",
+         "那我二月给你打电话，我每次都把胶水弄到头发上。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "buy",
+       "examples": [
+        "lo compraría",
+        "comprado",
+        "lo compro",
+        "en una tienda",
+        "por internet",
+        "hecho, sin duda",
+        "no sé coser",
+        "lo alquilo",
+        "compraría uno",
+        "prefiero la tienda"
+       ],
+       "react": [
+        [
+         "Práctico, y con todos los botones en su sitio.",
+         "Practical, and with all the buttons in place.",
+         "Praktisch, und alle Knöpfe sitzen richtig.",
+         "实用，而且扣子都在该在的地方。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "mix",
+       "examples": [
+        "las dos cosas",
+        "una parte y una parte",
+        "depende",
+        "compro algo y lo arreglo",
+        "lo pido prestado",
+        "me lo presta un amigo",
+        "mitad y mitad",
+        "reciclo el del año pasado"
+       ],
+       "react": [
+        [
+         "Ahí salen los mejores: medio tienda, medio armario de la abuela.",
+         "That is how the best ones are made: half shop, half grandmother's wardrobe.",
+         "So entstehen die besten: halb Laden, halb Omas Schrank.",
+         "最好的就是这么来的：一半买的，一半奶奶的衣柜。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Se decide la noche de antes, con prisa y con tijeras.",
+         "That is decided the night before, in a hurry and with scissors.",
+         "Das entscheidet man am Abend vorher, in Eile und mit der Schere.",
+         "都是前一晚手忙脚乱拿着剪刀才决定的。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "El mío, con cartón y cinta. Aguantó hasta el primer baile.",
+       "Mine was cardboard and tape. It lasted until the first dance.",
+       "Meins war aus Pappe und Klebeband. Es hielt bis zum ersten Tanz.",
+       "我的是用纸板和胶带做的，撑到了第一支舞。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Lo que cuenta es entrar con cara de «esto lo llevo todos los días».",
+       "What matters is walking in as if you wore it every day.",
+       "Wichtig ist, reinzukommen, als würde man das jeden Tag tragen.",
+       "关键是进门时摆出一副“我天天这么穿”的表情。"
+      ],
+      [
+       "Y guardar una foto, para reírse dentro de veinte años.",
+       "And keep a photo, to laugh at in twenty years.",
+       "Und ein Foto aufheben, zum Lachen in zwanzig Jahren.",
+       "再留张照片，二十年后拿出来笑。"
+      ],
+      [
+       "Marta pediría medidas, telas y un presupuesto.",
+       "Marta would ask for measurements, fabrics and a budget.",
+       "Marta würde nach Maßen, Stoffen und einem Budget fragen.",
+       "玛尔塔会要尺寸、布料，还要一份预算。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

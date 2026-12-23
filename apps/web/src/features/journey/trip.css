@@ -1,0 +1,90 @@
+/* ADR-0056 phase 4: the Trip tab — the picture card, the stops and the course steps. Its own chunk (with Trip.tsx). Shell tokens only (pack palettes, day and night); states are told by shape and
+   words, never by colour alone, never red. Own work (DESIGN_PROVENANCE.md). */
+/* The opened "All stops" (ADR-0107): the rows of Me and Practice — 1px dividers, 52px, a chevron at the right, no box in a box. */
+.jt-stops { list-style: none; margin: 0; padding: 0; }
+.jt-stop { display: flex; align-items: center; gap: var(--s-3); min-height: 52px; border-top: 1px solid var(--c-line); }
+.jt-btn, .jt-more > summary { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; list-style: none; }
+.jt-more { flex: 1; min-width: 0; }
+.jt-more > summary::-webkit-details-marker { display: none; }
+.jt-more > summary::before { display: none; }
+.jt-more[open] > summary > svg { rotate: 90deg; }
+.jt-body { display: grid; gap: 2px; padding: 0 0 var(--s-2); color: var(--c-text-muted); font-size: var(--t-sm); }
+.jt-name { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.jt-name b { font: var(--fw-bold) var(--t-md)/1.3 var(--font-ui); }
+.jt-stop[data-state='from'] > .j-label { margin-left: auto; }
+/* the departure has no chevron: its word ends where the other rows' words end */
+.jt-stop[data-state='from'] { padding-right: calc(18px + var(--s-3)); }
+.jt-stop .j-label { font: 500 var(--t-sm)/1.3 var(--font-ui); letter-spacing: 0; text-transform: none; text-align: right; max-width: 48%; overflow-wrap: anywhere; }
+.jt-stop[data-state='today'] > .jt-btn > .j-label { color: var(--c-text); font-weight: var(--fw-bold); }
+.jt-btn > svg, .jt-more > summary > svg { flex: none; }
+.jt-stop[data-state='visited'] .jt-name > :not(b) { display: none; }
+.jt-stop[data-state='opens'] b, .jt-stop[data-state='unwritten'] b { color: var(--c-text-muted); }
+/* ADR-0062 §3: the chapter the story is in, above the stops */
+.jt-chapter { display: grid; gap: var(--s-1); padding: var(--s-2) 0 var(--s-3); border-top: 1px solid var(--c-line); }
+.jt-chapter p { margin: 0; }
+
+/* the headings inside are Practice's group headings */
+.trip-all-body .j-h2 { font: var(--fw-black) var(--t-sm)/1.3 var(--font-ui); letter-spacing: 0.06em; color: var(--c-text-muted); margin: var(--s-4) 0 var(--s-1); }
+
+/* the small lines (chapter, part, "Next") in the app's own type, as on the other tabs */
+.trip-all-body .j-label { font: 500 var(--t-sm)/1.35 var(--font-ui); letter-spacing: 0; text-transform: none; }
+
+/* the course: parts and unit groups, the same rows */
+.j-chapter { border-top: 1px solid var(--c-line); }
+.j-chapter > summary, .j-all-units > summary, .j-part-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; margin: 0; }
+.j-chapter > summary, .j-all-units > summary { cursor: pointer; list-style: none; }
+.j-chapter > summary::-webkit-details-marker { display: none; }
+.j-chapter > summary::before { display: none; }
+.j-chapter > summary .j-label, .j-part-head .j-label { flex: 1; min-width: 0; }
+.j-chapter > summary > svg, .j-all-units > summary > svg { flex: none; }
+.j-chapter[open] > summary > svg { rotate: 90deg; }
+.trip-all-body .j-more { padding-top: 0; }
+.trip-all-body .j-all-units > summary { display: flex; color: var(--c-text); }
+.trip-all-body .j-all-units > summary > svg { transform: none; }
+.trip-all-body .j-all-units[open] > summary > svg { rotate: 90deg; }
+/* ADR-0089 (Fable item 21): a group is named by its first units; two lines at most in the list, the sheet shows it in full */
+.j-steps { list-style: none; margin: 0; padding: 0; }
+.j-steps > li { border-top: 1px solid var(--c-line); }
+.j-step { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.j-step-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--c-line); font-size: var(--t-sm); font-weight: var(--fw-bold); }
+.j-step[data-next='true'] > .j-step-n { border: 3px solid var(--c-primary); }
+.j-step[data-state='needs-refresh'] > .j-step-n { border-style: dashed; }
+.j-step[data-state='mastered'] > .j-step-n { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); }
+.j-step-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.j-step > .j-step-name { flex: 1 1 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.j-step-state { flex: none; color: var(--c-text-muted); font-size: var(--t-sm); text-align: right; }
+.j-step > svg { flex: none; }
+/* ADR-0091 (Fable item 5): the unit sheet's title is one line; on a narrow screen the "Next" label goes (the ring marks it) */
+.j-sheet-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trip-units .list-row { padding-inline: 0; min-height: 52px; border-top: 1px solid var(--c-line); border-bottom: 0; cursor: default; }
+@media (max-width: 380px) {
+  .j-step-next { display: none; }
+  .j-step { gap: var(--s-2); }
+}
+
+/* The bookshop: one more row */
+.trip-all-body > .row-info { border-top: 1px solid var(--c-line); border-bottom: 0; }
+.trip-all-body > .row-info > .list-row { padding: var(--s-2) 0; min-height: 52px; font-weight: var(--fw-bold); }
+.trip-all-body > .row-info > .infobtn { margin-right: 0; }
+
+/* ADR-0100 + ADR-0107: ONE poster card (the picture at its top, the city and the count, the bar, the Journal's Board) and
+   the quiet "All stops" row under it. The card, window, bar and row are the shared poster classes (poster.css). */
+.trip-card { display: grid; gap: var(--s-3); }
+.trip-card .poster-count { min-height: 28px; }
+.trip-card .poster-count .infobtn { margin-block: -8px; }
+.trip-stage-wrap .stage, .trip-stage { height: 100%; min-height: 0; }
+.trip-flat { display: flex; gap: var(--s-3); justify-content: center; align-items: center; width: 100%; height: 100%; min-height: 0; }
+.trip-flat-city { display: grid; gap: 2px; justify-items: center; min-width: 0; max-height: 100%; min-height: 44px; padding: var(--s-1); border: 0; background: none; color: var(--c-text); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+div.trip-flat-city { cursor: default; }
+.trip-flat-city .iso { width: min(34vw, 200px); height: auto; max-height: clamp(96px, 18dvh, 200px); }
+.trip-banner { position: absolute; left: 50%; bottom: var(--s-2); translate: -50% 0; width: max-content; max-width: calc(100% - 24px); min-height: 44px; padding: var(--s-2) var(--s-4); font: 800 var(--t-md)/1.3 var(--font-display); cursor: pointer; text-align: center; }
+.trip-all > summary { list-style: none; }
+.trip-all > summary::-webkit-details-marker { display: none; }
+.trip-all > summary::before { display: none; }
+.trip-all > summary > span { margin-left: auto; }
+.trip-all > summary > svg { flex: none; }
+.trip-all[open] > summary > svg { rotate: 90deg; }
+/* the Board is the Journal's, on a short screen too (journey.css gives the Journal's 56px there) */
+@media (max-height: 760px) {
+  .trip-card .j-go { min-height: 56px; }
+}

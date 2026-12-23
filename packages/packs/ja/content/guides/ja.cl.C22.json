@@ -1,0 +1,2570 @@
+{
+ "schema": "guide@1",
+ "cluster": "ja.cl.C22",
+ "lang": "ja",
+ "status": "ai-draft",
+ "title": {
+  "en": "How people really talk",
+  "de": "So wird wirklich gesprochen",
+  "zh": "日常口语怎么说"
+ },
+ "purpose": {
+  "en": "Short forms, sentence endings and regional or youth speech: understand them everywhere, and use them only where they fit.",
+  "de": "Kurzformen, Satzenden und regionale oder junge Sprechweisen: überall verstehen, aber nur passend selbst benutzen.",
+  "zh": "缩略形、句末语气、方言和年轻人说法：要处处听得懂，但只在合适的场合使用。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Full form",
+    "de": "Vollform",
+    "zh": "完整形"
+   },
+   {
+    "en": "Spoken",
+    "de": "Gesprochen",
+    "zh": "口语形"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "ている"
+    },
+    {
+     "tl": "てる"
+    }
+   ],
+   [
+    {
+     "tl": "てしまう / でしまう"
+    },
+    {
+     "tl": "ちゃう / じゃう"
+    }
+   ],
+   [
+    {
+     "tl": "ておく / でおく"
+    },
+    {
+     "tl": "とく / どく"
+    }
+   ],
+   [
+    {
+     "tl": "ていく"
+    },
+    {
+     "tl": "てく"
+    }
+   ],
+   [
+    {
+     "tl": "なければ"
+    },
+    {
+     "tl": "なきゃ"
+    }
+   ],
+   [
+    {
+     "tl": "ので"
+    },
+    {
+     "tl": "んで"
+    }
+   ],
+   [
+    {
+     "tl": "という"
+    },
+    {
+     "tl": "っていう / って"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "ja.gram.GF248",
+   "label": "〜てる / 〜てた",
+   "gist": {
+    "en": "Spoken short form of ている / ていた.",
+    "de": "Gesprochene Kurzform von ている / ていた.",
+    "zh": "ている／ていた的口语缩略形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "る"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb て-form",
+       "de": "Verb in て-Form",
+       "zh": "动词て形"
+      }
+     },
+     {
+      "tl": "た"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The い of いる drops: している → してる",
+     "de": "Das い von いる fällt weg: している → してる",
+     "zh": "省掉いる的い：している→してる"
+    },
+    {
+     "en": "Also でる after ん: 読んでる",
+     "de": "Ebenso でる nach ん: 読んでる",
+     "zh": "ん后用でる：読んでる"
+    },
+    {
+     "en": "Polite talk allows it too: してます",
+     "de": "Auch höflich gesprochen: してます",
+     "zh": "礼貌口语也可：してます"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF248#2",
+     "tl": "駅前のこのお店、いつも混んでるよね。",
+     "tr": {
+      "en": "This shop by the station is always crowded, isn't it.",
+      "de": "Dieser Laden am Bahnhof ist immer voll, oder?",
+      "zh": "车站前的这家店总是很多人呢。"
+     },
+     "clip": "b2ad6ef6f8b90dc715f232d794d436bf"
+    },
+    {
+     "ctx": "ja.gram.GF248#3",
+     "tl": "外、まだ雨降ってる？傘持ってないんだ。",
+     "tr": {
+      "en": "Is it still raining outside? I don't have an umbrella.",
+      "de": "Regnet es draußen noch? Ich habe keinen Schirm dabei.",
+      "zh": "外面还在下雨吗？我没带伞。"
+     },
+     "clip": "953081c24602a4aa6e2da495dd686105"
+    },
+    {
+     "ctx": "ja.gram.GF248#7",
+     "tl": "ちょっと待って、今ご飯食べてるから。",
+     "tr": {
+      "en": "Hang on, I am eating right now.",
+      "de": "Moment, ich esse gerade.",
+      "zh": "等一下，我现在在吃饭。"
+     },
+     "clip": "11c8970abecd184b0c22dde07cf5b4b2"
+    }
+   ],
+   "match": [
+    "てる",
+    "でる",
+    "てます",
+    "てない"
+   ],
+   "mistake": {
+    "wrong": "今、小説を読んてる。",
+    "right": "今、小説を読んでる。",
+    "why": {
+     "en": "読んで ends in で, so the short form is でる.",
+     "de": "読んで endet auf で, die Kurzform ist also でる.",
+     "zh": "読んで以で结尾，缩略形是でる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G273",
+    "label": "てる・とく・てく",
+    "text": {
+     "en": "This is the first of the spoken cuts; とく and てく follow the same idea.",
+     "de": "Die erste der Kürzungen; とく und てく folgen derselben Idee.",
+     "zh": "这是第一种缩略；とく、てく同理。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF249",
+   "label": "〜って / 〜っていう",
+   "gist": {
+    "en": "Casual way to quote, pass on news or bring up a topic.",
+    "de": "Locker zitieren, weitersagen oder ein Thema ansprechen.",
+    "zh": "口语中引用、转述或提起话题。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "what was said",
+       "de": "Gesagtes",
+       "zh": "说的内容"
+      }
+     },
+     {
+      "tl": "って"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "name / topic",
+       "de": "Name / Thema",
+       "zh": "名称／话题"
+      }
+     },
+     {
+      "tl": "って"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Replaces the quoting と: 遅れるって連絡があった",
+     "de": "Ersetzt das zitierende と: 遅れるって連絡があった",
+     "zh": "代替言う、聞く前的と：遅れるって連絡があった"
+    },
+    {
+     "en": "At the end: “I hear that …”: 休みだって",
+     "de": "Am Ende: „angeblich …“: 休みだって",
+     "zh": "句末表示“听说”：休みだって"
+    },
+    {
+     "en": "Instead of は for a topic: 新しい課長ってどんな人？",
+     "de": "Statt は beim Thema: 新しい課長ってどんな人？",
+     "zh": "代替は提起话题：新しい課長ってどんな人？"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF249#1",
+     "tl": "来週の土曜日の練習、休みだって。",
+     "tr": {
+      "en": "They say there's no practice next Saturday.",
+      "de": "Es heißt, nächsten Samstag fällt das Training aus.",
+      "zh": "听说下周六的练习休息。"
+     },
+     "clip": "a92dcaeecd12a4861f6ff2c1317dac9d"
+    },
+    {
+     "ctx": "ja.gram.GF249#2",
+     "tl": "仕入れ先から、荷物が遅れるって連絡があった。",
+     "tr": {
+      "en": "The supplier got in touch to say the delivery will be late.",
+      "de": "Der Lieferant hat sich gemeldet, dass die Lieferung später kommt.",
+      "zh": "供应商联系说货会晚到。"
+     },
+     "clip": "31d80a85a5f282e4b01ed0f1172e1742"
+    },
+    {
+     "ctx": "ja.gram.GF249#4",
+     "tl": "今度の新しい課長って、どんな人？",
+     "tr": {
+      "en": "What's the new section manager like?",
+      "de": "Wie ist eigentlich der neue Abteilungsleiter?",
+      "zh": "新来的科长是个什么样的人？"
+     },
+     "clip": "ab7af372d14f97ea9cd7a43f472634dd"
+    }
+   ],
+   "match": [
+    "って"
+   ],
+   "mistake": {
+    "wrong": "先方が来られないとって連絡があった。",
+    "right": "先方が来られないって連絡があった。",
+    "why": {
+     "en": "って already does the job of と; do not use both.",
+     "de": "って ersetzt schon と; nicht beides.",
+     "zh": "って已经代替了と，不能两个一起用。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G278",
+    "label": "って (naming)",
+    "text": {
+     "en": "Here it quotes or raises a topic; 〜って + noun names something.",
+     "de": "Hier wird zitiert oder ein Thema genannt; 〜って + Nomen benennt etwas.",
+     "zh": "这里是引用或提话题；〜って＋名词是指称事物。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF250",
+   "label": "〜ちゃう / 〜じゃう",
+   "gist": {
+    "en": "Spoken short form of てしまう.",
+    "de": "Gesprochene Kurzform von てしまう.",
+    "zh": "てしまう的口语缩略形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-stem",
+       "de": "Verbstamm der て-Form",
+       "zh": "て形去て"
+      }
+     },
+     {
+      "tl": "ちゃう"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb ending in で",
+       "de": "Verb auf で",
+       "zh": "で结尾的动词"
+      }
+     },
+     {
+      "tl": "じゃう"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "After て it becomes ちゃう: 忘れちゃう",
+     "de": "Nach て wird daraus ちゃう: 忘れちゃう",
+     "zh": "て→ちゃう：忘れてしまう→忘れちゃう"
+    },
+    {
+     "en": "After で it becomes じゃう: 読んじゃう",
+     "de": "Nach で wird daraus じゃう: 読んじゃう",
+     "zh": "で→じゃう：読んでしまう→読んじゃう"
+    },
+    {
+     "en": "Regret or “all done”, like the full form",
+     "de": "Bedauern oder „ganz erledigt“, wie die Vollform",
+     "zh": "与完整形一样：遗憾或彻底完成"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF250#1",
+     "tl": "物価が上がって、給料がすぐなくなっちゃうよ。",
+     "tr": {
+      "en": "Prices are rising, so my pay just disappears.",
+      "de": "Die Preise steigen, mein Gehalt ist im Nu weg.",
+      "zh": "物价上涨，工资一下子就花光了。"
+     },
+     "clip": "a9b3cc9cc042e9b9610e6972ddb6727a"
+    },
+    {
+     "ctx": "ja.gram.GF250#2",
+     "tl": "週末、家族のケーキを全部食べちゃった。",
+     "tr": {
+      "en": "At the weekend I ended up eating the whole family cake.",
+      "de": "Am Wochenende habe ich den ganzen Familienkuchen aufgegessen.",
+      "zh": "周末我把全家的蛋糕都吃光了。"
+     },
+     "clip": "e9802b6981e2f2a49c70a4251d4e6bbc"
+    },
+    {
+     "ctx": "ja.gram.GF250#3",
+     "tl": "面白くて、本を一晩で読んじゃった。",
+     "tr": {
+      "en": "It was so good I read the whole book in one night.",
+      "de": "Es war so spannend, dass ich das Buch in einer Nacht ausgelesen habe.",
+      "zh": "太有意思了，一晚上就把书看完了。"
+     },
+     "clip": "2abf0c3ffaa847c024ba17dc12b85c7a"
+    }
+   ],
+   "match": [
+    "ちゃ",
+    "じゃ(う|っ)"
+   ],
+   "mistake": {
+    "wrong": "この本、一晩で読んちゃった。",
+    "right": "この本、一晩で読んじゃった。",
+    "why": {
+     "en": "After ん the て-form ends in で, so it becomes じゃう.",
+     "de": "Nach ん endet die て-Form auf で, daher じゃう.",
+     "zh": "ん后て形以で结尾，所以用じゃう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF251",
+    "label": "とく",
+    "text": {
+     "en": "ちゃう is about finishing or regret; とく is about preparing.",
+     "de": "ちゃう: fertig oder Bedauern; とく: vorbereiten.",
+     "zh": "ちゃう指完成或遗憾；とく指事先做好。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF251",
+   "label": "〜とく / 〜どく",
+   "gist": {
+    "en": "Spoken short form of ておく.",
+    "de": "Gesprochene Kurzform von ておく.",
+    "zh": "ておく的口语缩略形。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-stem",
+       "de": "Verbstamm der て-Form",
+       "zh": "て形去て"
+      }
+     },
+     {
+      "tl": "とく"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb ending in で",
+       "de": "Verb auf で",
+       "zh": "で结尾的动词"
+      }
+     },
+     {
+      "tl": "どく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A quick offer: 私から電話しとくよ",
+     "de": "Schnelles Angebot: 私から電話しとくよ",
+     "zh": "随口答应去办：私から電話しとくよ"
+    },
+    {
+     "en": "Past: しといた; request: しといて",
+     "de": "Vergangenheit: しといた; Bitte: しといて",
+     "zh": "过去：しといた；请求：しといて"
+    },
+    {
+     "en": "After ん it becomes どく: 読んどく",
+     "de": "Nach ん wird es どく: 読んどく",
+     "zh": "ん后变どく：読んどく"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF251#1",
+     "tl": "お客さんの苦情の内容、メモしとくね。",
+     "tr": {
+      "en": "I'll make a note of what the customer complained about.",
+      "de": "Ich notiere mir schon mal, worüber sich der Kunde beschwert hat.",
+      "zh": "客人投诉的内容我先记下来。"
+     },
+     "clip": "56c1caad44c8a9eff011647c9c7efe84"
+    },
+    {
+     "ctx": "ja.gram.GF251#2",
+     "tl": "次の練習までに、楽譜を読んどくよ。",
+     "tr": {
+      "en": "I'll read through the music before the next practice.",
+      "de": "Bis zur nächsten Probe lese ich mir die Noten durch.",
+      "zh": "下次练习前，我先把乐谱看一遍。"
+     },
+     "clip": "3cf3e6e0cbe77015376514a4269eb5e7"
+    },
+    {
+     "ctx": "ja.gram.GF251#3",
+     "tl": "仕入れ先には、私から電話しとく。",
+     "tr": {
+      "en": "I'll call the supplier myself beforehand.",
+      "de": "Ich rufe den Lieferanten schon mal selbst an.",
+      "zh": "供应商那边我先打个电话。"
+     },
+     "clip": "ace3ba94da17d641a6add6a2d0db67a3"
+    }
+   ],
+   "match": [
+    "とく",
+    "どく",
+    "といて"
+   ],
+   "mistake": {
+    "wrong": "楽譜は次の練習までに読んとくね。",
+    "right": "楽譜は次の練習までに読んどくね。",
+    "why": {
+     "en": "読んで has で, so ておく becomes どく.",
+     "de": "読んで hat で, also wird ておく zu どく.",
+     "zh": "読んで以で结尾，所以ておく变どく。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF236",
+    "label": "ておく",
+    "text": {
+     "en": "The full form is for writing and careful talk.",
+     "de": "Die Vollform ist für Schriftliches und sorgfältiges Sprechen.",
+     "zh": "书面和郑重场合用完整形ておく。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF252",
+   "label": "〜なきゃ / 〜なくちゃ",
+   "gist": {
+    "en": "“I have to” in quick speech.",
+    "de": "„Ich muss“ im lockeren Sprechen.",
+    "zh": "口语里的“得、必须”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词ない形去ない"
+      }
+     },
+     {
+      "tl": "なきゃ"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb ない-stem",
+       "de": "ない-Stamm",
+       "zh": "动词ない形去ない"
+      }
+     },
+     {
+      "tl": "なくちゃ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Short for なければ (なきゃ) and なくては (なくちゃ)",
+     "de": "Kurz für なければ (なきゃ) und なくては (なくちゃ)",
+     "zh": "是なければ（なきゃ）和なくては（なくちゃ）的缩略"
+    },
+    {
+     "en": "Can end the sentence alone: もう帰らなきゃ",
+     "de": "Kann den Satz allein beenden: もう帰らなきゃ",
+     "zh": "可单独结句：もう帰らなきゃ"
+    },
+    {
+     "en": "Irregular: する → しなきゃ, 来る → こなきゃ",
+     "de": "Unregelmäßig: する → しなきゃ, 来る → こなきゃ",
+     "zh": "する→しなきゃ，来る→こなきゃ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF252#1",
+     "tl": "もう七時だ。そろそろ帰らなきゃ。",
+     "tr": {
+      "en": "It's already seven. I'd better head home.",
+      "de": "Es ist schon sieben. Ich muss langsam nach Hause.",
+      "zh": "已经七点了，该回家了。"
+     },
+     "clip": "d9a38928b467c0a8ccd1f2a3d69d70e0"
+    },
+    {
+     "ctx": "ja.gram.GF252#2",
+     "tl": "明日は早いから、もう寝なくちゃ。",
+     "tr": {
+      "en": "I have to be up early tomorrow, so I need to sleep now.",
+      "de": "Ich muss morgen früh raus, also muss ich jetzt schlafen.",
+      "zh": "明天要早起，得睡了。"
+     },
+     "clip": "2edb3311881708b1d0eafab2381eb825"
+    },
+    {
+     "ctx": "ja.gram.GF252#5",
+     "tl": "荷物、午後三時までに出さなきゃいけない。",
+     "tr": {
+      "en": "I have to send the package by three in the afternoon.",
+      "de": "Ich muss das Paket bis drei Uhr nachmittags abschicken.",
+      "zh": "包裹必须在下午三点前寄出。"
+     },
+     "clip": "29fca19232cfb0f6e035a97cf37fe367"
+    }
+   ],
+   "match": [
+    "なきゃ",
+    "なくちゃ"
+   ],
+   "mistake": {
+    "wrong": "もう行かないきゃ。",
+    "right": "もう行かなきゃ。",
+    "why": {
+     "en": "Drop all of ない before きゃ: 行か + なきゃ.",
+     "de": "Vor きゃ entfällt das ganze ない: 行か + なきゃ.",
+     "zh": "去掉整个ない再加なきゃ：行か＋なきゃ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF251",
+    "label": "とく",
+    "text": {
+     "en": "なきゃ says you must; とく says you will do it in advance.",
+     "de": "なきゃ: du musst; とく: du erledigst es vorab.",
+     "zh": "なきゃ表示必须；とく表示提前办好。"
+    }
+   },
+   "note": {
+    "en": "To a superior, say しなければなりません or しないといけません.",
+    "de": "Gegenüber Vorgesetzten: しなければなりません oder しないといけません.",
+    "zh": "对上级要说しなければなりません或しないといけません。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF253",
+   "label": "〜じゃん / 〜じゃない？",
+   "gist": {
+    "en": "Casual “see, it’s …!” or “isn’t it?”.",
+    "de": "Lockeres „ist doch …!“ oder „oder?“.",
+    "zh": "口语的“不是挺……嘛”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "じゃん"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / adjective",
+       "de": "Nomen / Adjektiv",
+       "zh": "名词／形容词"
+      }
+     },
+     {
+      "tl": "じゃない？"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Praise or surprise: いいじゃん",
+     "de": "Lob oder Überraschung: いいじゃん",
+     "zh": "称赞、惊喜：いいじゃん"
+    },
+    {
+     "en": "Seek agreement with a rising tone: かわいいじゃない？",
+     "de": "Zustimmung suchen, Stimme steigt: かわいいじゃない？",
+     "zh": "语调上扬求认同：かわいいじゃない？"
+    },
+    {
+     "en": "Nouns and na-adjectives attach without だ",
+     "de": "Nomen und na-Adjektive ohne だ",
+     "zh": "名词、形容动词直接接，不加だ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF253#1",
+     "tl": "この写真、本当にすごくいいじゃん。",
+     "tr": {
+      "en": "Hey, this photo is really, really good.",
+      "de": "Hey, das Foto ist wirklich richtig gut.",
+      "zh": "这张照片真的很棒嘛。"
+     },
+     "clip": "677bb8bed4bf710a66e04198fd4b4946"
+    },
+    {
+     "ctx": "ja.gram.GF253#4",
+     "tl": "新しいかばん、かわいいじゃない？",
+     "tr": {
+      "en": "Your new bag is cute, isn't it?",
+      "de": "Deine neue Tasche ist doch süß, oder?",
+      "zh": "新包挺可爱的，不是吗？"
+     },
+     "clip": "e8122c94251abe97074dd9fd8a708a8e"
+    },
+    {
+     "ctx": "ja.gram.GF253#5",
+     "tl": "この店、意外とおいしいじゃん。",
+     "tr": {
+      "en": "This place is surprisingly good, isn't it.",
+      "de": "Der Laden ist ja überraschend lecker.",
+      "zh": "这家店意外地好吃嘛。"
+     },
+     "clip": "3a37bca2c708a9b63de78ea2a69fbf80"
+    }
+   ],
+   "match": [
+    "じゃん",
+    "じゃない"
+   ],
+   "mistake": {
+    "wrong": "この店、きれいだじゃん。",
+    "right": "この店、きれいじゃん。",
+    "why": {
+     "en": "A na-adjective joins じゃん directly, without だ.",
+     "de": "Ein na-Adjektiv steht direkt vor じゃん, ohne だ.",
+     "zh": "形容动词直接接じゃん，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G275",
+    "label": "じゃん (reminder)",
+    "text": {
+     "en": "Here it judges something; it can also remind: “I told you!”",
+     "de": "Hier bewertet es; es kann auch erinnern: „Hab ich doch gesagt!“",
+     "zh": "这里是评价；它还能表示“不是说过了吗”。"
+    }
+   },
+   "note": {
+    "en": "じゃん spread from the Tokyo area; it is not used in the same way in every region.",
+    "de": "じゃん verbreitete sich vom Raum Tokio; nicht überall wird es gleich benutzt.",
+    "zh": "じゃん从东京一带普及开来，各地用法不完全相同。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF254",
+   "label": "〜ぞ・ぜ・わ・さ・の",
+   "gist": {
+    "en": "Particles that give your sentence a personality.",
+    "de": "Partikeln, die dem Satz Charakter geben.",
+    "zh": "给句子带上个性色彩的语气词。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain sentence",
+       "de": "einfacher Satz",
+       "zh": "简体句"
+      }
+     },
+     {
+      "slot": {
+       "en": "particle",
+       "de": "Partikel",
+       "zh": "语气词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "ぞ / ぜ: strong, rough; ぞ also to cheer yourself on",
+     "de": "ぞ / ぜ: kräftig, derb; ぞ auch zum Anspornen",
+     "zh": "ぞ／ぜ：强硬粗犷；ぞ也用于给自己打气"
+    },
+    {
+     "en": "わ (rising): soft, traditionally feminine; の: gentle explaining",
+     "de": "わ (steigend): weich, eher weiblich; の: sanft erklärend",
+     "zh": "わ（升调）：柔和、偏女性化；の：温和说明"
+    },
+    {
+     "en": "さ: casual, “you know”, shrugging",
+     "de": "さ: locker, „halt“, achselzuckend",
+     "zh": "さ：随意，“嘛”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF254#2",
+     "tl": "「よし、雨が止んだぞ」と父が言った。",
+     "tr": {
+      "en": "\"Right, the rain has stopped!\" my father said.",
+      "de": "„So, der Regen hat aufgehört!“, sagte mein Vater.",
+      "zh": "爸爸说：“好，雨停了！”"
+     },
+     "clip": "f934a51d6dd66d2f264024299e3237c7"
+    },
+    {
+     "ctx": "ja.gram.GF254#3",
+     "tl": "「明日はゴミの日なの」と隣の人が教えてくれた。",
+     "tr": {
+      "en": "\"Tomorrow is rubbish day, you know,\" my neighbour told me.",
+      "de": "„Morgen ist Müllabfuhr“, erklärte mir meine Nachbarin.",
+      "zh": "邻居告诉我：“明天是倒垃圾的日子哦。”"
+     },
+     "clip": "868903f172fc046153ce435b8c2da36d"
+    },
+    {
+     "ctx": "ja.gram.GF254#4",
+     "tl": "大丈夫、注文はなんとかなるさ。",
+     "tr": {
+      "en": "Don't worry, the order will work out somehow.",
+      "de": "Keine Sorge, das mit der Bestellung klappt schon.",
+      "zh": "没事，订单总会有办法的。"
+     },
+     "clip": "c70f764d4012782707823779e669e404"
+    }
+   ],
+   "match": [
+    "(ぞ|ぜ|わ|さ|の)[。！」]",
+    "なんとかなるさ",
+    "なの"
+   ],
+   "mistake": {
+    "wrong": "それ、私の傘だの。",
+    "right": "それ、私の傘なの。",
+    "why": {
+     "en": "Before this の a noun takes な, not だ.",
+     "de": "Vor diesem の bekommt ein Nomen な, nicht だ.",
+     "zh": "这个の前面的名词要接な，不接だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF253",
+    "label": "じゃん",
+    "text": {
+     "en": "じゃん invites agreement; ぞ and ぜ push your own view.",
+     "de": "じゃん sucht Zustimmung; ぞ und ぜ drängen die eigene Sicht auf.",
+     "zh": "じゃん寻求认同；ぞ、ぜ强调自己的意思。"
+    }
+   },
+   "note": {
+    "en": "Who uses which is changing and differs by region; when unsure, よ or ね are safe.",
+    "de": "Wer was benutzt, wandelt sich und ist regional verschieden; sicher sind よ oder ね.",
+    "zh": "使用者在变化，也因地区而异；拿不准就用よ或ね。"
+   }
+  },
+  {
+   "unit": "ja.gram.GF255",
+   "label": "〜っけ",
+   "gist": {
+    "en": "Trying to recall something you once knew.",
+    "de": "Etwas wieder ins Gedächtnis rufen.",
+    "zh": "回想曾经知道的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain past / だ",
+       "de": "einfache Vergangenheit / だ",
+       "zh": "简体过去形／だ"
+      }
+     },
+     {
+      "tl": "っけ"
+     }
+    ],
+    [
+     {
+      "tl": "でしたっけ / ましたっけ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Ask to confirm: 何曜日でしたっけ",
+     "de": "Nachfragen: 何曜日でしたっけ",
+     "zh": "确认：何曜日でしたっけ"
+    },
+    {
+     "en": "Mutter to yourself: 何だっけ",
+     "de": "Vor sich hin: 何だっけ",
+     "zh": "自言自语：何だっけ"
+    },
+    {
+     "en": "Often after だ or た: だっけ, たっけ",
+     "de": "Meist nach だ oder た: だっけ, たっけ",
+     "zh": "常接在だ、た后：だっけ、たっけ"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF255#1",
+     "tl": "あのお客さん、何に怒ってたんだっけ？",
+     "tr": {
+      "en": "What was that customer angry about again?",
+      "de": "Worüber hat sich dieser Kunde noch mal aufgeregt?",
+      "zh": "那位客人当时是为什么生气来着？"
+     },
+     "clip": "16df65a1afb5753c30ffd1f8461cc458"
+    },
+    {
+     "ctx": "ja.gram.GF255#2",
+     "tl": "すみません、次の練習は何曜日でしたっけ。",
+     "tr": {
+      "en": "Excuse me, what day is the next practice again?",
+      "de": "Entschuldigung, an welchem Tag ist noch mal das nächste Training?",
+      "zh": "不好意思，下次练习是星期几来着？"
+     },
+     "clip": "025e656202ae25995589edcc3bdf44cf"
+    },
+    {
+     "ctx": "ja.gram.GF255#3",
+     "tl": "サンプルの価格、もう先方に伝えましたっけ？",
+     "tr": {
+      "en": "Did we already tell them the price of the samples? I can't remember.",
+      "de": "Haben wir ihnen den Preis der Muster schon genannt? Ich weiß es nicht mehr.",
+      "zh": "样品的价格，我们是不是已经告诉对方了来着？"
+     },
+     "clip": "ac3d9ecd5eddeb8089d2a18c57ac4947"
+    }
+   ],
+   "match": [
+    "っけ"
+   ],
+   "mistake": {
+    "wrong": "あれ、会議は何時っけ。",
+    "right": "あれ、会議は何時だっけ。",
+    "why": {
+     "en": "A noun or question word needs だ before っけ.",
+     "de": "Nomen und Fragewörter brauchen だ vor っけ.",
+     "zh": "名词、疑问词后要加だ再接っけ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G284",
+    "label": "かな",
+    "text": {
+     "en": "っけ looks for a memory; かな wonders about something unknown.",
+     "de": "っけ sucht eine Erinnerung; かな rätselt über Unbekanntes.",
+     "zh": "っけ是回想记忆；かな是对未知的事猜想。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.GF256",
+   "label": "ら抜き (見れる)",
+   "gist": {
+    "en": "Casual potential: ら is left out of られる.",
+    "de": "Lockeres Potential: das ら von られる fällt weg.",
+    "zh": "口语可能形：省掉られる的ら。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "ichidan stem",
+       "de": "ichidan-Stamm",
+       "zh": "一段词干"
+      }
+     },
+     {
+      "tl": "れる"
+     }
+    ],
+    [
+     {
+      "tl": "来る → 来れる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Very common in talk: 食べれる, 起きれる",
+     "de": "Gesprochen sehr häufig: 食べれる, 起きれる",
+     "zh": "口语很常见：食べれる、起きれる"
+    },
+    {
+     "en": "Only for ichidan verbs and 来る",
+     "de": "Nur bei ichidan-Verben und 来る",
+     "zh": "只限一段动词和来る"
+    },
+    {
+     "en": "Godan verbs never had ら: 読める",
+     "de": "godan-Verben hatten nie ら: 読める",
+     "zh": "五段动词本来就没有ら：読める"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.GF256#1",
+     "tl": "明日の午前中に、倉庫まで来れますか。",
+     "tr": {
+      "en": "Can you come to the warehouse tomorrow morning?",
+      "de": "Können Sie morgen Vormittag ins Lager kommen?",
+      "zh": "明天上午你能来一趟仓库吗？"
+     },
+     "clip": "4dc4de6da76fa769d4d93752bcbf2413"
+    },
+    {
+     "ctx": "ja.gram.GF256#3",
+     "tl": "出張先のホテル、枕が合わなくて全然寝れなかった。",
+     "tr": {
+      "en": "The pillow at the hotel on my business trip didn't suit me, so I couldn't sleep at all.",
+      "de": "Das Kissen im Hotel auf der Dienstreise passte mir nicht, ich konnte überhaupt nicht schlafen.",
+      "zh": "出差住的酒店枕头不合适，我根本睡不着。"
+     },
+     "clip": "06c12eb9792793cc676e83c9c2143e46"
+    },
+    {
+     "ctx": "ja.gram.GF256#7",
+     "tl": "明日の朝、六時に起きれる？",
+     "tr": {
+      "en": "Can you get up at six tomorrow morning?",
+      "de": "Kannst du morgen früh um sechs aufstehen?",
+      "zh": "明天早上六点你起得来吗？"
+     },
+     "clip": "83dc3e5c1d99f8f206b3e6d44410cfcd"
+    }
+   ],
+   "match": [
+    "来れ",
+    "寝れ",
+    "起きれ"
+   ],
+   "mistake": {
+    "wrong": "明日、六時に起きれれる？",
+    "right": "明日、六時に起きれる？",
+    "why": {
+     "en": "The short form has one れ: 起きられる → 起きれる.",
+     "de": "Die Kurzform hat nur ein れ: 起きられる → 起きれる.",
+     "zh": "缩略形只有一个れ：起きられる→起きれる。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF234",
+    "label": "可能形 (られる)",
+    "text": {
+     "en": "食べられる is the standard form; it can also be passive or honorific.",
+     "de": "食べられる ist Standard; es kann auch Passiv oder ehrend sein.",
+     "zh": "食べられる是标准形，也可能表示被动或尊敬。"
+    }
+   },
+   "note": {
+    "en": "Many speakers, especially younger ones, use it; some still call it careless.",
+    "de": "Viele, vor allem Jüngere, benutzen es; manche halten es noch für nachlässig.",
+    "zh": "很多人尤其年轻人这么说，也有人认为不规范。"
+   }
+  },
+  {
+   "unit": "ja.gram.G272",
+   "label": "ちゃった (confessing)",
+   "gist": {
+    "en": "Report a slip or accident in a soft, spoken way.",
+    "de": "Ein Missgeschick locker gestehen.",
+    "zh": "口语中坦白失误或意外。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "verb て-stem",
+       "de": "Verbstamm der て-Form",
+       "zh": "て形去て"
+      }
+     },
+     {
+      "tl": "ちゃいました"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb ending in で",
+       "de": "Verb auf で",
+       "zh": "で结尾的动词"
+      }
+     },
+     {
+      "tl": "じゃいました"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Polite ending is fine at work: 送っちゃいました",
+     "de": "Höflich endend auch im Büro: 送っちゃいました",
+     "zh": "职场口语可用礼貌形：送っちゃいました"
+    },
+    {
+     "en": "Softens the admission: こぼしちゃいました",
+     "de": "Klingt weicher: こぼしちゃいました",
+     "zh": "让承认错误显得柔和：こぼしちゃいました"
+    },
+    {
+     "en": "Coming trouble: 遅れちゃう！",
+     "de": "Drohendes Unheil: 遅れちゃう！",
+     "zh": "眼看要出事：遅れちゃう！"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G272#1",
+     "tl": "ごめん、来週のサークルの日を勘違いしちゃった！",
+     "tr": {
+      "en": "Sorry, I got the date of next week's club meeting mixed up!",
+      "de": "Sorry, ich habe mich beim Termin des Klubtreffens nächste Woche vertan!",
+      "zh": "抱歉，我把下周社团活动的日子搞错了！"
+     },
+     "clip": "86ff45a1aded282d61323ee0dfb18f64"
+    },
+    {
+     "ctx": "ja.gram.G272#4",
+     "tl": "コーヒー、もう全部飲んじゃった。",
+     "tr": {
+      "en": "I've already drunk all the coffee.",
+      "de": "Ich habe den Kaffee schon ganz ausgetrunken.",
+      "zh": "咖啡我已经全喝光了。"
+     },
+     "clip": "08233c6db0149efbe2c993f7d52517ac"
+    },
+    {
+     "ctx": "ja.gram.G272#5",
+     "tl": "すみません、グラスの水をこぼしちゃいました。",
+     "tr": {
+      "en": "Excuse me, I've gone and spilled the water from my glass.",
+      "de": "Entschuldigung, ich habe aus Versehen das Wasser aus meinem Glas verschüttet.",
+      "zh": "不好意思，我不小心把杯子里的水洒了。"
+     },
+     "clip": "28fafcaed9e612c8f4d28a7b2e730502"
+    }
+   ],
+   "match": [
+    "ちゃ",
+    "じゃ(う|っ|い)"
+   ],
+   "mistake": {
+    "wrong": "お茶、全部飲んちゃった。",
+    "right": "お茶、全部飲んじゃった。",
+    "why": {
+     "en": "飲んで ends in で, so てしまう shrinks to じゃう.",
+     "de": "飲んで endet auf で, also wird es zu じゃう.",
+     "zh": "飲んで以で结尾，所以缩略为じゃう。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF248",
+    "label": "てる",
+    "text": {
+     "en": "てる cuts ている (ongoing); ちゃう cuts てしまう (done, oh no).",
+     "de": "てる kürzt ている (läuft); ちゃう kürzt てしまう (passiert, oje).",
+     "zh": "てる缩自ている（进行中）；ちゃう缩自てしまう（糟了）。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G273",
+   "label": "〜てる・とく・てく",
+   "gist": {
+    "en": "Three spoken cuts that are easy to mix up.",
+    "de": "Drei Kürzungen, die man leicht verwechselt.",
+    "zh": "三个容易混淆的口语缩略。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ている → てる"
+     }
+    ],
+    [
+     {
+      "tl": "ておく → とく"
+     }
+    ],
+    [
+     {
+      "tl": "ていく → てく"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "てる: it is going on or stays so",
+     "de": "てる: läuft gerade oder bleibt so",
+     "zh": "てる：正在进行或状态持续"
+    },
+    {
+     "en": "とく: do it in advance",
+     "de": "とく: vorab erledigen",
+     "zh": "とく：事先做好"
+    },
+    {
+     "en": "てく: take along, or go on from now: 持ってく",
+     "de": "てく: mitnehmen oder weiter so: 持ってく",
+     "zh": "てく：带着去，或今后继续：持ってく"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G273#1",
+     "tl": "ご注文の商品、明日まで取り置きしときますね。",
+     "tr": {
+      "en": "I'll keep your ordered item aside for you until tomorrow.",
+      "de": "Ich lege den bestellten Artikel bis morgen für Sie zurück.",
+      "zh": "您订的商品，我先帮您保留到明天。"
+     },
+     "clip": "878e16be77e6e91c86f54340590501df"
+    },
+    {
+     "ctx": "ja.gram.G273#2",
+     "tl": "雨が降りそうだから、傘を持ってくことにした。",
+     "tr": {
+      "en": "It looked like rain, so I decided to take an umbrella with me.",
+      "de": "Es sah nach Regen aus, also habe ich beschlossen, einen Schirm mitzunehmen.",
+      "zh": "看样子要下雨，我决定带把伞去。"
+     },
+     "clip": "545bfe34a5616c3e80b769db291ef8cd"
+    },
+    {
+     "ctx": "ja.gram.G273#5",
+     "tl": "来週の生産計画、もう共有フォルダに入れといたよ。",
+     "tr": {
+      "en": "I've already put next week's production plan in the shared folder.",
+      "de": "Ich habe den Produktionsplan für nächste Woche schon in den gemeinsamen Ordner gelegt.",
+      "zh": "下周的生产计划，我已经放进共享文件夹了。"
+     },
+     "clip": "148fa2e27e8f0d66f8baebff01aac44b"
+    }
+   ],
+   "match": [
+    "とき",
+    "とい",
+    "てく",
+    "てる"
+   ],
+   "mistake": {
+    "wrong": "雨がだんだん強くなっとくね。",
+    "right": "雨がだんだん強くなってくね。",
+    "why": {
+     "en": "A change that keeps going is ていく, so てく; とく is preparation.",
+     "de": "Eine fortlaufende Veränderung ist ていく, also てく; とく ist Vorbereiten.",
+     "zh": "持续的变化是ていく，缩略为てく；とく是事先准备。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF251",
+    "label": "とく",
+    "text": {
+     "en": "とく itself is explained there; here the point is telling the three apart.",
+     "de": "とく wird dort erklärt; hier geht es ums Unterscheiden.",
+     "zh": "とく的用法见那一点；这里重在区分三者。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G274",
+   "label": "〜んで",
+   "gist": {
+    "en": "Spoken ので: giving a reason before a request or decision.",
+    "de": "Gesprochenes ので: Grund vor Bitte oder Entscheidung.",
+    "zh": "口语的ので：在请求或决定前说明理由。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "んで"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / na-adj.",
+       "de": "Nomen / na-Adj.",
+       "zh": "名词／形容动词"
+      }
+     },
+     {
+      "tl": "なんで"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Explain before asking: 壊れてたんで、交換を",
+     "de": "Vor der Bitte erklären: 壊れてたんで、交換を",
+     "zh": "请求前说明：壊れてたんで、交換を"
+    },
+    {
+     "en": "Softer and less blunt than から",
+     "de": "Weicher als から",
+     "zh": "比から委婉"
+    },
+    {
+     "en": "Nouns take な first: 休みなんで",
+     "de": "Nomen bekommen な: 休みなんで",
+     "zh": "名词要加な：休みなんで"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G274#1",
+     "tl": "届いた商品が壊れてたんで、交換をお願いします。",
+     "tr": {
+      "en": "The item I received was broken, so please exchange it.",
+      "de": "Die gelieferte Ware war kaputt, bitte tauschen Sie sie um.",
+      "zh": "收到的商品是坏的，请给我换一个。"
+     },
+     "clip": "d6e7b713d613acafbc5463bb7a4c9bfe"
+    },
+    {
+     "ctx": "ja.gram.G274#3",
+     "tl": "確認に少し時間がかかるんで、明日お返事しますね。",
+     "tr": {
+      "en": "Checking will take a little time, so I'll reply tomorrow.",
+      "de": "Die Prüfung dauert etwas, deshalb antworte ich morgen.",
+      "zh": "确认需要一点时间，我明天回复您。"
+     },
+     "clip": "d8ccd6f7ae0b21263793197ad37119b9"
+    },
+    {
+     "ctx": "ja.gram.G274#4",
+     "tl": "検査の結果がまだ出てないんで、出荷は待ってください。",
+     "tr": {
+      "en": "The test results aren't out yet, so please hold the shipment.",
+      "de": "Die Prüfergebnisse liegen noch nicht vor, bitte warten Sie mit dem Versand.",
+      "zh": "检查结果还没出来，请先暂缓发货。"
+     },
+     "clip": "950f320cab32c35e06b5c6ee75358868"
+    }
+   ],
+   "match": [
+    "んで"
+   ],
+   "mistake": {
+    "wrong": "明日は休みんで、来週伺います。",
+    "right": "明日は休みなんで、来週伺います。",
+    "why": {
+     "en": "A noun needs な before んで.",
+     "de": "Ein Nomen braucht な vor んで.",
+     "zh": "名词接んで要加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G280",
+    "label": "もん",
+    "text": {
+     "en": "んで gives a plain reason; もん gives an excuse with feeling.",
+     "de": "んで nennt sachlich den Grund; もん rechtfertigt mit Gefühl.",
+     "zh": "んで平实地说明理由；もん带情绪地辩解。"
+    }
+   },
+   "note": {
+    "en": "Do not confuse it with て-forms like 読んで, or with なんで “why”.",
+    "de": "Nicht verwechseln mit て-Formen wie 読んで oder なんで „warum“.",
+    "zh": "别和読んで之类的て形或表示“为什么”的なんで混淆。"
+   }
+  },
+  {
+   "unit": "ja.gram.G275",
+   "label": "じゃん (I told you)",
+   "gist": {
+    "en": "Remind someone of what they should already know.",
+    "de": "Jemanden an etwas erinnern, das er wissen sollte.",
+    "zh": "提醒对方本该知道的事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "じゃん"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "じゃないですか"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A mild protest: 言ったじゃん",
+     "de": "Sanfter Protest: 言ったじゃん",
+     "zh": "轻微抱怨：言ったじゃん"
+    },
+    {
+     "en": "The polite shape still pushes: 決めたじゃないですか",
+     "de": "Auch höflich bleibt es drängend: 決めたじゃないですか",
+     "zh": "礼貌形仍有责备味：決めたじゃないですか"
+    },
+    {
+     "en": "Falling tone states, does not ask",
+     "de": "Fallender Ton: Feststellung, keine Frage",
+     "zh": "降调是断定，不是提问"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G275#2",
+     "tl": "この前の練習で、みんなで決めたじゃないですか。",
+     "tr": {
+      "en": "We all decided that together at the last practice, didn't we?",
+      "de": "Das haben wir doch beim letzten Training alle zusammen beschlossen.",
+      "zh": "上次练习的时候，不是大家一起决定的吗？"
+     },
+     "clip": "9214fbfa41cfe4c689343d16e1afc99d"
+    },
+    {
+     "ctx": "ja.gram.G275#3",
+     "tl": "見積もり、昨日もう届いてたじゃん。",
+     "tr": {
+      "en": "The quote already arrived yesterday, you know.",
+      "de": "Das Angebot ist doch schon gestern angekommen.",
+      "zh": "报价单昨天不是已经到了嘛。"
+     },
+     "clip": "bc17f280b5f257d14aef304a22a3fa88"
+    },
+    {
+     "ctx": "ja.gram.G275#5",
+     "tl": "同僚は笑って「それ、先週も言ってたじゃん」と言った。",
+     "tr": {
+      "en": "My colleague laughed and said, \"You said that last week too, you know.\"",
+      "de": "Mein Kollege lachte und sagte: „Das hast du doch letzte Woche auch schon gesagt.“",
+      "zh": "同事笑着说：“这话你上周不也说过嘛。”"
+     },
+     "clip": "6a5287c5fa439a27d4ffe0acdfb50783"
+    }
+   ],
+   "match": [
+    "じゃん",
+    "じゃないですか"
+   ],
+   "mistake": {
+    "wrong": "それ、昨日言っただじゃん。",
+    "right": "それ、昨日言ったじゃん。",
+    "why": {
+     "en": "After a verb じゃん attaches directly; no だ.",
+     "de": "Nach einem Verb steht じゃん direkt, ohne だ.",
+     "zh": "动词后直接接じゃん，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF253",
+    "label": "じゃん (praise)",
+    "text": {
+     "en": "いいじゃん judges and praises; 言ったじゃん reminds and objects.",
+     "de": "いいじゃん lobt; 言ったじゃん erinnert und widerspricht.",
+     "zh": "いいじゃん是称赞；言ったじゃん是提醒、反驳。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G276",
+   "label": "〜っけ (checking)",
+   "gist": {
+    "en": "Check a detail you were told, politely or casually.",
+    "de": "Ein genanntes Detail nachprüfen, höflich oder locker.",
+    "zh": "向对方核实听过的细节。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "〜だっけ / 〜たっけ"
+     }
+    ],
+    [
+     {
+      "tl": "〜でしたっけ / 〜ましたっけ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Past shape even for present facts: やってましたっけ",
+     "de": "Vergangenheitsform auch für Heutiges: やってましたっけ",
+     "zh": "现在的事也用过去形：何時までやってましたっけ"
+    },
+    {
+     "en": "Politer: でしたっけ",
+     "de": "Höflicher: でしたっけ",
+     "zh": "较礼貌：でしたっけ"
+    },
+    {
+     "en": "In writing to clients use でしょうか instead",
+     "de": "Schriftlich an Kunden besser でしょうか",
+     "zh": "给客户写信时改用でしょうか"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G276#1",
+     "tl": "すみません、こちらのお店は何時までやってましたっけ。",
+     "tr": {
+      "en": "Excuse me, what time was it that this restaurant closes again?",
+      "de": "Entschuldigung, bis wann hatte dieses Restaurant noch mal geöffnet?",
+      "zh": "不好意思，这家店是营业到几点来着？"
+     },
+     "clip": "abcc399ea720bdfd0d34cd9d4dc40616"
+    },
+    {
+     "ctx": "ja.gram.G276#2",
+     "tl": "このセール、何日までだったっけ？",
+     "tr": {
+      "en": "Until what date was this sale again?",
+      "de": "Bis wann ging dieser Ausverkauf noch mal?",
+      "zh": "这次打折是到几号来着？"
+     },
+     "clip": "c6dc184d9d63c90b97ce1cffaa536ed4"
+    },
+    {
+     "ctx": "ja.gram.G276#4",
+     "tl": "以前伺った町内会の集まりは、来週の日曜日でしたっけ。",
+     "tr": {
+      "en": "The neighbourhood association meeting you mentioned was next Sunday, wasn't it?",
+      "de": "Das Treffen des Nachbarschaftsvereins war doch nächsten Sonntag, oder?",
+      "zh": "之前听说的町内会聚会，是下周日来着吧？"
+     },
+     "clip": "8d76857666702f12510c71a3a84b0ba8"
+    }
+   ],
+   "match": [
+    "っけ"
+   ],
+   "mistake": {
+    "wrong": "これ、高いだっけ？",
+    "right": "これ、高かったっけ？",
+    "why": {
+     "en": "An i-adjective never takes だ; here use its past form.",
+     "de": "Ein i-Adjektiv nimmt nie だ; hier steht es in der Vergangenheit.",
+     "zh": "い形容词不能加だ，这里用过去形。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G284",
+    "label": "かな",
+    "text": {
+     "en": "かな is for guessing; っけ for something you once heard.",
+     "de": "かな zum Rätseln; っけ für einmal Gehörtes.",
+     "zh": "かな用于猜测；っけ用于回想听过的事。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G278",
+   "label": "〜って + noun",
+   "gist": {
+    "en": "Name something the listener may not know.",
+    "de": "Etwas benennen, das der andere vielleicht nicht kennt.",
+    "zh": "提到对方可能不知道的人或事。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "name / quote",
+       "de": "Name / Zitat",
+       "zh": "名称／引语"
+      }
+     },
+     {
+      "tl": "って"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "sentence",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     },
+     {
+      "tl": "って"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Short for という: 田中って人",
+     "de": "Kurz für という: 田中って人",
+     "zh": "という的缩略：田中って人"
+    },
+    {
+     "en": "Reporting a message: 届いたって電話がありました",
+     "de": "Nachricht weitergeben: 届いたって電話がありました",
+     "zh": "转述消息：届いたって電話がありました"
+    },
+    {
+     "en": "Fine in polite talk, not in formal writing",
+     "de": "Gesprochen auch höflich, nicht in förmlicher Schrift",
+     "zh": "礼貌口语可用，正式书面不用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G278#1",
+     "tl": "出張で行った町に、駅弁がおいしいって店があったよ。",
+     "tr": {
+      "en": "In the town I visited on business, there was a shop said to have great station bento.",
+      "de": "In der Stadt meiner Dienstreise gab es einen Laden, der für leckere Bahnhofs-Bento bekannt ist.",
+      "zh": "出差去的那个小镇上，有一家据说火车便当很好吃的店。"
+     },
+     "clip": "f1b1bc7f192d80f4fdd390894d8e68cb"
+    },
+    {
+     "ctx": "ja.gram.G278#3",
+     "tl": "注文したのと違う色が届いたって、お客様から電話がありました。",
+     "tr": {
+      "en": "A customer called saying a different colour from the one ordered had arrived.",
+      "de": "Ein Kunde rief an und sagte, es sei eine andere Farbe als bestellt geliefert worden.",
+      "zh": "有位客户打电话来说，收到的颜色和订的不一样。"
+     },
+     "clip": "3d00ce1f9ef320e07ddafbe36b468c5b"
+    },
+    {
+     "ctx": "ja.gram.G278#4",
+     "tl": "来週の練習、雨だから中止だって聞いたよ。",
+     "tr": {
+      "en": "I heard next week's practice is cancelled because of rain.",
+      "de": "Ich habe gehört, das Training nächste Woche fällt wegen Regen aus.",
+      "zh": "我听说下周的练习因为下雨取消了。"
+     },
+     "clip": "b564a5144bed58b279842e547bc0bbf0"
+    }
+   ],
+   "match": [
+    "って"
+   ],
+   "mistake": {
+    "wrong": "田中だって人、知ってる？",
+    "right": "田中って人、知ってる？",
+    "why": {
+     "en": "To name someone, attach って straight to the name.",
+     "de": "Beim Benennen hängt って direkt am Namen.",
+     "zh": "称呼某人时，って直接接在名字后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF249",
+    "label": "って (topic)",
+    "text": {
+     "en": "There って raises a topic or ends hearsay; here it links to a noun.",
+     "de": "Dort nennt って ein Thema oder Gehörtes; hier verbindet es ein Nomen.",
+     "zh": "那一点是提话题或传闻；这里是接名词。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G281",
+   "label": "〜みたいな / 〜的な",
+   "gist": {
+    "en": "Say something is “kind of like” something.",
+    "de": "Sagen, dass etwas „irgendwie wie“ etwas ist.",
+    "zh": "表示“像……一样的、那种”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / clause",
+       "de": "Nomen / Teilsatz",
+       "zh": "名词／分句"
+      }
+     },
+     {
+      "tl": "みたいな"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / clause",
+       "de": "Nomen / Teilsatz",
+       "zh": "名词／分句"
+      }
+     },
+     {
+      "tl": "的な"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "A likeness: 迷路みたいな作り",
+     "de": "Ein Vergleich: 迷路みたいな作り",
+     "zh": "比喻：迷路みたいな作り"
+    },
+    {
+     "en": "Vague ending: 運命みたいな？",
+     "de": "Vages Ende: 運命みたいな？",
+     "zh": "句末含糊带过：運命みたいな？"
+    },
+    {
+     "en": "的な: newer slang, “a sort of …”",
+     "de": "的な: neuerer Slang, „so eine Art …“",
+     "zh": "的な：较新的口语，“算是那种……”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G281#2",
+     "tl": "倉庫の中は、まるで迷路みたいな作りなんですよ。",
+     "tr": {
+      "en": "Inside, the warehouse is laid out like a maze.",
+      "de": "Das Lager ist innen wie ein Labyrinth aufgebaut.",
+      "zh": "仓库里面的结构简直像迷宫一样。"
+     },
+     "clip": "acfd3162cb6375c41e64ad897ef17700"
+    },
+    {
+     "ctx": "ja.gram.G281#3",
+     "tl": "この抹茶、なんか草みたいな香りがするね。",
+     "tr": {
+      "en": "This matcha has a kind of grassy smell, doesn't it?",
+      "de": "Dieser Matcha riecht irgendwie nach Gras, oder?",
+      "zh": "这款抹茶好像有股青草似的香味呢。"
+     },
+     "clip": "340f5b812f5561531b561b677a9d9abc"
+    },
+    {
+     "ctx": "ja.gram.G281#5",
+     "tl": "その日の電車は、お祭りみたいな混み具合だった。",
+     "tr": {
+      "en": "The train that day was as crowded as a festival.",
+      "de": "Der Zug war an dem Tag so voll wie bei einem Fest.",
+      "zh": "那天的电车拥挤得像过节一样。"
+     },
+     "clip": "17e71a550efa0ccf4e997b4dd45e5733"
+    }
+   ],
+   "match": [
+    "みたいな",
+    "的な"
+   ],
+   "mistake": {
+    "wrong": "この倉庫、迷路みたいだ作りだね。",
+    "right": "この倉庫、迷路みたいな作りだね。",
+    "why": {
+     "en": "Before a noun みたい takes な, not だ.",
+     "de": "Vor einem Nomen steht みたいな, nicht みたいだ.",
+     "zh": "名词前要用みたいな，不用みたいだ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G282",
+    "label": "というか",
+    "text": {
+     "en": "みたいな compares; というか corrects what you just said.",
+     "de": "みたいな vergleicht; というか korrigiert das eben Gesagte.",
+     "zh": "みたいな打比方；というか是改口。"
+    }
+   },
+   "note": {
+    "en": "Formal words with 的, such as 経済的な, are standard and a different thing.",
+    "de": "Förmliche Wörter wie 経済的な sind Standard und etwas anderes.",
+    "zh": "経済的な这类正式词是标准用法，与此不同。"
+   }
+  },
+  {
+   "unit": "ja.gram.G282",
+   "label": "〜というか / 〜っていうか",
+   "gist": {
+    "en": "Correct yourself: “or rather …”.",
+    "de": "Sich verbessern: „oder eher …“.",
+    "zh": "改口：“与其说……不如说……”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "first word",
+       "de": "erster Ausdruck",
+       "zh": "先说的话"
+      }
+     },
+     {
+      "tl": "というか、"
+     },
+     {
+      "slot": {
+       "en": "better word",
+       "de": "treffender",
+       "zh": "更贴切的说法"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Sharpen a description: 趣味というか、生活の一部",
+     "de": "Genauer fassen: 趣味というか、生活の一部",
+     "zh": "说得更准：趣味というか、生活の一部"
+    },
+    {
+     "en": "Disagree gently: 壊れてるっていうか…",
+     "de": "Sanft widersprechen: 壊れてるっていうか…",
+     "zh": "委婉纠正：壊れてるっていうか…"
+    },
+    {
+     "en": "っていうか is the casual shape",
+     "de": "っていうか ist die lockere Form",
+     "zh": "っていうか是随意说法"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G282#1",
+     "tl": "電車が遅れているというか、ほとんど止まっている状態です。",
+     "tr": {
+      "en": "The train isn't so much delayed as almost completely stopped.",
+      "de": "Der Zug hat nicht nur Verspätung, er steht eigentlich fast still.",
+      "zh": "与其说电车晚点，不如说几乎停运了。"
+     },
+     "clip": "da2b39a4c09d1f4a63c365fe33ab4925"
+    },
+    {
+     "ctx": "ja.gram.G282#3",
+     "tl": "茶道は趣味というか、もう生活の一部になっています。",
+     "tr": {
+      "en": "Tea ceremony is not so much a hobby as part of my life now.",
+      "de": "Die Teezeremonie ist eher Teil meines Lebens als ein Hobby.",
+      "zh": "茶道与其说是爱好，不如说已经是生活的一部分。"
+     },
+     "clip": "d9e1c5e21cbe2efb7fe3ba1ae29a8789"
+    },
+    {
+     "ctx": "ja.gram.G282#4",
+     "tl": "今回の値上げは急というか、ほとんど予告がありませんでした。",
+     "tr": {
+      "en": "This price rise was sudden, or rather there was almost no notice.",
+      "de": "Diese Preiserhöhung kam plötzlich, besser gesagt fast ohne Vorankündigung.",
+      "zh": "这次涨价很突然，或者说几乎没有事先通知。"
+     },
+     "clip": "1e270b19589cbe95d40826a582bb83f3"
+    }
+   ],
+   "match": [
+    "というか",
+    "っていうか"
+   ],
+   "mistake": {
+    "wrong": "趣味なというか、生活の一部です。",
+    "right": "趣味というか、生活の一部です。",
+    "why": {
+     "en": "A noun joins というか directly, without な.",
+     "de": "Ein Nomen steht direkt vor というか, ohne な.",
+     "zh": "名词直接接というか，不加な。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G281",
+    "label": "みたいな",
+    "text": {
+     "en": "というか replaces one word with a better one; みたいな only likens.",
+     "de": "というか ersetzt ein Wort; みたいな vergleicht nur.",
+     "zh": "というか换一个更好的说法；みたいな只是比喻。"
+    }
+   },
+   "note": {
+    "en": "Starting many sentences with っていうか can sound dismissive.",
+    "de": "Viele Sätze mit っていうか zu beginnen, kann abwertend wirken.",
+    "zh": "句句用っていうか开头，会让人觉得敷衍对方。"
+   }
+  },
+  {
+   "unit": "ja.gram.G284",
+   "label": "〜かな / 〜かしら / 〜だろ",
+   "gist": {
+    "en": "Wondering aloud, or asking softly.",
+    "de": "Laut überlegen oder sanft fragen.",
+    "zh": "自言自语地猜想，或委婉发问。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "かな"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "かしら"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "だろ（う）"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "かな: I wonder: 明日は雨かな",
+     "de": "かな: ob wohl …: 明日は雨かな",
+     "zh": "かな：不知道会不会：明日は雨かな"
+    },
+    {
+     "en": "かしら: the same, traditionally women’s speech",
+     "de": "かしら: dasselbe, traditionell weiblich",
+     "zh": "かしら：同义，传统上偏女性用"
+    },
+    {
+     "en": "だろ: blunt “right?”; no だ before かな: 雨かな",
+     "de": "だろ: derbes „oder?“; kein だ vor かな: 雨かな",
+     "zh": "だろ：粗直的“对吧”；かな前不加だ：雨かな"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G284#1",
+     "tl": "荷物、明日には届くかな。追跡がまだ動いてないんだよね。",
+     "tr": {
+      "en": "I wonder if the parcel will come tomorrow. The tracking hasn't moved yet.",
+      "de": "Ob das Paket morgen kommt? Die Sendungsverfolgung bewegt sich noch nicht.",
+      "zh": "包裹明天能到吗？物流信息还没更新。"
+     },
+     "clip": "0363bb7636453c39044bb33605463ec3"
+    },
+    {
+     "ctx": "ja.gram.G284#2",
+     "tl": "「このお茶はどちらの産地なのかしら」と、彼女は静かに尋ねた。",
+     "tr": {
+      "en": "\"I wonder where this tea comes from,\" she asked quietly.",
+      "de": "„Woher dieser Tee wohl stammt?“, fragte sie leise.",
+      "zh": "“这茶是哪里产的呢？”她轻声问道。"
+     },
+     "clip": "df4538f09e0dca8caef56c8461de2b25"
+    },
+    {
+     "ctx": "ja.gram.G284#3",
+     "tl": "出張先は寒いかなと思って、厚いコートを持ってきました。",
+     "tr": {
+      "en": "I thought it might be cold where I'm travelling, so I brought a thick coat.",
+      "de": "Ich dachte, am Reiseziel ist es vielleicht kalt, also habe ich einen dicken Mantel mitgenommen.",
+      "zh": "我想出差地会不会冷，所以带了厚大衣。"
+     },
+     "clip": "91b4cc9a4f82fee78ab0b53aac1f2b30"
+    }
+   ],
+   "match": [
+    "かな",
+    "かしら",
+    "だろ"
+   ],
+   "mistake": {
+    "wrong": "明日は雨だかな。",
+    "right": "明日は雨かな。",
+    "why": {
+     "en": "かな follows a noun directly, without だ.",
+     "de": "かな folgt direkt auf das Nomen, ohne だ.",
+     "zh": "名词直接接かな，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G276",
+    "label": "っけ",
+    "text": {
+     "en": "かな guesses about what you do not know; っけ digs up what you knew.",
+     "de": "かな rätselt Unbekanntes; っけ holt Bekanntes zurück.",
+     "zh": "かな猜未知的事；っけ回想知道过的事。"
+    }
+   },
+   "note": {
+    "en": "To a superior use でしょうか; かなと思いまして can soften a message.",
+    "de": "Gegenüber Vorgesetzten でしょうか; かなと思いまして macht Nachrichten weicher.",
+    "zh": "对上级用でしょうか；かなと思いまして可使语气缓和。"
+   }
+  },
+  {
+   "unit": "ja.gram.G280",
+   "label": "〜もん / 〜もの",
+   "gist": {
+    "en": "A reason said like a defence: “because …!”",
+    "de": "Ein Grund als Rechtfertigung: „weil … eben!“",
+    "zh": "带辩解意味的理由：“因为……嘛”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "だって、"
+     },
+     {
+      "slot": {
+       "en": "reason",
+       "de": "Grund",
+       "zh": "理由"
+      }
+     },
+     {
+      "tl": "もん"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "noun / na-adj.",
+       "de": "Nomen / na-Adj.",
+       "zh": "名词／形容动词"
+      }
+     },
+     {
+      "tl": "なんだもん"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "polite form",
+       "de": "höfliche Form",
+       "zh": "敬体"
+      }
+     },
+     {
+      "tl": "もの / もん"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Answer a complaint: だって、知らなかったもん",
+     "de": "Auf Vorwürfe antworten: だって、知らなかったもん",
+     "zh": "回应责怪：だって、知らなかったもん"
+    },
+    {
+     "en": "Often with だって",
+     "de": "Oft mit だって",
+     "zh": "常与だって连用"
+    },
+    {
+     "en": "ですもの sounds softer, often women’s speech",
+     "de": "ですもの klingt weicher, eher weiblich",
+     "zh": "ですもの更柔和，多见于女性"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G280#1",
+     "tl": "だって、検査の手順が急に変わったんですもの。",
+     "tr": {
+      "en": "But the inspection procedure changed so suddenly.",
+      "de": "Aber das Prüfverfahren hat sich doch so plötzlich geändert.",
+      "zh": "可是检查流程突然变了嘛。"
+     },
+     "clip": "0d3e70f3d94cfb69a4615fa559ad1dd6"
+    },
+    {
+     "ctx": "ja.gram.G280#2",
+     "tl": "だって、まだ月曜日なんだもん。やる気が出ないよ。",
+     "tr": {
+      "en": "Well, it's still only Monday. I just can't get motivated.",
+      "de": "Na ja, es ist doch erst Montag. Ich habe keine Lust.",
+      "zh": "因为才星期一嘛，提不起劲。"
+     },
+     "clip": "9372b4b673b1a57614676be1dc6115f4"
+    },
+    {
+     "ctx": "ja.gram.G280#4",
+     "tl": "このセーター、買っちゃいました。だって安かったんですもん。",
+     "tr": {
+      "en": "I went and bought this sweater. It was cheap, after all.",
+      "de": "Ich habe den Pullover einfach gekauft. Er war doch so billig.",
+      "zh": "我买了这件毛衣。因为很便宜嘛。"
+     },
+     "clip": "310de518015c1d59e6aed764b3a3cea8"
+    }
+   ],
+   "match": [
+    "もん",
+    "もの"
+   ],
+   "mistake": {
+    "wrong": "（会議で上司に）遅れました。電車が止まったんだもん。",
+    "right": "（会議で上司に）遅れました。電車が止まっていたものですから。",
+    "why": {
+     "en": "もん sounds childish as an excuse at work; say ものですから.",
+     "de": "もん klingt im Büro kindlich; sag ものですから.",
+     "zh": "工作场合用もん显得孩子气，应说ものですから。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G274",
+    "label": "んで",
+    "text": {
+     "en": "んで reports a reason calmly; もん insists you are not to blame.",
+     "de": "んで nennt ruhig den Grund; もん beharrt auf Unschuld.",
+     "zh": "んで平静说明理由；もん强调不是自己的错。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G277",
+   "label": "〜っす",
+   "gist": {
+    "en": "Very casual-polite です, among juniors and teammates.",
+    "de": "Sehr lockeres „です“ unter Jüngeren und im Team.",
+    "zh": "非常随意的です，多用于后辈、运动社团。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun / adjective",
+       "de": "Nomen / Adjektiv",
+       "zh": "名词／形容词"
+      }
+     },
+     {
+      "tl": "っす"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain verb",
+       "de": "einfaches Verb",
+       "zh": "动词简体"
+      }
+     },
+     {
+      "tl": "っす"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "To a senior you are close to: 了解っす",
+     "de": "Zu vertrauten Älteren: 了解っす",
+     "zh": "对亲近的前辈：了解っす"
+    },
+    {
+     "en": "Mostly young men; sports clubs, part-time jobs",
+     "de": "Meist junge Männer; Sportklub, Nebenjob",
+     "zh": "多见于年轻男性、社团、打工处"
+    },
+    {
+     "en": "Mainly to recognise; です is always safe",
+     "de": "Vor allem verstehen; です ist immer sicher",
+     "zh": "重在听懂；用です总是稳妥"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G277#1",
+     "tl": "近所の高校生は、会うたびに「ちわっす」と元気にあいさつする。",
+     "tr": {
+      "en": "The high-school kid next door cheerfully says \"hiya\" every time we meet.",
+      "de": "Der Oberschüler aus der Nachbarschaft grüßt jedes Mal munter mit „Tach!“.",
+      "zh": "附近的高中生每次见面都精神地打招呼说“嗨”。"
+     },
+     "clip": "b9c9dc26c773569aadd9bd153804bae7"
+    },
+    {
+     "ctx": "ja.gram.G277#3",
+     "tl": "「明日のライン、もう準備できてるっす」と後輩が言いました。",
+     "tr": {
+      "en": "\"Tomorrow's line is all set up,\" my junior colleague said.",
+      "de": "„Die Linie für morgen ist schon fertig“, sagte mein jüngerer Kollege.",
+      "zh": "后辈说：“明天的生产线已经准备好了。”"
+     },
+     "clip": "9db827ba30f15478f49bf25d73940934"
+    },
+    {
+     "ctx": "ja.gram.G277#5",
+     "tl": "息子からのメールには「週末は帰るっす」とだけ書いてありました。",
+     "tr": {
+      "en": "My son's email only said, \"I'm coming home at the weekend.\"",
+      "de": "In der Mail meines Sohnes stand nur: „Komme am Wochenende heim.“",
+      "zh": "儿子的邮件里只写了一句“周末回家”。"
+     },
+     "clip": "31049fd0f59b39230eafcab0915f3844"
+    }
+   ],
+   "match": [
+    "っす"
+   ],
+   "mistake": {
+    "wrong": "お先に帰りますっす。",
+    "right": "お先に帰るっす。",
+    "why": {
+     "en": "っす already stands for です or ます; do not add it after ます.",
+     "de": "っす ersetzt schon です oder ます; nicht nach ます anhängen.",
+     "zh": "っす已经代替です、ます，不能再接在ます后。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF248",
+    "label": "てる",
+    "text": {
+     "en": "てる is normal relaxed speech; っす is a youth style.",
+     "de": "てる ist normales lockeres Sprechen; っす ist Jugendstil.",
+     "zh": "てる是普通口语；っす是年轻人腔调。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G279",
+   "label": "〜ってば / 〜ったら",
+   "gist": {
+    "en": "Push again, with impatience.",
+    "de": "Noch einmal drängen, ungeduldig.",
+    "zh": "不耐烦地强调、催促。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "sentence / request",
+       "de": "Satz / Bitte",
+       "zh": "句子／请求"
+      }
+     },
+     {
+      "tl": "ってば"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "person",
+       "de": "Person",
+       "zh": "人"
+      }
+     },
+     {
+      "tl": "ったら"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Repeat what was not heard: 予約したってば",
+     "de": "Wiederholen, was nicht ankam: 予約したってば",
+     "zh": "对方没听进去时再说：予約したってば"
+    },
+    {
+     "en": "Push for action: 返事してってば",
+     "de": "Jemanden drängen: 返事してってば",
+     "zh": "催对方行动：返事してってば"
+    },
+    {
+     "en": "ったら after a person: a fond or annoyed “oh, you …”",
+     "de": "ったら nach Personen: liebevolles oder genervtes „also wirklich“",
+     "zh": "人＋ったら：带亲昵或嫌弃的“真是的”"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G279#2",
+     "tl": "ニュースの値上げの話はもう聞きたくないってば。",
+     "tr": {
+      "en": "I told you, I don't want to hear any more news about price rises!",
+      "de": "Ich hab doch gesagt, ich will nichts mehr von den Preiserhöhungen in den Nachrichten hören!",
+      "zh": "我都说了，不想再听新闻里涨价的事了嘛！"
+     },
+     "clip": "b3d78ae1d9b584333778c04e806b8faa"
+    },
+    {
+     "ctx": "ja.gram.G279#4",
+     "tl": "ちゃんと返事してってば、と友人からメールが届きました。",
+     "tr": {
+      "en": "I got an email from my friend saying, \"Come on, answer me properly!\"",
+      "de": "Ich bekam eine Mail von meiner Freundin: „Antworte doch endlich richtig!“",
+      "zh": "朋友发来邮件说：“好好回我嘛！”"
+     },
+     "clip": "5ece0bc251802464a08cffb96e3aae58"
+    },
+    {
+     "ctx": "ja.gram.G279#5",
+     "tl": "「もう予約したってば」と弟は何度も言った。",
+     "tr": {
+      "en": "\"I told you, I already booked!\" my brother said again and again.",
+      "de": "„Ich hab doch schon einen Termin gemacht!“, sagte mein Bruder immer wieder.",
+      "zh": "弟弟一遍又一遍地说：“我都说了已经预约了嘛！”"
+     },
+     "clip": "5a39e3bd6f7dd127130c90ac369a1b6a"
+    }
+   ],
+   "match": [
+    "ってば",
+    "ったら"
+   ],
+   "mistake": {
+    "wrong": "もう予約しただってば。",
+    "right": "もう予約したってば。",
+    "why": {
+     "en": "After a verb ってば attaches directly, without だ.",
+     "de": "Nach einem Verb steht ってば direkt, ohne だ.",
+     "zh": "动词后直接接ってば，不加だ。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF249",
+    "label": "って",
+    "text": {
+     "en": "って just quotes; ってば adds “I keep telling you”.",
+     "de": "って zitiert nur; ってば fügt „ich sag’s doch“ hinzu.",
+     "zh": "って只是引用；ってば带有“都说了”的意思。"
+    }
+   }
+  },
+  {
+   "unit": "ja.gram.G283",
+   "label": "関西弁 やん・へん・ねん・はる",
+   "gist": {
+    "en": "Four Kansai forms you will hear often.",
+    "de": "Vier Kansai-Formen, die man oft hört.",
+    "zh": "常听到的四种关西话形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "ええやん = いいじゃん"
+     }
+    ],
+    [
+     {
+      "tl": "つながらへん = つながらない"
+     }
+    ],
+    [
+     {
+      "tl": "ええねん = いいんだ"
+     }
+    ],
+    [
+     {
+      "tl": "来はる = 来られる"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "やん: “isn’t it …!”; ねん: “I tell you …”",
+     "de": "やん: „ist doch …“; ねん: „ich sag dir …“",
+     "zh": "やん：“不是挺……嘛”；ねん：“可……呢”"
+    },
+    {
+     "en": "へん makes it negative, on the ない-stem",
+     "de": "へん verneint und hängt am ない-Stamm",
+     "zh": "へん：表示否定（接ない形词干）"
+    },
+    {
+     "en": "はる: light respect, common in Kyoto and Osaka",
+     "de": "はる: leichte Höflichkeit, häufig in Kyoto und Osaka",
+     "zh": "はる：轻度敬语，京都、大阪常用"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G283#1",
+     "tl": "関西出身の友達は、「その服、ええやん」と笑った。",
+     "tr": {
+      "en": "My friend from the Kansai region laughed and said, “That outfit looks great!”",
+      "de": "Mein Freund aus der Kansai-Region lachte und sagte: „Das Outfit ist doch super!“",
+      "zh": "来自关西的朋友笑着说：“那件衣服不错嘛。”"
+     },
+     "clip": "54b17cbe038652fb5bd29629f594f7bf"
+    },
+    {
+     "ctx": "ja.gram.G283#2",
+     "tl": "予約の電話、全然つながらへんわ。",
+     "tr": {
+      "en": "The booking line just won't connect at all.",
+      "de": "Bei der Terminhotline komme ich überhaupt nicht durch.",
+      "zh": "预约电话，怎么也打不通啊。"
+     },
+     "clip": "4e64f00f23bc0f1202bcf6c63451b405"
+    },
+    {
+     "ctx": "ja.gram.G283#3",
+     "tl": "店員さんが丁寧に説明してくれはって、安心して買えました。",
+     "tr": {
+      "en": "The shop assistant explained things so kindly that I could buy with confidence.",
+      "de": "Die Verkäuferin hat alles so freundlich erklärt, dass ich beruhigt kaufen konnte.",
+      "zh": "店员很耐心地给我讲解，所以我买得很放心。"
+     },
+     "clip": "5065f0d2a26fd7368a87082751decf93"
+    }
+   ],
+   "match": [
+    "やん",
+    "へん",
+    "ねん",
+    "はる",
+    "はっ",
+    "てくれは"
+   ],
+   "mistake": {
+    "wrong": "つながりへんわ。",
+    "right": "つながらへんわ。",
+    "why": {
+     "en": "へん attaches to the ない-stem: つながら + へん.",
+     "de": "へん hängt am ない-Stamm: つながら + へん.",
+     "zh": "へん接ない形词干：つながら＋へん。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.GF253",
+    "label": "じゃん",
+    "text": {
+     "en": "ええやん matches Tokyo-style いいじゃん.",
+     "de": "ええやん entspricht dem Tokioter いいじゃん.",
+     "zh": "ええやん相当于东京说法いいじゃん。"
+    }
+   },
+   "note": {
+    "en": "Forms differ inside Kansai. Learn to understand them; imitating them is optional.",
+    "de": "Innerhalb Kansais gibt es Unterschiede. Verstehen reicht; Nachahmen ist freiwillig.",
+    "zh": "关西内部也有差别。能听懂就够了，不必模仿。"
+   }
+  },
+  {
+   "unit": "ja.gram.G285",
+   "label": "〜わけ / 〜わけよ",
+   "gist": {
+    "en": "Wrap up an explanation: “so that’s why”.",
+    "de": "Eine Erklärung abschließen: „deshalb also“.",
+    "zh": "收束说明：“所以就是这么回事”。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "わけ（です）"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "plain form",
+       "de": "einfache Form",
+       "zh": "简体形"
+      }
+     },
+     {
+      "tl": "わけよ"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Draw the result from a cause: 人気が出たわけです",
+     "de": "Folgerung aus dem Grund: 人気が出たわけです",
+     "zh": "由原因得出结果：人気が出たわけです"
+    },
+    {
+     "en": "Casual storytelling: 遅れたわけよ",
+     "de": "Locker erzählen: 遅れたわけよ",
+     "zh": "讲述经过：遅れたわけよ"
+    },
+    {
+     "en": "Rising tone asks: 遅刻したわけ？ can sound sharp",
+     "de": "Mit steigendem Ton als Frage: kann scharf klingen",
+     "zh": "升调发问：遅刻したわけ？可能显得咄咄逼人"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "ja.gram.G285#1",
+     "tl": "安いのに丈夫だから、人気が出たわけです。",
+     "tr": {
+      "en": "It's cheap yet durable, which is why it became popular.",
+      "de": "Es ist günstig und trotzdem robust, deshalb ist es so beliebt geworden.",
+      "zh": "便宜又结实，所以才受欢迎。"
+     },
+     "clip": "f520d68420357e212df47f5df703190a"
+    },
+    {
+     "ctx": "ja.gram.G285#3",
+     "tl": "茶葉を遮光して育てるので、旨味が強くなるわけです。",
+     "tr": {
+      "en": "The leaves are grown shaded from light, which is why the umami becomes stronger.",
+      "de": "Die Teeblätter wachsen im Schatten, deshalb wird das Umami kräftiger.",
+      "zh": "茶叶是遮光种植的，所以鲜味才会更浓。"
+     },
+     "clip": "833c45c853091d950b0050b00448fa22"
+    },
+    {
+     "ctx": "ja.gram.G285#5",
+     "tl": "電車が止まってたから、遅刻したわけ。",
+     "tr": {
+      "en": "The trains had stopped, so that's why I was late.",
+      "de": "Die Züge standen still, darum bin ich eben zu spät gekommen.",
+      "zh": "因为电车停了，所以才迟到了。"
+     },
+     "clip": "f6991884970f56820b7a508fc809e962"
+    }
+   ],
+   "match": [
+    "わけ"
+   ],
+   "mistake": {
+    "wrong": "雪で道が通れなくて、それで荷物が遅れたのわけです。",
+    "right": "雪で道が通れなくて、それで荷物が遅れたわけです。",
+    "why": {
+     "en": "わけ follows the plain verb directly, without の.",
+     "de": "わけ folgt direkt auf die einfache Verbform, ohne の.",
+     "zh": "动词简体形直接接わけ，不加の。"
+    }
+   },
+   "contrast": {
+    "unit": "ja.gram.G274",
+    "label": "んで",
+    "text": {
+     "en": "んで opens with the reason; わけ closes with the result.",
+     "de": "んで nennt den Grund vorweg; わけ schließt mit dem Ergebnis.",
+     "zh": "んで先说理由；わけ最后点出结果。"
+    }
+   },
+   "note": {
+    "en": "Ordinary わけです is fine in presentations; わけよ is only for friends.",
+    "de": "わけです passt auch in Vorträgen; わけよ nur unter Freunden.",
+    "zh": "わけです在发表中也可用；わけよ只对朋友说。"
+   }
+  }
+ ]
+}

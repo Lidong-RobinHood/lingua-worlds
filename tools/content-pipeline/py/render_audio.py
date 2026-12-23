@@ -86,6 +86,17 @@ def measure(out: Path) -> float:
     return float(lufs[lufs.rindex("I:"):].split()[1])
 
 
+def render_one(task):
+    """One clip in its own temp dir (RENDER_WORKERS > 1 runs these in parallel processes)."""
+    j, v, out_dir = task
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "x.wav"
+        jv = j.get("voice", v)  # ADR-0078: a job may carry its own (variety) voice
+        pitch = voicevox(j["text"], jv["voice"], wav) if jv["engine"] == "voicevox" else kokoro(j["text"], jv["voice"], jv["lang"], wav)
+        dur, lufs = post(wav, Path(out_dir) / f"{j['clipHash']}.m4a")
+    return j["clipHash"], {"durMs": dur, "voiceId": jv["voiceId"], "loudness": round(lufs, 1), **({"pitch": pitch} if pitch else {})}
+
+
 def main():
     pack = sys.argv[1]
     jobs = json.loads((ROOT / "tools/content-pipeline/generated" / pack / "audio-jobs.json").read_text())
@@ -97,15 +108,14 @@ def main():
     manifest = json.loads(man_path.read_text()) if man_path.exists() else {}
     todo = [j for j in jobs["jobs"] if not ((out_dir / f"{j['clipHash']}.m4a").exists() and j["clipHash"] in manifest)]
     print(f"{pack}: {len(jobs['jobs'])} clips, {len(todo)} to render", flush=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        for i, j in enumerate(todo, 1):
-            wav = Path(tmp) / "x.wav"
-            pitch = voicevox(j["text"], v["voice"], wav) if v["engine"] == "voicevox" else kokoro(j["text"], v["voice"], v["lang"], wav)
-            dur, lufs = post(wav, out_dir / f"{j['clipHash']}.m4a")
-            manifest[j["clipHash"]] = {"durMs": dur, "voiceId": v["voiceId"], "loudness": round(lufs, 1), **({"pitch": pitch} if pitch else {})}
-            if i % 25 == 0 or i == len(todo):
-                man_path.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, separators=(",", ":")) + "\n")
-                print(f"  {i}/{len(todo)}", flush=True)
+    workers = int(os.environ.get("RENDER_WORKERS", "1"))
+    tasks = [(j, v, str(out_dir)) for j in todo]
+    results = map(render_one, tasks) if workers <= 1 else __import__("multiprocessing").Pool(workers).imap_unordered(render_one, tasks, chunksize=4)
+    for i, (h, meta) in enumerate(results, 1):
+        manifest[h] = meta
+        if i % 25 == 0 or i == len(todo):
+            man_path.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, separators=(",", ":")) + "\n")
+            print(f"  {i}/{len(todo)}", flush=True)
     # drop clips no longer referenced (content-addressed: an edited line gets a new clip)
     keep = {j["clipHash"] for j in jobs["jobs"]}
     for f in out_dir.glob("*.m4a"):

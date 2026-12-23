@@ -1,0 +1,1564 @@
+{
+ "schema": "guide@1",
+ "cluster": "fr.cl.GR",
+ "lang": "fr",
+ "status": "ai-draft",
+ "title": {
+  "en": "Infinitives and -ant forms",
+  "de": "Infinitive und -ant-Formen",
+  "zh": "不定式与 -ant 形式"
+ },
+ "purpose": {
+  "en": "Link two verbs without a new sentence: the bare infinitive, à or de, or a form in -ant.",
+  "de": "Zwei Verben ohne neuen Satz verbinden: Infinitiv, à oder de, oder eine -ant-Form.",
+  "zh": "不另起从句就连接两个动词：不定式、à/de 或 -ant 形式。"
+ },
+ "table": {
+  "head": [
+   {
+    "en": "Form",
+    "de": "Form",
+    "zh": "形式"
+   },
+   {
+    "en": "Meaning",
+    "de": "Bedeutung",
+    "zh": "意思"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "tl": "en travaillant"
+    },
+    {
+     "en": "while / by working",
+     "de": "beim Arbeiten",
+     "zh": "工作时、通过工作"
+    }
+   ],
+   [
+    {
+     "tl": "travaillant"
+    },
+    {
+     "en": "who works",
+     "de": "der arbeitet",
+     "zh": "正在工作的（人）"
+    }
+   ],
+   [
+    {
+     "tl": "après avoir travaillé"
+    },
+    {
+     "en": "after working",
+     "de": "nach der Arbeit",
+     "zh": "工作之后"
+    }
+   ],
+   [
+    {
+     "tl": "sans travailler"
+    },
+    {
+     "en": "without working",
+     "de": "ohne zu arbeiten",
+     "zh": "不工作"
+    }
+   ]
+  ]
+ },
+ "points": [
+  {
+   "unit": "fr.gram.FF058",
+   "label": "aimer / vouloir + inf.",
+   "gist": {
+    "en": "After liking, wanting and being able, the next verb is bare.",
+    "de": "Nach mögen, wollen und können folgt der reine Infinitiv.",
+    "zh": "表示喜欢、想要、能够的动词后直接接动词原形。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "aimer / adorer"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vouloir / pouvoir"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "aller"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Only the first verb changes with the person",
+     "de": "Nur das erste Verb richtet sich nach der Person",
+     "zh": "只有第一个动词按人称变位"
+    },
+    {
+     "en": "No preposition between the two verbs",
+     "de": "Keine Präposition zwischen den beiden Verben",
+     "zh": "两个动词之间不加介词"
+    },
+    {
+     "en": "ne … pas goes around the first verb: je ne veux pas partir",
+     "de": "ne … pas umschließt das erste Verb: je ne veux pas partir",
+     "zh": "ne … pas 套在第一个动词上：je ne veux pas partir"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF058#3",
+     "tl": "Mes amis adorent manger dans ce petit restaurant.",
+     "tr": {
+      "en": "My friends love eating in this little restaurant.",
+      "de": "Meine Freunde essen sehr gern in diesem kleinen Restaurant.",
+      "zh": "我的朋友们很喜欢在这家小餐馆吃饭。"
+     },
+     "clip": "f664f66d0ad9ab31755329ec65995491"
+    },
+    {
+     "ctx": "fr.gram.FF058#4",
+     "tl": "Tu veux essayer cette veste ? Elle est jolie.",
+     "tr": {
+      "en": "Do you want to try on this jacket? It's pretty.",
+      "de": "Willst du diese Jacke anprobieren? Sie ist hübsch.",
+      "zh": "你想试试这件外套吗？挺好看的。"
+     },
+     "clip": "a1d660e7e496d75443fbf48d29526530"
+    },
+    {
+     "ctx": "fr.gram.FF058#5",
+     "tl": "Nous ne pouvons pas ouvrir le parc demain à cause de l'orage.",
+     "tr": {
+      "en": "We cannot open the park tomorrow because of the storm.",
+      "de": "Wir können den Park morgen wegen des Gewitters nicht öffnen.",
+      "zh": "由于暴风雨，我们明天无法开放公园。"
+     },
+     "clip": "e8ed743ebb3e056d7f1a78996e879f91"
+    }
+   ],
+   "match": [
+    "\\b(aim|ador|veu|voul|voudr|peu|pouv|va\\b|vais|allons)"
+   ],
+   "mistake": {
+    "wrong": "J'aime dansant.",
+    "right": "J'aime danser.",
+    "why": {
+     "en": "French uses the infinitive where English can say “dancing”.",
+     "de": "Nach aimer steht der Infinitiv, keine -ant-Form.",
+     "zh": "英语可说 dancing，法语这里用不定式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR01",
+    "label": "en dansant",
+    "text": {
+     "en": "The -ant form after en means “while doing”, not the thing you like.",
+     "de": "Die -ant-Form mit en heißt „beim Tun“, nicht das, was man mag.",
+     "zh": "en + -ant 表示“一边做”，不是喜欢的事情。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.FF059",
+   "label": "avant de · sans · pour",
+   "gist": {
+    "en": "“Before, without, in order to” + a verb in its basic form.",
+    "de": "„Bevor, ohne, um zu“ mit dem Infinitiv.",
+    "zh": "“在……之前、没有……、为了”后接动词原形。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avant de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sans"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pour"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Use it when both actions have the same doer",
+     "de": "Wenn beide Handlungen dieselbe Person ausführt",
+     "zh": "两个动作由同一人做时用"
+    },
+    {
+     "en": "Only avant needs de; sans and pour do not",
+     "de": "Nur avant braucht de, sans und pour nicht",
+     "zh": "只有 avant 要加 de，sans 和 pour 不加"
+    },
+    {
+     "en": "d' before a vowel: avant d'entrer",
+     "de": "d' vor Vokal: avant d'entrer",
+     "zh": "元音前用 d'：avant d'entrer"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF059#1",
+     "tl": "Appelle-moi avant de passer la commande, d'accord?",
+     "tr": {
+      "en": "Call me before placing the order, OK?",
+      "de": "Ruf mich an, bevor du die Bestellung aufgibst, okay?",
+      "zh": "下单之前给我打个电话，好吗？"
+     },
+     "clip": "6d7748d2f5d3fae003464b8936cc94e9"
+    },
+    {
+     "ctx": "fr.gram.FF059#7",
+     "tl": "Lave-toi les mains avant de manger.",
+     "tr": {
+      "en": "Wash your hands before eating.",
+      "de": "Wasch dir vor dem Essen die Hände.",
+      "zh": "吃饭前先洗手。"
+     },
+     "clip": "d3cfdbd027cd123712212d005884c55c"
+    },
+    {
+     "ctx": "fr.gram.FF059#8",
+     "tl": "Il est parti sans fermer la porte à clé.",
+     "tr": {
+      "en": "He left without locking the door.",
+      "de": "Er ist gegangen, ohne die Tür abzuschließen.",
+      "zh": "他走的时候没锁门。"
+     },
+     "clip": "38dbc49af71130199cb6495e7d6cc2ff"
+    }
+   ],
+   "match": [
+    "(avant de|avant d'|\\bsans\\b|\\bpour\\b)"
+   ],
+   "mistake": {
+    "wrong": "Avant je pars, je t'appelle.",
+    "right": "Avant de partir, je t'appelle.",
+    "why": {
+     "en": "Same doer: avant de + infinitive, not a clause.",
+     "de": "Gleiches Subjekt: avant de + Infinitiv, kein Nebensatz.",
+     "zh": "主语相同：用 avant de + 不定式，不用从句。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR04",
+    "label": "après avoir…",
+    "text": {
+     "en": "après needs the past infinitive; avant de takes the simple one.",
+     "de": "après verlangt den Infinitiv der Vergangenheit, avant de den einfachen.",
+     "zh": "après 接过去不定式，avant de 接一般不定式。"
+    }
+   },
+   "note": {
+    "en": "If the doer changes, use avant que + subjunctive: avant qu'il parte.",
+    "de": "Bei anderem Subjekt: avant que + Subjonctif: avant qu'il parte.",
+    "zh": "主语不同时用 avant que + 虚拟式：avant qu'il parte。"
+   }
+  },
+  {
+   "unit": "fr.gram.FF060",
+   "label": "en train de · finir de",
+   "gist": {
+    "en": "Saying an action is in progress, starting or ending.",
+    "de": "Sagen, dass etwas gerade läuft, beginnt oder endet.",
+    "zh": "说明动作正在进行、开始或结束。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "être en train de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "commencer à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "finir de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "être en train de: right in the middle of it",
+     "de": "être en train de: mittendrin",
+     "zh": "être en train de：正在做"
+    },
+    {
+     "en": "commencer takes à; finir takes de",
+     "de": "commencer mit à, finir mit de",
+     "zh": "commencer 配 à，finir 配 de"
+    },
+    {
+     "en": "Only être, commencer or finir is conjugated",
+     "de": "Nur être, commencer oder finir wird gebeugt",
+     "zh": "只有 être、commencer、finir 变位"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FF060#2",
+     "tl": "Nous sommes en train de traiter votre réclamation, merci de patienter.",
+     "tr": {
+      "en": "We are currently dealing with your complaint, thank you for your patience.",
+      "de": "Wir bearbeiten gerade Ihre Reklamation, bitte haben Sie etwas Geduld.",
+      "zh": "我们正在处理您的投诉，请耐心等待。"
+     },
+     "clip": "c8032b5eeb81f1afb0b9f30a4bb4e73f"
+    },
+    {
+     "ctx": "fr.gram.FF060#3",
+     "tl": "Après une heure d'efforts, Hugo a enfin fini de monter sa tente.",
+     "tr": {
+      "en": "After an hour of effort, Hugo finally finished putting up his tent.",
+      "de": "Nach einer Stunde Mühe hat Hugo endlich sein Zelt fertig aufgebaut.",
+      "zh": "折腾了一个小时，雨果终于搭好了帐篷。"
+     },
+     "clip": "1269509d7cfde9e64ef7a182dcc115f0"
+    },
+    {
+     "ctx": "fr.gram.FF060#4",
+     "tl": "Le fournisseur commence à livrer les nouveaux produits dès lundi.",
+     "tr": {
+      "en": "The supplier starts delivering the new products on Monday.",
+      "de": "Der Lieferant beginnt ab Montag, die neuen Produkte zu liefern.",
+      "zh": "供应商从周一开始交付新产品。"
+     },
+     "clip": "9fdcb0de2c01512ea848a30f886872da"
+    }
+   ],
+   "match": [
+    "(en train de|commen[cç]\\w* à|\\bfini\\w* (de|d'))"
+   ],
+   "mistake": {
+    "wrong": "Il commence manger.",
+    "right": "Il commence à manger.",
+    "why": {
+     "en": "commencer needs à before the next verb.",
+     "de": "commencer braucht à vor dem Infinitiv.",
+     "zh": "commencer 后的动词前要加 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF059",
+    "label": "avant de",
+    "text": {
+     "en": "These place you inside an action; avant de looks ahead of it.",
+     "de": "Hier bist du in der Handlung; avant de liegt davor.",
+     "zh": "这几个说的是动作之中，avant de 说的是动作之前。"
+    }
+   },
+   "note": {
+    "en": "The plain present can also mean “now”; en train de stresses it.",
+    "de": "Auch das Präsens kann „gerade“ meinen; en train de betont es.",
+    "zh": "一般现在时也能表示“正在”；en train de 只是强调。"
+   }
+  },
+  {
+   "unit": "fr.gram.GR01",
+   "label": "en + -ant",
+   "gist": {
+    "en": "Two actions by the same person: while, by, when.",
+    "de": "Zwei Handlungen derselben Person: beim, indem, während.",
+    "zh": "同一个人的两个动作：一边……、通过……。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "slot": {
+       "en": "stem of nous + -ant",
+       "de": "nous-Stamm + -ant",
+       "zh": "nous 词干 + -ant"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "nous faisons"
+     },
+     {
+      "tl": "→"
+     },
+     {
+      "tl": "en faisant"
+     }
+    ],
+    [
+     {
+      "tl": "être → en étant"
+     }
+    ],
+    [
+     {
+      "tl": "avoir → en ayant"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "At the same time: on mange en regardant",
+     "de": "Gleichzeitig: on mange en regardant",
+     "zh": "同时发生：on mange en regardant"
+    },
+    {
+     "en": "The way or means: en commandant en ligne",
+     "de": "Art oder Mittel: en commandant en ligne",
+     "zh": "方式手段：en commandant en ligne"
+    },
+    {
+     "en": "The -ant form never changes; savoir → en sachant",
+     "de": "Die -ant-Form bleibt unverändert; savoir → en sachant",
+     "zh": "-ant 形式没有性数变化；savoir → en sachant"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR01#1",
+     "tl": "Dans ce petit restaurant du port, on mange en regardant les bateaux passer.",
+     "tr": {
+      "en": "In this little harbour restaurant, you eat while watching the boats go by.",
+      "de": "In diesem kleinen Restaurant am Hafen isst man und schaut dabei den Booten zu.",
+      "zh": "在这家港口小餐馆，人们一边吃饭一边看船只驶过。"
+     },
+     "clip": "8948282d82f0f8b927dcc8ebd23e0634"
+    },
+    {
+     "ctx": "fr.gram.GR01#2",
+     "tl": "En commandant en ligne, vous bénéficiez d'une remise de dix pour cent.",
+     "tr": {
+      "en": "By ordering online, you get a ten percent discount.",
+      "de": "Wenn Sie online bestellen, erhalten Sie zehn Prozent Rabatt.",
+      "zh": "在网上下单，您可以享受九折优惠。"
+     },
+     "clip": "e256da0dc4c0e030a33c86984381a305"
+    },
+    {
+     "ctx": "fr.gram.GR01#3",
+     "tl": "Je me suis enrhumé en sortant sans manteau ce matin.",
+     "tr": {
+      "en": "I caught a cold by going out without a coat this morning.",
+      "de": "Ich habe mich erkältet, weil ich heute Morgen ohne Mantel rausgegangen bin.",
+      "zh": "我今天早上没穿大衣出门，结果感冒了。"
+     },
+     "clip": "a5f0d791866e1894b7f19efdd89e5e63"
+    }
+   ],
+   "match": [
+    "\\b[Ee]n \\w+ant\\b"
+   ],
+   "mistake": {
+    "wrong": "En sortant, la pluie a commencé.",
+    "right": "En sortant, j'ai senti les premières gouttes.",
+    "why": {
+     "en": "The one going out must be the subject, not the rain.",
+     "de": "Subjekt muss sein, wer hinausgeht, nicht der Regen.",
+     "zh": "主语必须是出门的人，而不是雨。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR02",
+    "label": "participe présent",
+    "text": {
+     "en": "Without en, -ant usually describes a noun: “who, which”.",
+     "de": "Ohne en beschreibt -ant meist ein Nomen: „der, die …“.",
+     "zh": "不带 en 的 -ant 通常修饰名词，相当于定语从句。"
+    }
+   },
+   "hook": {
+    "en": "One subject, two actions.",
+    "de": "Ein Subjekt, zwei Handlungen.",
+    "zh": "一个主语，两个动作。"
+   }
+  },
+  {
+   "unit": "fr.gram.GR02",
+   "label": "les gens habitant…",
+   "gist": {
+    "en": "-ant without en replaces a “who / which” clause in writing.",
+    "de": "-ant ohne en ersetzt schriftlich einen Relativsatz.",
+    "zh": "书面语中不带 en 的 -ant 代替关系从句。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "tl": "…-ant"
+     },
+     {
+      "slot": {
+       "en": "object / place",
+       "de": "Ergänzung",
+       "zh": "补语"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "It equals qui: ne respectant pas = qui ne respectent pas",
+     "de": "Entspricht qui: ne respectant pas = qui ne respectent pas",
+     "zh": "相当于 qui 从句：ne respectant pas = qui ne respectent pas"
+    },
+    {
+     "en": "As a verb form it never agrees: des clients possédant",
+     "de": "Als Verbform wird es nie angeglichen: des clients possédant",
+     "zh": "作动词用时不配合：des clients possédant"
+    },
+    {
+     "en": "Typical of written and formal French",
+     "de": "Typisch für geschriebene, förmliche Sprache",
+     "zh": "常见于书面和正式语体"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR02#1",
+     "tl": "Les pièces ne respectant pas la norme ont été renvoyées au fournisseur.",
+     "tr": {
+      "en": "The parts not meeting the standard were sent back to the supplier.",
+      "de": "Die Teile, die der Norm nicht entsprachen, wurden an den Lieferanten zurückgeschickt.",
+      "zh": "不符合标准的零件已退回给供应商。"
+     },
+     "clip": "8b48098eac6fee7c035fe54275ea9251"
+    },
+    {
+     "ctx": "fr.gram.GR02#2",
+     "tl": "Les salariés habitant loin du bureau pourront faire du télétravail.",
+     "tr": {
+      "en": "Employees living far from the office will be able to work from home.",
+      "de": "Mitarbeiter, die weit vom Büro entfernt wohnen, dürfen im Homeoffice arbeiten.",
+      "zh": "住得离办公室远的员工可以远程办公。"
+     },
+     "clip": "53f1fac4c0d2dca915659bdd0c996630"
+    },
+    {
+     "ctx": "fr.gram.GR02#4",
+     "tl": "Les clients possédant une carte de fidélité bénéficient d'une remise.",
+     "tr": {
+      "en": "Customers who have a loyalty card get a discount.",
+      "de": "Kunden, die eine Kundenkarte besitzen, erhalten einen Rabatt.",
+      "zh": "持有会员卡的顾客可享受折扣。"
+     },
+     "clip": "5dbd2c0f925dee7d679763ee15f1141c"
+    }
+   ],
+   "match": [
+    "\\b\\w+ant\\b"
+   ],
+   "mistake": {
+    "wrong": "Les pièces ne respectantes pas la norme sont refusées.",
+    "right": "Les pièces ne respectant pas la norme sont refusées.",
+    "why": {
+     "en": "With its own object or negation, -ant is a verb: no agreement.",
+     "de": "Mit Objekt oder Verneinung ist -ant eine Verbform: keine Angleichung.",
+     "zh": "带宾语或否定时，-ant 是动词，不做配合。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FRP01",
+    "label": "fatigant(e)",
+    "text": {
+     "en": "A pure adjective agrees: des journées fatigantes.",
+     "de": "Ein reines Adjektiv wird angeglichen: des journées fatigantes.",
+     "zh": "纯形容词要配合：des journées fatigantes。"
+    }
+   },
+   "note": {
+    "en": "It can also give a cause with its own subject: la pluie tombant, …",
+    "de": "Mit eigenem Subjekt kann es den Grund nennen: la pluie tombant, …",
+    "zh": "它也可带自己的主语表示原因：la pluie tombant, …"
+   }
+  },
+  {
+   "unit": "fr.gram.GR03",
+   "label": "en y réfléchissant",
+   "gist": {
+    "en": "The gérondif can also mean “if” or “because”.",
+    "de": "Das Gérondif kann auch „wenn“ oder „weil“ bedeuten.",
+    "zh": "副动词也可表示“如果”或“因为”。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "en"
+     },
+     {
+      "tl": "…-ant,"
+     },
+     {
+      "slot": {
+       "en": "result",
+       "de": "Folge",
+       "zh": "结果"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Condition: en partant plus tôt = si nous partons",
+     "de": "Bedingung: en partant plus tôt = si nous partons",
+     "zh": "条件：en partant plus tôt = si nous partons"
+    },
+    {
+     "en": "Cause or route: en lisant les avis, j'ai compris",
+     "de": "Grund oder Weg: en lisant les avis, j'ai compris",
+     "zh": "原因途径：en lisant les avis, j'ai compris"
+    },
+    {
+     "en": "The subject of the main verb also does the -ant action",
+     "de": "Das Subjekt des Hauptsatzes tut auch die -ant-Handlung",
+     "zh": "-ant 动作也由主句主语完成"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR03#1",
+     "tl": "En partant plus tôt, nous éviterons les bouchons.",
+     "tr": {
+      "en": "By leaving earlier, we will avoid the traffic jams.",
+      "de": "Wenn wir früher losfahren, vermeiden wir die Staus.",
+      "zh": "早点出发的话，我们就能避开堵车。"
+     },
+     "clip": "a2623ea18131cb07d33f5a20fc882e66"
+    },
+    {
+     "ctx": "fr.gram.GR03#3",
+     "tl": "En appelant avant neuf heures, tu auras un rendez-vous plus vite.",
+     "tr": {
+      "en": "If you call before nine, you'll get an appointment faster.",
+      "de": "Wenn du vor neun anrufst, bekommst du schneller einen Termin.",
+      "zh": "九点前打电话的话，你能更快约到。"
+     },
+     "clip": "8417f5a90d207ef385e996819b38d6df"
+    },
+    {
+     "ctx": "fr.gram.GR03#5",
+     "tl": "En regroupant les envois, l'entreprise réduit ses frais de transport.",
+     "tr": {
+      "en": "By grouping shipments, the company reduces its transport costs.",
+      "de": "Durch das Bündeln der Sendungen senkt das Unternehmen seine Transportkosten.",
+      "zh": "通过合并发货，公司降低了运输成本。"
+     },
+     "clip": "b96f7da722072c9f020e9cb8e79dd408"
+    }
+   ],
+   "match": [
+    "\\b[Ee]n \\w+ant\\b"
+   ],
+   "mistake": {
+    "wrong": "En partant tôt, les bouchons seront évités.",
+    "right": "En partant tôt, nous éviterons les bouchons.",
+    "why": {
+     "en": "The traffic jams are not the ones leaving early.",
+     "de": "Nicht die Staus fahren früh los.",
+     "zh": "早出发的不是堵车本身。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR01",
+    "label": "en mangeant",
+    "text": {
+     "en": "Same form; here the link is “if” or “because”, not just “while”.",
+     "de": "Gleiche Form, aber „wenn“ oder „weil“ statt nur „während“.",
+     "zh": "形式相同，但意思是条件或原因，而非单纯同时。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.GR04",
+   "label": "après avoir + participe",
+   "gist": {
+    "en": "“After doing”: après needs a completed infinitive.",
+    "de": "„Nachdem“: Nach après steht der Infinitiv der Vergangenheit.",
+    "zh": "“做完之后”：après 后要用过去不定式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "après avoir"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "après être"
+     },
+     {
+      "slot": {
+       "en": "participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Choose avoir or être as in the passé composé",
+     "de": "avoir oder être wie im Passé composé",
+     "zh": "avoir 还是 être，与复合过去时一致"
+    },
+    {
+     "en": "With être the participle agrees: après être rentrée",
+     "de": "Mit être wird angeglichen: après être rentrée",
+     "zh": "用 être 时分词配合：après être rentrée"
+    },
+    {
+     "en": "The main clause has the same doer",
+     "de": "Im Hauptsatz handelt dieselbe Person",
+     "zh": "主句是同一个施事者"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR04#1",
+     "tl": "Après avoir déjeuné chez ma mère, nous avons fait une longue promenade.",
+     "tr": {
+      "en": "After having lunch at my mother's, we went for a long walk.",
+      "de": "Nachdem wir bei meiner Mutter zu Mittag gegessen hatten, machten wir einen langen Spaziergang.",
+      "zh": "在我母亲家吃完午饭后，我们散了很长时间的步。"
+     },
+     "clip": "f4a5dd36497ad2130088ab4d78835fab"
+    },
+    {
+     "ctx": "fr.gram.GR04#2",
+     "tl": "Après être rentrée du cinéma, je me suis couchée tout de suite.",
+     "tr": {
+      "en": "After getting back from the cinema, I went straight to bed.",
+      "de": "Nachdem ich aus dem Kino zurückgekommen war, bin ich sofort ins Bett gegangen.",
+      "zh": "看完电影回家后，我马上就睡了。"
+     },
+     "clip": "31d7fea18c76b831d4cd0acc765aa2ee"
+    },
+    {
+     "ctx": "fr.gram.GR04#3",
+     "tl": "Après avoir reçu mes résultats, je souhaiterais prendre un nouveau rendez-vous.",
+     "tr": {
+      "en": "After receiving my results, I would like to make a new appointment.",
+      "de": "Nachdem ich meine Ergebnisse erhalten habe, möchte ich einen neuen Termin vereinbaren.",
+      "zh": "收到结果后，我想再预约一次。"
+     },
+     "clip": "f458312d358a06f338db0d4da55af72a"
+    }
+   ],
+   "match": [
+    "[Aa]près (avoir|être) "
+   ],
+   "mistake": {
+    "wrong": "Après avoir arrivé, il a appelé.",
+    "right": "Après être arrivé, il a appelé.",
+    "why": {
+     "en": "arriver takes être, also in this form.",
+     "de": "arriver bildet auch hier die Form mit être.",
+     "zh": "arriver 在这里同样用 être。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR05",
+    "label": "avant de + inf.",
+    "text": {
+     "en": "avant de + simple infinitive; après + avoir/être + participle.",
+     "de": "avant de + einfacher Infinitiv; après + avoir/être + Partizip.",
+     "zh": "avant de 接一般不定式；après 接过去不定式。"
+    }
+   },
+   "note": {
+    "en": "après manger and après boire are accepted set phrases, mostly spoken.",
+    "de": "après manger und après boire sind feste, eher gesprochene Wendungen.",
+    "zh": "après manger、après boire 是通行的固定说法，多用于口语。"
+   }
+  },
+  {
+   "unit": "fr.gram.GR05",
+   "label": "afin de · avant de",
+   "gist": {
+    "en": "Prepositions take the infinitive, never the -ant form.",
+    "de": "Nach Präpositionen steht der Infinitiv, nie die -ant-Form.",
+    "zh": "介词后接不定式，不用 -ant 形式。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "avant de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "sans"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "pour / afin de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "afin de = pour, more formal, common in letters",
+     "de": "afin de = pour, förmlicher, oft in Briefen",
+     "zh": "afin de 同 pour，更正式，常用于书信"
+    },
+    {
+     "en": "Pronouns go before the infinitive: sans le savoir",
+     "de": "Pronomen stehen vor dem Infinitiv: sans le savoir",
+     "zh": "代词放在不定式前：sans le savoir"
+    },
+    {
+     "en": "en is the one preposition that takes the -ant form",
+     "de": "Nur en steht mit der -ant-Form",
+     "zh": "只有介词 en 后接 -ant 形式"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR05#1",
+     "tl": "Avant de valider la commande, je dois vérifier le devis du fournisseur.",
+     "tr": {
+      "en": "Before confirming the order, I have to check the supplier's quote.",
+      "de": "Bevor ich die Bestellung bestätige, muss ich das Angebot des Lieferanten prüfen.",
+      "zh": "在确认订单之前，我得先核对供应商的报价。"
+     },
+     "clip": "759d2a250dc405b3dd5b87cb6c6797f9"
+    },
+    {
+     "ctx": "fr.gram.GR05#3",
+     "tl": "Je vous écris afin de vous inviter au café de vendredi avec toute l'équipe.",
+     "tr": {
+      "en": "I am writing to invite you to Friday's coffee with the whole team.",
+      "de": "Ich schreibe Ihnen, um Sie zum Kaffee am Freitag mit dem ganzen Team einzuladen.",
+      "zh": "我写信是想邀请您周五和全体同事一起喝咖啡。"
+     },
+     "clip": "9c8cc834ac175006faaf1d9eb1951c60"
+    },
+    {
+     "ctx": "fr.gram.GR05#4",
+     "tl": "Elle a quitté le restaurant sans finir son dessert, car son train partait.",
+     "tr": {
+      "en": "She left the restaurant without finishing her dessert, because her train was leaving.",
+      "de": "Sie verließ das Restaurant, ohne ihren Nachtisch aufzuessen, weil ihr Zug abfuhr.",
+      "zh": "她没吃完甜点就离开了餐厅，因为她的火车要开了。"
+     },
+     "clip": "b44997fd86e213450d99921a67493ae4"
+    }
+   ],
+   "match": [
+    "([Aa]vant de|[Aa]vant d'|\\bsans\\b|afin de|\\bpour\\b)"
+   ],
+   "mistake": {
+    "wrong": "Il est parti sans disant au revoir.",
+    "right": "Il est parti sans dire au revoir.",
+    "why": {
+     "en": "After sans comes the infinitive.",
+     "de": "Nach sans steht der Infinitiv.",
+     "zh": "sans 后用不定式。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.SJ09",
+    "label": "pour que + subj.",
+    "text": {
+     "en": "A new doer needs que + subjunctive: pour que tu saches.",
+     "de": "Bei neuem Subjekt: que + Subjonctif: pour que tu saches.",
+     "zh": "换了主语就用 que + 虚拟式：pour que tu saches。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.GR06",
+   "label": "verbe + à / de + inf.",
+   "gist": {
+    "en": "Each verb decides whether à or de links the next one.",
+    "de": "Jedes Verb bestimmt, ob à oder de folgt.",
+    "zh": "每个动词固定搭配 à 或 de。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "commencer / réussir"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "apprendre / inviter"
+     },
+     {
+      "tl": "à"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "décider / oublier"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "accepter / finir"
+     },
+     {
+      "tl": "de"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Learn the preposition together with the verb",
+     "de": "Die Präposition immer mit dem Verb lernen",
+     "zh": "介词要和动词一起记"
+    },
+    {
+     "en": "inviter quelqu'un à: the person comes before à",
+     "de": "inviter quelqu'un à: die Person steht vor à",
+     "zh": "inviter quelqu'un à：人放在 à 前"
+    },
+    {
+     "en": "vouloir, pouvoir, devoir, aimer take no preposition",
+     "de": "vouloir, pouvoir, devoir, aimer brauchen keine",
+     "zh": "vouloir、pouvoir、devoir、aimer 后不用介词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR06#2",
+     "tl": "Le fournisseur a accepté de baisser ses prix de cinq pour cent.",
+     "tr": {
+      "en": "The supplier agreed to lower its prices by five percent.",
+      "de": "Der Lieferant hat zugestimmt, seine Preise um fünf Prozent zu senken.",
+      "zh": "供应商同意降价百分之五。"
+     },
+     "clip": "9027469182bfa7afbf196ab289a2cb09"
+    },
+    {
+     "ctx": "fr.gram.GR06#3",
+     "tl": "L'usine a réussi à réduire le nombre de défauts.",
+     "tr": {
+      "en": "The factory managed to reduce the number of defects.",
+      "de": "Das Werk hat es geschafft, die Zahl der Mängel zu verringern.",
+      "zh": "工厂成功地减少了缺陷数量。"
+     },
+     "clip": "85aa50a93e4d6209cf6e90736868eb73"
+    },
+    {
+     "ctx": "fr.gram.GR06#7",
+     "tl": "Mon père a décidé d'apprendre le piano à soixante ans.",
+     "tr": {
+      "en": "My father decided to learn the piano at sixty.",
+      "de": "Mein Vater hat beschlossen, mit sechzig Klavier zu lernen.",
+      "zh": "我父亲决定六十岁开始学钢琴。"
+     },
+     "clip": "14b2e1ae96785bb586e74e2e7bfb9c98"
+    }
+   ],
+   "match": [
+    "(à |de |d')\\S+(er|ir|re|oir)\\b"
+   ],
+   "mistake": {
+    "wrong": "Elle a réussi de finir à temps.",
+    "right": "Elle a réussi à finir à temps.",
+    "why": {
+     "en": "réussir always links with à.",
+     "de": "réussir wird immer mit à angeschlossen.",
+     "zh": "réussir 固定搭配 à。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.FF058",
+    "label": "vouloir + inf.",
+    "text": {
+     "en": "Wanting and being able take the infinitive directly.",
+     "de": "Nach Wollen und Können folgt der Infinitiv direkt.",
+     "zh": "表示想要、能够的动词直接接不定式。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.GR07",
+   "label": "voir / entendre + inf.",
+   "gist": {
+    "en": "What you see or hear happen, or what you have done for you.",
+    "de": "Was man geschehen sieht oder hört, oder machen lässt.",
+    "zh": "看见、听见某事发生，或让人做某事。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "voir / entendre / regarder"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "faire"
+     },
+     {
+      "slot": {
+       "en": "infinitive",
+       "de": "Infinitiv",
+       "zh": "不定式"
+      }
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The infinitive stands where English may use -ing",
+     "de": "Infinitiv, wo man im Deutschen auch „wie …“ sagt",
+     "zh": "英语用 -ing 的地方，法语用不定式"
+    },
+    {
+     "en": "A pronoun goes before the first verb: je l'entends chanter",
+     "de": "Das Pronomen steht vor dem ersten Verb: je l'entends chanter",
+     "zh": "代词放在第一个动词前：je l'entends chanter"
+    },
+    {
+     "en": "faire + infinitive: someone else does it for you",
+     "de": "faire + Infinitiv: etwas machen lassen",
+     "zh": "faire + 不定式：让别人做"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR07#2",
+     "tl": "Nous regardions la neige tomber sur les toits.",
+     "tr": {
+      "en": "We were watching the snow fall on the roofs.",
+      "de": "Wir sahen zu, wie der Schnee auf die Dächer fiel.",
+      "zh": "我们看着雪落在屋顶上。"
+     },
+     "clip": "b8da1b93f7c9f2c3ea542d777b70e60f"
+    },
+    {
+     "ctx": "fr.gram.GR07#3",
+     "tl": "Les habitants entendent les trains passer toute la nuit.",
+     "tr": {
+      "en": "Residents hear the trains go by all night.",
+      "de": "Die Anwohner hören die ganze Nacht die Züge vorbeifahren.",
+      "zh": "居民们整夜都听到火车经过。"
+     },
+     "clip": "6ee171f36afb12cb7f9370f1a66ef9c7"
+    },
+    {
+     "ctx": "fr.gram.GR07#8",
+     "tl": "Ma voisine fait réparer sa voiture au garage du village.",
+     "tr": {
+      "en": "My neighbour is having her car repaired at the village garage.",
+      "de": "Meine Nachbarin lässt ihr Auto in der Dorfwerkstatt reparieren.",
+      "zh": "我邻居把车送到村里的修车厂去修。"
+     },
+     "clip": "d61b7e845cccccfe51bbf0f3db3b7628"
+    }
+   ],
+   "match": [
+    "\\b(voi|vu|regard|entend|fait|fais)\\w*\\b.* \\w+(er|ir|re)\\b"
+   ],
+   "mistake": {
+    "wrong": "Elle fait sa voiture réparer.",
+    "right": "Elle fait réparer sa voiture.",
+    "why": {
+     "en": "faire and the infinitive stay together.",
+     "de": "faire und Infinitiv bleiben zusammen.",
+     "zh": "faire 和不定式要连在一起。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR01",
+    "label": "en chantant",
+    "text": {
+     "en": "en chantant says what you do while singing, not what you hear.",
+     "de": "en chantant sagt, was man beim Singen tut, nicht was man hört.",
+     "zh": "en chantant 指自己边唱边做，不是听到别人唱。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.GR08",
+   "label": "Ce travail terminé, …",
+   "gist": {
+    "en": "A noun + participle sets the scene, with its own subject.",
+    "de": "Nomen + Partizip nennt die Vorbedingung, mit eigenem Subjekt.",
+    "zh": "名词 + 过去分词交代背景，自带主语。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     },
+     {
+      "slot": {
+       "en": "past participle",
+       "de": "Partizip",
+       "zh": "过去分词"
+      }
+     },
+     {
+      "tl": ","
+     },
+     {
+      "slot": {
+       "en": "main clause",
+       "de": "Hauptsatz",
+       "zh": "主句"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Read it as “once …” or “after … had been …”",
+     "de": "Lies es als „nachdem … war“",
+     "zh": "读作“……一……之后”"
+    },
+    {
+     "en": "The participle agrees: les travaux achevés",
+     "de": "Das Partizip richtet sich nach dem Nomen: les travaux achevés",
+     "zh": "分词与名词配合：les travaux achevés"
+    },
+    {
+     "en": "Mostly written; speech prefers une fois que",
+     "de": "Vor allem schriftlich; mündlich eher une fois que",
+     "zh": "多用于书面；口语常说 une fois que"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR08#1",
+     "tl": "Les travaux achevés, les habitants ont enfin retrouvé le calme de leur rue.",
+     "tr": {
+      "en": "With the work finished, the residents finally got the peace of their street back.",
+      "de": "Nach Abschluss der Bauarbeiten fanden die Anwohner endlich die Ruhe ihrer Straße wieder.",
+      "zh": "工程一结束，居民们终于恢复了街道的安宁。"
+     },
+     "clip": "798817f2b42fda813c189f2ea4c2b743"
+    },
+    {
+     "ctx": "fr.gram.GR08#2",
+     "tl": "La commande validée, le fournisseur a lancé la production dès lundi.",
+     "tr": {
+      "en": "Once the order was confirmed, the supplier started production on Monday.",
+      "de": "Nachdem die Bestellung bestätigt war, startete der Lieferant die Produktion gleich am Montag.",
+      "zh": "订单一确认，供应商周一就开始生产了。"
+     },
+     "clip": "d94bebfc8abcb76ccde09e014ebf93d6"
+    },
+    {
+     "ctx": "fr.gram.GR08#5",
+     "tl": "Le repas terminé, les enfants sont partis jouer dans le jardin.",
+     "tr": {
+      "en": "The meal over, the children went off to play in the garden.",
+      "de": "Nach dem Essen gingen die Kinder in den Garten spielen.",
+      "zh": "饭一吃完，孩子们就跑到花园里玩了。"
+     },
+     "clip": "e1a42b46e7083cf9992a8ae2ca386c85"
+    }
+   ],
+   "match": [
+    "^\\w+ [\\wé]+ \\w*(é|ée|és|ées|i|ie|is|ies),"
+   ],
+   "mistake": {
+    "wrong": "Les travaux achevé, la rue est redevenue calme.",
+    "right": "Les travaux achevés, la rue est redevenue calme.",
+    "why": {
+     "en": "travaux is plural, so the participle takes -s.",
+     "de": "travaux ist Plural, also bekommt das Partizip ein -s.",
+     "zh": "travaux 是复数，分词要加 -s。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR04",
+    "label": "après avoir…",
+    "text": {
+     "en": "après avoir keeps the main subject; here the noun is its own.",
+     "de": "après avoir behält das Subjekt; hier hat der Teil ein eigenes.",
+     "zh": "après avoir 与主句同主语；这里另有主语。"
+    }
+   }
+  },
+  {
+   "unit": "fr.gram.GR09",
+   "label": "vu · étant donné",
+   "gist": {
+    "en": "Compact, formal ways to give the reason first.",
+    "de": "Knappe, förmliche Arten, den Grund voranzustellen.",
+    "zh": "简洁正式地先说原因。"
+   },
+   "forms": [
+    [
+     {
+      "tl": "vu / étant donné"
+     },
+     {
+      "slot": {
+       "en": "noun",
+       "de": "Nomen",
+       "zh": "名词"
+      }
+     }
+    ],
+    [
+     {
+      "tl": "vu que / étant donné que"
+     },
+     {
+      "slot": {
+       "en": "clause",
+       "de": "Satz",
+       "zh": "句子"
+      }
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "Before a noun: no que",
+     "de": "Vor einem Nomen ohne que",
+     "zh": "名词前不加 que"
+    },
+    {
+     "en": "Before a full sentence: add que",
+     "de": "Vor einem ganzen Satz mit que",
+     "zh": "完整句子前要加 que"
+    },
+    {
+     "en": "Before a noun they usually stay unchanged",
+     "de": "Vor dem Nomen bleiben sie meist unverändert",
+     "zh": "放在名词前时通常不变形"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.GR09#1",
+     "tl": "Vu le bruit des travaux, on a fermé toutes les fenêtres.",
+     "tr": {
+      "en": "Given the noise from the works, we closed all the windows.",
+      "de": "Angesichts des Baulärms haben wir alle Fenster geschlossen.",
+      "zh": "鉴于施工噪音，我们把窗户都关上了。"
+     },
+     "clip": "7e3f672590182662af223e4afe51d6dd"
+    },
+    {
+     "ctx": "fr.gram.GR09#2",
+     "tl": "Étant donné la hausse des coûts, le fournisseur revoit ses tarifs.",
+     "tr": {
+      "en": "Given the rise in costs, the supplier is revising its prices.",
+      "de": "Angesichts der gestiegenen Kosten überarbeitet der Lieferant seine Preise.",
+      "zh": "鉴于成本上涨，供应商正在调整价格。"
+     },
+     "clip": "0b93945a116eeecab3437960ffa9251e"
+    },
+    {
+     "ctx": "fr.gram.GR09#3",
+     "tl": "Vu que la machine est réparée, on peut relancer la production.",
+     "tr": {
+      "en": "Since the machine has been repaired, we can restart production.",
+      "de": "Da die Maschine repariert ist, können wir die Produktion wieder anlaufen lassen.",
+      "zh": "既然机器修好了，我们就可以恢复生产了。"
+     },
+     "clip": "add775d63da3215097df8e4eed3f1146"
+    }
+   ],
+   "match": [
+    "([Vv]u |[Éé]tant donné|[Aa]ttendu que)"
+   ],
+   "mistake": {
+    "wrong": "Étant donné que la hausse des coûts, les prix montent.",
+    "right": "Étant donné la hausse des coûts, les prix montent.",
+    "why": {
+     "en": "Only a noun follows here, so there is no que.",
+     "de": "Hier folgt nur ein Nomen, also ohne que.",
+     "zh": "后面只是名词，不加 que。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.CN01",
+    "label": "parce que",
+    "text": {
+     "en": "parce que answers why; these present a known fact as the basis.",
+     "de": "parce que antwortet auf warum; diese setzen Bekanntes voraus.",
+     "zh": "parce que 回答为什么；这些是以已知事实为依据。"
+    }
+   },
+   "note": {
+    "en": "attendu que belongs to legal and official writing.",
+    "de": "attendu que gehört in die Amts- und Rechtssprache.",
+    "zh": "attendu que 属于法律和公文用语。"
+   }
+  },
+  {
+   "unit": "fr.gram.FRP01",
+   "label": "fatigant / fatiguant",
+   "gist": {
+    "en": "Adjective and participle can sound alike but are spelled apart.",
+    "de": "Adjektiv und Partizip klingen gleich, werden aber anders geschrieben.",
+    "zh": "形容词和分词读音相同，拼写不同。"
+   },
+   "forms": [
+    [
+     {
+      "slot": {
+       "en": "adjective",
+       "de": "Adjektiv",
+       "zh": "形容词"
+      }
+     },
+     {
+      "tl": "fatigant · négligent"
+     }
+    ],
+    [
+     {
+      "slot": {
+       "en": "verb form",
+       "de": "Verbform",
+       "zh": "动词形式"
+      }
+     },
+     {
+      "tl": "fatiguant · négligeant"
+     }
+    ]
+   ],
+   "use": [
+    {
+     "en": "The adjective describes and agrees: une semaine fatigante",
+     "de": "Das Adjektiv beschreibt und wird angeglichen: une semaine fatigante",
+     "zh": "形容词描述性质，要配合：une semaine fatigante"
+    },
+    {
+     "en": "The verb form keeps -gu-, -qu- and never agrees",
+     "de": "Die Verbform behält -gu-, -qu- und bleibt unverändert",
+     "zh": "动词形式保留 -gu-、-qu-，不配合"
+    },
+    {
+     "en": "Test: after très it is the adjective",
+     "de": "Probe: Nach très steht das Adjektiv",
+     "zh": "检验：能接在 très 后的是形容词"
+    }
+   ],
+   "examples": [
+    {
+     "ctx": "fr.gram.FRP01#2",
+     "tl": "Cette semaine de réunions a été vraiment fatigante pour tout le monde.",
+     "tr": {
+      "en": "This week of meetings was really tiring for everyone.",
+      "de": "Diese Woche voller Besprechungen war für alle wirklich anstrengend.",
+      "zh": "这一周的会议让大家都累坏了。"
+     },
+     "clip": "fcf8165704b9afb86878f73b7411d874"
+    },
+    {
+     "ctx": "fr.gram.FRP01#4",
+     "tl": "Le vendeur, en me convainquant d'essayer la veste, a fait une belle vente.",
+     "tr": {
+      "en": "By persuading me to try on the jacket, the salesman made a good sale.",
+      "de": "Indem er mich überredete, die Jacke anzuprobieren, machte der Verkäufer ein gutes Geschäft.",
+      "zh": "店员说服我试穿那件外套，做成了一笔好买卖。"
+     },
+     "clip": "bb53aaaffafa19e450a7d1de4451c9bd"
+    },
+    {
+     "ctx": "fr.gram.FRP01#1",
+     "tl": "Les résultats des tests étaient convaincants, et l'équipe a validé le lot.",
+     "tr": {
+      "en": "The test results were convincing, and the team approved the batch.",
+      "de": "Die Testergebnisse waren überzeugend, und das Team hat die Charge freigegeben.",
+      "zh": "测试结果很有说服力，团队批准了这批货。"
+     },
+     "clip": "eecc95818a686af375bbf1a3413f4306"
+    }
+   ],
+   "match": [
+    "(fatiga|convainqua|convainca|néglig)"
+   ],
+   "mistake": {
+    "wrong": "C'est un travail très fatiguant.",
+    "right": "C'est un travail très fatigant.",
+    "why": {
+     "en": "The adjective is written without u.",
+     "de": "Das Adjektiv schreibt man ohne u.",
+     "zh": "作形容词时不写 u。"
+    }
+   },
+   "contrast": {
+    "unit": "fr.gram.GR02",
+    "label": "participe présent",
+    "text": {
+     "en": "A participle can take an object; an adjective cannot.",
+     "de": "Ein Partizip kann ein Objekt haben, ein Adjektiv nicht.",
+     "zh": "分词可带宾语，形容词不能。"
+    }
+   }
+  }
+ ]
+}

@@ -6,9 +6,11 @@
 @keyframes lib-enter { from { opacity: 0; transform: translateY(calc(10px * var(--motion-energy))); } to { opacity: 1; transform: none; } }
 
 /* Section switch: segmented control with a sliding ink */
-.lib-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: var(--s-1); border-radius: var(--r-pill); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); }
-.lib-tab { position: relative; z-index: 1; min-height: 44px; border: 0; background: none; border-radius: var(--r-pill); font: inherit; font-weight: 600; color: var(--c-text-muted); cursor: pointer; transition: color var(--d-base) var(--ease-world); }
+.lib-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-1); border-radius: var(--r-pill); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); }
+.lib-tab { position: relative; z-index: 1; min-width: 0; min-height: 44px; padding: 2px var(--s-1); overflow-wrap: normal; hyphens: manual; line-height: 1.15; border: 0; background: none; border-radius: var(--r-pill); font: inherit; font-weight: 600; color: var(--c-text-muted); cursor: pointer; transition: color var(--d-base) var(--ease-world); }
 .lib-tab[aria-pressed='true'] { color: var(--c-on-primary); }
+/* 320 px (ADR-0090): the three sections stay inside the screen; labels wrap between words, never mid-word */
+@media (max-width: 380px) { .lib-tab { font-size: var(--t-sm); } }
 .lib-tab:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .lib-tab-ink { position: absolute; z-index: 0; top: var(--s-1); bottom: var(--s-1); left: var(--s-1); width: calc((100% - 2 * var(--s-1)) / 3); border-radius: var(--r-pill); background: var(--c-primary); box-shadow: var(--e-2); transition: transform var(--d-base) var(--ease-world); }
 .lib-tabs[data-tab='words'] .lib-tab-ink { transform: translateX(100%); }
@@ -141,3 +143,10 @@ button.lib-levelbar:hover { background: var(--c-surface-2); }
   .lib-tab-ink { background: Highlight; }
   .lib-tab[aria-pressed='true'] { color: HighlightText; }
 }
+
+/* ADR-0058 Library corner entry */
+.lib-corner-link { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 56px; text-align: left; font: inherit; color: var(--c-text); cursor: pointer; border-left: 4px solid var(--c-ornament-2); transition: box-shadow var(--d-fast), transform var(--d-fast) var(--ease-world); }
+.lib-corner-link:hover { box-shadow: var(--e-2); transform: translateY(-1px); }
+.lib-corner-link:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.lib-corner-link-icon { font-size: var(--t-lg); color: var(--c-primary); }
+.lib-corner-link-text { display: grid; gap: 2px; flex: 1; }

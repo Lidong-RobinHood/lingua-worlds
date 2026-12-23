@@ -1,0 +1,15 @@
+/* ADR-0107 addendum: the Journal's 3D rail map in its card frame (the frame of a poster card) */
+.rail3d { position: relative; height: clamp(132px, 22dvh, 160px); border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-card); box-shadow: 0 3px 0 var(--poster-ink); overflow: hidden; }
+.rail3d-fill { position: absolute; inset: 0; }
+.rail3d .stage { min-height: 0; background: none; }
+.rail3d > .rail { height: 100%; }
+.rail3d .stage .stage-label { min-height: 0; padding: 0 5px; flex-wrap: nowrap; gap: 0 4px; white-space: nowrap; font-size: 0.75rem; line-height: 16px; pointer-events: none; }
+.rail3d .stage .stage-label[hidden] { display: none; }
+/* the next stop is told by shape too: a heavier plate with an arrow, not only the gold */
+.rail3d .stage .stage-label[data-kind='next'] { border-width: 3px; font-size: 0.8125rem; font-weight: 800; }
+.rail3d .stage .stage-label[data-kind='next']::before { content: '\25B8'; }
+.rail3d .stage .stage-label[data-kind='visited']::before { content: '\2713'; }
+.rail3d .stage .stage-label[data-kind='opens'] { border-style: dashed; color: var(--c-text-muted); font-weight: 500; }
+.rail3d .stage .stage-label[data-kind='unwritten'] { border-style: dotted; color: var(--c-text-muted); font-weight: 500; }
+.rail3d .stage .stage-label[data-kind='chest'] { width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; pointer-events: auto; translate: -50% -36%; }
+.rail3d .stage .stage-label[data-kind='chest'] svg, .rail3d > .rail .rail-chest svg { width: 32px; height: 32px; }

@@ -1,0 +1,1166 @@
+{
+ "version": 1,
+ "topic": "films",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "livre-d-enfance",
+   "level": "A2",
+   "title": [
+    "Un livre d’enfance",
+    "A childhood book",
+    "Ein Kinderbuch",
+    "童年的书"
+   ],
+   "opener": {
+    "examples": [
+     "quand j'étais petit c'était un livre d'animaux",
+     "j'ai gardé mon livre d'enfance, c'était un conte",
+     "l'année dernière j'ai retrouvé mon livre d'enfance",
+     "c'était un livre illustré dans mon enfance",
+     "petite, c'était un livre d'images",
+     "hier j'ai retrouvé mon livre d'enfance",
+     "quand j'étais petit j'aimais un livre, c'était un conte",
+     "c'était mon livre préféré quand j'étais enfant",
+     "j'avais un livre préféré quand j'étais petit",
+     "quand j'étais enfant j'adorais un livre"
+    ],
+    "react": [
+     [
+      "Oh, rien que l’odeur de ces livres-là…",
+      "Oh, just the smell of those books...",
+      "Oh, allein der Geruch von diesen Büchern …",
+      "哦，光是那些书的味道……"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ça ne fait rien, il n’est jamais trop tard pour un conte.",
+      "Never mind, it is never too late for a fairy tale.",
+      "Macht nichts, für ein Märchen ist es nie zu spät.",
+      "没关系，听童话永远不晚。"
+     ]
+    ],
+    "keys": [
+     [
+      "enfance",
+      "petit",
+      "petite",
+      "enfant",
+      "conte",
+      "contes",
+      "illustré"
+     ]
+    ]
+   },
+   "when": "past",
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et qui te lisait des histoires, le soir ?",
+       "And who read you stories in the evening?",
+       "Und wer hat dir abends vorgelesen?",
+       "晚上谁给你读故事？"
+      ]
+     ],
+     "again": [
+      [
+       "Quand tu étais enfant, quelqu’un te lisait des livres ?",
+       "When you were a child, did anybody read you books?",
+       "Hat dir als Kind jemand vorgelesen?",
+       "小时候有人给你读书吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "parent",
+       "examples": [
+        "ma mère",
+        "mon père",
+        "mes parents",
+        "maman",
+        "papa",
+        "ma mère me lisait",
+        "mon père me lisait",
+        "mes parents",
+        "ma maman",
+        "mon papa",
+        "c'était ma mère",
+        "c'était mon père"
+       ],
+       "react": [
+        [
+         "C’est doux, ces souvenirs-là. Et on disait toujours : « Encore une ! »",
+         "Such sweet memories. And we always said: \"One more!\"",
+         "So schöne Erinnerungen. Und man hat immer gesagt: „Noch eine!“",
+         "多温馨的回忆。那时候总说：“再讲一个！”"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "grand",
+       "examples": [
+        "ma grand-mère",
+        "mon grand-père",
+        "mes grands-parents",
+        "ma mamie",
+        "mon papi",
+        "ma tante",
+        "mon oncle",
+        "mon frère",
+        "ma sœur",
+        "ma grande sœur",
+        "mon grand frère",
+        "mon oncle me lisait"
+       ],
+       "react": [
+        [
+         "Oh, c’est beau. Je suis sûre que tu entends encore la voix.",
+         "Oh, that is lovely. I am sure you can still hear the voice.",
+         "Oh, wie schön. Du hörst die Stimme bestimmt noch.",
+         "哦，真美。你一定还记得那个声音。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "self",
+       "examples": [
+        "personne",
+        "je lisais seul",
+        "je lisais seule",
+        "je lisais tout seul",
+        "je lisais toute seule",
+        "seul",
+        "seule",
+        "je savais lire",
+        "je lisais moi-même",
+        "je l'ai lu seul",
+        "personne, je lisais seul",
+        "je n'avais pas besoin"
+       ],
+       "react": [
+        [
+         "Avec une lampe sous la couverture, j’en suis sûre !",
+         "With a torch under the blanket, I am sure!",
+         "Mit der Taschenlampe unter der Decke, ganz bestimmt!",
+         "肯定是躲在被子里打着手电看的！"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person"
+     ],
+     "back": [
+      [
+       "Moi, c’était ma grand-mère Jeanne, et elle faisait même la voix du loup !",
+       "For me it was my grandmother Jeanne, and she even did the wolf's voice!",
+       "Bei mir war es Oma Jeanne, und sie hat sogar die Stimme vom Wolf gemacht!",
+       "是我奶奶珍妮，她连狼的声音都会学！"
+      ]
+     ],
+     "taken": [
+      [
+       "Maintenant, c’est moi qui lis pour Hugo, et il corrige tout !",
+       "Now I read to Hugo, and he corrects everything!",
+       "Jetzt lese ich Hugo vor, und er verbessert alles!",
+       "现在轮到我给雨果读，他还老纠正我！"
+      ],
+      [
+       "On se souvient des images toute sa vie, je crois.",
+       "I think you remember the pictures all your life.",
+       "Die Bilder behält man sein Leben lang, glaube ich.",
+       "我觉得那些图画会记一辈子。"
+      ],
+      [
+       "Et on connaissait la fin, mais on voulait l’entendre quand même.",
+       "And we knew the ending, but we wanted to hear it anyway.",
+       "Und man kannte das Ende und wollte es trotzdem hören.",
+       "明明知道结局，还是想听。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et tu l’as relu depuis, ce livre ?",
+       "And have you read that book again since?",
+       "Und hast du das Buch seitdem noch mal gelesen?",
+       "后来你又读过那本书吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Une fois adulte, tu as rouvert ce livre ?",
+       "Once grown up, did you open that book again?",
+       "Hast du das Buch später, als du erwachsen warst, noch mal aufgemacht?",
+       "长大以后，你又打开过那本书吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, une fois",
+        "oui, souvent",
+        "oui, avec mes enfants",
+        "oui, l'année dernière",
+        "oui, plusieurs fois",
+        "oui, hier",
+        "je l'ai relu",
+        "oui, avec ma fille",
+        "oui, il y a longtemps",
+        "oui, chez mes parents"
+       ],
+       "react": [
+        [
+         "Et tout revient d’un coup, même la couleur du pyjama !",
+         "And it all comes back at once, even the colour of the pyjamas!",
+         "Und plötzlich ist alles wieder da, sogar die Farbe vom Schlafanzug!",
+         "一下子全都想起来了，连睡衣的颜色都是！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "pas encore",
+        "non, je l'ai perdu",
+        "je ne l'ai plus",
+        "non, je n'ai plus le livre",
+        "non, mais j'aimerais",
+        "jamais",
+        "non, pas encore",
+        "non, malheureusement",
+        "je ne sais pas où il est"
+       ],
+       "react": [
+        [
+         "Il est peut-être dans un carton, chez quelqu’un de ta famille.",
+         "Maybe it is in a box at some relative's place.",
+         "Vielleicht liegt es in einem Karton bei deiner Familie.",
+         "也许就在你家谁的箱子里。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Oui, le mien est sur mon étagère, avec du chocolat sur une page !",
+       "Yes, mine is on my shelf, with chocolate on one page!",
+       "Ja, meins steht im Regal, mit Schokolade auf einer Seite!",
+       "读过，我那本还在书架上，有一页沾着巧克力！"
+      ]
+     ],
+     "taken": [
+      [
+       "Il paraît plus petit, quand on est grand, c’est drôle.",
+       "It looks smaller when you are grown up, funny.",
+       "Es kommt einem kleiner vor, wenn man groß ist, komisch.",
+       "长大后觉得书变小了，真有趣。"
+      ],
+      [
+       "C’est un beau cadeau à faire à un enfant, un livre comme ça.",
+       "A book like that is a lovely present for a child.",
+       "So ein Buch ist ein schönes Geschenk für ein Kind.",
+       "这样的书送给孩子真是份好礼物。"
+      ],
+      [
+       "Moi, j’ai encore envie de crier : « Attention, le loup ! »",
+       "I still feel like shouting: \"Look out, the wolf!\"",
+       "Ich möchte immer noch rufen: „Vorsicht, der Wolf!“",
+       "我到现在还想喊：“小心，狼来了！”"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "histoire-restee",
+   "level": "B1",
+   "title": [
+    "Une histoire qui reste",
+    "A story that stays",
+    "Eine Geschichte, die bleibt",
+    "一个留在心里的故事"
+   ],
+   "opener": {
+    "examples": [
+     "il y a une histoire que je n'oublie pas",
+     "un film m'a beaucoup marqué",
+     "un livre m'est resté en tête",
+     "je pense encore à une histoire que j'ai lue",
+     "j'ai vu un film qui m'a marqué",
+     "j'ai lu un livre il y a longtemps et je m'en souviens",
+     "il y a un livre que je relis souvent",
+     "il y a un film que j'ai vu dix fois",
+     "je me souviens d'une histoire de mon enfance",
+     "cette histoire est restée dans ma tête"
+    ],
+    "react": [
+     [
+      "Ah, celles-là, on les porte longtemps avec soi.",
+      "Ah, stories like that stay with you for a long time.",
+      "Ah, solche Geschichten trägt man lange mit sich herum.",
+      "啊，那样的故事会陪人很久。"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "Ça viendra sans prévenir, un jour, entre deux pages.",
+      "It will come without warning one day, between two pages.",
+      "Das kommt eines Tages ganz unerwartet, zwischen zwei Seiten.",
+      "会有的，某天翻着书，不经意就遇上了。"
+     ]
+    ],
+    "keys": [
+     [
+      "marqué",
+      "marquee",
+      "oublie",
+      "souviens",
+      "reste",
+      "histoire",
+      "relis"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Et qu’est-ce que tu revois en premier, quand tu y penses ?",
+       "And what comes to mind first when you think of it?",
+       "Und was siehst du als Erstes vor dir, wenn du daran denkst?",
+       "一想到它，你最先想起什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est une scène, un personnage, ou plutôt une idée qui t’est restée ?",
+       "Is it a scene, a character, or rather an idea that has stayed with you?",
+       "Ist dir eine Szene, eine Figur oder eher ein Gedanke geblieben?",
+       "留在你心里的是一个场景、一个人物，还是一种想法？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "image",
+       "examples": [
+        "une image",
+        "une scène",
+        "la fin",
+        "le début",
+        "un moment",
+        "un paysage",
+        "un visage",
+        "une phrase",
+        "la musique",
+        "une ambiance",
+        "la dernière scène",
+        "la première scène"
+       ],
+       "react": [
+        [
+         "C’est fou, on oublie le titre, et on garde ça pendant vingt ans.",
+         "It is crazy, you forget the title, and that stays with you for twenty years.",
+         "Verrückt, den Titel vergisst man, und das bleibt zwanzig Jahre lang.",
+         "真奇妙，书名都忘了，这个却能记二十年。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "person",
+       "examples": [
+        "un personnage",
+        "le héros",
+        "l'héroïne",
+        "une personne",
+        "le rôle de quelqu'un",
+        "un acteur",
+        "une actrice",
+        "le méchant",
+        "la famille",
+        "l'amitié",
+        "un ami dans l'histoire",
+        "le personnage principal"
+       ],
+       "react": [
+        [
+         "Oui, on l’aime comme un ami, et on se demande ce qu’il devient !",
+         "Yes, you love them like a friend, and you wonder what becomes of them!",
+         "Ja, man mag sie wie einen Freund und fragt sich, was aus ihnen wird!",
+         "对，会像喜欢朋友一样喜欢他们，还会想他们后来怎样了！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "idea",
+       "examples": [
+        "l'idée",
+        "le message",
+        "l'histoire",
+        "le thème",
+        "l'esprit",
+        "un sentiment",
+        "l'ambiance générale",
+        "ce que ça raconte",
+        "l'histoire entière",
+        "les valeurs",
+        "la morale",
+        "la façon de voir les choses"
+       ],
+       "react": [
+        [
+         "Oui, les meilleures histoires continuent quand on a refermé le livre.",
+         "Yes, the best stories go on after you have closed the book.",
+         "Ja, die besten Geschichten gehen weiter, wenn man das Buch zugeklappt hat.",
+         "是啊，最好的故事，合上书后还在继续。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Moi, je revois un train de nuit, une lampe jaune, et une femme qui n’ose pas descendre.",
+       "I see a night train, a yellow lamp, and a woman who does not dare to get off.",
+       "Ich sehe einen Nachtzug, eine gelbe Lampe und eine Frau, die sich nicht traut auszusteigen.",
+       "我会想起一列夜车、一盏黄灯，和一个不敢下车的女人。"
+      ]
+     ],
+     "taken": [
+      [
+       "J’aime bien t’écouter raconter ça, on dirait que tu y es.",
+       "I like listening to you tell it, it is as if you were there.",
+       "Ich höre dir gern zu, man könnte meinen, du bist mittendrin.",
+       "我喜欢听你讲，好像你就在里面。"
+      ],
+      [
+       "Tu m’intrigues, il va falloir que je la découvre à mon tour.",
+       "You have made me curious, I will have to discover it myself.",
+       "Du machst mich neugierig, die muss ich auch entdecken.",
+       "你勾起了我的好奇心，我也得去看看。"
+      ],
+      [
+       "Et chacun retient autre chose, c’est ce qui m’amuse.",
+       "And everybody remembers something different, that is what I find fun.",
+       "Und jeder behält etwas anderes, das finde ich lustig.",
+       "每个人记住的都不一样，这点真有意思。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Tu l’as fait découvrir à quelqu’un ?",
+       "Have you introduced anybody to it?",
+       "Hast du sie jemandem weitererzählt?",
+       "你推荐给别人过吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Quelqu’un d’autre la connaît grâce à toi ?",
+       "Does somebody else know it because of you?",
+       "Kennt sie noch jemand durch dich?",
+       "还有别人因为你知道了它吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, à mes amis",
+        "oui, à ma famille",
+        "oui, à mon ami",
+        "oui, à ma sœur",
+        "oui, à mes collègues",
+        "oui, plusieurs fois",
+        "oui, à ma copine",
+        "oui, à mon frère",
+        "oui, à tout le monde",
+        "oui, à une amie",
+        "oui, j'en parle souvent"
+       ],
+       "react": [
+        [
+         "C’est toujours un petit risque : et si l’autre n’aime pas…",
+         "It is always a small risk: what if the other person does not like it...",
+         "Das ist immer ein kleines Risiko: wenn es dem anderen nicht gefällt …",
+         "总有点冒险：万一对方不喜欢呢……"
+        ]
+       ],
+       "next": "s3",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas encore",
+        "personne",
+        "non, pas vraiment",
+        "non, jamais",
+        "non, je la garde pour moi",
+        "non, pas à voix haute",
+        "non, personne ne la connaît",
+        "non, pas encore à quelqu'un",
+        "je ne sais pas comment",
+        "non, mais j'aimerais"
+       ],
+       "react": [
+        [
+         "Alors, j’ai de la chance, je suis dans la confidence !",
+         "Then I am lucky, I am in on the secret!",
+         "Dann habe ich Glück und bin eingeweiht!",
+         "那我真幸运，知道了你的秘密！"
+        ]
+       ],
+       "next": "s3",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "person"
+     ],
+     "back": [
+      [
+       "J’ai prêté le livre à ma sœur Léa. Elle m’a appelée à six heures du matin pour en parler !",
+       "I lent the book to my sister Léa. She rang me at six in the morning to talk about it!",
+       "Ich habe das Buch meiner Schwester Léa geliehen. Sie hat mich um sechs Uhr morgens angerufen, um darüber zu reden!",
+       "我把书借给妹妹蕾雅，她早上六点就打电话来跟我聊！"
+      ]
+     ],
+     "taken": [
+      [
+       "Une histoire comme ça, c’est encore mieux quand on peut en parler.",
+       "A story like that is even better when you can talk about it.",
+       "So eine Geschichte ist noch schöner, wenn man darüber reden kann.",
+       "这样的故事，有人一起聊就更好了。"
+      ],
+      [
+       "Moi, j’en parle à tout le monde, Inès n’en peut plus !",
+       "I tell everybody about it, Inès cannot stand it any more!",
+       "Ich erzähle allen davon, Inès kann es nicht mehr hören!",
+       "我逢人就讲，伊内丝都听烦了！"
+      ],
+      [
+       "Il faut trouver la bonne personne et le bon moment, c’est vrai.",
+       "You need the right person and the right moment, true.",
+       "Stimmt, man braucht die richtige Person und den richtigen Moment.",
+       "是啊，得找对人、找对时候。"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et si tu pouvais changer la fin, tu le ferais ?",
+       "And if you could change the ending, would you?",
+       "Und wenn du das Ende ändern könntest, würdest du es tun?",
+       "如果能改结局，你会改吗？"
+      ]
+     ],
+     "again": [
+      [
+       "La fin te plaît, ou tu en écrirais une autre ?",
+       "Do you like the ending, or would you write another one?",
+       "Gefällt dir das Ende, oder würdest du ein anderes schreiben?",
+       "你喜欢这个结局，还是想另写一个？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, elle est trop triste",
+        "oui, un peu",
+        "oui, bien sûr",
+        "je changerais la fin",
+        "oui, je voudrais une fin heureuse",
+        "oui, le héros reste en vie",
+        "peut-être",
+        "oui, la fin est triste",
+        "oui, ils se marient"
+       ],
+       "react": [
+        [
+         "Ah, j’aimerais bien lire ta version !",
+         "Ah, I would love to read your version!",
+         "Ah, deine Version würde ich gern lesen!",
+         "啊，我真想读读你的版本！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, elle est parfaite",
+        "non, jamais",
+        "non, j'aime la fin",
+        "la fin est belle",
+        "non, elle est bien comme ça",
+        "pas du tout",
+        "non, c'est la meilleure fin",
+        "je ne changerais rien",
+        "non, la fin est importante"
+       ],
+       "react": [
+        [
+         "Tu as raison, si on touche à la fin, tout s’écroule.",
+         "You are right, if you touch the ending, everything falls apart.",
+         "Recht hast du, wenn man am Ende etwas ändert, bricht alles zusammen.",
+         "你说得对，一动结局，整个故事就垮了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "Moi, la dame du train, je la ferais descendre, et il y aurait quelqu’un sur le quai.",
+       "I would have the lady get off the train, and there would be somebody on the platform.",
+       "Ich würde die Frau aussteigen lassen, und auf dem Bahnsteig würde jemand warten.",
+       "我会让火车上那位女士下车，站台上有人在等她。"
+      ]
+     ],
+     "taken": [
+      [
+       "On pourrait écrire la suite tous les deux !",
+       "We could write the sequel together!",
+       "Wir könnten zusammen die Fortsetzung schreiben!",
+       "我们可以一起写续集！"
+      ],
+      [
+       "Avec un livre, le mieux, c’est qu’on peut imaginer la suite.",
+       "The best thing about a book is that you can imagine what comes next.",
+       "Das Beste an einem Buch ist, dass man sich ausmalen kann, wie es weitergeht.",
+       "书最好的地方，就是可以想象后来的事。"
+      ],
+      [
+       "Bon, tu m’as convaincue, je veux connaître cette histoire.",
+       "Right, you have convinced me, I want to know this story.",
+       "Gut, du hast mich überzeugt, ich will die Geschichte kennenlernen.",
+       "好，你说服我了，我要去了解这个故事。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "film-ou-livre",
+   "level": "B1",
+   "title": [
+    "Le film ou le livre",
+    "The film or the book",
+    "Der Film oder das Buch",
+    "电影还是书"
+   ],
+   "opener": {
+    "examples": [
+     "j'ai vu le film mais pas lu le livre",
+     "j'ai lu le livre avant le film",
+     "je préfère le livre au film",
+     "je préfère les films aux livres",
+     "j'aime comparer un livre et son film",
+     "le film est différent du livre",
+     "j'ai lu un livre, puis j'ai vu le film",
+     "le livre est plus long que le film",
+     "un film adapté d'un livre est souvent plus court",
+     "je compare souvent le film et le livre",
+     "j'ai lu le livre et j'ai vu le film",
+     "j'ai déjà lu le livre et vu le film"
+    ],
+    "react": [
+     [
+      "Ah, on peut en discuter toute la nuit, de ça !",
+      "Ah, you can argue about that all night!",
+      "Ah, darüber kann man die ganze Nacht diskutieren!",
+      "啊，这个能聊一整夜！"
+     ]
+    ],
+    "next": "s1",
+    "reactNeg": [
+     [
+      "On parlera d’autre chose, alors !",
+      "We will talk about something else, then!",
+      "Dann reden wir über etwas anderes!",
+      "那我们聊点别的！"
+     ]
+    ],
+    "keys": [
+     [
+      "livre",
+      "livres"
+     ],
+     [
+      "film",
+      "films"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Hm, je ne suis pas sûre de t’avoir bien compris.",
+     "Hm, I am not sure I understood you well.",
+     "Hm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Tu dis « {word} », mais je n’ai pas bien saisi.",
+     "You say \"{word}\", but I did not quite get it.",
+     "Du sagst „{word}“, aber ich habe es nicht ganz verstanden.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Pardon, il y a un mot qui m’a échappé.",
+     "Sorry, a word got away from me.",
+     "Entschuldige, mir ist ein Wort entgangen.",
+     "抱歉，有个词我没听明白。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "Un film t’a déjà gâché un livre ?",
+       "Has a film ever spoilt a book for you?",
+       "Hat dir ein Film schon mal ein Buch verdorben?",
+       "有没有哪部电影毁了你喜欢的书？"
+      ]
+     ],
+     "again": [
+      [
+       "Après le livre, le film te déçoit, en général ?",
+       "After the book, does the film usually disappoint you?",
+       "Enttäuscht dich der Film nach dem Buch meistens?",
+       "看过书之后，电影一般会让你失望吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, souvent",
+        "oui, une fois",
+        "souvent",
+        "toujours",
+        "oui, le livre était mieux",
+        "oui, c'était nul",
+        "oui, le film était mauvais",
+        "parfois",
+        "oui, plusieurs fois",
+        "oui, malheureusement",
+        "oui, le film était nul",
+        "oui, j'étais déçu"
+       ],
+       "react": [
+        [
+         "Et on sort du cinéma en râlant pendant une heure !",
+         "And you leave the cinema grumbling for an hour!",
+         "Und dann meckert man nach dem Kino eine Stunde lang!",
+         "走出影院还要抱怨一个小时！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "non, jamais",
+        "jamais",
+        "pas vraiment",
+        "non, j'aime les deux",
+        "rarement",
+        "non, c'est différent",
+        "les deux sont bien",
+        "non, le film était bien",
+        "non, je préfère le film",
+        "pas du tout"
+       ],
+       "react": [
+        [
+         "Ah, tu sais profiter des deux, c’est une vraie qualité !",
+         "Ah, you know how to enjoy both, that is a real quality!",
+         "Ah, du kannst beides genießen, das ist eine echte Stärke!",
+         "啊，两样你都会欣赏，这真是优点！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Oh oui ! Une fois, l’héroïne était blonde. Dans ma tête, elle ne l’était pas du tout !",
+       "Oh yes! Once the heroine was blonde. In my head she was not blonde at all!",
+       "Oh ja! Einmal war die Heldin blond. In meinem Kopf war sie das überhaupt nicht!",
+       "有啊！有一次女主角是金发，在我脑海里她根本不是！"
+      ]
+     ],
+     "taken": [
+      [
+       "C’est difficile de faire tenir cinq cents pages en deux heures.",
+       "It is hard to fit five hundred pages into two hours.",
+       "Fünfhundert Seiten in zwei Stunden unterzubringen, ist schwer.",
+       "把五百页塞进两个小时，确实不容易。"
+      ],
+      [
+       "Il faudrait attendre un an entre les deux, pour bien faire !",
+       "You really ought to wait a year between the two!",
+       "Eigentlich müsste man ein Jahr dazwischen warten!",
+       "最好两者之间隔上一年！"
+      ],
+      [
+       "Moi, je préfère le livre, mais je vais voir le film quand même.",
+       "I prefer the book, but I go and see the film anyway.",
+       "Ich mag das Buch lieber, aber den Film schaue ich mir trotzdem an.",
+       "我更喜欢书，不过电影我还是会去看。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "Et qu’est-ce qui change le plus entre les deux, pour toi ?",
+       "And what changes most between the two, for you?",
+       "Und was ändert sich für dich am meisten zwischen den beiden?",
+       "你觉得两者之间差别最大的是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "C’est plutôt la fin, les personnages, ou les détails qui changent ?",
+       "Is it more the ending, the characters or the details that change?",
+       "Ändern sich eher das Ende, die Figuren oder die Details?",
+       "变的多是结局、人物，还是细节？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "people",
+       "examples": [
+        "les personnages",
+        "les acteurs",
+        "les visages",
+        "le héros",
+        "l'héroïne",
+        "les gens",
+        "le caractère des personnages",
+        "les dialogues",
+        "la voix",
+        "il manque des personnages",
+        "le héros est trop jeune",
+        "les personnages sont différents"
+       ],
+       "react": [
+        [
+         "Oui, un acteur, et le visage qu’on avait imaginé disparaît !",
+         "Yes, one actor, and the face you had imagined is gone!",
+         "Ja, ein Schauspieler, und das Gesicht, das man sich vorgestellt hat, ist weg!",
+         "对，演员一出现，自己想象的那张脸就没了！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "la fin",
+        "l'histoire",
+        "la fin est différente",
+        "le début",
+        "la fin change toujours",
+        "l'histoire est différente",
+        "la fin est plus heureuse",
+        "l'ordre des choses",
+        "le message"
+       ],
+       "react": [
+        [
+         "Ah, ça, je ne leur pardonne jamais !",
+         "Ah, that I never forgive them!",
+         "Ah, das verzeihe ich ihnen nie!",
+         "啊，这个我可绝不原谅！"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "details",
+       "examples": [
+        "les détails",
+        "il manque des choses",
+        "le film est trop court",
+        "le film est plus court",
+        "la longueur",
+        "les pensées",
+        "les descriptions",
+        "le temps",
+        "les petites scènes",
+        "le livre est plus long",
+        "il y a moins de détails"
+       ],
+       "react": [
+        [
+         "C’est ça, et souvent, ils coupent justement ma scène préférée.",
+         "Exactly, and they often cut my favourite scene of all things.",
+         "Genau, und oft schneiden sie ausgerechnet meine Lieblingsszene raus.",
+         "就是，而且常常偏偏剪掉我最喜欢的那段。"
+        ]
+       ],
+       "next": "s3"
+      },
+      {
+       "id": "mood",
+       "examples": [
+        "l'ambiance",
+        "la musique",
+        "les images",
+        "l'atmosphère",
+        "les couleurs",
+        "les paysages",
+        "les émotions",
+        "l'imagination",
+        "les lieux",
+        "les costumes"
+       ],
+       "react": [
+        [
+         "Oui, et là, parfois, c’est le film qui gagne, il faut l’avouer.",
+         "Yes, and there the film sometimes wins, I must admit.",
+         "Ja, und da gewinnt manchmal der Film, das muss man zugeben.",
+         "对，这方面有时电影更胜一筹，得承认。"
+        ]
+       ],
+       "next": "s3"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "J’en ai vu un où ils avaient changé toute la fin. J’ai failli me lever pour protester !",
+       "I saw one where they had changed the whole ending. I nearly got up to protest!",
+       "Ich habe mal einen gesehen, da war das ganze Ende anders. Fast wäre ich aufgestanden und hätte protestiert!",
+       "我看过一部，结局全改了，我差点站起来抗议！"
+      ]
+     ],
+     "taken": [
+      [
+       "Finalement, ce sont presque deux histoires différentes.",
+       "In the end they are almost two different stories.",
+       "Am Ende sind es fast zwei verschiedene Geschichten.",
+       "说到底，几乎是两个不同的故事。"
+      ],
+      [
+       "On devrait donner le choix entre plusieurs versions !",
+       "You should be able to choose between several versions!",
+       "Man müsste zwischen mehreren Fassungen wählen können!",
+       "真该出几个版本让人选！"
+      ],
+      [
+       "Tu as l’œil pour ces choses-là, je trouve !",
+       "You have an eye for these things, I think!",
+       "Du hast einen Blick für so was, finde ich!",
+       "我觉得你看这些很有眼光！"
+      ]
+     ]
+    },
+    {
+     "id": "s3",
+     "say": [
+      [
+       "Et quand tu lis, tu vois les scènes dans ta tête ?",
+       "And when you read, do you see the scenes in your head?",
+       "Und siehst du beim Lesen die Szenen im Kopf?",
+       "看书的时候，你脑海里会有画面吗？"
+      ]
+     ],
+     "again": [
+      [
+       "Pendant que tu lis, tu imagines les visages et les voix ?",
+       "While you read, do you imagine the faces and voices?",
+       "Stellst du dir beim Lesen die Gesichter und Stimmen vor?",
+       "看书时，你会想象人物的长相和声音吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "oui",
+        "oui, toujours",
+        "oui, bien sûr",
+        "oui, je vois tout",
+        "oui, comme un film",
+        "oui, surtout les visages",
+        "oui, un peu",
+        "oui, les voix aussi",
+        "parfois",
+        "oui, c'est pour ça que j'aime lire",
+        "oui, toujours, et les voix aussi"
+       ],
+       "react": [
+        [
+         "Alors, tu fais ton propre film, et sans payer de billet !",
+         "Then you make your own film, without buying a ticket!",
+         "Dann drehst du deinen eigenen Film, ganz ohne Eintrittskarte!",
+         "那你就是自己拍电影，还不用买票！"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "non",
+        "pas vraiment",
+        "non, jamais",
+        "non, je lis seulement les mots",
+        "pas du tout",
+        "non, c'est difficile",
+        "non, pas en français",
+        "rarement",
+        "non, je ne vois rien",
+        "non, je pense aux mots"
+       ],
+       "react": [
+        [
+         "Oh, il paraît que beaucoup de gens sont comme ça, et lisent avec autant de plaisir.",
+         "Oh, apparently many people are like that, and enjoy reading just as much.",
+         "Oh, das geht wohl vielen so, und sie lesen genauso gern.",
+         "哦，听说很多人都这样，照样读得很开心。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Moi, tout le monde a la voix de ma grand-mère Jeanne, même les méchants !",
+       "For me everybody has my grandmother Jeanne's voice, even the villains!",
+       "Bei mir haben alle die Stimme von Oma Jeanne, sogar die Bösewichte!",
+       "在我脑海里，所有人都是奶奶珍妮的声音，连坏人也是！"
+      ]
+     ],
+     "taken": [
+      [
+       "Chacun a son petit cinéma, et la séance est gratuite !",
+       "Everybody has their own little cinema, and it is free!",
+       "Jeder hat sein eigenes kleines Kino, und der Eintritt ist frei!",
+       "每个人都有自己的小影院，而且免费！"
+      ],
+      [
+       "C’est pour ça qu’on ne sera jamais d’accord sur les acteurs !",
+       "That is why we will never agree on the actors!",
+       "Deshalb werden wir uns über die Schauspieler nie einig!",
+       "所以大家对演员永远没法意见一致！"
+      ],
+      [
+       "Ça me donne envie de relire un vieux roman ce week-end.",
+       "That makes me want to reread an old novel this weekend.",
+       "Da möchte ich dieses Wochenende einen alten Roman noch mal lesen.",
+       "说得我这周末想重读一本老小说了。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

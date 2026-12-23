@@ -29,6 +29,18 @@ describe('rotateContext (§5)', () => {
     expect(rotateContext(base({ contexts: cs, facet: 'R', slang: 'off' }))).toBeNull();
     expect(rotateContext(base({ contexts: cs, facet: 'R', slang: 'off', unit: { id: 'u', register: 'slang' } }))!.id).toBe('s');
   });
+  it('avoidIds (ADR-0064 "Practise these") never returns an avoided context and never relaxes; avoidId still relaxes', () => {
+    const cs = ['a', 'b', 'c'].map((id) => ctx(id));
+    for (let i = 0; i < 20; i++) expect(rotateContext(base({ contexts: cs, avoidIds: ['a', 'b'], rng: seededRng(i) }))!.id).toBe('c');
+    expect(rotateContext(base({ contexts: cs, avoidIds: ['a', 'b', 'c'] }))).toBeNull();
+    expect(rotateContext(base({ contexts: [ctx('a')], avoidId: 'a' }))!.id).toBe('a');
+  });
+  it('ADR-0088 on-ramp: only sentences of ≤ maxTokens when one exists, else the shortest', () => {
+    const cs = [ctx('long', { text: 'uno dos tres cuatro cinco seis siete ocho nueve diez' }), ctx('mid', { text: 'uno dos tres cuatro cinco' }), ctx('tiny', { text: 'uno dos' })];
+    const tokens = (t: string) => t.split(' ').length;
+    for (let i = 0; i < 20; i++) expect(['mid', 'tiny']).toContain(rotateContext(base({ contexts: cs, maxTokens: 6, tokens, rng: seededRng(i) }))!.id);
+    for (let i = 0; i < 10; i++) expect(rotateContext(base({ contexts: [cs[0]!, cs[1]!], maxTokens: 3, tokens, rng: seededRng(i) }))!.id).toBe('mid');
+  });
   it('vulgar contexts are never used for production', () => {
     const cs = [ctx('v', { register: 'vulgar' })];
     expect(rotateContext(base({ contexts: cs, facet: 'S', slang: 'on', ownRegisterSuccesses: 9, unit: { id: 'u', register: 'vulgar' } }))).toBeNull();

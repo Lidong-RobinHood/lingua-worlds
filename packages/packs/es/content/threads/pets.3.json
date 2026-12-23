@@ -1,0 +1,818 @@
+{
+ "version": 1,
+ "topic": "pets",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "animal-vecino",
+   "level": "B1",
+   "title": [
+    "El animal de un vecino",
+    "A neighbour's animal",
+    "Das Tier eines Nachbarn",
+    "邻居家的动物"
+   ],
+   "opener": {
+    "examples": [
+     "el perro de mi vecino ladra mucho",
+     "el gato de mi vecina entra en mi casa",
+     "mi vecino tiene un loro",
+     "el gato del vecino duerme en mi terraza",
+     "mi vecina tiene tres perros",
+     "el perro de los vecinos es muy simpático",
+     "en mi barrio hay un gallo que canta",
+     "el perro de arriba ladra por la noche",
+     "cuido el gato de mi vecina",
+     "mi vecino tiene gallinas"
+    ],
+    "react": [
+     [
+      "Conozco el caso. Bigotes ha dormido en mi jersey nuevo antes que yo.",
+      "I know the feeling. Bigotes slept on my new jumper before I did.",
+      "Den Fall kenne ich. Bigotes hat vor mir auf meinem neuen Pulli geschlafen.",
+      "我懂。我的新毛衣，“胡须”比我先睡在上面。"
+     ],
+     [
+      "¡Los animales ajenos! Toda la gracia y ninguna factura del veterinario.",
+      "Other people's animals! All the fun and no vet bill.",
+      "Fremde Tiere! Der ganze Spaß und keine Tierarztrechnung.",
+      "别人家的动物！只有乐趣，不用付兽医账单。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "vecino",
+      "vecina",
+      "vecinos",
+      "vecinas",
+      "arriba",
+      "lado",
+      "barrio",
+      "edificio"
+     ],
+     [
+      "gato",
+      "perro",
+      "loro",
+      "gallo",
+      "gallinas",
+      "animal",
+      "ladra",
+      "perra",
+      "gata"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues la escalera de Pilar te parecería un circo.",
+      "Then Pilar's staircase would look like a circus to you.",
+      "Dann käme dir Pilars Treppenhaus wie ein Zirkus vor.",
+      "那皮拉尔那楼道在你看来就是马戏团。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y a ti te molesta o te hace gracia?",
+       "And does it bother you or amuse you?",
+       "Und stört es dich oder findest du es lustig?",
+       "你觉得烦还是觉得有趣？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo lo llevas tú?",
+       "How do you deal with it?",
+       "Wie kommst du damit zurecht?",
+       "你怎么看这事？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fun",
+       "examples": [
+        "me hace gracia",
+        "me gusta",
+        "me encanta",
+        "no me molesta",
+        "me divierte",
+        "es muy gracioso",
+        "me alegra el día",
+        "lo quiero mucho",
+        "me cae bien"
+       ],
+       "react": [
+        [
+         "Ya eres medio de la familia, solo que el animal lo decidió sin avisarte.",
+         "You are half family now, only the animal decided without telling you.",
+         "Du gehörst schon halb zur Familie, nur hat das Tier es ohne dich entschieden.",
+         "你已经算半个家人了，只不过是动物自己决定的，没通知你。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "bother",
+       "examples": [
+        "me molesta",
+        "me molesta un poco",
+        "sí, me molesta mucho",
+        "hace mucho ruido",
+        "no me deja dormir",
+        "es horrible",
+        "me despierta",
+        "me da rabia",
+        "es un pesado"
+       ],
+       "react": [
+        [
+         "Lo peor es que a las siete de la mañana no puedes discutir con un animal.",
+         "The worst part is that you cannot argue with an animal at seven in the morning.",
+         "Das Schlimmste: Um sieben Uhr morgens kann man mit einem Tier nicht diskutieren.",
+         "最糟的是早上七点你没法跟动物讲理。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "both",
+       "examples": [
+        "las dos cosas",
+        "depende",
+        "depende de la hora",
+        "a veces me molesta",
+        "de día no, de noche sí",
+        "ya me acostumbré",
+        "me da igual",
+        "estoy acostumbrado",
+        "estoy acostumbrada"
+       ],
+       "react": [
+        [
+         "Como cualquier vecino, entonces. De día se saluda y de noche se suspira.",
+         "Like any neighbour, then. By day you say hello and by night you sigh.",
+         "Also wie jeder Nachbar. Tagsüber grüßt man, nachts seufzt man.",
+         "那就跟普通邻居一样，白天打招呼，夜里叹气。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces te tiene en estudio, y tú a él.",
+         "Then he is studying you, and you him.",
+         "Dann beobachtet es dich, und du beobachtest es.",
+         "那就是你俩还在互相观察。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "Yo protesto mucho, y luego compro atún para él.",
+       "I complain a lot, and then I buy him tuna.",
+       "Ich beschwere mich viel und kaufe ihm dann Thunfisch.",
+       "我嘴上抱怨个不停，然后给它买金枪鱼。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Pilar siempre dice que el suyo no sale de casa. Yo no digo nada.",
+       "Pilar always says hers never leaves home. I say nothing.",
+       "Pilar sagt immer, ihrer geht nie raus. Ich sage nichts.",
+       "皮拉尔总说她的猫不出门，我什么也不说。"
+      ],
+      [
+       "Yo tengo una teoría: ellos creen que los animales del edificio somos nosotros.",
+       "I have a theory: they think we are the animals of the building.",
+       "Ich habe eine Theorie: Sie denken, die Tiere im Haus sind wir.",
+       "我有个理论：它们觉得我们才是楼里的动物。"
+      ],
+      [
+       "Con eso tienes tema en la escalera para todo el año.",
+       "With that you have something to talk about on the stairs all year.",
+       "Damit hast du im Treppenhaus Gesprächsstoff fürs ganze Jahr.",
+       "光这个就够你在楼道里聊一整年。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y le dices algo cuando os encontráis?",
+       "And do you say anything to it when you meet?",
+       "Und sagst du etwas zu ihm, wenn ihr euch begegnet?",
+       "遇见它时你会跟它说话吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Le hablas como a una persona?",
+       "Do you talk to it like a person?",
+       "Redest du mit ihm wie mit einem Menschen?",
+       "你像对人一样跟它说话吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "sí, le saludo",
+        "le digo hola",
+        "sí, le cuento mi día",
+        "hablo mucho con él",
+        "sí, le doy comida",
+        "claro",
+        "sí, como a un bebé"
+       ],
+       "react": [
+        [
+         "Y seguro que en voz más dulce que a la gente. Nos pasa a todos.",
+         "And surely in a sweeter voice than with people. It happens to us all.",
+         "Und bestimmt mit süßerer Stimme als bei Menschen. Geht uns allen so.",
+         "语气肯定比对人还温柔。大家都这样。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nada",
+        "no, solo lo miro",
+        "nada",
+        "no hablo con animales",
+        "no, me da vergüenza",
+        "no, está lejos",
+        "no me acerco",
+        "nunca"
+       ],
+       "react": [
+        [
+         "Él tampoco te dice nada, así que estáis en igualdad de condiciones.",
+         "He says nothing to you either, so you are on equal terms.",
+         "Es sagt dir ja auch nichts, also seid ihr quitt.",
+         "它也什么都没跟你说，你们很公平。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "angry",
+       "examples": [
+        "le digo que se calle",
+        "que se calle",
+        "cállate",
+        "le digo que pare",
+        "silencio, por favor",
+        "le pido que se vaya",
+        "fuera de aquí",
+        "vete a tu casa"
+       ],
+       "react": [
+        [
+         "¡Y te mira como si la visita fueras tú!",
+         "And he looks at you as if you were the guest!",
+         "Und es schaut dich an, als wärst du der Gast!",
+         "它看你的眼神，好像你才是客人！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Dile algo la próxima vez. Contestan mejor de lo que parece.",
+         "Say something next time. They answer better than you would think.",
+         "Sag nächstes Mal etwas. Sie antworten besser, als man denkt.",
+         "下次跟它说点什么吧，它们回应得比想象中好。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "yesno"
+     ],
+     "back": [
+      [
+       "Le leo los titulares del día. Cierra los ojos en la sección de deportes.",
+       "I read him the day's headlines. He closes his eyes at the sports section.",
+       "Ich lese ihm die Schlagzeilen vor. Beim Sportteil macht er die Augen zu.",
+       "我给它念当天的标题，念到体育版它就闭上眼。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "A veces pienso que en mi edificio el más educado es el gato.",
+       "Sometimes I think the most polite one in my building is the cat.",
+       "Manchmal denke ich, der Höflichste in meinem Haus ist der Kater.",
+       "有时我觉得我们楼里最有礼貌的是那只猫。"
+      ],
+      [
+       "Pilar me oyó hablar con el suyo y contestó ella desde abajo.",
+       "Pilar heard me talking to hers and answered from downstairs herself.",
+       "Pilar hörte mich mit ihrem reden und antwortete selbst von unten.",
+       "皮拉尔听见我跟她的猫聊天，自己在楼下答了话。"
+      ],
+      [
+       "Todo eso él se lo cuenta luego a los demás del tejado, no lo dudes.",
+       "He tells all of that to the others on the roof later, no doubt.",
+       "Das erzählt es später alles den anderen auf dem Dach, ganz bestimmt.",
+       "这些事它回头都会讲给屋顶上的伙伴听，别怀疑。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animales-zoo",
+   "level": "B1",
+   "title": [
+    "Animales de cerca",
+    "Animals up close",
+    "Tiere aus der Nähe",
+    "近距离看动物"
+   ],
+   "opener": {
+    "examples": [
+     "ayer fui al zoo",
+     "el fin de semana pasado fui al zoológico",
+     "el año pasado vi elefantes en un safari",
+     "fui al acuario con mis hijos",
+     "el verano pasado vi delfines en el mar",
+     "la semana pasada fuimos a una granja",
+     "ayer visité el acuario",
+     "fuimos al zoológico con el colegio",
+     "el mes pasado vi ballenas",
+     "ayer vi jirafas en el zoo"
+    ],
+    "react": [
+     [
+      "Mi padre pasó una mañana entera delante de los monos. Dice que reconoció a un primo.",
+      "My father spent a whole morning in front of the monkeys. He says he recognised a cousin.",
+      "Mein Vater stand einen ganzen Morgen vor den Affen. Er sagt, er habe einen Cousin erkannt.",
+      "我爸在猴子前面站了一上午，说认出了一个表亲。"
+     ],
+     [
+      "¡Qué bueno! Yo ahí vuelvo a tener ocho años y las rodillas pegadas al cristal.",
+      "How nice! There I am eight again, with my knees against the glass.",
+      "Wie schön! Da bin ich wieder acht und drücke die Knie ans Glas.",
+      "真好！到了那儿我又变回八岁，膝盖贴着玻璃。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "zoo",
+      "zoologico",
+      "acuario",
+      "safari",
+      "granja",
+      "delfines",
+      "ballenas",
+      "elefantes",
+      "monos",
+      "jirafas"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Bueno, los documentales también valen, y no hay cola.",
+      "Well, documentaries are fine too, and there is no queue.",
+      "Na ja, Dokus gehen auch, und da steht man nicht an.",
+      "好吧，看纪录片也行，还不用排队。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Qué animal te dejó con la boca abierta?",
+       "Which animal amazed you most?",
+       "Bei welchem Tier ist dir der Mund offen geblieben?",
+       "哪种动物让你看得张大了嘴？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cuál te gustó más?",
+       "Which one did you like most?",
+       "Welches hat dir am besten gefallen?",
+       "你最喜欢哪一种？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "big",
+       "examples": [
+        "los elefantes",
+        "el elefante",
+        "las jirafas",
+        "una jirafa",
+        "las ballenas",
+        "los leones",
+        "el león",
+        "los osos",
+        "el tigre",
+        "los gorilas",
+        "el rinoceronte"
+       ],
+       "react": [
+        [
+         "Uno los ve en fotos toda la vida, y luego resulta que respiran. Impresiona.",
+         "You see them in photos all your life, and then it turns out they breathe. It is impressive.",
+         "Man sieht sie ein Leben lang auf Fotos, und dann atmen sie plötzlich. Das beeindruckt.",
+         "照片上看了一辈子，真见到才发现它们在呼吸。真震撼。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "sea",
+       "examples": [
+        "los delfines",
+        "los tiburones",
+        "las medusas",
+        "los peces",
+        "los pingüinos",
+        "las tortugas",
+        "los pulpos",
+        "las focas",
+        "el pulpo",
+        "los caballitos de mar"
+       ],
+       "react": [
+        [
+         "Debajo del agua todo va más despacio. Yo saldría de allí hablando bajito.",
+         "Under water everything is slower. I would leave there speaking softly.",
+         "Unter Wasser geht alles langsamer. Ich käme dort leise sprechend raus.",
+         "水下一切都慢下来，我从那儿出来说话都会小声。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "funny",
+       "examples": [
+        "los monos",
+        "las cabras",
+        "una cabra",
+        "los cerdos",
+        "las gallinas",
+        "los patos",
+        "las vacas",
+        "un burro",
+        "las ovejas",
+        "los conejos",
+        "las llamas"
+       ],
+       "react": [
+        [
+         "¡Esos tienen más carácter que muchos clientes de la tienda!",
+         "Those have more character than many customers in the shop!",
+         "Die haben mehr Charakter als viele Kunden im Laden!",
+         "它们比店里好多客人还有个性！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "rare",
+       "examples": [
+        "las serpientes",
+        "una serpiente",
+        "los búhos",
+        "el camaleón",
+        "los loros",
+        "las arañas",
+        "las mariposas",
+        "el cocodrilo",
+        "los flamencos",
+        "el águila"
+       ],
+       "react": [
+        [
+         "Elegante y raro a la vez. Parecen dibujados por alguien con mucho tiempo libre.",
+         "Elegant and strange at once. They look drawn by someone with lots of free time.",
+         "Elegant und seltsam zugleich. Wie gezeichnet von jemandem mit viel Freizeit.",
+         "又优雅又奇特，像是某个闲人慢慢画出来的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Había demasiados, y todos querían ser el protagonista.",
+         "There were too many, and they all wanted to be the star.",
+         "Es waren zu viele, und alle wollten der Star sein.",
+         "太多了，个个都想当主角。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "A mí, las medusas. Media hora mirando algo sin cabeza ni prisa.",
+       "The jellyfish, for me. Half an hour watching something with no head and no hurry.",
+       "Bei mir die Quallen. Eine halbe Stunde etwas ohne Kopf und ohne Eile anschauen.",
+       "我是水母。盯着没脑袋也不着急的东西看了半小时。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo le habría puesto nombre en el primer minuto. Es más fuerte que yo.",
+       "I would have named it within a minute. I cannot help it.",
+       "Ich hätte ihm in der ersten Minute einen Namen gegeben. Ich kann nicht anders.",
+       "我第一分钟就会给它取名字，忍不住的。"
+      ],
+      [
+       "Hay animales que te miran y te hacen sentir mal vestida.",
+       "Some animals look at you and make you feel badly dressed.",
+       "Manche Tiere schauen dich an, und du fühlst dich schlecht angezogen.",
+       "有些动物看你一眼，你就觉得自己穿得不好。"
+      ],
+      [
+       "Eso no se ve desde mi balcón, desde luego.",
+       "You certainly do not see that from my balcony.",
+       "Von meinem Balkon aus sieht man das jedenfalls nicht.",
+       "从我家阳台肯定看不到这个。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y qué hacía cuando lo viste?",
+       "And what was it doing when you saw it?",
+       "Und was machte es, als du es gesehen hast?",
+       "你看到它时，它在做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Estaba durmiendo o hacía algo divertido?",
+       "Was it sleeping or doing something funny?",
+       "Schlief es oder machte es etwas Lustiges?",
+       "它在睡觉还是在做什么好玩的事？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "sleep",
+       "examples": [
+        "dormía",
+        "estaba durmiendo",
+        "nada",
+        "no hacía nada",
+        "dormía todo el rato",
+        "descansaba",
+        "estaba tumbado",
+        "dormir",
+        "estaba escondido",
+        "no se movía"
+       ],
+       "react": [
+        [
+         "Pagas la entrada y él está en su siesta. Un animal muy español.",
+         "You pay for the ticket and he is having his nap. A very Spanish animal.",
+         "Man zahlt Eintritt, und es hält Siesta. Ein sehr spanisches Tier.",
+         "买了票，它却在睡午觉。真是只西班牙式的动物。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "eat",
+       "examples": [
+        "comía",
+        "estaba comiendo",
+        "comía hojas",
+        "comía fruta",
+        "bebía agua",
+        "comía sin parar",
+        "pedía comida",
+        "estaba comiendo hierba",
+        "me quitó el bocadillo"
+       ],
+       "react": [
+        [
+         "Verlos comer con esas ganas da hambre. Yo acabaría en la cafetería.",
+         "Watching them eat like that makes you hungry. I would end up in the café.",
+         "Wenn man sie so fressen sieht, bekommt man Hunger. Ich würde im Café landen.",
+         "看它们吃得那么香，自己也饿了，我最后准会去咖啡馆。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "play",
+       "examples": [
+        "jugaba",
+        "nadaba",
+        "saltaba",
+        "corría",
+        "jugaba con otro",
+        "nadaba muy rápido",
+        "volaba",
+        "hacía ruidos",
+        "estaba jugando",
+        "saltaban fuera del agua",
+        "bailaba"
+       ],
+       "react": [
+        [
+         "¡Espectáculo completo! Se nota que sabía que tenía público.",
+         "A full show! It clearly knew it had an audience.",
+         "Die volle Show! Es wusste offenbar, dass es Publikum hat.",
+         "全套表演！看得出它知道有观众。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "look",
+       "examples": [
+        "me miraba",
+        "nos miraba",
+        "miraba a la gente",
+        "me miraba fijamente",
+        "estaba mirando",
+        "me siguió con los ojos",
+        "cuidaba a su bebé",
+        "estaba con su cría",
+        "caminaba"
+       ],
+       "react": [
+        [
+         "Ese rato cruzando miradas vale más que todas las fotos del día.",
+         "That moment of looking at each other is worth more than all the day's photos.",
+         "So ein Blickwechsel ist mehr wert als alle Fotos des Tages.",
+         "那样对视的一刻，比一整天的照片都珍贵。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Con tanta gente delante, normal. Yo solo veo siempre mochilas.",
+         "With so many people in front, no wonder. I only ever see backpacks.",
+         "Bei so vielen Leuten davor kein Wunder. Ich sehe immer nur Rucksäcke.",
+         "前面人太多，正常。我每次只看得到背包。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "La mía subía y bajaba, como yo buscando las llaves.",
+       "Mine was going up and down, like me looking for my keys.",
+       "Meine ging rauf und runter, wie ich, wenn ich die Schlüssel suche.",
+       "我那只上上下下的，像我在找钥匙。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Seguro que él también contó algo de ti esa noche.",
+       "It surely told a story about you that night too.",
+       "Bestimmt hat es an dem Abend auch etwas über dich erzählt.",
+       "那天晚上它肯定也讲了你的故事。"
+      ],
+      [
+       "Mi hermana, mientras tanto, estaría leyendo todos los carteles.",
+       "Meanwhile my sister would be reading every sign.",
+       "Meine Schwester hätte inzwischen alle Schilder gelesen.",
+       "这时候我姐会把所有牌子都读一遍。"
+      ],
+      [
+       "Volvería contigo mañana mismo, con bocadillos para los dos.",
+       "I would go back with you tomorrow, with sandwiches for both of us.",
+       "Ich würde gleich morgen mit dir hingehen, mit Broten für uns zwei.",
+       "我明天就想跟你再去一次，带两个人的三明治。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

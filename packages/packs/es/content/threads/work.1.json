@@ -1,0 +1,1035 @@
+{
+ "version": 1,
+ "topic": "work",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "mi-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "Mi trabajo",
+    "My job",
+    "Meine Arbeit",
+    "我的工作"
+   ],
+   "opener": {
+    "examples": [
+     "trabajo en una oficina",
+     "soy profesor",
+     "soy enfermera",
+     "trabajo en un banco",
+     "trabajo en una tienda",
+     "soy ingeniero",
+     "trabajo en un restaurante",
+     "trabajo con ordenadores",
+     "trabajo con niños",
+     "soy camarero",
+     "soy profesora de inglés",
+     "no trabajo ahora",
+     "trabajo en una empresa pequeña"
+    ],
+    "react": [
+     [
+      "¡Anda! Yo trabajo en una librería pequeña.",
+      "Oh! I work in a small bookshop.",
+      "Ach! Ich arbeite in einer kleinen Buchhandlung.",
+      "哎！我在一家小书店工作。"
+     ],
+     [
+      "¡Mira! Yo vendo libros. Y leo mucho, claro.",
+      "Look at that! I sell books. And I read a lot, of course.",
+      "Sieh an! Ich verkaufe Bücher. Und ich lese viel, klar.",
+      "瞧！我卖书。当然也看很多书。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "trabajo",
+      "trabajar",
+      "profesor",
+      "profesora",
+      "enfermera",
+      "enfermero",
+      "ingeniero",
+      "ingeniera",
+      "camarero",
+      "camarera",
+      "medico",
+      "oficina",
+      "banco",
+      "tienda",
+      "empresa",
+      "restaurante",
+      "hospital",
+      "escuela"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ah, vale. Entonces tienes más tiempo para ti.",
+      "Ah, okay. Then you have more time for yourself.",
+      "Ah, okay. Dann hast du mehr Zeit für dich.",
+      "哦，这样。那你有更多自己的时间。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Te gusta lo que haces?",
+       "Do you like what you do?",
+       "Gefällt dir, was du machst?",
+       "你喜欢你做的事吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Haces algo que te gusta?",
+       "Do you do something you like?",
+       "Machst du etwas, das dir gefällt?",
+       "你做的是喜欢的事吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "me encanta",
+        "sí, bastante",
+        "claro",
+        "me gusta mucho",
+        "sí, es interesante",
+        "sí, me gusta"
+       ],
+       "react": [
+        [
+         "¡Qué alegría! Yo también voy contenta a la librería.",
+         "How nice to hear! I also go to the bookshop happy.",
+         "Das freut mich! Ich gehe auch gern in die Buchhandlung.",
+         "真为你高兴！我也很乐意去书店上班。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "soso",
+       "answer": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "regular",
+        "más o menos",
+        "no, es aburrido",
+        "no me gusta",
+        "no, estoy cansado",
+        "es duro"
+       ],
+       "react": [
+        [
+         "Vaya. Bueno, siempre hay un café y un viernes.",
+         "Oh. Well, there is always a coffee and a Friday.",
+         "Schade. Na ja, es gibt immer einen Kaffee und einen Freitag.",
+         "哎呀。好在总有咖啡和星期五。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Hay días de todo, eso es verdad.",
+         "There are all kinds of days, that is true.",
+         "Es gibt solche und solche Tage, das stimmt.",
+         "确实，什么样的日子都有。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "A mí me gusta mucho mi trabajo. Los lunes, un poco menos.",
+       "I like my job a lot. On Mondays, a little less.",
+       "Ich mag meine Arbeit sehr. Montags etwas weniger.",
+       "我很喜欢我的工作。星期一就稍微差一点。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo tengo días buenos y días con muchas cajas.",
+       "I have good days and days with a lot of boxes.",
+       "Ich habe gute Tage und Tage mit vielen Kisten.",
+       "我有好日子，也有箱子特别多的日子。"
+      ],
+      [
+       "Ya. A mí me gusta hablar con la gente que lee.",
+       "Right. I like talking to people who read.",
+       "Ja. Ich rede gern mit Leuten, die lesen.",
+       "嗯。我喜欢跟爱看书的人聊天。"
+      ],
+      [
+       "Mi jefe dice que trabajar cansa. ¡Y se sienta!",
+       "My boss says work is tiring. And he sits down!",
+       "Mein Chef sagt, Arbeit macht müde. Und setzt sich hin!",
+       "我老板说工作很累。说完就坐下了！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Cuál es el mejor momento de tu día?",
+       "What is the best moment of your day?",
+       "Was ist der beste Moment deines Tages?",
+       "你一天中最美好的时刻是什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué momento del día prefieres?",
+       "Which moment of the day do you prefer?",
+       "Welcher Moment des Tages ist dir am liebsten?",
+       "你一天中最喜欢哪个时刻？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "morning",
+       "examples": [
+        "por la mañana",
+        "el café",
+        "la mañana",
+        "el desayuno",
+        "empezar",
+        "cuando llego",
+        "temprano",
+        "el principio del día"
+       ],
+       "react": [
+        [
+         "¡Como yo! Sin café no abro ni una caja.",
+         "Like me! Without coffee I do not open a single box.",
+         "Wie ich! Ohne Kaffee mache ich keine Kiste auf.",
+         "跟我一样！没喝咖啡我一个箱子都不开。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "lunch",
+       "examples": [
+        "la comida",
+        "el almuerzo",
+        "la hora de comer",
+        "el descanso",
+        "a mediodía",
+        "el café de la tarde",
+        "la pausa",
+        "cuando como"
+       ],
+       "react": [
+        [
+         "¡Claro! A la una yo solo pienso en mi bocadillo.",
+         "Of course! At one I only think about my sandwich.",
+         "Klar! Um eins denke ich nur an mein belegtes Brot.",
+         "当然！一点钟我满脑子都是三明治。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "end",
+       "examples": [
+        "la salida",
+        "cuando termino",
+        "volver a casa",
+        "el final",
+        "salir",
+        "cuando acabo",
+        "la tarde",
+        "irme a casa"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Y los viernes, mejor todavía.",
+         "Ha ha! And on Fridays, even better.",
+         "Haha! Und freitags noch besser.",
+         "哈哈！星期五就更好了。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "people",
+       "examples": [
+        "los compañeros",
+        "la gente",
+        "hablar con la gente",
+        "los clientes",
+        "mis compañeros",
+        "mi equipo",
+        "los niños",
+        "mis alumnos"
+       ],
+       "react": [
+        [
+         "¡Qué bonito! Sin Julia mi día es muy largo.",
+         "How lovely! Without Julia my day is very long.",
+         "Wie schön! Ohne Julia ist mein Tag sehr lang.",
+         "真好！没有胡莉娅，我的一天好漫长。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing",
+      "time"
+     ],
+     "back": [
+      [
+       "Para mí, el café de la mañana con mi compañera Julia.",
+       "For me, the morning coffee with my colleague Julia.",
+       "Für mich der Morgenkaffee mit meiner Kollegin Julia.",
+       "对我来说，是早上和同事胡莉娅喝咖啡。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "El mío siempre lleva café.",
+       "Mine always comes with coffee.",
+       "Bei mir gehört immer Kaffee dazu.",
+       "我的总少不了咖啡。"
+      ],
+      [
+       "A mí me gusta mucho abrir cajas de libros nuevos.",
+       "I really like opening boxes of new books.",
+       "Ich mache sehr gern Kisten mit neuen Büchern auf.",
+       "我很喜欢拆新书的箱子。"
+      ],
+      [
+       "Yo a las cinco ya miro el reloj.",
+       "At five I start looking at the clock.",
+       "Ich schaue ab fünf schon auf die Uhr.",
+       "一到五点我就开始看表。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camino-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "El camino al trabajo",
+    "The way to work",
+    "Der Weg zur Arbeit",
+    "上班的路上"
+   ],
+   "opener": {
+    "examples": [
+     "voy al trabajo en autobús",
+     "voy en bici al trabajo",
+     "voy andando al trabajo",
+     "voy en metro a la oficina",
+     "voy en coche al trabajo",
+     "tardo veinte minutos en llegar al trabajo",
+     "mi trabajo está lejos de mi casa",
+     "mi oficina está cerca de casa",
+     "voy en tren al trabajo",
+     "voy en moto a la oficina",
+     "voy en carro al trabajo"
+    ],
+    "react": [
+     [
+      "Yo voy a pie. ¡El problema es que paso por el mercado!",
+      "I walk. The problem is that I go past the market!",
+      "Ich gehe zu Fuß. Das Problem: Ich komme am Markt vorbei!",
+      "我走路去。问题是会路过市场！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "voy",
+      "tardo",
+      "llego",
+      "esta",
+      "camino",
+      "ir"
+     ],
+     [
+      "trabajo",
+      "oficina",
+      "trabajar",
+      "metro",
+      "autobus",
+      "bici",
+      "bicicleta"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ah, vale. Yo voy a pie y paso por el mercado.",
+      "Ah, okay. I walk and go past the market.",
+      "Ah, okay. Ich gehe zu Fuß und komme am Markt vorbei.",
+      "哦，这样。我走路去，路过市场。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Te gusta el camino?",
+       "Do you like the way there?",
+       "Magst du den Weg?",
+       "你喜欢那段路吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Es un camino bonito?",
+       "Is it a nice route?",
+       "Ist es ein schöner Weg?",
+       "那段路漂亮吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, mucho",
+        "es bonito",
+        "me gusta",
+        "es corto",
+        "hay un parque",
+        "sí, es tranquilo",
+        "está bien"
+       ],
+       "react": [
+        [
+         "¡Qué bueno empezar así el día!",
+         "What a good way to start the day!",
+         "So fängt der Tag gut an!",
+         "这样开始一天真好！"
+        ]
+       ],
+       "next": "s2",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no mucho",
+        "es muy largo",
+        "es aburrido",
+        "hay mucho tráfico",
+        "no me gusta",
+        "hay mucha gente",
+        "no, es feo"
+       ],
+       "react": [
+        [
+         "Uf, qué rollo. Y encima, dos veces al día.",
+         "Ugh, what a pain. And twice a day, too.",
+         "Uff, wie blöd. Und das zweimal am Tag.",
+         "哎，真烦。而且一天还得走两趟。"
+        ]
+       ],
+       "next": "s2",
+       "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mañana mira un poco más arriba. Hay balcones.",
+         "Tomorrow look a little higher up. There are balconies.",
+         "Schau morgen mal etwas höher. Da sind Balkone.",
+         "明天往上看看，那儿有阳台。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "feeling"
+     ],
+     "back": [
+      [
+       "A mí sí: huele a fruta y a pan.",
+       "I do: it smells of fruit and bread.",
+       "Ich schon: Es riecht nach Obst und Brot.",
+       "我喜欢：一路是水果和面包的香味。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "A mí me gusta, pero siempre salgo cinco minutos tarde.",
+       "I like mine, but I always leave five minutes late.",
+       "Ich mag meinen, aber ich gehe immer fünf Minuten zu spät los.",
+       "我挺喜欢的，不过总是晚五分钟出门。"
+      ],
+      [
+       "Mi jefe vive encima de la tienda. ¡Y llega tarde!",
+       "My boss lives above the shop. And he arrives late!",
+       "Mein Chef wohnt über dem Laden. Und kommt zu spät!",
+       "我老板就住在店楼上。还迟到！"
+      ],
+      [
+       "Yo los lunes camino muy, muy despacio.",
+       "On Mondays I walk very, very slowly.",
+       "Montags gehe ich sehr, sehr langsam.",
+       "我星期一走得特别特别慢。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Qué haces por el camino?",
+       "What do you do on the way?",
+       "Was machst du unterwegs?",
+       "你在路上做什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Cómo pasas ese rato?",
+       "How do you spend that time?",
+       "Wie verbringst du diese Zeit?",
+       "你怎么打发这段时间？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "music",
+       "examples": [
+        "música",
+        "escucho música",
+        "un pódcast",
+        "la radio",
+        "escucho un pódcast",
+        "escucho la radio",
+        "canciones",
+        "audiolibros"
+       ],
+       "react": [
+        [
+         "¡Como yo! A veces canto y la gente me mira.",
+         "Like me! Sometimes I sing and people look at me.",
+         "Wie ich! Manchmal singe ich, und die Leute schauen.",
+         "跟我一样！有时我唱起来，别人都看我。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "read",
+       "examples": [
+        "leo",
+        "leo un libro",
+        "leo el periódico",
+        "leo en el tren",
+        "leo las noticias",
+        "leo en el autobús"
+       ],
+       "react": [
+        [
+         "¡Olé, un libro! Eso le gusta mucho a una librera.",
+         "Yay, a book! A bookseller loves to hear that.",
+         "Super, ein Buch! Das freut eine Buchhändlerin.",
+         "太棒了，看书！卖书的人最爱听这个。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "nothing",
+       "examples": [
+        "nada",
+        "pienso",
+        "miro por la ventana",
+        "descanso",
+        "duermo",
+        "voy pensando",
+        "observo la gente",
+        "miro la calle"
+       ],
+       "react": [
+        [
+         "¡Muy tranquilo! Yo a esa hora tampoco pienso mucho.",
+         "Nice and calm! I do not think much at that hour either.",
+         "Schön ruhig! Ich denke um die Zeit auch nicht viel.",
+         "真清闲！那个点我也不怎么动脑子。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "phone",
+       "examples": [
+        "miro el móvil",
+        "leo el móvil",
+        "el móvil",
+        "el teléfono",
+        "mensajes",
+        "escribo mensajes"
+       ],
+       "react": [
+        [
+         "¡Ja, ja! Como todo el autobús.",
+         "Ha ha! Like the whole bus.",
+         "Haha! Wie der ganze Bus.",
+         "哈哈！整车人都这样。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo escucho música y canto un poco. La gente me mira.",
+       "I listen to music and sing a little. People look at me.",
+       "Ich höre Musik und singe ein bisschen. Die Leute schauen mich an.",
+       "我听音乐，还哼几句。别人都看我。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo miro las tiendas y no compro nada. Casi nada.",
+       "I look at the shops and buy nothing. Almost nothing.",
+       "Ich schaue in die Läden und kaufe nichts. Fast nichts.",
+       "我逛逛橱窗，什么也不买。几乎不买。"
+      ],
+      [
+       "Yo compro fruta y llego con dos bolsas.",
+       "I buy fruit and arrive with two bags.",
+       "Ich kaufe Obst und komme mit zwei Tüten an.",
+       "我买水果，到店时拎着两个袋子。"
+      ],
+      [
+       "Yo a esa hora solo pienso en el café.",
+       "At that hour I only think about coffee.",
+       "Um die Zeit denke ich nur an Kaffee.",
+       "那个点我满脑子都是咖啡。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comida-trabajo",
+   "level": "A1",
+   "when": "habit",
+   "title": [
+    "La comida en el trabajo",
+    "Lunch at work",
+    "Das Mittagessen bei der Arbeit",
+    "工作午餐"
+   ],
+   "opener": {
+    "examples": [
+     "como en el trabajo",
+     "traigo la comida de casa",
+     "como un bocadillo en la oficina",
+     "como en un restaurante cerca del trabajo",
+     "como con mis compañeros",
+     "como solo en mi mesa",
+     "vuelvo a casa a comer",
+     "llevo un tupper al trabajo",
+     "a mediodía como en la oficina",
+     "como rápido en el trabajo"
+    ],
+    "react": [
+     [
+      "Yo como un bocadillo entre cajas de libros. ¡Muy elegante!",
+      "I eat a sandwich among boxes of books. Very elegant!",
+      "Ich esse ein belegtes Brot zwischen Bücherkisten. Sehr elegant!",
+      "我在书箱中间吃三明治。真高雅！"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "como",
+      "comemos",
+      "traigo",
+      "llevo",
+      "vuelvo",
+      "comer"
+     ],
+     [
+      "trabajo",
+      "oficina",
+      "compañeros",
+      "tupper",
+      "tapper",
+      "mediodia"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Ah, vale. Yo sí: un bocadillo en la tienda.",
+      "Ah, okay. I do: a sandwich in the shop.",
+      "Ah, okay. Ich schon: ein belegtes Brot im Laden.",
+      "哦，这样。我会：在店里吃个三明治。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué comes normalmente?",
+       "And what do you usually eat?",
+       "Und was isst du normalerweise?",
+       "你一般吃什么？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué hay hoy para comer?",
+       "What is there for lunch today?",
+       "Was gibt es heute zum Mittag?",
+       "今天午饭吃什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "bread",
+       "examples": [
+        "un bocadillo",
+        "pan con queso",
+        "un sándwich",
+        "una torta",
+        "pan y jamón",
+        "un bocadillo de tortilla",
+        "solo pan"
+       ],
+       "react": [
+        [
+         "¡Como yo! El mío, de tortilla.",
+         "Like me! Mine is with omelette.",
+         "Wie ich! Meins mit Tortilla.",
+         "跟我一样！我的夹的是土豆饼。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "green",
+       "examples": [
+        "una ensalada",
+        "ensalada",
+        "fruta",
+        "verduras",
+        "un yogur",
+        "una ensalada con pollo",
+        "algo ligero"
+       ],
+       "react": [
+        [
+         "¡Qué bueno! Yo digo «mañana, ensalada» y como tortilla.",
+         "Good for you! I say \"salad tomorrow\" and eat omelette.",
+         "Toll! Ich sage „morgen Salat“ und esse Tortilla.",
+         "真好！我总说“明天吃沙拉”，结果吃土豆饼。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "hot",
+       "examples": [
+        "pasta",
+        "arroz",
+        "pollo con arroz",
+        "sopa",
+        "carne",
+        "pescado",
+        "el menú del día",
+        "comida de casa",
+        "lo de ayer"
+       ],
+       "react": [
+        [
+         "¡Mmm! Comida caliente. Julia y yo tenemos envidia.",
+         "Mmm! Hot food. Julia and I are jealous.",
+         "Mmm! Warmes Essen. Julia und ich sind neidisch.",
+         "嗯！热乎乎的饭。我和胡莉娅都羡慕。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, un bocadillo. Julia siempre quiere un trozo.",
+       "A sandwich. Julia always wants a piece.",
+       "Ich ein belegtes Brot. Julia will immer ein Stück.",
+       "我吃三明治。胡莉娅总想尝一口。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Mi jefe come con un libro en la mano.",
+       "My boss eats with a book in his hand.",
+       "Mein Chef isst mit einem Buch in der Hand.",
+       "我老板一手拿书一手吃饭。"
+      ],
+      [
+       "¡Mmm! Ahora yo también tengo hambre.",
+       "Mmm! Now I am hungry too.",
+       "Mmm! Jetzt habe ich auch Hunger.",
+       "嗯！现在我也饿了。"
+      ],
+      [
+       "Yo siempre miro el plato de Julia. ¡Es mejor!",
+       "I always look at Julia's plate. It is better!",
+       "Ich schaue immer auf Julias Teller. Der ist besser!",
+       "我总盯着胡莉娅的盘子。她的更好吃！"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Tomas café después?",
+       "Do you have coffee afterwards?",
+       "Trinkst du danach Kaffee?",
+       "饭后你喝咖啡吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Y luego, un café?",
+       "And then a coffee?",
+       "Und dann einen Kaffee?",
+       "然后来杯咖啡吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, siempre",
+        "claro",
+        "un café",
+        "con leche",
+        "café solo",
+        "sí, uno",
+        "sí, con azúcar",
+        "dos"
+       ],
+       "react": [
+        [
+         "¡Claro! Sin café, la tarde es muy larga.",
+         "Of course! Without coffee the afternoon is very long.",
+         "Klar! Ohne Kaffee ist der Nachmittag sehr lang.",
+         "当然！没有咖啡，下午可太长了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no me gusta el café",
+        "prefiero té",
+        "un té",
+        "no, nunca",
+        "no tomo café",
+        "solo agua",
+        "no, después no duermo"
+       ],
+       "react": [
+        [
+         "¡Anda! Entonces hay más café para mí.",
+         "Oh! Then there is more coffee for me.",
+         "Ach! Dann gibt es mehr Kaffee für mich.",
+         "哎！那我就能多喝点咖啡了。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira tu taza. Las tazas lo cuentan todo.",
+         "Look at your cup. Cups tell everything.",
+         "Schau in deine Tasse. Tassen verraten alles.",
+         "看看你的杯子，杯子什么都会说。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "thing"
+     ],
+     "back": [
+      [
+       "Yo, un café con leche. Y luego otro, con Julia.",
+       "A white coffee. And then another one, with Julia.",
+       "Ich einen Milchkaffee. Und dann noch einen mit Julia.",
+       "我喝杯牛奶咖啡。然后再跟胡莉娅喝一杯。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "En la tienda, Julia hace el café y yo lavo las tazas.",
+       "In the shop, Julia makes the coffee and I wash the cups.",
+       "Im Laden macht Julia den Kaffee, und ich spüle die Tassen.",
+       "在店里，胡莉娅煮咖啡，我洗杯子。"
+      ],
+      [
+       "Yo, después de comer, quiero una siesta. ¡Pero trabajo!",
+       "After lunch I want a nap. But I am working!",
+       "Nach dem Essen will ich ein Schläfchen. Aber ich arbeite!",
+       "吃完饭我想睡午觉。可是得上班！"
+      ],
+      [
+       "Mi jefe toma tres. ¡Tres!",
+       "My boss has three. Three!",
+       "Mein Chef trinkt drei. Drei!",
+       "我老板喝三杯。三杯！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

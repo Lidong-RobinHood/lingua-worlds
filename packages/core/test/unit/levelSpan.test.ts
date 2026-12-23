@@ -1,6 +1,6 @@
 // Level labels of graded texts ("A1–A2", "N5–N4", "B1") against the pack's own level list (generic: opaque labels).
 import { describe, expect, it } from 'vitest';
-import { contentLevels, levelIndex, levelSpan, nearLevel, startsAbove } from '../../src';
+import { contentLevels, learnerLevelOf, levelIndex, levelSpan, nearLevel, startsAbove, tipFits, tipsWithinReach } from '../../src';
 
 const levels = [{ label: 'L1' }, { label: 'L2' }, { label: 'L3' }, { label: 'L4' }, { label: 'L5' }];
 
@@ -42,5 +42,31 @@ describe('contentLevels (pack coverage of its own levels, learner verification f
     expect(startsAbove(c, 3)).toBe(false);
     expect(startsAbove(c, undefined)).toBe(false);
     expect(startsAbove(undefined, 0)).toBe(false);
+  });
+});
+
+describe('level-appropriate tips (ADR-0088)', () => {
+  const lv = [{ label: 'A1', d0: 12 }, { label: 'A2', d0: 35 }, { label: 'B1', d0: 53 }, { label: 'B2', d0: 71 }];
+  it('learnerLevelOf: the self-rated level, else 0 (beginner); a reading position holding a higher level wins', () => {
+    expect(learnerLevelOf(lv, undefined)).toBe(0);
+    expect(learnerLevelOf(lv, 'B1')).toBe(2);
+    expect(learnerLevelOf(lv, undefined, 5)).toBe(0);
+    expect(learnerLevelOf(lv, undefined, 40)).toBe(1);
+    expect(learnerLevelOf(lv, 'B2', 40)).toBe(3);
+    expect(learnerLevelOf(lv, 'nope', 60)).toBe(2);
+  });
+  it('tipFits: a tip starting at most one level above the learner; unreadable labels pass', () => {
+    expect(tipFits('A1–A2', 0, lv)).toBe(true);
+    expect(tipFits('A2–B2', 0, lv)).toBe(true);
+    expect(tipFits('B1', 0, lv)).toBe(false);
+    expect(tipFits('B1–B2', 0, lv)).toBe(false);
+    expect(tipFits('B1–B2', 1, lv)).toBe(true);
+    expect(tipFits('A1', 3, lv)).toBe(true);
+    expect(tipFits('?', 0, lv)).toBe(true);
+  });
+  it('tipsWithinReach keeps pack order and drops the tips beyond reach (may leave none)', () => {
+    const xs = [{ level: 'B1' }, { level: 'A1' }, { level: 'A2–B1' }];
+    expect(tipsWithinReach(xs, 0, lv)).toEqual([{ level: 'A1' }, { level: 'A2–B1' }]);
+    expect(tipsWithinReach([{ level: 'B2' }], 0, lv)).toEqual([]);
   });
 });

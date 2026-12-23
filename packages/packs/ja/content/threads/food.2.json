@@ -1,0 +1,567 @@
+{
+ "version": 1,
+ "topic": "food",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "kirai",
+   "level": "A2",
+   "title": [
+    "苦手な食べもの",
+    "Foods I dislike",
+    "Was ich nicht mag",
+    "不爱吃的东西"
+   ],
+   "opener": {
+    "examples": [
+     "野菜が苦手です",
+     "魚が嫌いです",
+     "チーズは食べられません",
+     "レバーが好きではありません",
+     "玉ねぎが苦手です",
+     "辛いものが苦手です",
+     "貝が食べられません",
+     "トマトが好きじゃありません",
+     "ピーマンがきらいです",
+     "なすが苦手です",
+     "にんじんが好きではありません"
+    ],
+    "react": [
+     [
+      "分かります。私はピーマンがだめです。",
+      "I know. For me it is green peppers.",
+      "Verstehe. Ich kann keine Paprika essen.",
+      "我懂。我不能吃青椒。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "苦手",
+      "嫌い",
+      "きらい",
+      "食べられません",
+      "好きではありません",
+      "にがて",
+      "嫌"
+     ]
+    ],
+    "negNext": "s1"
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "昔からですか？",
+       "Since long ago?",
+       "Schon immer?",
+       "从以前就这样吗？"
+      ]
+     ],
+     "again": [
+      [
+       "いつから苦手ですか？",
+       "Since when is it hard for you?",
+       "Seit wann magst du es nicht?",
+       "从什么时候开始的？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "always",
+       "examples": [
+        "昔からです",
+        "小さいときからです",
+        "子どものときからです",
+        "ずっとです",
+        "生まれたときからです",
+        "むかしからです"
+       ],
+       "react": [
+        [
+         "私もです。大人になれば変わると思っていました。",
+         "Me too. I thought it would change when I grew up.",
+         "Ich auch. Ich dachte, das ändert sich mit dem Alter.",
+         "我也是。还以为长大就会变呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "new",
+       "examples": [
+        "最近です",
+        "数年前からです",
+        "前は好きでした",
+        "だんだん苦手になりました",
+        "大人になってからです"
+       ],
+       "react": [
+        [
+         "へえ、好みって、急に変わるんですね。",
+         "Oh, tastes can change suddenly.",
+         "Ach, Geschmack ändert sich also plötzlich.",
+         "哎，口味还会突然变啊。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "わかりません",
+        "覚えていません",
+        "忘れました",
+        "理由はありません"
+       ],
+       "react": [
+        [
+         "理由なんて、なくてもいいですよね。",
+         "You do not need a reason.",
+         "Einen Grund braucht es ja nicht.",
+         "没有理由也没关系嘛。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "time",
+      "yesno"
+     ],
+     "back": [
+      [
+       "私は昔からピーマンが苦手です。",
+       "I have disliked green peppers since long ago.",
+       "Paprika mag ich schon lange nicht.",
+       "青椒我从小就不喜欢。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、子どものころ、お皿の下にかくしました。",
+       "As a child I hid them under my plate.",
+       "Als Kind habe ich sie unter dem Teller versteckt.",
+       "我小时候会偷偷藏在盘子底下。"
+      ],
+      [
+       "へえ、そうなんですか。",
+       "Oh, really.",
+       "Ach, wirklich.",
+       "哎，是吗。"
+      ],
+      [
+       "ああ、なんとなく分かります。",
+       "Ah, I think I know what you mean.",
+       "Ah, ich glaube, ich verstehe.",
+       "啊，我大概明白。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "料理を変えると、食べられますか？",
+       "Can you eat it if it is cooked differently?",
+       "Kannst du es essen, wenn es anders zubereitet ist?",
+       "换种做法能吃吗？"
+      ]
+     ],
+     "again": [
+      [
+       "ほかの作り方で、試しましたか？",
+       "Did you try another way of cooking?",
+       "Hast du es anders zubereitet probiert?",
+       "试过别的做法吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "answer": "yes",
+       "examples": [
+        "はい、試しました",
+        "はい、でもだめでした",
+        "何回も試しました",
+        "全部試しました",
+        "はい"
+       ],
+       "react": [
+        [
+         "やってみたんですね。えらいです。",
+         "You gave it a try. Well done.",
+         "Du hast es versucht. Respekt.",
+         "你试过了啊。真了不起。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "no",
+       "answer": "no",
+       "examples": [
+        "いいえ",
+        "試していません",
+        "試したくありません",
+        "いやです",
+        "食べたくないです"
+       ],
+       "react": [
+        [
+         "いいんですよ。ほかにおいしいものがありますから。",
+         "That is fine. There are other tasty things.",
+         "Schon gut. Es gibt ja anderes Leckeres.",
+         "没关系。好吃的还有很多嘛。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "reason"
+     ],
+     "back": [
+      [
+       "私は、いためると食べられます。",
+       "If it is stir-fried, I can eat it.",
+       "Wenn es gebraten ist, kann ich es essen.",
+       "炒过的话我能吃。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、よくいためれば、なんとか食べます。",
+       "Fried well, I can just about eat them.",
+       "Gut angebraten, schaffe ich sie gerade so.",
+       "炒透了的话，我勉强能吃。"
+      ],
+      [
+       "においだけで、だめな日もありますよね。",
+       "Some days even the smell is too much.",
+       "Manchmal ist schon der Geruch zu viel.",
+       "有时候光闻味道就不行呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaimono",
+   "level": "A1",
+   "title": [
+    "買い物",
+    "Shopping for food",
+    "Einkaufen",
+    "买菜"
+   ],
+   "opener": {
+    "examples": [
+     "スーパーで買い物をします",
+     "市場に行きました",
+     "週末に買い物に行きます",
+     "今日は野菜を買いました",
+     "果物を買いに行きます",
+     "毎週スーパーに行きます",
+     "買い物が好きです"
+    ],
+    "react": [
+     [
+      "買い物ですか。私は市場が大好きです。",
+      "Shopping? I love the market.",
+      "Einkaufen? Ich liebe den Markt.",
+      "买东西啊。我最喜欢市场了。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "買い物",
+      "スーパー",
+      "市場",
+      "買い",
+      "かいもの",
+      "買いました",
+      "買います"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "行かなくてすむと、楽ですよね。",
+      "It is easy when you need not go.",
+      "Wenn man nicht los muss, ist es bequem.",
+      "不用去也很轻松呢。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "すみません、よく分かりませんでした。",
+     "Sorry, I did not quite understand.",
+     "Entschuldigung, ich habe es nicht ganz verstanden.",
+     "对不起，我没太听懂。"
+    ],
+    [
+     "「{word}」ですか。ちょっと分かりませんでした。",
+     "\"{word}\"? I did not quite follow.",
+     "„{word}“? Das habe ich nicht ganz verstanden.",
+     "“{word}”吗？我没太听懂。"
+    ],
+    [
+     "ごめんなさい、聞きもらしました。",
+     "Sorry, I missed that.",
+     "Entschuldigung, das habe ich überhört.",
+     "抱歉，我漏听了。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "いつも何を買いますか？",
+       "What do you always buy?",
+       "Was kaufst du immer?",
+       "你总买什么？"
+      ]
+     ],
+     "again": [
+      [
+       "かごに、いつも入っているものは何ですか？",
+       "What is always in your basket?",
+       "Was ist immer in deinem Korb?",
+       "你的篮子里总有什么？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fruit",
+       "examples": [
+        "果物です",
+        "くだものです",
+        "りんごです",
+        "バナナです",
+        "みかんです",
+        "いちごです",
+        "果物を買います"
+       ],
+       "react": [
+        [
+         "あの香りで、つい買いすぎます。",
+         "The smell makes me buy too much.",
+         "Bei dem Duft kaufe ich immer zu viel.",
+         "闻到那香味，我总会买多。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "veg",
+       "examples": [
+        "野菜です",
+        "やさいです",
+        "トマトです",
+        "じゃがいもです",
+        "玉ねぎです",
+        "キャベツです",
+        "野菜を買います"
+       ],
+       "react": [
+        [
+         "今夜は、お鍋にしたくなりますね。",
+         "Makes me want a hot pot tonight.",
+         "Da bekomme ich Lust auf Eintopf.",
+         "让人想今晚吃火锅呢。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "protein",
+       "examples": [
+        "肉です",
+        "魚です",
+        "卵です",
+        "とうふです",
+        "豆腐です",
+        "牛乳です",
+        "肉を買います"
+       ],
+       "react": [
+        [
+         "晩ごはんが、もう見えてきました。",
+         "I can already see your dinner.",
+         "Ich sehe schon dein Abendessen.",
+         "我已经能看到你的晚饭了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "back": [
+      [
+       "私はいつも豆腐を買います。",
+       "I always buy tofu.",
+       "Ich kaufe immer Tofu.",
+       "我总买豆腐。"
+      ]
+     ],
+     "takes": [
+      "thing"
+     ],
+     "taken": [
+      [
+       "私のかごには、いつも豆腐が入っています。",
+       "There is always tofu in my basket.",
+       "In meinem Korb liegt immer Tofu.",
+       "我的篮子里总有豆腐。"
+      ],
+      [
+       "おなかがすくと、買いすぎますよね。",
+       "When you are hungry, you buy too much.",
+       "Mit Hunger kauft man zu viel.",
+       "肚子饿时总会买多呢。"
+      ],
+      [
+       "へえ、そうやっているんですね。",
+       "Oh, so that is how you do it.",
+       "Ach, so machst du das.",
+       "哎，原来你是这样做的。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "急ぎますか、ゆっくりですか？",
+       "Do you hurry, or take your time?",
+       "Hast du es eilig oder lässt du dir Zeit?",
+       "你赶时间，还是慢慢逛？"
+      ]
+     ],
+     "again": [
+      [
+       "買い物は早いですか？",
+       "Do you shop quickly?",
+       "Kaufst du schnell ein?",
+       "你买东西快吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "急ぎます",
+        "早いです",
+        "すぐ買います",
+        "時間がありません",
+        "いそぎます",
+        "さっと買います"
+       ],
+       "react": [
+        [
+         "上手な買い物ですね。私は長いです。",
+         "You shop well. I take ages.",
+         "Du kaufst geschickt ein. Ich brauche ewig.",
+         "真会买东西。我要逛很久。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "ゆっくりです",
+        "のんびり見ます",
+        "ゆっくり見ます",
+        "ぶらぶらします",
+        "ゆっくり歩きます",
+        "いろいろ見ます"
+       ],
+       "react": [
+        [
+         "私もです。何も買わなくても楽しいです。",
+         "Me too. It is fun even without buying.",
+         "Ich auch. Auch ohne zu kaufen macht es Spaß.",
+         "我也是。什么都不买也开心。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "feeling",
+      "time"
+     ],
+     "back": [
+      [
+       "私はゆっくり見て回ります。",
+       "I take my time looking around.",
+       "Ich sehe mich in Ruhe um.",
+       "我慢慢地逛。"
+      ]
+     ],
+     "taken": [
+      [
+       "私は、お店の人とつい話しこみます。",
+       "I always get talking to the sellers.",
+       "Ich verquatsche mich immer mit den Verkäufern.",
+       "我总会跟店里的人聊起来。"
+      ],
+      [
+       "こんでいる日は、大変ですよね。",
+       "It is hard when it is crowded.",
+       "Wenn es voll ist, ist es mühsam.",
+       "人多的日子很辛苦呢。"
+      ],
+      [
+       "教えてくれて、ありがとうございます。",
+       "Thank you for telling me.",
+       "Danke, dass du mir das erzählst.",
+       "谢谢你告诉我。"
+      ]
+     ]
+    }
+   ],
+   "start": [
+    [
+     "私は市場が好きです。",
+     "I like the market.",
+     "Ich mag den Markt.",
+     "我喜欢市场。"
+    ]
+   ]
+  }
+ ]
+}

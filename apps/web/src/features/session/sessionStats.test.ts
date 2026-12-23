@@ -1,6 +1,6 @@
 // ADR-0047: word-pieces answers never count as retrievals on the finish screen.
 import { describe, expect, it } from 'vitest';
-import { countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
+import { BAR_ENDOWED, barFill, countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
 
 describe('finish-screen counters', () => {
   it('typed answers are retrievals; pieces answers are counted apart, never as retrievals', () => {
@@ -42,3 +42,27 @@ describe('session progress (UI_SPEC §3.3)', () => {
   });
 });
 
+
+describe('progress bar fill (ADR-0080: endowed progress, fills with each answer)', () => {
+  const ids = (...xs: string[]) => xs.map((id) => ({ id }));
+  const plan = ids('o', 'a', 'b', 'reask:a|W', 'c');
+  it('starts slightly filled, never empty, and reaches full at the end', () => {
+    expect(barFill(plan, 0, false)).toEqual({ filled: 0, pct: Math.round(BAR_ENDOWED * 100) });
+    expect(BAR_ENDOWED).toBeGreaterThan(0);
+    expect(BAR_ENDOWED).toBeLessThan(0.15);
+    expect(barFill(plan, 5, false).pct).toBe(100);
+  });
+  it('an answered card fills its share at once (before Next), and the next card keeps it — never a step back', () => {
+    expect(barFill(plan, 1, true).filled).toBe(2);
+    expect(barFill(plan, 2, false).filled).toBe(2);
+    // an answered re-ask is an extra: no share of its own
+    expect(barFill(plan, 3, true).filled).toBe(3);
+    let last = -1;
+    for (let i = 0; i <= plan.length; i++)
+      for (const answered of [false, true]) {
+        const b = barFill(plan, i, answered && i < plan.length);
+        expect(b.pct).toBeGreaterThanOrEqual(last);
+        last = b.pct;
+      }
+  });
+});

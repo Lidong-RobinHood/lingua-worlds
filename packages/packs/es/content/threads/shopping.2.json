@@ -1,0 +1,1168 @@
+{
+ "version": 1,
+ "topic": "shopping",
+ "review": "unreviewed",
+ "threads": [
+  {
+   "id": "algo-para-casa",
+   "level": "A2",
+   "title": [
+    "Algo para la casa",
+    "Something for the home",
+    "Etwas für die Wohnung",
+    "给家里添件东西"
+   ],
+   "opener": {
+    "examples": [
+     "compré una lámpara para el salón",
+     "busco una mesa para la cocina",
+     "quiero comprar un sofá nuevo",
+     "he comprado una alfombra",
+     "necesito una estantería nueva",
+     "compré unas sillas nuevas",
+     "busco un espejo para el baño",
+     "quiero comprar muebles",
+     "ayer compré un sillón",
+     "encontré una lámpara preciosa",
+     "necesito una silla para el escritorio"
+    ],
+    "react": [
+     [
+      "Mi sillón subió tres pisos de lado, y Pablo todavía me lo recuerda.",
+      "My armchair went up three floors sideways, and Pablo still reminds me.",
+      "Mein Sessel ging seitwärts drei Stockwerke hoch, und Pablo erinnert mich immer noch daran.",
+      "我的扶手椅是侧着搬上三楼的，巴勃罗到现在还念叨。"
+     ],
+     [
+      "¡Las cosas nuevas ponen celosas a las viejas! En mi casa pasa.",
+      "New things make the old ones jealous! It happens in my flat.",
+      "Neue Dinge machen die alten eifersüchtig! Bei mir ist das so.",
+      "新东西会让旧东西吃醋！我家就这样。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "lampara",
+      "mesa",
+      "silla",
+      "sofa",
+      "alfombra",
+      "sillon",
+      "estanteria",
+      "mueble",
+      "muebles",
+      "espejo",
+      "cojines"
+     ],
+     [
+      "compre",
+      "comprado",
+      "busco",
+      "comprar",
+      "necesito",
+      "quiero",
+      "encontre",
+      "nueva",
+      "nuevo"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Pues las paredes lo agradecen, que también respiran.",
+      "The walls are thankful, they need to breathe too.",
+      "Die Wände danken es dir, die müssen auch atmen.",
+      "墙壁会感谢你的，它们也要呼吸。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y te decides rápido o das muchas vueltas?",
+       "And do you decide quickly or think about it for ages?",
+       "Und entscheidest du schnell oder überlegst du lange?",
+       "你是很快决定，还是反复考虑？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Tardas mucho en elegir algo así?",
+       "Does it take you long to choose something like that?",
+       "Brauchst du lange, um so etwas auszusuchen?",
+       "选这样的东西你要花很久吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "fast",
+       "examples": [
+        "rápido",
+        "muy rápido",
+        "enseguida",
+        "en cinco minutos",
+        "lo vi y lo compré",
+        "me decido rápido",
+        "fue amor a primera vista",
+        "no tardo nada",
+        "en el momento"
+       ],
+       "react": [
+        [
+         "¡Flechazo! Con los muebles también existe.",
+         "Love at first sight! It exists with furniture too.",
+         "Liebe auf den ersten Blick! Gibt es bei Möbeln auch.",
+         "一见钟情！对家具也会的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "slow",
+       "examples": [
+        "muchas vueltas",
+        "tardo mucho",
+        "semanas",
+        "meses",
+        "lo pienso mucho",
+        "mucho tiempo",
+        "lo miro todo",
+        "comparo mucho",
+        "mido todo primero",
+        "doy muchas vueltas"
+       ],
+       "react": [
+        [
+         "Con metro en la mano, me imagino. A Marta le caerías bien.",
+         "With a tape measure in hand, I imagine. Marta would like you.",
+         "Mit dem Maßband in der Hand, nehme ich an. Marta würde dich mögen.",
+         "肯定手里拿着卷尺，玛尔塔会喜欢你的。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "other",
+       "examples": [
+        "depende",
+        "depende del mueble",
+        "decide mi pareja",
+        "decidimos juntos",
+        "mi mujer decide",
+        "mi marido decide",
+        "pregunto a mis amigos",
+        "más o menos",
+        "a veces rápido"
+       ],
+       "react": [
+        [
+         "Los muebles grandes se discuten en familia, como los nombres.",
+         "Big furniture is discussed in the family, like names.",
+         "Große Möbel bespricht man in der Familie, wie Namen.",
+         "大件家具得全家商量，就像取名字一样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Cuando empiezas a ponerle nombre, ya está decidido.",
+         "When you start giving it a name, it is decided.",
+         "Wenn du ihm einen Namen gibst, ist es entschieden.",
+         "等你开始给它取名字，就算定了。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "yesno",
+      "time"
+     ],
+     "back": [
+      [
+       "Un año entero para una lámpara. Vivía con velas, muy romántico.",
+       "A whole year for a lamp. I lived by candlelight, very romantic.",
+       "Ein ganzes Jahr für eine Lampe. Ich lebte bei Kerzenlicht, sehr romantisch.",
+       "一盏灯我挑了整整一年，一直点蜡烛，很浪漫。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Yo mido con los brazos, y luego la puerta opina.",
+       "I measure with my arms, and then the door has its say.",
+       "Ich messe mit den Armen, und dann sagt die Tür ihre Meinung.",
+       "我用胳膊量，然后门来发表意见。"
+      ],
+      [
+       "Se nota que ya lo ves puesto en casa con los ojos cerrados.",
+       "I can tell you already see it at home with your eyes closed.",
+       "Man merkt, du siehst es mit geschlossenen Augen schon zu Hause stehen.",
+       "看得出来，你闭上眼就能看见它摆在家里了。"
+      ],
+      [
+       "Una lámpara mal elegida te mira feo todos los días.",
+       "A badly chosen lamp gives you a nasty look every day.",
+       "Eine schlecht gewählte Lampe schaut dich jeden Tag böse an.",
+       "选错一盏灯，它天天给你脸色看。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿En qué rincón va a quedar mejor?",
+       "In which corner will it look best?",
+       "In welcher Ecke macht es sich am besten?",
+       "放在哪个角落最合适？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Dónde lo pones?",
+       "Where do you put it?",
+       "Wo stellst du es hin?",
+       "你把它放在哪儿？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "living",
+       "examples": [
+        "en el salón",
+        "en la sala",
+        "al lado del sofá",
+        "junto a la ventana",
+        "delante de la tele",
+        "en el comedor",
+        "en una esquina del salón",
+        "cerca de la ventana",
+        "en el centro del salón"
+       ],
+       "react": [
+        [
+         "Buen sitio, ahí lo ven las visitas y opinan todas.",
+         "Good place, visitors will see it there and all comment.",
+         "Guter Platz, da sehen es die Gäste und reden alle mit.",
+         "好位置，客人一进来都会评论一番。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "private",
+       "examples": [
+        "en mi habitación",
+        "en el dormitorio",
+        "al lado de la cama",
+        "en mi cuarto",
+        "en el despacho",
+        "en el baño",
+        "junto a la cama",
+        "en la habitación de mi hijo",
+        "en la recámara"
+       ],
+       "react": [
+        [
+         "Entonces es lo primero que vas a ver por la mañana. ¡Mucha responsabilidad!",
+         "Then it is the first thing you will see in the morning. Quite a responsibility!",
+         "Dann siehst du es morgens als Erstes. Viel Verantwortung!",
+         "那就是你早上第一眼看到的东西，责任重大！"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "kitchen",
+       "examples": [
+        "en la cocina",
+        "en la entrada",
+        "en el pasillo",
+        "en el balcón",
+        "en la terraza",
+        "en la mesa de la cocina",
+        "en el recibidor",
+        "en el jardín",
+        "contra la pared"
+       ],
+       "react": [
+        [
+         "Ahí hace falta algo bonito, que por ahí se pasa veinte veces al día.",
+         "Something nice is needed there, you go past it twenty times a day.",
+         "Da braucht es etwas Schönes, man geht zwanzigmal am Tag daran vorbei.",
+         "那儿正需要点好看的，一天要经过二十次呢。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Muévelo una semana por la casa. Él solo encuentra su sitio.",
+         "Move it around the home for a week. It will find its place.",
+         "Schieb es eine Woche durch die Wohnung. Es findet seinen Platz.",
+         "在家里挪一个星期，它自己会找到位置。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "place"
+     ],
+     "back": [
+      [
+       "En mi casa todo va al lado de la ventana. Ya no se ve la ventana.",
+       "In my flat everything goes next to the window. You cannot see the window any more.",
+       "Bei mir kommt alles ans Fenster. Das Fenster sieht man nicht mehr.",
+       "在我家什么都放窗边，现在窗户都看不见了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Yo cambio los muebles de noche. Pilar cree que tengo fantasmas.",
+       "I move furniture at night. Pilar thinks I have ghosts.",
+       "Ich rücke nachts Möbel. Pilar denkt, bei mir spukt es.",
+       "我半夜挪家具，皮拉尔以为我家闹鬼。"
+      ],
+      [
+       "Y al día siguiente ya parece que llevaba allí toda la vida.",
+       "And the next day it seems to have been there for ever.",
+       "Und am nächsten Tag ist es, als wäre es immer da gewesen.",
+       "第二天看着就像一直在那儿似的。"
+      ],
+      [
+       "Falta una planta al lado. Siempre falta una planta.",
+       "It needs a plant next to it. There is always a plant missing.",
+       "Daneben fehlt eine Pflanze. Es fehlt immer eine Pflanze.",
+       "旁边还缺盆植物，永远都缺一盆。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devolver-algo",
+   "level": "A2",
+   "title": [
+    "Devolver una compra",
+    "Returning something",
+    "Etwas zurückgeben",
+    "退货"
+   ],
+   "opener": {
+    "examples": [
+     "tengo que devolver un jersey",
+     "ayer devolví unos zapatos",
+     "quiero devolver una camisa",
+     "devolví un pantalón en la tienda",
+     "tengo que cambiar unos zapatos en la tienda",
+     "voy a devolver un vestido",
+     "nunca devuelvo la ropa",
+     "devolví una compra",
+     "tengo que devolver un paquete",
+     "cambié una camiseta por otra talla",
+     "me gusta poco devolver ropa"
+    ],
+    "react": [
+     [
+      "En la tienda nos devolvieron un libro «porque acaba mal». Mi jefe lo aceptó.",
+      "At the shop someone returned a book \"because it ends badly\". My boss accepted it.",
+      "Im Laden gab jemand ein Buch zurück, „weil es schlecht ausgeht“. Mein Chef nahm es an.",
+      "店里有人来退书，“因为结局不好”，我老板居然收了。"
+     ],
+     [
+      "Primer paso: encontrar el tique. Segundo paso: buscar otra vez el tique.",
+      "Step one: find the receipt. Step two: look for the receipt again.",
+      "Schritt eins: den Bon finden. Schritt zwei: den Bon noch mal suchen.",
+      "第一步：找小票。第二步：再找一遍小票。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "devolver",
+      "devolvi",
+      "devuelvo",
+      "cambiar",
+      "cambie",
+      "devolucion"
+     ],
+     [
+      "tienda",
+      "jersey",
+      "camisa",
+      "zapatos",
+      "pantalon",
+      "pantalones",
+      "compra",
+      "ropa",
+      "camiseta",
+      "paquete",
+      "vestido",
+      "talla"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "A veces lo que no gustaba termina siendo lo favorito.",
+      "Sometimes what you did not like ends up as your favourite.",
+      "Manchmal wird gerade das Ungeliebte zum Lieblingsstück.",
+      "有时候当初不喜欢的反而成了最爱。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Y qué problema había?",
+       "And what was the problem?",
+       "Und was war das Problem?",
+       "是什么问题呢？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Qué fallaba?",
+       "What was wrong with it?",
+       "Was hat nicht gepasst?",
+       "哪儿不对呢？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "size",
+       "examples": [
+        "la talla",
+        "era pequeño",
+        "era muy grande",
+        "me quedaba mal",
+        "me quedaba grande",
+        "no me quedaba bien",
+        "era demasiado corto",
+        "me apretaba",
+        "era muy pequeña",
+        "no era mi talla"
+       ],
+       "react": [
+        [
+         "Cada marca tiene su idea de una persona. Tú estás bien, la talla no.",
+         "Every brand has its own idea of a person. You are fine, the size is not.",
+         "Jede Marke hat ihre eigene Idee vom Menschen. Du passt, die Größe nicht.",
+         "每个牌子对人都有自己的想法。你没问题，是尺码不对。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "broken",
+       "examples": [
+        "estaba roto",
+        "tenía un agujero",
+        "no funcionaba",
+        "estaba rota",
+        "tenía una mancha",
+        "mala calidad",
+        "era de mala calidad",
+        "faltaba un botón",
+        "llegó roto",
+        "no era de buena calidad"
+       ],
+       "react": [
+        [
+         "Entonces, sin duda, a la tienda con la cabeza alta.",
+         "Then back to the shop with your head held high, no doubt.",
+         "Dann erhobenen Hauptes zurück in den Laden.",
+         "那就理直气壮地拿回店里去。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "mind",
+       "examples": [
+        "no me gustaba",
+        "el color",
+        "ya no me gusta",
+        "cambié de idea",
+        "no me gustaba el color",
+        "era un regalo",
+        "no lo necesito",
+        "en casa no me gustó",
+        "me arrepentí"
+       ],
+       "react": [
+        [
+         "Pasa mucho. En casa, sin música de tienda, todo se ve distinto.",
+         "It happens a lot. At home, without shop music, everything looks different.",
+         "Passiert oft. Zu Hause, ohne Ladenmusik, sieht alles anders aus.",
+         "常有的事。回到家没有店里的音乐，什么都变了样。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Hay ropa así, que no hace nada malo y no convence.",
+         "Some clothes are like that, they do nothing wrong and still do not convince.",
+         "Manche Kleidung ist so: Sie macht nichts falsch und überzeugt doch nicht.",
+         "有的衣服就是这样，没什么毛病，可就是不讨喜。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "thing",
+      "reason"
+     ],
+     "back": [
+      [
+       "Lo mío suele ser que en la tienda la luz mentía.",
+       "With me it is usually that the light in the shop lied.",
+       "Bei mir hat meistens das Licht im Laden gelogen.",
+       "我嘛，多半是店里的灯光骗了我。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Pues tú y la prenda, cada uno por su lado, y tan amigos.",
+       "Then you and the item go separate ways, still friends.",
+       "Dann geht ihr getrennte Wege und bleibt Freunde.",
+       "那你和那件东西各走各路，还是好朋友。"
+      ],
+      [
+       "Clara lo devuelve todo. En algunas tiendas la saludan por su nombre.",
+       "Clara returns everything. In some shops they greet her by name.",
+       "Clara gibt alles zurück. In manchen Läden grüßt man sie mit Namen.",
+       "克拉拉什么都退，有的店都能叫出她的名字了。"
+      ],
+      [
+       "Yo se lo habría dado a mi hermana. A ella le queda todo.",
+       "I would have given it to my sister. Everything looks good on her.",
+       "Ich hätte es meiner Schwester gegeben. Ihr steht alles.",
+       "换我就送给我姐了，她穿什么都合适。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y te da vergüenza devolver cosas?",
+       "And are you embarrassed to return things?",
+       "Und ist es dir peinlich, Sachen zurückzugeben?",
+       "退东西你会不好意思吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Lo pasas mal en ese momento?",
+       "Is that moment hard for you?",
+       "Ist dir der Moment unangenehm?",
+       "那一刻你会觉得难为情吗？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, un poco",
+        "sí, mucha",
+        "me da vergüenza",
+        "prefiero no ir",
+        "va mi pareja",
+        "sí, siempre pido perdón",
+        "no me gusta nada ir",
+        "me da pena"
+       ],
+       "react": [
+        [
+         "¡Vamos juntos! Tú hablas y yo miro al suelo.",
+         "Let us go together! You talk and I look at the floor.",
+         "Gehen wir zusammen! Du redest, und ich schaue auf den Boden.",
+         "咱们一起去！你说话，我看地板。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, nada",
+        "no, es normal",
+        "para nada",
+        "no, es mi derecho",
+        "no, lo hago mucho",
+        "no, son amables",
+        "no tengo problema",
+        "claro que no"
+       ],
+       "react": [
+        [
+         "¡Con aplomo! Contigo iría yo a todas las tiendas del mundo.",
+         "So confident! I would go to every shop in the world with you.",
+         "So souverän! Mit dir ginge ich in jeden Laden der Welt.",
+         "真镇定！跟你去世上哪家店我都不怕。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "a veces",
+        "depende",
+        "depende de la tienda",
+        "si es una tienda pequeña",
+        "en las grandes no",
+        "un poco menos ahora",
+        "si perdí el tique, sí",
+        "por correo no",
+        "por internet no"
+       ],
+       "react": [
+        [
+         "Es verdad: no es lo mismo una señora amable que un paquete de correos.",
+         "True: a kind lady is not the same as a parcel by post.",
+         "Stimmt: Eine nette Dame ist etwas anderes als ein Postpaket.",
+         "确实，面对和蔼的店员跟寄个包裹可不一样。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Entonces tú habla de la talla, y rápido.",
+         "Then talk about the size, and quickly.",
+         "Dann red von der Größe, und zwar schnell.",
+         "那就说尺码的事，而且要快。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "Muchísima. Acabo pidiendo perdón y comprando unos calcetines.",
+       "Terribly. I end up apologising and buying socks.",
+       "Furchtbar. Am Ende entschuldige ich mich und kaufe Socken.",
+       "特别不好意思，最后总是一边道歉一边买双袜子。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Julia siempre sonríe a la gente que devuelve algo. Dice que ya lo pasan bastante mal.",
+       "Julia always smiles at people who return things. She says they suffer enough.",
+       "Julia lächelt Leute, die etwas zurückgeben, immer an. Sie sagt, die leiden schon genug.",
+       "有人来退货，胡莉娅总会笑脸相迎，她说人家已经够难受了。"
+      ],
+      [
+       "Mi truco: ir en hora de comer, cuando todos piensan en otra cosa.",
+       "My trick: go at lunchtime, when everyone is thinking of something else.",
+       "Mein Trick: mittags gehen, wenn alle an etwas anderes denken.",
+       "我的窍门：午饭时间去，那会儿大家都想着别的。"
+      ],
+      [
+       "Peor es quedarse un jersey que pica diez años.",
+       "It is worse to keep an itchy jumper for ten years.",
+       "Schlimmer ist, einen kratzigen Pulli zehn Jahre zu behalten.",
+       "更糟的是把一件扎人的毛衣留上十年。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ropa-nueva",
+   "level": "A2",
+   "title": [
+    "Ropa nueva",
+    "New clothes",
+    "Neue Kleidung",
+    "新衣服"
+   ],
+   "opener": {
+    "examples": [
+     "me compré una camisa nueva",
+     "necesito ropa nueva",
+     "busco un vestido para una boda",
+     "me gusta comprar ropa",
+     "quiero unos pantalones nuevos",
+     "ayer me compré un vestido",
+     "compro poca ropa",
+     "tengo una camiseta nueva",
+     "necesito un traje nuevo",
+     "busco unos vaqueros",
+     "quiero unos jeans nuevos",
+     "no me gusta comprar ropa"
+    ],
+    "react": [
+     [
+      "¡Que se vea! Pilar te haría dar una vuelta entera en la escalera.",
+      "Let us see! Pilar would make you turn right round on the stairs.",
+      "Lass sehen! Pilar würde dich im Treppenhaus einmal drehen lassen.",
+      "让我瞧瞧！皮拉尔会让你在楼梯上转一圈。"
+     ],
+     [
+      "Yo en el probador siempre discuto con una manga.",
+      "In the fitting room I always argue with a sleeve.",
+      "In der Umkleide streite ich immer mit einem Ärmel.",
+      "我在试衣间里总跟一只袖子较劲。"
+     ]
+    ],
+    "next": "s1",
+    "keys": [
+     [
+      "ropa",
+      "camisa",
+      "camiseta",
+      "vestido",
+      "pantalon",
+      "pantalones",
+      "falda",
+      "vaqueros",
+      "traje",
+      "jeans"
+     ],
+     [
+      "nuevo",
+      "nueva",
+      "nuevos",
+      "comprar",
+      "compre",
+      "necesito",
+      "busco",
+      "compro"
+     ]
+    ],
+    "reactNeg": [
+     [
+      "Tu armario cierra bien, entonces. El mío lleva una silla delante.",
+      "Then your wardrobe closes well. Mine has a chair against it.",
+      "Dann geht dein Schrank gut zu. Vor meinem steht ein Stuhl.",
+      "那你的衣柜一定关得上，我的得拿椅子顶着。"
+     ]
+    ]
+   },
+   "first": "s1",
+   "other": [
+    [
+     "Mm, no estoy segura de haberte entendido bien.",
+     "Mm, I am not sure I understood you well.",
+     "Mm, ich bin nicht sicher, ob ich dich richtig verstanden habe.",
+     "嗯，我不确定我听懂了。"
+    ],
+    [
+     "Has dicho «{word}», pero no sé si lo he entendido.",
+     "You said \"{word}\", but I do not know if I understood it.",
+     "Du hast „{word}“ gesagt, aber ich weiß nicht, ob ich es verstanden habe.",
+     "你说了“{word}”，但我不确定我听懂了。"
+    ],
+    [
+     "Perdona, se me ha escapado algo.",
+     "Sorry, I missed something.",
+     "Entschuldige, mir ist etwas entgangen.",
+     "抱歉，我漏听了点什么。"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "say": [
+      [
+       "¿Con quién vas a elegir ropa?",
+       "Who do you go with to choose clothes?",
+       "Mit wem suchst du Kleidung aus?",
+       "你跟谁一起去挑衣服？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Quién te da su opinión en el probador?",
+       "Who gives you their opinion in the fitting room?",
+       "Wer sagt dir in der Umkleide die Meinung?",
+       "试衣服的时候谁给你意见？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "alone",
+       "examples": [
+        "solo",
+        "sola",
+        "voy solo",
+        "voy sola",
+        "con nadie",
+        "prefiero ir solo",
+        "prefiero ir sola",
+        "yo solo",
+        "por internet",
+        "compro en casa"
+       ],
+       "react": [
+        [
+         "Así decides tú y nadie suspira detrás de la cortina.",
+         "That way you decide and nobody sighs behind the curtain.",
+         "So entscheidest du, und keiner seufzt hinter dem Vorhang.",
+         "这样自己做主，帘子后面也没人叹气。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "family",
+       "examples": [
+        "con mi madre",
+        "con mi hermana",
+        "con mi pareja",
+        "con mi marido",
+        "con mi mujer",
+        "con mi hija",
+        "con mi mamá",
+        "con mi novia",
+        "con mi novio"
+       ],
+       "react": [
+        [
+         "La familia es sincera. A veces, un poquito menos estaría bien.",
+         "Family is sincere. Sometimes a tiny bit less would be fine.",
+         "Die Familie ist ehrlich. Manchmal wäre ein bisschen weniger auch gut.",
+         "家人都很坦率，有时候稍微少一点也行。"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "friends",
+       "examples": [
+        "con una amiga",
+        "con mis amigas",
+        "con un amigo",
+        "con mis amigos",
+        "con una compañera",
+        "con amigos",
+        "con mi mejor amiga",
+        "con mi mejor amigo"
+       ],
+       "react": [
+        [
+         "¡Y terminas en una cafetería con cero bolsas y mucho que contar!",
+         "And you end up in a café with no bags and lots to talk about!",
+         "Und am Ende sitzt ihr im Café, ohne Tüten, mit viel zu erzählen!",
+         "最后在咖啡馆坐下，一个袋子没有，话倒是一大堆！"
+        ]
+       ],
+       "next": "s2"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "El espejo ya acompaña bastante, y no cobra.",
+         "The mirror is company enough, and does not charge.",
+         "Der Spiegel ist Gesellschaft genug und verlangt nichts.",
+         "镜子就够作伴了，还不收钱。"
+        ]
+       ],
+       "next": "s2"
+      }
+     ],
+     "takes": [
+      "person",
+      "place"
+     ],
+     "back": [
+      [
+       "Marta. Dice la verdad demasiado alto.",
+       "Marta. She tells the truth too loudly.",
+       "Marta. Sie sagt die Wahrheit zu laut.",
+       "玛尔塔，她说实话嗓门太大。"
+      ]
+     ],
+     "then": "s2",
+     "taken": [
+      [
+       "Las dependientas siempre dicen «te queda ideal». A todo el mundo.",
+       "Shop assistants always say \"it looks ideal on you\". To everyone.",
+       "Verkäuferinnen sagen immer „steht dir super“. Zu allen.",
+       "店员总说“太适合你了”，对谁都这么说。"
+      ],
+      [
+       "La luz de los probadores la inventó alguien muy enfadado.",
+       "Fitting-room light was invented by someone very angry.",
+       "Das Licht in Umkleiden hat jemand sehr Wütendes erfunden.",
+       "试衣间的灯光准是哪个气呼呼的人发明的。"
+      ],
+      [
+       "Si me mandas una foto, opino. Con cariño y sin filtro.",
+       "If you send me a photo I will comment. With love and no filter.",
+       "Schick mir ein Foto, dann sage ich meine Meinung. Mit Liebe und ohne Filter.",
+       "发张照片给我，我来点评，充满爱意，不加滤镜。"
+      ]
+     ]
+    },
+    {
+     "id": "s2",
+     "say": [
+      [
+       "¿Y estrenas la ropa el mismo día?",
+       "And do you wear new clothes the same day?",
+       "Und ziehst du neue Sachen gleich am selben Tag an?",
+       "新衣服你当天就穿吗？"
+      ]
+     ],
+     "again": [
+      [
+       "¿Te la pones enseguida o la guardas para algo especial?",
+       "Do you wear it right away or keep it for something special?",
+       "Ziehst du sie sofort an oder hebst du sie für etwas Besonderes auf?",
+       "你马上就穿，还是留到特别的日子？"
+      ]
+     ],
+     "expects": [
+      {
+       "id": "yes",
+       "examples": [
+        "sí",
+        "sí, enseguida",
+        "me la pongo enseguida",
+        "el mismo día",
+        "sí, siempre",
+        "al día siguiente",
+        "salgo de la tienda con ella puesta",
+        "sí, esa noche",
+        "no puedo esperar"
+       ],
+       "react": [
+        [
+         "¡Bien hecho! Un martes también merece camisa nueva.",
+         "Well done! A Tuesday deserves a new shirt too.",
+         "Richtig so! Auch ein Dienstag verdient ein neues Hemd.",
+         "做得好！星期二也配得上新衬衫。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "yes"
+      },
+      {
+       "id": "no",
+       "examples": [
+        "no",
+        "no, la guardo",
+        "no, primero la lavo",
+        "la guardo",
+        "espero a una ocasión especial",
+        "no, espero",
+        "la lavo antes",
+        "para una fiesta",
+        "la dejo en el armario"
+       ],
+       "react": [
+        [
+         "Mi madre igual: tiene un vestido esperando boda desde hace seis años.",
+         "My mother too: she has had a dress waiting for a wedding for six years.",
+         "Meine Mutter auch: Ein Kleid wartet bei ihr seit sechs Jahren auf eine Hochzeit.",
+         "我妈也这样，有条裙子等婚礼等了六年。"
+        ]
+       ],
+       "next": "@end",
+       "answer": "no"
+      },
+      {
+       "id": "some",
+       "examples": [
+        "depende",
+        "a veces",
+        "depende de la ropa",
+        "si es para el trabajo",
+        "si es una camiseta, sí",
+        "si hace buen tiempo",
+        "la ropa normal, sí",
+        "los zapatos no"
+       ],
+       "react": [
+        [
+         "Claro, un calcetín no necesita ceremonia.",
+         "Of course, a sock needs no ceremony.",
+         "Klar, eine Socke braucht keine Zeremonie.",
+         "当然，袜子不需要仪式。"
+        ]
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "dunno",
+       "examples": [
+        "no sé",
+        "no lo sé",
+        "ni idea",
+        "no tengo ni idea",
+        "no sé, la verdad",
+        "no estoy seguro",
+        "no estoy segura",
+        "no sabría decirte"
+       ],
+       "react": [
+        [
+         "Mira la etiqueta: si sigue ahí, la guardas.",
+         "Look at the label: if it is still there, you are keeping it.",
+         "Schau aufs Etikett: Ist es noch dran, hebst du sie auf.",
+         "看看吊牌：还在上面，就说明你留着呢。"
+        ]
+       ],
+       "next": "@end"
+      }
+     ],
+     "takes": [
+      "yesno"
+     ],
+     "back": [
+      [
+       "La guardo para una ocasión especial, y luego ya no me vale.",
+       "I keep it for a special occasion, and then it no longer fits.",
+       "Ich hebe sie für etwas Besonderes auf, und dann passt sie nicht mehr.",
+       "我留着等特别的日子，结果到时候都穿不下了。"
+      ]
+     ],
+     "then": "@end",
+     "taken": [
+      [
+       "Una vez salí a la calle con la etiqueta puesta. Todo el día.",
+       "I once went out with the label still on. All day.",
+       "Ich war mal mit Etikett draußen. Den ganzen Tag.",
+       "有一次我带着吊牌出门，挂了一整天。"
+      ],
+      [
+       "Y ese día, seguro, cae salsa de tomate.",
+       "And that day, for sure, tomato sauce falls on it.",
+       "Und genau an dem Tag tropft Tomatensoße drauf.",
+       "而那天番茄酱准会滴上去。"
+      ],
+      [
+       "Lo nuevo siempre anda un poco más recto que nosotros.",
+       "New things always walk a little straighter than we do.",
+       "Neues geht immer etwas aufrechter als wir.",
+       "新衣服总比我们自己走得更挺拔。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

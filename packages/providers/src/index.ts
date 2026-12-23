@@ -6,7 +6,6 @@ export * from './platform/storage/DexieRepos';
 export * from './platform/http/FetchHttp';
 export * from './platform/crypto/sha256';
 export * from './platform/clock/SystemClock';
-export * from './platform/keyvault/WebCryptoKeyVault';
 export * from './platform/packstore/BundledPackStore';
 export * from './platform/web/WebFilePort';
 export * from './platform/web/WebStoragePersistence';
@@ -20,8 +19,9 @@ export * from './platform/web/WebRecorder';
 export * from './platform/web/recordingMime';
 export * from './platform/web/appearance';
 export * from './platform/web/WebSfx';
+export * from './platform/web/WebExternalLinks';
 // BrowserTTS is loaded on demand through '@lw/providers/tts' (initial JS budget, UI_SPEC §10)
 export * from './platform/web/deviceState';
-// M5: AI adapters
-export * from './ai';
+// M5: the cloud adapters and the key vault are the separate entry '@lw/providers/cloud' (loaded on first use, ADR-0103)
 export * from './platform/native/detect';
+export * from './platform/web/webPage';

@@ -14,7 +14,7 @@ import { schedulerVersion } from '../scheduler/SchedulerService';
 import { uuidv7 } from '../util/ids';
 import { foldMastery } from '../engine/MasteryService';
 import { orderCells, planPlacement, resolveCell, type PlacementPlan, type PlannedCell } from '../engine/ProbeService';
-import { buildChallenge, challengeOutcome, scopeKey, type ChallengeAnswer, type ChallengeItem, type ChallengeOutcome, type ChallengeScope, type ChallengeUnit } from '../engine/ChallengeService';
+import { buildChallenge, challengeOutcome, contextsAboveBand, scopeKey, type ChallengeAnswer, type ChallengeItem, type ChallengeOutcome, type ChallengeScope, type ChallengeUnit } from '../engine/ChallengeService';
 import type { CardSeed } from '../engine/KnowledgeEffects';
 import { nextProbe, type ProbeAnswer } from '../engine/MiniPlacement';
 import { rulerTicks } from '../engine/ProgressSummary';
@@ -31,6 +31,29 @@ export interface ChallengeTask {
   task: RecallTask;
 }
 export type ChallengeStart = { status: 'later'; availableAt: number } | { status: 'ready'; scopeKey: string; items: ChallengeTask[] } | { status: 'empty' };
+
+/**
+ * Seeds known items (probe, challenge, ADR-0108 Revise): the seeded facet in Review; the unit's other facets start locked
+ * and unlock from it (§2.3). A unit that has any card is never touched; no `introducedAt` (§15 budget).
+ */
+export function seededCards(units: readonly SeedUnit[], cards: readonly CardRow[], seeds: readonly CardSeed[], profileId: string, now: number): CardRow[] {
+  const have = new Set(cards.map((c) => c.unitId));
+  const out: CardRow[] = [];
+  for (const s of seeds) {
+    const u = units.find((x) => x.id === s.unitId);
+    if (!u || have.has(u.id)) continue; // existing cards are never touched by a probe or challenge
+    have.add(u.id);
+    for (const c of introduceUnit(u, profileId, new Date(now))) {
+      const { introducedAt: _i, ...rest } = c; // a seed is not a new item learned today (§15 budget)
+      out.push(
+        c.facet === s.facet
+          ? { ...rest, status: 'active', state: 2, stability: s.stability, difficulty: s.difficulty, due: s.due, lastReview: now, reps: 1, scheduledDays: Math.round(s.stability), seededBy: s.seededBy, ...(s.probationUntil !== undefined ? { probationUntil: s.probationUntil } : {}), updatedAt: now }
+          : { ...rest, status: rest.status === 'active' ? 'locked' : rest.status }, // other facets unlock from the seeded one (§2.3)
+      );
+    }
+  }
+  return out;
+}
 
 export class PlacementService {
   constructor(
@@ -104,23 +127,8 @@ export class PlacementService {
     return { seeded, inferred: res.inferred.length };
   }
 
-  /** Seeds known items: the seeded facet in Review; the unit's other facets start locked and unlock from it (§2.3). */
   private async seed(lang: string, profileId: string, units: SeedUnit[], cards: CardRow[], seeds: readonly CardSeed[], now: number): Promise<number> {
-    const have = new Set(cards.map((c) => c.unitId));
-    const out: CardRow[] = [];
-    for (const s of seeds) {
-      const u = units.find((x) => x.id === s.unitId);
-      if (!u || have.has(u.id)) continue; // existing cards are never touched by a probe or challenge
-      have.add(u.id);
-      for (const c of introduceUnit(u, profileId, new Date(now))) {
-        const { introducedAt: _i, ...rest } = c; // a seed is not a new item learned today (§15 budget)
-        out.push(
-          c.facet === s.facet
-            ? { ...rest, status: 'active', state: 2, stability: s.stability, difficulty: s.difficulty, due: s.due, lastReview: now, reps: 1, scheduledDays: Math.round(s.stability), seededBy: s.seededBy, ...(s.probationUntil !== undefined ? { probationUntil: s.probationUntil } : {}), updatedAt: now }
-            : { ...rest, status: rest.status === 'active' ? 'locked' : rest.status }, // other facets unlock from the seeded one (§2.3)
-        );
-      }
-    }
+    const out = seededCards(units, cards, seeds, profileId, now);
     if (out.length) await (await this.repos.lang(lang)).putCards(out);
     return new Set(out.map((c) => c.unitId)).size;
   }
@@ -154,12 +162,24 @@ export class PlacementService {
     if (set.status === 'later') return set;
     const byId = new Map(rows.map((r) => [r.id, seedUnitOf(r)]));
     const items: ChallengeTask[] = [];
+    const top = args.scope.band?.[1];
+    const later: ChallengeItem[] = [];
     for (const item of set.items) {
       const unit = byId.get(item.unitId);
       if (!unit || (item.facet !== 'W' && item.facet !== 'R')) continue;
-      const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet, supportLangs: args.supportLangs, preferUnseen: true });
+      // a level test asks in sentences of its own level (ADR-0101); an item with none is kept for a fallback round
+      const avoid = top === undefined ? [] : contextsAboveBand(await repo.contextsForUnit(unit.id), (id) => byId.get(id)?.difficulty, top);
+      const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet, supportLangs: args.supportLangs, preferUnseen: true, ...(avoid.length ? { avoid } : {}) });
       if (task) items.push({ item, task });
+      else if (avoid.length) later.push(item);
     }
+    // too few items of the level's own sentences: the rest are asked as before rather than ending in an empty test
+    if (items.length < 5)
+      for (const item of later) {
+        const unit = byId.get(item.unitId)!;
+        const task = await this.runner.taskForUnit({ profileId: args.profileId, lang: args.lang, unit, facet: item.facet as 'W' | 'R', supportLangs: args.supportLangs, preferUnseen: true });
+        if (task) items.push({ item, task });
+      }
     return items.length ? { status: 'ready', scopeKey: set.scopeKey, items } : { status: 'empty' };
   }
 
@@ -184,6 +204,7 @@ export class PlacementService {
   async answerChallenge(args: { item: ChallengeItem; task: RecallTask; pack: LanguagePack; profileId: string; sessionId: string; response: string | null; confidence?: 'sure' | 'unsure'; rtMs: number; mode?: CheckMode }): Promise<ChallengeAnswer> {
     const lang = args.pack.manifest.lang;
     const repo = await this.repos.lang(lang);
+    await this.runner.loadCues(args.pack);
     const correct = args.response !== null && this.runner.check(args.task, args.pack, args.response, args.mode).correct;
     const confidence = args.response !== null ? args.confidence : undefined;
     const grade: Grade = { kind: 'challenge', facet: args.task.facet, taskFormat: 'typedShort', correct, ...(confidence ? { confidence } : {}), rtMs: args.rtMs, hintsUsed: 0, replays: 0, overridden: false, mode: 'screen' };
