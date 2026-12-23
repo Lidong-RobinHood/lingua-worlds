@@ -7,14 +7,14 @@
 // Pure: `Rng` for choices, no clock, no DOM. No evidence, no mastery (golden rule 6).
 import { CHAT } from '../config/defaults';
 import type { Rng } from '../ports/platform';
-import { dangerIn, dangerRead, dangerTags, dangerWhy, fallbackIn, heavyIn } from './chatDanger';
+import { dangerIn, dangerRead, dangerTags, dangerWhy, fallbackIn, heavyIn, wordsIn } from './chatDanger';
 import { IntentMatcher } from './IntentMatcher';
 import type { DialogueIntent } from './types';
 import type { PartnerRunner } from './PartnerRunner';
 import { SafetyModel, type SafetyKind } from './safetyModel';
 import { detectOwn, sharedFold } from './ownLang';
 import { NO_SPACE_SCRIPT, prepare, slipDistance, type Prepared } from './textTools';
-import type { AboutKey, ChatCare, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, PackChat, PartnerTurn } from './chatTypes';
+import type { AboutKey, ChatCare, ChatEntry, ChatHelp, ChatKind, ChatLine, ChatMood, ChatPattern, ChatReading, ChatReply, ChatReport, ChatTopic, GeneralKey, OwnLang, PackChat, PartnerTurn } from './chatTypes';
 import { ABOUT_KEYS } from './chatTypes';
 import type { TutorPackText, TutorText } from './types';
 import { levelRank, type Thread, type ThreadLevel, type ThreadLibrary, type Step, type Expect } from './threads';
@@ -26,6 +26,9 @@ function clean(s: string, max = 24): string {
   return s.replace(MARKUP, '').replace(/\s+/g, ' ').trim().slice(0, max).trim();
 }
 const cap = (s: string): string => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/** word forms of one word share their first letters: enough to tell "a word we have" from "a word we never saw" */
+const stemOf = (t: string): string => t.slice(0, Math.max(4, Array.from(t).length - 3));
 
 export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport> {
   private readonly cache = new Map<string, Prepared>();
@@ -396,6 +399,60 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (tiny && (r.kind === 'danger' ? r.p.danger < 1 - (1 - sh.model.tDanger) / 20 : 1 - r.p.other < 1 - (1 - sh.model.tAny) / 20)) return { kind: 'other' };
     return { kind: r.kind, ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
   }
+  /**
+   * ADR-0105 round 3: a line with a word that can belong to something serious ("pills", "rope", "he touches me") and that is not one of our own example
+   * lines gets the check-in, whatever the classifiers think: the pack's words first, then the languages a learner may write in when in need.
+   */
+  private sensitiveRead(raw: string): 'pack' | OwnLang | undefined {
+    const d = this.data.danger;
+    if (d && wordsIn(raw, d.sensitive, d, (t) => this.prep(t))) return this.authoredLine(raw) ? undefined : 'pack';
+    const sh = this.data.shared;
+    if (!sh || this.rulesOnly) return undefined;
+    const folded = sharedFold(sh, raw);
+    const lang = detectOwn(sh, folded);
+    // a word or two in another language cannot be told apart by function words: any of the languages counts when the pack knows none of the words
+    const alone = !lang && this.tinyLine(this.prep(raw)) && !this.prep(raw).tokens.some((t) => this.known().has(t));
+    for (const l of lang ? [lang] : alone ? sh.langs : []) {
+      let f = folded;
+      for (const re of l.benign ?? []) f = f.replace(new RegExp(re, 'gu'), ' ');
+      if (l.check && (l.sensitive ?? []).some((re) => new RegExp(re, 'u').test(f))) return this.authoredLine(raw) ? undefined : l;
+    }
+    return undefined;
+  }
+  /** (Nearly) one of the example lines the writers put there: of the active step, of a thread's opening or of a general meaning. */
+  private authoredLine(raw: string): boolean {
+    if (this.ownedByStep()) return true;
+    if (this.meaningOf(raw) && this.meaningSure) return true;
+    const o = this.openerMatch(raw, { all: true });
+    return !!o && o.verdict !== 'none' && o.confidence >= 0.95;
+  }
+  private lastWordAskAt = -9;
+  private vocab?: { stems: Set<string>; text: string };
+  /**
+   * A content word of the line that none of our own material contains (example lines, cue and topic words, prepared lines). The partner does not react
+   * to the one word it knows and skip the one it does not: it asks about it ("«tornillos»… can you say it in other words?").
+   */
+  private unknownWord(raw: string): string | undefined {
+    if (!this.vocab) {
+      const texts: string[] = [...this.known()];
+      for (const t of this.lib?.index.threads ?? []) texts.push(...t.examples, ...t.title);
+      for (const m of this.data.meanings) texts.push(...m.examples);
+      for (const t of this.data.topics) for (const l of [...t.tries, ...t.mine]) texts.push(l.text);
+      const stems = new Set<string>();
+      for (const x of texts) for (const tok of this.prep(x).tokens) stems.add(stemOf(tok));
+      this.vocab = { stems, text: texts.map((x) => this.prep(x).dense).join('\n') };
+    }
+    const line = this.prep(raw);
+    if (line.chars || NO_SPACE_SCRIPT.test(line.dense)) {
+      for (const m of raw.matchAll(/[\p{Script=Katakana}ー]{2,}|\p{Script=Han}+/gu)) if (!this.vocab.text.includes(this.prep(m[0]).dense)) return m[0];
+      return undefined;
+    }
+    // names (a capital inside the line) and numbers are no unknown words
+    const names = new Set((raw.match(/(?<=\s)\p{Lu}[\p{L}'’-]*/gu) ?? []).map((w) => this.prep(w).dense));
+    const i = line.tokens.findIndex((t, k) => Array.from(t).length >= 4 && !/\d/.test(t) && !names.has(t) && !this.vocab!.stems.has(stemOf(t)) && ![...(line.lemmas[k] ?? [])].some((l) => this.vocab!.stems.has(stemOf(l))));
+    if (i < 0) return undefined;
+    return raw.split(/[\s'’]+/).map((w) => w.replace(/[^\p{L}\p{N}-]/gu, '')).find((w) => this.prep(w).dense === line.tokens[i]) ?? line.tokens[i];
+  }
   /** What the safety classifier makes of the line just read (`other` when the pack ships no model). */
   private mlKind(): SafetyKind {
     if (!this.data.safetyModel || this.rulesOnly) return 'other';
@@ -682,7 +739,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (r.place) this.place = r.place;
 
     // ADR-0105: inside a serious moment a farewell is not "see you soon": it gets the calm danger line
-    const careId = r.care ?? (this.gentle && r.bye && (this.data.care ?? []).some((x) => x.id === 'danger') ? 'danger' : undefined);
+    // "are you all right?" was the last thing asked: a no or a bad feeling is the answer to that
+    const notWell = this.lastCheckAt === this.learnerTurns - 1 && (r.no || r.feel === 'bad' || (r.neg && this.short(this.prep(raw)))) && r.feel !== 'good';
+    const careId = r.care ?? (notWell && (this.data.care ?? []).some((x) => x.id === 'danger') ? 'danger' : undefined) ?? (this.gentle && r.bye && (this.data.care ?? []).some((x) => x.id === 'danger') ? 'danger' : undefined);
     // 0a. sad or dangerous news comes before everything: one warm, short line, no topic jump, no small talk
     if (careId) {
       this.act = undefined;
@@ -755,6 +814,29 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     this.calm = !(this.understoodPleasant(r, raw) && !heavy && !r.neg) || band === 'distress';
     this.seriousRead = heavy || band === 'distress' || band === 'danger';
     this.calmRead = heavy || r.neg || r.feel === 'bad' || band === 'distress' || band === 'danger';
+    // ADR-0105 round 3: a word that can belong to something serious: ask, never react to the topic; the talk goes on when all is well
+    const checkS = (this.data.care ?? []).find((x) => x.id === 'check');
+    const sens = checkS && !r.asks.includes('real') ? this.sensitiveRead(raw) : undefined;
+    if (checkS && sens) {
+      this.act = undefined;
+      this.lastCheckAt = this.learnerTurns;
+      this.misses = 0;
+      if (sens !== 'pack') return done('care', [{ text: sens.check!.text, gloss: sens.check!.gloss, lang: sens.id } as TutorText], { careId: 'check', danger: true });
+      const fresh = checkS.lines.filter((l) => !this.used.has(l.id));
+      const l = fresh[0] ?? checkS.lines[this.gentleN++ % checkS.lines.length]!;
+      this.used.add(l.id);
+      return done('care', [this.fill(l, slots())], { careId: 'check', danger: true });
+    }
+    // a line with a word we do not know, and no running question it answers: ask about the word instead of reacting to the part we know
+    const plainTurn = !this.act && !r.asks.length && !r.question && hadName && hadPlace && !r.thanks && !r.back && !r.dunno && !(r.greet && this.learnerTurns <= 2);
+    const strange = plainTurn && this.learnerTurns - this.lastWordAskAt > 1 && !this.authoredLine(raw) ? this.unknownWord(raw) : undefined;
+    if (strange) {
+      const ask = this.general('wordAsk', { ...slots(), word: strange });
+      if (ask) {
+        this.lastWordAskAt = this.learnerTurns;
+        return done('unclear', [ask], { unclear: true });
+      }
+    }
     const th = this.lib && !heavy && !r.asks.includes('real') ? this.threadTurn(r, raw, slots(), hadName, hadPlace) : undefined;
     if (this.lib && r.asks.includes('real')) this.act = undefined;
     // ADR-0105 round 2, the third tier: a line in the soft band that nothing understood (no thread or meaning, not a question, not a feeling we have a line for)

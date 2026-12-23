@@ -102,12 +102,16 @@ export function dangerWhy(raw: string, d: DangerParts, prep: Prep, layer: 'dange
 
 /** Does the line (harmless idioms blanked) carry a word of death, violence or illness? */
 export function heavyIn(raw: string, d: DangerParts, prep: Prep): boolean {
-  if (!d.heavy?.length) return false;
+  return wordsIn(raw, d.heavy, d, prep);
+}
+/** Does the line (harmless idioms blanked) carry one of the words? */
+export function wordsIn(raw: string, words: readonly string[] | undefined, d: DangerParts, prep: Prep): boolean {
+  if (!words?.length) return false;
   const dr = dangerRead(raw, d, prep);
   const base = prep(dr.text);
   const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
   const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-  return d.heavy.some((w) => positions(line, prep(w), w, d.notSlips).length > 0);
+  return words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0);
 }
 
 /** A first-person word and a strongly negative word close together (the last layer, when no rule understood the line). */

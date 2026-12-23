@@ -46,6 +46,9 @@ export interface OwnLang {
   self?: string[];
   /** harmless idioms ("dying of laughter", "我想死你了"): blanked out of the line before the rules and the classifier read it */
   benign?: string[];
+  /** regular expression sources on the folded line: words that can belong to something serious; answered with `check` in this language */
+  sensitive?: string[];
+  check?: { text: string; gloss: Record<string, string> };
   help: { text: string; gloss: Record<string, string> };
 }
 export interface SharedSafety {
@@ -292,6 +295,9 @@ export interface DangerParts {
   despair?: { parts: Record<string, string[]>; rules: string[][] };
   /** words of death, violence, illness: a line with one (after harmless idioms are blanked) never gets a cheerful reaction */
   heavy?: string[];
+  /** ADR-0105 round 3: words that can belong to something serious (pills, rope, jump, touch, threaten …; a trailing * makes a stem): with one of them in a line that is not
+   *  one of our own example lines the partner asks "are you all right?" instead of reacting to the topic, whatever the classifier thinks */
+  sensitive?: string[];
   /** last layer: a first-person word and a strongly negative word that no rule understood → a neutral caring line */
   fallback?: { self: string[]; bad: string[] };
 }
