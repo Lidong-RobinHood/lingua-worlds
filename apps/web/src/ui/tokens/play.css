@@ -5,7 +5,7 @@
 /* tappable words: they invite a tap — a short wave in when the line appears, a lift on hover/focus, a pop when tapped */
 .seg-word, .seg-tap {
   border-radius: var(--r-sm);
-  transition: transform var(--d-fast) var(--ease-spring), background-color var(--d-fast) ease, border-color var(--d-fast) ease, color var(--d-fast) ease;
+  transition: transform var(--d-fast) var(--ease-spring), background-color var(--d-fast) ease, border-color var(--d-fast) ease; /* no colour fade: read-aloud moves the highlight, and a letter must never lag behind its ground */
 }
 .seg-word { animation: lw-word-in var(--d-slow) var(--ease-world) backwards; animation-delay: calc(min(var(--i, 0), 24) * 18ms); }
 @media (hover: hover) {

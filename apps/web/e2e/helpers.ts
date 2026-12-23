@@ -436,6 +436,8 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
     }
     for (const k of ['opener', 'natural', 'culture'] as const) {
       if (await page.getByTestId(`floor-${k}`).isVisible()) {
+        // the screen may have changed since the listening checks above: a listening card has no Next yet
+        if ((await page.getByTestId('listen-card').isVisible()) || (await page.getByTestId('opener-listen').isVisible())) break;
         floor.push(k);
         await opts.onFloor?.(k);
         await page.getByRole('button', { name: 'Next', exact: true }).click();

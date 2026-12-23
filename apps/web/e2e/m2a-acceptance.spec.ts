@@ -79,7 +79,7 @@ test('E4 (es): accent bar inserts at the cursor; lenient missing accent → "Rig
   for (let guard = 0; guard < 600 && !(sawPartial && checkedBar); guard++) {
     if (await answerListen(page)) continue; // ADR-0072 listening cards
     if (await page.getByTestId('stamp-moment').isVisible()) {
-      if (++rounds >= 8) break;
+      if (++rounds >= 20) break; // short lessons: 8 rounds without one accented answer do happen (23 Dec 2026)
       await page.getByTestId('stamp-walk').click();
       await page.getByTestId('lesson').waitFor();
       continue;
