@@ -27,7 +27,7 @@ export const reviseDe: Record<ReviseKey, string> = {
   'revise.youKnow': 'Das kennst du',
   'revise.almost': 'Richtig. Noch einmal an einem anderen Tag',
   'revise.missed': 'Kommt wieder',
-  'revise.nothingLevel': 'In {level} gibt es nichts mehr zu wiederholen.',
+  'revise.nothingLevel': 'In {level} gibt es heute nichts mehr zu wiederholen.',
   'revise.pickLevel': 'Eine Stufe wiederholen',
   'revise.level': '{level} wiederholen',
   'revise.levelInfo': 'Mit dem Stufen-Knopf wiederholst du eine ganze Stufe, auch Wörter, die noch keine Lektion gezeigt hat.',

@@ -27,7 +27,7 @@ export const reviseZh: Record<ReviseKey, string> = {
   'revise.youKnow': '你会了',
   'revise.almost': '答对了，改天再来一次',
   'revise.missed': '还会再出现',
-  'revise.nothingLevel': '{level} 暂时没有需要复习的。',
+  'revise.nothingLevel': '{level} 今天没有需要复习的了。',
   'revise.pickLevel': '按级别复习',
   'revise.level': '复习 {level}',
   'revise.levelInfo': '用级别按钮可以复习整个级别，包括课程还没讲过的词。',

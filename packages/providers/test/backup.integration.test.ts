@@ -74,3 +74,43 @@ describe('backup round trip', () => {
     b.close();
   });
 });
+
+describe('words known from the placement test or "I know this" survive a restore', () => {
+  const DAY = 86_400_000;
+  const seeded = (unitId: string, seededBy: 'probe' | 'challenge'): CardRow => {
+    const { introducedAt: _i, ...c } = newCardRow('p1', unitId, 'R', new Date(T0));
+    return { ...c, status: 'active', state: 2, stability: 10, difficulty: 5, due: T0 + 10 * DAY, lastReview: T0, reps: 1, scheduledDays: 10, seededBy, ...(seededBy === 'challenge' ? { probationUntil: T0 + 14 * DAY } : {}), updatedAt: T0 };
+  };
+  const review = (card: CardRow, id: string, ts: number, rating: 1 | 3): ReviewEvent => ({ id, profileId: 'p1', lang: 'xx', ts, dayKey: 'd', deviceId: 'd', kind: 'review', unitId: card.unitId, facet: 'R', taskType: 'T', mode: 'screen', correct: rating > 1, rating, hintsUsed: 0, evidenceWeight: 1, masteryEligible: false, schedulerVersion: 'x', fsrsBefore: { state: card.state, due: card.due, stability: card.stability, difficulty: card.difficulty, reps: card.reps, lapses: card.lapses } }) as unknown as ReviewEvent;
+
+  it('never reviewed, reviewed, failed on probation: the restored cards are the same', async () => {
+    const deps = freshIdb();
+    const a = await DexieRepos.open(deps);
+    await a.core.setMeta('deviceId', 'dev');
+    const l = await a.lang('xx');
+    const cards = (['probe', 'challenge'] as const).flatMap((by) => ['untouched', 'known', 'failed'].map((n) => seeded(`xx.${by}.${n}`, by)));
+    await l.putCards(cards);
+    for (const c of cards) {
+      if (c.unitId.endsWith('untouched')) continue;
+      let card = c;
+      for (const [k, rating] of (c.unitId.endsWith('known') ? [3, 3] : [1, 3]).entries()) {
+        const e = review(card, `${c.unitId}.${k}`, T0 + (9 + 4 * k) * DAY, rating as 1 | 3);
+        card = applyEventToCard(sched, card, e)!;
+        await l.recordReview(e, [card]);
+      }
+    }
+    const by = (xs: CardRow[]) => [...xs].sort((x, y) => (x.unitId < y.unitId ? -1 : 1));
+    const before = by(await l.listCards('p1'));
+    const text = JSON.stringify(await new BackupService(a, sched, sha, clock, '0.1.0').export());
+    await a.deleteAll();
+    const b = await DexieRepos.open(deps);
+    const parsed = await parseBundle(text, sha);
+    if (!parsed.ok) throw new Error(parsed.error);
+    const svc = new BackupService(b, sched, sha, clock, '0.1.0');
+    await svc.import(parsed.bundle);
+    expect(by(await (await b.lang('xx')).listCards('p1'))).toEqual(before);
+    await svc.import(parsed.bundle);
+    expect(by(await (await b.lang('xx')).listCards('p1'))).toEqual(before);
+    b.close();
+  });
+});

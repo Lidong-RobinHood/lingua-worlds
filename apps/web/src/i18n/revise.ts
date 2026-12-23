@@ -27,7 +27,7 @@ export const reviseEn = {
   'revise.youKnow': 'You know it',
   'revise.almost': 'Right. Once more another day',
   'revise.missed': 'It comes back',
-  'revise.nothingLevel': 'Nothing left to revise in {level}.',
+  'revise.nothingLevel': 'Nothing more to revise in {level} today.',
   'revise.pickLevel': 'Revise a level',
   'revise.level': 'Revise {level}',
   'revise.levelInfo': 'The level button revises a whole level, also words no lesson has shown you yet.',
