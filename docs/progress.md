@@ -941,8 +941,13 @@ Later the same day, after "not everything is 3D, can't you match with each other
 
 **Released 23 Dec 2026** to Vercel (built from the live version plus the design commits only; free chat stays off). Checks: 3,147 unit tests, property, golden and pack checks passed; 255 browser tests passed; the 4 `chat.spec.ts` tests cannot pass on that branch because the free chat is hidden there (on the working branch the file skips itself for such a build); an independent review found no blocker. While a story is read aloud, the highlighted sentence is now readable from its first moment (`e2e/reader-highlight.spec.ts`).
 
+## 2026-12-23 — Revise a whole level, both trains agree, no empty walk (ADR-0108, ADR-0100; owner request)
+On Practice there is a second button beside the language: "All levels", or one level (N5 to N1, A1 to C1). A level round also asks words and patterns no lesson has taught. Right from memory: the app remembers it as known, does not teach it as new and brings it back for review (the reviews are spread over three weeks so that lessons keep room for new words). Right with help or unsure: once more on another day. Wrong: the answer is shown, it comes back once in the round and again on later days. Revising opens no city. The train on Trip now stands where the Journal's train stands; the words below the picture are about the next city that opens. "Take a short walk" after a lesson is offered only when there is something in it, and the empty page has a way on to Revise. Small fixes: Journal buttons on small German phones, "1 stamp", the town's cut second island, Next always in reach, lists opened from the top bar lie above the tab bar. **How to try it:** Practice, tap "All levels", choose N2.
+
+**Checks** (release branch, free chat off): 3,176 unit tests, 94 property and 32,650 golden tests passed; 276 browser tests passed, 28 skipped, the 4 `chat.spec.ts` tests fail there as expected because the chat is hidden. The independent review first said no (the last level was hidden behind the tab bar in the level list), then go after the fix. Not checked on a real iPhone.
+
 **Open, next small update:**
-- Rare, not caused by the design: a new ja N4 learner's first 15-minute lesson once opened with "Nothing to practise in this language right now" (`help-ladder.spec.ts`; 1 failure, then 30 of 30 passes). The plan had no steps; the cause is not known yet.
-- Journal and Trip trains follow different rules (visits / words) and can look contradictory: owner decision.
-- German at 320 px: the place chip on the Journal ticket is cut; the time and place chips are 40 px high (target 44).
-- Practice: after a miss with the memory-hook box, Next is below the screen. Me: "1 stamps"; with 60 words a second island is cut at the edge.
+- "Nothing left to revise in C1" also shows when the rest only returns tomorrow; "for today" would be truer.
+- Restoring a backup (replay) resets the words known from the placement test and "I know this" to never learned; words known from Revise survive. Older fault, found on 23 Dec.
+- A lesson's review of a word known from Revise counts toward the next city (cities open only through lessons): told the owner, their decision if it should not.
+- After Next in a Revise round the focus is on the answer field only sometimes.
