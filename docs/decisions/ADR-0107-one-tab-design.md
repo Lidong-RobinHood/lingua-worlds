@@ -17,3 +17,13 @@ The owner: "the trip looks from design different than others, please make it as 
 5. Every tab loads the shared styles itself.
 
 The content of the Trip does not change (ADR-0100): the two cities, the train at its true place, the count, Board and "All stops".
+
+## Addendum (23 Dec 2026): 3D on every tab
+The owner, after seeing the cards: "but not everything is 3D, can't you match with each other?" Trip, Me and Library were 3D; the Journal's map and the Practice card were flat.
+
+6. **Every tab has one 3D piece in the same paper world**, in the same frame (2 px ink line, 10 px corners):
+   - Journal: the rail map as a small 3D picture made with the same kit as Trip and Me: the stops as small islands with their own landmark, the winding line, the train at its true place, the chest beside it. The flat drawing stays as the fallback without WebGL and on the stamp moment.
+   - Trip: two cities and the bridge. Me: the town. Library: the shelf of books.
+   - Practice: the deck is a real stack of thick cards; it tilts with the finger, and the card turns over.
+7. The Journal's ticket and cards wear the same ink outline as the other tabs.
+8. The kit loads after the first paint; the first-load budgets do not change. Reduced motion: the pictures stand still.
