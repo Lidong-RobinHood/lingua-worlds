@@ -6,7 +6,7 @@ export interface Release {
   /** Number of lines (keys `whatsNew.<id>.1` … `.n`). */
   lines: number;
 }
-export const RELEASES: readonly Release[] = [{ id: 'r20261223', lines: 3 }];
+export const RELEASES: readonly Release[] = [{ id: 'r20261223', lines: 2 }];
 
 /**
  * The release to show: the newest one when the learner has seen an older one, or — with no "seen" mark yet — when the
