@@ -919,6 +919,9 @@ Next to the phrase rules the chat now has a small statistical classifier per lan
 A third reply tier: a short warm check-in for lines that might be serious but are not clear (never twice in a row, the talk goes on if the learner says she is fine, under about 1.5 % on ordinary lines). The chat now also understands a serious line written in English, German or Chinese (simplified or traditional) and answers with the help line in that language. More hand-written ideas were added and all models retrained; the 97 % target is still not met (see ADR-0105 for the numbers). The calm gate no longer flattens authored reactions, and real words one letter away from a cue word ("fuerte", "costó") are no longer taken as typos. To try: say "me quiero morir" or "ich will sterben" to a guide. Commands: `pnpm safety:eval <id|shared> [--write|--notslips]`.
 
 ## 2026-12-22 — Release step 2 prepared: the big chat for all languages, the call, painted cities (ADR-0102, 0104, 0106)
+**Status 23 Dec:** the free chat failed the independent safety test (serious lines answered safely: es 95 %, fr 85 %, ja 65 %; other languages about 50 %; target 90 %), so the release has only the posters and
+the painted faces; the free chat and the call stay switched off (`VITE_FREE_TALK=off`).
+
 **What changed.** Carmen, Margaux and Haruko each have prepared conversations on the same 18 topics (154, 155 and 148 talks), rewritten line by line so they react to what you
 said instead of speaking in mottos. "I don't know" no longer ends a talk: she answers the question herself and goes on; "I don't understand" brings the question back in other words, once.
 Short lines ("j'aime la mer") start a topic. All 27 cities have a painted poster: in the window of the place and the lesson, and at the end of a lesson your stamp lands on the postcard.

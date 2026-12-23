@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { onboard } from './helpers';
 import { axe, hideBuiltInAi } from './aiHelpers';
 
+// a release built with VITE_FREE_TALK=off has no call and no free chat (call-off.spec.ts tests that build)
+test.skip(process.env.VITE_FREE_TALK === 'off', 'the call and the free chat are switched off in this build');
 const SHOTS = process.env.CALL_SHOTS;
 
 /** A fake local device voice for es, fr and ja: speaking ends 150 ms later. */

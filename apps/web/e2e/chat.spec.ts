@@ -5,6 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { onboard, tab } from './helpers';
 import { axe, completion, hideBuiltInAi, mockProviders, setupKey } from './aiHelpers';
 
+// a release built with VITE_FREE_TALK=off has no call and no free chat (call-off.spec.ts tests that build)
+test.skip(process.env.VITE_FREE_TALK === 'off', 'the call and the free chat are switched off in this build');
 const SHOTS = process.env.CHAT_SHOTS;
 
 async function toPartnerList(page: Page) {
