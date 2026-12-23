@@ -469,8 +469,10 @@ export async function runSession(page: Page, lang: string, opts: { onFloor?: (ki
       // clearly unrelated and gets no override (ALGORITHMS §3 garbage guard)
       const garbage = items === 3;
       const right = await correctAnswer(page, lang);
-      // ADR-0070: one extra letter on an answer of 4+ letters is a forgiven typo, so a wrong answer adds three
-      const answer = !wrong ? right : garbage ? 'zzz' : [...right].length >= 4 ? `${right}zzz` : `${right}z`;
+      // ADR-0070: one extra letter on an answer of 4+ letters is a forgiven typo, so a wrong answer adds three. The "to" of a
+      // verb's gloss is not part of the accepted answer ("fall"), so it is left out: "to fallzzz" shares under half with it
+      const stem = right.replace(/^to /, '');
+      const answer = !wrong ? right : garbage ? 'zzz' : [...stem].length >= 4 ? `${stem}zzz` : `${stem}z`;
       await typeAnswer(page, answer);
       await page.getByRole('button', { name: wrong ? "Not sure — check" : 'Check', exact: true }).click();
       items++;
