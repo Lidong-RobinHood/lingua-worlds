@@ -22,6 +22,7 @@ import { LeechSheet, RescueSheet } from './RescueSheet';
 import { barFill, countAnswer, countOverride, emptyStats, progressOf } from './sessionStats';
 import { PraiseWord, RewardLine, type AnswerReward } from './Rewards';
 import { planSession } from './planSession';
+import { useWalkOffered, walkHref } from './walkRound';
 import { stingFor } from './sting';
 import { LevelCoverageNote } from '../onboarding/LevelNote';
 import { EmptyState } from '../../ui/components/EmptyState';
@@ -552,6 +553,8 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
   // of the welcome too, at today's place (the first place) — it wears the frame but writes no stamp (P1, amended)
   const firstPlace = query.first === '1' && jny.lang === lang && jny.journey ? todayPlace(jny.journey.places, [], s.clock.localDayKey(s.clock.now()))?.place.id : undefined;
   const placeId = query.first !== '1' ? query.place : firstPlace;
+  const walk = { lang, context: query.context ?? 'home', ...(placeId ? { place: placeId } : {}) };
+  const walkOffered = useWalkOffered(phase === 'end', { s, entry, profile, langs, ...walk });
   const at = placeId && jny.lang === lang ? jny.journey?.places.find((p) => p.id === placeId) : undefined;
   const readers = helpLangs(profile);
   const frame: LessonFrame | undefined = at && {
@@ -594,13 +597,18 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     return (
       <LessonShell {...shell} label={pack.manifest.displayName.native ?? lang}>
         <EmptyState testId="session-empty">{t('session.empty')}</EmptyState>
+        {/* never a dead end: the one way on */}
+        <button type="button" className="j-cta j-go" data-testid="session-empty-revise" onClick={() => nav.go('/practice', { replace: true })}>
+          {t('session.emptyRevise')}
+        </button>
       </LessonShell>
     );
   if (phase === 'end') {
     // ADR-0089 (Fable item 4): the very first lesson ends on the stamp moment too — the first stamp, the train leaving
     // the departure station, gold Board for the next lesson (the classic finish stays for a pack without places)
     const place = query.first !== '1' ? query.place : firstPlace;
-    const oneMore = () => nav.go(`/session/new?lang=${encodeURIComponent(lang)}&minutes=2&context=${query.context ?? 'home'}${place ? `&place=${encodeURIComponent(place)}` : ''}`, { replace: true });
+    // offered only when that round has something in it (walkRound.ts)
+    const oneMore = walkOffered ? () => nav.go(walkHref(walk), { replace: true }) : undefined;
     const onDone = () => nav.go('/', { replace: true });
     const classic = (
       <SessionFinish
@@ -611,7 +619,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
         fresh={stats.fresh}
         pieces={stats.pieces}
         rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }}
-        onMore={oneMore}
+        {...(oneMore ? { onMore: oneMore } : {})}
         onDone={onDone}
         chime={rewardSound()}
         {...(query.first === '1' ? { firstFor: pack.manifest.displayName.native ?? lang } : {})}
@@ -621,7 +629,7 @@ function LessonRunner({ id, query, quiet, onQuiet }: { id: string; query: Record
     if (!place) return classic;
     return (
       <Suspense fallback={<Skeleton label={t('common.loading')} />}>
-        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} freshWords={freshWords.current} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} onMore={oneMore} onDone={onDone} chime={rewardSound()} fallback={classic} />
+        <StampMoment lang={lang} placeId={place} sessionId={sessionId.current} startedAt={startedAt.current} attempts={attempts.current} retrievals={stats.recalled} fresh={stats.fresh} freshWords={freshWords.current} pieces={stats.pieces} rewards={{ longTerm: longTermCount(longTerm.current), bestCombo: combo.current.best }} {...(oneMore ? { onMore: oneMore } : {})} walk={walkOffered === undefined ? 'pending' : walkOffered ? 'yes' : 'no'} onDone={onDone} chime={rewardSound()} fallback={classic} />
       </Suspense>
     );
   }

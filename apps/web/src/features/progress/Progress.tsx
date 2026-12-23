@@ -177,14 +177,14 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                       <CountUp value={met} />
                     </b>
                     <p className="me-hero-text">
-                      {goal ? tj(towardKey, { n: goal - met, goal }) : tj('journey.stage.me.after')}
+                      {goal ? tj(towardKey, { met, n: goal - met, goal }) : tj('journey.stage.me.after')}
                       <InfoButton about={tj('journey.stage.me.about')} testId="me-count-info">
                         <p>{tj('journey.stage.me.info', { goal: goal ?? met })}</p>
                       </InfoButton>
                     </p>
                   </div>
                   {goal && (
-                    <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj(towardKey, { n: goal - met, goal })}>
+                    <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj(towardKey, { met, n: goal - met, goal })}>
                       <i style={{ width: `${Math.round((met / goal) * 100)}%` }} />
                     </div>
                   )}

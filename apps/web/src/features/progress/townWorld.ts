@@ -13,14 +13,16 @@ import { DISTRICT, ISLAND_R, LANES, PLAZA, districtCentre, districtsFor, focusOf
 const G = 0.5;
 const TOP = G + 0.03;
 
-export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes: readonly LandmarkShape[] = []): Mesh {
+/** The islands of the districts from `from` on (the window on the newest district draws no other: a neighbour would be cut
+ *  by the frame). */
+export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes: readonly LandmarkShape[] = [], from = 0): Mesh {
   const m = new Mesh();
   m.night = pal.night;
   const n = ids.length;
   const districts = districtsFor(n);
   m.poly([[-900, -0.9, 900], [900, -0.9, 900], [900, -0.9, -900], [-900, -0.9, -900]], pal.sea);
   const small = n > 1200;
-  for (let d = 0; d < districts; d++) {
+  for (let d = from; d < districts; d++) {
     const [cx, cz] = districtCentre(d);
     m.prism(cx, cz, ISLAND_R, -1.5, G - 0.3, 0.8, pal.earth, small ? 0 : 0.07, 2, small ? 16 : 28);
     m.prism(cx, cz, ISLAND_R, G - 0.3, G, 1, pal.sandSide, small ? 0 : 0.07, 2, small ? 16 : 28);
@@ -48,7 +50,7 @@ export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes:
     const [x, z] = localSpot(k);
     m.cyl(lx + x, TOP, lz + z, 0.2, 0.2, 0.02, pal.grass2, 8, 0);
   }
-  if (!small) {
+  if (!small && from === 0) {
     // a small boat at the shore and, while the town is new, a signpost on the lawn: a beginning, not an unfinished picture
     const [bx, bz] = [-5.4, 4.7];
     m.box(bx, -0.9, bz, 1.5, 0.45, 0.62, pal.wood, 0.04);
@@ -62,7 +64,7 @@ export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes:
   const walls = [pal.wall, pal.wall2, mix(pal.wall, pal.accent, 0.3), mix(pal.wall2, pal.leaf, 0.25), scale(pal.wall, 0.94)];
   const roofs = [pal.roof, pal.accent, scale(pal.roof, 0.82), mix(pal.roof, pal.stone, 0.4), mix(pal.accent, pal.trunk, 0.3)];
   const win = pal.night ? pal.glow : pal.glass;
-  for (let i = 0; i < n; i++) {
+  for (let i = from * DISTRICT; i < n; i++) {
     const s = spotOf(i, ids[i]!);
     m.flag = i >= seen ? 255 : 0;
     const y = TOP;
@@ -102,17 +104,25 @@ export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes:
   return m;
 }
 
-/** What the window shows whole (ADR-0107): the newest district, or every one, with room below for the hint. */
+/** Room kept below the islands for what lies over the picture: the "whole town" button (towns with more than a district,
+ *  me.css), else the one-line hint (stage.css). */
+export const roomBelow = (n: number): number => (n > DISTRICT ? 56 : 24);
+
+/** The first district the window draws: every one for the whole town, else only the newest. */
+export const shownFrom = (n: number, whole: boolean): number => (whole ? 0 : districtsFor(n) - 1);
+
+/** What the window shows whole (ADR-0107): the newest district, or every one, with room below for the button or the hint. */
 function frameOf(n: number, whole: boolean): FramePoint[] {
   const all = districtsFor(n);
+  const bottom = roomBelow(n);
   const out: FramePoint[] = [];
-  for (let d = whole ? 0 : all - 1; d < all; d++) {
+  for (let d = shownFrom(n, whole); d < all; d++) {
     const [cx, cz] = districtCentre(d);
     // the boat lies off the first island's shore (townMesh)
-    if (d === 0 && n <= 1200) out.push({ p: [-6.15, -0.9, 5], side: 10 }, { p: [-5.3, 0.7, 4.7], side: 10 });
+    if (d === 0 && n <= 1200) out.push({ p: [-6.15, -0.9, 5], side: 10, bottom }, { p: [-5.3, 0.7, 4.7], side: 10 });
     for (let i = 0; i < 16; i++) {
       const [x, z] = [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)];
-      out.push({ p: [cx + x * ISLAND_R, G - 0.6, cz + z * ISLAND_R], bottom: 18 });
+      out.push({ p: [cx + x * ISLAND_R, -1.5, cz + z * ISLAND_R], side: 4, bottom });
       // the roofs and tree tops
       out.push({ p: [cx + x * ISLAND_R * 0.7, G + 2.2, cz + z * ISLAND_R * 0.7] });
     }
@@ -121,7 +131,7 @@ function frameOf(n: number, whole: boolean): FramePoint[] {
 }
 
 export function townWorld(pal: Pal, ids: readonly string[], seen: number, whole: { cen: V3; dist: number } | undefined, rise: number, shapes: readonly LandmarkShape[] = []): StageWorld {
-  const m = townMesh(pal, ids, seen, shapes);
+  const m = townMesh(pal, ids, seen, shapes, shownFrom(ids.length, !!whole));
   return {
     cam: { yaw: 0.5, pit: whole ? 1.12 : 0.62, dist: whole?.dist ?? 22, fov: 0.58, cen: whole?.cen ?? focusOf(ids.length) },
     sky: pal.air,

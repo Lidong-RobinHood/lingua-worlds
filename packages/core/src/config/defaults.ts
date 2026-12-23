@@ -3,7 +3,7 @@
 // Only the parameters used by code built so far are listed; later milestones add theirs.
 import type { FacetCode, Profile, TaskFormat } from '../model/enums';
 
-export const ENGINE_PARAMS_VERSION = 23;
+export const ENGINE_PARAMS_VERSION = 24;
 
 export const DAY_START_HOUR = 4;
 
@@ -60,6 +60,11 @@ export const DRILL = { items: 8 } as const;
 /** ADR-0096 (ENGINE_PARAMS_VERSION 23): the quick Revise round over everything met (words and grammar). `items` per
  * round, at most `mistakes` of them open mistakes, a unit whose recall chance is at or above `strongAt` is not drilled. */
 export const REVISE = { items: 5, mistakes: 2, strongAt: 0.95 } as const;
+/** ADR-0108 (ENGINE_PARAMS_VERSION 24): a round of one level. At least `fresh` of the REVISE.items places go to units never
+ * asked before while there are any; `spare` further candidates get their sentences in the same request batch, so a unit
+ * without a usable sentence is replaced without a second one. A card seeded here falls due 0 to spreadDays − 1 days later
+ * than the §26.2 seed (by unit id, probation moved alike), so an evening of revising does not fill one day's lesson. */
+export const REVISE_LEVEL = { fresh: 2, spare: 5, spreadDays: 21 } as const;
 
 /** ADR-0047: reviews below this FSRS stability (days) are offered word pieces on screen; addendum 4 (owner 16 Dec 2026,
  * ENGINE_PARAMS_VERSION 17): pieces come first until an item is well learned (was 2). */

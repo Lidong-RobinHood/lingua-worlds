@@ -24,7 +24,7 @@ export async function putRows(page: Page, db: string, store: string, rows: unkno
 }
 
 /** Marks `count` units met (a mix of grammar and words), last seen `agoDays` days ago with a low stability: weak. */
-export async function seedMet(page: Page, lang: string, o: { count?: number; agoDays?: number; stability?: number } = {}): Promise<SeedUnit[]> {
+export async function seedMet(page: Page, lang: string, o: { count?: number; agoDays?: number; stability?: number; lapses?: number } = {}): Promise<SeedUnit[]> {
   const db = `lingua-worlds:lang-${lang}`;
   const profileId = ((await dump(page, 'lingua-worlds:core', 'profiles')) as { id: string }[])[0]!.id;
   await expect.poll(async () => (await dump(page, db, 'c_units')).length, { timeout: 15_000 }).toBeGreaterThan(0);
@@ -42,7 +42,7 @@ export async function seedMet(page: Page, lang: string, o: { count?: number; ago
   }
   const now = Date.now();
   const ago = (o.agoDays ?? 12) * DAY;
-  const card = (u: SeedUnit) => ({ profileId, unitId: u.id, facet: u.kind === 'grammar' ? 'W' : 'R', status: 'active', state: 2, due: now - DAY, stability: o.stability ?? 4, difficulty: 5, elapsedDays: 1, scheduledDays: 4, reps: 2, lapses: 0, learningSteps: 0, lastReview: now - ago, introducedAt: now - ago - DAY, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now });
+  const card = (u: SeedUnit) => ({ profileId, unitId: u.id, facet: u.kind === 'grammar' ? 'W' : 'R', status: 'active', state: 2, due: now - DAY, stability: o.stability ?? 4, difficulty: 5, elapsedDays: 1, scheduledDays: 4, reps: 2, lapses: o.lapses ?? 0, learningSteps: 0, lastReview: now - ago, introducedAt: now - ago - DAY, schedulerVersion: 'e2e', paramsGroup: 'default', lapseRescueOffered: 0, updatedAt: now });
   await putRows(page, db, 'cards', picked.map(card));
   return picked;
 }

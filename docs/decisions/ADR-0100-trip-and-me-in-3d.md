@@ -17,3 +17,6 @@ Status: accepted by the owner's brief of 22 Dec 2026 ("minimalist and addictive"
 - `poster.css` (shared classes) did not exist on this branch; the poster class names are on the elements, and the look is carried by the screens' own CSS. Reconcile on merge.
 - The old isometric trip map (`tripMap.ts`) is no longer used by the Trip and can be removed once nobody needs the fallback.
 - E2E specs open the folded rows first (`openAllStops`, `openMeRows`).
+
+## Addendum (owner, 23 Dec 2026): the train stands where it does on the Journal
+The Trip used its own leg (words learned / 30), so after one lesson the two tabs showed the train on different legs. Now there is one position, core `railView` `at`. The picture shows stop k and stop k + 1 with the train a share f of the way (`tripLeg.legOf`); the departure is a plain little station with no place page; at the last stop that city stands alone. The words below stay about the next city that opens: "Opens next: {city}", the count and the bar; the "in N" plate shows only on that city's island. The bridge's painted sleepers now show the share travelled, not the words met. The last-look setting has a new shape (`v: 2`); an older value plays nothing. A passed stop is arrived at once ("You're in {city}", or "{city} is open" when a city opened).

@@ -1230,6 +1230,8 @@ export class SeedRunner {
     singleCluster?: boolean;
     /** ADR-0096 Revise: a normal review that is never mastery-eligible; word pieces still count as pieces (Hard at 0.5). */
     neverEligible?: boolean;
+    /** ADR-0108: the mode the answer was given in, written on the event. */
+    origin?: 'revise';
   }): Promise<SubmitResult> {
     const { step, pack } = args;
     const lang = pack.manifest.lang;
@@ -1259,7 +1261,7 @@ export class SeedRunner {
     // §17: an audit item still open this week is logged as kind 'audit' and updates the audit row and counters
     const auditOpen = step.audit ? (await repo.listAudits(args.profileId, 'scheduled')).some((a) => a.id === step.audit!.auditId) : false;
     const priorEvents = auditOpen ? await repo.listEvents(args.profileId) : [];
-    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster || args.neverEligible ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}) });
+    const g = gradeRecall({ task: step.task, card, answer, sched: this.sched, clock: this.clock, rng: this.rng, lang, deviceId, sessionId: args.sessionId, profile: args.profile, guard: this.guards.get(lang) ?? 'ok', ...(auditOpen ? { kind: 'audit' as const } : {}), ...(args.cleanRun || args.singleCluster || args.neverEligible ? { cleanRun: true } : {}), ...(pieces ? { taskFormat: 'pieces' as const } : {}), ...(args.origin ? { origin: args.origin } : {}) });
     // §26.2 probation: an Again before probationUntil on a challenge-seeded card resets it to New (ADR-0039 item 4)
     const probation = g.event.rating !== undefined ? probationReview({ card, rating: g.event.rating, ts: g.event.ts }) : undefined;
     if (probation?.reset && probation.card) g.card = probation.card;
@@ -1342,6 +1344,7 @@ export class SeedRunner {
       profile: args.profile,
       ...(args.result.event.kind === 'audit' ? { kind: 'audit' as const } : {}),
       ...(args.result.event.taskFormat === 'pieces' ? { taskFormat: 'pieces' as const } : {}),
+      ...(args.result.event.origin ? { origin: args.result.event.origin } : {}),
     });
     const pid = args.result.event.profileId;
     const side = args.step.audit && args.result.event.kind === 'audit' ? await this.auditWrites(repo, pid, args.step.audit.auditId, g.event, await repo.listEvents(pid), args.result.event) : undefined;

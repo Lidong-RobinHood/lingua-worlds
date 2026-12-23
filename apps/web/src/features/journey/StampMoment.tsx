@@ -45,7 +45,7 @@ const HOP_AT = 1300;
 const PlotScene = lazy(() => import('./PlotScene'));
 const TourCard = lazy(() => import('./TourCard'));
 
-export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, freshWords = [], pieces = 0, rewards, chime, onDone, onMore, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** ADR-0091 (Fable item 12): the new words met, for "1 new word — forma" */ freshWords?: readonly { text: string; lang?: string }[]; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onDone(): void; onMore(): void; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
+export default function StampMoment({ lang, placeId, sessionId, startedAt, attempts, retrievals, fresh, freshWords = [], pieces = 0, rewards, chime, onDone, onMore, walk, fallback }: { lang: string; placeId: string; sessionId: string; startedAt: number; attempts: readonly OutputAttempt[]; retrievals: number; fresh: number; /** ADR-0091 (Fable item 12): the new words met, for "1 new word — forma" */ freshWords?: readonly { text: string; lang?: string }[]; /** answers built from word pieces (ADR-0047: never counted as recalled) */ pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onDone(): void; /** absent: the short walk would be empty (or is not known yet) */ onMore?(): void; walk: 'pending' | 'yes' | 'no'; /** the classic finish screen: shown when the pack has no such place */ fallback: ReactNode }) {
   const s = useServices();
   const { t, lang: uiLang } = useI18n();
   const { tj, journey, plot, ready } = useJourney();
@@ -179,7 +179,7 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
   const rest = stampAction(prefs, nextSteps) === 'rest';
 
   return (
-    <main className="screen j-moment j-moment-a" data-testid="stamp-moment" data-place={placeId}>
+    <main className="screen j-moment j-moment-a" data-testid="stamp-moment" data-place={placeId} data-walk={walk}>
       <span className="j-burst" aria-hidden="true" />
       <Confetti />
       {/* ADR-0091 (Fable item 15): the first screen is one block as tall as the space above the dock, so the optional
@@ -304,10 +304,13 @@ export default function StampMoment({ lang, placeId, sessionId, startedAt, attem
           </button>
         )}
       </div>
-      <button type="button" className="j-cta quiet" data-testid="stamp-walk" onClick={onMore}>
-        {tj('journey.walk')}
-        <small>{tj('journey.walkSub')}</small>
-      </button>
+      {/* it starts below the dock, so arriving a moment later moves nothing */}
+      {onMore && (
+        <button type="button" className="j-cta quiet" data-testid="stamp-walk" onClick={onMore}>
+          {tj('journey.walk')}
+          <small>{tj('journey.walkSub')}</small>
+        </button>
+      )}
     </main>
   );
 }

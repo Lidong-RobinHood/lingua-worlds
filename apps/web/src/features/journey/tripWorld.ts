@@ -1,6 +1,6 @@
-// ADR-0100: the geometry of the Trip window — the city the train left and the next city as islands (built by the 3D kit
-// from the pack's own place data), a curved bridge between them with one sleeper for each word or pattern the count asks
-// for (the ones met are painted), and the train, which the screen moves along it. Pure; nothing here knows a language.
+// ADR-0100: the geometry of the Trip window — the two stops of the train's leg as islands (built by the 3D kit from the
+// pack's own place data), a curved bridge between them with its sleepers (the travelled ones painted, as the Journal's
+// line wears the gold), and the train, which the screen moves along it. Pure; nothing here knows a language.
 import type { PackScene } from '@lw/core';
 import { Mesh, type Packed, type RGB, type V3 } from '../../ui/stage/mesh';
 import type { Pal } from '../../ui/stage/palette';
@@ -87,7 +87,7 @@ function bridge(m: Mesh, pal: Pal, route: Route, total: number, learned: number)
     for (const o of [-0.22, 0.22]) slab(m, [mid[0] - dir[1] * o, 0, mid[2] + dir[0] * o], dir, len + 0.02, 0.07, 0.05, DECK - 0.02, pal.track, 0);
     if (wet && i % 6 === 3) m.box(mid[0], WATER, mid[2], 0.36, DECK - 0.1 - WATER, 0.36, pal.stone, 0.04);
   }
-  // one sleeper for each word or pattern the leg asks for; the ones met are the accent colour
+  // `total` sleepers; the `learned` first ones (the share already travelled) are the accent colour
   for (let i = 0; i < total; i++) {
     const t = (i + 0.5) / total;
     const [p, q] = [route.at(Math.max(0, t - 0.01)), route.at(Math.min(1, t + 0.01))];

@@ -84,12 +84,12 @@
 .j-ticket-stub::before { left: calc(-1 * var(--poster-bw, 2px)); border-left: 0; border-radius: 0 8px 8px 0; }
 .j-ticket-stub::after { right: calc(-1 * var(--poster-bw, 2px)); border-right: 0; border-radius: 8px 0 0 8px; }
 .j-punch { font-size: var(--t-xs); color: var(--c-text-muted); }
-/* ticket chips: the time and the place/sound choice (each opens a small sheet); 44 px targets */
+/* ticket chips: the time and the place/sound choice (each opens a small sheet); 44 px targets. A chip's words stay on one
+   line and are never cut: a long pair takes a second row instead */
 .j-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .j-chip { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; min-width: 0; padding: 0 var(--s-3); border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-bg); color: var(--c-text);
-  font: 700 var(--t-sm)/1.2 var(--font-ui); cursor: pointer; }
-.j-chip .icon { color: var(--c-text-muted); }
-.j-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  font: 700 var(--t-sm)/1.2 var(--font-ui); white-space: nowrap; cursor: pointer; }
+.j-chip .icon { flex: none; color: var(--c-text-muted); }
 .j-chip-text::first-letter { text-transform: uppercase; }
 .j-chip:active { background: var(--c-surface-2); }
 
@@ -385,6 +385,12 @@
   .j-ticket-ring .goal-ring { width: 52px; height: 52px; }
 }
 /* item 20: "Stop 1 of 6 · Visit 4" in plain words (not the uppercase label style) */
+/* the narrowest phones: the chips give up their small arrows (the button's name and its sheet say the rest), so even the
+   longest place and length share one row; after the short-screen rules in weight, whatever the order */
+@container ticket (max-width: 300px) {
+  .j-ticket-a .j-chips .j-chip { padding: 0 var(--s-2); }
+  .j-ticket-a .j-chips .j-chip .icon:last-child { display: none; }
+}
 .j-where { gap: 0 var(--s-1); color: var(--c-text-muted); }
 .j-where .j-visit { display: inline; }
 /* item 4 / ADR-0094: on the way to the next city — "Tarragona · 12 of 30 words & patterns" and a small bar */
@@ -407,12 +413,11 @@
   .j-moment-top { min-height: calc(100dvh - var(--s-2) - 96px - env(safe-area-inset-bottom, 0px)); }
 }
 /* item 2: on a short screen the Journal's first screen (ticket, rail, Board) fits above the tab bar without scrolling:
-   the chips stay on one row, the ticket is tighter and the rail shorter */
+   the ticket is tighter and the rail shorter */
 @media (max-height: 760px) {
   .j-home .j-board { gap: var(--s-2); }
   .j-ticket-a .j-ticket-main { padding: var(--s-2) var(--s-3) var(--s-1); gap: var(--s-1); }
   .j-ticket-a .j-ticket-stub { padding: var(--s-1) var(--s-3); }
-  .j-ticket-a .j-chips { flex-wrap: nowrap; min-width: 0; }
-  .j-ticket-a .j-chip { min-height: 40px; padding: 0 var(--s-2); }
+  .j-ticket-a .j-chip { padding: 0 var(--s-2); }
   .j-home .j-go { min-height: 56px; }
 }

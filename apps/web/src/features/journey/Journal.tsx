@@ -201,8 +201,10 @@ function JournalHome() {
   const ride = resume ? t('home.resumeLine', { done: resume.done, n: resume.total }) : audio ? tj('journey.ticket.episode', { n: episode }) : !plan ? (noPlan ? '' : '…') : plan.steps === 0 ? tj('journey.ticket.rest') : tj(plan.steps === 1 ? 'journey.ticket.step' : 'journey.ticket.steps', { n: plan.steps, min: plan.min });
   const rest = !resume && !audio && plan?.steps === 0;
   // ADR-0089 (Fable item 11): one estimate on the ticket — the time chip is the chosen length; "7 steps · about 2 min"
-  // stays in the time sheet. The ticket's line only speaks when it says something else (resume, audio, nothing to do).
-  const rideOnTicket = resume || audio || rest;
+  // stays in the time sheet. The ticket's line only speaks when it says something else (resume, nothing to do).
+  // an audio context's line only repeats the two chips (its length, its "audio") and Board's own hint says the rest: it is
+  // kept for screen readers, so the start stays on a small phone's first screen
+  const rideOnTicket = resume || rest;
   // ADR-0089 (Fable item 10): the ticket shows progress at the next stop — "visit 2 of 3" while the story counts visits
   // there, else the visit this lesson will be (the stamps there + 1); honest counts, never a lock
   const visitsHere = place && book ? book.stamps.filter((x) => x.placeId === place.id).length : 0;

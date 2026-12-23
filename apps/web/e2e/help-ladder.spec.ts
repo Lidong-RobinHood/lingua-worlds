@@ -32,13 +32,14 @@ async function expectReachable(el: Locator, what: string) {
   await expectClear(el, what);
 }
 
-// ja starts as N4: since the level fill (9 Dec 2026) a ja beginner's first lesson has one grammar point (its N5
-// prerequisite chain opens step by step), so the grammar cards these layout checks need come at N4.
+// ja starts as N2: the card these layout checks need has a tip and word pieces, and a lesson's picks are random. A
+// beginner's ja lesson has one grammar point, and at N4 or N3 about 1 first lesson in 15 has no such card; at N2 all of
+// 195 sampled first lessons had one (fr/es beginners: all sampled).
 for (const lang of ['ja', 'fr', 'es']) {
   test(`help ladder is never hidden behind the answer dock (${lang})`, async ({ page }) => {
     test.setTimeout(300_000);
     await page.setViewportSize({ width: 412, height: 839 });
-    await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'ja' ? 'N4 (≈ A2)' : 'beginner' }] });
+    await onboard(page, { packs: [{ id: lang, role: 'study', level: lang === 'ja' ? 'N2 (≈ B1–B2)' : 'beginner' }] });
     await pickPlace(page, 'desk');
     await board(page, '15 min');
     const pre = page.getByTestId('pretest');

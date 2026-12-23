@@ -74,3 +74,38 @@ describe('town geometry', () => {
     expect(flagged(0)).toBeGreaterThan(flagged(40));
   });
 });
+
+import { frameCam, projectTo, viewProj } from '../../ui/stage/camera';
+import { roomBelow, townWorld } from './townWorld';
+
+// Me picture: nothing drawn is cut by the frame, and nothing lies under the plates at the foot of the picture
+describe('town framing', () => {
+  const j = JSON.parse(readFileSync(join(__dirname, '../../../../../packages/packs/es/content/journey/journey.json'), 'utf8')) as PackJourney;
+  const pal = paletteOf(j.scenePalettes.day, false);
+  // the picture's size on a 320, a 390 and a wide screen
+  const windows = [[284, 198], [354, 206], [354, 300], [560, 300]] as const;
+  it('every drawn thing is inside the window and above the button or hint, newest island and whole town', () => {
+    for (const n of [0, 1, 12, 40, 41, 45, 60, 130, 300]) {
+      const ids = Array.from({ length: n }, (_, i) => `w${i}`);
+      for (const whole of n > DISTRICT ? [false, true] : [false]) {
+        const world = townWorld(pal, ids, n, whole ? overview(n) : undefined, 1);
+        const { data, total } = world.parts['town'] as unknown as { data: Float32Array; total: number };
+        for (const [w, h] of windows) {
+          const m = viewProj(frameCam(world.cam, world.frame!, w, h), w / h, world.fit);
+          let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+          // the first six corners are the sea, which runs on past every edge
+          for (let i = 6; i < total; i++) {
+            const p = projectTo(m, [data[i * 4]!, data[i * 4 + 1]!, data[i * 4 + 2]!], w, h)!;
+            [x0, x1, y0, y1] = [Math.min(x0, p[0]), Math.max(x1, p[0]), Math.min(y0, p[1]), Math.max(y1, p[1])];
+          }
+          const at = `${n} words, whole ${whole}, ${w}x${h}: ${[x0, x1, y0, y1].map(Math.round).join(' ')}`;
+          expect(x0, at).toBeGreaterThanOrEqual(0);
+          expect(y0, at).toBeGreaterThanOrEqual(0);
+          expect(x1, at).toBeLessThanOrEqual(w);
+          // the button's top is 54 px above the foot (44 px high, 10 px up), the hint's about 26
+          expect(y1, at).toBeLessThanOrEqual(h - (roomBelow(n) - 2));
+        }
+      }
+    }
+  });
+});

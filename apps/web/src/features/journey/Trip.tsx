@@ -9,8 +9,8 @@
 // Every session is a normal MIXED session (§8.1 rule 6); the map is a view of the engine, never a second scheduler.
 // Trial packs have no trip (ADR-0029). Nothing here knows a language.
 // ADR-0100 (owner 22 Dec 2026, "yes build the four screens as shown in the preview"): the Trip tab is ONE picture and ONE
-// button — the city the train left and the next city as 3D islands built from the pack's own place data, the train on
-// the bridge between them at the true share of the count (ADR-0094), "To Tarragona · 12 of 30 words", a bar, the gold
+// button — the two stops of the leg the Journal's train is on as 3D islands built from the pack's own place data, the
+// train on the bridge where the Journal has it (addendum), "Opens next: Tarragona · 12 of 30 words", a bar, the gold
 // Board (the Journal's start), and one row "All stops". Behind that row nothing is lost: every city with its state, the
 // second line, the story chapter and its goal in plain sight, the units of the course in order (honest states from the
 // mastery fold, ALGORITHMS §8; a group opens its units, Board and "Test me out of this") and the station bookshop.
@@ -247,12 +247,13 @@ export default function Trip() {
       </li>
     );
 
-  // ADR-0100: the leg the picture shows (the city the train left, the next city, the count) — see tripLeg.ts
+  // ADR-0100 addendum: the picture shows the Journal's leg; the words below it are about the next city that opens
   const rail = data && stamps && lvl.ready ? railView(data, plot, stamps, s.clock.localDayKey(s.clock.now()), lvl.opening) : undefined;
-  const leg = data && rail ? legOf(data.places, rail) : undefined;
-  const unit = lvl.opening?.unit === 'patterns' ? 'patterns' : 'words';
-  const toName = leg?.to ? g(leg.to.city) : '';
-  const countLine = leg?.to && leg.total > 0 ? tj(`journey.stage.count.${unit}`, { n: leg.learned, total: leg.total }) : '';
+  const leg = data && rail ? legOf(data, rail) : undefined;
+  const toward = rail?.toward;
+  const towardPlace = data?.places.find((p) => p.id === toward?.placeId);
+  const towardName = towardPlace ? g(towardPlace.city) : '';
+  const countLine = toward && towardPlace ? tj(`journey.toward.${lvl.opening?.unit ?? 'mixed'}`, { n: toward.learned, total: toward.total }) : '';
 
   return (
     <Screen title={tj('journey.trip.title')} hub {...(lang ? { info: <p>{data ? tj('journey.trip.lead', { line }) : tj('journey.trip.courseHelp')}</p> } : { lead: <p>{t('path.none')}</p> })}>
@@ -269,21 +270,21 @@ export default function Trip() {
             <>
               <div className="poster-head">
                 <h2 className="poster-title" data-testid="trip-to">
-                  {leg.to ? tj('journey.stage.to', { city: toName }) : tj('journey.stage.allOpen')}
+                  {toward ? tj('journey.stage.to', { city: towardName }) : tj('journey.stage.allOpen')}
                 </h2>
-                {countLine && (
+                {countLine && toward && (
                   <p className="poster-count" data-testid="trip-count">
                     {countLine}
                     <InfoButton about={tj('journey.stage.count.about')} testId="trip-count-info">
-                      <p>{tj('journey.stage.count.info', { total: leg.total, city: toName })}</p>
+                      <p>{tj('journey.stage.count.info', { total: toward.total, city: towardName })}</p>
                     </InfoButton>
                   </p>
                 )}
-                {!leg.to && <p className="poster-count">{tj('journey.stage.allOpen.sub')}</p>}
+                {!toward && <p className="poster-count">{tj('journey.stage.allOpen.sub')}</p>}
               </div>
-              {leg.to && (
-                <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={leg.total} aria-valuenow={leg.learned} aria-label={countLine}>
-                  <i style={{ width: `${Math.round(leg.t * 100)}%` }} />
+              {toward && (
+                <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={toward.total} aria-valuenow={toward.learned} aria-label={countLine}>
+                  <i style={{ width: `${Math.round((toward.learned / Math.max(1, toward.total)) * 100)}%` }} />
                 </div>
               )}
             </>

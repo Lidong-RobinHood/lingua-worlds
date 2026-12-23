@@ -25,7 +25,8 @@ export function startEvents(events: readonly ReviewEvent[], from: number = CITY_
  *  counts, so the number only grows). */
 export function unitsMet(events: readonly ReviewEvent[], courseIds: ReadonlySet<string>): number {
   const met = new Set<string>();
-  for (const e of events) if (!e.voidsEventId && courseIds.has(e.unitId)) met.add(e.unitId);
+  // ADR-0108: answers of the Revise mode alone open no city (a lesson's answer of the same unit does)
+  for (const e of events) if (!e.voidsEventId && e.origin !== 'revise' && courseIds.has(e.unitId)) met.add(e.unitId);
   return met.size;
 }
 

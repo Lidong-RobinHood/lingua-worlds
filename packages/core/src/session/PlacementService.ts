@@ -32,6 +32,29 @@ export interface ChallengeTask {
 }
 export type ChallengeStart = { status: 'later'; availableAt: number } | { status: 'ready'; scopeKey: string; items: ChallengeTask[] } | { status: 'empty' };
 
+/**
+ * Seeds known items (probe, challenge, ADR-0108 Revise): the seeded facet in Review; the unit's other facets start locked
+ * and unlock from it (§2.3). A unit that has any card is never touched; no `introducedAt` (§15 budget).
+ */
+export function seededCards(units: readonly SeedUnit[], cards: readonly CardRow[], seeds: readonly CardSeed[], profileId: string, now: number): CardRow[] {
+  const have = new Set(cards.map((c) => c.unitId));
+  const out: CardRow[] = [];
+  for (const s of seeds) {
+    const u = units.find((x) => x.id === s.unitId);
+    if (!u || have.has(u.id)) continue; // existing cards are never touched by a probe or challenge
+    have.add(u.id);
+    for (const c of introduceUnit(u, profileId, new Date(now))) {
+      const { introducedAt: _i, ...rest } = c; // a seed is not a new item learned today (§15 budget)
+      out.push(
+        c.facet === s.facet
+          ? { ...rest, status: 'active', state: 2, stability: s.stability, difficulty: s.difficulty, due: s.due, lastReview: now, reps: 1, scheduledDays: Math.round(s.stability), seededBy: s.seededBy, ...(s.probationUntil !== undefined ? { probationUntil: s.probationUntil } : {}), updatedAt: now }
+          : { ...rest, status: rest.status === 'active' ? 'locked' : rest.status }, // other facets unlock from the seeded one (§2.3)
+      );
+    }
+  }
+  return out;
+}
+
 export class PlacementService {
   constructor(
     private readonly repos: Repos,
@@ -104,23 +127,8 @@ export class PlacementService {
     return { seeded, inferred: res.inferred.length };
   }
 
-  /** Seeds known items: the seeded facet in Review; the unit's other facets start locked and unlock from it (§2.3). */
   private async seed(lang: string, profileId: string, units: SeedUnit[], cards: CardRow[], seeds: readonly CardSeed[], now: number): Promise<number> {
-    const have = new Set(cards.map((c) => c.unitId));
-    const out: CardRow[] = [];
-    for (const s of seeds) {
-      const u = units.find((x) => x.id === s.unitId);
-      if (!u || have.has(u.id)) continue; // existing cards are never touched by a probe or challenge
-      have.add(u.id);
-      for (const c of introduceUnit(u, profileId, new Date(now))) {
-        const { introducedAt: _i, ...rest } = c; // a seed is not a new item learned today (§15 budget)
-        out.push(
-          c.facet === s.facet
-            ? { ...rest, status: 'active', state: 2, stability: s.stability, difficulty: s.difficulty, due: s.due, lastReview: now, reps: 1, scheduledDays: Math.round(s.stability), seededBy: s.seededBy, ...(s.probationUntil !== undefined ? { probationUntil: s.probationUntil } : {}), updatedAt: now }
-            : { ...rest, status: rest.status === 'active' ? 'locked' : rest.status }, // other facets unlock from the seeded one (§2.3)
-        );
-      }
-    }
+    const out = seededCards(units, cards, seeds, profileId, now);
     if (out.length) await (await this.repos.lang(lang)).putCards(out);
     return new Set(out.map((c) => c.unitId)).size;
   }

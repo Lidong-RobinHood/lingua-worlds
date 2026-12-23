@@ -238,6 +238,8 @@ export interface ReviewEvent {
   sessionId?: string;
   deviceId: string;
   kind: EvidenceKind;
+  origin?: 'revise';          // ADR-0108: answered in Revise (absent on all other and older events). Such events open no city;
+                              // one without `rating` and `fsrsAfter` is practice only (no unit state). Travels in backups.
   unitId: string;
   facet: FacetCode;
   // ---- what was shown ----
@@ -285,7 +287,7 @@ export interface CardSnapshot { state: FsrsState; due: number; stability: number
 
 Rules:
 1. An event is written (`reviewLog.add`) **before** the card cache is updated, in the same Dexie transaction.
-2. `ReplayService.rebuild(profileId, lang)` folds all non-voided events with `rating` in `ts` order (ties by `id`) through `SchedulerService` and must reproduce `cards` exactly (property test).
+2. `ReplayService.rebuild(profileId, lang)` folds all non-voided events with `rating` in `ts` order (ties by `id`) through `SchedulerService` and must reproduce `cards` exactly (property test). ADR-0108: a `challenge` event of origin `revise` with `fsrsAfter` sets the seeded state (and `seededBy`, `probationUntil`); a failure during probation resets the card as the live path does.
 3. `response.text` is stored locally (needed for error bank and review); it is part of the user's own backup and never leaves the device unless the user exports or enables an AI provider for that action.
 
 ---

@@ -31,11 +31,13 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
   let more = 0;
   for (let guard = 0; guard < 250; guard++) {
     if (await want()) return;
+    if (await page.getByTestId('session-empty').isVisible()) throw new Error('walkUntil: this lesson has nothing in it (session-empty), so the wanted card cannot come');
     if (await answerListen(page)) continue;
     if (await page.getByRole('heading', { name: /Nice work|Gut gemacht|做得好/ }).isVisible()) {
       // which card types a session draws is random: take up to three more mini-rounds before giving up
       const oneMore = page.getByRole('button', { name: /One more mini-round\?|Noch eine Mini-Runde\?|再来一小轮？/ });
-      if (more < 3 && (await oneMore.isVisible())) {
+      // it arrives once that round is planned, and never when it would be empty
+      if (more < 3 && (await oneMore.waitFor({ timeout: 10_000 }).then(() => true, () => false))) {
         more++;
         await oneMore.click();
         continue;
@@ -43,9 +45,10 @@ export async function walkUntil(page: Page, lang: string, ui: keyof typeof WORDS
       throw new Error('session ended first');
     }
     if (await page.getByTestId('stamp-moment').isVisible()) {
+      if (await want()) return; // it came up since the check above
       // the same on the stamp moment (ADR-0056): "Take a short walk" is the extra mini-round
       const walk = page.getByTestId('stamp-walk');
-      if (more < 3 && (await walk.isVisible())) {
+      if (more < 3 && (await walk.waitFor({ state: 'attached', timeout: 10_000 }).then(() => true, () => false))) {
         more++;
         await walk.click();
         continue;

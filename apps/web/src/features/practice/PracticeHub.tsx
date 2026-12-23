@@ -10,6 +10,8 @@ import { useI18n } from '../../state/i18n';
 import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
+import { LevelPill } from '../revise/LevelPill';
+import { usePackLevels, useReviseLevel } from '../revise/levels';
 import { Revise } from '../revise/Revise';
 import { useTRevise } from '../revise/useTRevise';
 import { useTShelf } from '../shelf/useTShelf';
@@ -54,6 +56,11 @@ export function PracticeHub() {
     };
   }, [pack, uiLang]);
   const lang = pack?.manifest.lang;
+  // ADR-0108: the level of the deck, remembered per language; an unknown one (a changed pack) means all levels
+  const levels = usePackLevels(entry);
+  const [stored, setLevel] = useReviseLevel(s, profile?.id, lang);
+  const level = levels?.some((l) => l.label === stored) ? stored! : null;
+  const ready = levels !== undefined && stored !== undefined;
   const name = pack?.manifest.displayName.native ?? lang ?? '';
   const hasWrite = (pack?.ai?.writingTasks?.length ?? 0) + (pack?.ai?.scenarios?.length ?? 0) > 0;
   const go = (path: string) => () => nav.go(path);
@@ -109,13 +116,22 @@ export function PracticeHub() {
       hub
       aside={<div ref={setSlot} className="rv-slot" />}
       actions={
-        <InfoButton about={t('practice.title')} testId="practice-info">
-          <p>{t('practice.lead')}</p>
-        </InfoButton>
+        <>
+          {lang && levels && ready && <LevelPill lang={lang} levels={levels} value={level} onPick={setLevel} />}
+          <InfoButton about={t('practice.title')} testId="practice-info">
+            <p>{t('practice.lead')}</p>
+            {levels && <p>{tr('revise.levelInfo')}</p>}
+          </InfoButton>
+        </>
       }
     >
       <div className="poster-page pr-page">
-        {lang && <Revise key={lang} lang={lang} embedded dotsSlot={slot} />}
+        {lang &&
+          (ready ? (
+            <Revise key={`${lang}:${level ?? ''}`} lang={lang} embedded dotsSlot={slot} {...(level ? { level } : {})} onLevel={setLevel} />
+          ) : (
+            <div className="rv rv-embed rv-wait poster-card" aria-hidden="true" />
+          ))}
         <div className="pr-pair">
           <button type="button" className="btn pr-btn" data-testid="practice-call" onClick={go(CALL_ROUTE)}>
             {guide ? ts('shelf.call', { name: guide }) : ts('shelf.callGuide')}

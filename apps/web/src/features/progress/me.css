@@ -5,8 +5,6 @@
 .me-stage-wrap .stage, .me-stage { height: 100%; min-height: 0; }
 .me-whole { position: absolute; left: 10px; bottom: 10px; min-height: 44px; padding: 0 var(--s-3); font: 600 var(--t-sm)/1 var(--font-ui); cursor: pointer; }
 .me-whole[aria-pressed='true'] { background: var(--c-cta); color: var(--c-on-cta); }
-/* the button holds the bottom left corner, so the hint moves to the top right: a long hint never runs under it */
-.me-stage-wrap:has(.me-whole) .stage-hint { top: 10px; bottom: auto; }
 .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .st-sr[open] { position: static; width: auto; height: auto; clip-path: none; }
 .me-hero { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }

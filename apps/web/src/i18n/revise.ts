@@ -19,5 +19,17 @@ export const reviseEn = {
   'revise.nothing': 'Everything you have met is holding well, so there is nothing to revise right now.',
   'revise.noneMet': 'You have not met any words or patterns yet. A first lesson comes first.',
   'revise.nextLesson': 'Go to the next lesson',
+  'revise.allLevels': 'All levels',
+  'revise.allHint': 'What you have met so far',
+  'revise.levelLabel': 'Level',
+  'revise.learnedOf': '{n} of {total} learned',
+  'revise.levelLine': '{level} · {n} of {total} learned',
+  'revise.youKnow': 'You know it',
+  'revise.almost': 'Right. Once more another day',
+  'revise.missed': 'It comes back',
+  'revise.nothingLevel': 'Nothing left to revise in {level}.',
+  'revise.pickLevel': 'Revise a level',
+  'revise.level': 'Revise {level}',
+  'revise.levelInfo': 'The level button revises a whole level, also words no lesson has shown you yet.',
 } as const;
 export type ReviseKey = keyof typeof reviseEn;

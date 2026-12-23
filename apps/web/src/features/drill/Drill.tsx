@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { helpLangs, isContentUnavailable, levelBand, overrideOffered, rewardSoundAllowed, taskCueFor } from '@lw/core';
 import type { LibraryLevelBand, MistakeView, MnemonicRow, PackTaskCues, PickerContext, Round, SubmitResult } from '@lw/core';
 import { useI18n } from '../../state/i18n';
+import { useTRevise } from '../revise/useTRevise';
 import { useProfile } from '../../state/profile';
 import { fromParam, safeFrom } from '../../state/from';
 import { useNav } from '../../state/router';
@@ -28,6 +29,7 @@ const tlOf = (entry: PackEntry, checkWith: string, cueLang: string) => (checkWit
 /** The four ways into one level: two rounds, the level-limited quiz and the level test (§26.2, never mastery). */
 export function LevelActions({ entry, label, levels, from, note = true }: { entry: PackEntry; label: string; levels: readonly LibraryLevelBand[]; /** the page these buttons are on: a round or test started here closes back to it */ from: string; /** ADR-0087: the "never mastery" note behind ⓘ here (false where the screen's own ⓘ holds it) */ note?: boolean }) {
   const { t } = useI18n();
+  const tr = useTRevise();
   const nav = useNav();
   const lang = enc(entry.pack.manifest.lang);
   const lv = enc(label);
@@ -41,6 +43,9 @@ export function LevelActions({ entry, label, levels, from, note = true }: { entr
   return (
     <div className="stack" data-testid="level-actions" data-level={label}>
       <div className="row wrap">
+        <button type="button" className="btn" onClick={() => nav.go(`/revise/${lang}?level=${lv}&${fp}`)} data-testid="level-revise">
+          {tr('revise.level', { level: label })}
+        </button>
         {btn('level.grammar', `/drill/${lang}/level?level=${lv}&part=grammar&${fp}`, 'level-grammar')}
         {btn('level.words', `/drill/${lang}/level?level=${lv}&part=words&${fp}`, 'level-words')}
         {entry.pack.quiz && btn('level.quiz', `/quiz/${lang}?level=${lv}&${fp}`, 'level-quiz')}

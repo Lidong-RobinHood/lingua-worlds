@@ -149,6 +149,8 @@ Where research disagreed, the choice is marked **[Decision]** with the ADR numbe
 | `REWARDS` | `{comboFirst: 3, comboEvery: 5, longTermStabilityDays: 21, praiseWords: 8, barEndowed: 0.08}`: presentation only — the combo is shown at 3 right answers in a row, then at 5, 10, 15 …; the finish screen counts an item as "now in long-term memory" when its FSRS stability crossed 21 days in the session; 8 praise words rotate; the lesson bar starts 8 % filled (endowed progress, visual only — the count and aria values stay honest); never read by ratings, FSRS or mastery | UI_SPEC §3.3, §8 |
 | *Added for Revise (`ENGINE_PARAMS_VERSION` 23, ADR-0096)* | | |
 | `REVISE` | `{items: 5, mistakes: 2, strongAt: 0.95}` (units per Revise round; at most this many open mistakes mixed in; a unit with recall chance ≥ `strongAt` and no open mistake is not drilled; never mastery-eligible) | §13a, UI_SPEC §3.19a |
+| *Added for revising a level (`ENGINE_PARAMS_VERSION` 24, ADR-0108)* | | |
+| `REVISE_LEVEL` | `{fresh: 2, spare: 5, spreadDays: 21}` (places of a level round kept for never-asked units while there are any; further candidates whose sentences come in the same request batch; a card seeded by Revise falls due 0–20 days, fixed by unit id, after the §26.2 seed, its probation moved alike) | §13a, §26.2 |
 | *Added for the beginner on-ramp (`ENGINE_PARAMS_VERSION` 20, ADR-0088)* | | |
 | `ONRAMP` | `{units: 30, maxDifficulty: 35, maxTokens: 8, charsPerToken: 2, scanUnits: 60, clauseMinTokens: 4, optionChars: 24}`: seed 0, no placement, fewer than 30 units met → new units easiest first, never above the top of the first level band (the second level's d0, else 35), units with a practice sentence of ≤ 8 tokens first; sentences shown cut to ≤ 8 tokens when the unit has one; pieces on every recall, one-word answers as whole-word pieces. `ENGINE_PARAMS_VERSION` 21 (ADR-0088 addendum, owner 18 Dec 2026): the pack's `firstUnits` lead; the echo line is the short opener scene, else the shortest short sentence the lesson showed, else the scene's first clause (a part between ; : or commas with ≥ 4 tokens); a listening item fits with a sentence of ≤ 8 tokens and options of ≤ 24 characters | §6.3b, §5 |
 | *Added for cities that open after a fixed count (`ENGINE_PARAMS_VERSION` 22, ADR-0094)* | | |
@@ -935,6 +937,32 @@ reviseFact(results) = the from-memory result whose stability grew most (≥ 1 da
 Tests: unit (`revise.test.ts`), property (`revise.prop.test.ts`: once per unit, only met units, size, strong only with an
 open mistake, weakest first, order-independent), ES integration (`providers/test/revise.integration.test.ts`: only met
 units, mixed kinds, open mistakes in another sentence, never eligible, pieces Hard at 0.5, replay equals the card cache).
+
+**A round of one level (ADR-0108, `DrillService.levelReviseRound` / `reviseAnswer`).** Words and grammar of one Library level
+(`libraryLevelOf`), also units no lesson has taught; lessons, prerequisites and the learner's own level do not limit it.
+```ts
+askable(u) = entry facet W || u has glosses                               // total; learned = those the Library counts (isLearned)
+planLevelRevise: open mistakes (≤ REVISE.mistakes) → returning (oldest first) → met units with r < strongAt (weakest first)
+  // returning = no card, asked here on an EARLIER local day; fresh = no card, never asked here (seeded random order)
+  // ≥ REVISE_LEVEL.fresh places go to fresh while there are any; ≤ REVISE.items; a unit once; shown in a seeded order
+  // an unmet unit asked today is not offered again today; step.unmet = true
+reviseAnswer(met unit)   = SeedRunner.submit({ neverEligible, origin: 'revise' })
+reviseAnswer(unmet unit): practice = re-ask || an earlier answer of this round or day (the solution was shown)
+  known = !correct ? 'no' : !practice && (typed && sure && no hint && no partial, or the previous answer was a right one on an earlier day) ? 'yes' : 'almost'
+```
+- **Unmet evidence.** One event, `origin: 'revise'`, no rating, never eligible: kind `challenge` (weight 1.0; word pieces 0.5), or
+  `exposure` with weight 0 when it is practice (the learner model does not move). `known = 'yes'` seeds the entry card as the
+  one-item §26.2 "I know this" (`challengeOutcome` with this unit as scope: Review, `JUMP_AHEAD.seedStabilityDays`, probation,
+  K writes; other facets locked; no `introducedAt`, so the day's new units are untouched) with the extra wait of
+  `REVISE_LEVEL.spreadDays`. That event carries the seeded state in `fsrsAfter`; event and card are one transaction, and
+  `ReplayService` rebuilds the card from it (and applies the §26.2 probation reset as the live path does).
+- **What an unmet answer is not.** An event with `origin: 'revise'`, no rating and no `fsrsAfter` puts no unit into the course
+  (unit states, Library "learned"), is not in "Your mistakes" and starts no challenge cooldown. An event of origin `revise`
+  never counts toward the next city (§ADR-0094 `unitsMet`); a lesson's answer of the same unit does.
+- **Load on lessons (measured, 23 Dec 2026, simulation, 10-minute lessons).** 100 units known in one evening, ES pack, 21 days:
+  new words 305 against 308 without revising, reviews 722 against 667. Without the spread the seeded cards fell due together and
+  new words stopped for a week (196). In the small ja and fr courses the revising learner has fewer new units only because the
+  100 units are no longer there to teach (same count as with the 100 units removed without any reviews).
 
 ---
 

@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, runSession, tab, openAllStops, openMeRows } from './helpers';
+import { onboard, runSession, startSession, tab, openAllStops, openMeRows } from './helpers';
 
 const SHOTS = !!process.env.SHOTS;
 const DIR = process.env.SHOT_DIR ?? '../../docs/screenshots/journey';
@@ -56,11 +56,20 @@ for (const height of [839, 500]) {
     // ADR-0100: the picture is the 3D window (two islands and the train); the city list is folded under "All stops"
     const map = page.getByTestId('trip-stage');
     await expect(map).toBeVisible();
-    await expect(map).toHaveAttribute('data-to', /tarragona/);
+    // ADR-0100 addendum: the Journal's leg — a new learner stands at the departure with the first city ahead, while the
+    // line below is about the next city that opens (Tarragona). The departure has no place page: its name is no button.
+    await expect(map).toHaveAttribute('data-from', 'origin');
+    await expect(map).toHaveAttribute('data-to', 'es.place.valencia-mercado');
+    await expect(map).toHaveAttribute('data-at', '0');
+    await expect(map.locator('.stage-label', { hasText: 'Madrid' })).toBeVisible();
+    await expect(map.locator('button.stage-label')).toHaveCount(1);
+    await expect(map.locator('button.stage-label')).toContainText('Valencia');
+    // the count's plate only ever stands on the city that opens next, never on an open one
+    await expect(map.locator('.stage-label', { hasText: /in \d/ })).toHaveCount(0);
     const mapBox = (await map.boundingBox())!;
     expect(mapBox.x + mapBox.width).toBeLessThanOrEqual(412);
-    await expect(page.getByTestId('trip-card')).toContainText('To Tarragona');
-    await expect(page.getByTestId('trip-count')).toContainText('0 of 30 words');
+    await expect(page.getByTestId('trip-card')).toContainText('Opens next: Tarragona');
+    await expect(page.getByTestId('trip-count')).toContainText('0 of 30 words & patterns');
     await openAllStops(page);
     // the stops: departure first, then today's place; no stop is locked or disabled
     const stops = page.getByTestId('trip-stops');
@@ -149,6 +158,37 @@ test('after a visit from the Trip tab the stop counts it, and Me shows the passp
   await expect(pass.getByTestId('me-passport-place')).toContainText(/First visit .+ · last visit .+ · Visits: 1/);
   await expect(pass.getByTestId('stamp')).toBeVisible();
   await bothModes(page, 'me-passport');
+});
+
+// Owner 23 Dec 2026: the train stands in the same place on the Trip as on the Journal.
+test('after a short lesson the Trip shows the leg and the spot the Journal\'s train is on (ES)', async ({ page }) => {
+  test.setTimeout(180_000);
+  const journey = JSON.parse(readFileSync(new URL('../../../packages/packs/es/content/journey/journey.json', import.meta.url), 'utf8')) as { places: { id: string; line?: number }[] };
+  const stopIds = ['origin', ...journey.places.filter((p) => p.line === undefined).map((p) => p.id)];
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
+  const same = async () => {
+    await tab(page, 'Journal');
+    const rail = page.getByTestId('rail');
+    await expect(rail).toBeVisible();
+    const at = Number(await rail.getAttribute('data-at'));
+    await tab(page, 'Trip');
+    const stage = page.getByTestId('trip-stage');
+    const k = Math.floor(at + 1e-6);
+    await expect(stage).toHaveAttribute('data-at', String(at));
+    await expect(stage).toHaveAttribute('data-from', stopIds[k]!);
+    await expect(stage).toHaveAttribute('data-to', stopIds[k + 1] ?? '');
+    expect(Number(await stage.getAttribute('data-t'))).toBeCloseTo(at - k, 1);
+    return at;
+  };
+  const before = await same();
+  await tab(page, 'Journal');
+  await startSession(page, 2);
+  await runSession(page, 'es');
+  await page.getByTestId('stamp-moment').waitFor();
+  await page.getByTestId('stamp-close').click();
+  await page.getByTestId('journal').waitFor();
+  expect(await same()).toBeGreaterThan(before);
 });
 
 // JA and FR show their announced cities the same way (owner choices 9 Dec 2026); no second line there.

@@ -26,7 +26,7 @@ export interface FinishPlace {
   city: string;
 }
 
-export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pieces = 0, rewards, chime, onMore, onDone, firstFor, place }: { /** the lesson's language (the next-time teaser) */ lang?: string; sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; onMore(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
+export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pieces = 0, rewards, chime, onMore, onDone, firstFor, place }: { /** the lesson's language (the next-time teaser) */ lang?: string; sessionId: string; /** ms; the minutes shown here are the ones stored with the session, so this ring and the Journal's agree */ startedAt: number; /** checked-correct typed recalls only (misses never count) */ recalled: number; fresh: number; pieces?: number; /** ADR-0080: what the session collected (long-term memory, most in a row) */ rewards?: SessionRewards; /** ADR-0080: play the "complete" chime (rewardSoundAllowed: screen context, sound on) */ chime: boolean; /** absent: that round would be empty */ onMore?(): void; onDone(): void; firstFor?: string; /** where the lesson happened (the first lesson: today's place) */ place?: FinishPlace }) {
   const s = useServices();
   const { t } = useI18n();
   const { tj } = useJourney();
@@ -81,7 +81,7 @@ export function SessionFinish({ lang, sessionId, startedAt, recalled, fresh, pie
           {t('common.done')}
         </button>
       </div>
-      {!firstFor && (
+      {!firstFor && onMore && (
         <button type="button" className="j-cta quiet" onClick={onMore}>
           {t('session.oneMore')}
         </button>

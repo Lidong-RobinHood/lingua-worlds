@@ -15,8 +15,8 @@ import { useServices } from '../../state/services';
 import { helpLangs } from '@lw/core';
 import { practiceContexts } from '../library/useLibrary';
 import type { TJ } from '../journey/context';
-import { overview, spotOf } from './town';
-import { townWorld } from './townWorld';
+import { DISTRICT, overview, spotOf } from './town';
+import { shownFrom, townWorld } from './townWorld';
 
 const seenKey = (lang: string) => `town:seen:${lang}`;
 
@@ -100,6 +100,8 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
     const row = rows[i];
     if (!row) return;
     const d = describe(row);
+    // a word picked from the list may live on an island the close view does not draw
+    if (i < shownFrom(n, whole) * DISTRICT) setWhole(true);
     setPick({ i, text: d.text, meaning: d.meaning, mLang: d.mLang });
     void hear(row, d.text, d.reading);
   };
@@ -118,7 +120,7 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
         ref={handle}
         world={world}
         alt={tj('journey.stage.me.alt', { n })}
-        hint={n > 0 ? tj('journey.stage.me.hint') : tj('journey.stage.me.empty')}
+        {...(n > DISTRICT ? {} : { hint: n > 0 ? tj('journey.stage.me.hint') : tj('journey.stage.me.empty') })}
         labels={labels}
         className="me-stage"
         maxDpr={n > 1500 ? 1.5 : 2}
@@ -126,7 +128,7 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
         onTap={(x, y, h) => {
           let best = -1;
           let bd = 44;
-          for (let i = 0; i < n; i++) {
+          for (let i = shownFrom(n, whole) * DISTRICT; i < n; i++) {
             const sp = spotOf(i, ids[i]!);
             const p = h.project([sp.x, 0.7, sp.z]);
             const d = p ? Math.hypot(p[0] - x, p[1] - y) : Infinity;
@@ -140,7 +142,7 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
         }}
       />
       {n > 0 && <TownList rows={rows} lang={lang} tl={tl} tj={tj} onPick={choose} />}
-      {n > 40 && (
+      {n > DISTRICT && (
         <button type="button" className="me-whole poster-plate" aria-pressed={whole} onClick={() => setWhole((v) => !v)}>
           {tj('journey.stage.me.all')}
         </button>

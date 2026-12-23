@@ -256,7 +256,7 @@ function Root({ initialUiLang }: { initialUiLang: string | null }) {
   else if (head === 'exam' && arg) screen = <MockExam key={arg} lang={arg} />;
   else if (head === 'quiz' && arg) screen = <GrammarQuiz key={`${arg}/${query.level ?? ''}`} lang={arg} {...(query.level ? { level: query.level } : {})} {...(query.from ? { from: query.from } : {})} />;
   else if (head === 'mistakes' && arg) screen = <Mistakes key={arg} lang={arg} />;
-  else if (head === 'revise' && arg) screen = <Revise key={arg} lang={arg} {...(query.from ? { from: query.from } : {})} />;
+  else if (head === 'revise' && arg) screen = <Revise key={`${arg}/${query.level ?? ''}`} lang={arg} {...(query.from ? { from: query.from } : {})} {...(query.level ? { level: query.level } : {})} onLevel={(l) => nav.go(`/revise/${encodeURIComponent(arg)}${l ? `?level=${encodeURIComponent(l)}` : ''}${query.from ? `${l ? '&' : '?'}from=${encodeURIComponent(query.from)}` : ''}`, { replace: true })} />;
   else if (head === 'levels' && arg) screen = <Levels key={arg} lang={arg} />;
   else if (head === 'drill' && arg && segments[2]) screen = <Drill key={`${arg}/${segments[2]}/${query.level ?? ''}/${query.part ?? ''}`} lang={arg} mode={segments[2]} query={query} />;
   else if (head === 'story' && arg) screen = <Story key={`${arg}/${segments[2] ?? ''}/${segments[3] ?? ''}`} lang={arg} {...(segments[2] ? { seasonId: decodeURIComponent(segments[2]) } : {})} {...(segments[3] ? { chapter: segments[3] } : {})} />;

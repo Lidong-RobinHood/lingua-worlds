@@ -376,9 +376,10 @@ test('stamp moment: "Close the journal" is on the first screen at 839 and 500 px
     if (height !== 839) await page.evaluate(() => window.scrollTo(0, 0));
     await expect.poll(clear, { message: `Close the journal at ${height} px` }).toEqual({ scrolled: false, inView: true, hit: true });
     if (SHOTS) await page.screenshot({ path: `${process.env.SHOT_DIR ?? '../../docs/screenshots/journey'}/stamp-first-screen-${height}.png` });
-    // the end of the page: the last button clears the dock
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    // the end of the page: the last button clears the dock (the walk arrives once its round is planned)
     const walk = page.getByTestId('stamp-walk');
+    await expect(walk).toBeAttached();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const w = (await walk.boundingBox())!;
     const d = (await close.boundingBox())!;
     expect(w.y + w.height).toBeLessThanOrEqual(d.y - 4);
