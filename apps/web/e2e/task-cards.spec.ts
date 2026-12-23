@@ -231,14 +231,17 @@ for (const lang of ['ja', 'es'] as const) {
 
     // 2c) ADR-0070 (ES proof): two neighbouring letters swapped is a typo → "Right — mind the spelling", Hard, TYPO
     if (lang === 'es') {
-      const letters = (x: string) => [...x].filter((c) => /\p{L}/u.test(c)).length;
-      await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getAttribute('data-check')) === 'pack' && letters(await correctAnswer(page, lang)) >= 6);
-      const right = [...(await correctAnswer(page, lang))];
-      const mid = Math.floor(right.length / 2);
-      const i = [mid, mid - 1, mid + 1, mid - 2].find((k) => /\p{L}/u.test(right[k] ?? '') && /\p{L}/u.test(right[k + 1] ?? '') && right[k] !== right[k + 1])!;
-      [right[i], right[i + 1]] = [right[i + 1]!, right[i]!];
+      // two different inner letters of the longest word: a swap in a short word may give another real word ("se" / "es"), which is no typo
+      const longest = (x: string) => (x.match(/\p{L}+/gu) ?? []).sort((a, b) => b.length - a.length)[0] ?? '';
+      const swapped = (x: string): string | undefined => {
+        const w = longest(x);
+        const k = [...w].findIndex((c, n) => n > 0 && n < w.length - 2 && c !== w[n + 1]);
+        return w.length >= 6 && k > 0 ? x.replace(w, w.slice(0, k) + w[k + 1] + w[k] + w.slice(k + 2)) : undefined;
+      };
+      await walkUntil(page, lang, 'en', async () => (await recall.isVisible()) && (await recall.getAttribute('data-check')) === 'pack' && !!swapped(await correctAnswer(page, lang)));
+      const typo = swapped(await correctAnswer(page, lang))!;
       await ensureTyping(page);
-    await recall.locator('#answer').fill(right.join(''));
+      await recall.locator('#answer').fill(typo);
       await recall.getByRole('button', { name: 'Check', exact: true }).click();
       await page.getByTestId('feedback').waitFor();
       await expect(page.getByTestId('feedback')).toContainText('Right — mind the spelling');
