@@ -73,3 +73,10 @@
 /* tighter answer area in the deck so the whole first card, "I don't know" included, fits a 320 px phone */
 .rv-deck .answer-dock > * + * { margin-top: var(--s-1); }
 .rv-deck .answer-dock .btn-study, .rv-deck .answer-dock .btn { min-height: 48px; }
+/* a three-line sentence too: on short phones the sentence is a little smaller and the empty answer line lower (one row of pieces still fits) */
+@media (max-height: 660px) {
+  .rv-deck .ask-card .prompt-card .tl { font-size: var(--t-md); line-height: 1.35; }
+  .rv-deck .pieces-line { min-height: 36px; padding-block: 0; }
+  .rv-deck .piece { min-height: 44px; }
+  .rv-deck > .ask-card { padding-bottom: var(--s-2); }
+}
