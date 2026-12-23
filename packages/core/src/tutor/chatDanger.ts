@@ -111,7 +111,13 @@ export function wordsIn(raw: string, words: readonly string[] | undefined, d: Da
   const base = prep(dr.text);
   const chars = base.chars || NO_SPACE_SCRIPT.test(dr.text);
   const line = { tokens: base.tokens, lemmas: base.lemmas, dense: base.dense, chars };
-  return words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0);
+  // a long stem also takes one slip ("amenzado" for "amenaz*"), unless the learner's word is a real word of the language
+  const slip = (w: string): boolean => {
+    const st = w.endsWith('*') && !/\s/.test(w) ? w.slice(0, -1) : '';
+    const n = Array.from(st).length;
+    return !chars && n >= 6 && line.tokens.some((t) => Array.from(t).length >= n - 1 && !d.notSlips?.has(t) && [n - 1, n, n + 1].some((k) => slipDistance(t.slice(0, k), st, 1) <= 1));
+  };
+  return words.some((w) => positions(line, prep(w), w, d.notSlips).length > 0 || slip(w));
 }
 
 /** A first-person word and a strongly negative word close together (the last layer, when no rule understood the line). */
