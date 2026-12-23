@@ -933,3 +933,7 @@ The guides' small round heads are the painted faces. Everything stays on the web
 All 27 cities have a painted poster: in the window of the place and the lesson, and at the end of a lesson your stamp lands on the postcard. The guides' small round heads are the painted faces.
 Everything stays on the web; without a connection the drawn scene is shown. The first Practice card fits small phones with long sentences too. The release was built from the live version plus these parts only:
 the free chat and the call are not in it, because the chat failed its independent safety test and is still being worked on. **How to try it:** Trip, tap a city; finish a lesson.
+
+## 2026-12-23 — One design for the five tabs (ADR-0107; owner request)
+The Trip tab looked different from the other tabs. Now all five share one look: the same title in the same place, the same outlined cards, the Trip and Me pictures sit inside a card in calmer colours instead of running to the screen edges, and Board on Trip is the same button as on the Journal and is visible without scrolling on a small phone. The content of the Trip is unchanged. A browser test (`e2e/one-design.spec.ts`) now measures this for Spanish, French and Japanese. **How to try it:** open Trip, then switch through the other tabs, by day and by night.
+

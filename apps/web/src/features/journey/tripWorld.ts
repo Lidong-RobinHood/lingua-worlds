@@ -2,9 +2,10 @@
 // from the pack's own place data), a curved bridge between them with one sleeper for each word or pattern the count asks
 // for (the ones met are painted), and the train, which the screen moves along it. Pure; nothing here knows a language.
 import type { PackScene } from '@lw/core';
-import { Mesh, type RGB, type V3 } from '../../ui/stage/mesh';
+import { Mesh, type Packed, type RGB, type V3 } from '../../ui/stage/mesh';
 import type { Pal } from '../../ui/stage/palette';
 import type { StageWorld } from '../../ui/stage/Stage';
+import { outline, type FramePoint } from '../../ui/stage/camera';
 import { LAND, SURF, WATER, addIsland } from '../../ui/stage/scene3d';
 
 export const A: readonly [number, number] = [0, 0];
@@ -117,6 +118,15 @@ export interface TripWorld extends StageWorld {
   centres: { from: V3; to?: V3 };
 }
 
+/** What the window must show whole: the islands as built (with room below for the hint) and the room for each name. */
+function frameOf(m: Packed, names: readonly V3[]): FramePoint[] {
+  return [
+    // the first six vertices are the sea
+    ...outline(m.data, 6, m.fill, WATER).map((p): FramePoint => ({ p, bottom: 18 })),
+    ...names.map((p): FramePoint => ({ p, top: 46, side: 48 })),
+  ];
+}
+
 /** The window's world: `to` undefined = one island (every city open). */
 export function tripWorld(pal: Pal, from: PackScene, to: PackScene | undefined, total: number, learned: number, t: number): TripWorld {
   const m = new Mesh();
@@ -131,14 +141,19 @@ export function tripWorld(pal: Pal, from: PackScene, to: PackScene | undefined, 
     bridge(m, pal, route, total, learned);
   }
   const train = trainMesh(pal);
+  const land = m.pack();
+  // the names stand above the highest points (TripStage)
+  const names: V3[] = [[A[0], iA.top + 0.7, A[1]], ...(to ? [[B[0], topB + 0.7, B[1]] as V3] : [])];
   const sky = pal.air;
   return {
     cam: to ? { yaw: 0.38, pit: 0.6, dist: 33, fov: 0.62, cen: [6.7, 0.2, -3.3] } : { yaw: 0.38, pit: 0.6, dist: 22, fov: 0.62, cen: [0, 0.2, 0] },
     sky,
-    parts: { land: { mesh: m.pack() }, ...(to && route ? { train: { mesh: train.pack(), offset: route.at(t), yaw: route.angle(t) } } : {}) },
+    parts: { land: { mesh: land }, ...(to && route ? { train: { mesh: train.pack(), offset: route.at(t), yaw: route.angle(t) } } : {}) },
     ...(route ? { route } : {}),
     ground: LAND,
-    fit: 1.08,
+    fit: 0.01,
+    frame: frameOf(land, names),
+    fog: [8, 18],
     inkColour: pal.ink,
     tops: { from: iA.top, ...(to ? { to: topB } : {}) },
     centres: { from: [A[0], 0.6, A[1]], ...(to ? { to: [B[0], 0.6, B[1]] as V3 } : {}) },

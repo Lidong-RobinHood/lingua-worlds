@@ -164,13 +164,14 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
         const towardKey = goal === MILESTONES_MET[0] ? 'journey.stage.me.first' : 'journey.stage.me.toward';
         const jd = journeyLang === l.lang ? journey : undefined;
         return (
-          <section key={l.lang} className="stack" data-testid={`progress-${l.lang}`}>
-            {jd && learned && <Town lang={l.lang} tl={m?.bcp47 ?? ''} rows={learned} journey={jd} tj={tj} />}
-            {!d ? (
-              <Skeleton label={t('common.loading')} />
-            ) : (
-              <>
-                <div className="poster-card st-card" data-testid="me-hero">
+          <section key={l.lang} className="stack poster-page me-page" data-testid={`progress-${l.lang}`}>
+            {/* ADR-0107: one card — the town is its top, then the number, the bar and the rows */}
+            <div className="poster-card me-card" {...(d ? { 'data-testid': 'me-hero' } : {})}>
+              {jd && learned && <Town lang={l.lang} tl={m?.bcp47 ?? ''} rows={learned} journey={jd} tj={tj} />}
+              {!d ? (
+                <Skeleton label={t('common.loading')} />
+              ) : (
+                <>
                   <div className="me-hero">
                     <b className="me-num">
                       <CountUp value={met} />
@@ -183,7 +184,7 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                     </p>
                   </div>
                   {goal && (
-                    <div className="poster-meter st-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj(towardKey, { n: goal - met, goal })}>
+                    <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={met} aria-label={tj(towardKey, { n: goal - met, goal })}>
                       <i style={{ width: `${Math.round((met / goal) * 100)}%` }} />
                     </div>
                   )}
@@ -314,9 +315,9 @@ export function Progress({ show }: { /** `passport`: the Me passport scrolls int
                       </button>
                     </div>
                   </div>
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </section>
         );
       })}

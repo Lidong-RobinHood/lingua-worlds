@@ -26,7 +26,7 @@ import { useProfile } from '../../state/profile';
 import { useNav } from '../../state/router';
 import { useServices } from '../../state/services';
 import { Icon } from '../../ui/components/Icon';
-import { Row, RowGroup } from '../../ui/components/Kit';
+import { Row } from '../../ui/components/Kit';
 import { HeadInfo, InfoButton } from '../../ui/components/InfoButton';
 import { Screen, Sheet, Skeleton } from '../../ui/components/Screen';
 import { glossOf } from '../../ui/components/journey/vars';
@@ -150,9 +150,8 @@ export default function Trip() {
               {groupName(step)}
             </span>
             {step === nextStep && <span className="j-label j-step-next">{tj('journey.trip.next')}</span>}
-            <span className="badge" data-tone="quiet">
-              {t(STATE_KEY[step.state])}
-            </span>
+            <span className="j-step-state">{t(STATE_KEY[step.state])}</span>
+            <Icon name="chevron" size={18} />
           </button>
         </li>
       ))}
@@ -189,6 +188,7 @@ export default function Trip() {
               <b lang={tl}>{x.place.city.text}</b>
             </span>
             <span className="j-label">{tj('journey.trip.unwritten')}</span>
+            <Icon name="chevron" size={18} />
           </summary>
           <div className="jt-body">
             {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
@@ -218,6 +218,7 @@ export default function Trip() {
               <b lang={tl}>{x.place.city.text}</b>
             </span>
             <span className="j-label">{tj('journey.stage.in', { n: x.left ?? 1 })}</span>
+            <Icon name="chevron" size={18} />
           </summary>
           <div className="jt-body">
             {g(x.place.city) !== x.place.city.text && <span className="j-quiet">{g(x.place.city)}</span>}
@@ -255,51 +256,55 @@ export default function Trip() {
 
   return (
     <Screen title={tj('journey.trip.title')} hub {...(lang ? { info: <p>{data ? tj('journey.trip.lead', { line }) : tj('journey.trip.courseHelp')}</p> } : { lead: <p>{t('path.none')}</p> })}>
+      <div className="poster-page trip-page">
       {tour.tip === 4 && (
         <Suspense fallback={null}>
           <TourCard tip={4} text={tj('journey.tour.4')} next={{ label: tj('journey.tour.done'), onClick: () => tour.to(5) }} />
         </Suspense>
       )}
-      {data && leg && lang && <TripStage data={data} leg={leg} lang={lang} tl={tl} g={g} tj={tj} onVisit={visit} />}
       {lang && (
-        <section className="poster-card st-card" aria-label={tj('journey.trip.title')} data-testid="trip-card">
+        <section className="poster-card trip-card" aria-label={tj('journey.trip.title')} data-testid="trip-card">
+          {data && leg && <TripStage data={data} leg={leg} lang={lang} tl={tl} g={g} tj={tj} onVisit={visit} />}
           {leg && (
             <>
-              <div className="st-head">
-                <h2 className="st-to" data-testid="trip-to">
+              <div className="poster-head">
+                <h2 className="poster-title" data-testid="trip-to">
                   {leg.to ? tj('journey.stage.to', { city: toName }) : tj('journey.stage.allOpen')}
                 </h2>
                 {countLine && (
-                  <p className="st-count" data-testid="trip-count">
+                  <p className="poster-count" data-testid="trip-count">
                     {countLine}
                     <InfoButton about={tj('journey.stage.count.about')} testId="trip-count-info">
                       <p>{tj('journey.stage.count.info', { total: leg.total, city: toName })}</p>
                     </InfoButton>
                   </p>
                 )}
-                {!leg.to && <p className="st-count">{tj('journey.stage.allOpen.sub')}</p>}
+                {!leg.to && <p className="poster-count">{tj('journey.stage.allOpen.sub')}</p>}
               </div>
               {leg.to && (
-                <div className="poster-meter st-meter" role="progressbar" aria-valuemin={0} aria-valuemax={leg.total} aria-valuenow={leg.learned} aria-label={countLine}>
+                <div className="poster-meter" role="progressbar" aria-valuemin={0} aria-valuemax={leg.total} aria-valuenow={leg.learned} aria-label={countLine}>
                   <i style={{ width: `${Math.round(leg.t * 100)}%` }} />
                 </div>
               )}
             </>
           )}
-          <button type="button" className="j-cta j-go poster-gold st-gold" onClick={board} data-testid="path-continue">
+          <button type="button" className="j-cta j-go" onClick={board} data-testid="path-continue">
             <span className="j-go-label">
               <Icon name="play" size={22} />
               {tj('journey.boardGo')}
             </span>
             <small className="sr-only">{tj('journey.boardSub')}</small>
           </button>
-          <details className="poster-row st-all" data-testid="trip-all">
-            <summary data-testid="trip-all-summary">
-              <span>{tj('journey.stage.allStops')}</span>
-              <span className="st-val">{tj('journey.stage.cities', { n: stops.filter((x) => x.state !== 'unwritten').length })}</span>
+        </section>
+      )}
+      {lang && (
+          <details className="trip-all" data-testid="trip-all">
+            <summary className="poster-row" data-testid="trip-all-summary">
+              {tj('journey.stage.allStops')}
+              <span>{tj('journey.stage.cities', { n: stops.filter((x) => x.state !== 'unwritten').length })}</span>
               <Icon name="chevron" size={18} />
             </summary>
-            <div className="st-all-body">
+            <div className="trip-all-body">
               {data && story && cur && (
                 <div className="jt-chapter" data-testid="trip-chapter" data-chapter={cur.n} data-state={cur.state}>
                   <p className="j-label">{tj('journey.plot.trip.at', { n: cur.n, total: story.chapters.length, goal: g(cur.chapter.goal) })}</p>
@@ -346,8 +351,8 @@ export default function Trip() {
                   {parts.length > 1 && (
                     <details className="j-more j-all-units" data-testid="path-all">
                       <summary>
-                        <Icon name="down" size={18} />
                         {tj('journey.trip.allUnits')}
+                        <Icon name="chevron" size={18} />
                       </summary>
                       {parts.map((p, ci) =>
                         ci === here ? null : (
@@ -355,6 +360,7 @@ export default function Trip() {
                             <summary>
                               <span className="j-label">{partTitle(p)}</span>
                               <span className="j-quiet">{t('path.chapterCount', { done: p.steps.filter((x) => x.state === 'mastered').length, n: p.steps.length })}</span>
+                              <Icon name="chevron" size={18} />
                             </summary>
                             {stepList(p.steps)}
                           </details>
@@ -364,13 +370,11 @@ export default function Trip() {
                   )}
                 </section>
               )}
-              <RowGroup>
-                <Row icon="library" title={tj('journey.bookshop')} info={<p>{tj('journey.bookshop.sub')}</p>} testId="trip-bookshop" onClick={() => nav.go(`/library/${l}`)} />
-              </RowGroup>
+              <Row title={tj('journey.bookshop')} info={<p>{tj('journey.bookshop.sub')}</p>} testId="trip-bookshop" onClick={() => nav.go(`/library/${l}`)} />
             </div>
           </details>
-        </section>
       )}
+      </div>
       {open && entry && (
         <Sheet
           label={t('path.node', { n: open.n, state: t(STATE_KEY[open.state]) })}
@@ -392,7 +396,7 @@ export default function Trip() {
           {/* ADR-0091 (Fable item 5): one short line; every unit is listed below */}
           <h2 className="j-step-name j-sheet-title">{groupName(open, 1)}</h2>
           <p className="muted small">{t(STATE_KEY[open.state])}</p>
-          <ul className="card flush plain" aria-label={t('path.inside')}>
+          <ul className="plain trip-units" aria-label={t('path.inside')}>
             {open.units.map((u) => {
               const info = introOf(u.row, helpLangs(profile), entry?.pack.manifest.grammarFormLang);
               return (
@@ -407,7 +411,7 @@ export default function Trip() {
                       </span>
                     )}
                   </span>
-                  <span className="badge" data-state={u.state}>
+                  <span className="j-step-state" data-state={u.state}>
                     {t(STATE_KEY[u.state])}
                   </span>
                 </li>

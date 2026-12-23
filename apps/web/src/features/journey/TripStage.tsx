@@ -130,7 +130,7 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
     ];
   }, [view, world, g, tl, tj, onVisit]);
 
-  if (!view) return <div className="stage trip-stage" aria-busy="true" />;
+  if (!view) return <div className="stage trip-stage poster-window" aria-busy="true" />;
   const alt = view.to ? tj('journey.stage.alt', { from: g(view.from.city), to: g(view.to.city), n: view.learned, total: view.total }) : tj('journey.stage.alt.one', { city: g(view.from.city) });
   const fallback = (
     <div className="trip-flat">
@@ -144,7 +144,7 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
     </div>
   );
   return (
-    <div className="trip-stage-wrap" data-testid="trip-stage" data-t={trainT(view.learned, view.total).toFixed(3)} data-to={view.to?.id ?? ''}>
+    <div className="trip-stage-wrap poster-window" data-testid="trip-stage" data-t={trainT(view.learned, view.total).toFixed(3)} data-to={view.to?.id ?? ''}>
       <Stage
         ref={handle}
         world={world}
@@ -165,7 +165,7 @@ export function TripStage({ data, leg, lang, tl, g, tj, onVisit }: { data: PackJ
         }}
       />
       {banner && (
-        <button type="button" className="trip-banner" role="status" onClick={() => setBanner(undefined)}>
+        <button type="button" className="trip-banner poster-plate" role="status" onClick={() => setBanner(undefined)}>
           {banner}
         </button>
       )}

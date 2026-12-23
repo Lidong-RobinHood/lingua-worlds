@@ -59,6 +59,8 @@ Status: binding, v1.1 (reconciled with `REVIEW_FABLE.md`, 2026-12-02). Code: `ap
 
 **Bottom tab bar (ADR-0056):** Journal · Trip · Practice · Library · Me (Me = Progress, with Settings and My languages; Trip opens the trip map of places, §3.18). It is shown on the top-level screens only; lessons, the place screen, onboarding, placement, challenge and the commute player are full-screen without it. Tabs are ≥ 48 px, carry `aria-current="page"`, and never show counts or badges.
 
+**One design for the five tabs (ADR-0107).** Every tab has the same title (same size, same place, no line under it) and shows its content on poster cards (`ui/worlds/poster.css`; the Journal keeps its ticket, with the same side edges). A picture is the top of a card, never the full width of the screen, on calm paper tones by day and the app's violet night, with names and hints on card-coloured plates. The main button is on the first screen down to 360 × 640, and every tab loads the shared styles itself. Guarded by `e2e/one-design.spec.ts`.
+
 ---
 
 ## 3. Screens
@@ -306,6 +308,8 @@ Captured words/phrases with source; actions: add (creates `mined`/`captured` uni
 ### 3.11 Progress (world-skinned, same data in every world)
 
 > **ADR-0100 (22 Dec 2026) supersedes the layout below:** Me is (1) a 3D town, one house, tree or lamp per word or pattern met, stable places, tap to see and hear the word, new ones rise once, a list of the words for screen readers; (2) the big number, the next badge and a bar; (3) rows Collection (badges, passport, finds, picture tiles), Level (days, rulers, counts, focus, "Test me out"), Languages (more than one only) and Settings. Content of the cards below is unchanged, only folded.
+>
+> **ADR-0107 (23 Dec 2026):** the town is the top of a poster card, no longer edge to edge, and Me has the same title and card style as the other tabs.
 
 
 *ADR-0089:* one "Test me out" (the next level) folded under More; no internal codes in the focus list; one heading style.
@@ -351,6 +355,9 @@ App version, pack versions, provenance summary per pack ("AI-assisted, reviewed:
 ### 3.18 Trip (`#/learn/:lang`, ADR-0056 phase 4; replaces the ADR-0048 Path map)
 
 > **ADR-0100 (22 Dec 2026) supersedes the map below:** the Trip is a 3D window (this city and the next, the train on the bridge at its true place, "in 30" on the next city), "To {city} · n of 30 words", a bar, the one gold Board button, and one folded row "All stops" holding the city list, the second line, the course steps, the chapter and the bookshop. Tapping an island opens that place. Without WebGL the isometric picture stands in.
+>
+> **ADR-0107 (23 Dec 2026)** changes the look, not the content: the 3D window is the top of the Trip's poster card, in quiet water and sky, and the gold Board button (the same as the Journal's) is on the first screen.
+
 A tab screen: the title ("Your trip") and one line naming the pack's rail line ("Places along the … Nothing is locked."). Then:
 1. **The trip map** in the window frame: one rail line from the pack's departure station through its places in pack order, drawn with the isometric kit (a station per stop, the train at today's stop, a few trees; no image files; the layout is generic, packs give no coordinates). The stop names in the target language sit over the picture; for screen readers the map is one image whose label lists the stops and their states.
 2. **The stops** as a list on one line: the departure (label "Departure"), then each place as a button — city (reader's language, header type), city and place in the target language, "Visits: n" once visited, and its state in words: **Today's trip** (the Journal's rule for today's place), **Visited**, **Open — go any time**. **Nothing is locked**; there is no locked or "missed" state. A place opens its place screen (§3.2) with the Journal's remembered time and sound.

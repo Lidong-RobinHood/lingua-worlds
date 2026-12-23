@@ -6,6 +6,7 @@ import type { LandmarkShape } from '@lw/core';
 import { Mesh, mix, scale, type V3 } from '../../ui/stage/mesh';
 import type { Pal } from '../../ui/stage/palette';
 import type { StageWorld } from '../../ui/stage/Stage';
+import type { FramePoint } from '../../ui/stage/camera';
 import { addLandmark } from '../../ui/stage/landmarks3d';
 import { DISTRICT, ISLAND_R, LANES, PLAZA, districtCentre, districtsFor, focusOf, lanePoint, localSpot, spotOf } from './town';
 
@@ -101,6 +102,24 @@ export function townMesh(pal: Pal, ids: readonly string[], seen: number, shapes:
   return m;
 }
 
+/** What the window shows whole (ADR-0107): the newest district, or every one, with room below for the hint. */
+function frameOf(n: number, whole: boolean): FramePoint[] {
+  const all = districtsFor(n);
+  const out: FramePoint[] = [];
+  for (let d = whole ? 0 : all - 1; d < all; d++) {
+    const [cx, cz] = districtCentre(d);
+    // the boat lies off the first island's shore (townMesh)
+    if (d === 0 && n <= 1200) out.push({ p: [-6.15, -0.9, 5], side: 10 }, { p: [-5.3, 0.7, 4.7], side: 10 });
+    for (let i = 0; i < 16; i++) {
+      const [x, z] = [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)];
+      out.push({ p: [cx + x * ISLAND_R, G - 0.6, cz + z * ISLAND_R], bottom: 18 });
+      // the roofs and tree tops
+      out.push({ p: [cx + x * ISLAND_R * 0.7, G + 2.2, cz + z * ISLAND_R * 0.7] });
+    }
+  }
+  return out;
+}
+
 export function townWorld(pal: Pal, ids: readonly string[], seen: number, whole: { cen: V3; dist: number } | undefined, rise: number, shapes: readonly LandmarkShape[] = []): StageWorld {
   const m = townMesh(pal, ids, seen, shapes);
   return {
@@ -108,7 +127,9 @@ export function townWorld(pal: Pal, ids: readonly string[], seen: number, whole:
     sky: pal.air,
     parts: { town: { mesh: m.pack() } },
     ground: G,
-    fit: 1,
+    fit: 0.01,
+    frame: frameOf(ids.length, !!whole),
+    ...(whole ? {} : { fog: [8, 16] as const }),
     rise,
     inkColour: pal.ink,
     ink: whole ? ids.length < 1200 : true,

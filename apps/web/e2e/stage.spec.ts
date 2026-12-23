@@ -78,7 +78,7 @@ for (const lang of ['es', 'fr', 'ja'] as const) {
     await expect(page.getByTestId('trip-stage')).toHaveAttribute('data-to', /.+/);
     await expect(page.getByTestId('trip-card')).toBeVisible();
     await expect(page.getByTestId('trip-count')).toContainText(/0 of 30/);
-    await expect(page.getByTestId('trip-card').locator('.poster-gold')).toHaveCount(1);
+    await expect(page.getByTestId('trip-card').locator('.j-cta')).toHaveCount(1);
     await expect(page.getByTestId('path-continue')).toBeInViewport({ ratio: 1 });
     await expect(page.getByTestId('trip-all-summary')).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

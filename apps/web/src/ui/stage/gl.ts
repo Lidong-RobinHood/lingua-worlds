@@ -32,6 +32,8 @@ export interface DrawOpts {
   grain?: number;
   /** the window shape the camera frames as is (wider than this, the view stays; narrower, it zooms out to keep the width) */
   fit?: number;
+  /** where the far sea begins to fade into the sky (behind the centre) and over what distance */
+  fog?: readonly [number, number];
 }
 
 interface Slot {
@@ -122,7 +124,7 @@ export class StageGL {
     this.matrix = viewProj(cam, this.width / this.height, o.fit);
     gl.uniformMatrix4fv(this.loc['m']!, false, this.matrix);
     gl.uniform3f(this.loc['f']!, sky[0], sky[1], sky[2]);
-    gl.uniform2f(this.loc['fog']!, cam.dist + 14, 26);
+    gl.uniform2f(this.loc['fog']!, cam.dist + (o.fog?.[0] ?? 14), o.fog?.[1] ?? 26);
     gl.uniform1f(this.loc['rise']!, o.rise ?? 1);
     gl.uniform1f(this.loc['g']!, o.ground ?? 0);
     gl.uniform1f(this.loc['gr']!, o.grain ?? 0.04);

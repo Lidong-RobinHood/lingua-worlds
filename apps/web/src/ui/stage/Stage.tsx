@@ -3,7 +3,7 @@
 // (never a loop; nothing is drawn while the window is off screen), resize, a lost graphics context, and every buffer
 // freed on leave. Where WebGL is missing the caller's `fallback` (the isometric drawing) takes its place.
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react';
-import { projectTo, type Cam } from './camera';
+import { frameCam, keepApart, projectTo, type Cam, type FramePoint, type Plate } from './camera';
 import { StageGL, type PartData } from './gl';
 import type { RGB, V3 } from './mesh';
 import './stage.css';
@@ -18,6 +18,9 @@ export interface StageWorld {
   rise?: number;
   ground?: number;
   fit?: number;
+  fog?: readonly [number, number];
+  /** what must be inside the window whatever its shape: the view's distance and centre are then worked out from it */
+  frame?: FramePoint[];
 }
 export interface StageLabel {
   id: string;
@@ -60,9 +63,16 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
 
+  const framed = useRef<{ w: StageWorld; key: string; cam: Cam } | null>(null);
   const cam = useCallback((): Cam => {
     const w = worldRef.current!;
-    return { ...w.cam, yaw: yaw.current ?? w.cam.yaw };
+    const base = { ...w.cam, yaw: yaw.current ?? w.cam.yaw };
+    const g = gl.current;
+    if (!w.frame || !g?.width) return base;
+    // worked out at the turn of the moment (so turning never pushes anything out of the window), and remembered
+    const key = `${base.yaw} ${g.width} ${g.height}`;
+    if (framed.current?.w !== w || framed.current.key !== key) framed.current = { w, key, cam: frameCam(base, w.frame, g.width, g.height) };
+    return framed.current.cam;
   }, []);
 
   const paint = useCallback(() => {
@@ -71,9 +81,10 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     const w = worldRef.current;
     if (!g || !w || !dirty.current || !visible.current) return;
     dirty.current = false;
-    g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.rise === undefined ? {} : { rise: w.rise }), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }) });
+    g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.rise === undefined ? {} : { rise: w.rise }), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }), ...(w.fog ? { fog: w.fog } : {}) });
     const box = wrap.current;
     if (!box) return;
+    const shown: { el: HTMLElement; plate: Plate }[] = [];
     for (const l of labelsRef.current) {
       const el = labelEls.current.get(l.id);
       const p = el && projectTo(g.matrix, l.at, g.width, g.height);
@@ -82,10 +93,10 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
         el.style.visibility = 'hidden';
         continue;
       }
-      const half = el.offsetWidth / 2;
       el.style.visibility = '';
-      el.style.transform = `translate(${Math.max(half + 6, Math.min(g.width - half - 6, p[0]))}px, ${Math.max(el.offsetHeight + 6, p[1])}px)`;
+      shown.push({ el, plate: { x: p[0], y: p[1], w: el.offsetWidth, h: el.offsetHeight } });
     }
+    keepApart(shown.map((x) => x.plate), g.width, g.height).forEach((p, i) => (shown[i]!.el.style.transform = `translate(${p.x}px, ${p.y}px)`));
   }, [cam]);
   const draw = useCallback(() => {
     dirty.current = true;
@@ -101,7 +112,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     if (!g || !w) return 0;
     const t0 = performance.now();
     for (let i = 0; i < n; i++) {
-      g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }) });
+      g.draw({ cam: cam(), sky: w.sky, ...(w.ink === undefined ? {} : { ink: w.ink }), ...(w.inkColour ? { inkColour: w.inkColour } : {}), ...(w.inkPx ? { inkPx: w.inkPx } : {}), ...(w.ground === undefined ? {} : { ground: w.ground }), ...(w.fit === undefined ? {} : { fit: w.fit }), ...(w.fog ? { fog: w.fog } : {}) });
       g.finish();
     }
     return (performance.now() - t0) / n;
@@ -216,13 +227,13 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
           {labels.map((l) => {
             const Tag = l.onClick ? 'button' : 'span';
             return (
-              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label" data-tone={l.tone ?? 'plain'} {...(l.onClick ? { type: 'button', onClick: l.onClick, ...(l.name ? { 'aria-label': l.name } : {}) } : {})}>
+              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label poster-plate" data-tone={l.tone ?? 'plain'} {...(l.onClick ? { type: 'button', onClick: l.onClick, ...(l.name ? { 'aria-label': l.name } : {}) } : {})}>
                 {l.node}
               </Tag>
             );
           })}
           {hint && (
-            <span className="stage-hint" aria-hidden="true">
+            <span className="stage-hint poster-plate" aria-hidden="true">
               {hint}
             </span>
           )}

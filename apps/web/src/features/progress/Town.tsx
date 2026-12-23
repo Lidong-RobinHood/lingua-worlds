@@ -105,10 +105,15 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
   };
   useEffect(() => () => s.clips.stop(), [s]);
 
-  if (!world) return <div className="stage me-stage" aria-busy="true" />;
+  if (!world)
+    return (
+      <div className="poster-window me-stage-wrap">
+        <div className="stage me-stage" aria-busy="true" />
+      </div>
+    );
   const first = journey.places[0];
   return (
-    <div className="me-stage-wrap" data-testid="town" data-count={n}>
+    <div className="poster-window me-stage-wrap" data-testid="town" data-count={n}>
       <Stage
         ref={handle}
         world={world}
@@ -136,7 +141,7 @@ export function Town({ lang, tl, rows, journey, tj }: { lang: string; tl: string
       />
       {n > 0 && <TownList rows={rows} lang={lang} tl={tl} tj={tj} onPick={choose} />}
       {n > 40 && (
-        <button type="button" className="me-whole" aria-pressed={whole} onClick={() => setWhole((v) => !v)}>
+        <button type="button" className="me-whole poster-plate" aria-pressed={whole} onClick={() => setWhole((v) => !v)}>
           {tj('journey.stage.me.all')}
         </button>
       )}
