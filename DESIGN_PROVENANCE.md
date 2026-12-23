@@ -127,3 +127,6 @@
   fr: `aix-d564379431.webp`, `avignon-06cf1e637d.webp`, `cannes-452a56ac97.webp`, `lyon-a5b048c55e.webp`, `marseille-4d00099980.webp`, `nice-f3587f7c84.webp`, `toulon-cd1b37afbb.webp`, `valence-6b7fbffeab.webp`
   ja: `fukuoka-23d60d0069.webp`, `himeji-003314093f.webp`, `hiroshima-fe023d616d.webp`, `kobe-397a7c8d57.webp`, `kokura-225be7632b.webp`, `kyoto-b03e856e86.webp`, `osaka-3ad8741033.webp`, `okayama-8d9f434c4a.webp`
   Guide heads (crops of the call portraits' base pictures above): es `guide-63904db3f2.webp`, fr `guide-83484e2cf1.webp`, ja `guide-83f5d456a9.webp`
+
+## 2026-12-23 — 3D on every tab (ADR-0107 addendum)
+Journal rail map, Practice card deck and Library book shelf: own work (geometry generated in code and plain CSS), no image files, no third-party art.

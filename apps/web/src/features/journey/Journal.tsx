@@ -25,11 +25,12 @@ import { LangSwitch, OfflineBadge } from '../../ui/components/LangSwitch';
 import { ModeToggle } from '../../ui/components/ModeToggle';
 import { Pills, Sheet, Skeleton } from '../../ui/components/Screen';
 import { Stamp } from '../../ui/components/journey/Parts';
-import { Rail } from '../../ui/components/journey/Rail';
 import { glossOf } from '../../ui/components/journey/vars';
 import { dateLabel, useJourney } from './context';
 import { ChapterCard } from './ChapterCard';
 import { AUDIO_CONTEXTS, CONTEXTS, HOME_PREFS, MINUTES, SOUND, boardHref, longestWordEms, pageGroups, placeHref, railLabel, railStops, stopOf, type HomePrefs } from './board';
+import { RailPicture } from './RailPicture';
+import '../../ui/worlds/poster.css';
 import { TowardLine } from './TowardLine';
 import { GuideCard } from './GuideCard';
 import { lineLabelKey } from './lineLabel';
@@ -343,12 +344,16 @@ function JournalHome() {
             </div>
           </section>
           {rail && journey && (
-            <Rail
+            <RailPicture
+              data={journey}
               stops={stops}
               at={rail.at}
               {...(rail.visit ? { visit: rail.visit } : {})}
-              tlLang={tl}
+              lang={lang}
+              tl={tl}
+              alt={tj('journey.stage.drag')}
               label={railLabel(rail, stops, tj, glossStop)}
+              onVisit={visitPlace}
               {...(chest.waiting ? { chest: { label: tt('chest.open'), onOpen: () => void openChest() } } : {})}
             />
           )}

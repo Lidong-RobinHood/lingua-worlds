@@ -32,14 +32,12 @@ test('ES: the sun/moon button switches day and night, the choice survives a relo
   // by day the button offers the night train (a moon)
   await expect(toggle).toHaveAccessibleName('Night train');
   const rail = page.getByTestId('rail');
-  await expect(rail.locator('.sky-day')).toBeVisible();
-  await expect(rail.locator('.sky-night')).toBeHidden();
+  await expect(rail).toHaveAttribute('data-sky', 'day');
 
   await toggle.click();
   await expect(html(page)).toHaveAttribute('data-mode', 'dark');
   await expect(toggle).toHaveAccessibleName('Day train');
-  await expect(rail.locator('.sky-night')).toBeVisible();
-  await expect(rail.locator('.sky-day')).toBeHidden();
+  await expect(rail).toHaveAttribute('data-sky', 'night');
   expect((await stored(page)).train).toBe('night');
 
   // the first paint already wears the night train while the phone is light: only the pre-paint script runs
@@ -113,6 +111,7 @@ test('high contrast hides the sky under either choice', async ({ page }) => {
   await page.getByTestId('mode-toggle').click();
   await expect(html(page)).toHaveAttribute('data-mode', 'dark');
   await page.evaluate(() => document.documentElement.setAttribute('data-contrast', 'high'));
+  await expect(page.getByTestId('rail')).toBeVisible();
   await expect(page.getByTestId('rail').getByTestId('rail-sky')).toBeHidden();
 });
 

@@ -1,8 +1,8 @@
 // ADR-0107 (owner 23 Dec 2026: "the trip looks from design different than others"): the five tabs are one design. Every
 // tab is opened DIRECTLY by its address in a fresh page load, never through another tab (the bug was a stylesheet that
 // only another tab happened to load). Measured, not looked at: the same poster card (ink line, corners, surface, side
-// margins) on Trip, Practice, Library and Me (the Journal keeps its ticket: only its side edges are compared); the same
-// title; the Trip and Me pictures inside their cards; the Trip's Board the same button as the Journal's and above the
+// margins) on Trip, Practice, Library and Me; the Journal's ticket and cards wear the same ink line and corners; every tab
+// has exactly one framed 3D piece (the rail map, the Trip's islands, the deck, the shelf, the town); the same title; the Trip and Me pictures inside their cards; the Trip's Board the same button as the Journal's and above the
 // tab bar on a small phone; no sideways scrolling at 320 px in German; axe on the Trip by day and by night. ES is the
 // proof pack (golden rule 2). Soft checks: one run lists every difference.
 import AxeBuilder from '@axe-core/playwright';
@@ -21,10 +21,10 @@ const MODES = ['light', 'dark'] as const;
 const route = (tab: TabName, lang: string) => ({ journal: '#/', trip: `#/learn/${lang}`, practice: '#/practice', library: `#/library/${lang}`, me: '#/progress' })[tab];
 /** What must be on screen before a tab is measured. */
 const READY: Record<TabName, string[]> = {
-  journal: ['[data-testid="ticket"]', '[data-testid="start"], [data-testid="resume"]'],
+  journal: ['[data-testid="ticket"]', '[data-testid="start"], [data-testid="resume"]', '[data-testid="rail"]'],
   trip: ['[data-testid="trip-card"]', '[data-testid="trip-stage"]', '[data-testid="path-continue"]'],
   practice: ['[data-testid="revise"]', '[data-testid="practice-more"]'],
-  library: ['[data-testid="shelf-say"]'],
+  library: ['[data-testid="shelf"]', '[data-testid="shelf-say"]'],
   me: ['[data-testid="me-hero"]', '[data-testid="town"]'],
 };
 
@@ -44,10 +44,11 @@ async function setMode(page: Page, mode: (typeof MODES)[number]) {
 }
 
 /** The first visible poster card of the screen; null when the tab has none. Practice's card is the Revise deck's top card
- *  (revise.css draws it in the poster look under its own class, so the answer can turn over in 3D). */
+ *  (revise.css draws it in the poster look under its own class, so the answer can turn over in 3D); its side edges are those
+ *  of the whole stack, top card plus the cards under it. */
 const card = (page: Page) =>
   page.evaluate(() => {
-    const el = [...document.querySelectorAll<HTMLElement>('main .poster-card, main .rv-deck > .ask-card')].find((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden');
+    const el = Array.from(document.querySelectorAll<HTMLElement>('main .poster-card, main .rv-deck > .ask-card')).find((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden');
     if (!el) return null;
     const c = getComputedStyle(el);
     const r = el.getBoundingClientRect();
@@ -56,10 +57,59 @@ const card = (page: Page) =>
       border: sides.map((s) => `${c[`border${s}Width`]} ${c[`border${s}Style`]}`).join(', '),
       radius: [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].join(' '),
       surface: c.backgroundColor,
-      left: r.left,
-      right: document.documentElement.clientWidth - r.right,
+      // the deck: the outer box of the top card and the cards under it
+      ...((boxes) => ({ left: Math.min(...boxes.map((b) => b.left)), right: document.documentElement.clientWidth - Math.max(...boxes.map((b) => b.right)) }))([r, ...Array.from(el.parentElement!.querySelectorAll(':scope > .rv-under'), (u) => u.getBoundingClientRect())]),
     };
   });
+
+/** The one 3D piece of each tab (ADR-0107 addendum). */
+const PIECE: Record<TabName, string> = {
+  journal: '[data-testid="rail"]',
+  trip: '[data-testid="trip-stage"]',
+  practice: '[data-testid="revise"] [data-depth="3d"], [data-testid="revise"][data-depth="3d"]',
+  library: '[data-testid="shelf"][data-depth="3d"]',
+  me: '[data-testid="town"]',
+};
+
+/** The frame around an element: the element itself, the deck's top card, or the card holding it. */
+const frames = (page: Page, selector: string) =>
+  page.evaluate((sel) => {
+    const shown = (e: Element) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+    const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
+    const read = (el: Element) => {
+      const c = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return {
+        border: sides.map((s) => `${c[`border${s}Width`]} ${c[`border${s}Style`]}`).join(', '),
+        colour: Array.from(new Set(sides.map((s) => c[`border${s}Color`]))).join(' '),
+        radius: [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].join(' '),
+        left: r.left,
+        right: document.documentElement.clientWidth - r.right,
+      };
+    };
+    const framed = (e: Element) => sides.every((s) => parseFloat(getComputedStyle(e)[`border${s}Width`]) > 0 && getComputedStyle(e)[`border${s}Style`] !== 'none');
+    return Array.from(document.querySelectorAll(sel))
+      .filter(shown)
+      .map((el) => {
+        let f: Element | null = framed(el) ? el : el.querySelector(':scope > .ask-card');
+        for (let p = el.parentElement; !f && p && p.tagName !== 'MAIN'; p = p.parentElement) if (framed(p)) f = p;
+        const out = read(f ?? el);
+        // the deck: the outer box of the top card and the cards under it
+        for (const u of Array.from(el.querySelectorAll(':scope > .rv-under'), (x) => x.getBoundingClientRect())) {
+          out.left = Math.min(out.left, u.left);
+          out.right = Math.min(out.right, document.documentElement.clientWidth - u.right);
+        }
+        return out;
+      });
+  }, selector);
+type Frame = Awaited<ReturnType<typeof frames>>[number];
+
+/** Every 3D piece on screen, whichever tab it belongs to (a piece inside another counts once). */
+const pieceCount = (page: Page) =>
+  page.evaluate((sel) => {
+    const all = Array.from(document.querySelectorAll(sel)).filter((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden');
+    return all.filter((e) => !all.some((o) => o !== e && o.contains(e))).length;
+  }, [...Object.values(PIECE), '[data-depth="3d"]'].join(', '));
 
 /** The title and whatever draws a line under it. */
 const title = (page: Page) =>
@@ -108,15 +158,21 @@ for (const lang of ['es', 'fr', 'ja']) {
     const cards: Record<string, NonNullable<Awaited<ReturnType<typeof card>>>> = {};
     const titles: Record<string, Awaited<ReturnType<typeof title>>> = {};
     const boards: Record<string, Awaited<ReturnType<typeof button>>> = {};
-    const ticket: Record<string, { left: number; right: number }> = {};
+    const pieces: Record<string, Frame> = {};
+    const journal: Record<string, Frame[]> = {};
     for (const tab of TABS) {
       await setMode(page, 'light');
       await openDirect(page, tab, lang);
       for (const mode of MODES) {
         await setMode(page, mode);
         const key = `${tab} ${mode}`;
+        const own = await frames(page, PIECE[tab]);
+        expect.soft(own.length, `${key}: its 3D piece is on screen`).toBe(1);
+        expect.soft(await pieceCount(page), `${key}: exactly one 3D piece`).toBe(1);
+        if (own[0]) pieces[key] = own[0];
         if (tab === 'journal') {
-          ticket[mode] = await page.getByTestId('ticket').evaluate((el) => ({ left: el.getBoundingClientRect().left, right: document.documentElement.clientWidth - el.getBoundingClientRect().right }));
+          // the ticket first, then every other card of the Journal
+          journal[mode] = [...(await frames(page, '[data-testid="ticket"]')), ...(await frames(page, '.j-journal :is(.card, .j-card, .j-guide, .j-chapter-card, .j-page, .j-kiosk.corner-kiosk)'))];
           boards[key] = await button(page, BOARD);
           continue;
         }
@@ -151,9 +207,28 @@ for (const lang of ['es', 'fr', 'ja']) {
         expect.soft(Math.abs(c.left - base.left), `${tab} ${mode}: left margin ${c.left} against ${base.left}`).toBeLessThanOrEqual(1);
         expect.soft(Math.abs(c.right - base.right), `${tab} ${mode}: right margin ${c.right} against ${base.right}`).toBeLessThanOrEqual(1);
       }
-      if (base) {
-        expect.soft(Math.abs(ticket[mode]!.left - base.left), `journal ${mode}: ticket left ${ticket[mode]!.left} against ${base.left}`).toBeLessThanOrEqual(1);
-        expect.soft(Math.abs(ticket[mode]!.right - base.right), `journal ${mode}: ticket right ${ticket[mode]!.right} against ${base.right}`).toBeLessThanOrEqual(1);
+      // the 3D pieces: one frame on all five tabs
+      const first = pieces[`me ${mode}`];
+      for (const tab of TABS) {
+        const f = pieces[`${tab} ${mode}`];
+        if (!f || !first || !base) continue;
+        const at = `${tab} ${mode} 3D piece`;
+        expect.soft(f.border, `${at}: outline`).toBe(Array(4).fill('2px solid').join(', '));
+        expect.soft(f.colour, `${at}: outline colour`).toBe(first.colour);
+        expect.soft(f.radius, `${at}: corners`).toBe(first.radius);
+        expect.soft(Math.abs(f.left - base.left), `${at}: left margin ${f.left} against ${base.left}`).toBeLessThanOrEqual(1);
+        expect.soft(Math.abs(f.right - base.right), `${at}: right margin ${f.right} against ${base.right}`).toBeLessThanOrEqual(1);
+        expect.soft(Math.abs(f.left - 16), `${at}: 16 px from the left, is ${f.left}`).toBeLessThanOrEqual(1);
+      }
+      // the Journal's ticket and cards: the same outline, corners and side edges
+      for (const [i, f] of (journal[mode] ?? []).entries()) {
+        const at = `journal ${mode} ${i === 0 ? 'ticket' : `card ${i}`}`;
+        if (!first || !base) continue;
+        expect.soft(f.border, `${at}: outline`).toBe(Array(4).fill('2px solid').join(', '));
+        expect.soft(f.colour, `${at}: outline colour`).toBe(first.colour);
+        expect.soft(f.radius, `${at}: corners`).toBe(first.radius);
+        expect.soft(Math.abs(f.left - base.left), `${at}: left ${f.left} against ${base.left}`).toBeLessThanOrEqual(1);
+        expect.soft(Math.abs(f.right - base.right), `${at}: right ${f.right} against ${base.right}`).toBeLessThanOrEqual(1);
       }
     }
 

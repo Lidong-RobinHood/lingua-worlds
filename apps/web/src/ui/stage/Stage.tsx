@@ -30,6 +30,11 @@ export interface StageLabel {
   onClick?: () => void;
   name?: string;
   tone?: 'plain' | 'next' | 'word';
+  /** a mark for the page's own styles, on the element as `data-kind`; such a name without a tap is only decoration */
+  kind?: string;
+  testId?: string;
+  /** kept in the page but not shown (no room for it) */
+  off?: boolean;
 }
 export interface StageHandle {
   /** asks for one redraw */
@@ -88,7 +93,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
     for (const l of labelsRef.current) {
       const el = labelEls.current.get(l.id);
       const p = el && projectTo(g.matrix, l.at, g.width, g.height);
-      if (!el) continue;
+      if (!el || l.off) continue;
       if (!p) {
         el.style.visibility = 'hidden';
         continue;
@@ -227,7 +232,7 @@ export const Stage = forwardRef<StageHandle, { world: StageWorld | undefined; al
           {labels.map((l) => {
             const Tag = l.onClick ? 'button' : 'span';
             return (
-              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label poster-plate" data-tone={l.tone ?? 'plain'} {...(l.onClick ? { type: 'button', onClick: l.onClick, ...(l.name ? { 'aria-label': l.name } : {}) } : {})}>
+              <Tag key={l.id} ref={(el: HTMLElement | null) => void (el ? labelEls.current.set(l.id, el) : labelEls.current.delete(l.id))} className="stage-label poster-plate" data-tone={l.tone ?? 'plain'} data-kind={l.kind} data-testid={l.testId} hidden={l.off} aria-hidden={l.kind && !l.onClick ? true : undefined} {...(l.onClick ? { type: 'button', onClick: l.onClick, ...(l.name ? { 'aria-label': l.name } : {}) } : {})}>
                 {l.node}
               </Tag>
             );

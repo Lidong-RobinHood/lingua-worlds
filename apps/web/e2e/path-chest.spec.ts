@@ -18,6 +18,20 @@ async function axeBoth(page: Page) {
   await page.emulateMedia({ colorScheme: 'light' });
 }
 
+/** The Journal's 3D picture (ADR-0107): every name plate shown is whole inside the card and none covers another. */
+async function platesClear(rail: ReturnType<Page['getByTestId']>) {
+  await expect(rail.locator('.stage-label').first()).toBeVisible();
+  const bad = await rail.evaluate((el) => {
+    const c = el.getBoundingClientRect();
+    const boxes = Array.from(el.querySelectorAll<HTMLElement>('.stage-label:not([hidden])')).map((n) => ({ name: n.textContent, r: n.getBoundingClientRect() }));
+    return boxes.flatMap((a, i) => [
+      ...(a.r.left < c.left || a.r.right > c.right || a.r.top < c.top || a.r.bottom > c.bottom ? [`${a.name} cut`] : []),
+      ...boxes.slice(i + 1).filter((b) => a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom).map((b) => `${a.name} on ${b.name}`),
+    ]);
+  });
+  expect(bad).toEqual([]);
+}
+
 /** Samples the train during its drive (in the rail's viewBox units): where its middle is, how far along the path the
  * animation is, and how far the middle is from the drawn new stretch of line. */
 /** Every stop name is clear of the train's body (screen boxes), and inside the viewport. */
@@ -80,8 +94,8 @@ test('ES: the train drives on along the rail after a visit, and "Board" starts t
   await expect(rail.getByRole('img')).toHaveAccessibleName(/Valencia/);
   // the stop names never sit under the train (owner, 17 Dec 2026: "Madrid" was covered); the stop it stands on keeps
   // a visible ring
-  await namesClear(page, rail);
-  await expect(rail.locator('.rail-under')).toHaveCount(1);
+  await platesClear(rail);
+  await expect(rail.locator('.stage-label', { hasText: 'Madrid' })).toBeVisible();
   await expect(page.getByTestId('ticket-where')).toContainText('1 of');
   await expect(page.getByTestId('start')).toContainText('Board');
   await startSession(page, 2);
@@ -143,10 +157,11 @@ test('ES: the train drives on along the rail after a visit, and "Board" starts t
   // the Journal's rail keeps the new position (derived from the stamps, never stored)
   await expect(page.getByTestId('rail')).toHaveAttribute('data-at', atAfter!);
   await expect(page.getByTestId('rail')).not.toHaveAttribute('data-hop', /.*/);
-  await namesClear(page, page.getByTestId('rail'));
+  await platesClear(page.getByTestId('rail'));
   // and at a phone of 320 px
   await page.setViewportSize({ width: 320, height: 640 });
-  await namesClear(page, page.getByTestId('rail'));
+  await page.waitForTimeout(300);
+  await platesClear(page.getByTestId('rail'));
   expect(foreign).toEqual([]);
 });
 

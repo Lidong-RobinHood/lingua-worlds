@@ -26,7 +26,7 @@ const packChunkIgnores: string[] = [
   // ADR-0095: the language-model worker is loaded only when a downloaded model is used; ADR-0093/0098: the partner's chunks
   '**/chat/**', // ADR-0102: the conversation threads are hosted files fetched when a topic comes near
   '**/assets/llmWorker-*.js',
-  '**/assets/{Partner,PartnerList,Call,HowDoISay,useTPartner,useChatTalk,tutor,tutor.de,tutor.zh,partner,call,live}-*.{js,css}',
+  '**/assets/{Partner,PartnerList,Call,HowDoISay,useTPartner,useChatTalk,tutor,tutor.de,tutor.zh,partner,call,live,safety}-*.{js,css}', // safety: the shared word lists of the free chat
   '**/assets/portrait-*.js', // ADR-0104: the call's picture list and the pictures themselves are fetched when a call opens
   '**/portraits/**',
   '**/pictures/**', // ADR-0106: place posters, fetched when a place is shown
@@ -35,7 +35,7 @@ const runtimeRules: { urlPattern: RegExp; handler: 'CacheFirst' | 'StaleWhileRev
   // Pre-rendered recordings: a small cache (enough to finish a started lesson and replay recent sentences), oldest dropped first
   // The list of a language's recordings (which exist): fetched with the language's content, then kept and refreshed quietly
   { urlPattern: /\/clips\/[^/]+\/index\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: LIGHT_CACHES.clipLists, expiration: { maxEntries: 8 } } },
-  { urlPattern: /\/assets\/(?:Partner|PartnerList|Call|HowDoISay|useTPartner|useChatTalk|tutor|tutor\.de|tutor\.zh|partner|call|live)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 20 } } },
+  { urlPattern: /\/assets\/(?:Partner|PartnerList|Call|HowDoISay|useTPartner|useChatTalk|tutor|tutor\.de|tutor\.zh|partner|call|live|safety)-[^/]+\.(?:js|css)$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-partner', expiration: { maxEntries: 26 } } },
   // ADR-0102: the conversation threads (index: network first so a new version arrives; topic files carry a content hash in their name)
   { urlPattern: /\/chat\/[^/]+\/index\.json$/, handler: 'NetworkFirst', options: { cacheName: 'lingua-worlds-threads', networkTimeoutSeconds: 3, expiration: { maxEntries: 4 } } },
   { urlPattern: /\/chat\/[^/]+\/[^/]+\.[0-9a-f]{10}\.json$/, handler: 'CacheFirst', options: { cacheName: 'lingua-worlds-threads', expiration: { maxEntries: 12 } } },

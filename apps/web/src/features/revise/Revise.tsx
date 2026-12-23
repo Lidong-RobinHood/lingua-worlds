@@ -24,23 +24,30 @@ import { NeedsInternet } from '../../ui/components/NeedsInternet';
 import { useTRevise } from './useTRevise';
 import './revise.css';
 
-/** ADR-0101: a small drag tilts the card on the deck (CSS applies it only with motion allowed; nothing is read or written). */
+/** ADR-0101/0107: a drag on an empty part of the card tilts it on the stack (CSS applies it only with motion allowed;
+ * nothing is read or written). Controls and text are left alone, so taps and text selection work as ever. */
+const NO_TILT = 'input,button,a,textarea,select,label,p,h2,.tl,.card-head,.pieces-line,.pieces-bank,.rv-sentence,.sheet-panel';
+const TILT_VARS = ['--rx', '--ry', '--px', '--py'];
 const tilt = {
+  onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (!(e.target as HTMLElement).closest(NO_TILT)) e.currentTarget.setAttribute('data-tilt', '1');
+  },
   onPointerMove(e: PointerEvent<HTMLDivElement>) {
-    if (e.buttons !== 1 || (e.target as HTMLElement).closest('input,button,a,textarea,select')) return;
+    if (e.buttons !== 1 || !e.currentTarget.hasAttribute('data-tilt')) return;
     const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    e.currentTarget.style.setProperty('--rx', `${(-y * 5).toFixed(1)}deg`);
-    e.currentTarget.style.setProperty('--ry', `${(x * 7).toFixed(1)}deg`);
+    const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+    const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+    const v = [`${(-y * 3).toFixed(1)}deg`, `${(x * 5).toFixed(1)}deg`, `${(-x * 2).toFixed(1)}px`, `${(-y * 1.5).toFixed(1)}px`];
+    TILT_VARS.forEach((name, k) => e.currentTarget.style.setProperty(name, v[k]!));
   },
   onPointerUp: untilt,
   onPointerLeave: untilt,
   onPointerCancel: untilt,
 };
 function untilt(e: PointerEvent<HTMLDivElement>) {
-  e.currentTarget.style.removeProperty('--rx');
-  e.currentTarget.style.removeProperty('--ry');
+  const el = e.currentTarget;
+  el.removeAttribute('data-tilt');
+  TILT_VARS.forEach((name) => el.style.removeProperty(name));
 }
 
 /** Revise is a screen session at home (its pieces and its sounds follow that context). */
@@ -170,7 +177,7 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
   // the turn takes ~0.2 s; if its animation never reports (hidden tab, reduced motion), do not wait for it
   useEffect(() => {
     if (phase !== 'turn') return;
-    const id = setTimeout(() => setPhase('back'), 450);
+    const id = setTimeout(() => setPhase('back'), 380);
     return () => clearTimeout(id);
   }, [phase]);
 
@@ -351,10 +358,12 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
   const cue = taskCueFor({ unitId: task.unitId, cues, langs: support, answer: task.checkWith === 'pack' ? task.expected[0] : undefined });
   const answerLang = task.checkWith === 'pack' ? pack.manifest.bcp47 : task.cueLang;
   const ok = shown?.result.check.correct === true;
+  // ADR-0107: the cards still to come lie under the top one (three at most; none under the last)
+  const under = Math.max(0, Math.min(3, queue.length - 1 - i));
   return (
     <Frame embedded={embedded}>
       {top(false)}
-      <div className={`lesson-body stack rv-stage${embedded ? ' rv-deck' : ''}`} data-phase={phase} data-testid="revise-stage" {...(embedded ? tilt : {})}>
+      <div className="lesson-body stack rv-stage rv-deck" data-phase={phase} data-depth="3d" data-testid="revise-stage" {...tilt}>
         {phase !== 'back' && (
           <RecallCard
             key={`${i}:${task.contextId}`}
@@ -404,6 +413,11 @@ export function Revise({ lang, from, embedded = false, dotsSlot }: { lang: strin
             {sheet === 'leech' && <LeechSheet onChoose={(choice) => (void s.runner.leechChoice({ pack, profileId: profile.id, unitId: task.unitId, facet: task.facet, choice, sessionId: round.sessionId }), setSheet(undefined))} />}
           </div>
         )}
+        {Array.from({ length: under }, (_, k) => (
+          <span key={`under${k}`} className="rv-under" data-k={k + 1} aria-hidden="true" />
+        ))}
+        {/* the card just answered leaves the top of the stack (decoration only: it never takes a tap) */}
+        {i > 0 && phase === 'ask' && <span key={`gone${i}`} className="rv-gone" aria-hidden="true" />}
       </div>
       {phase === 'back' && (
         <div className={embedded ? 'rv-dock rv-dock--embed' : 'rv-dock'}>

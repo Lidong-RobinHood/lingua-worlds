@@ -67,7 +67,7 @@
 .j-train { flex: none; width: auto; height: 36px; }
 
 /* ---------- 5. ticket and stamp ---------- */
-.j-ticket { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); position: relative; }
+.j-ticket { background: var(--c-surface); border: var(--poster-bw, 2px) solid var(--poster-ink, var(--c-line)); border-radius: var(--r-card); box-shadow: 0 3px 0 var(--poster-ink, var(--c-line)); position: relative; }
 .j-ticket-main { padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-2); min-width: 0; }
 .j-ticket-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-2); align-items: start; }
 .j-stop { display: grid; min-width: 0; }
@@ -80,9 +80,9 @@
 .j-ticket-facts dd { margin: 0; font-size: var(--t-sm); line-height: 1.35; }
 /* the stub under the perforation: a dashed tear line with a half-round notch at each edge */
 .j-ticket-stub { position: relative; border-top: 2px dashed var(--c-line); padding: var(--s-2) var(--s-4) var(--s-3); }
-.j-ticket-stub::before, .j-ticket-stub::after { content: ''; position: absolute; top: -9px; width: 8px; height: 16px; background: var(--c-bg); border: 1px solid var(--c-line); }
-.j-ticket-stub::before { left: -1px; border-left: 0; border-radius: 0 8px 8px 0; }
-.j-ticket-stub::after { right: -1px; border-right: 0; border-radius: 8px 0 0 8px; }
+.j-ticket-stub::before, .j-ticket-stub::after { content: ''; position: absolute; top: -9px; width: 8px; height: 16px; background: var(--c-bg); border: var(--poster-bw, 2px) solid var(--poster-ink, var(--c-line)); }
+.j-ticket-stub::before { left: calc(-1 * var(--poster-bw, 2px)); border-left: 0; border-radius: 0 8px 8px 0; }
+.j-ticket-stub::after { right: calc(-1 * var(--poster-bw, 2px)); border-right: 0; border-radius: 8px 0 0 8px; }
 .j-punch { font-size: var(--t-xs); color: var(--c-text-muted); }
 /* ticket chips: the time and the place/sound choice (each opens a small sheet); 44 px targets */
 .j-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -109,6 +109,9 @@
 /* ---------- 6. Journal home ---------- */
 .j-journal { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
 .j-journal > section + section, .j-journal > .j-guide { margin-top: var(--s-2); }
+/* ADR-0107: the Journal's cards wear the poster card's ink line, corners and bottom edge (.poster-card) */
+.j-journal :is(.card, .j-card, .j-guide, .j-chapter-card, .j-page, .j-kiosk.corner-kiosk) { border: var(--poster-bw, 2px) solid var(--poster-ink, var(--c-line)); border-radius: var(--r-card); box-shadow: 0 3px 0 var(--poster-ink, var(--c-line)); margin-bottom: 3px; }
+.j-journal :is(.j-chapter-card, .j-kiosk.corner-kiosk) { border-left: 4px solid var(--c-primary); }
 .j-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
 .j-kicker { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 36px; }
 .j-kicker .j-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -406,11 +409,10 @@
 /* item 2: on a short screen the Journal's first screen (ticket, rail, Board) fits above the tab bar without scrolling:
    the chips stay on one row, the ticket is tighter and the rail shorter */
 @media (max-height: 760px) {
-  .j-home .j-board { gap: var(--s-1); }
+  .j-home .j-board { gap: var(--s-2); }
   .j-ticket-a .j-ticket-main { padding: var(--s-2) var(--s-3) var(--s-1); gap: var(--s-1); }
   .j-ticket-a .j-ticket-stub { padding: var(--s-1) var(--s-3); }
   .j-ticket-a .j-chips { flex-wrap: nowrap; min-width: 0; }
   .j-ticket-a .j-chip { min-height: 40px; padding: 0 var(--s-2); }
-  .j-home .rail { height: clamp(150px, 24dvh, 220px); }
   .j-home .j-go { min-height: 56px; }
 }

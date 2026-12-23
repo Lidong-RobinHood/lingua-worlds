@@ -1,4 +1,4 @@
-// ADR-0101 Library tab (UI_SPEC §3.17a, poster look): books on a shelf, one per word topic (and one per grammar level),
+// ADR-0101 / ADR-0107 Library tab (UI_SPEC §3.17a, poster look): a card whose picture is a shelf of solid books, one per word topic (and one per grammar level),
 // each filled as far as its words are known. The tapped book comes forward; below it its words as chips (learned solid,
 // new dashed); a tapped word is said in a real sentence with the word marked, one link to its page. One search over
 // words AND grammar. The old list (levels, quiz, tests, can-do) is one row away. Read-only; nothing here writes evidence.
@@ -290,28 +290,32 @@ export function Shelf({ entry, lib, statuses, order }: ShelfProps) {
           search
         ) : (
           <>
-            <div className="sh-shelf" role="group" aria-label={ts('shelf.books')} data-testid="shelf">
-              {books.map((b) => {
-                const nm = nameOf(b);
-                return (
-                  <button key={b.id} type="button" className="sh-book" style={{ height: `${150 + Math.round((40 * b.total) / maxTotal)}px` }} aria-pressed={b === book} aria-label={ts('shelf.book', { name: nm.text, n: b.learned, total: b.total })} data-testid="shelf-book" data-id={b.id} onClick={() => pickBook(b)}>
-                    <i style={{ height: `${(100 * b.learned) / b.total}%` }} />
-                    <b lang={nm.lang}>{nm.text}</b>
-                  </button>
-                );
-              })}
+            <div className="poster-card sh-card">
+              <div className="poster-window sh-shelf" role="group" aria-label={ts('shelf.books')} data-testid="shelf" data-depth="3d">
+                {books.map((b) => {
+                  const nm = nameOf(b);
+                  return (
+                    <button key={b.id} type="button" className="sh-book" style={{ height: `${150 + Math.round((20 * b.total) / maxTotal)}px` }} aria-pressed={b === book} aria-label={ts('shelf.book', { name: nm.text, n: b.learned, total: b.total })} data-testid="shelf-book" data-id={b.id} onClick={() => pickBook(b)}>
+                      <i style={{ height: `${(100 * b.learned) / b.total}%` }} />
+                      <b lang={nm.lang}>{nm.text}</b>
+                    </button>
+                  );
+                })}
+              </div>
+              {book && (
+                <div className="poster-head sh-head">
+                  <h2 className="poster-title" lang={nameOf(book).lang}>{nameOf(book).text}</h2>
+                  <div className="poster-count">
+                    <span data-testid="shelf-count">{ts('shelf.learned', { n: book.learned, total: book.total })}</span>
+                    <InfoButton about={ts('shelf.info')} testId="shelf-info">
+                      <p>{ts('shelf.infoBody')}</p>
+                    </InfoButton>
+                  </div>
+                </div>
+              )}
             </div>
             {book && (
               <section className="sh-panel stack" aria-label={nameOf(book).text}>
-                <div className="sh-head">
-                  <h2 lang={nameOf(book).lang}>{nameOf(book).text}</h2>
-                  <span className="sh-count" data-testid="shelf-count">
-                    {ts('shelf.learned', { n: book.learned, total: book.total })}
-                  </span>
-                  <InfoButton about={ts('shelf.info')} testId="shelf-info">
-                    <p>{ts('shelf.infoBody')}</p>
-                  </InfoButton>
-                </div>
                 <div className="sh-chips" data-testid="shelf-chips">
                   {book.ids.slice(0, shown).map((id) => chip({ kind: book.kind === 'words' ? 'word' : 'grammar', id }))}
                 </div>
