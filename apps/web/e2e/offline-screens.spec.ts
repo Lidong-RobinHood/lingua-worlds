@@ -3,6 +3,9 @@
 import { expect, test } from '@playwright/test';
 import { onboard } from './helpers';
 
+/** false for a release built with VITE_FREE_TALK=off: "Call" then opens the situations list directly */
+const FREE_TALK = process.env.VITE_FREE_TALK !== 'off';
+
 test('a prepared talk opens offline although it was never opened online', async ({ page, context, browserName }) => {
   test.skip(browserName === 'webkit', 'Playwright WebKit cannot reload offline with a service worker (docs/known-pitfalls.md)');
   test.setTimeout(180_000);
@@ -21,8 +24,10 @@ test('a prepared talk opens offline although it was never opened online', async 
   await page.goto('./#/practice');
   await page.getByTestId('practice-call').click();
   // the call screen itself is there too (ADR-0104); the prepared talks are its row "Situations"
-  await expect(page.getByTestId('call-emergency')).toBeVisible();
-  await page.getByTestId('call-situations').click();
+  if (FREE_TALK) {
+    await expect(page.getByTestId('call-emergency')).toBeVisible();
+    await page.getByTestId('call-situations').click();
+  }
   await page.locator('[data-testid^=partner-card-]').first().click();
   await page.getByTestId('partner-start').click();
   await expect(page.getByTestId('needs-internet')).toHaveCount(0);
@@ -36,7 +41,7 @@ test.describe('without the service worker', () => {
     await onboard(page, { packs: [{ id: 'es', role: 'study', level: 'beginner' }] });
     await page.goto('./#/practice');
     await page.getByTestId('practice-call').click();
-    await page.getByTestId('call-situations').click();
+    if (FREE_TALK) await page.getByTestId('call-situations').click();
     await expect(page.getByTestId('needs-internet')).toBeVisible();
     await page.goto('./#/');
     await expect(page.getByTestId('journal')).toBeVisible();
