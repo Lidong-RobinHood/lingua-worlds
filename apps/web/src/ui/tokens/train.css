@@ -93,8 +93,9 @@ html[data-shell='journey'] {
 :root[data-shell='journey'] .hook-notes { border-left-color: var(--c-text-muted); }
 
 /* ---------- 4. tab screens: the title in the header face, one quiet line under it (Screen.tsx, `hub`) ---------- */
-.hub-head { display: grid; gap: var(--s-2); margin: var(--s-2) 0 var(--s-5); padding-bottom: var(--s-4); border-bottom: 1px solid var(--c-line); }
-.hub-head h1 { margin: 0; font: 900 clamp(2rem, 10vw, 2.75rem)/0.95 var(--font-display); font-stretch: condensed; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+/* ADR-0107: one title for every tab: same size, same place, tight above the first card, no rule under it */
+.hub-head { display: grid; gap: var(--s-1); margin: 6px 0 var(--s-2); }
+.hub-head h1 { margin: 0; font: 900 clamp(1.375rem, 8vw, 2.25rem)/1 var(--font-display); font-stretch: condensed; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
 /* a title in the target language keeps its own case and the reading face */
 .hub-head h1[lang] { font-family: var(--font-text); font-weight: 800; line-height: 1.1; text-transform: none; }
 .hub-lead, .hub-lead p { margin: 0; color: var(--c-text-muted); font-size: var(--t-sm); line-height: 1.45; }

@@ -9,6 +9,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { ChestService, MILESTONES_KNOWN, MILESTONES_MET, MODEL_SKILLS, chestAlbum, helpLangs, milestoneCounts } from '@lw/core';
 import type { CollectibleRow, ContentUnitRow, ErrorCategory, ModelSkill, ProgressSummary, SeedRunner, TrailState } from '@lw/core';
+import '../../ui/worlds/poster.css';
 import './me.css';
 import { Screen, Skeleton } from '../../ui/components/Screen';
 import { Icon, type IconName } from '../../ui/components/Icon';

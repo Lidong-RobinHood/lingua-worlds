@@ -18,3 +18,12 @@ body:has(.poster-page) { background-image: var(--poster-grain); background-size:
 .poster-quiet { color: var(--c-text-muted); font-size: var(--t-sm); margin: 0; }
 @media (prefers-reduced-motion: reduce) { .poster-meter > i { transition: none; } .poster-gold:active { transform: none; } }
 :root[data-motion='reduced'] .poster-meter > i { transition: none; }
+/* ADR-0107 one design for the five tabs: a picture never runs to the edge of the screen; it is the top of a poster card,
+   cut to the card's corners, with the ink line under it. Its height follows the phone, so the card's button is on the first screen. */
+.poster-card > .poster-window { position: relative; margin: calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0; height: clamp(168px, 31dvh, 300px); overflow: hidden; border-bottom: var(--poster-bw) solid var(--poster-ink); border-radius: calc(var(--r-card) - var(--poster-bw)) calc(var(--r-card) - var(--poster-bw)) 0 0; background: var(--c-surface-2); }
+/* a name or a hint on a picture is the same small plate as a chip on a card */
+.poster-plate { border: var(--poster-bw) solid var(--poster-ink); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-text); }
+/* title left, count right, on one line above the bar */
+.poster-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-3); }
+.poster-title { margin: 0; font: 800 var(--t-lg)/1.25 var(--font-display); overflow-wrap: anywhere; }
+.poster-count { margin: 0; display: inline-flex; align-items: center; gap: var(--s-1); color: var(--c-text-muted); font-size: var(--t-sm); }

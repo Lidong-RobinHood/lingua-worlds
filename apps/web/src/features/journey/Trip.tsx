@@ -16,6 +16,7 @@
 // mastery fold, ALGORITHMS §8; a group opens its units, Board and "Test me out of this") and the station bookshop.
 // Every session is a normal MIXED session (§8.1 rule 6); the picture is a view of the engine, never a second scheduler.
 // Trial packs have no trip (ADR-0029). Nothing here knows a language.
+import '../../ui/worlds/poster.css';
 import './trip.css';
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { OPENING_AT_START, helpLangs, introOf, nextStopOf, plotProgress, railView, tripStops } from '@lw/core';
