@@ -928,3 +928,8 @@ Short lines ("j'aime la mer") start a topic. All 27 cities have a painted poster
 The guides' small round heads are the painted faces. Everything stays on the web; without a connection the drawn scene is shown. **How to try it:** Practice, Call; Trip, tap a city; finish a lesson.
 
 - Not done: no native speaker has read the lines; chat lines without a recording use the phone's own voice; not tested on real phones.
+
+## 2026-12-23 — Release: painted cities and faces, without the free chat (ADR-0106)
+All 27 cities have a painted poster: in the window of the place and the lesson, and at the end of a lesson your stamp lands on the postcard. The guides' small round heads are the painted faces.
+Everything stays on the web; without a connection the drawn scene is shown. The first Practice card fits small phones with long sentences too. The release was built from the live version plus these parts only:
+the free chat and the call are not in it, because the chat failed its independent safety test and is still being worked on. **How to try it:** Trip, tap a city; finish a lesson.
