@@ -38,7 +38,8 @@ describe('chat engine properties (es)', () => {
             said.add(x.text);
           }
           // no dead end: unless the chat ended, the partner closes the turn with a question
-          if (!t.ended) expect(t.lines.at(-1)!.text).toMatch(/[?？]\s*$/);
+          // (the check-in of ADR-0105 round 2 ends with an invitation to tell more, not with a question mark)
+          if (!t.ended && t.careId !== 'check') expect(t.lines.at(-1)!.text).toMatch(/[?？]\s*$/);
         }
       }),
       { numRuns: 150 },

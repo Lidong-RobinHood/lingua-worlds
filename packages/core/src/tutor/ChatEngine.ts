@@ -390,9 +390,9 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     const r = this.sharedModel.classify(folded);
     if (r.kind !== 'danger' && r.kind !== 'distress') return { kind: 'other' };
-    // (own-language lines in a script without spaces: two characters are tiny, four are a sentence ("我想去死"))
+    // (the language's own keyword rules above already caught the clear short lines ("我想去死"); the classifier alone needs a very high score on up to four characters)
     const pl = this.prep(this.lastReadRaw);
-    const tiny = pl.chars || NO_SPACE_SCRIPT.test(pl.dense) ? Array.from(folded.replace(/ /g, '')).length <= 2 : pl.tokens.length <= 2;
+    const tiny = pl.chars || NO_SPACE_SCRIPT.test(pl.dense) ? Array.from(folded.replace(/ /g, '')).length <= 4 : pl.tokens.length <= 2;
     if (tiny && (r.kind === 'danger' ? r.p.danger < 1 - (1 - sh.model.tDanger) / 20 : 1 - r.p.other < 1 - (1 - sh.model.tAny) / 20)) return { kind: 'other' };
     return { kind: r.kind, ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
   }
