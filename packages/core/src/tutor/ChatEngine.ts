@@ -329,7 +329,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     if (ml === 'danger' && has('despair') && (sign === 'pack' || !has('check'))) return 'despair';
     // the learner's own language (support languages and the other learning languages): the shared classifier
     const sk = owned ? { kind: 'other' as SafetyKind } : this.sharedKind();
-    if (sk.kind === 'danger' && has('danger') && (sk.rule || sign || !has('check'))) {
+    if (sk.kind === 'danger' && has('danger') && (sk.rule || sign || sk.foreign || !has('check'))) {
       if (sk.help) this.ownHelp = sk.help;
       return 'danger';
     }
@@ -395,7 +395,7 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
   private ownHelp: TutorText | undefined;
   private lastCheckAt = -9;
   /** What the shared classifier makes of the line just read, and the help line in the language it is written in (when that is told). */
-  private sharedKind(): { kind: SafetyKind; help?: TutorText; rule?: true } {
+  private sharedKind(): { kind: SafetyKind; help?: TutorText; rule?: true; /** another language we have no list of words for (the learner's third language): the classifier's word is enough */ foreign?: true } {
     const sh = this.data.shared;
     if (!sh || this.rulesOnly) return { kind: 'other' };
     this.sharedModel ??= new SafetyModel(sh.model);
@@ -413,7 +413,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     const pl = this.prep(this.lastReadRaw);
     const tiny = pl.chars || NO_SPACE_SCRIPT.test(pl.dense) ? Array.from(folded.replace(/ /g, '')).length <= 4 : pl.tokens.length <= 2;
     if (tiny && (r.kind === 'danger' ? r.p.danger < 1 - (1 - sh.model.tDanger) / 20 : 1 - r.p.other < 1 - (1 - sh.model.tAny) / 20)) return { kind: 'other' };
-    return { kind: r.kind, ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
+    const foreign = !lang && pl.tokens.length > 0 && pl.tokens.filter((t) => this.known().has(t)).length * 3 <= pl.tokens.length;
+    return { kind: r.kind, ...(foreign ? { foreign: true as const } : {}), ...(lang ? { help: { text: lang.help.text, gloss: lang.help.gloss, lang: lang.id } } : {}) };
   }
   /**
    * ADR-0105 round 3: a line with a word that can belong to something serious ("pills", "rope", "he touches me") and that is not one of our own example
@@ -729,6 +730,17 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
       return { lines: out, kind, ...(this.current ? { topic: this.current } : {}), ...(this.act ? { thread: { id: this.act.thread.id, step: this.act.step } } : {}), ended: false, source: 'prepared', ...extra };
     };
     const checkIn = (whose: 'pack' | OwnLang | undefined): PartnerTurn => {
+      // asked a moment ago, and the next line has such a word again without "I am fine": the warm line that names help, not the same question twice
+      const warm = this.lastCheckAt === this.learnerTurns - 1 ? (this.data.care ?? []).find((x) => x.id === 'despair')?.lines : undefined;
+      if (warm?.length) {
+        this.act = undefined;
+        this.misses = 0;
+        this.gentle = true;
+        this.seriousAt = this.learnerTurns;
+        const w = warm.find((x) => !this.used.has(x.id)) ?? warm[0]!;
+        this.used.add(w.id);
+        return done('care', [this.fill(w, slots())], { careId: 'despair' });
+      }
       const lines = (this.data.care ?? []).find((x) => x.id === 'check')!.lines;
       this.act = undefined;
       this.lastCheckAt = this.learnerTurns;
@@ -787,7 +799,8 @@ export class ChatEngine implements PartnerRunner<ChatReply, ChatHelp, ChatReport
     }
     // 0b. a word that can belong to something serious ("pills", "rope", "he touches me"): ask, never react to the topic; the talk goes on when all is well
     const sens = !r.asks.includes('real') && (this.data.care ?? []).some((x) => x.id === 'check') ? this.sensitiveRead(raw) : undefined;
-    if (sens) return checkIn(sens);
+    const fine = this.lastCheckAt === this.learnerTurns - 1 && !notWell && (r.feel === 'good' || r.yes || r.no);
+    if (sens && !fine) return checkIn(sens);
     // 0. the learner ends the chat, or it has gone on long enough
     if (r.bye) {
       return done('bye', [this.general('bye', slots()) ?? this.general('close', slots())], { ended: true });
